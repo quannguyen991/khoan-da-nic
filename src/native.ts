@@ -114,6 +114,10 @@ interface CauNoi {
   trangThaiVpnDns(): Promise<{ dangChay: boolean; daCapQuyen: boolean; soTenMienDaChan: number }>;
   batVpnDns(): Promise<{ dangChay: boolean; maLoi?: string }>;
   tatVpnDns(): Promise<{ dangChay: boolean }>;
+  trangThaiLocCuocGoi(): Promise<{ hoTro: boolean; daBat: boolean }>;
+  xinQuyenLocCuocGoi(): Promise<{ daBat: boolean; maLoi?: string }>;
+  ganNhanSoDienThoai(o: { so: string; nhan: string }): Promise<{ ok: boolean }>;
+  traCuuSoDienThoai(o: { so: string }): Promise<{ maNhan: string; nguon: string; canCanhBao: boolean }>;
 }
 
 /**
@@ -1347,5 +1351,30 @@ export async function tatVpnDns(): Promise<boolean> {
   try {
     await hanGio(c.tatVpnDns(), { dangChay: false });
     return true;
+  } catch { return false; }
+}
+
+export async function trangThaiLocCuocGoi(): Promise<{ hoTro: boolean; daBat: boolean } | null> {
+  const c = (await cauHoacNull())?.cau;
+  if (!c || typeof c.trangThaiLocCuocGoi !== 'function') return null;
+  try {
+    return await hanGio(c.trangThaiLocCuocGoi(), { hoTro: false, daBat: false });
+  } catch { return null; }
+}
+
+export async function xinQuyenLocCuocGoi(): Promise<{ daBat: boolean; maLoi?: string } | null> {
+  const c = (await cauHoacNull())?.cau;
+  if (!c || typeof c.xinQuyenLocCuocGoi !== 'function') return null;
+  try {
+    return await hanGio(c.xinQuyenLocCuocGoi(), { daBat: false, maLoi: 'HET_GIO' }, 60_000);
+  } catch { return { daBat: false, maLoi: 'KHONG_MO_DUOC_VAI_TRO' }; }
+}
+
+export async function ganNhanSoDienThoaiNative(so: string, nhan: string): Promise<boolean> {
+  const c = (await cauHoacNull())?.cau;
+  if (!c || typeof c.ganNhanSoDienThoai !== 'function') return false;
+  try {
+    const r = await hanGio(c.ganNhanSoDienThoai({ so, nhan }), { ok: false });
+    return Boolean(r?.ok);
   } catch { return false; }
 }

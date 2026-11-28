@@ -110,4 +110,12 @@
     <string name="vpn_thuong_truc_noi_dung">Checks DNS domains locally only. No traffic is collected or sent out.</string>
     <string name="vpn_chan_tieu_de">Khoan Đã blocked a suspicious domain</string>
     <string name="vpn_chan_noi_dung">A domain you just accessed shows impersonation or scam signals. Tap to review.</string>
+
+    <!-- ─── Automatic incoming call label (CallScreeningService — §11) ─── -->
+    <string name="tb_nhan_sdt_quoc_te_tieu_de">Unfamiliar international prefix calling</string>
+    <string name="tb_nhan_sdt_quoc_te_noi_dung">Foreign prefixes are often abused for impersonation scams. Never share OTP codes or transfer money based on a call.</string>
+    <string name="tb_nhan_sdt_tong_dai_tieu_de">Unfamiliar virtual landline prefix calling</string>
+    <string name="tb_nhan_sdt_tong_dai_noi_dung">Virtual prefixes are frequently abused to impersonate banks, utilities, or couriers. Verify independently first.</string>
+    <string name="tb_nhan_sdt_da_gan_tieu_de">Number previously flagged on this device</string>
+    <string name="tb_nhan_sdt_da_gan_noi_dung">This caller was labeled as suspicious on this phone. Consider checking with family before answering.</string>
 </resources>

@@ -79,6 +79,7 @@ import {
   ngheCuChiCuuGiu, ocrAnhTaiMay,
   trangThaiAppTinNhanMacDinh, quyenUsageStats, xinQuyenUsageStats,
   kiemTraNfc, trangThaiVpnDns, batVpnDns, tatVpnDns,
+  xinQuyenLocCuocGoi, ganNhanSoDienThoaiNative,
   type QuyenNative, type TrangThaiMay, type TrangThaiSmsMacDinh,
 } from './native';
 import { sangLocTinDenTaiMay } from './lib/tang-0-cuc-bo';
@@ -96,6 +97,7 @@ import { QuaCauNoi } from './components/QuaCauNoi';
 import { phanTichVietQR, type KetQuaVietQR } from './lib/vietqr-inspector';
 import { khoangTuSo } from './lib/chia-khoa';
 import { tinhTinHieuNgay } from './lib/tin-hieu-ngay';
+import { traCuuNhanSdt, luuNhanSdtCucBo, CAC_NHAN_TU_GAN, type MaNhanSdt } from './lib/nhan-so-dien-thoai';
 import {
   docVongTron, vongTronRong, chonQuyTac, duocHienQuyTac, thuTuGoi, tinhHuongGoi, vaiChoTinhHuong, nguoiGoiDauTien,
 } from './lib/vong-tron-gia-dinh';
@@ -6704,9 +6706,12 @@ function SearchView({
 }) {
   const [searchInput, setSearchInput] = useState('');
   const [searchImage, setSearchImage] = useState<string | null>(null);
-  const [cheDoKiem, setCheDoKiem] = useState<'mac_dinh' | 'qr' | 'link'>('mac_dinh');
+  const [cheDoKiem, setCheDoKiem] = useState<'mac_dinh' | 'qr' | 'link' | 'sdt'>('mac_dinh');
   const [linkInput, setLinkInput] = useState('');
   const [qrTextInput, setQrTextInput] = useState('');
+  const [sdtInput, setSdtInput] = useState('');
+  const [sdtTick, setSdtTick] = useState(0);
+  const [thongBaoSdt, setThongBaoSdt] = useState<string | null>(null);
   const [loiNhap, setLoiNhap] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const linkInputRef = useRef<HTMLInputElement>(null);
@@ -6865,11 +6870,11 @@ function SearchView({
              <button 
                type="button"
                onClick={() => {
-                 setCheDoKiem('mac_dinh');
-                 setSearchInput("Số điện thoại lạ gọi tự xưng công an yêu cầu chuyển tiền vào tài khoản an toàn");
-                 handleRunSearch("Số điện thoại lạ gọi tự xưng công an yêu cầu chuyển tiền vào tài khoản an toàn");
+                 setLoiNhap(null);
+                 setThongBaoSdt(null);
+                 setCheDoKiem((c) => (c === 'sdt' ? 'mac_dinh' : 'sdt'));
                }}
- className="flex flex-col items-center justify-center bg-white rounded-2xl p-2.5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] active:scale-95 transition-transform"
+ className={`flex flex-col items-center justify-center rounded-2xl p-2.5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] active:scale-95 transition-transform ${cheDoKiem === 'sdt' ? 'bg-emerald-50 ring-2 ring-emerald-600' : 'bg-white'}`}
              >
                <div className="w-9 h-9 bg-emerald-100 rounded-2xl flex items-center justify-center mb-1 text-emerald-600">
                  <Phone size={18} />
@@ -6877,6 +6882,82 @@ function SearchView({
                <span className="text-[#3b1d7d] font-bold text-[14px] text-center">{t("Cuộc gọi")}</span>
              </button>
           </div>
+
+          {cheDoKiem === 'sdt' && (() => {
+            void sdtTick;
+            const kqSdt = sdtInput.trim() ? traCuuNhanSdt(sdtInput, lang) : null;
+            return (
+              <div className="mt-3 rounded-[22px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] p-4 flex flex-col gap-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Phone size={20} className="text-emerald-700 shrink-0" />
+                    <h3 className="text-[17px] font-black text-[#2e1065]">{t("Tra cứu & Gắn nhãn Số điện thoại")}</h3>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label={t("Đóng")}
+                    onClick={() => { setCheDoKiem('mac_dinh'); setThongBaoSdt(null); }}
+                    className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-700"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+                <p className="text-[14px] text-slate-700 leading-snug">
+                  {t("Nhập số điện thoại để tự động nhận diện đầu số quốc tế lạ, đầu số tổng đài ảo hay nhãn gia đình đã lưu.")}
+                </p>
+                <input
+                  type="tel"
+                  inputMode="tel"
+                  value={sdtInput}
+                  onChange={(e) => { setSdtInput(e.target.value); setThongBaoSdt(null); }}
+                  placeholder={t("Nhập SĐT, ví dụ: +224..., 024999..., 09...")}
+                  className="w-full min-h-[52px] rounded-2xl border-2 border-emerald-500 focus:border-[#6d28d9] outline-none px-3.5 text-[16px] font-bold text-[#1e1b4b]"
+                />
+                {kqSdt && kqSdt.soChuanHoa && (
+                  <div className={`rounded-2xl border-2 p-3.5 ${kqSdt.canCanhBao ? 'border-rose-600 bg-rose-50 text-rose-950' : 'border-slate-300 bg-slate-50 text-slate-900'}`}>
+                    <p className="text-[16px] font-black leading-snug">{kqSdt.tieuDe}</p>
+                    <p className="mt-1 text-[14px] leading-snug">{kqSdt.moTa}</p>
+                    <p className="mt-2.5 text-[14px] font-bold text-[#2e1065]">{t("Gắn nhãn cho số này (lưu trên máy):")}</p>
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                      {CAC_NHAN_TU_GAN.map((item) => (
+                        <button
+                          key={item.ma}
+                          type="button"
+                          onClick={() => {
+                            luuNhanSdtCucBo(kqSdt.soChuanHoa, item.ma as MaNhanSdt);
+                            void ganNhanSoDienThoaiNative(kqSdt.soChuanHoa, item.ma);
+                            setSdtTick((v) => v + 1);
+                            setThongBaoSdt(t("Đã lưu nhãn cho số này trên máy."));
+                          }}
+                          className={`min-h-[44px] px-3 py-1.5 rounded-xl border text-[14px] font-bold ${kqSdt.maNhan === item.ma ? 'bg-[#6d28d9] text-white border-[#6d28d9]' : 'bg-white text-[#2e1065] border-slate-300'}`}
+                        >
+                          {lang === 'en' ? item.en : item.vi}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {thongBaoSdt && <p role="status" className="text-[14px] font-bold text-emerald-800">{thongBaoSdt}</p>}
+                <button
+                  type="button"
+                  onClick={() => {
+                    void xinQuyenLocCuocGoi().then((r) => {
+                      if (!r) {
+                        setThongBaoSdt(t("Tính năng tự gắn nhãn cuộc gọi đến chạy trên ứng dụng Android."));
+                      } else if (r.daBat) {
+                        setThongBaoSdt(t("Đã bật gắn nhãn cảnh báo tự động khi có cuộc gọi đến."));
+                      } else {
+                        setThongBaoSdt(t("Chưa bật quyền nhận diện cuộc gọi trên máy. Bác có thể bật lại trong Cài đặt."));
+                      }
+                    });
+                  }}
+                  className="w-full min-h-[52px] rounded-2xl border-2 border-[#2e1065] bg-emerald-50 text-[#2e1065] font-extrabold text-[15px] px-3 py-2.5 leading-snug"
+                >
+                  {t("Bật gắn nhãn tự động khi có cuộc gọi đến (Android)")}
+                </button>
+              </div>
+            );
+          })()}
 
           {cheDoKiem === 'qr' && (
             <div className="mt-3 rounded-[22px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] p-4 flex flex-col gap-3">

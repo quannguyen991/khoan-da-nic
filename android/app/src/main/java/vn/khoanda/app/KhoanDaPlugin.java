@@ -1590,4 +1590,77 @@ public class KhoanDaPlugin extends Plugin {
         r.put("dangChay", false);
         call.resolve(r);
     }
+
+    @PluginMethod
+    public void trangThaiLocCuocGoi(PluginCall call) {
+        JSObject r = new JSObject();
+        boolean hoTro = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q;
+        r.put("hoTro", hoTro);
+        r.put("daBat", LocCuocGoiDen.daCapVaiTro(getContext()));
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void xinQuyenLocCuocGoi(PluginCall call) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            JSObject r = new JSObject();
+            r.put("daBat", false);
+            r.put("maLoi", "CAN_ANDROID_10");
+            call.resolve(r);
+            return;
+        }
+        try {
+            android.app.role.RoleManager rm =
+                    (android.app.role.RoleManager) getContext().getSystemService(android.content.Context.ROLE_SERVICE);
+            if (rm == null || !rm.isRoleAvailable(android.app.role.RoleManager.ROLE_CALL_SCREENING)) {
+                JSObject r = new JSObject();
+                r.put("daBat", false);
+                r.put("maLoi", "KHONG_HO_TRO_VAI_TRO");
+                call.resolve(r);
+                return;
+            }
+            if (rm.isRoleHeld(android.app.role.RoleManager.ROLE_CALL_SCREENING)) {
+                JSObject r = new JSObject();
+                r.put("daBat", true);
+                call.resolve(r);
+                return;
+            }
+            Intent intent = rm.createRequestRoleIntent(android.app.role.RoleManager.ROLE_CALL_SCREENING);
+            call.setKeepAlive(true);
+            startActivityForResult(call, intent, "sauKhiXinLocCuocGoi");
+        } catch (Throwable t) {
+            JSObject r = new JSObject();
+            r.put("daBat", false);
+            r.put("maLoi", "KHONG_MO_DUOC_VAI_TRO");
+            call.resolve(r);
+        }
+    }
+
+    @ActivityCallback
+    private void sauKhiXinLocCuocGoi(PluginCall call, ActivityResult result) {
+        JSObject r = new JSObject();
+        r.put("daBat", LocCuocGoiDen.daCapVaiTro(getContext()));
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void ganNhanSoDienThoai(PluginCall call) {
+        String so = call.getString("so", "");
+        String nhan = call.getString("nhan", "");
+        KhoNhanSoDienThoai.ganNhan(getContext(), so, nhan);
+        JSObject r = new JSObject();
+        r.put("ok", true);
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void traCuuSoDienThoai(PluginCall call) {
+        String so = call.getString("so", "");
+        KhoNhanSoDienThoai.KetQuaTraCuu kq = KhoNhanSoDienThoai.traCuu(getContext(), so);
+        JSObject r = new JSObject();
+        r.put("maNhan", kq.maNhan);
+        r.put("nguon", kq.nguon);
+        r.put("canCanhBao", kq.canCanhBao);
+        call.resolve(r);
+    }
 }

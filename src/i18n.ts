@@ -2675,6 +2675,15 @@ export const translations: Record<Lang, Record<string, string>> = {
     "Dán link": "Paste link",
     "Bác vui lòng nhập hoặc dán đường link cần kiểm tra.": "Please enter or paste a link to check.",
     "Kiểm tra link ngay": "Check link now",
+    "Tra cứu & Gắn nhãn Số điện thoại": "Phone Lookup & Auto-Label",
+    "Nhập số điện thoại để tự động nhận diện đầu số quốc tế lạ, đầu số tổng đài ảo hay nhãn gia đình đã lưu.": "Enter a phone number to automatically check unfamiliar international prefixes, virtual landlines, or saved family tags.",
+    "Nhập SĐT, ví dụ: +224..., 024999..., 09...": "Enter phone number, e.g. +224..., 024999..., 09...",
+    "Gắn nhãn cho số này (lưu trên máy):": "Label this number (saved locally):",
+    "Đã lưu nhãn cho số này trên máy.": "Saved label for this number on this device.",
+    "Tính năng tự gắn nhãn cuộc gọi đến chạy trên ứng dụng Android.": "Automatic incoming call labeling runs on the Android app.",
+    "Đã bật gắn nhãn cảnh báo tự động khi có cuộc gọi đến.": "Automatic incoming call warning labels are enabled.",
+    "Chưa bật quyền nhận diện cuộc gọi trên máy. Bác có thể bật lại trong Cài đặt.": "Call screening role is not enabled yet. You can turn it on in Settings.",
+    "Bật gắn nhãn tự động khi có cuộc gọi đến (Android)": "Enable automatic incoming call labels (Android)",
   }
 };
 

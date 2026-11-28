@@ -113,6 +113,17 @@
             </intent-filter>
         </service>
 
+        <!-- Gắn nhãn cảnh báo tự động cho cuộc gọi đến (CallScreeningService — không tự chặn cuộc gọi, §12). -->
+        <service
+            android:name=".LocCuocGoiDen"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_SCREENING_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
+
         <!-- Bàn phím tùy chọn: chỉ hệ điều hành mới được bind vào IME này. -->
         <service
             android:name=".KhoanDaKeyboardService"

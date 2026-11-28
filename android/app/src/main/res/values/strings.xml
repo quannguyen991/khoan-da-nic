@@ -124,4 +124,12 @@
     <string name="vpn_thuong_truc_noi_dung">Chỉ kiểm tra tên miền ngay trên máy, không gửi lưu lượng ra ngoài.</string>
     <string name="vpn_chan_tieu_de">Khoan Đã đã chặn một tên miền đáng ngờ</string>
     <string name="vpn_chan_noi_dung">Tên miền vừa truy cập có dấu hiệu mạo danh hoặc lừa đảo. Chạm để kiểm tra lại.</string>
+
+    <!-- ─── Nhãn cảnh báo tự động cuộc gọi đến (CallScreeningService — §11) ─── -->
+    <string name="tb_nhan_sdt_quoc_te_tieu_de">Cảnh báo đầu số quốc tế lạ gọi đến</string>
+    <string name="tb_nhan_sdt_quoc_te_noi_dung">Đầu số nước ngoài thường hay bị dùng để giả danh cơ quan hoặc lừa đảo. Đừng đọc mã OTP hay chuyển tiền theo lời người gọi.</string>
+    <string name="tb_nhan_sdt_tong_dai_tieu_de">Đầu số tổng đài lạ gọi đến</string>
+    <string name="tb_nhan_sdt_tong_dai_noi_dung">Đầu số tổng đài ảo hay bị lợi dụng mạo danh ngân hàng, điện lực, giao hàng. Hãy kiểm chứng lại trước khi làm theo.</string>
+    <string name="tb_nhan_sdt_da_gan_tieu_de">Số điện thoại đã được gia đình gắn nhãn cảnh báo</string>
+    <string name="tb_nhan_sdt_da_gan_noi_dung">Số đang gọi từng được gắn nhãn nghi lừa đảo trên máy này. Cân nhắc hỏi con cháu trước khi nghe.</string>
 </resources>

@@ -1,0 +1,75 @@
+package vn.khoanda.app;
+
+import android.app.role.RoleManager;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Build;
+import android.telecom.Call;
+import android.telecom.CallScreeningService;
+
+/**
+ * GẮN NHÃN CẢNH BÁO TỰ ĐỘNG KHI CÓ CUỘC GỌI ĐẾN (`CallScreeningService` — Android 10+).
+ *
+ * ══════════ RÀNG BUỘC CHÍNH SÁCH & §12 ══════════
+ * - KHÔNG tự chặn hay từ chối cuộc gọi (`setDisallowCall(false)`, `setRejectCall(false)`).
+ * - Chỉ tra cứu đầu số rủi ro và nhãn gia đình tự gán 100% cục bộ (`KhoNhanSoDienThoai`).
+ * - KHÔNG gửi số điện thoại gọi đến ra máy chủ và KHÔNG ghi log số điện thoại (§6.9).
+ */
+public class LocCuocGoiDen extends CallScreeningService {
+
+    public static boolean daCapVaiTro(Context ctx) {
+        if (ctx == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return false;
+        try {
+            RoleManager rm = (RoleManager) ctx.getSystemService(Context.ROLE_SERVICE);
+            return rm != null && rm.isRoleHeld(RoleManager.ROLE_CALL_SCREENING);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    @Override
+    public void onScreenCall(Call.Details callDetails) {
+        try {
+            if (callDetails != null && callDetails.getHandle() != null) {
+                Uri handle = callDetails.getHandle();
+                String so = handle.getSchemeSpecificPart();
+                KhoNhanSoDienThoai.KetQuaTraCuu kq = KhoNhanSoDienThoai.traCuu(this, so);
+                if (kq.canCanhBao) {
+                    hienCanhBaoNhan(kq);
+                }
+            }
+        } catch (Throwable ignored) {
+            // Không làm gián đoạn cuộc gọi đến.
+        } finally {
+            CallResponse phanHoi = new CallResponse.Builder()
+                    .setDisallowCall(false)
+                    .setRejectCall(false)
+                    .setSkipCallLog(false)
+                    .setSkipNotification(false)
+                    .build();
+            respondToCall(callDetails, phanHoi);
+        }
+    }
+
+    private void hienCanhBaoNhan(KhoNhanSoDienThoai.KetQuaTraCuu kq) {
+        int tieuDe;
+        int noiDung;
+        if (KhoNhanSoDienThoai.NHAN_QUOC_TE_RUI_RO.equals(kq.maNhan)
+                || KhoNhanSoDienThoai.NHAN_QUOC_TE_LA.equals(kq.maNhan)) {
+            tieuDe = R.string.tb_nhan_sdt_quoc_te_tieu_de;
+            noiDung = R.string.tb_nhan_sdt_quoc_te_noi_dung;
+        } else if (KhoNhanSoDienThoai.NHAN_TONG_DAI_AO.equals(kq.maNhan)
+                || KhoNhanSoDienThoai.NHAN_1900.equals(kq.maNhan)) {
+            tieuDe = R.string.tb_nhan_sdt_tong_dai_tieu_de;
+            noiDung = R.string.tb_nhan_sdt_tong_dai_noi_dung;
+        } else {
+            tieuDe = R.string.tb_nhan_sdt_da_gan_tieu_de;
+            noiDung = R.string.tb_nhan_sdt_da_gan_noi_dung;
+        }
+        try {
+            ThongBaoCanhBao.hien(this, getString(tieuDe), getString(noiDung), ThongBaoCanhBao.DICH_KIEM_TIN);
+        } catch (Throwable ignored) {
+            // Bỏ qua nếu thiết bị chặn thông báo.
+        }
+    }
+}
