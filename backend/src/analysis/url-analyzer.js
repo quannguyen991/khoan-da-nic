@@ -328,9 +328,23 @@ function phanTichUrl(text = '') {
           const d = levenshtein(manh, nhanChinh, tran);
           if (d > 0 && d <= tran) {
             them('WEB_BRAND_DOMAIN_MISMATCH', host);
+            daBatNhai = true;
             break outer;
           }
         }
+      }
+    }
+
+    if (daBatNhai) {
+      const duoiHost = host.split('.').pop() || '';
+      const coTldRuiRo = [
+        'top', 'xyz', 'icu', 'cc', 'buzz', 'click', 'link', 'tk', 'ml', 'ga', 'cf', 'gq',
+        'site', 'online', 'vip', 'loan', 'rest', 'cyou', 'shop', 'website', 'space',
+        'fun', 'live', 'work', 'monster', 'quest', 'sbs', 'cfd', 'bond', 'pro', 'store', 'life', 'help', 'asia',
+      ].includes(duoiHost);
+      const coTuKhoaDangNhap = /(login|signin|verify|xac-?thuc|xac-?minh|dang-?nhap|cap-?nhat|bao-?mat|otp|hoan-?thue|phat-?nguoi|nhan-?thuong|update|auth)/i.test(url);
+      if (coTldRuiRo || coTuKhoaDangNhap) {
+        them('WEB_QR_TO_LOGIN_PAYMENT', url);
       }
     }
 

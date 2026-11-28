@@ -97,6 +97,7 @@ function phanTichChuoiQr(vanBan = '') {
     if (crcHopLe === false) {
       them('WEB_QR_TO_LOGIN_PAYMENT', 'CRC_TAG63_MISMATCH');
       them('FIN_TRANSFER_MEMO_MISMATCH', 'CRC_TAG63_MISMATCH');
+      them('FIN_NEW_RECIPIENT', 'CRC_TAG63_MISMATCH');
     }
 
     if (Number.isFinite(soTien) && soTien > 0) {

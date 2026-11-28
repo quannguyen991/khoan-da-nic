@@ -115,4 +115,17 @@ test('mở rộng thương hiệu Việt Nam: phát hiện giả mạo MoMo, eTa
 
   const rTask = analyze({ vanBan: 'Hệ thống báo sai thao tác bị đóng băng, bác cần nạp thêm tiền làm lại đơn mới rút được' });
   assert.ok(rTask.maLyDo.includes('OFF_TASK_PREPAY'));
+
+  // Link giả thương hiệu trần (không kèm .apk / chữ đòi OTP) vẫn phải lên ít nhất NGHI_NGO
+  const rLinkTran = analyze({ vanBan: 'Xac thuc tai khoan tai https://vietconbank-xacthuc.online' });
+  assert.ok(rLinkTran.maLyDo.includes('WEB_BRAND_DOMAIN_MISMATCH'));
+  assert.strictEqual(rLinkTran.nhan, 'NGHI_NGO');
+
+  // VietQR sai CRC-16 phải lên ít nhất NGHI_NGO, không để CHUA_THAY
+  const rQrSaiCrc = analyze({
+    vanBan: 'Quet ma nay',
+    qrChuoi: '00020101021238540010A00000072701240006970422011009876543210208QRIBFTTA530370454065000005802VN6304ABCD',
+  });
+  assert.ok(rQrSaiCrc.maLyDo.includes('FIN_TRANSFER_MEMO_MISMATCH'));
+  assert.strictEqual(rQrSaiCrc.nhan, 'NGHI_NGO');
 });

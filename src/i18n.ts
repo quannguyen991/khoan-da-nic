@@ -2658,6 +2658,23 @@ export const translations: Record<Lang, Record<string, string>> = {
     "Phát tiếng chuông cửa làm cớ cúp máy": "Play doorbell chime as an excuse to hang up",
     "Nhờ con xác nhận khoản sắp chuyển (Chìa khóa thứ hai)": "Ask family to verify this transfer (Second Key)",
     "Nhờ con xác nhận khoản này (Chìa khóa thứ hai)": "Ask family to verify this payment (Second Key)",
+    "Chưa có đường link trong bộ nhớ tạm. Bác dán trực tiếp vào ô trên nhé.": "No link in clipboard yet. Please paste it into the box above.",
+    "Bác chạm giữ vào ô trên rồi chọn Dán để nhập link nhé.": "Tap and hold the box above, then select Paste to enter the link.",
+    "Kiểm tra Mã QR / VietQR": "Check QR / VietQR Code",
+    "Tải ảnh chụp mã QR hoặc VietQR để kiểm tra ngân hàng, nội dung chuyển khoản và link ẩn.": "Upload a QR or VietQR photo to inspect the bank, transfer memo, and hidden links.",
+    "Đổi ảnh mã QR khác": "Choose another QR photo",
+    "Tải ảnh mã QR lên / Chụp ảnh": "Upload QR photo / Take photo",
+    "Đã chọn ảnh mã QR": "QR photo selected",
+    "Bấm nút bên dưới để giải mã và kiểm tra": "Tap the button below to decode and inspect",
+    "Hoặc dán chuỗi mã QR / VietQR (nếu có)...": "Or paste QR / VietQR text (optional)...",
+    "Bác vui lòng tải ảnh mã QR lên hoặc dán nội dung QR trước khi kiểm tra.": "Please upload a QR photo or paste QR content first.",
+    "Kiểm tra mã QR ngay": "Check QR code now",
+    "Kiểm tra Link web": "Check Web Link",
+    "Dán đường link lạ nhận từ SMS, Zalo, Messenger để kiểm tra giả mạo thương hiệu, link rút gọn hoặc file APK.": "Paste any link from SMS, Zalo, or Messenger to check for brand impersonation, shorteners, or APK files.",
+    "Dán link vào đây, ví dụ: vneid-capnhat.top": "Paste link here, e.g. vneid-capnhat.top",
+    "Dán link": "Paste link",
+    "Bác vui lòng nhập hoặc dán đường link cần kiểm tra.": "Please enter or paste a link to check.",
+    "Kiểm tra link ngay": "Check link now",
   }
 };
 

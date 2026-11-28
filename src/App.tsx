@@ -6704,11 +6704,17 @@ function SearchView({
 }) {
   const [searchInput, setSearchInput] = useState('');
   const [searchImage, setSearchImage] = useState<string | null>(null);
+  const [cheDoKiem, setCheDoKiem] = useState<'mac_dinh' | 'qr' | 'link'>('mac_dinh');
+  const [linkInput, setLinkInput] = useState('');
+  const [qrTextInput, setQrTextInput] = useState('');
+  const [loiNhap, setLoiNhap] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const linkInputRef = useRef<HTMLInputElement>(null);
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
+      setLoiNhap(null);
       const reader = new FileReader();
       reader.onloadend = () => {
         setSearchImage(reader.result as string);
@@ -6717,12 +6723,28 @@ function SearchView({
     }
   };
 
-  const handleRunSearch = (customText?: string) => {
-    const textToSend = customText || searchInput;
-    if ((textToSend.trim() || searchImage) && onAnalyze) {
-      onAnalyze(textToSend, searchImage);
-    } else if (textToSend.trim() || searchImage) {
+  const handleRunSearch = (customText?: string, customImage?: string | null) => {
+    const textToSend = customText !== undefined ? customText : searchInput;
+    const imgToSend = customImage !== undefined ? customImage : searchImage;
+    if ((textToSend.trim() || imgToSend) && onAnalyze) {
+      setLoiNhap(null);
+      onAnalyze(textToSend, imgToSend);
+    } else if (textToSend.trim() || imgToSend) {
       setView('warning');
+    }
+  };
+
+  const danLinkTuBoNho = async () => {
+    setLoiNhap(null);
+    try {
+      const txt = await navigator.clipboard.readText();
+      if (txt && txt.trim()) {
+        setLinkInput(txt.trim());
+      } else {
+        setLoiNhap(t('Chưa có đường link trong bộ nhớ tạm. Bác dán trực tiếp vào ô trên nhé.'));
+      }
+    } catch {
+      setLoiNhap(t('Bác chạm giữ vào ô trên rồi chọn Dán để nhập link nhé.'));
     }
   };
 
@@ -6812,11 +6834,12 @@ function SearchView({
           
           <div className="grid grid-cols-3 gap-2 mt-3 md:hidden">
              <button 
+               type="button"
                onClick={() => {
-                 setSearchInput("Tôi nhận được mã QR yêu cầu quét để nhận quà tri ân");
-                 handleRunSearch("Tôi nhận được mã QR yêu cầu quét để nhận quà tri ân");
+                 setLoiNhap(null);
+                 setCheDoKiem((c) => (c === 'qr' ? 'mac_dinh' : 'qr'));
                }}
- className="flex flex-col items-center justify-center bg-white rounded-2xl p-2.5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] active:scale-95 transition-transform"
+ className={`flex flex-col items-center justify-center rounded-2xl p-2.5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] active:scale-95 transition-transform ${cheDoKiem === 'qr' ? 'bg-blue-50 ring-2 ring-blue-500' : 'bg-white'}`}
              >
                <div className="w-9 h-9 bg-blue-100 rounded-2xl flex items-center justify-center mb-1 text-blue-600">
                  <QrCode size={18} />
@@ -6825,11 +6848,13 @@ function SearchView({
              </button>
              
              <button 
+               type="button"
                onClick={() => {
-                 setSearchInput("Có người gửi link khuyến mãi trúng thưởng yêu cầu đăng nhập");
-                 handleRunSearch("Có người gửi link khuyến mãi trúng thưởng yêu cầu đăng nhập");
+                 setLoiNhap(null);
+                 setCheDoKiem((c) => (c === 'link' ? 'mac_dinh' : 'link'));
+                 setTimeout(() => linkInputRef.current?.focus(), 80);
                }}
- className="flex flex-col items-center justify-center bg-white rounded-2xl p-2.5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] active:scale-95 transition-transform"
+ className={`flex flex-col items-center justify-center rounded-2xl p-2.5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] active:scale-95 transition-transform ${cheDoKiem === 'link' ? 'bg-purple-50 ring-2 ring-purple-600' : 'bg-white'}`}
              >
                <div className="w-9 h-9 bg-purple-100 rounded-2xl flex items-center justify-center mb-1 text-purple-600">
                  <Globe size={18} />
@@ -6838,7 +6863,9 @@ function SearchView({
              </button>
              
              <button 
+               type="button"
                onClick={() => {
+                 setCheDoKiem('mac_dinh');
                  setSearchInput("Số điện thoại lạ gọi tự xưng công an yêu cầu chuyển tiền vào tài khoản an toàn");
                  handleRunSearch("Số điện thoại lạ gọi tự xưng công an yêu cầu chuyển tiền vào tài khoản an toàn");
                }}
@@ -6850,6 +6877,140 @@ function SearchView({
                <span className="text-[#3b1d7d] font-bold text-[14px] text-center">{t("Cuộc gọi")}</span>
              </button>
           </div>
+
+          {cheDoKiem === 'qr' && (
+            <div className="mt-3 rounded-[22px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] p-4 flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <QrCode size={20} className="text-blue-700 shrink-0" />
+                  <h3 className="text-[17px] font-black text-[#2e1065]">{t("Kiểm tra Mã QR / VietQR")}</h3>
+                </div>
+                <button
+                  type="button"
+                  aria-label={t("Đóng")}
+                  onClick={() => { setCheDoKiem('mac_dinh'); setLoiNhap(null); }}
+                  className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-700"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+              <p className="text-[14px] text-slate-700 leading-snug">
+                {t("Tải ảnh chụp mã QR hoặc VietQR để kiểm tra ngân hàng, nội dung chuyển khoản và link ẩn.")}
+              </p>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="w-full min-h-[56px] rounded-2xl border-2 border-dashed border-blue-600 bg-blue-50/70 hover:bg-blue-100/70 px-4 py-3 flex items-center justify-center gap-2 text-blue-900 font-extrabold text-[16px]"
+              >
+                <ImageIcon size={22} />
+                <span>{searchImage ? t("Đổi ảnh mã QR khác") : t("Tải ảnh mã QR lên / Chụp ảnh")}</span>
+              </button>
+              {searchImage && (
+                <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-blue-50 border border-blue-300">
+                  <img src={searchImage} alt="QR Preview" className="w-16 h-16 object-cover rounded-xl border border-blue-400 shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[14px] font-extrabold text-blue-950">{t("Đã chọn ảnh mã QR")}</p>
+                    <p className="text-[14px] text-blue-800">{t("Bấm nút bên dưới để giải mã và kiểm tra")}</p>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label={t("Đóng")}
+                    onClick={() => setSearchImage(null)}
+                    className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-blue-800 shrink-0"
+                  >
+                    <X size={16} />
+                  </button>
+                </div>
+              )}
+              <input
+                type="text"
+                value={qrTextInput}
+                onChange={(e) => { setQrTextInput(e.target.value); setLoiNhap(null); }}
+                placeholder={t("Hoặc dán chuỗi mã QR / VietQR (nếu có)...")}
+                className="w-full min-h-[52px] rounded-2xl border-2 border-slate-300 focus:border-[#6d28d9] outline-none px-3.5 text-[15px] text-[#1e1b4b]"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && (searchImage || qrTextInput.trim())) {
+                    handleRunSearch(qrTextInput.trim(), searchImage);
+                  }
+                }}
+              />
+              {loiNhap && <p role="alert" className="text-[14px] font-bold text-rose-700">{loiNhap}</p>}
+              <button
+                type="button"
+                disabled={isAnalyzing}
+                onClick={() => {
+                  if (!searchImage && !qrTextInput.trim()) {
+                    setLoiNhap(t("Bác vui lòng tải ảnh mã QR lên hoặc dán nội dung QR trước khi kiểm tra."));
+                    return;
+                  }
+                  handleRunSearch(qrTextInput.trim(), searchImage);
+                }}
+                className="w-full min-h-[56px] rounded-2xl bg-[#6d28d9] hover:bg-[#5b21b6] text-white font-black text-[17px] px-4 py-3 shadow-sm disabled:opacity-50"
+              >
+                {isAnalyzing ? t("Đang kiểm tra...") : t("Kiểm tra mã QR ngay")}
+              </button>
+            </div>
+          )}
+
+          {cheDoKiem === 'link' && (
+            <div className="mt-3 rounded-[22px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] p-4 flex flex-col gap-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Globe size={20} className="text-purple-700 shrink-0" />
+                  <h3 className="text-[17px] font-black text-[#2e1065]">{t("Kiểm tra Link web")}</h3>
+                </div>
+                <button
+                  type="button"
+                  aria-label={t("Đóng")}
+                  onClick={() => { setCheDoKiem('mac_dinh'); setLoiNhap(null); }}
+                  className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-700"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+              <p className="text-[14px] text-slate-700 leading-snug">
+                {t("Dán đường link lạ nhận từ SMS, Zalo, Messenger để kiểm tra giả mạo thương hiệu, link rút gọn hoặc file APK.")}
+              </p>
+              <div className="flex gap-2">
+                <input
+                  ref={linkInputRef}
+                  type="url"
+                  inputMode="url"
+                  value={linkInput}
+                  onChange={(e) => { setLinkInput(e.target.value); setLoiNhap(null); }}
+                  placeholder={t("Dán link vào đây, ví dụ: vneid-capnhat.top")}
+                  className="flex-1 min-h-[52px] rounded-2xl border-2 border-purple-400 focus:border-[#6d28d9] outline-none px-3.5 text-[15px] text-[#1e1b4b]"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && linkInput.trim()) {
+                      handleRunSearch(linkInput.trim(), null);
+                    }
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() => { void danLinkTuBoNho(); }}
+                  className="min-h-[52px] px-3.5 rounded-2xl border-2 border-[#2e1065] bg-purple-50 text-[#2e1065] font-extrabold text-[14px] shrink-0"
+                >
+                  {t("Dán link")}
+                </button>
+              </div>
+              {loiNhap && <p role="alert" className="text-[14px] font-bold text-rose-700">{loiNhap}</p>}
+              <button
+                type="button"
+                disabled={isAnalyzing}
+                onClick={() => {
+                  if (!linkInput.trim()) {
+                    setLoiNhap(t("Bác vui lòng nhập hoặc dán đường link cần kiểm tra."));
+                    return;
+                  }
+                  handleRunSearch(linkInput.trim(), null);
+                }}
+                className="w-full min-h-[56px] rounded-2xl bg-[#6d28d9] hover:bg-[#5b21b6] text-white font-black text-[17px] px-4 py-3 shadow-sm disabled:opacity-50"
+              >
+                {isAnalyzing ? t("Đang kiểm tra...") : t("Kiểm tra link ngay")}
+              </button>
+            </div>
+          )}
       </div>
 
       {/* Desktop Grid Options */}
@@ -6887,7 +7048,7 @@ function SearchView({
             </div>
          </button>
 
-         <button type="button" onClick={() => handleRunSearch("Đường link nhận quà hoặc yêu cầu quét mã QR nạp tiền")} className="w-full text-left bg-white rounded-[1.5rem] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] flex flex-col gap-3 hover: hover:border-purple-300 transition-all cursor-pointer group text-left min-w-0">
+         <button type="button" onClick={() => { setLoiNhap(null); setCheDoKiem((c) => (c === 'link' ? 'qr' : 'link')); setTimeout(() => linkInputRef.current?.focus(), 80); }} className="w-full text-left bg-white rounded-[1.5rem] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] flex flex-col gap-3 hover: hover:border-purple-300 transition-all cursor-pointer group text-left min-w-0">
             <div className="w-14 h-14 bg-[#f3e8ff] rounded-2xl flex items-center justify-center shadow-inner relative overflow-hidden shrink-0">
                <Globe className="w-7 h-7 text-[#7e22ce] relative z-10" />
                <div className="absolute inset-0 bg-gradient-to-tr from-[#c084fc]/20 to-transparent"></div>
