@@ -94,6 +94,8 @@ import { TroLyNoi } from './components/TroLyNoi';
 import { TroLyPhanHoiTaiCho } from './components/TroLyPhanHoiTaiCho';
 import { QuaCauNoi } from './components/QuaCauNoi';
 import { phanTichVietQR, type KetQuaVietQR } from './lib/vietqr-inspector';
+import { khoangTuSo } from './lib/chia-khoa';
+import { tinhTinHieuNgay } from './lib/tin-hieu-ngay';
 import {
   docVongTron, vongTronRong, chonQuyTac, duocHienQuyTac, thuTuGoi, tinhHuongGoi, vaiChoTinhHuong, nguoiGoiDauTien,
 } from './lib/vong-tron-gia-dinh';
@@ -298,6 +300,8 @@ export interface KetQuaPhanTich {
   dienTap?: boolean;
   /** Máy tự bật màn cảnh báo (Phần 4) — một SỰ KIỆN trên máy, không phải nhãn rủi ro. */
   lyDoTuBat?: 'otp_trong_cuoc_goi' | 'cai_app_trong_cuoc_goi' | 'tien_ra_trong_cuoc_goi';
+  /** F3 Co-Pilot: nhắc khi bác mở app ngân hàng lúc đang gọi hoặc ngay sau tin nhắn đòi tiền. */
+  canhBaoCoPilot?: 'mo_ngan_hang_trong_cuoc_goi' | 'chuyen_tu_chat_sang_ngan_hang';
   /**
    * Màn trình diễn cho giám khảo (`?trinhDien=1`, 23/9/2026). Mọi chặn của diễn tập
    * áp dụng y nguyên — không ghi số liệu, không báo máy chủ, KHÔNG quay số thật — và
@@ -1146,6 +1150,7 @@ export default function App() {
         const LY_DO_TU_BAT = {
           'otp-trong-cuoc-goi': 'otp_trong_cuoc_goi',
           'cai-app-trong-cuoc-goi': 'cai_app_trong_cuoc_goi',
+          'mo-cai-dat-trong-cuoc-goi': 'cai_app_trong_cuoc_goi',
           // 23/9/2026: tin trừ tiền tới trong lúc gọi — xem DocThongBao.kiemTienRaTrongCuocGoi.
           'tien-ra-trong-cuoc-goi': 'tien_ra_trong_cuoc_goi',
         } as const;
@@ -1154,6 +1159,20 @@ export default function App() {
           setAnalyzeResult({
             canThiep: 'PAUSE_60S', tuBamDung: true, maLyDo: [], daKiem: [], chuaKiem: [],
             lyDoTuBat,
+          });
+          setView('warning');
+          return;
+        }
+        if (d.loiTat === 'mo-ngan-hang-trong-cuoc-goi' || d.loiTat === 'chuyen-tu-chat-sang-ngan-hang') {
+          setAnalyzeResult({
+            canThiep: 'PAUSE_60S',
+            tuBamDung: true,
+            maLyDo: [],
+            daKiem: [],
+            chuaKiem: [],
+            canhBaoCoPilot: d.loiTat === 'mo-ngan-hang-trong-cuoc-goi'
+              ? 'mo_ngan_hang_trong_cuoc_goi'
+              : 'chuyen_tu_chat_sang_ngan_hang',
           });
           setView('warning');
           return;
@@ -8107,7 +8126,76 @@ export function WarningView({
               <div data-vai-tro="cau-noi-voi-nguoi-goi" className="w-full rounded-[18px] bg-black/30 border-2 border-white/30 px-4 py-3 text-center">
                 <p className="text-[15px] font-bold text-white/85 leading-snug">{t('Đang nghe máy thì nói:')}</p>
                 <p className="text-[21px] font-black text-white leading-snug">“{t('Để tôi hỏi con rồi gọi lại.')}”</p>
+                {result?.hoKichBan === 'gia_danh_cong_an' && (
+                  <p className="mt-1.5 text-[15px] font-bold text-amber-200 leading-snug">
+                    “{t('Tôi đang ghi âm. Con tôi sẽ ra Công an phường xác minh. Đọc rõ số hiệu CAND.')}”
+                  </p>
+                )}
+                {result?.hoKichBan === 'gia_danh_ngan_hang' && (
+                  <p className="mt-1.5 text-[15px] font-bold text-amber-200 leading-snug">
+                    “{t('Tôi sẽ cúp máy và tự gọi số tổng đài in ở mặt sau thẻ ngân hàng.')}”
+                  </p>
+                )}
+                {result?.hoKichBan === 'chiem_quyen_thiet_bi' && (
+                  <p className="mt-1.5 text-[15px] font-bold text-amber-200 leading-snug">
+                    “{t('Tôi không cài ứng dụng ngoài và không chia sẻ màn hình. Để tôi hỏi con đã.')}”
+                  </p>
+                )}
+                {(result?.hoKichBan === 'gia_danh_nguoi_than' || result?.hoKichBan === 'tai_khoan_nguoi_than_bi_chiem' || result?.hoKichBan === 'bao_tin_nguoi_than_gap_nan') && (
+                  <p className="mt-1.5 text-[15px] font-bold text-amber-200 leading-snug">
+                    “{t('Đọc đúng mật hiệu gia đình hôm nay đi, rồi tôi mới tin.')}”
+                  </p>
+                )}
+                {(() => {
+                  const laGiaNguoiThan = result?.hoKichBan === 'gia_danh_nguoi_than'
+                    || result?.hoKichBan === 'tai_khoan_nguoi_than_bi_chiem'
+                    || result?.hoKichBan === 'bao_tin_nguoi_than_gap_nan';
+                  if (!laGiaNguoiThan) return null;
+                  let seed = '';
+                  try { seed = localStorage.getItem('khoan_da_family_seed') || ''; } catch { seed = ''; }
+                  if (!seed) return null;
+                  const totem = tinhTinHieuNgay(seed, Date.now(), lang);
+                  return (
+                    <p className="mt-2 rounded-xl bg-amber-300/20 border border-amber-200/50 px-3 py-1.5 text-[15px] font-extrabold text-amber-200">
+                      {t('Mật hiệu hôm nay:')} {totem.chuoiHienThi}
+                    </p>
+                  );
+                })()}
+                <button
+                  type="button"
+                  onClick={() => {
+                    try {
+                      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+                      if (AudioCtx) {
+                        const ctx = new AudioCtx();
+                        const o = ctx.createOscillator();
+                        const g = ctx.createGain();
+                        o.type = 'sine';
+                        o.frequency.setValueAtTime(880, ctx.currentTime);
+                        o.frequency.setValueAtTime(660, ctx.currentTime + 0.18);
+                        g.gain.setValueAtTime(0.25, ctx.currentTime);
+                        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+                        o.connect(g);
+                        g.connect(ctx.destination);
+                        o.start();
+                        o.stop(ctx.currentTime + 0.55);
+                      }
+                    } catch { /* ignore */ }
+                  }}
+                  className="mt-2 w-full min-h-[48px] rounded-[14px] bg-white/15 hover:bg-white/25 text-white border border-white/35 font-bold text-[15px] px-3 py-1.5"
+                >
+                  {t('Phát tiếng chuông cửa làm cớ cúp máy')}
+                </button>
               </div>
+              {result?.canhBaoCoPilot && (
+                <button
+                  type="button"
+                  onClick={() => setView('chia_khoa')}
+                  className="w-full min-h-[56px] rounded-[18px] bg-white text-[#2e1065] font-black text-[17px] px-3 leading-snug shadow-md"
+                >
+                  {t('Nhờ con xác nhận khoản sắp chuyển (Chìa khóa thứ hai)')}
+                </button>
+              )}
               {/*
                 Tiền vừa ra trong lúc gọi ⇒ một lối THẲNG vào các bước phục hồi. App không
                 biết khoản đó có phải do bị lừa không — bác nói, không phải app đoán (§4.2).
@@ -8454,6 +8542,22 @@ export function WarningView({
                   <li key={idx}>{cb}</li>
                 ))}
               </ul>
+            )}
+            {result.vietQr.loaiQR === 'vietqr' && (
+              <button
+                type="button"
+                onClick={() => {
+                  try {
+                    const tr = result.vietQr?.soTienVnd ? result.vietQr.soTienVnd / 1_000_000 : 10;
+                    const maKhoang = khoangTuSo(tr) || '10_20';
+                    sessionStorage.setItem('khoan_da_ck_prefill', maKhoang);
+                  } catch { /* ignore */ }
+                  setView('chia_khoa');
+                }}
+                className="mt-2.5 w-full min-h-[52px] rounded-[16px] bg-[#6d28d9] text-white font-black text-[15px] px-3 py-2 leading-snug"
+              >
+                {t('Nhờ con xác nhận khoản này (Chìa khóa thứ hai)')}
+              </button>
             )}
           </div>
         )}

@@ -128,6 +128,8 @@ public final class GiamSatUngDung {
         boolean dangGoi = CuocGoi.dangHoacVuaGoi(ctx, now);
 
         if ("ngan_hang".equals(loai) && dangGoi) {
+            // F1 + F3: kiem tra trang thai NFC cuc bo (tranh bi du quet CCCD qua NFC trong luc goi)
+            kiemTraNfc(ctx);
             CuocGoi.batManCanhBao(ctx, "mo-ngan-hang-trong-cuoc-goi",
                     R.string.tb_ngan_hang_cuoc_goi_tieu_de, R.string.tb_ngan_hang_cuoc_goi_noi_dung);
             return;

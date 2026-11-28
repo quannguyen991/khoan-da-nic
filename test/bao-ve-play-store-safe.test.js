@@ -97,6 +97,12 @@ test('4. Local DNS VPN: chỉ định tuyến 10.111.222.2/32, không 0.0.0.0/0,
   assert.match(bl, /viettelpost/, 'BoLocTenMien phải có từ khóa mạo danh giao hàng/ví điện tử');
 
   const appTsx = doc('src/App.tsx');
+  for (const slug of [
+    'mo-ngan-hang-trong-cuoc-goi', 'mo-cai-dat-trong-cuoc-goi', 'chuyen-tu-chat-sang-ngan-hang',
+  ]) {
+    assert.ok(appTsx.includes(slug), `src/App.tsx phải xử lý deep-link F3 ${slug}`);
+  }
+  assert.match(boChuThich(JAVA('GiamSatUngDung.java')), /kiemTraNfc\(ctx\)/, 'GiamSatUngDung.kiemTraNhip phải gọi kiểm tra NFC');
   for (const fn of [
     'trangThaiAppTinNhanMacDinh', 'quyenUsageStats', 'xinQuyenUsageStats',
     'kiemTraNfc', 'ocrAnhTaiMay', 'trangThaiVpnDns', 'batVpnDns', 'tatVpnDns',

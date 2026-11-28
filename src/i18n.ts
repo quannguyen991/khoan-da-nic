@@ -2650,6 +2650,14 @@ export const translations: Record<Lang, Record<string, string>> = {
     "Chia sẻ ẩn danh để mọi người cùng đề phòng.": "Share anonymously so others can stay alert.",
     "Xem thêm dấu hiệu": "See more signals",
     "Gọi người thân hoặc số khẩn cấp": "Call family or emergency numbers",
+    "Tôi đang ghi âm. Con tôi sẽ ra Công an phường xác minh. Đọc rõ số hiệu CAND.": "I am recording this. My family will verify this at the local police station. State your badge number.",
+    "Tôi sẽ cúp máy và tự gọi số tổng đài in ở mặt sau thẻ ngân hàng.": "I will hang up and call the number printed on the back of my bank card.",
+    "Tôi không cài ứng dụng ngoài và không chia sẻ màn hình. Để tôi hỏi con đã.": "I will not install outside apps or share my screen. Let me ask my family first.",
+    "Đọc đúng mật hiệu gia đình hôm nay đi, rồi tôi mới tin.": "Tell me today's family code word first before I believe you.",
+    "Mật hiệu hôm nay:": "Today's family code:",
+    "Phát tiếng chuông cửa làm cớ cúp máy": "Play doorbell chime as an excuse to hang up",
+    "Nhờ con xác nhận khoản sắp chuyển (Chìa khóa thứ hai)": "Ask family to verify this transfer (Second Key)",
+    "Nhờ con xác nhận khoản này (Chìa khóa thứ hai)": "Ask family to verify this payment (Second Key)",
   }
 };
 

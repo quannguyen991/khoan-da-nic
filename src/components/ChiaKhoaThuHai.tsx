@@ -89,8 +89,17 @@ export function ManChiaKhoa({ t, setView }: { t: (s: string) => string; setView:
   const daDangNhap = docPhien() !== null;
   const [caiDat, setCaiDat] = useState<CaiDatChiaKhoa | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
-  const [moForm, setMoForm] = useState(false);
-  const [khoang, setKhoang] = useState<MaKhoangTien>('10_20');
+  const [moForm, setMoForm] = useState(() => {
+    try { return Boolean(sessionStorage.getItem('khoan_da_ck_prefill')); } catch { return false; }
+  });
+  const [khoang, setKhoang] = useState<MaKhoangTien>(() => {
+    try {
+      const pre = sessionStorage.getItem('khoan_da_ck_prefill');
+      sessionStorage.removeItem('khoan_da_ck_prefill');
+      if (pre && pre in NHAN_KHOANG) return pre as MaKhoangTien;
+    } catch { /* ignore */ }
+    return '10_20';
+  });
   const [viec, setViec] = useState<'chuyen_khoan' | 'rut_tien'>('chuyen_khoan');
   const [aiBao, setAiBao] = useState<'nguoi_la' | 'nguoi_quen' | 'khong_ro'>('nguoi_la');
   const [dangCho, setDangCho] = useState<{ yeuCauId: string; hetHan: number } | null>(null);
