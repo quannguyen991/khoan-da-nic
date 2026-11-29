@@ -32,6 +32,16 @@ type Luot = { vai: 'bac' | 'chau'; noiDung: string };
 
 const KHOA_DA_BAO_GIONG = 'khoan_da_da_bao_giong_ra_ngoai';
 
+/** Mã lỗi Web Speech API → câu nói đúng chuyện gì hỏng. Xem chú thích ở `onerror`. */
+export function cauLoiNghe(ma: string | null, t: (k: string) => string): string {
+  if (ma === 'not-allowed') return t('Cháu không nghe được. Máy chưa cho Khoan Đã dùng micro.');
+  if (ma === 'audio-capture') {
+    return t('Micro đang bận, có thể ứng dụng khác đang dùng. Bác tắt ứng dụng đó rồi bấm lại nhé.');
+  }
+  // network · service-not-allowed · language-not-supported · lỗi lạ: KHÔNG phải chuyện quyền.
+  return t('Máy chưa chuyển được lời nói thành chữ. Bác gõ chữ hoặc gửi ảnh giúp cháu nhé.');
+}
+
 /** Ba trạng thái của cái vòng tròn to ở giữa. Không có trạng thái thứ tư. */
 type TrangThai = 'cho' | 'nghe' | 'nghi';
 
@@ -59,6 +69,8 @@ export function TroLyNoi({
   const [canKiem, setCanKiem] = useState<string | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
   const [micHong, setMicHong] = useState(false);
+  /** Mã lỗi của bộ nhận giọng — để nói ĐÚNG chuyện gì hỏng, không gộp hết vào "micro". */
+  const [maLoiNghe, setMaLoiNghe] = useState<string | null>(null);
   const [nheDuocGiongNoi, setNheDuocGiongNoi] = useState(true);
   const [dangGo, setDangGo] = useState('');
   /**
@@ -171,6 +183,15 @@ export function TroLyNoi({
       nhan.onerror = (e: any) => {
         if (e?.error === 'no-speech' || e?.error === 'aborted') { setTrangThai('cho'); return; }
         // Máy chặn micro: KHÔNG được để cái vòng tròn nhấp nháy như đang nghe.
+        /*
+         * ⚠️ KHÔNG PHẢI LỖI NÀO CŨNG LÀ "CHƯA CHO MICRO" — 29/11/2026.
+         * Người dùng báo: "đã cho phép micro rồi xong báo không nghe micro". Chrome
+         * Android gửi giọng lên máy chủ Google để ra chữ, nên mất mạng ra `network`;
+         * micro bị app khác giữ ra `audio-capture`. Bản cũ nói "Máy chưa cho Khoan Đã
+         * dùng micro" cho mọi mã — bác bấm cho phép lại cũng không hết, vì đó không
+         * phải chuyện quyền.
+         */
+        setMaLoiNghe(typeof e?.error === 'string' ? e.error : null);
         setMicHong(true);
         setTrangThai('cho');
       };
@@ -187,7 +208,7 @@ export function TroLyNoi({
 
   const luotCuoi = lichSu[lichSu.length - 1];
   const cauHienTai = loi
-    || (micHong ? t('Cháu không nghe được. Máy chưa cho Khoan Đã dùng micro.') : null)
+    || (micHong ? cauLoiNghe(maLoiNghe, t) : null)
     || (trangThai === 'nghe' ? t('Cháu đang nghe bác nói…') : null)
     || (trangThai === 'nghi' ? t('Cháu đang nghĩ…') : null)
     || (luotCuoi?.vai === 'chau' ? luotCuoi.noiDung : t('Bác bấm nút tròn rồi kể cháu nghe.'));

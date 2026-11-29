@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { MessageSquare, Landmark, ShieldCheck, Phone, PhoneOff } from 'lucide-react';
+import { MessageSquare, Landmark, ShieldCheck, Phone, PhoneOff, Wifi, AlertTriangle } from 'lucide-react';
 import { WarningView, type KetQuaPhanTich, type NguoiThan, type ViewState } from '../App';
 import { HoiNhanhView } from './HoiNhanh';
 import { TheCanhBaoCon, CAU_LOAI_SU_KIEN } from './TheCanhBaoCon';
@@ -38,20 +38,37 @@ const NHAN_KICH_BAN: Record<MaKichBan, string> = {
   otp: '① Cuộc gọi + mã OTP',
   xung_con: '② Người gọi xưng là con',
   tien_ra: '③ Tiền vừa ra trong lúc gọi',
+  nfc_ngan_hang: '④ Ngân hàng + NFC đang bật',
+  dieu_khien_tu_xa: '⑤ AnyDesk / Bật Trợ năng',
+  thu_hoi_tin: '⑥ Thu hồi tin lúc đang gọi',
+  con_nhac_khan: '⑦ Con nhắn khẩn cho bố mẹ',
 };
 const MO_TA_KICH_BAN: Record<MaKichBan, string> = {
   otp: 'Bác Lan đang nghe một người xưng công an. Mã OTP vừa tới.',
-  xung_con: 'Một số lạ gọi, xưng là con. Bác Lan mở Khoan Đã.',
+  xung_con: 'Một số lạ gọi, xưng là con. Dải "Kiểm tra máy của con" hiện ngay trên cuộc gọi.',
   tien_ra: 'Đang trong cuộc gọi thì tiền vừa ra khỏi tài khoản.',
+  nfc_ngan_hang: 'Đang gọi điện thì bác mở app ngân hàng trong khi NFC đang bật (nguy cơ bị dụ quét CCCD).',
+  dieu_khien_tu_xa: 'Kẻ xấu dụ mở ứng dụng điều khiển từ xa / vừa bật quyền Trợ năng giữa cuộc gọi.',
+  thu_hoi_tin: 'Người bên kia vừa thu hồi một tin nhắn chứa số tài khoản hoặc mã giữa cuộc gọi.',
+  con_nhac_khan: 'Từ máy con, Minh bấm nhắc khẩn sang máy bố mẹ: Khoan chuyển tiền, gọi lại ngay.',
 };
 const XUNG_LA: Record<MaKichBan, string> = {
   otp: 'Xưng là: công an quận',
   xung_con: 'Xưng là: con trai, số mới',
   tien_ra: 'Xưng là: nhân viên ngân hàng',
+  nfc_ngan_hang: 'Xưng là: cán bộ cập nhật CCCD NFC',
+  dieu_khien_tu_xa: 'Xưng là: hỗ trợ cài dịch vụ công',
+  thu_hoi_tin: 'Xưng là: giao hàng thu phí',
+  con_nhac_khan: 'Cuộc gọi đáng ngờ đang diễn ra',
 };
-const LY_DO_TU_BAT: Record<Exclude<MaKichBan, 'xung_con'>, NonNullable<KetQuaPhanTich['lyDoTuBat']>> = {
+const LY_DO_TU_BAT: Partial<Record<MaKichBan, NonNullable<KetQuaPhanTich['lyDoTuBat']>>> = {
   otp: 'otp_trong_cuoc_goi',
   tien_ra: 'tien_ra_trong_cuoc_goi',
+};
+const CO_PILOT_MO_PHONG: Partial<Record<MaKichBan, NonNullable<KetQuaPhanTich['canhBaoCoPilot']>>> = {
+  nfc_ngan_hang: 'mo_ngan_hang_nfc_trong_cuoc_goi',
+  dieu_khien_tu_xa: 'bat_tro_nang_trong_cuoc_goi',
+  thu_hoi_tin: 'thu_hoi_trong_cuoc_goi',
 };
 
 const dungT = (lang: Lang) => (k: string) => dich(k as never, lang);
@@ -79,13 +96,13 @@ export function ManTrinhDien() {
   const doiNgonNgu = () => { setDangChon(null); setLang((l) => (l === 'vi' ? 'en' : 'vi')); };
   const src = (vai: VaiMay) => `/?trinhDien=${vai}&kenh=${kenh}&lang=${lang}`;
 
-  const nut = 'min-h-[52px] px-4 rounded-[16px] font-bold text-[16px] leading-snug border-2';
+  const nut = 'min-h-[48px] px-3.5 py-2 rounded-[16px] font-bold text-[15px] leading-snug border-2';
   return (
     <div className="min-h-screen w-full bg-gradient-to-b from-[#f5f3ff] to-[#eef2ff] flex flex-col">
       <div role="note" data-mo-phong="luon-hien" className="sticky top-0 z-10 bg-amber-300 text-amber-950 border-b-2 border-amber-800 px-4 py-2 text-[15px] font-black text-center leading-snug">
         {t('MÔ PHỎNG — hai màn hình là màn thật của app; cuộc gọi, tin nhắn và đường truyền giữa hai máy là giả lập.')}
       </div>
-      <header className="flex flex-wrap items-center gap-3 px-6 pt-3 pb-2">
+      <header className="flex flex-wrap items-center gap-2.5 px-6 pt-3 pb-2">
         <h1 className="text-[22px] font-black text-[#2e1065] mr-auto leading-snug">{t('Khoan Đã — Trình diễn')}</h1>
         {MA_KICH_BAN.map((ma) => (
           <button key={ma} type="button" aria-pressed={dangChon === ma} onClick={() => chon(ma)}
@@ -95,6 +112,7 @@ export function ManTrinhDien() {
         ))}
         <button type="button" onClick={lamLai} className={`${nut} bg-white text-slate-800 border-slate-400`}>{t('Làm lại')}</button>
         <button type="button" onClick={doiNgonNgu} className={`${nut} bg-white text-slate-800 border-slate-400`}>{t('Xem bằng tiếng Anh')}</button>
+        <a href="/" className={`${nut} bg-slate-900 text-white border-slate-900 inline-flex items-center`}>{t('Về app chính')}</a>
       </header>
       {!coKenh() && (
         <p role="alert" className="px-6 text-[16px] font-bold text-rose-800">{t('Trình duyệt này không chạy được màn trình diễn. Dùng Chrome hoặc Edge bản mới.')}</p>
@@ -189,32 +207,55 @@ function ManCho({ t, cau }: { t: T; cau: string }) {
 function ManCuocGoiLa({ t, kichBan, onTiep }: { t: T; kichBan: MaKichBan; onTiep: () => void }) {
   const [giay, setGiay] = useState(372);
   const [hienTin, setHienTin] = useState(false);
+  const [boQuaDai, setBoQuaDai] = useState(false);
   const tiep = useRef(onTiep);
   tiep.current = onTiep;
   useEffect(() => {
     const a = window.setInterval(() => setGiay((g) => g + 1), 1000);
     const b = window.setTimeout(() => setHienTin(true), 700);
-    const c = window.setTimeout(() => tiep.current(), 2800);
+    const c = window.setTimeout(() => tiep.current(), 3200);
     return () => { window.clearInterval(a); window.clearTimeout(b); window.clearTimeout(c); };
   }, []);
   return (
-    <div className="absolute inset-0 bg-gradient-to-b from-[#1f2937] to-[#0b1020] text-white flex flex-col items-center px-5 pt-24 pb-10">
+    <div className="absolute inset-0 bg-gradient-to-b from-[#1f2937] to-[#0b1020] text-white flex flex-col items-center px-5 pt-28 pb-10">
+      {kichBan === 'xung_con' && !boQuaDai && (
+        <div role="status" className="w-full mb-4 rounded-[20px] bg-[#311068] border-2 border-amber-300 p-3.5 shadow-xl text-left">
+          <p className="text-[16px] font-black text-white leading-snug">
+            {t('Đầu số tổng đài lạ')} · {t('Có người gọi xưng là con cháu?')}
+          </p>
+          <div className="mt-2.5 flex gap-2">
+            <button type="button" onClick={() => tiep.current()} className="flex-1 min-h-[48px] rounded-xl bg-amber-300 text-amber-950 font-black text-[15px] px-3">
+              {t('Kiểm tra máy của con')}
+            </button>
+            <button type="button" onClick={() => setBoQuaDai(true)} className="min-h-[48px] rounded-xl bg-white/15 border border-white/40 text-white font-bold text-[15px] px-3">
+              {t('Tôi ổn')}
+            </button>
+          </div>
+        </div>
+      )}
       <p className="text-[15px] text-white/80 tabular-nums">{t('Cuộc gọi')} · {mmss(giay)}</p>
       <p className="text-[30px] font-black mt-2">{t('Số lạ')}</p>
-      <p className="text-[17px] text-white/90 mt-1">{t(XUNG_LA[kichBan])}</p>
+      <p className="text-[17px] text-white/90 mt-1 text-center">{t(XUNG_LA[kichBan])}</p>
       {kichBan === 'xung_con' && (
-        <p className="mt-8 rounded-[20px] bg-white/10 border border-white/25 p-4 text-[18px] leading-snug text-center">
+        <p className="mt-6 rounded-[20px] bg-white/10 border border-white/25 p-4 text-[18px] leading-snug text-center">
           {t('“Mẹ ơi, con đây. Con đổi số, đang cần tiền gấp…”')}
         </p>
       )}
       {hienTin && kichBan !== 'xung_con' && (
         <div role="status" className="absolute top-3 inset-x-3 rounded-[20px] bg-white text-slate-900 p-3 shadow-xl">
           <p className="text-[14px] font-bold text-slate-700 flex items-center gap-1.5">
-            {kichBan === 'otp' ? <MessageSquare size={16} aria-hidden="true" /> : <Landmark size={16} aria-hidden="true" />}
-            {t(kichBan === 'otp' ? 'Tin nhắn' : 'Ngân hàng')} · {t('bây giờ')}
+            {kichBan === 'otp' ? <MessageSquare size={16} aria-hidden="true" />
+              : kichBan === 'nfc_ngan_hang' ? <Wifi size={16} aria-hidden="true" />
+                : kichBan === 'dieu_khien_tu_xa' || kichBan === 'thu_hoi_tin' ? <AlertTriangle size={16} aria-hidden="true" />
+                  : <Landmark size={16} aria-hidden="true" />}
+            {t(kichBan === 'otp' || kichBan === 'thu_hoi_tin' ? 'Tin nhắn' : kichBan === 'dieu_khien_tu_xa' ? 'Hệ thống' : 'Ngân hàng')} · {t('bây giờ')}
           </p>
           <p className="text-[16px] font-semibold leading-snug mt-1">
-            {t(kichBan === 'otp' ? 'Mã OTP của bạn là 123456. Không chia sẻ mã này.' : 'TK …1234: -20.000.000 VND lúc 10:02.')}
+            {t(kichBan === 'otp' ? 'Mã OTP của bạn là 123456. Không chia sẻ mã này.'
+              : kichBan === 'nfc_ngan_hang' ? 'NFC đang bật khi vừa mở ứng dụng ngân hàng.'
+                : kichBan === 'dieu_khien_tu_xa' ? 'AnyDesk / Quyền Trợ năng vừa bật trong lúc gọi.'
+                  : kichBan === 'thu_hoi_tin' ? 'Tin nhắn nhắc STK vừa bị người gửi thu hồi.'
+                    : 'TK …1234: -20.000.000 VND lúc 10:02.')}
           </p>
         </div>
       )}
@@ -234,15 +275,45 @@ function MayCuaBac({ t, lang, kenh }: { t: T; lang: Lang; kenh: string }) {
   const [phien, setPhien] = useState(0);
   const [goiDen, setGoiDen] = useState<TrangThaiGoi | null>(null);
   const [goiDi, setGoiDi] = useState<TrangThaiGoi | null>(null);
-  const hoiRef = useRef<{ hoiId: string; hetHan: number; traLoi: { ten: string; traLoi: TraLoiHoi; luc: number }[] } | null>(null);
+  const [conNhacKhan, setConNhacKhan] = useState<{ tenCon: string; luc: number } | null>(null);
+  const hoiRef = useRef<{
+    hoiId: string;
+    hetHan: number;
+    traLoi: { ten: string; traLoi: TraLoiHoi; luc: number }[];
+    mayConHoatDong: { ten: string; luc: number }[];
+  } | null>(null);
 
-  const datLai = () => { hoiRef.current = null; setGoiDen(null); setGoiDi(null); setKetQua(null); setPhien((p) => p + 1); };
+  const datLai = () => {
+    hoiRef.current = null;
+    setGoiDen(null);
+    setGoiDi(null);
+    setKetQua(null);
+    setConNhacKhan(null);
+    setPhien((p) => p + 1);
+  };
   const gui = useKenh(kenh, (tin) => {
     switch (tin.loai) {
-      case 'kich_ban': datLai(); setKichBan(tin.ma); setMan('cuoc_goi'); break;
-      case 'lam_lai': datLai(); setKichBan(null); setMan('cho'); break;
+      case 'kich_ban':
+        datLai();
+        setKichBan(tin.ma);
+        setMan(tin.ma === 'con_nhac_khan' ? 'cho' : 'cuoc_goi');
+        break;
+      case 'lam_lai':
+        datLai();
+        setKichBan(null);
+        setMan('cho');
+        break;
+      case 'may_con_hoat_dong':
+        if (hoiRef.current?.hoiId === tin.hoiId
+            && !hoiRef.current.mayConHoatDong.some((x) => x.ten === tin.ten)) {
+          hoiRef.current.mayConHoatDong.push({ ten: tin.ten, luc: tin.luc });
+        }
+        break;
       case 'tra_loi':
         if (hoiRef.current?.hoiId === tin.hoiId) hoiRef.current.traLoi.push({ ten: 'Minh', traLoi: tin.traLoi, luc: tin.luc });
+        break;
+      case 'nhac_bo_me':
+        setConNhacKhan({ tenCon: tin.tenCon, luc: tin.luc });
         break;
       case 'goi': if (tin.tu === 'con') setGoiDen('do_chuong'); break;
       case 'nghe': if (tin.tu === 'con') setGoiDi((g) => (g ? 'dang_noi' : g)); break;
@@ -258,17 +329,23 @@ function MayCuaBac({ t, lang, kenh }: { t: T; lang: Lang; kenh: string }) {
     if (!kichBan) return;
     if (kichBan === 'xung_con') { setMan('hoi_nhanh'); return; }
     const lyDoTuBat = LY_DO_TU_BAT[kichBan];
-    setKetQua({ canThiep: 'PAUSE_60S', tuBamDung: true, maLyDo: [], daKiem: [], chuaKiem: [], lyDoTuBat, moPhong: true });
+    const canhBaoCoPilot = CO_PILOT_MO_PHONG[kichBan];
+    setKetQua({ canThiep: 'PAUSE_60S', tuBamDung: true, maLyDo: [], daKiem: [], chuaKiem: [], lyDoTuBat, canhBaoCoPilot, moPhong: true });
     setMan('canh_bao');
-    // Như máy thật khi bác ĐÃ bật "báo cho con" — trong trình diễn coi như đã bật.
-    gui({ loai: 'bao_dong', loaiSuKien: lyDoTuBat, luc: Date.now() });
+    if (lyDoTuBat) {
+      gui({ loai: 'bao_dong', loaiSuKien: lyDoTuBat, luc: Date.now() });
+    } else if (kichBan === 'dieu_khien_tu_xa') {
+      gui({ loai: 'bao_dong', loaiSuKien: 'cai_app_trong_cuoc_goi', luc: Date.now() });
+    } else if (kichBan === 'nfc_ngan_hang' || kichBan === 'thu_hoi_tin') {
+      gui({ loai: 'bao_dong', loaiSuKien: 'ket_qua_nghi_ngo', luc: Date.now() });
+    }
   };
 
   const apiHoiCon: ApiHoiCon = {
     hoi: async () => {
       const hoiId = `trinh-dien-${Date.now()}`;
       const hetHan = Date.now() + 5 * 60 * 1000;
-      hoiRef.current = { hoiId, hetHan, traLoi: [] };
+      hoiRef.current = { hoiId, hetHan, traLoi: [], mayConHoatDong: [] };
       gui({ loai: 'hoi_con', hoiId, hetHan });
       return { hoiId, hetHan, guiToi: [{ ten: 'Minh', trangThai: 'DA_DAY_DI' }] };
     },
@@ -276,7 +353,7 @@ function MayCuaBac({ t, lang, kenh }: { t: T; lang: Lang; kenh: string }) {
       const h = hoiRef.current;
       return {
         hoiId: id, tenBoMe: t('Bác Lan'), hetHan: h?.hetHan ?? 0, conHan: Date.now() <= (h?.hetHan ?? 0),
-        traLoi: [...(h?.traLoi ?? [])], guiToi: [{ ten: 'Minh', trangThai: 'DA_DAY_DI' }],
+        traLoi: [...(h?.traLoi ?? [])], mayConHoatDong: [...(h?.mayConHoatDong ?? [])], guiToi: [{ ten: 'Minh', trangThai: 'DA_DAY_DI' }],
       };
     },
     goi: () => goiMinh(),
@@ -286,19 +363,38 @@ function MayCuaBac({ t, lang, kenh }: { t: T; lang: Lang; kenh: string }) {
     gui({ loai: 'hanh_dong', ma, luc: Date.now() });
     if (ma === 'bam_goi_nguoi_than') goiMinh();
   };
-  const setView = (v: ViewState) => { if (v === 'home') { setMan('cho'); setKichBan(null); } };
+  const setView = (v: ViewState) => {
+    if (v === 'home') { setMan('cho'); setKichBan(null); }
+    else if (v === 'hoi_nhanh') { setMan('hoi_nhanh'); }
+  };
 
   return (
     <div className="relative h-[100dvh] w-full overflow-hidden bg-[#f8f4ff]">
+      {conNhacKhan && (
+        <div role="alertdialog" aria-live="assertive" className="absolute top-0 inset-x-0 z-[150] bg-[#7f1d1d] text-white p-3.5 border-b-2 border-amber-300 shadow-xl">
+          <p className="text-[16px] font-black text-amber-200 leading-snug">{t('Lời nhắc khẩn từ')} {conNhacKhan.tenCon}</p>
+          <p className="text-[15px] font-bold mt-0.5 leading-snug">{t('Khoan chuyển tiền, gọi lại cho con ngay!')}</p>
+          <div className="mt-2.5 flex gap-2">
+            <button type="button" onClick={() => { setConNhacKhan(null); goiMinh(); }} className="flex-1 min-h-[48px] rounded-xl bg-amber-300 text-amber-950 font-black text-[15px] px-3">
+              {t('Gọi lại cho con')}
+            </button>
+            <button type="button" onClick={() => setConNhacKhan(null)} className="min-h-[48px] rounded-xl bg-white/15 border border-white/40 text-white font-bold text-[15px] px-3">
+              {t('Tôi ổn')}
+            </button>
+          </div>
+        </div>
+      )}
       {man === 'cho' && <ManCho t={t} cau="Bác Lan đang ở nhà" />}
       {man === 'cuoc_goi' && kichBan && <ManCuocGoiLa key={phien} t={t} kichBan={kichBan} onTiep={vaoKhoanDa} />}
       {man === 'canh_bao' && ketQua && (
         <WarningView key={phien} setView={setView} t={t} lang={lang} result={ketQua} familyMembers={GIA_DINH_BAC}
-          noiChayAi={null} mayCoUngDungLa={null} onBaoDaChuyen={() => undefined} onHanhDongMoPhong={khiHanhDong} />
+          noiChayAi={null} mayCoUngDungLa={null} onBaoDaChuyen={() => undefined}
+          onHoiConNhanh={() => setMan('hoi_nhanh')} onHanhDongMoPhong={khiHanhDong} />
       )}
       {man === 'hoi_nhanh' && (
         <div className="absolute inset-0 overflow-y-auto">
-          <HoiNhanhView key={phien} setView={setView} t={t} lang={lang} familyMembers={GIA_DINH_BAC} hoiConApi={apiHoiCon}
+          <HoiNhanhView key={phien} setView={setView} t={t} lang={lang} familyMembers={GIA_DINH_BAC}
+            tuDongHoiCon={kichBan === 'xung_con' || ketQua?.canhBaoCoPilot !== undefined} hoiConApi={apiHoiCon}
             onTriggerEmergency={() => {
               setKetQua({ canThiep: 'PAUSE_60S', tuBamDung: true, maLyDo: [], daKiem: [], chuaKiem: [], moPhong: true });
               setMan('canh_bao');
@@ -341,23 +437,28 @@ function ThongBaoGia({ t, tieuDe, noiDung, onMo }: { t: T; tieuDe: string; noiDu
 }
 
 function MayCuaCon({ t, lang, kenh }: { t: T; lang: Lang; kenh: string }) {
-  const [man, setMan] = useState<'cho' | 'thong_bao' | 'the' | 'hoi'>('cho');
+  const [man, setMan] = useState<'cho' | 'thong_bao' | 'the' | 'hoi' | 'nhac_khan'>('cho');
   const [loaiSuKien, setLoaiSuKien] = useState<string | undefined>(undefined);
   const [hanhDong, setHanhDong] = useState<{ ma: string; luc: number }[]>([]);
   const [thongBao, setThongBao] = useState<{ tieuDe: string; noiDung: string; toi: 'the' | 'hoi' } | null>(null);
   const [goiDen, setGoiDen] = useState<TrangThaiGoi | null>(null);
   const [goiDi, setGoiDi] = useState<TrangThaiGoi | null>(null);
+  const [daGuiNhac, setDaGuiNhac] = useState(false);
   const [phien, setPhien] = useState(0);
   const hoiChoRef = useRef<{ hoiId: string; tenBoMe: string; hetHan: number }[]>([]);
   const tenBac = t('Bác Lan');
 
   const datLai = () => {
     hoiChoRef.current = []; setLoaiSuKien(undefined); setHanhDong([]); setThongBao(null);
-    setGoiDen(null); setGoiDi(null); setPhien((p) => p + 1); setMan('cho');
+    setGoiDen(null); setGoiDi(null); setDaGuiNhac(false); setPhien((p) => p + 1); setMan('cho');
   };
   const gui = useKenh(kenh, (tin) => {
     switch (tin.loai) {
-      case 'kich_ban': case 'lam_lai': datLai(); break;
+      case 'kich_ban':
+        datLai();
+        if (tin.ma === 'con_nhac_khan') setMan('nhac_khan');
+        break;
+      case 'lam_lai': datLai(); break;
       case 'bao_dong':
         setLoaiSuKien(tin.loaiSuKien);
         setHanhDong([]);
@@ -371,6 +472,7 @@ function MayCuaCon({ t, lang, kenh }: { t: T; lang: Lang; kenh: string }) {
       case 'hanh_dong': setHanhDong((ds) => [...ds, { ma: tin.ma, luc: tin.luc }]); break;
       case 'hoi_con':
         hoiChoRef.current = [{ hoiId: tin.hoiId, tenBoMe: tenBac, hetHan: tin.hetHan }];
+        gui({ loai: 'may_con_hoat_dong', hoiId: tin.hoiId, ten: 'Minh', luc: Date.now() });
         setThongBao({ tieuDe: thay(t('{ten} hỏi: có phải anh/chị đang gọi không?'), tenBac), noiDung: t('Mở để trả lời.'), toi: 'hoi' });
         setMan('thong_bao');
         break;
@@ -383,6 +485,10 @@ function MayCuaCon({ t, lang, kenh }: { t: T; lang: Lang; kenh: string }) {
 
   const goiBac = () => { setGoiDi('dang_goi'); gui({ loai: 'goi', tu: 'con' }); };
   const cup = () => { setGoiDen(null); setGoiDi(null); gui({ loai: 'cup', tu: 'con' }); };
+  const guiNhacKhanSangBac = () => {
+    setDaGuiNhac(true);
+    gui({ loai: 'nhac_bo_me', tenCon: 'Minh', luc: Date.now() });
+  };
   const apiTraLoi: ApiTraLoiHoiCon = {
     dangCho: async () => ({ hoi: hoiChoRef.current }),
     traLoi: async (id: string, traLoi: TraLoiHoi) => {
@@ -396,6 +502,29 @@ function MayCuaCon({ t, lang, kenh }: { t: T; lang: Lang; kenh: string }) {
   return (
     <div className="relative h-[100dvh] w-full overflow-hidden bg-slate-50">
       {(man === 'cho' || man === 'thong_bao') && <ManCho t={t} cau="Minh đang ở công ty" />}
+      {man === 'nhac_khan' && (
+        <VoCon t={t}>
+          <div className="rounded-[22px] bg-white border-2 border-[#2e1065] p-4 shadow-md flex flex-col gap-3">
+            <p className="text-[18px] font-black text-[#2e1065]">{t('Máy của bố mẹ')}</p>
+            <p className="text-[15px] text-slate-700 leading-snug">
+              {t('Khi con cháu thấy dấu hiệu đáng ngờ, con có thể bấm nút nhắc bác khoan chuyển tiền.')}
+            </p>
+            <button
+              type="button"
+              onClick={guiNhacKhanSangBac}
+              className="min-h-[56px] w-full rounded-2xl bg-[#311068] text-white font-black text-[16px] px-4 flex items-center justify-center gap-2"
+            >
+              <AlertTriangle size={18} className="text-amber-300 shrink-0" aria-hidden="true" />
+              {t('Nhắc bố mẹ khoan chuyển tiền')}
+            </button>
+            {daGuiNhac && (
+              <p role="status" className="text-[14px] font-bold text-emerald-800 leading-snug">
+                {t('Đã gửi lời nhắc khoan chuyển tiền sang máy bố mẹ.')}
+              </p>
+            )}
+          </div>
+        </VoCon>
+      )}
       {man === 'thong_bao' && thongBao && (
         <ThongBaoGia key={phien} t={t} tieuDe={thongBao.tieuDe} noiDung={thongBao.noiDung} onMo={() => setMan(thongBao.toi)} />
       )}

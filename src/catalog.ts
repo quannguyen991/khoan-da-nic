@@ -1573,6 +1573,15 @@ export const TRUNG_TAM_BAO_VE: Record<string, Cap> = {
   OPEN_THU_KY: c('Mở Thư ký nghe máy hộ', 'Open Call Screening Assistant'),
   PLAY_DETERRENCE: c('Phát loa cảnh báo cho đầu dây bên kia', 'Play warning message on speaker'),
   DETERRENCE_LINE: c('Thông báo từ Khoan Đã: Cuộc gọi này đang được ghi nhận dấu hiệu bất thường. Chủ máy không chuyển tiền hay đọc mã qua điện thoại và sẽ kiểm tra lại với gia đình qua số chính thức.', 'Notice from Khoan Đã: Unusual signs were noted on this call. The phone owner does not transfer money or share codes by phone and will verify with family via official numbers.'),
+  WEB_LAB_TITLE: c('Thử nghiệm trực tiếp trên Web (dành cho BGK)', 'Live Web Interactive Lab (for Judges)'),
+  WEB_LAB_HELP: c('Trải nghiệm đầy đủ màn Trình diễn 2 máy và các cảnh báo nhúng hệ thống ngay trên trình duyệt mà không cần cài APK.', 'Try the 2-phone live simulator and embedded protection warnings right in your browser without installing the APK.'),
+  WEB_LAB_OPEN_2_PHONE: c('Mở Trình diễn 2 máy trực tiếp (Bố mẹ ↔ Con)', 'Open 2-Phone Live Simulator (Parent ↔ Family)'),
+  OPEN_WEB_LAB: c('Mở Phòng thử nghiệm BGK 5 Tab (QR, SSE thật, Extension)', 'Open 5-Tab Live Judge Lab (QR, Live SSE, Extension)'),
+  WEB_LAB_COPILOT_NFC: c('Thử cảnh báo: Ngân hàng + NFC đang bật', 'Try warning: Bank app + NFC on during call'),
+  WEB_LAB_COPILOT_REMOTE: c('Thử cảnh báo: AnyDesk / Bật Trợ năng lúc gọi', 'Try warning: Remote control / Accessibility on call'),
+  WEB_LAB_COPILOT_RECALL: c('Thử cảnh báo: Thu hồi tin nhắn lúc gọi', 'Try warning: Flagged message recalled on call'),
+  WEB_LAB_ANALYZE_DOMAIN: c('Chạy thật: Bắt link ghép mạo danh + .apk (Tầng 0 & AI)', 'Run live: Catch compound domain + .apk (Layer 0 & AI)'),
+  WEB_LAB_ANALYZE_QR: c('Chạy thật: Giải mã VietQR mạo danh & đối chiếu SHA-256', 'Run live: Decode trap VietQR & check SHA-256 hash'),
 };
 
 export const VIETQR_UI: Record<string, Cap> = {

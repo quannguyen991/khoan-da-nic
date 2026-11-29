@@ -12,12 +12,14 @@ type TrangThai = { hoTro: boolean; dangBat: boolean; latMay: boolean; lacMay: bo
 const macDinh: TrangThai = { hoTro: false, dangBat: false, latMay: false, lacMay: false, dangLangNghe: false };
 
 export function TrungTamBaoVe({
-  setView, lang, onTriggerEmergency, initialSafeExit = false,
+  setView, lang, onTriggerEmergency, initialSafeExit = false, onMoCoPilotDemo, onKiemThuMau,
 }: {
   setView: (view: ViewState) => void;
   lang: Lang;
   onTriggerEmergency: () => void;
   initialSafeExit?: boolean;
+  onMoCoPilotDemo?: (cheDo: 'mo_ngan_hang_nfc_trong_cuoc_goi' | 'mo_dieu_khien_tu_xa_trong_cuoc_goi' | 'bat_tro_nang_trong_cuoc_goi' | 'thu_hoi_trong_cuoc_goi') => void;
+  onKiemThuMau?: (vanBan: string) => void;
 }) {
   const [trangThai, setTrangThai] = useState<TrangThai>(macDinh);
   const [loi, setLoi] = useState('');
@@ -123,6 +125,50 @@ export function TrungTamBaoVe({
             <h2 className="flex items-center gap-2 text-[19px] font-black"><Settings2 size={22} aria-hidden="true" />{chu('PERMISSION_TITLE')}</h2>
             <p className="mt-1 text-[15px] leading-relaxed text-slate-700">{chu('PERMISSION_HELP')}</p>
             <button type="button" onClick={() => setView('notifications')} className={`${nut} mt-3 flex items-center justify-center gap-2`}><Settings2 size={20} aria-hidden="true" />{chu('OPEN_PERMISSIONS')}</button>
+          </section>
+
+          <section className={`${khungThe} mt-4`}>
+            <h2 className="flex items-center gap-2 text-[19px] font-black"><ShieldAlert size={22} aria-hidden="true" />{chu('WEB_LAB_TITLE')}</h2>
+            <p className="mt-1 text-[15px] leading-relaxed text-slate-700">{chu('WEB_LAB_HELP')}</p>
+            <div className="mt-3 flex flex-col gap-2.5">
+              <a href="/?trinhDien=1" className={`${nut} flex items-center justify-center gap-2 bg-[#311068] text-white`}>
+                <Smartphone size={20} aria-hidden="true" />{chu('WEB_LAB_OPEN_2_PHONE')}
+              </a>
+              <button type="button" onClick={() => setView('phong_thu_bgk')} className={`${nut} flex items-center justify-center gap-2 bg-amber-200 text-[#2e1065]`}>
+                <ShieldAlert size={20} aria-hidden="true" />{chu('OPEN_WEB_LAB')}
+              </button>
+              {onMoCoPilotDemo && (
+                <>
+                  <button type="button" onClick={() => onMoCoPilotDemo('mo_ngan_hang_nfc_trong_cuoc_goi')} className={nut}>
+                    {chu('WEB_LAB_COPILOT_NFC')}
+                  </button>
+                  <button type="button" onClick={() => onMoCoPilotDemo('bat_tro_nang_trong_cuoc_goi')} className={nut}>
+                    {chu('WEB_LAB_COPILOT_REMOTE')}
+                  </button>
+                  <button type="button" onClick={() => onMoCoPilotDemo('thu_hoi_trong_cuoc_goi')} className={nut}>
+                    {chu('WEB_LAB_COPILOT_RECALL')}
+                  </button>
+                </>
+              )}
+              {onKiemThuMau && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => onKiemThuMau('Thong bao phat nguoi khan cap: truy cap link:govdichvucongvn.com tai file.apk xac thuc VNeID va chuyen khoan phi ho so 500000 ngay')}
+                    className={`${nut} bg-amber-50`}
+                  >
+                    {chu('WEB_LAB_ANALYZE_DOMAIN')}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onKiemThuMau('00020101021238570010A00000072701270006970422011301234567899990208QRIBFTTA5303704540750000005802VN5913TAM GIU HO SO62290825Dong phi tam giu phat nguoi6304ABCD')}
+                    className={`${nut} bg-amber-50`}
+                  >
+                    {chu('WEB_LAB_ANALYZE_QR')}
+                  </button>
+                </>
+              )}
+            </div>
           </section>
 
           <p className="mt-4 rounded-2xl bg-violet-100 p-4 text-[15px] font-bold leading-relaxed">{chu('THREE_STEPS')}</p>

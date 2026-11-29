@@ -201,6 +201,20 @@ const GopY = lazy<React.ComponentType<PropsManPhu>>(() => import('./components/G
 const ManNganHangMoPhong = lazy<React.ComponentType<PropsManPhu>>(() => import('./components/NganHangMoPhong')
   .then((m) => ({ default: m.ManNganHangMoPhong as React.ComponentType<PropsManPhu> }))
   .catch(() => ({ default: KhongTaiDuocBaiHoc as React.ComponentType<PropsManPhu> })));
+type PropsPhongBgk = {
+  setView: (v: ViewState) => void;
+  t: any;
+  lang: Lang;
+  onAnalyze: (text: string, image?: string | null) => void;
+  onOpenWarningResult: (r: KetQuaPhanTich) => void;
+};
+const PhongThuNghiemBgk = lazy<React.ComponentType<PropsPhongBgk>>(() => import('./components/PhongThuNghiemBgk')
+  .then((m) => ({ default: m.PhongThuNghiemBgk as React.ComponentType<PropsPhongBgk> }))
+  .catch(() => ({
+    default: (({ setView, t }: PropsPhongBgk) => (
+      <KhongTaiDuocBaiHoc setView={setView} t={t} />
+    )) as React.ComponentType<PropsPhongBgk>,
+  })));
 
 function KhungTaiTre({ t, children }: { t: any; children: React.ReactNode }) {
   return (
@@ -217,7 +231,7 @@ function KhungTaiTre({ t, children }: { t: any; children: React.ReactNode }) {
 }
 import { EMERGENCY_NUMBERS } from './data/so-khan-cap';
 
-export type ViewState = 'intro' | 'home' | 'voice' | 'phone' | 'link' | 'qr' | 'learn' | 'profile' | 'settings' | 'history' | 'family' | 'search' | 'login' | 'add_family' | 'warning' | 'guardian' | 'account' | 'privacy' | 'notifications' | 'device_data' | 'hoi_nhanh' | 'mat_khau_gia_dinh' | 'quy_tac_gia_dinh' | 'ho_so_vu_viec' | 'ra_da_thu_doan' | 'cong_dong' | 'doi_phan_ung' | 'so_ngan_hang' | 'theo_doi_72h' | 'tro_ly' | 'ghep_con_chau' | 'con_cai_giup' | 'chia_khoa' | 'ngan_hang_mo_phong' | 'trung_tam_bao_ve' | 'cuu_giu' | 'thoat_an_toan' | 'ban_phim' | 'gop_y' | 'thu_ky';
+export type ViewState = 'intro' | 'home' | 'voice' | 'phone' | 'link' | 'qr' | 'learn' | 'profile' | 'settings' | 'history' | 'family' | 'search' | 'login' | 'add_family' | 'warning' | 'guardian' | 'account' | 'privacy' | 'notifications' | 'device_data' | 'hoi_nhanh' | 'mat_khau_gia_dinh' | 'quy_tac_gia_dinh' | 'ho_so_vu_viec' | 'ra_da_thu_doan' | 'cong_dong' | 'doi_phan_ung' | 'so_ngan_hang' | 'theo_doi_72h' | 'tro_ly' | 'ghep_con_chau' | 'con_cai_giup' | 'chia_khoa' | 'ngan_hang_mo_phong' | 'trung_tam_bao_ve' | 'cuu_giu' | 'thoat_an_toan' | 'ban_phim' | 'gop_y' | 'thu_ky' | 'phong_thu_bgk';
 
 /**
  * MỘT NGƯỜI THÂN TRONG VÒNG TRÒN GIA ĐÌNH.
@@ -1827,7 +1841,38 @@ export default function App() {
             {view === 'history' && <HistoryView setView={setView} t={t} lang={lang} isLoggedIn={isLoggedIn} historyItems={historyItems} setHistoryItems={setHistoryItems} setAnalyzeResult={setAnalyzeResult} />}
             {view === 'profile' && <ProfileView setView={setView} t={t} isLoggedIn={isLoggedIn} hoSo={hoSo} onDangXuat={dangXuat} />}
             {view === 'family' && <FamilyView setView={setView} t={t} lang={lang} isLoggedIn={isLoggedIn} familyMembers={familyMembers} setFamilyMembers={setFamilyMembers} />}
-            {view === 'trung_tam_bao_ve' && <TrungTamBaoVe setView={setView} lang={lang} onTriggerEmergency={triggerEmergencyAlert} />}
+            {view === 'trung_tam_bao_ve' && (
+              <TrungTamBaoVe
+                setView={setView}
+                lang={lang}
+                onTriggerEmergency={triggerEmergencyAlert}
+                onMoCoPilotDemo={(cheDo) => {
+                  setAnalyzeResult({
+                    canThiep: 'PAUSE_60S',
+                    tuBamDung: true,
+                    maLyDo: [],
+                    daKiem: [],
+                    chuaKiem: [],
+                    canhBaoCoPilot: cheDo,
+                  });
+                  setView('warning');
+                }}
+                onKiemThuMau={(vanBan) => {
+                  void handleAnalyze(vanBan);
+                }}
+              />
+            )}
+            {view === 'phong_thu_bgk' && (
+              <KhungTaiTre t={t}>
+                <PhongThuNghiemBgk
+                  setView={setView}
+                  t={t}
+                  lang={lang}
+                  onAnalyze={(vanBan, anh) => { void handleAnalyze(vanBan, anh ?? null); }}
+                  onOpenWarningResult={(r) => { setAnalyzeResult(r); setView('warning'); }}
+                />
+              </KhungTaiTre>
+            )}
             {view === 'ban_phim' && <BanPhimKhoanDa setView={setView} lang={lang} />}
             {view === 'cuu_giu' && <ManCuuGiu setView={setView} onTriggerEmergency={triggerEmergencyAlert} />}
             {view === 'thoat_an_toan' && <TrungTamBaoVe setView={setView} lang={lang} onTriggerEmergency={triggerEmergencyAlert} initialSafeExit />}
@@ -3145,7 +3190,9 @@ function VoiceView({
         nguon = SR ? 'trinh_duyet' : 'khong_co';
       }
       setNguonNghe(nguon);
-      startRecording(nguon);
+      if (nguon === 'khong_co') {
+        setMicHong(true);
+      }
     })();
 
     return () => {
@@ -3224,7 +3271,13 @@ function VoiceView({
     }
   };
 
-  const startRecording = (nguon: typeof nguonNghe = nguonNghe) => {
+  const startRecording = (nguonTruyen?: typeof nguonNghe) => {
+    let nguon = nguonTruyen ?? nguonNghe;
+    if (nguon === 'dang_do') {
+      const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      nguon = SR ? 'trinh_duyet' : 'khong_co';
+      setNguonNghe(nguon);
+    }
     setMicHong(false);
     setIsRecording(true);
     setDuration(0);
@@ -3248,7 +3301,17 @@ function VoiceView({
      * chỉ để nhìn cho biết máy đang nghe; bộ nghe mới là việc thật. Trên APK
      * bỏ sóng, giữ nhịp đập bằng CSS — không ai mất gì.
      */
-    if (nguon !== 'tren_may') initAudioVisualizer();
+    /*
+     * ═════ BẢN WEB TRÊN ĐIỆN THOẠI CŨNG GIÀNH MICRO — 29/11/2026 ═════
+     * Cùng con bug ở trên, chỉ khác đường: Chrome Android (và Safari iOS) chỉ cho MỘT
+     * bên giữ micro. `getUserMedia()` của sóng âm mở trước ⇒ `SpeechRecognition` nghe
+     * im lặng hoặc nổ `audio-capture`. Người dùng báo 29/11: "đã cho phép micro rồi mà
+     * báo không nghe micro… lúc tắt nó mới ghi âm" — bấm Dừng thì sóng âm nhả micro,
+     * bộ nhận giọng mới nghe được. Trên máy cảm ứng bỏ sóng âm, giữ việc thật.
+     */
+    const mayCamUng = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+      || (navigator.maxTouchPoints > 1 && /Mac/i.test(navigator.platform));
+    if (nguon !== 'tren_may' && !mayCamUng) initAudioVisualizer();
 
     if (timerRef.current) clearInterval(timerRef.current);
     timerRef.current = setInterval(() => {
@@ -3329,6 +3392,17 @@ function VoiceView({
             }
           }
 
+          /*
+           * ⚠️ CHỮ TẠM CŨNG LÀ "ĐÃ NGHE THẤY" — 29/11/2026.
+           * Chrome Android trả chữ CHỐT rất muộn (thường chỉ khi dừng), còn chữ tạm thì
+           * ra ngay. Hạn 8 giây chỉ nhìn chữ chốt nên cắt ngang bác đang nói và báo
+           * "Chưa nhận được lời nói" trong khi màn hình đang hiện chữ bác vừa nói.
+           */
+          if ((finalAccumulated.trim() || interimAccumulated.trim()) && noSpeechTimeoutRef.current) {
+            clearTimeout(noSpeechTimeoutRef.current);
+            noSpeechTimeoutRef.current = null;
+          }
+
           if (finalAccumulated.trim()) {
             if (noSpeechTimeoutRef.current) clearTimeout(noSpeechTimeoutRef.current);
             const completeText = finalAccumulated.trim();
@@ -3374,10 +3448,13 @@ function VoiceView({
             if (timerRef.current) clearInterval(timerRef.current);
             if (noSpeechTimeoutRef.current) clearTimeout(noSpeechTimeoutRef.current);
           }
-          if (event.error === 'not-allowed' || event.error === 'service-not-allowed' || event.error === 'audio-capture') {
+          if (event.error === 'not-allowed') {
             // Dùng lại đúng câu đã có trong catalog — cùng một sự việc thì cùng một câu.
             themBaoLoiVaoHoiThoai(t('Máy chưa cho Khoan Đã dùng micro. Bác gõ chữ hoặc gửi ảnh giúp cháu nhé.'));
-          } else if (event.error === 'network' || event.error === 'language-not-supported') {
+          } else if (event.error === 'audio-capture') {
+            // 29/11/2026: micro bị giữ chỗ khác KHÔNG phải chuyện quyền — bác cho phép lại cũng không hết.
+            themBaoLoiVaoHoiThoai(t('Micro đang bận, có thể ứng dụng khác đang dùng. Bác tắt ứng dụng đó rồi bấm lại nhé.'));
+          } else if (event.error === 'network' || event.error === 'language-not-supported' || event.error === 'service-not-allowed') {
             themBaoLoiVaoHoiThoai(t('Máy chưa chuyển được lời nói thành chữ. Bác gõ chữ hoặc gửi ảnh giúp cháu nhé.'));
           }
         };
@@ -3603,7 +3680,7 @@ function VoiceView({
             type="button"
             data-vai-tro="nut-chinh"
             onClick={handleToggle}
-            aria-label={isRecording ? t("Dừng nghe") : t("Chạm để nói")}
+            aria-label={isRecording ? t("Dừng ghi âm") : t("Bắt đầu ghi âm")}
             className="flex flex-col items-center gap-1.5 active:scale-95 transition-transform"
           >
             <span className={`w-[82px] h-[82px] sm:w-[92px] sm:h-[92px] rounded-full border border-white/90 shadow-[0_14px_34px_rgba(124,58,237,0.28)] flex items-center justify-center ${
@@ -3614,7 +3691,7 @@ function VoiceView({
                 : <Mic size={38} className="text-white" />}
             </span>
             <span className="text-[#321379] font-black text-[15px] sm:text-[16px] leading-snug">
-              {isRecording ? t("Dừng nghe") : t("Chạm để nói")}
+              {isRecording ? t("Dừng ghi âm") : t("Bắt đầu ghi âm")}
             </span>
           </button>
         </div>
@@ -3727,7 +3804,7 @@ function VoiceView({
             className="flex-1 min-h-[62px] rounded-full bg-white/75 border border-white shadow-[0_10px_26px_rgba(109,40,217,0.12)] text-[#321379] font-black text-[16px] flex items-center justify-center gap-2 active:scale-[0.98] transition-transform"
           >
             <MessageSquare size={21} className="text-[#7c3aed]" />
-            <span>{isRecording ? t("Tạm dừng mic") : t("Kể tiếp")}</span>
+            <span>{isRecording ? t("Tạm dừng mic") : t("Bắt đầu ghi âm")}</span>
           </button>
           <button
             onClick={() => handleAnalyzeVoice()}
@@ -3740,11 +3817,12 @@ function VoiceView({
         </div>
         <button
           onClick={() => {
+            stopRecording();
+            setMicHong(false);
             setTranscript('');
             setInterimText('');
             setMessages([{ id: 1, role: 'assistant', text: 'Cháu nghe đây ạ, Bác cứ kể nhé.' }]);
             messageIdRef.current = 2;
-            startRecording();
           }}
           className="self-center text-[14px] font-bold text-[#8065ad] px-3 py-1.5 rounded-full hover:bg-white/60 active:scale-95 transition-all"
         >
@@ -6159,6 +6237,34 @@ function SettingsView({
         <ChevronRight size={20} className="text-slate-500 shrink-0" />
       </a>
 
+      <a
+        href="/?trinhDien=1"
+        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
+      >
+        <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-800 shrink-0">
+          <Sparkles size={24} />
+        </div>
+        <div className="flex-1 min-w-0">
+          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{t('Trình diễn 2 máy trực tiếp (BGK)')}</h3>
+          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">{t('Thử ngay 7 kịch bản lừa đảo giữa máy bố mẹ và máy con')}</p>
+        </div>
+        <ChevronRight size={20} className="text-slate-500 shrink-0" />
+      </a>
+
+      <button
+        onClick={() => setView('phong_thu_bgk')}
+        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
+      >
+        <div className="w-12 h-12 rounded-2xl bg-violet-100 border border-violet-300 flex items-center justify-center text-violet-900 shrink-0">
+          <ShieldCheck size={24} />
+        </div>
+        <div className="flex-1 min-w-0">
+          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{t('Phòng thử nghiệm BGK trên Web')}</h3>
+          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">{t('Test Server SSE 2 máy, QR + SHA-256, gọi giọng nói & Extension')}</p>
+        </div>
+        <ChevronRight size={20} className="text-slate-500 shrink-0" />
+      </button>
+
       <button
         onClick={() => setView('chia_khoa')}
         className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
@@ -6559,6 +6665,23 @@ function IntroView({
               </div>
 
               <span className="text-[14px] text-slate-400">{t("Đổi lại lúc nào cũng được")}</span>
+              <a
+                href="/?trinhDien=1"
+                className="mt-3 inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full border-2 border-[#2e1065] bg-amber-100 text-[#2e1065] font-bold text-[14px]"
+              >
+                {t("Xem thử màn Trình diễn 2 máy (Dành cho BGK)")}
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  if (setUserRole) setUserRole('elder');
+                  danhDauDaXem();
+                  setView('phong_thu_bgk');
+                }}
+                className="mt-2 inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full border-2 border-[#2e1065] bg-purple-100 text-[#2e1065] font-bold text-[14px]"
+              >
+                {t("Phòng thử nghiệm BGK trên Web")}
+              </button>
             </motion.div>
           </motion.div>
         )}
