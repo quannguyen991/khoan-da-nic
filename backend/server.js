@@ -48,6 +48,8 @@ const {
 } = require('./src/push');
 const { guiThatFcmV1 } = require('./src/gui-fcm');
 const { docToMayChu, chuanHoaYeuCau, LoiDocTo } = require('./src/doc-to-may-chu');
+const { kiemTepAmThanh } = require('./src/media-validation');
+const { goBangAmThanh } = require('./src/go-bang-am-thanh');
 const { taoRouterThuKy } = require('./src/routes/thu-ky-routes');
 const { guiPushHaiPhia } = require('./src/push-hai-phia');
 const { bocLinkRutGonAnToan } = require('./src/link-expander');
@@ -458,7 +460,7 @@ function locTrangThaiNguoiDung(raw) {
 
 async function xuLyPhanTich(req, res) {
   const {
-    vanBan, anh, qrChuoi: qrChuoiRaw, ghiAm, ghiAmConfidence, ghiAmFailed, ghiAmMaLoi,
+    vanBan, anh, amThanh, qrChuoi: qrChuoiRaw, ghiAm, ghiAmConfidence, ghiAmFailed, ghiAmMaLoi,
     traLoiBoHoiNhanh: traLoiBoHoiNhanhRaw,
     trangThaiMay: trangThaiMayRaw,
     trangThaiNguoiDung: trangThaiNguoiDungRaw,
@@ -473,11 +475,16 @@ async function xuLyPhanTich(req, res) {
   if (typeof anh === 'string' && anh.length > GIOI_HAN_TEP) {
     return res.status(413).json({ maLoi: 'FILE_TOO_LARGE' });
   }
+  if (typeof amThanh === 'string' && amThanh.length > Math.ceil(GIOI_HAN_TEP * 1.4)) {
+    return res.status(413).json({ maLoi: 'FILE_TOO_LARGE' });
+  }
   if (typeof vanBan === 'string' && vanBan.length > GIOI_HAN_VAN_BAN) {
     // §6.8 — KHÔNG phản chiếu nội dung người dùng vào phản hồi.
     return res.status(400).json({ maLoi: 'INPUT_TOO_LONG', toiDa: GIOI_HAN_VAN_BAN });
   }
-  const coVanBan = typeof vanBan === 'string' && vanBan.trim().length > 0;
+  let vanBanHieuLuc = typeof vanBan === 'string' ? vanBan : '';
+  let coVanBan = vanBanHieuLuc.trim().length > 0;
+  const coAmThanh = typeof amThanh === 'string' && amThanh.trim().length > 0;
   /**
    * §4.3 — GHI ÂM HỎNG CŨNG LÀ MỘT ĐẦU VÀO.
    *
@@ -494,10 +501,38 @@ async function xuLyPhanTich(req, res) {
    * là biến một trạng thái CẦN NÓI RA thành một lỗi im lặng — bác bấm trả lời,
    * rồi màn hình báo "thiếu đầu vào" như thể bác chưa làm gì. Đúng dạng lỗi §4.3.
    */
-  if (!coVanBan && !anh && !qrChuoi && !ghiAm && !coBoHoiNhanh) {
+  if (!coVanBan && !anh && !qrChuoi && !ghiAm && !coAmThanh && !coBoHoiNhanh) {
     return res.status(400).json({ maLoi: 'THIEU_DAU_VAO' });
   }
-  const nguonGhiAm = { ghiAm, ghiAmConfidence, ghiAmFailed, ghiAmMaLoi };
+  let nguonGhiAm = { ghiAm, ghiAmConfidence, ghiAmFailed, ghiAmMaLoi };
+  let loiGoBangAmThanh = null;
+
+  if (coAmThanh) {
+    const ktAmThanh = kiemTepAmThanh(amThanh);
+    if (!ktAmThanh.hopLe) {
+      const status = ktAmThanh.maLoi === 'FILE_TOO_LARGE' ? 413 : 400;
+      return res.status(status).json({ maLoi: ktAmThanh.maLoi });
+    }
+    if (!KHONG_GOI_AI) {
+      const gb = await goBangAmThanh({ base64: ktAmThanh.base64, mimeType: ktAmThanh.loai });
+      if (gb.ok && gb.vanBan) {
+        vanBanHieuLuc = [vanBanHieuLuc.trim(), gb.vanBan].filter(Boolean).join('\n').slice(0, GIOI_HAN_VAN_BAN);
+        coVanBan = vanBanHieuLuc.trim().length > 0;
+        nguonGhiAm = { ghiAm: true, ghiAmConfidence: 0.9, ghiAmFailed: false };
+      } else {
+        nguonGhiAm = {
+          ghiAm: true,
+          ghiAmFailed: true,
+          ghiAmMaLoi: gb.maLoi === 'KHONG_CO_TIENG_NOI' ? 'KHONG_CO_TIENG_NOI' : undefined,
+        };
+        if (gb.maLoi && gb.maLoi !== 'KHONG_CO_TIENG_NOI') {
+          loiGoBangAmThanh = gb.maLoi;
+        }
+      }
+    } else {
+      nguonGhiAm = { ghiAm: true, ghiAmFailed: true };
+    }
+  }
 
   /**
    * §6.10 — BỘ LUẬT CHẠY TRƯỚC, xử lý các ca hiển nhiên mà KHÔNG cần gọi AI.
@@ -508,17 +543,17 @@ async function xuLyPhanTich(req, res) {
    * lừa đảo thúc trên điện thoại ngồi chờ gateway là đánh đổi sai. 60 giây đã
    * mất thì không lấy lại được.
    */
-  const soBo = analyze({ vanBan: coVanBan ? vanBan : '', anh, qrChuoi, traLoiBoHoiNhanh, trangThaiMay, caseContext, ...nguonGhiAm });
+  const soBo = analyze({ vanBan: coVanBan ? vanBanHieuLuc : '', anh, qrChuoi, traLoiBoHoiNhanh, trangThaiMay, caseContext, ...nguonGhiAm });
   if (soBo.overrides.length > 0) {
     return res.json(toHopDong(soBo));
   }
 
   let urlMoRong = [];
   if (!KHONG_GOI_AI || process.env.KHOAN_DA_BOC_LINK === '1') {
-    const kqLink = await bocLinkRutGonAnToan([coVanBan ? vanBan : '', qrChuoi].filter(Boolean).join('\n')).catch(() => ({ urlMoRong: [] }));
+    const kqLink = await bocLinkRutGonAnToan([coVanBan ? vanBanHieuLuc : '', qrChuoi].filter(Boolean).join('\n')).catch(() => ({ urlMoRong: [] }));
     urlMoRong = kqLink.urlMoRong || [];
     if (urlMoRong.length > 0) {
-      const soBoMoRong = analyze({ vanBan: coVanBan ? vanBan : '', anh, qrChuoi, urlMoRong, traLoiBoHoiNhanh, trangThaiMay, caseContext, ...nguonGhiAm });
+      const soBoMoRong = analyze({ vanBan: coVanBan ? vanBanHieuLuc : '', anh, qrChuoi, urlMoRong, traLoiBoHoiNhanh, trangThaiMay, caseContext, ...nguonGhiAm });
       if (soBoMoRong.overrides.length > 0) {
         return res.json(toHopDong(soBoMoRong));
       }
@@ -527,7 +562,7 @@ async function xuLyPhanTich(req, res) {
 
   // §6.1 bước 6 — gọi lớp trích tín hiệu. Hỏng thì rơi về bộ luật, KHÔNG sập.
   let llmSignals = [];
-  let aiError = null;
+  let aiError = loiGoBangAmThanh;
   const epLoi = KHONG_GOI_AI ? req.body?._epLoiAi : null;
 
   /**
@@ -562,7 +597,7 @@ async function xuLyPhanTich(req, res) {
   if (epLoi) {
     aiError = epLoi;
   } else if (!KHONG_GOI_AI && cauHinhAi.daCauHinh && (coVanBan || (anh && moHinhDocDuocAnh))) {
-    const kq = await trichTinHieu(coVanBan ? vanBan : '', {
+    const kq = await trichTinHieu(coVanBan ? vanBanHieuLuc : '', {
       anh: moHinhDocDuocAnh ? anh : undefined,
       sourceId: (anh && moHinhDocDuocAnh && !coVanBan) ? 'anh_ocr' : 'van_ban',
     });
@@ -625,7 +660,7 @@ async function xuLyPhanTich(req, res) {
   }
 
   const envelope = analyze({
-    vanBan: coVanBan ? vanBan : '', anh, qrChuoi, urlMoRong, llmSignals, aiError, traLoiBoHoiNhanh, trangThaiMay, caseContext,
+    vanBan: coVanBan ? vanBanHieuLuc : '', anh, qrChuoi, urlMoRong, llmSignals, aiError, traLoiBoHoiNhanh, trangThaiMay, caseContext,
     ocrText: chuTrongAnh,
     /*
      * ⚠️ §4.3 — HAI CÁCH KHÔNG ĐỌC ĐƯỢC ẢNH, CẢ HAI ĐỀU PHẢI KHAI.

@@ -32,11 +32,26 @@ const CHU_KY_NGUY_HIEM = [
   { loai: 'image/svg+xml', byte: [0x3C, 0x73, 0x76, 0x67] },   // SVG chạy script được
 ];
 
+/** Chữ ký (magic bytes) của các định dạng âm thanh CHO PHÉP. */
+const CHU_KY_AM_THANH = [
+  { loai: 'audio/wav', byte: [0x52, 0x49, 0x46, 0x46], oViTri12: [0x57, 0x41, 0x56, 0x45] },
+  { loai: 'audio/mpeg', byte: [0x49, 0x44, 0x33] }, // ID3v2
+  { loai: 'audio/mpeg', byte: [0xFF, 0xFB] },
+  { loai: 'audio/mpeg', byte: [0xFF, 0xF3] },
+  { loai: 'audio/mpeg', byte: [0xFF, 0xF2] },
+  { loai: 'audio/ogg', byte: [0x4F, 0x67, 0x67, 0x53] },
+  { loai: 'audio/mp4', oViTri4: [0x66, 0x74, 0x79, 0x70] }, // m4a / mp4 audio
+  { loai: 'audio/webm', byte: [0x1A, 0x45, 0xDF, 0xA3] }, // WebM / Matroska
+  { loai: 'audio/aac', byte: [0xFF, 0xF1] },
+  { loai: 'audio/aac', byte: [0xFF, 0xF9] },
+  { loai: 'audio/flac', byte: [0x66, 0x4C, 0x61, 0x43] },
+];
+
 const khop = (buf, byte, tu = 0) => byte.every((b, i) => buf[tu + i] === b);
 
-function nhanDangLoai(buf) {
+function nhanDangTuBang(buf, bang) {
   if (!buf || buf.length < 4) return null;
-  for (const c of CHU_KY) {
+  for (const c of bang) {
     if (c.byte && khop(buf, c.byte)) {
       if (c.oViTri12 && !khop(buf, c.oViTri12, 8)) continue;
       return c.loai;
@@ -44,6 +59,14 @@ function nhanDangLoai(buf) {
     if (c.oViTri4 && khop(buf, c.oViTri4, 4)) return c.loai;
   }
   return null;
+}
+
+function nhanDangLoai(buf) {
+  return nhanDangTuBang(buf, CHU_KY);
+}
+
+function nhanDangLoaiAmThanh(buf) {
+  return nhanDangTuBang(buf, CHU_KY_AM_THANH);
 }
 
 function nhanDangNguyHiem(buf) {
@@ -62,11 +85,7 @@ function docDataUri(chuoi) {
   } catch { return null; }
 }
 
-/**
- * @returns {{hopLe:boolean, loai:string|null, loaiKhai:string|null,
- *            maLoi:string|null, soByte:number}}
- */
-function kiemTep(dauVao) {
+function kiemTepTheoBang(dauVao, nhanDangFn) {
   const doc = docDataUri(dauVao);
   if (!doc || doc.buf.length === 0) {
     return { hopLe: false, loai: null, loaiKhai: null, maLoi: 'khong_doc_duoc_tep', soByte: 0 };
@@ -82,7 +101,7 @@ function kiemTep(dauVao) {
     return { hopLe: false, loai: nguyHiem, loaiKhai, maLoi: 'dinh_dang_khong_cho_phep', soByte: buf.length };
   }
 
-  const loai = nhanDangLoai(buf);
+  const loai = nhanDangFn(buf);
   if (!loai) {
     return { hopLe: false, loai: null, loaiKhai, maLoi: 'chu_ky_tep_khong_nhan_ra', soByte: buf.length };
   }
@@ -97,7 +116,22 @@ function kiemTep(dauVao) {
     giaMaoMime: giaMao,
     maLoi: null,
     soByte: buf.length,
+    base64: buf.toString('base64'),
   };
 }
 
-module.exports = { kiemTep, nhanDangLoai, nhanDangNguyHiem, docDataUri, GIOI_HAN_BYTE };
+/**
+ * @returns {{hopLe:boolean, loai:string|null, loaiKhai:string|null,
+ *            maLoi:string|null, soByte:number}}
+ */
+function kiemTep(dauVao) {
+  return kiemTepTheoBang(dauVao, nhanDangLoai);
+}
+
+function kiemTepAmThanh(dauVao) {
+  return kiemTepTheoBang(dauVao, nhanDangLoaiAmThanh);
+}
+
+module.exports = {
+  kiemTep, kiemTepAmThanh, nhanDangLoai, nhanDangLoaiAmThanh, nhanDangNguyHiem, docDataUri, GIOI_HAN_BYTE,
+};

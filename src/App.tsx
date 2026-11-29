@@ -23,6 +23,7 @@ import {
   PhoneCall,
   Plus,
   Download,
+  Upload,
   Trash2,
   Image as ImageIcon,
   X,
@@ -81,6 +82,7 @@ import {
   trangThaiAppTinNhanMacDinh, quyenUsageStats, xinQuyenUsageStats,
   kiemTraNfc, moCaiDatNfc, trangThaiVpnDns, batVpnDns, tatVpnDns,
   xinQuyenLocCuocGoi, ganNhanSoDienThoaiNative,
+  trangThaiCongKiemLink, moCaiDatTrinhDuyetMacDinh,
   type QuyenNative, type TrangThaiMay, type TrangThaiSmsMacDinh,
 } from './native';
 import { sangLocTinDenTaiMay, dongBoBoLuatTang0, layGoiLuatCucBo } from './lib/tang-0-cuc-bo';
@@ -483,7 +485,7 @@ export default function App() {
     setAnalyzeResult((truoc) => (truoc ? ghepKetQuaVuViec(truoc, gop, ngayVuCu) : truoc));
   };
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [buocDangLam, setBuocDangLam] = useState<null | 'doc_chu' | 'doc_anh'>(null);
+  const [buocDangLam, setBuocDangLam] = useState<null | 'doc_chu' | 'doc_anh' | 'doc_ghi_am'>(null);
   const [pinnedNotification, setPinnedNotification] = useState(() => localStorage.getItem('pinnedNotification') === 'true');
   /**
    * Vì sao công tắc thông báo không bật lên được. `null` = không có gì để nói.
@@ -889,11 +891,16 @@ export default function App() {
     });
   };
 
-  const handleAnalyze = async (text: string, image?: string | null, trangThaiNguoiDung?: 'da_chuyen_hoac_doc_ma') => {
-    if (!text.trim() && !image) return;
+  const handleAnalyze = async (
+    text: string,
+    image?: string | null,
+    trangThaiNguoiDung?: 'da_chuyen_hoac_doc_ma',
+    amThanh?: string | null,
+  ) => {
+    if (!text.trim() && !image && !amThanh) return;
     setIsAnalyzing(true);
     setCauHoiVuViec(null);
-    setBuocDangLam(image ? 'doc_anh' : 'doc_chu');
+    setBuocDangLam(image ? 'doc_anh' : amThanh ? 'doc_ghi_am' : 'doc_chu');
     let finalResult: any = null;
     const qrRaw = image ? await docQRTuAnhOffline(image) : null;
     const vietQr = qrRaw ? phanTichVietQR(qrRaw, lang) : null;
@@ -951,7 +958,7 @@ export default function App() {
      * trần 12s làm hỏng 100% lượt gọi, recall rơi từ 67,6% về 3,8%. Chờ nhanh
      * mà mù thì tệ hơn chờ lâu mà thấy.
      */
-    const TRAN_CHO_MS = image ? 75_000 : 30_000;
+    const TRAN_CHO_MS = (image || amThanh) ? 75_000 : 30_000;
     const huyLuot = new AbortController();
     const dongHo = setTimeout(() => huyLuot.abort(), TRAN_CHO_MS);
 
@@ -972,6 +979,7 @@ export default function App() {
         body: JSON.stringify({
           vanBan: vanBanGui || '',
           anh: image || undefined,
+          amThanh: amThanh || undefined,
           qrChuoi,
           trangThaiMay: tomTatChoMayChu(mayCoUngDungLa),
           trangThaiNguoiDung,
@@ -1308,6 +1316,14 @@ export default function App() {
       }
       if (d.vanBan || d.anh) {
         handleAnalyze(d.vanBan ?? '', d.anh ?? null);
+      } else if (d.maLoi === 'ANH_QUA_LON' || d.maLoi === 'KHONG_DOC_DUOC_ANH') {
+        setAnalyzeResult({
+          maLyDo: [],
+          daKiem: [],
+          chuaKiem: ['khong_doc_duoc_anh'],
+          aiDaChay: false,
+        });
+        setView('warning');
       } else if (d.maLoi === 'KHONG_CHUP_DUOC') {
         // Ảnh vừa chụp đã được lấy rồi (hoặc mất) — đừng đứng yên ở màn cũ như thể có gì xảy ra.
         setView('home');
@@ -1748,12 +1764,16 @@ export default function App() {
           <h3 className="text-2xl font-black text-white mb-2">
             {buocDangLam === 'doc_anh'
               ? t('Cháu đang đọc chữ trong ảnh…')
-              : t('Khoan Đã đang đọc dữ liệu...')}
+              : buocDangLam === 'doc_ghi_am'
+                ? t('Cháu đang gỡ băng tệp ghi âm…')
+                : t('Khoan Đã đang đọc dữ liệu...')}
           </h3>
           <p className="text-purple-200 text-sm max-w-xs font-medium">
             {buocDangLam === 'doc_anh'
               ? t('Ảnh lâu hơn chữ một chút, vì cháu phải chép chữ trong ảnh ra trước đã. Bác chờ cháu một lát nhé.')
-              : t('Hệ thống AI và bộ luật bảo vệ đang trích xuất tín hiệu, nhận diện dấu hiệu lừa đảo và kiểm tra an toàn cho bác.')}
+              : buocDangLam === 'doc_ghi_am'
+                ? t('Âm thanh lâu hơn chữ một chút, vì cháu phải nghe và chép lại lời nói trước đã. Bác chờ cháu một lát nhé.')
+                : t('Hệ thống AI và bộ luật bảo vệ đang trích xuất tín hiệu, nhận diện dấu hiệu lừa đảo và kiểm tra an toàn cho bác.')}
           </p>
         </div>
       )}
@@ -3118,7 +3138,12 @@ function VoiceView({
 }: {
   setView: (v: ViewState) => void,
   t: any,
-  onAnalyze?: (text: string, image?: string | null) => void,
+  onAnalyze?: (
+    text: string,
+    image?: string | null,
+    trangThaiNguoiDung?: 'da_chuyen_hoac_doc_ma',
+    amThanh?: string | null,
+  ) => void,
   isAnalyzing?: boolean,
   /*
    * Hai thu nay chi de dung hang ba nut tron dung nhu trang chu.
@@ -3181,6 +3206,31 @@ function VoiceView({
   const smoothedVolumesRef = useRef<number[]>(new Array(9).fill(8));
   const restartTimeoutRef = useRef<any>(null);
   const isComponentMounted = useRef<boolean>(true);
+  const audioInputRef = useRef<HTMLInputElement | null>(null);
+
+  const handleChonTepGhiAm = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      themBaoLoiVaoHoiThoai(t('Tệp ghi âm vượt quá 5MB, bác chọn tệp ngắn hơn nhé.'));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = typeof reader.result === 'string' ? reader.result : '';
+      if (!result) {
+        themBaoLoiVaoHoiThoai(t('Không đọc được tệp ghi âm này.'));
+        return;
+      }
+      stopRecording();
+      onAnalyze?.('', null, undefined, result);
+    };
+    reader.onerror = () => {
+      themBaoLoiVaoHoiThoai(t('Không đọc được tệp ghi âm này.'));
+    };
+    reader.readAsDataURL(file);
+  };
 
   useEffect(() => {
     isComponentMounted.current = true;
@@ -3713,7 +3763,7 @@ function VoiceView({
           vào tai, nghe thấy điều đáng sợ — lúc đó bắt quay về trang chủ rồi tìm nút
           là thêm một lớp giữa bác và việc cần làm.
         */}
-        <div className="flex items-center justify-center w-full mb-3">
+        <div className="flex flex-col items-center justify-center w-full mb-3 gap-3">
           <button
             type="button"
             data-vai-tro="nut-chinh"
@@ -3731,6 +3781,23 @@ function VoiceView({
             <span className="text-[#321379] font-black text-[15px] sm:text-[16px] leading-snug">
               {isRecording ? t("Dừng ghi âm") : t("Bắt đầu ghi âm")}
             </span>
+          </button>
+
+          <input
+            ref={audioInputRef}
+            type="file"
+            accept="audio/*"
+            onChange={handleChonTepGhiAm}
+            className="hidden"
+          />
+          <button
+            type="button"
+            disabled={Boolean(isAnalyzing)}
+            onClick={() => audioInputRef.current?.click()}
+            className="min-h-[48px] px-5 py-2.5 rounded-2xl bg-white/85 border border-[#c4b5fd] text-[#4c1d95] font-bold text-[15px] flex items-center gap-2 shadow-sm active:scale-95 transition-transform disabled:opacity-50"
+          >
+            <Upload size={18} />
+            <span>{t('Tải tệp ghi âm lên')}</span>
           </button>
         </div>
 
@@ -5133,12 +5200,17 @@ function BaoVeNangCaoNative({ t }: { t: any }) {
   const [vpn, setVpn] = useState<{ dangChay: boolean; daCapQuyen: boolean; soTenMienDaChan: number }>({
     dangChay: false, daCapQuyen: false, soTenMienDaChan: 0,
   });
+  const [congLinkMacDinh, setCongLinkMacDinh] = useState<boolean | null>(null);
+  const [loiCongLink, setLoiCongLink] = useState(false);
   const [loiVpn, setLoiVpn] = useState(false);
 
   const doLai = () => {
     void quyenUsageStats().then(setUsage);
     void kiemTraNfc().then((r) => { if (r) setNfc(r); });
     void trangThaiVpnDns().then((r) => { if (r) setVpn(r); });
+    void trangThaiCongKiemLink().then((r) => {
+      if (r) setCongLinkMacDinh(r.daDatMacDinh);
+    });
   };
 
   useEffect(() => {
@@ -5224,6 +5296,35 @@ function BaoVeNangCaoNative({ t }: { t: any }) {
         {loiVpn && (
           <p role="status" className="text-[14px] font-bold text-amber-900 mt-1.5">
             {t('Chưa bật được bộ lọc tên miền cục bộ.')}
+          </p>
+        )}
+      </div>
+
+      <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 mt-3">
+        <div className="flex items-center justify-between gap-2 mb-1.5">
+          <span className="text-[14px] font-bold text-[#1e1b4b]">{t('Cổng kiểm link khi bấm liên kết (Android)')}</span>
+          <span className={`text-[14px] font-extrabold text-right ${congLinkMacDinh ? 'text-emerald-800' : 'text-slate-600'}`}>
+            {congLinkMacDinh ? t('Đang là cổng mặc định') : t('Tùy chọn · Đang qua trình duyệt khác')}
+          </span>
+        </div>
+        <p className="text-[14px] text-slate-600 leading-snug mb-2.5">
+          {t('Bác có thể vào Ứng dụng trình duyệt mặc định để chọn Khoan Đã kiểm tra tên miền lạ trước khi mở trình duyệt, hoặc xóa mặc định của Chrome để máy hỏi lại mỗi lần bấm link.')}
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            setLoiCongLink(false);
+            void moCaiDatTrinhDuyetMacDinh().then((ok) => {
+              if (!ok) setLoiCongLink(true);
+            });
+          }}
+          className="w-full min-h-[52px] px-4 rounded-2xl border-2 border-[#2e1065] bg-white text-[#2e1065] font-extrabold text-[14px] hover:bg-purple-50 active:scale-95 transition-all"
+        >
+          {t('Mở Cài đặt Ứng dụng mặc định')}
+        </button>
+        {loiCongLink && (
+          <p role="status" className="text-[14px] font-bold text-amber-900 mt-1.5">
+            {t('Chưa mở được phần Cài đặt Ứng dụng mặc định trên máy này (chỉ hỗ trợ trên app Android APK).')}
           </p>
         )}
       </div>

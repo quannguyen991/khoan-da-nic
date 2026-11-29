@@ -1441,6 +1441,12 @@ export const translations: Record<Lang, Record<string, string>> = {
     "Gọi 156 · Báo số lừa đảo": "Gọi 156 · Báo số lừa đảo",
     "Bố mẹ đang bị ép chuyển tiền? Gọi ngay:": "Bố mẹ đang bị ép chuyển tiền? Gọi ngay:",
     "Nói với bố mẹ: cúp máy, không chuyển tiền, không đọc mã cho ai.": "Nói với bố mẹ: cúp máy, không chuyển tiền, không đọc mã cho ai.",
+    "Cổng kiểm link khi bấm liên kết (Android)": "Cổng kiểm link khi bấm liên kết (Android)",
+    "Đang là cổng mặc định": "Đang là cổng mặc định",
+    "Tùy chọn · Đang qua trình duyệt khác": "Tùy chọn · Đang qua trình duyệt khác",
+    "Bác có thể vào Ứng dụng trình duyệt mặc định để chọn Khoan Đã kiểm tra tên miền lạ trước khi mở trình duyệt, hoặc xóa mặc định của Chrome để máy hỏi lại mỗi lần bấm link.": "Bác có thể vào Ứng dụng trình duyệt mặc định để chọn Khoan Đã kiểm tra tên miền lạ trước khi mở trình duyệt, hoặc xóa mặc định của Chrome để máy hỏi lại mỗi lần bấm link.",
+    "Mở Cài đặt Ứng dụng mặc định": "Mở Cài đặt Ứng dụng mặc định",
+    "Chưa mở được phần Cài đặt Ứng dụng mặc định trên máy này (chỉ hỗ trợ trên app Android APK).": "Chưa mở được phần Cài đặt Ứng dụng mặc định trên máy này (chỉ hỗ trợ trên app Android APK).",
   },
   en: {
     "Chỉ chạy trên Chrome hoặc Edge của máy tính.": "Only works in Chrome or Edge on a computer.",
@@ -2492,6 +2498,11 @@ export const translations: Record<Lang, Record<string, string>> = {
     "Khoan Đã — Trình diễn": "Khoan Đã — Live demo",
     "Xem bằng tiếng Anh": "View in Vietnamese",
     "Trình duyệt này không chạy được màn trình diễn. Dùng Chrome hoặc Edge bản mới.": "This browser can't run the demo. Use a recent Chrome or Edge.",
+    "Tải tệp ghi âm lên": "Upload audio file",
+    "Tệp ghi âm vượt quá 5MB, bác chọn tệp ngắn hơn nhé.": "Audio file exceeds 5MB, please choose a shorter file.",
+    "Không đọc được tệp ghi âm này.": "Could not read this audio file.",
+    "Cháu đang gỡ băng tệp ghi âm…": "Transcribing the audio file…",
+    "Âm thanh lâu hơn chữ một chút, vì cháu phải nghe và chép lại lời nói trước đã. Bác chờ cháu một lát nhé.": "Audio takes a little longer than text, because we transcribe the speech first. Please hold on a moment.",
     "Chọn một tình huống ở trên.": "Pick a scenario above.",
     "Chọn một tình huống ở bảng điều khiển.": "Pick a scenario on the control panel.",
     "Máy của bác Lan": "Mrs. Lan's phone",
@@ -2953,6 +2964,12 @@ export const translations: Record<Lang, Record<string, string>> = {
     "Gọi 156 · Báo số lừa đảo": "Call 156 · Report scam numbers",
     "Bố mẹ đang bị ép chuyển tiền? Gọi ngay:": "Is your parent being pushed to send money? Call now:",
     "Nói với bố mẹ: cúp máy, không chuyển tiền, không đọc mã cho ai.": "Tell your parent: hang up, don't send money, don't read any code to anyone.",
+    "Cổng kiểm link khi bấm liên kết (Android)": "Link-check gate for tapped URLs (Android)",
+    "Đang là cổng mặc định": "Set as default gate",
+    "Tùy chọn · Đang qua trình duyệt khác": "Optional · Other browser default",
+    "Bác có thể vào Ứng dụng trình duyệt mặc định để chọn Khoan Đã kiểm tra tên miền lạ trước khi mở trình duyệt, hoặc xóa mặc định của Chrome để máy hỏi lại mỗi lần bấm link.": "Open Default Apps › Browser app to pick Khoan Đã to screen suspicious links before opening a browser, or clear Chrome's default so Android asks each time.",
+    "Mở Cài đặt Ứng dụng mặc định": "Open Default Apps Settings",
+    "Chưa mở được phần Cài đặt Ứng dụng mặc định trên máy này (chỉ hỗ trợ trên app Android APK).": "Could not open Default Apps Settings here (supported on Android APK only).",
   }
 };
 
