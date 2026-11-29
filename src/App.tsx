@@ -129,6 +129,7 @@ import { CanhBaoToanManHinh } from './components/CanhBaoToanManHinh';
 import { useCanhBaoThuDong } from './canh-bao-thu-dong';
 import { dongBoKhungTheoVai } from './khung-dien-thoai';
 import { HuongDanBac, docHuongDan, ghiHuongDan, KHOA_HD_BAC } from './components/HuongDan';
+import { TheDauHieu } from './components/TheDauHieu';
 import { ghepKetQuaNghe, noiDoan } from './lib/ghep-loi-noi';
 /**
  * MÀN BÀI HỌC TẢI RIÊNG — nó là phần chữ nặng nhất của app (bài học + bộ câu
@@ -9261,24 +9262,11 @@ export function WarningView({
           laChuaThay ? (
             <details className="w-full mb-2 rounded-2xl border border-white/20 bg-black/15 px-3 py-2 text-white/90">
               <summary className="cursor-pointer text-[14px] font-bold text-center">{t('Xem dấu hiệu đã nhận diện')}</summary>
-              <ul className="mt-2 flex flex-col gap-1.5">
-                {lyDoHien.map((cau) => (
-                  <li key={cau} className="px-3 py-2 bg-black/25 rounded-2xl text-white font-semibold text-[14px] border border-white/15 flex items-start gap-2 leading-snug">
-                    <AlertTriangle size={16} className="text-amber-300 shrink-0 mt-0.5" />
-                    <span>{cau}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-2"><TheDauHieu cau={lyDoHien} co="vua" /></div>
             </details>
           ) : (
-            <ul className="w-full flex flex-col gap-1.5 mb-2">
-              {lyDoHien.map((cau) => (
-                <li key={cau} className="px-3.5 py-2 bg-black/30 rounded-2xl text-white font-semibold text-[16px] border border-white/15 flex items-start gap-2 backdrop-blur-xs leading-snug">
-                  <AlertTriangle size={18} className="text-amber-300 shrink-0 mt-0.5" />
-                  <span>{cau}</span>
-                </li>
-              ))}
-            </ul>
+            /* 29/11/2026 — một thẻ trắng đánh số thay cho các dải đỏ sẫm (components/TheDauHieu.tsx). */
+            <TheDauHieu cau={lyDoHien} tieuDe={t('Dấu hiệu Khoan Đã thấy')} />
           )
         )}
 
@@ -9671,14 +9659,7 @@ export function WarningView({
         )}
         {lyDoConLai.length > 0 && (() => {
           const danhSach = (
-            <ul className="w-full flex flex-col gap-1.5 mb-2">
-              {lyDoConLai.map((cau) => (
-                <li key={cau} className="px-3.5 py-2 bg-black/30 rounded-2xl text-white font-semibold text-[16px] border border-white/15 flex items-start gap-2 leading-snug">
-                  <AlertTriangle size={18} className="text-amber-300 shrink-0 mt-0.5" />
-                  <span>{cau}</span>
-                </li>
-              ))}
-            </ul>
+            <TheDauHieu cau={lyDoConLai} batDau={lyDoHien.length + 1} />
           );
           // Màn gấp: đã nằm sau nút "Xem thêm". Màn thường: gấp riêng, đừng để dài thêm màn.
           return manGapGap ? danhSach : (
