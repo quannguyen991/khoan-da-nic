@@ -77,7 +77,8 @@ test('qrChuoi gửi kèm văn bản qua HTTP /api/analyze và /api/analyze/so-bo
       });
       assert.strictEqual(res.status, 200);
       const body = await res.json();
-      assert.strictEqual(body.nhan, 'NGHI_NGO');
+      // 29/11/2026: QR mở ra tên miền giả ngân hàng ⇒ CAO (sàn QR, xem qr-link-gia-cao.test.js).
+      assert.strictEqual(body.nhan, 'CAO');
       assert.ok(body.maLyDo.includes('WEB_BRAND_DOMAIN_MISMATCH'), `[${body.maLyDo}]`);
       assert.ok(body.maLyDo.includes('WEB_NONOFFICIAL_APP_SOURCE'), `[${body.maLyDo}]`);
     }

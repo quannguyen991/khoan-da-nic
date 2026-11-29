@@ -696,6 +696,28 @@ function analyze(input = {}, nguCanhTinCay = {}) {
    */
   if (input.caseContext?.outcome === 'money_lost') riskLabel = 'HIGH';
 
+  /*
+   * ══════ SÀN "MÃ QR MỞ RA TÊN MIỀN GIẢ THƯƠNG HIỆU" — thêm 29/11/2026 ══════
+   *
+   * Đo trên khoanda.com, gửi đúng như app gửi: QR `http://vcb-hoantien.xyz/nhan-tien`
+   * ra NGHI_NGO, trong khi cùng tên miền đó kèm một câu giục thì ra CAO. Mã QR không
+   * có câu nào — việc đưa mã cho bác quét CHÍNH LÀ lời giục, và trang giả ngân hàng
+   * mở ra từ đó là cú lừa, không phải "dấu hiệu".
+   *
+   * ⚠️ CHỈ XÉT CHUỖI QR, KHÔNG XÉT VĂN BẢN. Link trần dán vào tin vẫn NGHI_NGO như cũ
+   * (test `qr-anh-va-boc-link`). Và đòi CẢ HAI mã: `WEB_QR_TO_LOGIN_PAYMENT` ở
+   * url-analyzer chỉ nổ khi tên miền ĐÃ mạo thương hiệu VÀ có đuôi rủi ro hoặc chữ
+   * đăng nhập/xác minh — trang thật và trang lạ không mạo ai không chạm tới sàn này.
+   *
+   * Là SÀN, không phải override thứ 11 (§12 khoá 10). Chỉ nâng, không hạ (§4.2).
+   */
+  if (qrChuoi) {
+    const maQrUrl = new Set(phanTichUrl(qrChuoi).map((s) => s.id));
+    if (maQrUrl.has('WEB_BRAND_DOMAIN_MISMATCH') && maQrUrl.has('WEB_QR_TO_LOGIN_PAYMENT')) {
+      riskLabel = 'HIGH';
+    }
+  }
+
   const chuaKiem = [...san.chuaKiem];
   /**
    * §15.9.1 — Khoan Đã KHÔNG nghe được cuộc gọi, và không bao giờ được để bác
