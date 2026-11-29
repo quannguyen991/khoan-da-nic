@@ -307,13 +307,18 @@ services:
       # Địa chỉ liên hệ gửi kèm cho dịch vụ push (Google/Mozilla). Dùng URL của
       # app, KHÔNG dùng email cá nhân — trường này đi ra bên thứ ba.
       - key: VAPID_SUBJECT
-        value: https://khoan-da.onrender.com
+        value: https://khoanda.com
       # ══════ PASSKEY (Khoan Proof / Chìa khoá thứ hai) — thêm 23/9/2026 ══════
       # Passkey gắn chặt với TÊN MIỀN. Mặc định trong code là 'localhost' — để
       # nguyên trên Render thì mọi lượt ký thật đều bị trình duyệt từ chối.
       # Bản APK không ký được passkey (WebView cần Digital Asset Links); con
       # cháu ký trên trình duyệt của máy mình.
+      #
+      # ⚠️ ĐỔI 29/11/2026 SANG `khoanda.com` — tên miền chính in trên flyer.
+      # Một RP ID chỉ ký được trên CHÍNH tên miền đó (và tên miền con của nó),
+      # nên từ nay passkey KHÔNG ký được trên `khoan-da.onrender.com`. Passkey
+      # nào đã đăng ký dưới RP ID cũ phải đăng ký lại.
       - key: KHOAN_DA_RP_ID
-        value: khoan-da.onrender.com
+        value: khoanda.com
       - key: KHOAN_DA_ORIGIN
-        value: https://khoan-da.onrender.com
+        value: https://khoanda.com
