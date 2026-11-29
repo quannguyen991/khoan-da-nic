@@ -124,6 +124,13 @@
     <string name="quet_chua_thay_noi_dung">Đây chỉ là đọc nhanh, chưa phải kết luận. Còn nghi thì bấm Xem kỹ.</string>
     <string name="quet_khong_co_chu">Không đọc được chữ nào trên màn hình này.</string>
     <string name="quet_xem_ky">Xem kỹ</string>
+    <string name="bb_menu_tieu_de">Bác cần làm gì?</string>
+    <string name="bb_kiem_tin_phu">Dán tin hoặc kể lại cho cháu</string>
+    <string name="bb_kiem_tra_con_phu">Hỏi con có đúng đang gọi không</string>
+    <string name="bb_chup_phu">Đọc chữ trên màn hình này</string>
+    <string name="bb_canh_phu">Báo ngay khi thấy dấu hiệu lừa</string>
+    <string name="bb_dung_canh_phu">Đang canh · bấm để tắt</string>
+    <string name="bb_dung_60s_phu">Bị giục chuyển tiền? Bấm đây</string>
     <string name="bb_dong">Đóng</string>
 
     <!-- ─── Trợ lý ngân hàng & chuyển cảnh (F3 / Lớp 2) — không buộc tội (§11) ─── -->

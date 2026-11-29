@@ -200,44 +200,93 @@ public class BongBongNoi extends Service {
      */
     private View menu;
 
+    /*
+     * ═════ GIAO DIỆN MENU — VẼ LẠI 29/11/2026 ═════
+     * Người dùng: "ấn vào pop up ra giao diện mấy chức năng hơi xấu và không đẹp". Bản cũ là
+     * năm nút Android mặc định (xám, chữ in) chồng trên nền tím. Nay: một thẻ trắng bo tròn,
+     * đầu thẻ có tên + nút X, mỗi việc là một hàng có biểu tượng tròn màu, tên việc và một dòng
+     * phụ ngắn. "Dừng 60 giây" tô đỏ vì là việc khẩn. Chạm ra ngoài thẻ cũng đóng (§4.6).
+     */
     private void moMenu() {
         if (menu != null) { dongMenu(); return; }
         try {
+            final float dp = getResources().getDisplayMetrics().density;
             android.widget.LinearLayout khung = new android.widget.LinearLayout(this);
             khung.setOrientation(android.widget.LinearLayout.VERTICAL);
             GradientDrawable nen = new GradientDrawable();
-            nen.setCornerRadius(24 * getResources().getDisplayMetrics().density);
-            nen.setColor(0xF22E1065);
+            nen.setCornerRadius(28 * dp);
+            nen.setColor(0xFFFFFFFF);
+            nen.setStroke((int) (2 * dp), 0xFF2E1065);
             khung.setBackground(nen);
-            int d = (int) (10 * getResources().getDisplayMetrics().density);
-            khung.setPadding(d, d, d, d);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) khung.setElevation(18 * dp);
+            int d = (int) (14 * dp);
+            khung.setPadding(d, (int) (10 * dp), d, d);
 
-            khung.addView(nutMenu(getString(R.string.bb_kiem_tin), "khoanda://loi-tat/kiem-tin-nhan"));
-            khung.addView(nutMenu(getString(R.string.bb_kiem_tra_con), "khoanda://loi-tat/kiem-tra-may-con"));
-            khung.addView(nutChup(getString(R.string.bb_chup_man_hinh)));
-            khung.addView(nutCanh());
-            khung.addView(nutMenu(getString(R.string.bb_dung_60s), "khoanda://loi-tat/dung-lai-60s"));
-
-            android.widget.Button dong = new android.widget.Button(this);
-            dong.setText(getString(R.string.bb_dong));
-            dong.setTextSize(16);
-            dong.setAllCaps(false);
-            dong.setMinHeight((int) (52 * getResources().getDisplayMetrics().density));
-            dong.setOnClickListener(new View.OnClickListener() {
+            // Đầu thẻ: tên app + câu hỏi, nút X bên phải.
+            android.widget.LinearLayout dau = new android.widget.LinearLayout(this);
+            dau.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+            dau.setGravity(Gravity.CENTER_VERTICAL);
+            dau.setPadding((int) (6 * dp), 0, 0, (int) (6 * dp));
+            android.widget.LinearLayout chuDau = new android.widget.LinearLayout(this);
+            chuDau.setOrientation(android.widget.LinearLayout.VERTICAL);
+            android.widget.TextView ten = new android.widget.TextView(this);
+            ten.setText(getString(R.string.app_name));
+            ten.setTextSize(14);
+            ten.setTextColor(0xFF6D28D9);
+            ten.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            chuDau.addView(ten);
+            android.widget.TextView hoi = new android.widget.TextView(this);
+            hoi.setText(getString(R.string.bb_menu_tieu_de));
+            hoi.setTextSize(20);
+            hoi.setTextColor(0xFF1E1B4B);
+            hoi.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            chuDau.addView(hoi);
+            dau.addView(chuDau, new android.widget.LinearLayout.LayoutParams(0,
+                    android.widget.LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+            ImageView x = new ImageView(this);
+            x.setImageResource(R.drawable.ic_bb_dong);
+            x.setContentDescription(getString(R.string.bb_dong));
+            int px = (int) (12 * dp);
+            x.setPadding(px, px, px, px);
+            GradientDrawable nenX = new GradientDrawable();
+            nenX.setShape(GradientDrawable.OVAL);
+            nenX.setColor(0xFFF3E8FF);
+            x.setBackground(nenX);
+            x.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) { dongMenu(); }
             });
-            khung.addView(dong);
+            dau.addView(x, new android.widget.LinearLayout.LayoutParams((int) (48 * dp), (int) (48 * dp)));
+            khung.addView(dau);
+
+            khung.addView(hang(R.drawable.ic_bb_tin, 0xFF6D28D9, 0xFFF5F3FF,
+                    getString(R.string.bb_kiem_tin), getString(R.string.bb_kiem_tin_phu),
+                    moTheoDich("khoanda://loi-tat/kiem-tin-nhan")));
+            khung.addView(hang(R.drawable.ic_bb_con, 0xFF0369A1, 0xFFF0F9FF,
+                    getString(R.string.bb_kiem_tra_con), getString(R.string.bb_kiem_tra_con_phu),
+                    moTheoDich("khoanda://loi-tat/kiem-tra-may-con")));
+            khung.addView(nutChup(getString(R.string.bb_chup_man_hinh)));
+            khung.addView(nutCanh());
+            khung.addView(hang(R.drawable.ic_bb_dung, 0xFFB91C1C, 0xFFFEF2F2,
+                    getString(R.string.bb_dung_60s), getString(R.string.bb_dung_60s_phu),
+                    moTheoDich("khoanda://loi-tat/dung-lai-60s")));
 
             WindowManager.LayoutParams m = new WindowManager.LayoutParams(
-                    (int) (260 * getResources().getDisplayMetrics().density),
+                    (int) (Math.min(340 * dp, getResources().getDisplayMetrics().widthPixels * 0.9f)),
                     WindowManager.LayoutParams.WRAP_CONTENT,
                     Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                             ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
                             : WindowManager.LayoutParams.TYPE_PHONE,
-                    // Menu CẦN nhận chạm, nhưng vẫn không được nuốt chạm ngoài nó.
-                    WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
+                    // Menu CẦN nhận chạm, nhưng vẫn không được nuốt chạm ngoài nó — chạm ngoài thì đóng.
+                    WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL
+                            | WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH,
                     PixelFormat.TRANSLUCENT);
             m.gravity = Gravity.CENTER;
+            khung.setOnTouchListener(new View.OnTouchListener() {
+                @Override public boolean onTouch(View v, MotionEvent e) {
+                    if (e.getAction() == MotionEvent.ACTION_OUTSIDE) { dongMenu(); return true; }
+                    return false;
+                }
+            });
 
             menu = khung;
             wm.addView(menu, m);
@@ -248,16 +297,76 @@ public class BongBongNoi extends Service {
         }
     }
 
-    private android.widget.Button nutMenu(String chu, final String dich) {
-        android.widget.Button b = new android.widget.Button(this);
-        b.setText(chu);
-        b.setTextSize(17);              // §4.5 — chữ tiếng Việt cần chỗ
-        b.setAllCaps(false);
-        b.setMinHeight((int) (56 * getResources().getDisplayMetrics().density));   // §4.4
-        b.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { dongMenu(); moSau(dich); }
+    private Runnable moTheoDich(final String dich) {
+        return new Runnable() { @Override public void run() { dongMenu(); moSau(dich); } };
+    }
+
+    /** Một hàng của menu: biểu tượng tròn màu, tên việc, dòng phụ, mũi tên. Vùng chạm ≥ 64dp (§4.4). */
+    private View hang(int bieuTuong, int mau, int nenNhat, String chu, String phu, final Runnable khiBam) {
+        float dp = getResources().getDisplayMetrics().density;
+        android.widget.LinearLayout h = new android.widget.LinearLayout(this);
+        h.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+        h.setGravity(Gravity.CENTER_VERTICAL);
+        h.setMinimumHeight((int) (64 * dp));
+        int p = (int) (10 * dp);
+        h.setPadding(p, p, p, p);
+        GradientDrawable nen = new GradientDrawable();
+        nen.setCornerRadius(18 * dp);
+        nen.setColor(nenNhat);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            h.setBackground(new android.graphics.drawable.RippleDrawable(
+                    android.content.res.ColorStateList.valueOf(0x22000000 | (mau & 0x00FFFFFF)), nen, null));
+        } else {
+            h.setBackground(nen);
+        }
+        android.widget.LinearLayout.LayoutParams lpH = new android.widget.LinearLayout.LayoutParams(
+                android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+                android.widget.LinearLayout.LayoutParams.WRAP_CONTENT);
+        lpH.topMargin = (int) (8 * dp);
+        h.setLayoutParams(lpH);
+
+        ImageView icon = new ImageView(this);
+        icon.setImageResource(bieuTuong);
+        icon.setColorFilter(0xFFFFFFFF);
+        int pi = (int) (10 * dp);
+        icon.setPadding(pi, pi, pi, pi);
+        GradientDrawable tron = new GradientDrawable();
+        tron.setShape(GradientDrawable.OVAL);
+        tron.setColor(mau);
+        icon.setBackground(tron);
+        h.addView(icon, new android.widget.LinearLayout.LayoutParams((int) (44 * dp), (int) (44 * dp)));
+
+        android.widget.LinearLayout chu2 = new android.widget.LinearLayout(this);
+        chu2.setOrientation(android.widget.LinearLayout.VERTICAL);
+        chu2.setPadding((int) (12 * dp), 0, (int) (6 * dp), 0);
+        android.widget.TextView tieuDe = new android.widget.TextView(this);
+        tieuDe.setText(chu);
+        tieuDe.setTextSize(17);                 // §4.5 — chữ tiếng Việt cần chỗ
+        tieuDe.setTextColor(0xFF1E1B4B);
+        tieuDe.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        tieuDe.setLineSpacing(0f, 1.15f);
+        chu2.addView(tieuDe);
+        if (phu != null) {
+            android.widget.TextView dongPhu = new android.widget.TextView(this);
+            dongPhu.setText(phu);
+            dongPhu.setTextSize(14);
+            dongPhu.setTextColor(0xFF6B6790);
+            dongPhu.setLineSpacing(0f, 1.15f);
+            chu2.addView(dongPhu);
+        }
+        h.addView(chu2, new android.widget.LinearLayout.LayoutParams(0,
+                android.widget.LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+
+        ImageView toi = new ImageView(this);
+        toi.setImageResource(R.drawable.ic_bb_toi);
+        toi.setColorFilter(mau);
+        h.addView(toi, new android.widget.LinearLayout.LayoutParams((int) (22 * dp), (int) (22 * dp)));
+
+        h.setClickable(true);
+        h.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { khiBam.run(); }
         });
-        return b;
+        return h;
     }
 
     /**
@@ -265,14 +374,10 @@ public class BongBongNoi extends Service {
      * ảnh là tin nhắn bác đang xem chứ không phải cái nút. Hộp xác nhận của Android hiện ra ngay
      * sau đó (`ChupManHinhActivity`). Máy không mở được thì rơi về chỗ chọn ảnh như trước.
      */
-    private android.widget.Button nutChup(String chu) {
-        android.widget.Button b = new android.widget.Button(this);
-        b.setText(chu);
-        b.setTextSize(17);
-        b.setAllCaps(false);
-        b.setMinHeight((int) (56 * getResources().getDisplayMetrics().density));
-        b.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
+    private View nutChup(String chu) {
+        return hang(R.drawable.ic_bb_chup, 0xFF7C3AED, 0xFFF5F3FF, chu, getString(R.string.bb_chup_phu),
+                new Runnable() {
+            @Override public void run() {
                 dongMenu();
                 final View goc = bong;
                 if (goc == null || !ChupManHinh.duocHoTro()) { moSau("khoanda://loi-tat/quet-anh"); return; }
@@ -300,7 +405,6 @@ public class BongBongNoi extends Service {
                 }, 5000);
             }
         });
-        return b;
     }
 
     /**
@@ -308,15 +412,13 @@ public class BongBongNoi extends Service {
      * của Android mỗi lần bật; đang canh thì nút đổi thành "Dừng canh màn hình". Xem
      * `ChupManHinhService` cho trần thời gian và cách tắt.
      */
-    private android.widget.Button nutCanh() {
+    private View nutCanh() {
         final boolean dangCanh = ChupManHinhService.dangCanh;
-        android.widget.Button b = new android.widget.Button(this);
-        b.setText(getString(dangCanh ? R.string.bb_dung_canh : R.string.bb_canh_man_hinh));
-        b.setTextSize(17);
-        b.setAllCaps(false);
-        b.setMinHeight((int) (56 * getResources().getDisplayMetrics().density));
-        b.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
+        return hang(R.drawable.ic_bb_canh, dangCanh ? 0xFF047857 : 0xFF4338CA, dangCanh ? 0xFFECFDF5 : 0xFFEEF2FF,
+                getString(dangCanh ? R.string.bb_dung_canh : R.string.bb_canh_man_hinh),
+                getString(dangCanh ? R.string.bb_dung_canh_phu : R.string.bb_canh_phu),
+                new Runnable() {
+            @Override public void run() {
                 dongMenu();
                 if (dangCanh) { goiDichVuCanh(ChupManHinhService.HANH_DONG_DUNG); return; }
                 if (!ChupManHinh.duocHoTro()) { moSau("khoanda://loi-tat/quet-anh"); return; }
@@ -331,7 +433,6 @@ public class BongBongNoi extends Service {
                 }
             }
         });
-        return b;
     }
 
     private void goiDichVuCanh(String hanhDong) {

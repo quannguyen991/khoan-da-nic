@@ -110,6 +110,13 @@
     <string name="quet_chua_thay_noi_dung">This was a quick read, not a verdict. If unsure, tap Check closely.</string>
     <string name="quet_khong_co_chu">No text could be read on this screen.</string>
     <string name="quet_xem_ky">Check closely</string>
+    <string name="bb_menu_tieu_de">What do you need?</string>
+    <string name="bb_kiem_tin_phu">Paste it or tell me about it</string>
+    <string name="bb_kiem_tra_con_phu">Ask if your child is really calling</string>
+    <string name="bb_chup_phu">Read the text on this screen</string>
+    <string name="bb_canh_phu">Warn me when scam signs appear</string>
+    <string name="bb_dung_canh_phu">Watching now · tap to turn off</string>
+    <string name="bb_dung_60s_phu">Being rushed to pay? Tap here</string>
     <string name="bb_dong">Close</string>
 
     <!-- ─── Bank call assistant & context switch (F3 / Layer 2) — conditional wording (§11) ─── -->

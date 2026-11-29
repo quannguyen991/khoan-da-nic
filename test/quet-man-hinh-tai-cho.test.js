@@ -61,7 +61,7 @@ test('canh màn hình: không quét chính Khoan Đã, không quét khi thẻ đ
 });
 
 test('bong bóng: nút canh đi qua hộp xác nhận của Android; đang canh thì thành nút Dừng', () => {
-  const i = BONG.indexOf('Button nutCanh()');
+  const i = BONG.indexOf("View nutCanh()");
   const khoi = BONG.slice(i, BONG.indexOf('void goiDichVuCanh'));
   assert.match(khoi, /ChupManHinhActivity\.class/);
   assert.match(khoi, /CHE_DO_LIEN_TUC/);
