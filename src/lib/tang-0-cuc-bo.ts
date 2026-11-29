@@ -50,6 +50,7 @@ const GOI_MAC_DINH: GoiLuatCucBo = {
     'vietcombank', 'bidv', 'vietinbank', 'agribank', 'techcombank', 'mbbank',
     'vpbank', 'acb', 'sacombank', 'tpbank', 'hdbank', 'vib', 'msb', 'ocb', 'shb', 'seabank',
     'momo', 'zalopay', 'vnpay', 'viettel money',
+    'thu hồi tiền', 'lấy lại tiền', 'phí thường niên', 'viện phí', 'cộng tác viên', 'chốt đơn', 'điểm thưởng', 'esim', 'cục xuất nhập cảnh',
   ],
   allowlistTenMien: [
     'dichvucong.gov.vn', 'bocongan.gov.vn', 'csgt.vn', 'gdt.gov.vn', 'thuedientu.gdt.gov.vn',

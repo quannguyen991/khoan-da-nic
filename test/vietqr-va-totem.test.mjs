@@ -138,5 +138,17 @@ describe('Bộ sàng lọc Tầng 0 tại máy (`tang-0-cuc-bo.ts`)', () => {
     assert.equal(rustDesk.coDauHieu, true);
     assert.equal(rustDesk.nhanDeXuat, 'CAO');
     assert.equal(rustDesk.canThiep, 'PROTECTED_CRITICAL');
+
+    const thuHoi = sangLocTinDenTaiMay('Hỗ trợ thu hồi tiền bị lừa đảo 100%, tra cứu tại hotro-thuhoi.top');
+    assert.equal(thuHoi.coDauHieu, true);
+    assert.equal(thuHoi.nhanDeXuat, 'CAO');
+
+    const ctv = sangLocTinDenTaiMay('Tuyển cộng tác viên chốt đơn tại nhà, xem chi tiết tại viecnhe-ctv.shop');
+    assert.equal(ctv.coDauHieu, true);
+    assert.equal(ctv.nhanDeXuat, 'CAO');
+
+    const diemThuong = sangLocTinDenTaiMay('Viettel thông báo điểm thưởng sắp hết hạn, đổi quà tại viettel-diemthuong.top');
+    assert.equal(diemThuong.coDauHieu, true);
+    assert.equal(diemThuong.nhanDeXuat, 'CAO');
   });
 });

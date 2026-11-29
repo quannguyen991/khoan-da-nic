@@ -38,6 +38,7 @@ test('1. SMS/Thông báo Hướng A: đọc app SMS mặc định qua Notificati
   assert.match(dtb, /rustdesk/, 'DocThongBao phải nhận diện công cụ điều khiển từ xa');
   assert.match(dtb, /hoan thue/, 'DocThongBao phải nhận diện bẫy hoàn thuế');
   assert.ok(!/Log\.[dvie]\(/.test(dtb), '§6.9 — không được ghi log nội dung thông báo');
+  assert.match(dtb, /DAU_HIEU_CHIEU_MOI/);
   assert.match(PLUGIN, /trangThaiAppTinNhanMacDinh/);
   assert.match(NATIVE_TS, /trangThaiAppTinNhanMacDinh/);
 });

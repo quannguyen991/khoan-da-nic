@@ -338,18 +338,22 @@ public class DocThongBao extends NotificationListenerService {
      */
     private static final Pattern DAU_HIEU_MA =
             Pattern.compile(
-                    "\\b(otp|m\u00e3 x\u00e1c th\u1ef1c|m\u00e3 giao d\u1ecbch|ma xac thuc|ma xac nhan|ma otp|mat khau|ma pin|ma cvv)\\b",
+                    "\\b(otp|m\u00e3 x\u00e1c th\u1ef1c|m\u00e3 giao d\u1ecbch|ma xac thuc|ma xac nhan|ma otp|mat khau|ma pin|ma cvv|cvv2|m\u00e3 b\u1ea3o m\u1eadt|ma bao mat|s\u1ed1 th\u1ebb|so the)\\b",
                     Pattern.CASE_INSENSITIVE);
 
     private static final Pattern DAU_HIEU_TIEN =
             Pattern.compile(
                     "(chuy\u1ec3n kho\u1ea3n|chuy\u1ec3n ti\u1ec1n|chuyen tien|chuyen khoan"
                     + "|t\u00e0i kho\u1ea3n an to\u00e0n|tai khoan an toan|n\u1ed9p ti\u1ec1n|nop tien|so tai khoan|\\bstk\\b"
-                    + "|\u0111\u00f3ng ph\u00ed|dong phi|ti\u1ec1n c\u1ecdc|tien coc|ph\u00ed h\u1ed3 s\u01a1|phi ho so"
+                    + "|\u0111\u00f3ng ph\u00ed|dong phi|ti\u1ec1n c\u1ecdc|tien coc|\u0111\u1eb7t c\u1ecdc|dat coc|ph\u00ed h\u1ed3 s\u01a1|phi ho so"
                     + "|t\u1ea1m gi\u1eef|tam giu|b\u1ea3o l\u00e3nh|bao lanh|ho\u00e0n thu\u1ebf|hoan thue"
-                    + "|c\u1eaft \u0111i\u1ec7n|cat dien|gi\u1ea3i ng\u00e2n|giai ngan|n\u00e2ng h\u1ea1n m\u1ee9c|nang han muc"
+                    + "|c\u1eaft \u0111i\u1ec7n|cat dien|ti\u1ec1n \u0111i\u1ec7n|tien dien|ti\u1ec1n n\u01b0\u1edbc|tien nuoc"
+                    + "|gi\u1ea3i ng\u00e2n|giai ngan|n\u00e2ng h\u1ea1n m\u1ee9c|nang han muc"
                     + "|h\u1ed9i vi\u00ean|hoi vien|tr\u1eeb[^.]{0,18}th\u00e1ng|tru[^.]{0,18}thang"
-                    + "|mua h\u00e0ng \u1ea3o|mua hang ao|th\u00f4ng quan|thong quan|thu h\u1ed3i v\u1ed1n|thu hoi von|ph\u00ed k\u00edch ho\u1ea1t|phi kich hoat)",
+                    + "|mua h\u00e0ng \u1ea3o|mua hang ao|th\u00f4ng quan|thong quan|thu h\u1ed3i v\u1ed1n|thu hoi von"
+                    + "|ph\u00ed k\u00edch ho\u1ea1t|phi kich hoat|ph\u00ed gi\u1ea3i t\u1ecfa|phi giai toa|ph\u00ed \u0111\u1ed1i \u1ee9ng|phi doi ung"
+                    + "|ph\u00ed th\u01b0\u1eddng ni\u00ean|phi thuong nien|vi\u1ec7n ph\u00ed|vien phi|chuy\u1ec3n nh\u1ea7m|chuyen nham"
+                    + "|hoa h\u1ed3ng|hoa hong|n\u1ea1p nhi\u1ec7m v\u1ee5|nap nhiem vu|l\u00e0m nhi\u1ec7m v\u1ee5|lam nhiem vu)",
                     Pattern.CASE_INSENSITIVE);
 
     private static final Pattern DAU_HIEU_EP =
@@ -359,18 +363,35 @@ public class DocThongBao extends NotificationListenerService {
                     + "|c\u1eadp nh\u1eadt|cap nhat|x\u00e1c th\u1ef1c|xac thuc|\u0111\u1ed3ng b\u1ed9|dong bo"
                     + "|kh\u1ea9n c\u1ea5p|khan cap|t\u1ea1m kh\u00f3a|tam khoa|phong t\u1ecfa|phong toa"
                     + "|kh\u1edfi t\u1ed1|khoi to|l\u1ec7nh b\u1eaft|lenh bat|tri\u1ec7u t\u1eadp|trieu tap"
+                    + "|h\u1ee7y th\u1ebb|huy the|kh\u00f3a sim|khoa sim|c\u1eaft s\u00f3ng|cat song|thu h\u1ed3i sim|thu hoi sim|h\u1ebft h\u1ea1n|het han"
+                    + "|c\u1ea5p c\u1ee9u|cap cuu|tai n\u1ea1n|tai nan|\u0111ang m\u1ed5|dang mo"
                     + "|\u0111\u1eebng n\u00f3i|dung noi|kh\u00f4ng \u0111\u01b0\u1ee3c k\u1ec3|khong duoc ke)",
                     Pattern.CASE_INSENSITIVE);
 
     private static final Pattern DAU_HIEU_CO_QUAN =
             Pattern.compile(
                     "(c\u00f4ng an|cong an|c\u1ea3nh s\u00e1t|canh sat|vi\u1ec7n ki\u1ec3m s\u00e1t|vien kiem sat"
-                    + "|to\u00e0 \u00e1n|t\u00f2a \u00e1n|toa an|c\u1ee5c thu\u1ebf|cuc thue|t\u1ed5ng c\u1ee5c thu\u1ebf|tong cuc thue"
+                    + "|to\u00e0 \u00e1n|t\u00f2a \u00e1n|toa an|t\u00f2a \u00e1n nh\u00e2n d\u00e2n|toa an nhan dan"
+                    + "|c\u1ee5c thu\u1ebf|cuc thue|t\u1ed5ng c\u1ee5c thu\u1ebf|tong cuc thue|c\u1ee5c xu\u1ea5t nh\u1eadp c\u1ea3nh|cuc xuat nhap canh"
+                    + "|s\u1edf giao th\u00f4ng|so giao thong|ng\u00e2n h\u00e0ng nh\u00e0 n\u01b0\u1edbc|ngan hang nha nuoc"
                     + "|\u0111i\u1ec7n l\u1ef1c|dien luc|evn|h\u1ea3i quan|hai quan"
                     + "|b\u1ed9 c\u00f4ng an|bo cong an|ph\u1ea1t ngu\u1ed9i|phat nguoi|csgt|bhxh|vneid|vssid|etax"
-                    + "|vietnampost|vnpost|viettelpost|viettel post|\\bghn\\b|\\bghtk\\b"
+                    + "|vietnampost|vnpost|viettelpost|viettel post|\\bghn\\b|\\bghtk\\b|j&t|shopee express|lazada|tiktok shop"
+                    + "|viettel|vinaphone|mobifone|s\u00e0n v\u00e0ng|san vang|s\u00e0n ch\u1ee9ng kho\u00e1n|san chung khoan"
                     + "|vietcombank|bidv|vietinbank|agribank|techcombank|mbbank|vpbank|sacombank|hdbank|tpbank|vib|seabank"
                     + "|momo|zalopay|vnpay|viettelmoney)",
+                    Pattern.CASE_INSENSITIVE);
+
+    private static final Pattern DAU_HIEU_CHIEU_MOI =
+            Pattern.compile(
+                    "(c\u1ed9ng t\u00e1c vi\u00ean|cong tac vien|\\bctv\\b|vi\u1ec7c nh\u1eb9|viec nhe|ch\u1ed1t \u0111\u01a1n|chot don"
+                    + "|t\u0103ng t\u01b0\u01a1ng t\u00e1c|tang tuong tac|xem video ki\u1ebfm ti\u1ec1n|xem video kiem tien"
+                    + "|thu h\u1ed3i ti\u1ec1n|thu hoi tien|l\u1ea5y l\u1ea1i ti\u1ec1n|lay lai tien"
+                    + "|cam k\u1ebft l\u1ee3i nhu\u1eadn|cam ket loi nhuan|bao l\u1eddi|bao loi|kh\u00f4ng r\u1ee7i ro|khong rui ro"
+                    + "|\u0111\u1ecdc l\u1ec7nh|doc lenh|l\u00e3i su\u1ea5t cao|lai suat cao"
+                    + "|\u0111i\u1ec3m th\u01b0\u1edfng|diem thuong|tr\u00fang th\u01b0\u1edfng|trung thuong|nh\u1eadn qu\u00e0|nhan qua|tri \u00e2n|tri an"
+                    + "|b\u00ecnh ch\u1ecdn|binh chon|cu\u1ed9c thi \u1ea3nh|cuoc thi anh"
+                    + "|\u0111\u0103ng nh\u1eadp thi\u1ebft b\u1ecb l\u1ea1|dang nhap thiet bi la|nick b\u1ecb hack|nick bi hack)",
                     Pattern.CASE_INSENSITIVE);
 
     private static final List<String> ALLOWLIST_TEN_MIEN = Arrays.asList(
@@ -509,6 +530,8 @@ public class DocThongBao extends NotificationListenerService {
         }
         boolean coTien = DAU_HIEU_TIEN.matcher(noiDung).find() || DAU_HIEU_TIEN.matcher(kd).find();
         boolean coEp = DAU_HIEU_EP.matcher(noiDung).find() || DAU_HIEU_EP.matcher(kd).find();
+        boolean coChieuMoi = !CANH_BAO_NGAN_HANG_THAT.matcher(kd).find()
+                && (DAU_HIEU_CHIEU_MOI.matcher(noiDung).find() || DAU_HIEU_CHIEU_MOI.matcher(kd).find());
 
         boolean coMa = false;
         if (!CANH_BAO_NGAN_HANG_THAT.matcher(kd).find()) {
@@ -565,7 +588,7 @@ public class DocThongBao extends NotificationListenerService {
         boolean r8 = coMa && coEp;
         boolean r5 = coDuoiRuiRo && (coMaoDanh || coTien || coEp || coUrl);
         boolean r7 = coBiMat && (coMaoDanh || coTien || coMa);
-        boolean coDien = (coTien && coEp) || (coMaoDanh && (coTien || coMa));
+        boolean coDien = (coTien && coEp) || (coMaoDanh && (coTien || coMa)) || (coChieuMoi && (coTien || coEp || coUrl || coMaoDanh));
 
         return r1 || r2 || r8 || r5 || r7 || coDien;
     }

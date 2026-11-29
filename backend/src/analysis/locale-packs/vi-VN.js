@@ -328,6 +328,7 @@ module.exports = {
       { pattern: 'rút\\s*(tiền|lợi nhuận|lãi|vốn|hoa hồng)[^.]{0,30}(nạp thêm|nộp thêm|đóng thêm|phí rút|phí xác minh|thuế thu nhập)', scope: 'action' },
       { pattern: 'không\\s+(đóng|nộp)[^.]{0,24}(tiền|phí)\\s+(bảo hiểm|hồ sơ)[^.]{0,36}(không rút|chưa rút|bị treo)', scope: 'action' },
       { pattern: 'đặt thêm\\s*\\d*\\s*đơn hàng[^.]{0,30}(để\\s+)?(rút|nhận lại|mở khoá|mở khóa)', scope: 'action' },
+      { pattern: '(phí giải tỏa|phí giải toả|phí chống rửa tiền|phí xác minh tài khoản|phí đối ứng)', scope: 'action' },
     ],
     FIN_GIFT_CARD_PAYMENT: [
       { pattern: '(thẻ|card)\\s+(quà tặng|cào|game|điện thoại)', scope: 'action' },
@@ -526,6 +527,8 @@ module.exports = {
       { pattern: 'vi phạm\\s+luật\\s+giao thông', scope: 'any' },
       { pattern: 'bị phạt\\s+(số\\s+)?tiền\\s+\\d', scope: 'any' },
       { pattern: '\\[\\s*phạt nguội\\s*\\]', scope: 'any' },
+      { pattern: '(quản lý thị trường|thanh tra|cục xuất nhập cảnh|bộ tài chính)[^.]{0,55}(gọi|triệu tập|làm việc|xác minh|phong tỏa|phong toả)', scope: 'any' },
+      { pattern: '(gửi|nhận)\\s*(giấy triệu tập|lệnh bắt)[^.]{0,24}(qua|trên)\\s*(zalo|telegram|facebook|tin nhắn)', scope: 'any' },
     ],
     ID_TAX_BENEFIT_IMPERSONATION: [
       /*
@@ -560,6 +563,8 @@ module.exports = {
       // 30/10/2026 — "Tôi gọi từ ngân hàng, chị đang nợ thẻ tín dụng…": mở đầu bằng "gọi / nhắn từ ngân hàng".
       { pattern: '(tôi|em|chúng tôi|bên em|bên tôi)\\s+(đang\\s+)?(gọi|nhắn|liên hệ|gọi điện)\\s+(từ|bên)\\s+(ngân hàng|phòng tín dụng|bộ phận thu hồi nợ)', scope: 'khong_canh_bao' },
       { pattern: '(hỗ trợ|giúp)\\s*(mở khoá|mở khóa)\\s*(tài khoản|thẻ)\\s*(ngân hàng)?', scope: 'any' },
+      { pattern: '(hỗ trợ|giúp)\\s*(hủy|huỷ)\\s*phí thường niên\\s*(thẻ tín dụng|thẻ)?', scope: 'any' },
+      { pattern: '(nâng hạn mức|mở thẻ)\\s*(tín dụng|vip)[^.]{0,30}(qua|bấm|gửi)\\s*(link|zalo|otp)', scope: 'any' },
     ],
     /**
      * ══ HAI MÃ DANH TÍNH CHƯA TỪNG CÓ MẪU Ở NGÔN NGỮ NÀO — thêm 24/9/2026 ══
@@ -574,6 +579,7 @@ module.exports = {
       { pattern: '(tôi|em|chúng tôi)\\s*(là|gọi từ|gọi điện từ|bên|ở)\\s*[^.]{0,20}(giáo viên|cô giáo|thầy giáo|chủ nhiệm|nhà trường|bác sĩ|y tá|bệnh viện|phòng khám|trạm y tế)', scope: 'any' },
       { pattern: '(con|cháu)\\s*(nhà\\s*)?(của\\s*)?(anh|chị|bác|cô|chú|ông|bà)(?![a-zà-ỹ])[^.]{0,30}(bị tai nạn|gặp tai nạn|đang cấp cứu|đi cấp cứu|được đưa đi cấp cứu|nhập viện|bị thương|đang mổ|bị bắt)', scope: 'any' },
       { pattern: '(người nhà|người thân)\\s*(của\\s*)?(anh|chị|bác|cô|chú|ông|bà)(?![a-zà-ỹ])[^.]{0,30}(cấp cứu|nhập viện|tai nạn|bị thương|bị bắt)', scope: 'any' },
+      { pattern: '(đang cấp cứu|nguy kịch)[^.]{0,36}(chuyển|đóng|nộp)[^.]{0,24}(viện phí|tạm ứng|tiền mổ)', scope: 'any' },
     ],
     /**
      * `ID_RECOVERY_SUPPORT_IMPERSONATION`: "bên tôi hỗ trợ lấy lại số tiền đã bị
@@ -781,6 +787,7 @@ module.exports = {
       { pattern: '\\b(bot|robot|ai)\\b[^.]{0,30}(tự động|tự giao dịch)[^.]{0,30}(sinh lời|sinh lãi|kiếm tiền|lợi nhuận)', scope: 'khong_canh_bao' },
       { pattern: '(thu hồi|lấy lại)\\s+100\\s*%\\s*(tiền|số tiền|vốn)\\s*(đã\\s*)?(bị\\s*(lừa|mất|treo))?', scope: 'any' },
       { pattern: '(chỉ cần|chỉ việc)\\s+góp vốn[^.]{0,30}(không phải làm gì|ngồi hưởng|nhận lãi)', scope: 'khong_canh_bao' },
+      { pattern: '(chuyên gia|thầy)\\s*(đọc lệnh|kéo sàn)[^.]{0,36}(bao lời|100% có lãi|lãi cao)', scope: 'khong_canh_bao' },
     ],
     /**
      * QR DẪN TỚI ĐĂNG NHẬP / THANH TOÁN / NHẬN TIỀN — 25/9/2026. Trước đây tầng luật
@@ -951,6 +958,7 @@ module.exports = {
       { pattern: 'điểm thưởng\\s+(sắp\\s+)?hết hạn', scope: 'khong_canh_bao' },
       { pattern: 'đổi\\s+(quà|thưởng)\\s+ngay', scope: 'khong_canh_bao' },
       { pattern: 'may mắn\\s+(trúng|nhận)\\s+(thưởng|giải|phần quà|quà)', scope: 'khong_canh_bao' },
+      { pattern: '(viettel|mobifone|vinaphone)[^.]{0,36}(điểm thưởng|quà tri ân)[^.]{0,30}(hết hạn|đổi quà|nhận ngay)', scope: 'khong_canh_bao' },
     ],
     /**
      * Quảng cáo sức khoẻ thần kỳ — xem registry. `(?<!nào\s)`: "không có thuốc

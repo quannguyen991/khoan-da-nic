@@ -129,4 +129,23 @@ test('mở rộng thương hiệu Việt Nam: phát hiện giả mạo MoMo, eTa
   });
   assert.ok(rQrSaiCrc.maLyDo.includes('FIN_TRANSFER_MEMO_MISMATCH'));
   assert.strictEqual(rQrSaiCrc.nhan, 'NGHI_NGO');
+
+  // Kịch bản mở rộng 2026: phí giải tỏa, xuất nhập cảnh, hủy phí thường niên, cấp cứu giả người thân, đọc lệnh bao lời, điểm thưởng hết hạn
+  const rPhiGiaiToa = analyze({ vanBan: 'Chuyển ngay phí giải tỏa 2 triệu để thu hồi tiền bị treo' });
+  assert.ok(rPhiGiaiToa.maLyDo.includes('FIN_RECOVERY_FEE'));
+
+  const rXuatNhapCanh = analyze({ vanBan: 'Cục xuất nhập cảnh thông báo hộ chiếu có vấn đề, yêu cầu xác minh ngay' });
+  assert.ok(rXuatNhapCanh.maLyDo.includes('ID_AUTHORITY_IMPERSONATION'));
+
+  const rPhiThuongNien = analyze({ vanBan: 'Nhân viên ngân hàng hỗ trợ hủy phí thường niên thẻ tín dụng, gửi OTP ngay' });
+  assert.ok(rPhiThuongNien.maLyDo.includes('ID_BANK_IMPERSONATION'));
+
+  const rCapCuu = analyze({ vanBan: 'Con đang cấp cứu cần chuyển tiền viện phí gấp vào số tài khoản bác sĩ' });
+  assert.ok(rCapCuu.maLyDo.includes('ID_FAMILY_EMERGENCY_THIRD_PARTY'));
+
+  const rDocLenh = analyze({ vanBan: 'Nhóm chuyên gia đọc lệnh cam kết bao lời 15% mỗi ngày không rủi ro' });
+  assert.ok(rDocLenh.maLyDo.includes('OFF_INVESTMENT_GUARANTEE'));
+
+  const rDiemThuong = analyze({ vanBan: 'Viettel thông báo điểm thưởng sắp hết hạn, bấm nhận quà ngay' });
+  assert.ok(rDiemThuong.maLyDo.includes('OFF_PRIZE_GIFT'));
 });
