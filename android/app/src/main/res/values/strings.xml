@@ -109,6 +109,21 @@
     <string name="chup_tieu_de">Đang chụp màn hình để kiểm</string>
     <string name="chup_noi_dung">Chỉ chụp một lần rồi tự tắt. Không quay video.</string>
     <string name="chup_loi">Chưa chụp được màn hình. Bác thử lại, hoặc tự chụp rồi chia sẻ vào Khoan Đã nhé.</string>
+    <string name="bb_canh_man_hinh">Canh màn hình 5 phút</string>
+    <string name="bb_dung_canh">Dừng canh màn hình</string>
+    <string name="canh_tieu_de">Khoan Đã đang canh màn hình</string>
+    <string name="canh_noi_dung">Đọc chữ ngay trên máy, không ghi lại, không gửi đi. Tự tắt sau 5 phút.</string>
+    <string name="canh_dung">Dừng</string>
+    <string name="canh_da_tat">Đã tắt canh màn hình.</string>
+    <string name="quet_dang_doc">Đang đọc màn hình…</string>
+    <string name="quet_co_dau_hieu_tieu_de">Màn hình này có dấu hiệu lừa đảo</string>
+    <string name="quet_co_dau_hieu_noi_dung">Đừng chuyển tiền, đừng bấm đường dẫn, đừng đọc mã cho ai.</string>
+    <string name="quet_co_tien_tieu_de">Màn hình có nhắc tới tiền hoặc đường dẫn</string>
+    <string name="quet_co_tien_noi_dung">Khoan làm theo. Bấm Xem kỹ để kiểm trước.</string>
+    <string name="quet_chua_thay_tieu_de">Chưa thấy dấu hiệu rõ</string>
+    <string name="quet_chua_thay_noi_dung">Đây chỉ là đọc nhanh, chưa phải kết luận. Còn nghi thì bấm Xem kỹ.</string>
+    <string name="quet_khong_co_chu">Không đọc được chữ nào trên màn hình này.</string>
+    <string name="quet_xem_ky">Xem kỹ</string>
     <string name="bb_dong">Đóng</string>
 
     <!-- ─── Trợ lý ngân hàng & chuyển cảnh (F3 / Lớp 2) — không buộc tội (§11) ─── -->
@@ -147,5 +162,6 @@
     <string name="bb_nhan_tong_dai">Đầu số tổng đài lạ</string>
     <string name="bb_nhan_da_gan">Số từng bị gắn nhãn</string>
     <string name="kiem_link_ten">Kiểm link với Khoan Đã</string>
+    <string name="kiem_link_khong_co_trinh_duyet">Chưa thấy trình duyệt khác trên máy để mở tiếp liên kết này</string>
     <string name="tile_chup_nhanh">Chụp kiểm Khoan Đã</string>
 </resources>

@@ -80,13 +80,12 @@ const VERSION_INFO: Record<number, number> = {
   8: 0x085bc,
 };
 
-export function taoMaTranQr(noiDung: string): { size: number; modules: boolean[][] } {
+export function taoMaTranQr(noiDung: string): { size: number; modules: boolean[][] } | null {
   const bytes = Array.from(new TextEncoder().encode(noiDung));
   // 2 byte header (4-bit mode 0100 + 8-bit length + 4-bit terminator) -> cần dataCap >= bytes.length + 2
-  const spec = VERSIONS_L.find((v) => v.dataCap >= bytes.length + 2)
-    ?? VERSIONS_L[VERSIONS_L.length - 1]!;
-  const maxBytes = spec.dataCap - 2;
-  const payload = bytes.slice(0, maxBytes);
+  const spec = VERSIONS_L.find((v) => v.dataCap >= bytes.length + 2);
+  if (!spec) return null;
+  const payload = bytes;
 
   const bits: number[] = [];
   const pushBits = (val: number, len: number) => {
@@ -298,7 +297,9 @@ export function taoMaTranQr(noiDung: string): { size: number; modules: boolean[]
 }
 
 export function veQrRaCanvas(canvas: HTMLCanvasElement, noiDung: string, pixelSize = 240): string | null {
-  const { size, modules } = taoMaTranQr(noiDung);
+  const matrix = taoMaTranQr(noiDung);
+  if (!matrix) return null;
+  const { size, modules } = matrix;
   const quiet = 4;
   const total = size + quiet * 2;
   const cell = Math.max(4, Math.floor(pixelSize / total));

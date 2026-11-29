@@ -67,6 +67,32 @@ public final class ChupManHinh {
         return "data:image/jpeg;base64," + Base64.encodeToString(b, Base64.NO_WRAP);
     }
 
+    /**
+     * ═════ ĐỌC TẠI CHỖ — 29/11/2026 ═════
+     * Chụp xong KHÔNG nhảy sang app nữa: đọc chữ trên máy rồi hiện `TheQuetManHinh` đè lên app bác
+     * đang dùng. Ảnh vẫn giữ trong bộ nhớ: "Xem kỹ" mở Khoan Đã với đúng ảnh đó (đường cũ), "Đóng"
+     * thì xoá ngay. Không vẽ được thẻ hoặc OCR hỏng ⇒ rơi về đường cũ: mở app với ảnh.
+     */
+    static void docTaiCho(final Context ctx, String dataUri) {
+        final Context ung = ctx.getApplicationContext();
+        final Runnable xemKy = new Runnable() { @Override public void run() { moAppVoiAnh(ung); } };
+        final Runnable xoa = new Runnable() { @Override public void run() { layVaXoa(); } };
+        if (!TheQuetManHinh.hien(ung, TheQuetManHinh.DANG_DOC, null, xoa)) { moAppVoiAnh(ung); return; }
+        OcrTaiMay.nhanDienTuDataUri(dataUri, new OcrTaiMay.KetQua() {
+            @Override public void xong(String vanBan, boolean dangKiem, boolean coTien) {
+                int loai = dangKiem ? TheQuetManHinh.CO_DAU_HIEU
+                        : coTien ? TheQuetManHinh.CO_TIEN
+                        : (vanBan == null || vanBan.trim().isEmpty()) ? TheQuetManHinh.KHONG_CO_CHU
+                        : TheQuetManHinh.CHUA_THAY;
+                if (!TheQuetManHinh.hien(ung, loai, xemKy, xoa)) moAppVoiAnh(ung);
+            }
+            @Override public void hong(String maLoi) {
+                TheQuetManHinh.an(ung);
+                moAppVoiAnh(ung);
+            }
+        });
+    }
+
     /** Mở app tới đúng chỗ nhận ảnh vừa chụp. */
     static void moAppVoiAnh(Context ctx) {
         try {

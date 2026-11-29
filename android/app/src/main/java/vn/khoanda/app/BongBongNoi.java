@@ -215,6 +215,7 @@ public class BongBongNoi extends Service {
             khung.addView(nutMenu(getString(R.string.bb_kiem_tin), "khoanda://loi-tat/kiem-tin-nhan"));
             khung.addView(nutMenu(getString(R.string.bb_kiem_tra_con), "khoanda://loi-tat/kiem-tra-may-con"));
             khung.addView(nutChup(getString(R.string.bb_chup_man_hinh)));
+            khung.addView(nutCanh());
             khung.addView(nutMenu(getString(R.string.bb_dung_60s), "khoanda://loi-tat/dung-lai-60s"));
 
             android.widget.Button dong = new android.widget.Button(this);
@@ -275,6 +276,11 @@ public class BongBongNoi extends Service {
                 dongMenu();
                 final View goc = bong;
                 if (goc == null || !ChupManHinh.duocHoTro()) { moSau("khoanda://loi-tat/quet-anh"); return; }
+                if (ChupManHinhService.dangCanh) {
+                    // Đang canh màn hình: lấy khung hình từ phiên đang mở, không hỏi xác nhận lần nữa.
+                    goiDichVuCanh(ChupManHinhService.HANH_DONG_CHUP_NGAY);
+                    return;
+                }
                 goc.setVisibility(View.INVISIBLE);
                 goc.postDelayed(new Runnable() {
                     @Override public void run() {
@@ -295,6 +301,45 @@ public class BongBongNoi extends Service {
             }
         });
         return b;
+    }
+
+    /**
+     * ③ CANH MÀN HÌNH 5 PHÚT — 29/11/2026, kiểu "chia sẻ màn hình" của Gemini. Vẫn qua hộp xác nhận
+     * của Android mỗi lần bật; đang canh thì nút đổi thành "Dừng canh màn hình". Xem
+     * `ChupManHinhService` cho trần thời gian và cách tắt.
+     */
+    private android.widget.Button nutCanh() {
+        final boolean dangCanh = ChupManHinhService.dangCanh;
+        android.widget.Button b = new android.widget.Button(this);
+        b.setText(getString(dangCanh ? R.string.bb_dung_canh : R.string.bb_canh_man_hinh));
+        b.setTextSize(17);
+        b.setAllCaps(false);
+        b.setMinHeight((int) (56 * getResources().getDisplayMetrics().density));
+        b.setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                dongMenu();
+                if (dangCanh) { goiDichVuCanh(ChupManHinhService.HANH_DONG_DUNG); return; }
+                if (!ChupManHinh.duocHoTro()) { moSau("khoanda://loi-tat/quet-anh"); return; }
+                try {
+                    Intent i = new Intent(BongBongNoi.this, ChupManHinhActivity.class);
+                    i.putExtra(ChupManHinhService.KHOA_CHE_DO, ChupManHinhService.CHE_DO_LIEN_TUC);
+                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(i);
+                } catch (Throwable t) {
+                    android.util.Log.e("KhoanDa", "khong mo duoc canh man hinh", t);
+                    ChupManHinhService.noiLoi(BongBongNoi.this);
+                }
+            }
+        });
+        return b;
+    }
+
+    private void goiDichVuCanh(String hanhDong) {
+        try {
+            startService(new Intent(this, ChupManHinhService.class).setAction(hanhDong));
+        } catch (Throwable t) {
+            android.util.Log.e("KhoanDa", "khong goi duoc dich vu canh man hinh", t);
+        }
     }
 
     private void dongMenu() {

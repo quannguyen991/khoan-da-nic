@@ -30,6 +30,18 @@ public class KhoanDaTileService extends TileService {
     @Override
     public void onClick() {
         super.onClick();
+        if (isLocked()) {
+            try {
+                unlockAndRun(this::moManQuetAnh);
+            } catch (Throwable ignored) {
+                moManQuetAnh();
+            }
+            return;
+        }
+        moManQuetAnh();
+    }
+
+    private void moManQuetAnh() {
         Intent mo = new Intent(
                 Intent.ACTION_VIEW,
                 Uri.parse("khoanda://loi-tat/quet-anh"),

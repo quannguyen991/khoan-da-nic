@@ -54,29 +54,43 @@ public final class OcrTaiMay {
                 cb.hong("KHONG_GIAI_MA_DUOC_ANH");
                 return;
             }
-            final Bitmap anhCuoi = bmp;
-            InputImage img = InputImage.fromBitmap(anhCuoi, 0);
-            TextRecognizer recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
-            recognizer.process(img)
-                    .addOnSuccessListener(res -> {
-                        try {
-                            String vanBan = res == null || res.getText() == null ? "" : res.getText().trim();
-                            boolean dangKiem = DocThongBao.laTinDangKiem(vanBan);
-                            boolean coTien = DocThongBao.coTinHieuTienHoacLink(vanBan);
-                            cb.xong(vanBan, dangKiem, coTien);
-                        } finally {
-                            try { anhCuoi.recycle(); } catch (Throwable ignored) { }
-                            try { recognizer.close(); } catch (Throwable ignored) { }
-                        }
-                    })
-                    .addOnFailureListener(e -> {
-                        try { anhCuoi.recycle(); } catch (Throwable ignored) { }
-                        try { recognizer.close(); } catch (Throwable ignored) { }
-                        cb.hong("OCR_THAT_BAI");
-                    });
+            chay(bmp, true, cb);
         } catch (Throwable t) {
             if (bmp != null) try { bmp.recycle(); } catch (Throwable ignored) { }
             cb.hong("OCR_THAT_BAI");
         }
+    }
+
+    /**
+     * Đọc thẳng một khung hình đang nằm trong bộ nhớ (chế độ canh màn hình — `ChupManHinhService`).
+     * KHÔNG thu hồi `bmp`: bên gọi còn cần nó để giữ làm ảnh "Xem kỹ" khi có dấu hiệu.
+     */
+    public static void nhanDienTuBitmap(Bitmap bmp, KetQua cb) {
+        if (cb == null) return;
+        if (bmp == null) { cb.hong("THIEU_ANH"); return; }
+        try { chay(bmp, false, cb); }
+        catch (Throwable t) { cb.hong("OCR_THAT_BAI"); }
+    }
+
+    private static void chay(final Bitmap anhCuoi, final boolean thuHoi, final KetQua cb) {
+        InputImage img = InputImage.fromBitmap(anhCuoi, 0);
+        final TextRecognizer recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
+        recognizer.process(img)
+                .addOnSuccessListener(res -> {
+                    try {
+                        String vanBan = res == null || res.getText() == null ? "" : res.getText().trim();
+                        boolean dangKiem = DocThongBao.laTinDangKiem(vanBan);
+                        boolean coTien = DocThongBao.coTinHieuTienHoacLink(vanBan);
+                        cb.xong(vanBan, dangKiem, coTien);
+                    } finally {
+                        if (thuHoi) try { anhCuoi.recycle(); } catch (Throwable ignored) { }
+                        try { recognizer.close(); } catch (Throwable ignored) { }
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    if (thuHoi) try { anhCuoi.recycle(); } catch (Throwable ignored) { }
+                    try { recognizer.close(); } catch (Throwable ignored) { }
+                    cb.hong("OCR_THAT_BAI");
+                });
     }
 }

@@ -79,17 +79,41 @@ public class KiemLinkActivity extends Activity {
             Intent base = new Intent(Intent.ACTION_VIEW, uri);
             base.addCategory(Intent.CATEGORY_BROWSABLE);
             PackageManager pm = getPackageManager();
-            List<ResolveInfo> ds = pm.queryIntentActivities(base, PackageManager.MATCH_DEFAULT_ONLY);
             String minh = getPackageName();
+
+            ResolveInfo macDinh = pm.resolveActivity(base, PackageManager.MATCH_DEFAULT_ONLY);
+            if (macDinh != null && macDinh.activityInfo != null
+                    && !minh.equals(macDinh.activityInfo.packageName)
+                    && !"android".equals(macDinh.activityInfo.packageName)
+                    && !macDinh.activityInfo.packageName.contains("resolver")) {
+                Intent dich = new Intent(Intent.ACTION_VIEW, uri);
+                dich.addCategory(Intent.CATEGORY_BROWSABLE);
+                dich.setPackage(macDinh.activityInfo.packageName);
+                dich.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(dich);
+                return;
+            }
+
+            List<ResolveInfo> ds = pm.queryIntentActivities(base, PackageManager.MATCH_DEFAULT_ONLY);
             for (ResolveInfo ri : ds) {
                 if (ri.activityInfo != null && !minh.equals(ri.activityInfo.packageName)) {
                     Intent dich = new Intent(Intent.ACTION_VIEW, uri);
+                    dich.addCategory(Intent.CATEGORY_BROWSABLE);
                     dich.setPackage(ri.activityInfo.packageName);
                     dich.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     startActivity(dich);
                     return;
                 }
             }
-        } catch (Throwable ignored) { }
+            android.widget.Toast.makeText(
+                    this,
+                    R.string.kiem_link_khong_co_trinh_duyet,
+                    android.widget.Toast.LENGTH_LONG).show();
+        } catch (Throwable ignored) {
+            android.widget.Toast.makeText(
+                    this,
+                    R.string.kiem_link_khong_co_trinh_duyet,
+                    android.widget.Toast.LENGTH_LONG).show();
+        }
     }
 }

@@ -123,6 +123,8 @@ interface CauNoi {
   xinQuyenLocCuocGoi(): Promise<{ daBat: boolean; maLoi?: string }>;
   ganNhanSoDienThoai(o: { so: string; nhan: string }): Promise<{ ok: boolean }>;
   traCuuSoDienThoai(o: { so: string }): Promise<{ maNhan: string; nguon: string; canCanhBao: boolean }>;
+  trangThaiCongKiemLink(): Promise<{ daDatMacDinh: boolean; goiMacDinh?: string | null }>;
+  moCaiDatTrinhDuyetMacDinh(): Promise<{ daMo: boolean }>;
 }
 
 /**
@@ -1415,5 +1417,22 @@ export async function ganNhanSoDienThoaiNative(so: string, nhan: string): Promis
   try {
     const r = await hanGio(c.ganNhanSoDienThoai({ so, nhan }), { ok: false });
     return Boolean(r?.ok);
+  } catch { return false; }
+}
+
+export async function trangThaiCongKiemLink(): Promise<{ daDatMacDinh: boolean; goiMacDinh?: string | null } | null> {
+  const c = (await cauHoacNull())?.cau;
+  if (!c || typeof c.trangThaiCongKiemLink !== 'function') return null;
+  try {
+    return await hanGio(c.trangThaiCongKiemLink(), { daDatMacDinh: false, goiMacDinh: null });
+  } catch { return null; }
+}
+
+export async function moCaiDatTrinhDuyetMacDinh(): Promise<boolean> {
+  const c = (await cauHoacNull())?.cau;
+  if (!c || typeof c.moCaiDatTrinhDuyetMacDinh !== 'function') return false;
+  try {
+    const r = await hanGio(c.moCaiDatTrinhDuyetMacDinh(), { daMo: false });
+    return Boolean(r?.daMo);
   } catch { return false; }
 }

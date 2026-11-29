@@ -1708,4 +1708,60 @@ public class KhoanDaPlugin extends Plugin {
         r.put("canCanhBao", kq.canCanhBao);
         call.resolve(r);
     }
+
+    @PluginMethod
+    public void trangThaiCongKiemLink(PluginCall call) {
+        android.content.Context ctx = getContext();
+        String minh = ctx.getPackageName();
+        boolean laMacDinh = false;
+        String goiMacDinh = null;
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                android.app.role.RoleManager rm =
+                        (android.app.role.RoleManager) ctx.getSystemService(android.content.Context.ROLE_SERVICE);
+                if (rm != null && rm.isRoleHeld(android.app.role.RoleManager.ROLE_BROWSER)) {
+                    laMacDinh = true;
+                    goiMacDinh = minh;
+                }
+            }
+            if (!laMacDinh) {
+                Intent probe = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://dichvucong.gov.vn"));
+                probe.addCategory(Intent.CATEGORY_BROWSABLE);
+                android.content.pm.ResolveInfo ri = ctx.getPackageManager()
+                        .resolveActivity(probe, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY);
+                if (ri != null && ri.activityInfo != null) {
+                    goiMacDinh = ri.activityInfo.packageName;
+                    laMacDinh = minh.equals(goiMacDinh);
+                }
+            }
+        } catch (Throwable ignored) { }
+        JSObject r = new JSObject();
+        r.put("daDatMacDinh", laMacDinh);
+        r.put("goiMacDinh", goiMacDinh);
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void moCaiDatTrinhDuyetMacDinh(PluginCall call) {
+        android.content.Context ctx = getContext();
+        boolean daMo = false;
+        try {
+            Intent intent = new Intent(android.provider.Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(intent);
+            daMo = true;
+        } catch (Throwable ignored) {
+            try {
+                Intent chiTiet = new Intent(
+                        android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        android.net.Uri.parse("package:" + ctx.getPackageName()));
+                chiTiet.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                ctx.startActivity(chiTiet);
+                daMo = true;
+            } catch (Throwable ignored2) { }
+        }
+        JSObject r = new JSObject();
+        r.put("daMo", daMo);
+        call.resolve(r);
+    }
 }

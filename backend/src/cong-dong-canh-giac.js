@@ -14,7 +14,8 @@ const { trichTinHieu } = require('./analysis/llm-extractor');
 const MAX = 5000;
 const MAX_POSTS = 200;
 const kho = [];
-// Kho bam SHA-256 an danh (64 ky tu hex) cua STK/URL da duoc kiem duyet — tuyet doi khong luu STK tho (§6.9).
+// Kho bam SHA-256 (64 ky tu hex, khong co muoi) cua STK/URL da duoc kiem duyet — khong nhan/luu STK tho (§6.9).
+// Ghi chu minh bach: vi khong dung muoi (de trung khop nhanh bang tra cuu truc tiep), ham bam nay phu hop de khop bo danh sach da duyet chu khong duoc coi la ma hoa bat kha do nguoc.
 const hashStkDaDuyet = new Set();
 const RE_SHA256 = /^[a-f0-9]{64}$/;
 

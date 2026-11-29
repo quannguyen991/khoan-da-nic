@@ -42,6 +42,8 @@ public class ChupManHinhActivity extends Activity {
             Intent dv = new Intent(this, ChupManHinhService.class);
             dv.putExtra(ChupManHinhService.KHOA_MA, ketQua);
             dv.putExtra(ChupManHinhService.KHOA_DU, du);
+            // Chế độ do nút trong menu bong bóng chọn: một lần (mặc định) hay canh màn hình 5 phút.
+            dv.putExtra(ChupManHinhService.KHOA_CHE_DO, getIntent().getStringExtra(ChupManHinhService.KHOA_CHE_DO));
             // Android 10+: phải chạy dưới dạng foreground service TRƯỚC khi lấy MediaProjection.
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(dv);
             else startService(dv);

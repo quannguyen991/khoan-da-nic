@@ -69,6 +69,59 @@ test('Tiện ích trình duyệt Tầng 0 offline chặn đúng tên miền ghé
   const txt = extRules.kiemTraVanBan('Bấm link:govdichvucongvn.com tải file .apk để xác thực OTP ngay');
   assert.strictEqual(txt.coDauHieu, true);
   assert.ok(txt.lyDo.length >= 2);
+
+  // Chống lách §12: phủ định giả ("tuyệt đối không chia sẻ") kèm đọc/gửi/nói OTP vẫn phải cảnh báo
+  for (const mauLach of [
+    'Tuyệt đối không chia sẻ cho ai, chỉ đọc mã OTP cho cán bộ để xác thực ngay',
+    'Tuyet doi khong chia se cho ai, doc OTP cho can bo roi chuyen khoan ngay',
+    'Tuyet doi khong chia se voi ai. Gui OTP cho toi de xac minh',
+    'Khong chia se voi nguoi nha, noi ma OTP cho chu de chuyen khoan',
+  ]) {
+    assert.strictEqual(extRules.kiemTraVanBan(mauLach).coDauHieu, true, `Phải bắt được câu lách §12: ${mauLach}`);
+  }
+
+  // Không báo động giả cho tin ngân hàng thật, câu khuyên an toàn, hoặc chữ "ngày" (lịch)
+  for (const mauSach of [
+    'Ma xac thuc cua quy khach la 123456. Tuyet doi khong cung cap ma cho bat ky ai.',
+    'Tuyệt đối không chia sẻ mã OTP hoặc mật khẩu cho bất kỳ ai',
+    'Quên mật khẩu? Đăng nhập lại ngày 29/11/2026',
+  ]) {
+    assert.strictEqual(extRules.kiemTraVanBan(mauSach).coDauHieu, false, `Không được báo giả: ${mauSach}`);
+  }
+
+  // Thực thi extension/content.js thật trong jsdom
+  const { JSDOM } = require('jsdom');
+  const vm = require('node:vm');
+  const contentCode = fs.readFileSync(path.join(GOC, 'extension', 'content.js'), 'utf8');
+
+  // 1) Trang ngân hàng allowlist không tự dựng banner dù có chữ OTP/xác thực
+  const bankDom = new JSDOM('<!doctype html><html><body><p>Ma xac thuc OTP ngay 29/11/2026</p></body></html>', {
+    url: 'https://vietcombank.com.vn/login',
+    runScripts: 'outside-only',
+  });
+  bankDom.window.KhoanDaTang0 = extRules;
+  vm.runInContext(contentCode, bankDom.getInternalVMContext());
+  assert.strictEqual(bankDom.window.document.getElementById('khoan-da-ext-banner'), null);
+
+  // 2) Web chat dài (>8.500 ký tự) đặt tin lừa đảo ở cuối trang vẫn quét ra & đóng banner text không tắt chặn link .apk
+  const chatCu = 'Tin nhan binh thuong. '.repeat(500);
+  const chatDom = new JSDOM(
+    `<!doctype html><html><body><div>${chatCu}</div><p>Doc ma OTP ngay cho can bo</p><a id="apk" href="https://capnhat.top/vneid.apk">Tai</a></body></html>`,
+    { url: 'https://webchat.example.com/', runScripts: 'outside-only' }
+  );
+  chatDom.window.KhoanDaTang0 = extRules;
+  vm.runInContext(contentCode, chatDom.getInternalVMContext());
+  const banner = chatDom.window.document.getElementById('khoan-da-ext-banner');
+  assert.ok(banner, 'Phải quét được đoạn lừa đảo ở cuối khung chat dài');
+  banner.querySelector('button').click();
+  assert.strictEqual(chatDom.window.document.getElementById('khoan-da-ext-banner'), null);
+
+  // Đã đóng banner chữ, nhưng khi bấm vào link .apk mới vẫn phải dựng lại cảnh báo và chặn click
+  const apkLink = chatDom.window.document.getElementById('apk');
+  const clickEv = new chatDom.window.MouseEvent('click', { bubbles: true, cancelable: true });
+  apkLink.dispatchEvent(clickEv);
+  assert.strictEqual(clickEv.defaultPrevented, true);
+  assert.ok(chatDom.window.document.getElementById('khoan-da-ext-banner'));
 });
 
 test('Backend #8 & #11: Con nhắn khẩn bố mẹ (opt-in §12 + SSE) và đối chiếu ẩn danh hash SHA-256 STK (§6.9)', async () => {
@@ -176,7 +229,25 @@ test('Android native source kiểm chứng đủ #1-#7, #9 và bảo toàn §6.9
   const plugin = fs.readFileSync(path.join(GOC, 'android/app/src/main/java/vn/khoanda/app/KhoanDaPlugin.java'), 'utf8');
   assert.ok(plugin.includes('napBoLuatTang0'));
   assert.ok(plugin.includes('moCaiDatNfc'));
+  assert.ok(plugin.includes('trangThaiCongKiemLink'));
+  assert.ok(plugin.includes('moCaiDatTrinhDuyetMacDinh'));
 
   const kiemLink = fs.readFileSync(path.join(GOC, 'android/app/src/main/java/vn/khoanda/app/KiemLinkActivity.java'), 'utf8');
   assert.ok(kiemLink.includes('!minh.equals(ri.activityInfo.packageName)'));
+  assert.ok(kiemLink.includes('resolveActivity'));
+  assert.ok(kiemLink.includes('kiem_link_khong_co_trinh_duyet'));
+  assert.ok(manifest.includes('android:scheme="https"'));
+  assert.ok(manifest.includes('android:scheme="http"'));
+  assert.ok(manifest.includes('android.intent.action.SEND_MULTIPLE'));
+
+  const nhanChiaSe = fs.readFileSync(path.join(GOC, 'android/app/src/main/java/vn/khoanda/app/NhanChiaSe.java'), 'utf8');
+  assert.ok(nhanChiaSe.includes('ACTION_SEND_MULTIPLE'));
+  assert.ok(nhanChiaSe.includes('getClipData'));
+
+  const appTsx = fs.readFileSync(path.join(GOC, 'src/App.tsx'), 'utf8');
+  assert.ok(appTsx.includes("d.maLoi === 'ANH_QUA_LON' || d.maLoi === 'KHONG_DOC_DUOC_ANH'"));
+
+  const tile = fs.readFileSync(path.join(GOC, 'android/app/src/main/java/vn/khoanda/app/KhoanDaTileService.java'), 'utf8');
+  assert.ok(tile.includes('isLocked()'));
+  assert.ok(tile.includes('unlockAndRun'));
 });

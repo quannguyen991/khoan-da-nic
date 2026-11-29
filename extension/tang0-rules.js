@@ -84,10 +84,31 @@
     return { dangNgo: false, lyDo: null };
   }
 
+  function laHanhDongBiPhuDinh(chuoi, viTri) {
+    const truoc = chuoi.slice(Math.max(0, viTri - 24), viTri);
+    return /(?:tuyet doi\s+khong|khong\s+duoc|khong\s+nen|khong|dung|cam)\s+$/.test(truoc);
+  }
+
+  function coYeuCauGuiBiMatKhongPhuDinh(kd) {
+    const patterns = [
+      /\b(doc|gui|nhap|noi|bao|chup|cung cap)\s+(?:lai\s+|giup\s+|ngay\s+|dum\s+)?(?:ma\s+(?:otp|xac thuc|xac nhan|pin|cvv)\b|ma\b|otp\b|mat khau\b|pin\b|cvv\b)/gi,
+      /\b(doc|gui|nhap|noi|bao|chup|cung cap)\b[^.!?\n]{0,36}\b(cho toi|cho em|cho anh|cho chi|cho chu|cho ben|cho can bo|qua zalo|tai day|vao link)\b/gi,
+    ];
+    for (const re of patterns) {
+      let match;
+      while ((match = re.exec(kd)) !== null) {
+        if (!laHanhDongBiPhuDinh(kd, match.index)) return true;
+      }
+    }
+    return false;
+  }
+
   function kiemTraVanBan(rawText) {
     const text = String(rawText || '').trim();
     if (!text) return { coDauHieu: false, lyDo: [] };
+    // Giu phan biet 'ngay' (date) voi 'ngay' (immediately) khi bo dau tieng Viet.
     const kd = boDau(text);
+    const kdKhongNgayLich = boDau(text.toLowerCase().replace(/\bngày\b/g, ' '));
     const lyDo = [];
 
     const urlRe = /(?:^|[\s(\[<"':])(?:https?:\/\/)?((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24})(\/[^\s<>"')\]]*)?/gi;
@@ -105,11 +126,13 @@
     }
 
     const coMa = /\b(otp|ma xac thuc|ma xac nhan|mat khau|ma pin|ma cvv)\b/i.test(kd);
-    const coEp = /\b(doc ma|gui ma|nhap ma|cung cap|xac thuc|ngay|khan cap|ngay lap tuc|phong toa|khoi to|tam giu)\b/i.test(kd);
+    const coYeuCauOtp = coYeuCauGuiBiMatKhongPhuDinh(kd);
+    const coThucEp = /\b(khan cap|ngay lap tuc|phong toa|khoi to|tam giu|bat giu|xac thuc ngay|chuyen khoan ngay)\b/i.test(kdKhongNgayLich);
     const coBiMat = /\b(giu bi mat|dung noi voi ai|khong bao gia dinh|khong duoc ke)\b/i.test(kd);
     const coCaiApp = /(?:^|\s|\.)apk\b|\b(anydesk|teamviewer|ultraview|rustdesk|quyen tro nang|chia se man hinh|file apk)\b/i.test(kd);
 
-    if (coMa && coEp && !/\b(khong chia se|tuyet doi khong|khong cung cap)\b/i.test(kd)) {
+    // §12: Không dùng phủ định chung ("tuyệt đối không chia sẻ") để tắt cảnh báo khi vẫn còn yêu cầu hoặc thúc ép.
+    if (coMa && (coYeuCauOtp || coThucEp)) {
       lyDo.push('Nhắc mã OTP/mật khẩu kèm yêu cầu gửi hoặc thúc ép');
     }
     if (coCaiApp) {

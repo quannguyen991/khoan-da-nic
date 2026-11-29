@@ -1,5 +1,6 @@
 package vn.khoanda.app;
 
+import android.content.ClipData;
 import android.content.ContentResolver;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -9,6 +10,7 @@ import android.util.Base64;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.util.ArrayList;
 
 /**
  * NHẬN NỘI DUNG CHIA SẺ TỪ APP KHÁC, VÀ NHẬN LỐI TẮT.
@@ -107,17 +109,21 @@ public final class NhanChiaSe {
             return r;
         }
 
-        if (!Intent.ACTION_SEND.equals(intent.getAction())) return null;
+        String action = intent.getAction();
+        if (!Intent.ACTION_SEND.equals(action) && !Intent.ACTION_SEND_MULTIPLE.equals(action)) return null;
 
         KetQua r = new KetQua();
 
         String chu = intent.getStringExtra(Intent.EXTRA_TEXT);
+        if (chu == null || chu.trim().isEmpty()) {
+            chu = layChuTuClipData(intent);
+        }
         if (chu != null && !chu.trim().isEmpty()) {
             // §6.10 — trần văn bản, khớp máy chủ.
             r.vanBan = chu.length() > 5000 ? chu.substring(0, 5000) : chu;
         }
 
-        Uri uri = intent.getParcelableExtra(Intent.EXTRA_STREAM);
+        Uri uri = layUriAnhDauTien(intent);
         if (uri != null) {
             try {
                 r.anh = docAnh(uri, kho);
@@ -133,6 +139,39 @@ public final class NhanChiaSe {
         // Không có gì dùng được VÀ không có lỗi nào ⇒ intent này không liên quan.
         if (r.vanBan == null && r.anh == null && r.maLoi == null) return null;
         return r;
+    }
+
+    private static String layChuTuClipData(Intent intent) {
+        ClipData clip = intent.getClipData();
+        if (clip == null) return null;
+        for (int i = 0; i < clip.getItemCount(); i++) {
+            CharSequence txt = clip.getItemAt(i).getText();
+            if (txt != null && !txt.toString().trim().isEmpty()) {
+                return txt.toString();
+            }
+        }
+        return null;
+    }
+
+    private static Uri layUriAnhDauTien(Intent intent) {
+        Uri single = intent.getParcelableExtra(Intent.EXTRA_STREAM);
+        if (single != null) return single;
+        if (Intent.ACTION_SEND_MULTIPLE.equals(intent.getAction())) {
+            ArrayList<Uri> ds = intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM);
+            if (ds != null) {
+                for (Uri u : ds) {
+                    if (u != null) return u;
+                }
+            }
+        }
+        ClipData clip = intent.getClipData();
+        if (clip != null) {
+            for (int i = 0; i < clip.getItemCount(); i++) {
+                Uri u = clip.getItemAt(i).getUri();
+                if (u != null) return u;
+            }
+        }
+        return null;
     }
 
     /**

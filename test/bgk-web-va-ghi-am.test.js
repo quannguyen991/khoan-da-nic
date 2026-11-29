@@ -53,7 +53,9 @@ test('Bộ sinh mã QR (taoMaTranQr) vẽ đúng ma trận quét ngược thành
   ];
 
   for (const text of samples) {
-    const { size, modules } = taoMaTranQr(text);
+    const qr = taoMaTranQr(text);
+    assert.ok(qr, `taoMaTranQr không tạo được QR cho mẫu: ${text}`);
+    const { size, modules } = qr;
     const quiet = 4;
     const scale = 4;
     const dim = (size + quiet * 2) * scale;
@@ -79,6 +81,7 @@ test('Bộ sinh mã QR (taoMaTranQr) vẽ đúng ma trận quét ngược thành
     assert.ok(decoded, `jsQR không giải mã được QR cho mẫu: ${text}`);
     assert.strictEqual(decoded.data, text);
   }
+  assert.strictEqual(taoMaTranQr('A'.repeat(220)), null);
 });
 
 test('PhongThuNghiemBgk đã được nối route & đầy đủ 5 tab trình diễn Web cho BGK', () => {
@@ -88,4 +91,5 @@ test('PhongThuNghiemBgk đã được nối route & đầy đủ 5 tab trình di
   assert.ok(lab.includes('/api/cong-dong/kiem-hash-stk'));
   assert.ok(lab.includes('veQrRaCanvas'));
   assert.ok(lab.includes('ghiSuKien'));
+  assert.ok(!lab.includes('vanBanThu.match(/\\b\\d{9,16}\\b/)'));
 });

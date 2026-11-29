@@ -12,6 +12,24 @@ import com.getcapacitor.BridgeActivity;
  */
 public class MainActivity extends BridgeActivity {
 
+    /**
+     * Khoan Đã có đang hiện trên màn hình không. Chế độ canh màn hình (`ChupManHinhService`) đọc cờ
+     * này để KHÔNG quét chính app mình — bài học và kịch bản mẫu trong app đầy chữ lừa đảo.
+     */
+    static volatile boolean dangMo = false;
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        dangMo = true;
+    }
+
+    @Override
+    public void onPause() {
+        dangMo = false;
+        super.onPause();
+    }
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(KhoanDaPlugin.class);
