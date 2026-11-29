@@ -124,8 +124,9 @@ public final class ThongBaoCanhBao {
             mo.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
 
             // Mã yêu cầu khác để PendingIntent không ghi đè lên các deep link khác.
+            int reqCode = dichDen != null ? dichDen.hashCode() : 1;
             PendingIntent pi = PendingIntent.getActivity(
-                    ctx, 1, mo,
+                    ctx, reqCode, mo,
                     PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
             /*

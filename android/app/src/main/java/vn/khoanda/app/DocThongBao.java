@@ -201,6 +201,10 @@ public class DocThongBao extends NotificationListenerService {
             trangThai = DOC_DUOC;
         } else if (!TextUtils.isEmpty(than)) {
             noiDung = than.toString();
+            CharSequence[] dong = x.getCharSequenceArray(Notification.EXTRA_TEXT_LINES);
+            if (dong != null && dong.length > 0 && !TextUtils.isEmpty(dong[0])) {
+                noiDung = dong[0].toString();
+            }
             // Có dấu ba chấm cuối ⇒ nhiều khả năng bị cắt. Nghi ngờ thì khai là
             // CẮT, đừng khai là đọc đủ — §4.3 nghiêng về phía thừa nhận giới hạn.
             trangThai = noiDung.endsWith("…") || noiDung.endsWith("...") ? CAT : DOC_DUOC;
@@ -227,7 +231,9 @@ public class DocThongBao extends NotificationListenerService {
      * ⚠️ Không đưa nội dung tin vào thông báo, không gửi đi đâu (§6.9).
      */
     private boolean kiemMaTrongCuocGoi(String noiDung) {
-        if (noiDung == null || !DAU_HIEU_MA.matcher(noiDung).find()) return false;
+        if (noiDung == null) return false;
+        String kd = boDau(noiDung);
+        if (!DAU_HIEU_MA.matcher(noiDung).find() && !DAU_HIEU_MA.matcher(kd).find()) return false;
         if (!CuocGoi.dangHoacVuaGoi(this, System.currentTimeMillis())) return false;
         CuocGoi.batManCanhBao(this, "otp-trong-cuoc-goi",
                 R.string.tb_otp_cuoc_goi_tieu_de, R.string.tb_otp_cuoc_goi_noi_dung);
