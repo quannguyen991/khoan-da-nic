@@ -22,6 +22,16 @@ async function startServer() {
   // Mount backend routes
   app.use(backendModule.app);
 
+  /**
+   * ⚠️ ĐƯỜNG /api/ KHÔNG CÓ THÌ TRẢ 404 JSON, ĐỪNG RƠI VÀO TRANG WEB — 29/11/2026.
+   * Quét khoanda.com: `GET /api/khong-ton-tai` trả 200 + index.html (bắt-tất của SPA
+   * bên dưới), còn POST thì trả trang lỗi HTML của Express. Client gọi nhầm đường
+   * sẽ nhận HTML rồi vỡ ở `res.json()` với một lỗi chẳng nói gì về nguyên nhân.
+   */
+  app.use('/api', (req, res) => {
+    res.status(404).json({ maLoi: 'KHONG_CO_DUONG' });
+  });
+
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({

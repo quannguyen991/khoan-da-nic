@@ -247,7 +247,8 @@ export const MA_LY_DO: Record<string, Cap> = {
   WEB_NONOFFICIAL_APP_SOURCE: c('Nguồn tải app không chính thức', 'Unofficial app download source'),
   WEB_PUNYCODE_IP_LITERAL: c('Địa chỉ web dùng ký tự lạ hoặc số IP', 'Web address uses odd characters or a raw IP'),
   WEB_POPUP_SUPPORT_NUMBER: c('Cửa sổ hiện số tổng đài lạ', 'Pop-up shows an unknown support number'),
-  WEB_QR_TO_LOGIN_PAYMENT: c('Mã QR dẫn tới đăng nhập hoặc thanh toán', 'QR code leads to a login or payment page'),
+  // 29/11/2026: tín hiệu này nổ cho cả LINK (url-analyzer) lẫn QR — câu cũ "Mã QR…" hiện cả khi bác chỉ dán link.
+  WEB_QR_TO_LOGIN_PAYMENT: c('Đường dẫn hoặc mã QR mở ra trang đăng nhập / thanh toán', 'A link or QR code opens a login or payment page'),
   WEB_SHORTENER_REDIRECT: c('Đường dẫn rút gọn, không rõ đích', 'Shortened link with an unclear destination'),
 
   // vụ việc

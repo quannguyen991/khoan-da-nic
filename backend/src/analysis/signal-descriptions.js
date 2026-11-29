@@ -116,7 +116,7 @@ module.exports = Object.freeze({
   WEB_NONOFFICIAL_APP_SOURCE: 'link tải ứng dụng nằm ngoài kho ứng dụng chính thức',
   WEB_PUNYCODE_IP_LITERAL: 'tên miền dùng ký tự đánh lừa mắt, hoặc trỏ thẳng vào địa chỉ IP',
   WEB_POPUP_SUPPORT_NUMBER: 'cửa sổ bật lên báo máy nhiễm virus kèm số tổng đài để gọi',
-  WEB_QR_TO_LOGIN_PAYMENT: 'mã QR dẫn tới trang đăng nhập hoặc trang thanh toán',
+  WEB_QR_TO_LOGIN_PAYMENT: 'đường dẫn hoặc mã QR mở ra trang đăng nhập hoặc trang thanh toán',
   WEB_SHORTENER_REDIRECT: 'link rút gọn che mất địa chỉ thật',
 
   // ── CASE ──

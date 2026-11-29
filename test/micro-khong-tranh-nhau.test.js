@@ -40,9 +40,11 @@ test('2 · chữ tạm cũng gỡ hạn "chưa nghe thấy gì"', () => {
 
 function cauLoiNghe() {
   const dau = TRO_LY.indexOf('export function cauLoiNghe');
-  const cuoi = TRO_LY.indexOf('\n}\n', dau) + 2;
   assert.ok(dau > 0, 'TroLyNoi.tsx phải có cauLoiNghe');
-  const js = TRO_LY.slice(dau, cuoi)
+  // ⚠️ Chịu cả CRLF: git trên Windows (autocrlf) checkout ra \r\n — tìm '\n}\n' là trượt.
+  const duoi = /\r?\n\}\r?\n/.exec(TRO_LY.slice(dau));
+  assert.ok(duoi, 'không tìm thấy dấu đóng của cauLoiNghe');
+  const js = TRO_LY.slice(dau, dau + duoi.index + duoi[0].length)
     .replace('export function', 'function')
     .replace(/\(ma: string \| null, t: \(k: string\) => string\): string/, '(ma, t)');
   // eslint-disable-next-line no-new-func
