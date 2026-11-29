@@ -30,6 +30,7 @@ import { MA_TAI_KHOAN, THU_KY_UI } from '../catalog';
 import { Lang, NHAN, CHUA_KIEM, MA_LY_DO, tra, traNhieu } from '../catalog';
 import { ThuTinhHuong } from './ThuTinhHuong';
 import { ThanhBenConChau } from './ThanhBenConChau';
+import { HuongDanConChau } from './HuongDan';
 import { EMERGENCY_NUMBERS } from '../data/so-khan-cap';
 
 /** Hai số của bảng SOS con cháu — id trong danh sách đã duyệt, nhãn qua catalog. */
@@ -665,6 +666,15 @@ export function GuardianView({
         dangTai={taiGhep === 'dang_tai'}
       />
     <div className="min-w-0 flex flex-col gap-5">
+      {/* 29/11/2026 — hướng dẫn 5 bước + chế độ thử (components/HuongDan.tsx). */}
+      <HuongDanConChau
+        tr={tr}
+        onNapMau={() => {
+          napDuLieuMau();
+          window.setTimeout(() => document.getElementById('kd-may-bo-me')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+        }}
+      />
+
       {/*
         PHẦN 3 — MỞ TỪ THÔNG BÁO: thẻ đỏ "{tên} đang cần anh/chị", MỘT nút gọi.
         Đứng ĐẦU màn, trước mọi thứ khác: người con bấm thông báo vì lo, việc duy

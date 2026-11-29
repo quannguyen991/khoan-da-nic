@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import {dungKhungDienThoai} from './khung-dien-thoai.ts';
 import {ManTrinhDien, MayTrinhDien} from './components/TrinhDien.tsx';
+import {GioiThieuTinhNang, laLanDauVao} from './components/GioiThieuTinhNang.tsx';
 import {langNgheThongBaoApk} from './lib/nhan-canh-bao.ts';
 import './index.css';
 
@@ -25,7 +26,17 @@ import './index.css';
  * Không có tham số này thì app chạy y như cũ.
  */
 const vaiTrinhDien = new URLSearchParams(window.location.search).get('trinhDien');
-if (vaiTrinhDien === '1') {
+/*
+ * TRANG GIỚI THIỆU LẦN ĐẦU (29/11/2026) — cũng quyết TRƯỚC khung điện thoại, để
+ * trên máy tính nó là trang rộng thật. Chọn vai xong trang tự nạp lại "/".
+ */
+if (!vaiTrinhDien && laLanDauVao()) {
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <GioiThieuTinhNang />
+    </StrictMode>,
+  );
+} else if (vaiTrinhDien === '1') {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <ManTrinhDien />

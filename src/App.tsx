@@ -126,6 +126,7 @@ import { HoiNhanhView } from './components/HoiNhanh';
 import { CanhBaoToanManHinh } from './components/CanhBaoToanManHinh';
 import { useCanhBaoThuDong } from './canh-bao-thu-dong';
 import { dongBoKhungTheoVai } from './khung-dien-thoai';
+import { HuongDanBac, docHuongDan, ghiHuongDan, KHOA_HD_BAC } from './components/HuongDan';
 import { ghepKetQuaNghe, noiDoan } from './lib/ghep-loi-noi';
 /**
  * MÀN BÀI HỌC TẢI RIÊNG — nó là phần chữ nặng nhất của app (bài học + bộ câu
@@ -697,6 +698,8 @@ export default function App() {
     // 29/11/2026 — vai con cháu trải rộng trên máy tính, vai bác trong khung (khung-dien-thoai.ts).
     dongBoKhungTheoVai(userRole);
   }, [userRole]);
+  /** Đóng hướng dẫn của bác ⇒ vẽ lại (trạng thái mở/đóng nằm ở localStorage, xem HuongDan.tsx). */
+  const [, setLanVeHuongDan] = useState(0);
 
   useEffect(() => {
     const handleResize = () => {
@@ -1781,6 +1784,15 @@ export default function App() {
             trắng không chữ không nút — đo trên máy thật 20/8/2026, và vì màn
             hình không nói gì nên ba vòng chẩn đoán đầu đều đoán sai nguyên nhân.
           */}
+          {/* 29/11/2026 — hướng dẫn + chế độ thử của vai bác (components/HuongDan.tsx). */}
+          {userRole === 'elder' && view === 'home' && docHuongDan(KHOA_HD_BAC) && (
+            <HuongDanBac
+              t={t}
+              onThuTin={(vb) => { void handleAnalyze(vb); }}
+              onDienTap={triggerDienTap}
+              onDong={() => setLanVeHuongDan((n) => n + 1)}
+            />
+          )}
           <HangRaoLoi
             loiChinh={t('Phần này chưa mở được')}
             loiPhu={t('Các phần khác của Khoan Đã vẫn dùng được bình thường.')}
@@ -6490,6 +6502,16 @@ function SettingsView({
           </button>
         </div>
       </div>
+
+      {/* 29/11/2026 — mở lại hướng dẫn + chế độ thử (components/HuongDan.tsx). */}
+      <button
+        type="button"
+        onClick={() => { ghiHuongDan(KHOA_HD_BAC, true); setView('home'); }}
+        className="w-full max-w-[360px] min-h-[56px] mb-6 bg-white rounded-3xl px-6 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] text-left text-[17px] font-bold text-[#4c1d95] flex items-center gap-3"
+      >
+        <BookOpen className="w-5 h-5 shrink-0" aria-hidden="true" />
+        {t("Xem lại hướng dẫn & thử với tin mẫu")}
+      </button>
 
       <div className="w-full max-w-[360px] mb-6">
         <div className="bg-white/60 backdrop-blur-sm rounded-3xl border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] flex flex-col overflow-hidden">
