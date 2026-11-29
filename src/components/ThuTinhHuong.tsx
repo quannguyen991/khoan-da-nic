@@ -81,7 +81,7 @@ export function ThuTinhHuong({ t, lang = 'vi' }: { t: (k: string) => string; lan
       : 'bg-slate-100 text-slate-800 border-slate-300');
 
   return (
-    <div className="bg-white rounded-3xl p-6 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065]/80">
+    <div className="bg-white rounded-[28px] p-5 sm:p-6 border border-slate-200/80 shadow-[0_14px_35px_rgba(30,41,59,0.07)]">
       <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-4">
         <div>
           <h3 className="text-[18px] font-black text-slate-900">{t('Thử 10 tình huống')}</h3>
@@ -93,7 +93,7 @@ export function ThuTinhHuong({ t, lang = 'vi' }: { t: (k: string) => string; lan
           data-vai-tro="nut-chinh"
           onClick={chayHet}
           disabled={chayTatCa}
-          className="px-5 py-3 bg-[#7e22ce] hover:bg-[#6b21a8] disabled:opacity-60 text-white rounded-2xl font-black text-[16px] flex items-center gap-2 shadow-md active:scale-95 transition-transform"
+          className="min-h-[48px] px-5 py-3 bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white rounded-xl font-bold text-[15px] flex items-center gap-2 active:scale-95 transition-transform"
         >
           {chayTatCa ? <Loader2 size={18} className="animate-spin" /> : <Play size={18} />}
           <span>{chayTatCa ? `${t('Đang chạy')} ${xong}/10` : t('Chạy tất cả')}</span>
@@ -134,7 +134,7 @@ export function ThuTinhHuong({ t, lang = 'vi' }: { t: (k: string) => string; lan
                   {th.nhom === 'lua_dao' ? t('Lừa đảo') : t('Bình thường')}
                 </span>
 
-                <span className="flex-1 min-w-0 text-[15px] font-bold text-slate-900 leading-snug">{th.ten}</span>
+                <span className="flex-1 min-w-0 text-[15px] font-bold text-slate-900 leading-snug">{t(th.ten)}</span>
 
                 {kq?.loi ? (
                   <span className="shrink-0 px-3 py-1.5 rounded-lg text-[14px] font-bold bg-slate-100 text-slate-700 border border-slate-300">

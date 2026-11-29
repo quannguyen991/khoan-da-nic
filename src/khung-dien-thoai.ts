@@ -80,8 +80,57 @@ function dangOTrongKhung(): boolean {
   return false;
 }
 
+/**
+ * ══════ VAI CON CHÁU KHÔNG ĐÓNG KHUNG — 29/11/2026 ══════
+ *
+ * Con cháu xem cảnh báo của bố mẹ trên máy tính ở chỗ làm. Bảng con cháu
+ * (`GuardianView`) đã có bố cục `lg:grid-cols-12`, nhưng bị nhốt trong iframe
+ * 390px nên không bao giờ hiện ra. Vai con cháu ⇒ trải rộng cả cửa sổ.
+ *
+ * ⚠️ CHỈ ĐỌC VAI ĐÃ LƯU. Chưa lưu vai ⇒ vẫn đóng khung như cũ (vai bác là mặc
+ * định trong khung). Vai bác không bao giờ bị trải rộng.
+ */
+const KHOA_VAI = 'khoan_da_user_role';
+
+/** `true` khi main.tsx đã gọi `dungKhungDienThoai()` cho trang này. */
+let daQuyetKhung = false;
+
+function laVaiConChau(): boolean {
+  try { return localStorage.getItem(KHOA_VAI) === 'guardian'; } catch { return false; }
+}
+
 function nenDongKhung(): boolean {
-  return window.innerWidth >= NGUONG_RONG;
+  return window.innerWidth >= NGUONG_RONG && !laVaiConChau();
+}
+
+/**
+ * Gọi mỗi lần vai đổi (App.tsx). Có khung hay không quyết từ lúc dựng trang,
+ * nên vai đổi mà trạng thái khung sai thì nạp lại TRANG NGOÀI CÙNG.
+ *  - Trong khung, bác chuyển sang vai con cháu ⇒ trang ngoài nạp lại, bỏ khung.
+ *  - Không khung, con cháu chuyển về vai bác trên màn rộng ⇒ nạp lại, đóng khung.
+ * Chỉ nạp lại khi trạng thái ĐÁNG LẼ khác hiện tại — không thì lặp vô tận.
+ */
+export function dongBoKhungTheoVai(vai: 'elder' | 'guardian'): void {
+  if (typeof window === 'undefined') return;
+  /*
+   * ⚠️ CHỈ KHI TRANG NÀY DO `dungKhungDienThoai()` QUYẾT. Màn trình diễn
+   * (`?trinhDien=…`) cũng nhúng app vào iframe nhưng KHÔNG đi qua khung này —
+   * nạp lại trang ngoài của nó là vòng lặp nạp lại vô tận. Test jsdom gắn thẳng
+   * <App/> cũng không đi qua đây.
+   */
+  if (!daQuyetKhung) return;
+  let trongKhung = false;
+  let ngoai: Window = window;
+  try {
+    trongKhung = window.self !== window.top;
+    if (trongKhung && window.top) ngoai = window.top;
+  } catch { return; }
+  if (trongKhung && !new URLSearchParams(window.location.search).has(DAU_TRONG_KHUNG)) return;
+  try {
+    if (ngoai.innerWidth < NGUONG_RONG) return;
+    if (trongKhung && vai === 'guardian') ngoai.location.reload();
+    else if (!trongKhung && vai === 'elder') window.location.reload();
+  } catch { /* cross-origin iframe */ }
 }
 
 /**
@@ -165,6 +214,7 @@ const CSS_KHUNG = `
  */
 export function dungKhungDienThoai(): boolean {
   if (typeof window === 'undefined' || typeof document === 'undefined') return false;
+  daQuyetKhung = true;
   if (dangOTrongKhung()) return false;
 
   /*

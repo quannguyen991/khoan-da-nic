@@ -29,6 +29,14 @@ import { batNhanCanhBao, dangNhanTrenMayNay, type MaBatNhan } from '../lib/nhan-
 import { MA_TAI_KHOAN, THU_KY_UI } from '../catalog';
 import { Lang, NHAN, CHUA_KIEM, MA_LY_DO, tra, traNhieu } from '../catalog';
 import { ThuTinhHuong } from './ThuTinhHuong';
+import { ThanhBenConChau } from './ThanhBenConChau';
+import { EMERGENCY_NUMBERS } from '../data/so-khan-cap';
+
+/** Hai số của bảng SOS con cháu — id trong danh sách đã duyệt, nhãn qua catalog. */
+const SOS_CON_CHAU = [
+  { id: 'vn-police', nhan: 'Gọi 113 · Công an' },
+  { id: 'vn-spam-scam', nhan: 'Gọi 156 · Báo số lừa đảo' },
+] as const;
 import { KyChiaKhoa } from './KyChiaKhoa';
 import { TraLoiHoiCon } from './TraLoiHoiCon';
 import { TheCanhBaoCon } from './TheCanhBaoCon';
@@ -290,7 +298,7 @@ export function GuardianAuthView({
               if (setUserRole) setUserRole('elder');
               setView('home');
             }}
-            className="text-[14px] font-bold text-purple-700 hover:underline flex items-center justify-center gap-1 mx-auto"
+            className="text-[14px] font-bold text-sky-700 hover:underline flex items-center justify-center gap-1 mx-auto"
           >
             <Smartphone size={14} /> {tr("Chuyển sang giao diện Người cao tuổi")}
           </button>
@@ -556,6 +564,7 @@ export function GuardianView({
   });
 
   const [sentAlertToast, setSentAlertToast] = useState(false);
+  const [moSos, setMoSos] = useState(false);
   const [messageDraft, setMessageDraft] = useState<string | null>(null);
   const [trangThaiNhacKhan, setTrangThaiNhacKhan] = useState<string | null>(null);
   const [dangGuiNhacKhan, setDangGuiNhacKhan] = useState(false);
@@ -643,7 +652,19 @@ export function GuardianView({
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-5">
+    /*
+      29/11/2026 — MÀN RỘNG: từ xl (1280px) thêm thanh bên bên trái, nội dung giữ
+      bố cục lưới 12 cột như cũ. Dưới xl, khối ngoài chỉ là một cột — y như trước.
+    */
+    <div className="w-full max-w-5xl xl:max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-6 xl:grid xl:grid-cols-[264px_minmax(0,1fr)] xl:gap-8 xl:items-start">
+      <ThanhBenConChau
+        tr={tr}
+        tenBoMe={parentData ? tr(parentData.name) : undefined}
+        soBoMe={laThat ? parentData?.phone : undefined}
+        laMau={Boolean(parentData) && !laThat}
+        dangTai={taiGhep === 'dang_tai'}
+      />
+    <div className="min-w-0 flex flex-col gap-5">
       {/*
         PHẦN 3 — MỞ TỪ THÔNG BÁO: thẻ đỏ "{tên} đang cần anh/chị", MỘT nút gọi.
         Đứng ĐẦU màn, trước mọi thứ khác: người con bấm thông báo vì lo, việc duy
@@ -741,7 +762,7 @@ export function GuardianView({
         </p>
       )}
       {!laThat && taiGhep === 'xong' && (
-        <form onSubmit={noiBangMa} className="bg-white rounded-[24px] p-5 border border-slate-200/80 shadow-[0_10px_28px_rgba(30,41,59,0.06)] flex flex-col gap-3">
+        <form onSubmit={noiBangMa} id="kd-noi-may" tabIndex={-1} className="scroll-mt-24 outline-none bg-white rounded-[24px] p-5 border border-slate-200/80 shadow-[0_10px_28px_rgba(30,41,59,0.06)] flex flex-col gap-3">
           <h2 className="text-[17px] font-black text-slate-900">{tr('Nối với máy bố mẹ')}</h2>
           <p className="text-[14px] text-slate-600 leading-snug">
             {tr('Trên máy bố mẹ: Cài đặt → Nối với con cháu → Lấy mã. Rồi nhập 6 số đó vào đây.')}
@@ -834,7 +855,7 @@ export function GuardianView({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
 
         {/* Card 1: LIVE PARENT STATUS & QUICK CONTACT (Cols: 7) */}
-        <div className="lg:col-span-7 bg-white rounded-[28px] p-5 sm:p-6 border border-slate-200/80 shadow-[0_14px_35px_rgba(30,41,59,0.07)] flex flex-col justify-between">
+        <div id="kd-may-bo-me" tabIndex={-1} className="scroll-mt-24 outline-none lg:col-span-7 bg-white rounded-[28px] p-5 sm:p-6 border border-slate-200/80 shadow-[0_14px_35px_rgba(30,41,59,0.07)] flex flex-col justify-between">
           <div>
             {/* Header row */}
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
@@ -850,12 +871,17 @@ export function GuardianView({
             </div>
 
             {/* Parent Profile & Live Badges */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-              <div className="flex items-center gap-4">
+            {/*
+              29/11/2026 — dải pin/sóng/vị trí xuống dòng dưới tên từ lg trở lên: thẻ chỉ
+              rộng 7/12 (cộng thanh bên ở xl), đặt cạnh nhau thì tên "Bác Nguyễn Thị Lan"
+              bị bóp còn mỗi dòng một chữ. Khổ md (một cột, thẻ rộng) vẫn đặt cạnh nhau.
+            */}
+            <div className="flex flex-col md:flex-row md:items-center lg:flex-col lg:items-start justify-between gap-4 mb-6">
+              <div className="flex items-center gap-4 min-w-0">
                 <div className="w-16 h-16 rounded-2xl bg-sky-50 border border-sky-100 shrink-0 flex items-center justify-center text-sky-600">
                   <Smartphone size={28} />
                 </div>
-                <div>
+                <div className="min-w-0">
                     <h3 className="font-black text-lg sm:text-xl text-slate-900 tracking-tight">
                     {parentData ? tr(parentData.name) : taiGhep === 'xong' ? tr('Chưa nối máy nào') : taiGhep === 'loi' ? tr('Chưa tải được') : tr('Đang tải…')}
                   </h3>
@@ -878,17 +904,17 @@ export function GuardianView({
                 27/11/2026: đã nối thật thì ẩn cả dải — ba dấu "—" chiếm chỗ mà không nói gì.
               */}
               {!laThat && (
-              <div className="flex items-center gap-3 bg-slate-50 border border-slate-200 p-2.5 rounded-2xl shrink-0 self-start sm:self-auto">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 bg-slate-50 border border-slate-200 p-2.5 rounded-2xl shrink-0 self-start sm:self-auto [&_span]:whitespace-nowrap">
                 <div className="flex items-center gap-1 text-[14px] font-bold text-slate-500">
                   <BatteryMedium size={16} className="text-slate-400" />
                   <span>{parentData && !laThat ? '74%' : '—'}</span>
                 </div>
-                <div className="h-4 w-px bg-slate-200" />
+                <div className="hidden sm:block h-4 w-px bg-slate-200" />
                 <div className="flex items-center gap-1 text-[14px] font-bold text-slate-500">
                   <Wifi size={16} className="text-slate-400" />
                   <span>{parentData && !laThat ? tr('Đã nối thử') : '—'}</span>
                 </div>
-                <div className="h-4 w-px bg-slate-200" />
+                <div className="hidden sm:block h-4 w-px bg-slate-200" />
                 <div className="flex items-center gap-1 text-[14px] font-bold text-slate-500">
                   <MapPin size={16} className="text-slate-400" />
                   <span>{parentData && !laThat ? tr('Vị trí mẫu') : '—'}</span>
@@ -910,9 +936,14 @@ export function GuardianView({
             Ba hàng dọc: nhãn nằm trọn một dòng, vùng chạm rộng hết bề ngang.
           */}
           <div className="flex flex-col gap-2 pt-4 border-t border-slate-100 sm:grid sm:grid-cols-3 sm:gap-2.5">
+            {/*
+              29/11/2026 — MÁY MẪU KHÔNG GỌI ĐƯỢC. Bản trước gắn `tel:0900000001` cho
+              máy mẫu: bấm là quay một số bịa — cùng lỗi "Gửi lời nhắc" đã sửa ở trên.
+            */}
             <a
-              href={parentData?.phone ? `tel:${parentData.phone.replace(/\s/g, '')}` : undefined}
-              aria-disabled={!parentData?.phone}
+              href={laThat && parentData?.phone ? `tel:${parentData.phone.replace(/\s/g, '')}` : undefined}
+              aria-disabled={!(laThat && parentData?.phone)}
+              title={parentData && !laThat ? tr('Dữ liệu mẫu — chưa phải kết nối thật') : undefined}
               className="aria-disabled:opacity-40 aria-disabled:pointer-events-none min-h-[48px] py-2.5 px-3 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white rounded-2xl font-bold text-[14px] flex items-center justify-center gap-1.5 transition-transform"
             >
               <Phone size={14} className="text-sky-400" />
@@ -930,24 +961,65 @@ export function GuardianView({
               {tr("Gửi lời nhắc")}
             </button>
 
+            {/*
+              29/11/2026 — SOS CỦA CON CHÁU MỞ BẢNG GỌI NGAY, KHÔNG MỞ MÀN DỪNG 60 GIÂY.
+              Bản trước gọi `onTriggerEmergency` ⇒ `setView('warning')`. Ở vai con cháu
+              App.tsx không vẽ màn 'warning', nên bấm SOS KHÔNG CÓ GÌ XẢY RA (đo trên
+              trình duyệt, cả máy tính lẫn điện thoại). Mà màn dừng 60 giây là của bác,
+              không phải của người con. Người con cần: gọi bố mẹ, gọi 113, báo 156.
+            */}
             <button
-              onClick={() => {
-                if (onTriggerEmergency) onTriggerEmergency();
-                else setView('warning');
-              }}
+              type="button"
+              onClick={() => setMoSos((v) => !v)}
+              aria-expanded={moSos}
+              aria-controls="kd-sos-con-chau"
               className="min-h-[48px] py-2.5 px-3 bg-red-50 hover:bg-red-100 active:scale-95 text-red-700 border border-red-200 rounded-2xl font-bold text-[14px] flex items-center justify-center gap-1.5 transition-transform"
             >
               <ShieldAlert size={14} className="text-red-600" />
               {tr("Báo động SOS")}
             </button>
           </div>
+          {moSos && (
+            <section id="kd-sos-con-chau" className="mt-3 rounded-2xl border-2 border-red-200 bg-red-50/60 p-4 flex flex-col gap-3">
+              <p className="text-[15px] font-black text-red-800 leading-snug">
+                {tr('Bố mẹ đang bị ép chuyển tiền? Gọi ngay:')}
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {laThat && parentData?.phone && (
+                  <a
+                    href={`tel:${parentData.phone.replace(/\s/g, '')}`}
+                    className="min-h-[52px] rounded-2xl bg-red-600 hover:bg-red-700 text-white font-black text-[15px] flex items-center justify-center gap-2 sm:col-span-2"
+                  >
+                    <Phone size={16} /> {tr('Gọi bố mẹ')} · {parentData.phone}
+                  </a>
+                )}
+                {/* Số lấy từ danh sách đã duyệt (so-khan-cap.ts) theo id — bản 'en' của danh sách là số Mỹ, nên luôn đọc bản 'vi'; chữ qua catalog. */}
+                {SOS_CON_CHAU.map(({ id, nhan }) => {
+                  const so = EMERGENCY_NUMBERS.vi.find((s) => s.id === id);
+                  if (!so) return null;
+                  return (
+                    <a
+                      key={id}
+                      href={`tel:${so.cleanPhone}`}
+                      className="min-h-[52px] rounded-2xl bg-white hover:bg-red-50 border border-red-200 text-red-800 font-bold text-[15px] flex items-center justify-center px-3 py-2 text-center"
+                    >
+                      {tr(nhan)}
+                    </a>
+                  );
+                })}
+              </div>
+              <p className="text-[14px] font-semibold text-slate-700 leading-snug">
+                {tr('Nói với bố mẹ: cúp máy, không chuyển tiền, không đọc mã cho ai.')}
+              </p>
+            </section>
+          )}
           {laThat && coPhien && (
             <div className="mt-3 flex flex-col gap-1.5">
               <button
                 type="button"
                 disabled={dangGuiNhacKhan}
                 onClick={() => { void guiNhacKhanChoBoMe(); }}
-                className="w-full min-h-[48px] py-2.5 px-4 bg-[#311068] hover:bg-[#4c1d95] disabled:opacity-60 text-white rounded-2xl font-extrabold text-[15px] flex items-center justify-center gap-2 transition-colors"
+                className="w-full min-h-[48px] py-2.5 px-4 bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white rounded-xl font-extrabold text-[15px] flex items-center justify-center gap-2 transition-colors"
               >
                 <AlertTriangle size={16} className="text-amber-300 shrink-0" />
                 {tr("Nhắc bố mẹ khoan chuyển tiền")}
@@ -962,14 +1034,14 @@ export function GuardianView({
         </div>
 
         {/* Card 2: REMOTE PROTECTION TOGGLES (Cols: 5) */}
-        <div className="lg:col-span-5 bg-white rounded-[28px] p-5 sm:p-6 border border-slate-200/80 shadow-[0_14px_35px_rgba(30,41,59,0.07)] flex flex-col justify-between">
+        <div id="kd-cong-tac" tabIndex={-1} className="scroll-mt-24 outline-none lg:col-span-5 bg-white rounded-[28px] p-5 sm:p-6 border border-slate-200/80 shadow-[0_14px_35px_rgba(30,41,59,0.07)] flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 mb-4">
               <span className="text-[14px] font-extrabold text-slate-700 flex items-center gap-1.5">
                 <Sliders size={14} className="text-sky-600" />
                 {tr("Công tắc bảo vệ cốt lõi")}
               </span>
-              <span className="text-[14px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">
+              <span className="whitespace-nowrap text-[14px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">
                 {tr("Quy tắc bảo vệ")}
               </span>
             </div>
@@ -1045,7 +1117,7 @@ export function GuardianView({
         </div>
 
         {/* Card 3: RECENT SECURITY INCIDENTS (Cols: 6) */}
-        <div className="lg:col-span-6 bg-white rounded-[28px] p-5 sm:p-6 border border-slate-200/80 shadow-[0_14px_35px_rgba(30,41,59,0.07)]">
+        <div id="kd-su-viec" tabIndex={-1} className="scroll-mt-24 outline-none lg:col-span-6 bg-white rounded-[28px] p-5 sm:p-6 border border-slate-200/80 shadow-[0_14px_35px_rgba(30,41,59,0.07)]">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
             <span className="text-[14px] font-extrabold text-slate-700 flex items-center gap-1.5">
               <ShieldAlert size={14} className="text-amber-500" />
@@ -1145,7 +1217,10 @@ export function GuardianView({
         kiểm chứng app trước khi bảo bố mẹ tin nó — và để thấy cả chỗ app làm
         chưa tốt, không chỉ chỗ nó làm được.
       */}
-      <ThuTinhHuong t={tr} lang={lang} />
+      <div id="kd-thu-tinh-huong" tabIndex={-1} className="scroll-mt-24 outline-none">
+        <ThuTinhHuong t={tr} lang={lang} />
+      </div>
+      </div>
     </div>
   );
 }
@@ -1197,20 +1272,25 @@ function KiemNhanhTinhHuong({ tr, lang }: { tr: (k: string) => string; lang: Lan
   };
 
   return (
-    <div className="lg:col-span-6 bg-white rounded-[28px] p-5 sm:p-6 border border-slate-200/80 shadow-[0_14px_35px_rgba(30,41,59,0.07)] flex flex-col justify-between">
+    <div id="kd-kiem-ho" tabIndex={-1} className="scroll-mt-24 outline-none lg:col-span-6 bg-white rounded-[28px] p-5 sm:p-6 border border-slate-200/80 shadow-[0_14px_35px_rgba(30,41,59,0.07)] flex flex-col justify-between">
       <div>
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
           <span className="text-[14px] font-extrabold text-slate-700 flex items-center gap-1.5">
-            <Sparkles size={14} className="text-purple-600" />
+            <Sparkles size={14} className="text-sky-600" />
             {tr("Quét nhanh tình huống / Số điện thoại")}
           </span>
-          <span className="text-[14px] font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md">
+          <span className="text-[14px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">
             AI
           </span>
         </div>
 
         <form onSubmit={handleQuickAiCheck} className="space-y-3">
-          <div className="relative">
+          {/*
+            29/11/2026 — Ô VÀ NÚT XẾP DỌC Ở ĐIỆN THOẠI. Nút nằm đè trong ô thì ở 375px
+            chỉ còn đọc được "Nhập tin nhắn, số" và chữ gõ vào chạy dưới nút.
+            Từ sm trở lên nút vẫn nằm trong ô như cũ.
+          */}
+          <div className="relative flex flex-col gap-2 sm:block">
             <input
               type="text"
               value={queryInput}
@@ -1219,12 +1299,12 @@ function KiemNhanhTinhHuong({ tr, lang }: { tr: (k: string) => string; lang: Lan
                 if (queryResult) setQueryResult(null);
               }}
               placeholder={tr("Nhập tin nhắn, số điện thoại hoặc tình huống bố mẹ gặp phải...")}
-              className="w-full min-h-[52px] bg-slate-50 border border-slate-200 rounded-2xl pl-4 pr-28 py-3 text-[16px] font-medium text-slate-900 outline-none focus:border-purple-500 focus:bg-white transition-colors"
+              className="w-full min-h-[52px] bg-slate-50 border border-slate-200 rounded-2xl pl-4 pr-4 sm:pr-32 py-3 text-[16px] font-medium text-slate-900 outline-none focus:border-sky-600 focus:bg-white transition-colors"
             />
             <button
               type="submit"
               disabled={!queryInput.trim() || isChecking}
-              className="absolute right-1.5 top-1.5 bottom-1.5 px-3 bg-purple-600 hover:bg-purple-700 disabled:opacity-40 text-white rounded-2xl text-[14px] font-bold transition-all flex items-center gap-1"
+              className="min-h-[52px] justify-center sm:min-h-0 sm:absolute sm:right-1.5 sm:top-1.5 sm:bottom-1.5 px-4 bg-sky-600 hover:bg-sky-700 disabled:opacity-40 text-white rounded-xl text-[14px] font-bold transition-all flex items-center gap-1"
             >
               {isChecking ? (
                 <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -1318,7 +1398,7 @@ function KiemNhanhTinhHuong({ tr, lang }: { tr: (k: string) => string; lang: Lan
           onClick={() => {
             setQueryInput(tr('Số lạ gọi yêu cầu chuyển tiền gấp để nộp phạt bưu kiện'));
           }}
-          className="min-h-[44px] px-2 text-purple-700 font-bold hover:underline"
+          className="min-h-[44px] px-2 text-sky-700 font-bold hover:underline"
         >
           {tr("Thử các tình huống mẫu")}
         </button>

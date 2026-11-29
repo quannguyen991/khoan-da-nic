@@ -78,6 +78,20 @@ export default defineConfig(() => {
       transformer: 'lightningcss' as const,
       lightningcss: {targets: dichMau},
     },
+    /*
+     * 29/11/2026 — DEV KHÔNG THEO DÕI THƯ MỤC NGOÀI GIAO DIỆN. Đo hôm nay: một
+     * lần `build:apk` (ghi vào `android/`) cộng sửa test/tài liệu làm trang dev
+     * tự "page reload" hơn chục lần trong 3 phút — đang bấm thử thì mất trạng thái.
+     * Các tệp này không nằm trong đồ thị mô-đun của trình duyệt.
+     */
+    server: {
+      // HMR is disabled in AI Studio via DISABLE_HMR env var.
+      // Do not modify—file watching is disabled to prevent flickering during agent edits.
+      hmr: process.env.DISABLE_HMR !== 'true',
+      watch: process.env.DISABLE_HMR === 'true' ? null : {
+        ignored: ['**/android/**', '**/test/**', '**/eval/**', '**/docs/**', '**/dtkn-2026/**', '**/nextgen-2026/**', '**/backend/**', '**/*.md', '**/server.ts', '**/dist/**'],
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),
@@ -143,13 +157,6 @@ export default defineConfig(() => {
       },
       // Ngưỡng cảnh báo: sau khi tách, gói nào còn vượt 400 KB là đáng xem lại.
       chunkSizeWarningLimit: 400,
-    },
-    server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
-      hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };
 });

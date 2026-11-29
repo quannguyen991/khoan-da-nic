@@ -126,6 +126,7 @@ import { useDocToMotLan } from './lib/doc-to-mot-lan';
 import { HoiNhanhView } from './components/HoiNhanh';
 import { CanhBaoToanManHinh } from './components/CanhBaoToanManHinh';
 import { useCanhBaoThuDong } from './canh-bao-thu-dong';
+import { dongBoKhungTheoVai } from './khung-dien-thoai';
 /**
  * MÀN BÀI HỌC TẢI RIÊNG — nó là phần chữ nặng nhất của app (bài học + bộ câu
  * hỏi + dữ liệu tình huống), mà bác chỉ mở khi rảnh, không phải lúc đang bị gọi.
@@ -693,6 +694,8 @@ export default function App() {
 
   useEffect(() => {
     localStorage.setItem('khoan_da_user_role', userRole);
+    // 29/11/2026 — vai con cháu trải rộng trên máy tính, vai bác trong khung (khung-dien-thoai.ts).
+    dongBoKhungTheoVai(userRole);
   }, [userRole]);
 
   useEffect(() => {
@@ -2141,17 +2144,28 @@ export default function App() {
                  </div>
                 </div>
               <div className="flex items-center gap-1.5 shrink-0">
+                 {/* 29/11/2026 — vai con cháu trước đây không có chỗ đổi ngôn ngữ (chỉ ở Cài đặt của bác). */}
+                 <button
+                   type="button"
+                   onClick={() => setLang(lang === 'vi' ? 'en' : 'vi')}
+                   aria-label={t("Ngôn ngữ")}
+                   title={t("Ngôn ngữ")}
+                   className="min-h-[44px] min-w-[44px] px-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-[14px] hover:bg-slate-50 transition-colors"
+                 >
+                   {lang === 'vi' ? 'EN' : 'VI'}
+                 </button>
                  <button
                    type="button"
                    onClick={() => { setUserRole('elder'); setView('home'); }}
                    aria-label={t("Chuyển sang giao diện Người cao tuổi")}
                    title={t("Chuyển sang giao diện Người cao tuổi")}
-                   className="min-h-[44px] min-w-[44px] flex items-center justify-center gap-1.5 px-2.5 rounded-xl border border-slate-200 bg-white text-purple-700 font-bold text-[14px] hover:bg-purple-50 transition-colors"
+                   className="min-h-[44px] min-w-[44px] flex items-center justify-center gap-1.5 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-[14px] hover:bg-slate-50 transition-colors"
                  >
                    <Smartphone className="w-4 h-4" /><span className="hidden sm:inline">{t("Chuyển sang vai Bác (Người già)")}</span>
                  </button>
-                 <button onClick={() => { if (isLoggedIn) { void dangXuat(); } else { setView('login'); } }} className="min-h-[44px] flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white px-3 rounded-xl font-bold text-[14px] transition-colors active:scale-[0.98]">
-                   {isLoggedIn ? <><LogOut className="w-4 h-4" /> <span className="text-[14px]">{t("Đăng xuất")}</span></> : <><UserCircle className="w-4 h-4" /> <span className="text-[14px]">{t("Đăng nhập")}</span></>}
+                 {/* 29/11/2026 — dưới 400px chỉ còn biểu tượng (có aria-label), để tên "Khoan Đã" không bị cắt. */}
+                 <button onClick={() => { if (isLoggedIn) { void dangXuat(); } else { setView('login'); } }} aria-label={isLoggedIn ? t("Đăng xuất") : t("Đăng nhập")} className="min-h-[44px] min-w-[44px] flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white px-3 rounded-xl font-bold text-[14px] transition-colors active:scale-[0.98]">
+                   {isLoggedIn ? <><LogOut className="w-4 h-4" /> <span className="hidden min-[400px]:inline text-[14px]">{t("Đăng xuất")}</span></> : <><UserCircle className="w-4 h-4" /> <span className="hidden min-[400px]:inline text-[14px]">{t("Đăng nhập")}</span></>}
                  </button>
               </div>
            </header>
