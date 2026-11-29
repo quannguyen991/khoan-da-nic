@@ -34,7 +34,7 @@ test('1 · trên máy cảm ứng, sóng âm KHÔNG mở micro song song với b
 test('2 · chữ tạm cũng gỡ hạn "chưa nghe thấy gì"', () => {
   const i = APP.indexOf('recognition.onresult');
   const khoi = APP.slice(i, i + 2500);
-  assert.match(khoi, /interimAccumulated\.trim\(\)\)\s*&&\s*noSpeechTimeoutRef\.current/,
+  assert.match(khoi, /\(chot \|\| tam\)\s*&&\s*noSpeechTimeoutRef\.current/,
     'onresult phải gỡ noSpeechTimeout khi có chữ tạm, không chỉ chữ chốt');
 });
 

@@ -93,7 +93,6 @@ import { MatKhauGiaDinh, docMatKhauGiaDinh } from './components/MatKhauGiaDinh';
 import { KhoiQuyTac, ManDatQuyTac } from './components/QuyTacGiaDinh';
 import { CanhBaoChinhThuc } from './components/CanhBaoChinhThuc';
 import { TroLyNoi } from './components/TroLyNoi';
-import { TroLyPhanHoiTaiCho } from './components/TroLyPhanHoiTaiCho';
 import { QuaCauNoi } from './components/QuaCauNoi';
 import { phanTichVietQR, tinhSha256Hex, type KetQuaVietQR } from './lib/vietqr-inspector';
 import { khoangTuSo } from './lib/chia-khoa';
@@ -127,6 +126,7 @@ import { HoiNhanhView } from './components/HoiNhanh';
 import { CanhBaoToanManHinh } from './components/CanhBaoToanManHinh';
 import { useCanhBaoThuDong } from './canh-bao-thu-dong';
 import { dongBoKhungTheoVai } from './khung-dien-thoai';
+import { ghepKetQuaNghe, noiDoan } from './lib/ghep-loi-noi';
 /**
  * MÀN BÀI HỌC TẢI RIÊNG — nó là phần chữ nặng nhất của app (bài học + bộ câu
  * hỏi + dữ liệu tình huống), mà bác chỉ mở khi rảnh, không phải lúc đang bị gọi.
@@ -3129,6 +3129,9 @@ function VoiceView({
   ]);
   const messageIdRef = useRef(2);
   const processedFinalRef = useRef('');
+  // Đọc `transcript` mới nhất trong các hàm gọi lại của bộ nhận giọng (closure giữ giá trị cũ).
+  const transcriptRef = useRef('');
+  transcriptRef.current = transcript;
   const noSpeechTimeoutRef = useRef<any>(null);
 
   const themBaoLoiVaoHoiThoai = (text: string) => {
@@ -3393,18 +3396,25 @@ function VoiceView({
         recognition.onstart = () => {
         };
 
-        recognition.onresult = (event: any) => {
-          let finalAccumulated = '';
-          let interimAccumulated = '';
+        /*
+         * ═════ MỘT LƯỢT BẤM = MỘT BONG BÓNG, KHÔNG LẶP CHỮ — 29/11/2026 ═════
+         * Người dùng báo: nói "công an bảo tôi chuyển khoản" hiện nhiều dòng
+         * "công / công an / công an bảo…". Chrome Android trả kết quả CỘNG DỒN, đều
+         * `isFinal`; bản cũ nối hết rồi đẩy phần chênh thành một bong bóng mới mỗi lần.
+         * Và mỗi lần tự khởi động lại (`onend`) `event.results` về rỗng, nên ô chữ mất
+         * các câu trước. Giờ: `ghepKetQuaNghe` gộp bản cộng dồn; câu của các lượt nghe
+         * con đã xong giữ ở `luot.daNghe`; cả lượt bấm chỉ có MỘT bong bóng, được thay chữ.
+         */
+        const luot = { goc: transcriptRef.current, daNghe: '', phien: '', bongId: null as number | null };
 
+        recognition.onresult = (event: any) => {
+          // Lượt cũ (đã bấm dừng rồi bấm lại) trả chữ muộn — không được đè lượt mới.
+          if (recognitionRef.current && recognitionRef.current !== recognition) return;
+          const ketQua: Array<{ transcript: string; isFinal: boolean }> = [];
           for (let i = 0; i < event.results.length; i++) {
-            const transcriptChunk = event.results[i][0].transcript;
-            if (event.results[i].isFinal) {
-              finalAccumulated += transcriptChunk + ' ';
-            } else {
-              interimAccumulated += transcriptChunk;
-            }
+            ketQua.push({ transcript: event.results[i]?.[0]?.transcript ?? '', isFinal: !!event.results[i]?.isFinal });
           }
+          const { chot, tam } = ghepKetQuaNghe(ketQua);
 
           /*
            * ⚠️ CHỮ TẠM CŨNG LÀ "ĐÃ NGHE THẤY" — 29/11/2026.
@@ -3412,27 +3422,26 @@ function VoiceView({
            * ra ngay. Hạn 8 giây chỉ nhìn chữ chốt nên cắt ngang bác đang nói và báo
            * "Chưa nhận được lời nói" trong khi màn hình đang hiện chữ bác vừa nói.
            */
-          if ((finalAccumulated.trim() || interimAccumulated.trim()) && noSpeechTimeoutRef.current) {
+          if ((chot || tam) && noSpeechTimeoutRef.current) {
             clearTimeout(noSpeechTimeoutRef.current);
             noSpeechTimeoutRef.current = null;
           }
 
-          if (finalAccumulated.trim()) {
-            if (noSpeechTimeoutRef.current) clearTimeout(noSpeechTimeoutRef.current);
-            const completeText = finalAccumulated.trim();
-            const alreadyProcessed = processedFinalRef.current;
-            const newText = alreadyProcessed && completeText.startsWith(alreadyProcessed)
-              ? completeText.slice(alreadyProcessed.length).trim()
-              : completeText;
-            processedFinalRef.current = completeText;
-            setTranscript(prev => {
-              return completeText || prev;
-            });
-            if (newText) {
-              setMessages(prev => [...prev, { id: messageIdRef.current++, role: 'user', text: newText }]);
+          luot.phien = chot;
+          const cauLuot = noiDoan(luot.daNghe, chot);
+          if (cauLuot) {
+            processedFinalRef.current = cauLuot;
+            setTranscript(noiDoan(luot.goc, cauLuot));
+            if (luot.bongId === null) {
+              const id = messageIdRef.current++;
+              luot.bongId = id;
+              setMessages(prev => [...prev, { id, role: 'user', text: cauLuot }]);
+            } else {
+              const id = luot.bongId;
+              setMessages(prev => prev.map(m => (m.id === id ? { ...m, text: cauLuot } : m)));
             }
           }
-          setInterimText(interimAccumulated);
+          setInterimText(tam);
         };
 
         recognition.onerror = (event: any) => {
@@ -3474,6 +3483,9 @@ function VoiceView({
         };
 
         recognition.onend = () => {
+          // Lượt nghe con kết thúc: cất phần đã chốt, lượt sau `event.results` bắt đầu lại từ rỗng.
+          luot.daNghe = noiDoan(luot.daNghe, luot.phien);
+          luot.phien = '';
           // Auto-restart seamlessly when still recording
           if (isComponentMounted.current && recognitionRef.current) {
             if (restartTimeoutRef.current) clearTimeout(restartTimeoutRef.current);
@@ -9748,9 +9760,7 @@ export function WarningView({
         )}
         </>)}
 
-        {(result?.queryText?.trim() || result?.queryImage) && result && (
-          <TroLyPhanHoiTaiCho result={result} lang={lang} setView={setView} familyMembers={familyMembers ?? []} />
-        )}
+        {/* 29/11/2026 — đã bỏ thẻ "Trợ lý phản hồi tại chỗ": lặp lại cảnh báo chính và nút gọi con cháu ở trên. */}
 
         {/*
           §4.6 — NGUYÊN TẮC LUÔN CÓ LỐI RA.
