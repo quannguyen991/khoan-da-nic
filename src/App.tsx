@@ -65,6 +65,7 @@ import {
   docPhien as docPhienTaiKhoan, suaHoSo as suaHoSoTaiKhoan,
   type HoSo as HoSoTaiKhoan,
   guiBaoDong, guiTrangThaiBaoDong, type PhanHoiBaoDong, docVongGhep,
+  moLuongHoiCon, kiemHashStkCongDong,
 } from './tai-khoan';
 import { cauTrangThaiBao } from './lib/cau-trang-thai-bao';
 import {
@@ -73,16 +74,16 @@ import {
   ngheGiongNoi, dungNghe as dungNgheNative, coBoNghe,
   quyenDocThongBao, xinQuyenDocThongBao, tinMoiNhat, xoaTinDaBat,
   trangThaiThuongTruc, trangThaiMay, tomTatChoMayChu, moCaiDatTroNang,
-  napChuCuocGoi, trangThaiTheoDoiCuocGoi, datTheoDoiCuocGoi, docTo, dungDocTo, dayAppXuong,
+  napChuCuocGoi, napChuKiemTraCon, napBoLuatTang0, trangThaiTheoDoiCuocGoi, datTheoDoiCuocGoi, docTo, dungDocTo, dayAppXuong,
   goiDienThoai, guiSms,
   batBongBong, tatBongBong, trangThaiBongBong,
   ngheCuChiCuuGiu, ocrAnhTaiMay,
   trangThaiAppTinNhanMacDinh, quyenUsageStats, xinQuyenUsageStats,
-  kiemTraNfc, trangThaiVpnDns, batVpnDns, tatVpnDns,
+  kiemTraNfc, moCaiDatNfc, trangThaiVpnDns, batVpnDns, tatVpnDns,
   xinQuyenLocCuocGoi, ganNhanSoDienThoaiNative,
   type QuyenNative, type TrangThaiMay, type TrangThaiSmsMacDinh,
 } from './native';
-import { sangLocTinDenTaiMay } from './lib/tang-0-cuc-bo';
+import { sangLocTinDenTaiMay, dongBoBoLuatTang0, layGoiLuatCucBo } from './lib/tang-0-cuc-bo';
 import { TrungTamBaoVe, ManCuuGiu } from './components/TrungTamBaoVe';
 import { BanPhimKhoanDa } from './components/BanPhimKhoanDa';
 import { GuardianIntroView, GuardianAuthView, GuardianView } from './components/Guardian';
@@ -94,7 +95,7 @@ import { CanhBaoChinhThuc } from './components/CanhBaoChinhThuc';
 import { TroLyNoi } from './components/TroLyNoi';
 import { TroLyPhanHoiTaiCho } from './components/TroLyPhanHoiTaiCho';
 import { QuaCauNoi } from './components/QuaCauNoi';
-import { phanTichVietQR, type KetQuaVietQR } from './lib/vietqr-inspector';
+import { phanTichVietQR, tinhSha256Hex, type KetQuaVietQR } from './lib/vietqr-inspector';
 import { khoangTuSo } from './lib/chia-khoa';
 import { tinhTinHieuNgay } from './lib/tin-hieu-ngay';
 import { traCuuNhanSdt, luuNhanSdtCucBo, CAC_NHAN_TU_GAN, type MaNhanSdt } from './lib/nhan-so-dien-thoai';
@@ -110,7 +111,7 @@ import { ManGhepConChau } from './components/GhepConChau';
 import { ManConCaiGiup } from './components/ConCaiGiup';
 import { dongBoNhipBaoVe } from './lib/nhip-bao-ve';
 import {
-  kiemVuViec, gopVuViec, khongGopVuViec, ghepKetQuaVuViec, type CauHoiGopVuViec,
+  kiemVuViec, gopVuViec, khongGopVuViec, ghepKetQuaVuViec, docHoSoVuViec, type CauHoiGopVuViec,
 } from './lib/vu-viec';
 import { ManChiaKhoa } from './components/ChiaKhoaThuHai';
 import { hopNhatNguoiThan } from './lib/hop-nhat-nguoi-than';
@@ -302,8 +303,14 @@ export interface KetQuaPhanTich {
   dienTap?: boolean;
   /** Máy tự bật màn cảnh báo (Phần 4) — một SỰ KIỆN trên máy, không phải nhãn rủi ro. */
   lyDoTuBat?: 'otp_trong_cuoc_goi' | 'cai_app_trong_cuoc_goi' | 'tien_ra_trong_cuoc_goi';
-  /** F3 Co-Pilot: nhắc khi bác mở app ngân hàng lúc đang gọi hoặc ngay sau tin nhắn đòi tiền. */
-  canhBaoCoPilot?: 'mo_ngan_hang_trong_cuoc_goi' | 'chuyen_tu_chat_sang_ngan_hang';
+  /** Co-Pilot & cảnh báo nhúng hệ điều hành trên máy: NFC, điều khiển từ xa, Trợ năng, thu hồi tin. */
+  canhBaoCoPilot?:
+    | 'mo_ngan_hang_trong_cuoc_goi'
+    | 'chuyen_tu_chat_sang_ngan_hang'
+    | 'mo_ngan_hang_nfc_trong_cuoc_goi'
+    | 'mo_dieu_khien_tu_xa_trong_cuoc_goi'
+    | 'bat_tro_nang_trong_cuoc_goi'
+    | 'thu_hoi_trong_cuoc_goi';
   /**
    * Màn trình diễn cho giám khảo (`?trinhDien=1`, 23/9/2026). Mọi chặn của diễn tập
    * áp dụng y nguyên — không ghi số liệu, không báo máy chủ, KHÔNG quay số thật — và
@@ -599,6 +606,7 @@ export default function App() {
 
     const LOI_TAT_HOP_LE: Record<string, ViewState> = {
       hoi_nhanh: 'hoi_nhanh',
+      kiem_tra_con: 'hoi_nhanh',
       guardian: 'guardian',
       learn: 'learn',
       search: 'search',
@@ -609,6 +617,7 @@ export default function App() {
     if (targetView === 'warning') {
       triggerEmergencyAlert();
     } else if (targetView && LOI_TAT_HOP_LE[targetView]) {
+      if (targetView === 'kiem_tra_con') setTuDongHoiCon(true);
       setView(LOI_TAT_HOP_LE[targetView]);
     } else if (isChiaSe && shareText) {
       // Nội dung chia sẻ sang từ app khác (Zalo, tin nhắn…)
@@ -868,6 +877,33 @@ export default function App() {
     let finalResult: any = null;
     const qrRaw = image ? await docQRTuAnhOffline(image) : null;
     const vietQr = qrRaw ? phanTichVietQR(qrRaw, lang) : null;
+    if (vietQr?.soTaiKhoan) {
+      const stkClean = vietQr.soTaiKhoan.replace(/\s+/g, '');
+      try {
+        const trungVuViec = docHoSoVuViec().some(
+          (h) => Array.isArray(h.thucThe?.soTaiKhoan) && h.thucThe.soTaiKhoan.includes(stkClean),
+        );
+        if (trungVuViec) {
+          vietQr.canhBaoNoiDung.push(
+            t('Số tài khoản trong mã QR trùng với vụ việc đáng ngờ từng lưu trên máy này.')
+          );
+        }
+      } catch { /* ignore */ }
+      try {
+        const sha = await tinhSha256Hex(stkClean);
+        if (sha) {
+          const checkHash = await Promise.race([
+            kiemHashStkCongDong(sha).catch(() => null),
+            new Promise<null>((resolve) => setTimeout(() => resolve(null), 1500)),
+          ]);
+          if (checkHash?.trung) {
+            vietQr.canhBaoNoiDung.push(
+              t('Cảnh báo ẩn danh: mã băm SHA-256 của số tài khoản này trùng với hồ sơ lừa đảo đã kiểm duyệt.')
+            );
+          }
+        }
+      } catch { /* offline graceful fallback */ }
+    }
     const qrChuoi = qrRaw ? qrRaw.slice(0, 6000) : undefined;
     const ocrLocal = image && !text.trim() && !qrRaw ? await ocrAnhTaiMay(image) : null;
     const vanBanOcr = ocrLocal?.docDuoc && ocrLocal.vanBan.trim() ? ocrLocal.vanBan.trim().slice(0, 5000) : '';
@@ -1075,6 +1111,7 @@ export default function App() {
    */
   /** Ảnh vừa chụp từ nút nổi, đang chờ bác xem và bấm "Kiểm tra" — xem khối `tuChup` bên dưới. */
   const [anhChupSan, setAnhChupSan] = useState<string | null>(null);
+  const [tuDongHoiCon, setTuDongHoiCon] = useState(false);
 
   useEffect(() => {
     let huy = false;
@@ -1165,18 +1202,29 @@ export default function App() {
           setView('warning');
           return;
         }
-        if (d.loiTat === 'mo-ngan-hang-trong-cuoc-goi' || d.loiTat === 'chuyen-tu-chat-sang-ngan-hang') {
+        const CO_PILOT_BY_LOI_TAT = {
+          'mo-ngan-hang-trong-cuoc-goi': 'mo_ngan_hang_trong_cuoc_goi',
+          'chuyen-tu-chat-sang-ngan-hang': 'chuyen_tu_chat_sang_ngan_hang',
+          'mo-ngan-hang-nfc-trong-cuoc-goi': 'mo_ngan_hang_nfc_trong_cuoc_goi',
+          'mo-dieu-khien-tu-xa-trong-cuoc-goi': 'mo_dieu_khien_tu_xa_trong_cuoc_goi',
+          'bat-tro-nang-trong-cuoc-goi': 'bat_tro_nang_trong_cuoc_goi',
+          'thu-hoi-trong-cuoc-goi': 'thu_hoi_trong_cuoc_goi',
+        } as const;
+        const coPilotMode = CO_PILOT_BY_LOI_TAT[d.loiTat as keyof typeof CO_PILOT_BY_LOI_TAT];
+        if (coPilotMode) {
           setAnalyzeResult({
             canThiep: 'PAUSE_60S',
             tuBamDung: true,
             maLyDo: [],
             daKiem: [],
             chuaKiem: [],
-            canhBaoCoPilot: d.loiTat === 'mo-ngan-hang-trong-cuoc-goi'
-              ? 'mo_ngan_hang_trong_cuoc_goi'
-              : 'chuyen_tu_chat_sang_ngan_hang',
+            canhBaoCoPilot: coPilotMode,
           });
           setView('warning');
+          return;
+        }
+        if (d.loiTat === 'kiem-link' && d.vanBan) {
+          handleAnalyze(d.vanBan);
           return;
         }
         if (d.loiTat === 'quet-anh') {
@@ -1199,6 +1247,11 @@ export default function App() {
           } else {
             setView('home');
           }
+          return;
+        }
+        if (d.loiTat === 'kiem-tra-may-con') {
+          setTuDongHoiCon(true);
+          setView('hoi_nhanh');
           return;
         }
         setView(d.loiTat === 'dang-bi-goi' ? 'voice'
@@ -1291,6 +1344,15 @@ export default function App() {
 
   const [lang, setLang] = useState<Lang>(() => (localStorage.getItem('lang') as Lang) || 'vi');
   const [fontSize, setFontSize] = useState(() => localStorage.getItem('fontSize') || 'normal');
+  const [conNhacKhan, setConNhacKhan] = useState<{ tenCon: string; luc: number } | null>(() => {
+    try {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('conNhac') === '1') {
+        return { tenCon: p.get('tuCon') || 'Con', luc: Date.now() };
+      }
+    } catch { /* ignore */ }
+    return null;
+  });
   /**
    * HỒ SƠ TÀI KHOẢN — nguồn sự thật duy nhất cho "đã đăng nhập hay chưa".
    *
@@ -1304,6 +1366,22 @@ export default function App() {
    */
   const [hoSo, setHoSo] = useState<HoSoTaiKhoan | null>(() => docPhienTaiKhoan()?.hoSo ?? null);
   const isLoggedIn = hoSo !== null;
+
+  useEffect(() => {
+    void dongBoBoLuatTang0()
+      .then(() => napBoLuatTang0(JSON.stringify(layGoiLuatCucBo())))
+      .catch(() => undefined);
+  }, []);
+
+  useEffect(() => {
+    if (!hoSo) return;
+    const dungLuong = moLuongHoiCon((ev) => {
+      if (ev.loai === 'con_nhac_dung') {
+        setConNhacKhan({ tenCon: ev.tenCon || 'Con', luc: ev.luc || Date.now() });
+      }
+    });
+    return () => dungLuong();
+  }, [hoSo?.id]);
 
   /**
    * ⚠️ HỎI LẠI MÁY CHỦ MỖI LẦN MỞ APP.
@@ -1520,8 +1598,53 @@ export default function App() {
 
   const t = (key: keyof typeof translations.vi) => translate(key, lang);
 
+  useEffect(() => {
+    void napChuKiemTraCon({
+      bat: true,
+      tieuDe: t('Có người gọi xưng là con cháu?'),
+      nutKiemTra: t('Kiểm tra máy của con'),
+      nutOn: tra(NHAC_CUOC_GOI, 'nut_on', lang) ?? '',
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lang]);
+
   return (
     <div className="w-full min-h-screen font-sans select-none bg-[#f8f4ff] md:bg-[#f0f9ff]">
+      {conNhacKhan && (
+        <div
+          role="alertdialog"
+          aria-live="assertive"
+          className="w-full bg-[#7f1d1d] text-white px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sticky top-0 z-[70] border-b-2 border-amber-300 shadow-lg"
+        >
+          <div className="flex flex-col gap-0.5">
+            <p className="text-[16px] font-black text-amber-200 leading-snug">
+              {t('Lời nhắc khẩn từ')} {conNhacKhan.tenCon}
+            </p>
+            <p className="text-[15px] font-bold text-white leading-snug">
+              {t('Khoan chuyển tiền, gọi lại cho con ngay!')}
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setConNhacKhan(null);
+                setView('family');
+              }}
+              className="min-h-[48px] px-4 py-2 rounded-2xl bg-amber-300 text-amber-950 font-black text-[15px]"
+            >
+              {t('Gọi lại cho con')}
+            </button>
+            <button
+              type="button"
+              onClick={() => setConNhacKhan(null)}
+              className="min-h-[48px] px-4 py-2 rounded-2xl bg-white/15 border border-white/40 text-white font-bold text-[15px]"
+            >
+              {t('Tôi ổn')}
+            </button>
+          </div>
+        </div>
+      )}
       {/* Pinned Notification Banner (Active only if user enables in-app banner preview) */}
       {pinnedNotification && showInAppBanner && view !== 'notifications' && view !== 'intro' && view !== 'login' && view !== 'warning' && (
         <motion.div 
@@ -1730,6 +1853,7 @@ export default function App() {
               cauHoiVuViec={cauHoiVuViec}
               onTraLoiVuViec={(dung) => { void traLoiVuViec(dung); }}
               onMoThuKy={() => setView('thu_ky')}
+              onHoiConNhanh={() => { setTuDongHoiCon(true); setView('hoi_nhanh'); }}
               onBaoDaChuyen={() => {
                 // Không có chữ hay ảnh (bác tự bấm "Khẩn cấp") thì không có gì để gửi lại —
                 // khối phục hồi phía trình duyệt vẫn đã hiện rồi.
@@ -1759,7 +1883,7 @@ export default function App() {
               />
             )}
             {view === 'device_data' && <DeviceDataView setView={setView} t={t} />}
-            {view === 'hoi_nhanh' && <HoiNhanhView setView={setView} t={t} lang={lang} onTriggerEmergency={triggerEmergencyAlert} familyMembers={familyMembers} />}
+            {view === 'hoi_nhanh' && <HoiNhanhView setView={(v) => { if (v !== 'hoi_nhanh') setTuDongHoiCon(false); setView(v); }} t={t} lang={lang} onTriggerEmergency={triggerEmergencyAlert} familyMembers={familyMembers} tuDongHoiCon={tuDongHoiCon} />}
             {view === 'settings' && (
               <SettingsView
                 sieuDonGian={sieuDonGian}
@@ -1999,7 +2123,7 @@ export default function App() {
               */}
               {view === 'intro' && <GuardianIntroView setView={setView} setUserRole={setUserRole} t={t} />}
               {view === 'login' && <GuardianAuthView setView={setView} onDangNhapXong={setHoSo} setUserRole={setUserRole} t={t} />}
-              {view === 'hoi_nhanh' && <HoiNhanhView setView={setView} t={t} lang={lang} onTriggerEmergency={triggerEmergencyAlert} familyMembers={familyMembers} />}
+              {view === 'hoi_nhanh' && <HoiNhanhView setView={(v) => { if (v !== 'hoi_nhanh') setTuDongHoiCon(false); setView(v); }} t={t} lang={lang} onTriggerEmergency={triggerEmergencyAlert} familyMembers={familyMembers} tuDongHoiCon={tuDongHoiCon} />}
               {view === 'learn' && <KhungTaiTre t={t}><LearnView setView={setView} t={t} lang={lang} onTriggerEmergency={triggerEmergencyAlert} /></KhungTaiTre>}
               {view !== 'intro' && view !== 'login' && view !== 'hoi_nhanh' && view !== 'learn' && (
                 <GuardianView
@@ -2876,6 +3000,17 @@ function HomeView({
                   </div>
                 )}
               </div>
+
+              {docPhienTaiKhoan() !== null && (
+                <button
+                  type="button"
+                  onClick={() => { setShowQuickCallModal(false); setView('hoi_nhanh'); }}
+                  className="mt-2.5 w-full min-h-[52px] rounded-2xl bg-[#6d28d9] text-white font-black text-[15px] px-4 flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-transform"
+                >
+                  <ShieldCheck size={18} aria-hidden="true" />
+                  <span>{t("Kiểm tra máy của con")}</span>
+                </button>
+              )}
 
               <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
                 <button
@@ -7533,6 +7668,7 @@ export function WarningView({
   onBaoDaChuyen,
   onHanhDongMoPhong,
   onMoThuKy,
+  onHoiConNhanh,
   cauHoiVuViec,
   onTraLoiVuViec,
 }: {
@@ -7555,6 +7691,8 @@ export function WarningView({
   onBaoDaChuyen?: () => void,
   /** Mở thẳng Thư ký nghe máy hộ từ màn cảnh báo cuộc gọi. */
   onMoThuKy?: () => void,
+  /** Mở nhanh luồng kiểm tra máy con ngay từ màn tạm dừng Co-Pilot (#10). */
+  onHoiConNhanh?: () => void,
   /** Chỉ màn trình diễn truyền vào: hành động của bác → máy con GIẢ LẬP. */
   onHanhDongMoPhong?: (hanhDong: HanhDong) => void,
 }) {
@@ -8430,13 +8568,57 @@ export function WarningView({
                 </button>
               </div>
               {result?.canhBaoCoPilot && (
-                <button
-                  type="button"
-                  onClick={() => setView('chia_khoa')}
-                  className="w-full min-h-[56px] rounded-[18px] bg-white text-[#2e1065] font-black text-[17px] px-3 leading-snug shadow-md"
-                >
-                  {t('Nhờ con xác nhận khoản sắp chuyển (Chìa khóa thứ hai)')}
-                </button>
+                <div className="w-full flex flex-col gap-2">
+                  <div className="rounded-[18px] bg-black/30 border border-white/35 px-3.5 py-2.5 text-center">
+                    <p className="text-[15px] font-bold text-amber-200 leading-snug">
+                      {result.canhBaoCoPilot === 'mo_ngan_hang_nfc_trong_cuoc_goi'
+                        ? t('NFC đang bật khi bác mở ngân hàng trong cuộc gọi — coi chừng bị dụ áp CCCD quét NFC.')
+                        : result.canhBaoCoPilot === 'mo_dieu_khien_tu_xa_trong_cuoc_goi'
+                          ? t('Ứng dụng điều khiển / chia sẻ màn hình vừa mở trong lúc đang gọi điện.')
+                          : result.canhBaoCoPilot === 'bat_tro_nang_trong_cuoc_goi'
+                            ? t('Quyền Trợ năng của một app lạ vừa được bật trong lúc bác đang gọi.')
+                            : result.canhBaoCoPilot === 'thu_hoi_trong_cuoc_goi'
+                              ? t('Tin nhắn chứa dấu hiệu tiền bạc hoặc mã vừa bị thu hồi trong lúc gọi.')
+                              : result.canhBaoCoPilot === 'chuyen_tu_chat_sang_ngan_hang'
+                                ? t('Bác vừa xem tin nhắc tiền hoặc tài khoản rồi mở ứng dụng ngân hàng.')
+                                : t('Bác vừa mở ứng dụng ngân hàng trong lúc đang có cuộc gọi.')}
+                    </p>
+                  </div>
+                  {result.canhBaoCoPilot === 'mo_ngan_hang_nfc_trong_cuoc_goi' && (
+                    <button
+                      type="button"
+                      onClick={() => { void moCaiDatNfc(); }}
+                      className="w-full min-h-[52px] rounded-[18px] bg-amber-300 text-amber-950 font-black text-[16px] px-3 leading-snug shadow-md"
+                    >
+                      {t('Mở Cài đặt NFC để tắt')}
+                    </button>
+                  )}
+                  {(result.canhBaoCoPilot === 'mo_dieu_khien_tu_xa_trong_cuoc_goi' || result.canhBaoCoPilot === 'bat_tro_nang_trong_cuoc_goi') && (
+                    <button
+                      type="button"
+                      onClick={() => { void moCaiDatTroNang(); }}
+                      className="w-full min-h-[52px] rounded-[18px] bg-amber-300 text-amber-950 font-black text-[16px] px-3 leading-snug shadow-md"
+                    >
+                      {t('Kiểm tra & Tắt Trợ năng / Điều khiển máy')}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setView('chia_khoa')}
+                    className="w-full min-h-[56px] rounded-[18px] bg-white text-[#2e1065] font-black text-[17px] px-3 leading-snug shadow-md"
+                  >
+                    {t('Nhờ con xác nhận khoản sắp chuyển (Chìa khóa thứ hai)')}
+                  </button>
+                  {onHoiConNhanh && (
+                    <button
+                      type="button"
+                      onClick={onHoiConNhanh}
+                      className="w-full min-h-[52px] rounded-[18px] bg-white/15 hover:bg-white/25 text-white border-2 border-white/40 font-black text-[16px] px-3 leading-snug"
+                    >
+                      {t('Hỏi máy của con ngay')}
+                    </button>
+                  )}
+                </div>
               )}
               {/*
                 Tiền vừa ra trong lúc gọi ⇒ một lối THẲNG vào các bước phục hồi. App không

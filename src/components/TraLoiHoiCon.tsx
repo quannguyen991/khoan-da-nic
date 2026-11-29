@@ -1,17 +1,13 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Phone } from 'lucide-react';
-import { hoiConDangCho, traLoiHoiCon, type TraLoiHoi } from '../tai-khoan';
+import { hoiConDangCho, traLoiHoiCon, xacNhanMayCon, moLuongHoiCon, type TraLoiHoi } from '../tai-khoan';
 
 /**
  * ═════ "CÓ PHẢI CON ĐANG GỌI KHÔNG?" — thẻ ở máy CON (23/9/2026) ═════
  *
- * Thông báo mở `/?view=guardian&hoiGoi=<id>`; thẻ cũng tự hỏi danh sách đang chờ nên
- * mở app thường vẫn thấy. Hai nút to, không gì khác. Bấm "Không phải con" thì việc
- * tiếp theo là gọi bố mẹ ngay — người đang nghe máy kia KHÔNG phải mình.
- */
-/**
- * Việc thẻ này làm với bên ngoài. Mặc định là máy chủ thật; màn trình diễn
- * (`?trinhDien=1`) truyền bản GIẢ LẬP và `goiBoMe` thay cho liên kết `tel:` thật.
+ * Thông báo mở `/?view=guardian&hoiGoi=<id>`; thẻ cũng tự lắng nghe luồng SSE và tự động
+ * gửi ping "máy con đang hoạt động" ngay khi nhận câu hỏi (< 2 giây) để báo cho máy bố mẹ.
+ * Hai nút to, không gì khác. Bấm "Không phải con" thì việc tiếp theo là gọi bố mẹ ngay.
  */
 export interface ApiTraLoiHoiCon {
   dangCho: () => Promise<{ hoi: { hoiId: string; tenBoMe: string; hetHan: number }[] }>;
@@ -20,7 +16,7 @@ export interface ApiTraLoiHoiCon {
 }
 const API_THAT: ApiTraLoiHoiCon = { dangCho: hoiConDangCho, traLoi: traLoiHoiCon };
 
-export function TraLoiHoiCon({ t, coPhien, soBoMe, api, nhipMs = 5000 }: {
+export function TraLoiHoiCon({ t, coPhien, soBoMe, api, nhipMs = 1500 }: {
   t: (s: string) => string;
   coPhien: boolean;
   soBoMe?: string;
@@ -32,14 +28,32 @@ export function TraLoiHoiCon({ t, coPhien, soBoMe, api, nhipMs = 5000 }: {
   /** Câu đã trả lời trong phiên này — giữ lại để còn hiện nút gọi bố mẹ. */
   const [daXong, setDaXong] = useState<{ hoiId: string; tenBoMe: string; traLoi: TraLoiHoi }[]>([]);
   const [loi, setLoi] = useState(false);
+  const daPingMay = useRef(new Set<string>());
 
   useEffect(() => {
     if (!coPhien) return;
     let huy = false;
-    const tai = () => a.dangCho().then((r) => { if (!huy) setDs(r.hoi); }).catch(() => undefined);
+    const pingMayNeuCan = (danhSach: { hoiId: string }[]) => {
+      if (api) return;
+      for (const item of danhSach) {
+        if (!daPingMay.current.has(item.hoiId)) {
+          daPingMay.current.add(item.hoiId);
+          void xacNhanMayCon(item.hoiId).catch(() => undefined);
+        }
+      }
+    };
+    const tai = () => a.dangCho().then((r) => {
+      if (huy) return;
+      setDs(r.hoi);
+      pingMayNeuCan(r.hoi);
+    }).catch(() => undefined);
     void tai();
+    const dungLuong = !api ? moLuongHoiCon((ev) => {
+      if (huy) return;
+      if (ev.loai === 'hoi_moi') void tai();
+    }) : () => {};
     const id = window.setInterval(() => { void tai(); }, nhipMs);
-    return () => { huy = true; window.clearInterval(id); };
+    return () => { huy = true; dungLuong(); window.clearInterval(id); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [coPhien]);
 

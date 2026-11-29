@@ -32,6 +32,7 @@ const QT = require('./quy-tac-bao');
 const { TEN_HO } = require('./cong-dong-canh-giac');
 
 const BANG_NHAN = 'push_nhan_canh_bao';
+const BANG_NHAC_KHAN = 'quy_tac_nhac_khan';
 const TOI_DA_MAY = 5;
 const GOP_MS = 30 * 1000;
 const LEO_THANG_MS = 60 * 1000;
@@ -47,6 +48,33 @@ const KHOI_PHUC_TOI_DA_MS = 10 * 60 * 1000;
 /** "Có phải con đang gọi không?" — 5 phút: đủ để con cầm máy lên, cuộc gọi kia vẫn còn. */
 const HAN_HOI_MS = 5 * 60 * 1000;
 const TRA_LOI_HOI = Object.freeze(['CO', 'KHONG']);
+
+// Hàng đợi sự kiện thời gian thực (SSE) ở cấp tiến trình — dùng chung qua mọi request
+// `lopBaoDong(req)` để khi bố mẹ bấm kiểm tra hoặc con mở app/trả lời thì hai đầu
+// nhận ngay trong < 1–2 giây mà không cần chờ chu kỳ poll.
+const ngheHoiMap = new Map();
+function dangKyNgheHoi(taiKhoanId, fn) {
+  if (!taiKhoanId || typeof fn !== 'function') return () => {};
+  let tap = ngheHoiMap.get(taiKhoanId);
+  if (!tap) { tap = new Set(); ngheHoiMap.set(taiKhoanId, tap); }
+  tap.add(fn);
+  return () => {
+    const t = ngheHoiMap.get(taiKhoanId);
+    if (!t) return;
+    t.delete(fn);
+    if (t.size === 0) ngheHoiMap.delete(taiKhoanId);
+  };
+}
+function phatHoiCon(taiKhoanId, suKien) {
+  const tap = ngheHoiMap.get(taiKhoanId);
+  if (!tap) return;
+  for (const fn of [...tap]) {
+    try { fn(suKien); } catch {}
+  }
+}
+function soLuongDangMo(taiKhoanId) {
+  return ngheHoiMap.get(taiKhoanId)?.size || 0;
+}
 
 /*
  * BA MỨC KẾT QUẢ (3/10/2026): `ket_qua_kiem` = nguy hiểm CAO (như cũ), `ket_qua_nghi_ngo` =
@@ -125,6 +153,8 @@ const CHU = Object.freeze({
     xin_xac_nhan: '{ten} nhờ con xác nhận một khoản {viec} {khoang} cho người nhận mới. Mở để xác nhận hoặc từ chối.',
     tieuDeHoiGoi: 'Khoan Đã — {ten} hỏi con',
     hoi_goi: '{ten} đang nghe một cuộc gọi xưng là con. Có phải con đang gọi không? Mở để trả lời.',
+    tieuDeNhacBoMe: 'Khoan Đã — {ten} nhắn khẩn',
+    nhac_bo_me: '{ten} nhờ bác KHOAN chuyển tiền và gọi lại cho {ten} ngay.',
   },
   en: {
     tieuDe: 'Khoan Đã — URGENT: {ten} needs you',
@@ -147,6 +177,8 @@ const CHU = Object.freeze({
     xin_xac_nhan: '{ten} asks you to confirm a {viec} of {khoang} to a new recipient. Open to confirm or decline.',
     tieuDeHoiGoi: 'Khoan Đã — {ten} is asking you',
     hoi_goi: '{ten} is on a call with someone saying they are you. Is it you calling? Open to answer.',
+    tieuDeNhacBoMe: 'Khoan Đã — Urgent note from {ten}',
+    nhac_bo_me: '{ten} asks you to PAUSE any transfer and call {ten} back right away.',
   },
 });
 
@@ -441,7 +473,7 @@ function taoBaoDong({
   async function hoiCon(boMeId) {
     const luc = bayGio();
     const ev = await khoSuKien.tao({
-      id: crypto.randomUUID(), boMeId, loaiSuKien: 'hoi_goi', luc, hetHan: luc + HAN_HOI_MS, traLoi: [], guiToi: [],
+      id: crypto.randomUUID(), boMeId, loaiSuKien: 'hoi_goi', luc, hetHan: luc + HAN_HOI_MS, traLoi: [], mayConHoatDong: [], guiToi: [],
     });
     const tenBoMe = await tenCua(boMeId);
     const ketQua = await guiChoThanhVien(boMeId, (lang) => ({
@@ -453,6 +485,12 @@ function taoBaoDong({
       lang,
     }));
     ev.guiToi = ketQua.map(({ id, ten, trangThai }) => ({ id, ten, trangThai }));
+    for (const g of ketQua) {
+      if (soLuongDangMo(g.id) > 0) {
+        ev.mayConHoatDong.push({ id: g.id, luc });
+      }
+      phatHoiCon(g.id, { loai: 'hoi_moi', hoiId: ev.id, tenBoMe, hetHan: ev.hetHan });
+    }
     await khoSuKien.luu(ev);
     return { hoiId: ev.id, hetHan: ev.hetHan, guiToi: ketQua.map(({ ten, trangThai }) => ({ ten, trangThai })) };
   }
@@ -463,14 +501,36 @@ function taoBaoDong({
     return ev;
   }
 
+  async function xacNhanMayCon(taiKhoanId, hoiId) {
+    const ev = await layHoi(hoiId);
+    if (!(await laThanhVien(taiKhoanId, ev.boMeId))) throw new LoiBaoDong('KHONG_THUOC_VONG_TRON', 403);
+    if (bayGio() > ev.hetHan) throw new LoiBaoDong('CAU_HOI_DA_HET_HAN');
+    const luc = bayGio();
+    const hoatDong = Array.isArray(ev.mayConHoatDong) ? ev.mayConHoatDong : [];
+    if (!hoatDong.some((x) => x.id === taiKhoanId)) {
+      ev.mayConHoatDong = [...hoatDong, { id: taiKhoanId, luc }];
+      await khoSuKien.luu(ev);
+    }
+    const ten = await tenCua(taiKhoanId);
+    phatHoiCon(ev.boMeId, { loai: 'may_con', hoiId: ev.id, ten, luc });
+    return { daGhi: true, luc };
+  }
+
   async function traLoiHoi(taiKhoanId, hoiId, traLoi) {
     if (!TRA_LOI_HOI.includes(traLoi)) throw new LoiBaoDong('TRA_LOI_KHONG_HOP_LE');
     const ev = await layHoi(hoiId);
     if (!(await laThanhVien(taiKhoanId, ev.boMeId))) throw new LoiBaoDong('KHONG_THUOC_VONG_TRON', 403);
     if (bayGio() > ev.hetHan) throw new LoiBaoDong('CAU_HOI_DA_HET_HAN');
+    const luc = bayGio();
     ev.traLoi = ev.traLoi.filter((x) => x.id !== taiKhoanId);
-    ev.traLoi.push({ id: taiKhoanId, traLoi, luc: bayGio() });
+    ev.traLoi.push({ id: taiKhoanId, traLoi, luc });
+    const hoatDong = Array.isArray(ev.mayConHoatDong) ? ev.mayConHoatDong : [];
+    if (!hoatDong.some((x) => x.id === taiKhoanId)) {
+      ev.mayConHoatDong = [...hoatDong, { id: taiKhoanId, luc }];
+    }
     await khoSuKien.luu(ev);
+    const ten = await tenCua(taiKhoanId);
+    phatHoiCon(ev.boMeId, { loai: 'tra_loi', hoiId: ev.id, ten, traLoi, luc });
     return { daGhi: true };
   }
 
@@ -481,9 +541,11 @@ function taoBaoDong({
     }
     const traLoi = [];
     for (const x of ev.traLoi) traLoi.push({ ten: await tenCua(x.id), traLoi: x.traLoi, luc: x.luc });
+    const mayConHoatDong = [];
+    for (const x of (ev.mayConHoatDong || [])) mayConHoatDong.push({ ten: await tenCua(x.id), luc: x.luc });
     return {
       hoiId: ev.id, tenBoMe: await tenCua(ev.boMeId), hetHan: ev.hetHan, conHan: bayGio() <= ev.hetHan,
-      traLoi, guiToi: ev.guiToi.map(({ ten, trangThai }) => ({ ten, trangThai })),
+      traLoi, mayConHoatDong, guiToi: ev.guiToi.map(({ ten, trangThai }) => ({ ten, trangThai })),
     };
   }
 
@@ -521,13 +583,84 @@ function taoBaoDong({
     return soHen;
   }
 
+  /** Máy BỐ MẸ đọc/đặt công tắc riêng cho phép con nhắn khẩn trực tiếp (mặc định TẮT — §12). */
+  async function docChoConNhacKhan(boMeId) {
+    const b = await kho.doc(BANG_NHAC_KHAN, boMeId);
+    return { choConNhacKhan: b?.choConNhacKhan === true };
+  }
+
+  async function datChoConNhacKhan(boMeId, choConNhacKhan) {
+    const giaTri = choConNhacKhan === true;
+    await kho.luu(BANG_NHAC_KHAN, boMeId, { choConNhacKhan: giaTri, luc: bayGio() });
+    return { choConNhacKhan: giaTri };
+  }
+
+  /**
+   * Máy CON nhắn khẩn ngược lên máy BỐ MẸ ("Khoan chuyển tiền, gọi lại cho con ngay").
+   * Chỉ gửi nếu bố mẹ đã bật `choConNhacKhan` (§12) và hai tài khoản đã ghép vòng gia đình.
+   */
+  async function nhacBoMe(conId, boMeId) {
+    const cap = await capGhep(conId);
+    const danhSachBoMe = boMeId
+      ? (await laThanhVien(conId, boMeId) ? [boMeId] : null)
+      : (Array.isArray(cap?.chuTaiKhoan) ? cap.chuTaiKhoan.map((x) => x.id).filter(Boolean) : []);
+    if (boMeId && !danhSachBoMe) throw new LoiBaoDong('KHONG_THUOC_VONG_TRON', 403);
+    if (!danhSachBoMe || danhSachBoMe.length === 0) throw new LoiBaoDong('CHUA_GHEP_BO_ME', 400);
+
+    const tenCon = (await tenCua(conId)) || 'Con';
+    const luc = bayGio();
+    const guiToi = [];
+    let coNguoiBat = false;
+
+    for (const parentId of danhSachBoMe) {
+      const quyTac = await docChoConNhacKhan(parentId);
+      if (!quyTac.choConNhacKhan) continue;
+      coNguoiBat = true;
+
+      phatHoiCon(parentId, { loai: 'con_nhac_dung', tenCon, luc });
+      const ds = await docDsNhan(kho, parentId);
+      if (ds.length === 0) {
+        guiToi.push({ ten: await tenCua(parentId), trangThai: CHUA_BAT_NHAN });
+        continue;
+      }
+      let tot = null;
+      const conSong = [];
+      for (const may of ds) {
+        const lang = chuanLang(may.lang);
+        const r = await guiCanhBao({
+          dangKy: may.dangKy,
+          payload: {
+            tieuDe: dien(CHU[lang].tieuDeNhacBoMe, { ten: tenCon }),
+            noiDung: dien(CHU[lang].nhac_bo_me, { ten: tenCon }),
+            khan: true,
+            ma: `nhac-bo-me-${conId}`,
+            duong: `/?conNhac=1&tuCon=${encodeURIComponent(tenCon)}`,
+            lang,
+          },
+          env,
+          guiThat,
+          guiThatNative,
+        });
+        if (r.trangThai !== TRANG_THAI_GUI.het_han_dang_ky) conSong.push(may);
+        if (tot === null || THU_HANG.indexOf(r.trangThai) < THU_HANG.indexOf(tot)) tot = r.trangThai;
+      }
+      if (conSong.length !== ds.length) await kho.luu(BANG_NHAN, parentId, { ds: conSong });
+      guiToi.push({ ten: await tenCua(parentId), trangThai: tot });
+    }
+
+    if (!coNguoiBat) throw new LoiBaoDong('BO_ME_CHUA_BAT_NHAC_KHAN', 403);
+    return { ok: true, luc, guiToi };
+  }
+
   return {
     baoDong, leoThang, capNhat, conDaGoi, docSuKien, tinhTrang, baoXinXacNhan,
-    hoiCon, traLoiHoi, docHoi, hoiDangCho, khoiPhucHenGio,
+    hoiCon, xacNhanMayCon, traLoiHoi, docHoi, hoiDangCho, khoiPhucHenGio,
+    docChoConNhacKhan, datChoConNhacKhan, nhacBoMe,
   };
 }
 
 module.exports = {
   BANG_NHAN, LOAI_SU_KIEN, QUY_TAC_THEO_LOAI, HANH_DONG, CHUA_BAT_NHAN, LoiBaoDong, CHU, HAN_HOI_MS, TRA_LOI_HOI,
   dangKyNhan, tatNhan, taoKhoSuKien, taoBaoDong, soanCanhBao,
+  dangKyNgheHoi, phatHoiCon, soLuongDangMo,
 };

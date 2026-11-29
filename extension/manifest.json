@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Khoan Đã — Tiện ích cảnh giác trên trình duyệt",
+  "version": "1.0.0",
+  "description": "Sàng lọc Tầng 0 100% cục bộ trên máy tính: nhận diện tên miền mạo danh, link rút gọn, tệp APK và dấu hiệu xin mã OTP trên web chat.",
+  "permissions": [
+    "activeTab"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Khoan Đã — Kiểm link & tin nhắn"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "tang0-rules.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

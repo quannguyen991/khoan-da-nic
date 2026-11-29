@@ -87,6 +87,7 @@
     <string name="bong_bong_tieu_de">The Khoan Đã button is floating on screen</string>
     <string name="bong_bong_noi_dung">Tap the round button at the edge of the screen to open the app. Tap here to turn it off.</string>
     <string name="bb_kiem_tin">Check a message</string>
+    <string name="bb_kiem_tra_con">Check child\'s phone</string>
     <string name="bb_gui_anh">Send a picture</string>
     <string name="bb_dung_60s">Pause for 60 Seconds</string>
     <string name="bb_chup_man_hinh">Capture screen to check</string>
@@ -118,4 +119,19 @@
     <string name="tb_nhan_sdt_tong_dai_noi_dung">Virtual prefixes are frequently abused to impersonate banks, utilities, or couriers. Verify independently first.</string>
     <string name="tb_nhan_sdt_da_gan_tieu_de">Number previously flagged on this device</string>
     <string name="tb_nhan_sdt_da_gan_noi_dung">This caller was labeled as suspicious on this phone. Consider checking with family before answering.</string>
+
+    <!-- ─── Embedded OS detections (NFC, remote control, accessibility, deleted msg, link gate, tile) ─── -->
+    <string name="tb_ngan_hang_nfc_cuoc_goi_tieu_de">NFC is on while opening a bank on a call?</string>
+    <string name="tb_ngan_hang_nfc_cuoc_goi_noi_dung">Scammers ask victims to tap their ID card via NFC. Consider turning NFC off and checking with your family first.</string>
+    <string name="tb_dieu_khien_tu_xa_cuoc_goi_tieu_de">Remote-control app opened during a call</string>
+    <string name="tb_dieu_khien_tu_xa_cuoc_goi_noi_dung">A screen-sharing or remote-control app was opened during a call. Never let a caller control your phone.</string>
+    <string name="tb_tro_nang_cuoc_goi_tieu_de">Accessibility permission just enabled on a call</string>
+    <string name="tb_tro_nang_cuoc_goi_noi_dung">A non-system app just gained Accessibility access during your call. This access can observe banking screens.</string>
+    <string name="tb_thu_hoi_cuoc_goi_tieu_de">A flagged message was just recalled</string>
+    <string name="tb_thu_hoi_cuoc_goi_noi_dung">Someone recalled a message mentioning money or codes. Pause and check with family before sending anything.</string>
+    <string name="bb_nhan_quoc_te">Foreign prefix</string>
+    <string name="bb_nhan_tong_dai">Virtual prefix</string>
+    <string name="bb_nhan_da_gan">Flagged number</string>
+    <string name="kiem_link_ten">Check link with Khoan Đã</string>
+    <string name="tile_chup_nhanh">Quick capture check</string>
 </resources>

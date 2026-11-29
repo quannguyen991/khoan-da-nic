@@ -43,6 +43,22 @@ public final class GiamSatUngDung {
             "com.oplus.packageinstaller"
     );
 
+    /**
+     * Cac ung dung dieu khien man hinh tu xa pho bien — thuong bi ke xau du cai de nhin
+     * thao tac ngan hang hoac chiem quyen dieu khien may trong luc goi.
+     */
+    private static final List<String> GOI_DIEU_KHIEN_TU_XA = Arrays.asList(
+            "com.anydesk.anydeskandroid",
+            "com.teamviewer.quicksupport.market",
+            "com.teamviewer.host.market",
+            "com.teamviewer.teamviewer.market",
+            "com.carriez.flutter_hbb",
+            "com.sand.airdroid",
+            "com.sand.airmirror",
+            "com.rsupport.mvagent",
+            "com.awesun.control.service"
+    );
+
     private GiamSatUngDung() { }
 
     /** Kiểm tra quyền Usage Access (`PACKAGE_USAGE_STATS`). Người dùng phải tự bật trong Cài đặt. */
@@ -80,6 +96,7 @@ public final class GiamSatUngDung {
     static String phanLoaiGoi(String pkg) {
         if (pkg == null || pkg.isEmpty()) return "khac";
         if (DocThongBao.GOI_NGAN_HANG.contains(pkg)) return "ngan_hang";
+        if (GOI_DIEU_KHIEN_TU_XA.contains(pkg)) return "dieu_khien_tu_xa";
         if (GOI_CAI_DAT.contains(pkg)) return "cai_dat";
         if (GOI_TRINH_CAI.contains(pkg)) return "trinh_cai_goi";
         return "khac";
@@ -129,9 +146,20 @@ public final class GiamSatUngDung {
 
         if ("ngan_hang".equals(loai) && dangGoi) {
             // F1 + F3: kiem tra trang thai NFC cuc bo (tranh bi du quet CCCD qua NFC trong luc goi)
-            kiemTraNfc(ctx);
-            CuocGoi.batManCanhBao(ctx, "mo-ngan-hang-trong-cuoc-goi",
-                    R.string.tb_ngan_hang_cuoc_goi_tieu_de, R.string.tb_ngan_hang_cuoc_goi_noi_dung);
+            boolean[] nfc = kiemTraNfc(ctx);
+            if (nfc != null && nfc.length > 1 && nfc[1]) {
+                CuocGoi.batManCanhBao(ctx, "mo-ngan-hang-nfc-trong-cuoc-goi",
+                        R.string.tb_ngan_hang_nfc_cuoc_goi_tieu_de, R.string.tb_ngan_hang_nfc_cuoc_goi_noi_dung);
+            } else {
+                CuocGoi.batManCanhBao(ctx, "mo-ngan-hang-trong-cuoc-goi",
+                        R.string.tb_ngan_hang_cuoc_goi_tieu_de, R.string.tb_ngan_hang_cuoc_goi_noi_dung);
+            }
+            return;
+        }
+
+        if ("dieu_khien_tu_xa".equals(loai) && dangGoi) {
+            CuocGoi.batManCanhBao(ctx, "mo-dieu-khien-tu-xa-trong-cuoc-goi",
+                    R.string.tb_dieu_khien_tu_xa_cuoc_goi_tieu_de, R.string.tb_dieu_khien_tu_xa_cuoc_goi_noi_dung);
             return;
         }
 

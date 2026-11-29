@@ -340,3 +340,18 @@ export function phanTichVietQR(raw = '', lang: NgonNguVietQR = 'vi'): KetQuaViet
     tomTatChoBac: phan.join(' · '),
   };
 }
+
+/** Băm SHA-256 một chiều tại máy để đối chiếu ẩn danh STK mà không gửi STK thô lên mạng (§6.9). */
+export async function tinhSha256Hex(raw: string): Promise<string | null> {
+  const clean = String(raw || '').trim().replace(/\s+/g, '');
+  if (!clean || typeof crypto === 'undefined' || !crypto.subtle) return null;
+  try {
+    const bytes = new TextEncoder().encode(clean);
+    const digest = await crypto.subtle.digest('SHA-256', bytes);
+    return Array.from(new Uint8Array(digest))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+  } catch {
+    return null;
+  }
+}

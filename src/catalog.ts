@@ -770,6 +770,18 @@ export const MA_TAI_KHOAN: Record<string, Cap> = {
     'Cháu chưa đọc được dữ liệu gửi lên. Bác thử lại nhé.',
     'We could not read the data that was sent. Please try again.',
   ),
+  HASH_KHONG_HOP_LE: c(
+    'Mã băm đối chiếu không hợp lệ.',
+    'Verification hash is not valid.',
+  ),
+  BO_ME_CHUA_BAT_NHAC_KHAN: c(
+    'Bố mẹ chưa bật cho phép nhận nhắc khẩn từ máy con.',
+    'Parent has not enabled urgent alerts from family devices yet.',
+  ),
+  CHUA_GHEP_BO_ME: c(
+    'Tài khoản này chưa nối với máy bố mẹ nào.',
+    'This account is not linked to any parent device yet.',
+  ),
   LOI_MAY_CHU: c(
     'Máy chủ đang trục trặc. Bác thử lại sau một lúc.',
     'The server ran into a problem. Please try again in a moment.',

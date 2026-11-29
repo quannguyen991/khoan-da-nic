@@ -75,6 +75,11 @@ interface CauNoi {
   napChuCuocGoi(o: {
     tieuDe: string; noiDung: string; nutMo: string; nutOn: string; phut?: number;
   }): Promise<void>;
+  napChuKiemTraCon(o: {
+    bat?: boolean; tieuDe: string; nutKiemTra: string; nutOn: string;
+  }): Promise<void>;
+  napBoLuatTang0(o: { json: string }): Promise<{ ok: boolean }>;
+  moCaiDatNfc(): Promise<{ daMo: boolean }>;
   henNhacTheoDoi72Gio(o: { batDau: number; tieuDe: string; noiDungJson: string }): Promise<{ soMocDaHen: number }>;
   huyNhacTheoDoi72Gio(): Promise<void>;
   trangThaiTheoDoiCuocGoi(): Promise<{ coQuyen: boolean; dangBat: boolean }>;
@@ -906,6 +911,40 @@ export async function napChuCuocGoi(o: {
     await hanGio(c.napChuCuocGoi(o), undefined as unknown as void);
   } catch {
     // Không nạp được thì tính năng im lặng không hiện — đúng hơn là hiện bậy.
+  }
+}
+
+export async function napChuKiemTraCon(o: {
+  bat?: boolean; tieuDe: string; nutKiemTra: string; nutOn: string;
+}): Promise<void> {
+  const c = (await cauHoacNull())?.cau;
+  if (!c || typeof c.napChuKiemTraCon !== 'function') return;
+  try {
+    await hanGio(c.napChuKiemTraCon(o), undefined as unknown as void);
+  } catch {
+    // Chưa nạp được thì thanh overlay cuộc gọi không hiện bậy.
+  }
+}
+
+export async function napBoLuatTang0(json: string): Promise<boolean> {
+  const c = (await cauHoacNull())?.cau;
+  if (!c || typeof c.napBoLuatTang0 !== 'function') return false;
+  try {
+    const r = await hanGio(c.napBoLuatTang0({ json }), { ok: false });
+    return r?.ok === true;
+  } catch {
+    return false;
+  }
+}
+
+export async function moCaiDatNfc(): Promise<boolean> {
+  const c = (await cauHoacNull())?.cau;
+  if (!c || typeof c.moCaiDatNfc !== 'function') return false;
+  try {
+    const r = await hanGio(c.moCaiDatNfc(), { daMo: false });
+    return r?.daMo === true;
+  } catch {
+    return false;
   }
 }
 

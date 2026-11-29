@@ -14,6 +14,28 @@ const { trichTinHieu } = require('./analysis/llm-extractor');
 const MAX = 5000;
 const MAX_POSTS = 200;
 const kho = [];
+// Kho bam SHA-256 an danh (64 ky tu hex) cua STK/URL da duoc kiem duyet — tuyet doi khong luu STK tho (§6.9).
+const hashStkDaDuyet = new Set();
+const RE_SHA256 = /^[a-f0-9]{64}$/;
+
+function chuanHoaHash(h) {
+  if (typeof h !== 'string') return '';
+  const s = h.trim().toLowerCase();
+  return RE_SHA256.test(s) ? s : '';
+}
+
+function themHashStk(hashSha256) {
+  const clean = chuanHoaHash(hashSha256);
+  if (!clean) return false;
+  hashStkDaDuyet.add(clean);
+  return true;
+}
+
+function kiemHashStk(hashSha256) {
+  const clean = chuanHoaHash(hashSha256);
+  if (!clean) return { hopLe: false, trung: false };
+  return { hopLe: true, trung: hashStkDaDuyet.has(clean), soLuongKho: hashStkDaDuyet.size };
+}
 
 /*
  * ⚠️ SỬA 22/9/2026 — `lua_dau_tu` KHÔNG PHẢI MỘT MÃ THẬT.
@@ -106,12 +128,13 @@ function layDaDuyet() {
   }));
 }
 
-function duyet(id, token) {
+function duyet(id, token, tuyChon = {}) {
   const dungToken = process.env.KHOAN_DA_REVIEW_TOKEN;
   if (!dungToken || token !== dungToken) return null;
   const ban = kho.find((x) => x.id === id);
   if (!ban) return null;
   ban.trangThai = 'da_duyet';
+  if (tuyChon?.hashStk) themHashStk(tuyChon.hashStk);
   return { ...ban };
 }
 
@@ -119,8 +142,9 @@ function layThongKe() {
   return {
     daDuyet: kho.filter((x) => x.trangThai === 'da_duyet').length,
     choDuyet: kho.filter((x) => x.trangThai === 'cho_duyet').length,
+    soHashStk: hashStkDaDuyet.size,
   };
 }
 
 // TEN_HO: Phần 3 (23/9/2026) dùng lại tên họ kịch bản cho thông báo gửi con — một bảng, không chép.
-module.exports = { taoBanChoDuyet, layDaDuyet, duyet, layThongKe, MAX, TEN_HO };
+module.exports = { taoBanChoDuyet, layDaDuyet, duyet, layThongKe, themHashStk, kiemHashStk, MAX, TEN_HO };

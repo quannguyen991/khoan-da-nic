@@ -98,6 +98,11 @@ public final class NhanChiaSe {
                 r.anh = ChupManHinh.layVaXoa();
                 r.tuChup = true;
                 if (r.anh == null) r.maLoi = "KHONG_CHUP_DUOC";
+            } else if ("kiem-link".equals(r.loiTat)) {
+                String u = data.getQueryParameter("u");
+                if (u != null && !u.trim().isEmpty()) {
+                    r.vanBan = u.length() > 5000 ? u.substring(0, 5000) : u;
+                }
             }
             return r;
         }

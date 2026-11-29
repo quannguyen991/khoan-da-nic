@@ -192,6 +192,33 @@
             android:taskAffinity=""
             android:excludeFromRecents="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- Cong kiem link tuy chon (#6) — khong chiem mac dinh, loai tru chinh app khi chuyen tiep -->
+        <activity
+            android:name=".KiemLinkActivity"
+            android:label="@string/kiem_link_ten"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".KhoanDaTileService"
+            android:label="@string/tile_chup_nhanh"
+            android:icon="@drawable/loi_tat_tin_nhan"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
         <service
             android:name=".ChupManHinhService"
             android:exported="false"

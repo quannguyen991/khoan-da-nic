@@ -1654,6 +1654,51 @@ public class KhoanDaPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void napChuKiemTraCon(PluginCall call) {
+        boolean bat = Boolean.TRUE.equals(call.getBoolean("bat", true));
+        String tieuDe = call.getString("tieuDe");
+        String nutKiemTra = call.getString("nutKiemTra");
+        String nutOn = call.getString("nutOn");
+        if (tieuDe == null || nutKiemTra == null || nutOn == null) {
+            call.reject("THIEU_CHU_HIEN_THI");
+            return;
+        }
+        getContext().getSharedPreferences(TheoDoiCuocGoi.KHO, android.content.Context.MODE_PRIVATE)
+                .edit()
+                .putBoolean(TheoDoiCuocGoi.KHOA_CON_BAT, bat)
+                .putString(TheoDoiCuocGoi.KHOA_CON_TIEU_DE, tieuDe)
+                .putString(TheoDoiCuocGoi.KHOA_CON_NUT_KIEM, nutKiemTra)
+                .putString(TheoDoiCuocGoi.KHOA_CON_NUT_ON, nutOn)
+                .apply();
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void napBoLuatTang0(PluginCall call) {
+        String json = call.getString("json");
+        if (json == null || json.trim().isEmpty()) {
+            call.reject("THIEU_JSON_BO_LUAT");
+            return;
+        }
+        DocThongBao.dongBoTuJson(getContext(), json);
+        JSObject r = new JSObject();
+        r.put("ok", true);
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void moCaiDatNfc(PluginCall call) {
+        chayTrenUi(null, "KHONG_MO_DUOC_NFC", () -> {
+            Intent intent = new Intent(android.provider.Settings.ACTION_NFC_SETTINGS);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(intent);
+        });
+        JSObject r = new JSObject();
+        r.put("daMo", true);
+        call.resolve(r);
+    }
+
+    @PluginMethod
     public void traCuuSoDienThoai(PluginCall call) {
         String so = call.getString("so", "");
         KhoNhanSoDienThoai.KetQuaTraCuu kq = KhoNhanSoDienThoai.traCuu(getContext(), so);

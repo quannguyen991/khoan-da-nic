@@ -213,6 +213,7 @@ public class BongBongNoi extends Service {
             khung.setPadding(d, d, d, d);
 
             khung.addView(nutMenu(getString(R.string.bb_kiem_tin), "khoanda://loi-tat/kiem-tin-nhan"));
+            khung.addView(nutMenu(getString(R.string.bb_kiem_tra_con), "khoanda://loi-tat/kiem-tra-may-con"));
             khung.addView(nutChup(getString(R.string.bb_chup_man_hinh)));
             khung.addView(nutMenu(getString(R.string.bb_dung_60s), "khoanda://loi-tat/dung-lai-60s"));
 

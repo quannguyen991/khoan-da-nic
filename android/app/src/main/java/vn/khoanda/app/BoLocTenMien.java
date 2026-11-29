@@ -1,5 +1,11 @@
 package vn.khoanda.app;
 
+import android.content.Context;
+import android.content.SharedPreferences;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
@@ -52,6 +58,8 @@ public final class BoLocTenMien {
             "bocongan-online.top",
             "dichvucong-vn.xyz",
             "dichvucong-online.top",
+            "govdichvucongvn.com",
+            "vietpostvn.com",
             "vneid-capnhat.xyz",
             "vneid-online.top",
             "phatnguoi-csgt.xyz",
@@ -68,9 +76,75 @@ public final class BoLocTenMien {
             "momo-nhanthuong.top"
     )));
 
+    private static final List<String> HAU_TO_GHEP_MAO_DANH = Arrays.asList(
+            "xacthuc", "baomat", "capnhat", "hoanthue", "phatnguoi", "tracuuphat",
+            "dichvucong", "sinhtrachoc", "online", "gov", "vn"
+    );
+
     private static final Set<String> DANH_SACH_DEN_BO_SUNG = ConcurrentHashMap.newKeySet();
+    private static final Set<String> ALLOWLIST_BO_SUNG = ConcurrentHashMap.newKeySet();
+    private static final Set<String> DUOI_MIEN_BO_SUNG = ConcurrentHashMap.newKeySet();
+    private static final Set<String> TU_KHOA_BO_SUNG = ConcurrentHashMap.newKeySet();
 
     private BoLocTenMien() { }
+
+    public static void taiTuKho(Context ctx) {
+        if (ctx == null) return;
+        try {
+            SharedPreferences sp = ctx.getApplicationContext().getSharedPreferences("khoanda_tang0", Context.MODE_PRIVATE);
+            String json = sp.getString("bo_luat_json", null);
+            if (json != null && !json.isEmpty()) {
+                apDungJson(json);
+            }
+        } catch (Throwable ignored) { }
+    }
+
+    public static void dongBoTuJson(Context ctx, String json) {
+        if (json == null || json.trim().isEmpty()) return;
+        try {
+            if (ctx != null) {
+                ctx.getApplicationContext().getSharedPreferences("khoanda_tang0", Context.MODE_PRIVATE)
+                        .edit()
+                        .putString("bo_luat_json", json)
+                        .apply();
+            }
+            apDungJson(json);
+        } catch (Throwable ignored) { }
+    }
+
+    private static void apDungJson(String json) {
+        try {
+            JSONObject obj = new JSONObject(json);
+            JSONArray allow = obj.optJSONArray("allowlistTenMien");
+            if (allow != null) {
+                for (int i = 0; i < allow.length(); i++) {
+                    String s = chuanHoa(allow.optString(i, ""));
+                    if (!s.isEmpty()) ALLOWLIST_BO_SUNG.add(s);
+                }
+            }
+            JSONArray duoi = obj.optJSONArray("duoiMienRuiRo");
+            if (duoi != null) {
+                for (int i = 0; i < duoi.length(); i++) {
+                    String s = chuanHoa(duoi.optString(i, ""));
+                    if (!s.isEmpty()) DUOI_MIEN_BO_SUNG.add(s);
+                }
+            }
+            JSONArray den = obj.optJSONArray("tenMienMaoDanh");
+            if (den == null) den = obj.optJSONArray("tenMienBan");
+            if (den != null) {
+                for (int i = 0; i < den.length(); i++) {
+                    themTenMienChan(den.optString(i, ""));
+                }
+            }
+            JSONArray tk = obj.optJSONArray("tuKhoaMaoDanh");
+            if (tk != null) {
+                for (int i = 0; i < tk.length(); i++) {
+                    String s = DocThongBao.boDau(tk.optString(i, "")).replaceAll("[^a-z0-9]", "");
+                    if (s.length() >= 4) TU_KHOA_BO_SUNG.add(s);
+                }
+            }
+        } catch (Throwable ignored) { }
+    }
 
     public static void themTenMienChan(String domain) {
         String clean = chuanHoa(domain);
@@ -96,6 +170,29 @@ public final class BoLocTenMien {
         for (String a : ALLOWLIST_CHINH_THUC) {
             if (d.equals(a) || d.endsWith("." + a)) return true;
         }
+        for (String a : ALLOWLIST_BO_SUNG) {
+            if (d.equals(a) || d.endsWith("." + a)) return true;
+        }
+        return false;
+    }
+
+    private static boolean coMaoDanhGhep(String khongDauGach) {
+        if (khongDauGach.isEmpty()) return false;
+        for (String kw : TU_KHOA_MAO_DANH) {
+            if (khongDauGach.contains(kw)) {
+                if (kw.contains("dichvucong") && khongDauGach.contains("gov")) return true;
+                for (String ht : HAU_TO_GHEP_MAO_DANH) {
+                    if (khongDauGach.contains(kw + ht) || khongDauGach.contains(ht + kw)) return true;
+                }
+            }
+        }
+        for (String kw : TU_KHOA_BO_SUNG) {
+            if (khongDauGach.contains(kw)) {
+                for (String ht : HAU_TO_GHEP_MAO_DANH) {
+                    if (khongDauGach.contains(kw + ht) || khongDauGach.contains(ht + kw)) return true;
+                }
+            }
+        }
         return false;
     }
 
@@ -117,14 +214,8 @@ public final class BoLocTenMien {
         int dot = d.lastIndexOf('.');
         if (dot <= 0 || dot >= d.length() - 1) return false;
         String tld = d.substring(dot + 1);
-        if (!DUOI_MIEN_RUI_RO.contains(tld)) return false;
 
-        String khongDauGach = d.replace("-", "").replace("_", "");
-        for (String kw : TU_KHOA_MAO_DANH) {
-            if (khongDauGach.contains(kw)) return true;
-        }
-
-        // Bat bien the typosquatting gan giong ten mien chinh thuc (khoang cach <= 2 voi nhan >= 6 ky tu)
+        // Bat bien the typosquatting gan giong ten mien chinh thuc (ke ca .com/.vn/.net)
         String nhanChinh = layNhanChinh(d);
         if (nhanChinh.length() >= 6) {
             for (String goc : ALLOWLIST_CHINH_THUC) {
@@ -133,6 +224,22 @@ public final class BoLocTenMien {
                     return true;
                 }
             }
+        }
+
+        // Bat ten mien ghep mao danh co quan/ngan hang tren duoi .com/.vn/.net/.org/.info
+        String nhanGop = nhanChinh.replace("-", "").replace("_", "");
+        if (coMaoDanhGhep(nhanGop)) {
+            return true;
+        }
+
+        if (!DUOI_MIEN_RUI_RO.contains(tld) && !DUOI_MIEN_BO_SUNG.contains(tld)) return false;
+
+        String khongDauGach = d.replace("-", "").replace("_", "");
+        for (String kw : TU_KHOA_MAO_DANH) {
+            if (khongDauGach.contains(kw)) return true;
+        }
+        for (String kw : TU_KHOA_BO_SUNG) {
+            if (khongDauGach.contains(kw)) return true;
         }
         return false;
     }

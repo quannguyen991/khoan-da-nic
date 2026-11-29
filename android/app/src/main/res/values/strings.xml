@@ -101,6 +101,7 @@
     <string name="bong_bong_tieu_de">Nút Khoan Đã đang nổi trên màn hình</string>
     <string name="bong_bong_noi_dung">Chạm vào nút tròn ở mép màn hình để mở nhanh. Chạm vào đây để tắt nó.</string>
     <string name="bb_kiem_tin">Kiểm tin nhắn</string>
+    <string name="bb_kiem_tra_con">Kiểm tra máy của con</string>
     <string name="bb_gui_anh">Gửi ảnh đi kiểm</string>
     <string name="bb_dung_60s">Dừng 60 giây</string>
     <string name="bb_chup_man_hinh">Chụp màn hình đi kiểm</string>
@@ -132,4 +133,19 @@
     <string name="tb_nhan_sdt_tong_dai_noi_dung">Đầu số tổng đài ảo hay bị lợi dụng mạo danh ngân hàng, điện lực, giao hàng. Hãy kiểm chứng lại trước khi làm theo.</string>
     <string name="tb_nhan_sdt_da_gan_tieu_de">Số điện thoại đã được gia đình gắn nhãn cảnh báo</string>
     <string name="tb_nhan_sdt_da_gan_noi_dung">Số đang gọi từng được gắn nhãn nghi lừa đảo trên máy này. Cân nhắc hỏi con cháu trước khi nghe.</string>
+
+    <!-- ─── Phát hiện nâng cao nhúng hệ thống (NFC, Điều khiển từ xa, Trợ năng, Thu hồi, Link, Tile) ─── -->
+    <string name="tb_ngan_hang_nfc_cuoc_goi_tieu_de">Bác đang bật NFC và mở ngân hàng lúc gọi?</string>
+    <string name="tb_ngan_hang_nfc_cuoc_goi_noi_dung">Kẻ xấu hay dụ áp CCCD vào mặt sau điện thoại để quét NFC chiếm tài khoản. Nên tắt NFC và hỏi con cháu trước.</string>
+    <string name="tb_dieu_khien_tu_xa_cuoc_goi_tieu_de">Cảnh báo ứng dụng điều khiển từ xa lúc gọi</string>
+    <string name="tb_dieu_khien_tu_xa_cuoc_goi_noi_dung">Bác vừa mở ứng dụng chia sẻ / điều khiển màn hình trong khi gọi điện. Đừng cấp quyền cho người lạ xem máy.</string>
+    <string name="tb_tro_nang_cuoc_goi_tieu_de">Cảnh báo quyền Trợ năng vừa được bật</string>
+    <string name="tb_tro_nang_cuoc_goi_noi_dung">Một ứng dụng ngoài hệ thống vừa bật quyền Trợ năng trong lúc bác đang gọi. Quyền này có thể đọc màn hình ngân hàng.</string>
+    <string name="tb_thu_hoi_cuoc_goi_tieu_de">Tin nhắn đáng chú ý vừa bị thu hồi</string>
+    <string name="tb_thu_hoi_cuoc_goi_noi_dung">Người bên kia vừa thu hồi một tin nhắn chứa dấu hiệu tiền bạc hoặc mã. Hãy khoan chuyển tiền và hỏi người nhà.</string>
+    <string name="bb_nhan_quoc_te">Đầu số nước ngoài</string>
+    <string name="bb_nhan_tong_dai">Đầu số tổng đài lạ</string>
+    <string name="bb_nhan_da_gan">Số từng bị gắn nhãn</string>
+    <string name="kiem_link_ten">Kiểm link với Khoan Đã</string>
+    <string name="tile_chup_nhanh">Chụp kiểm Khoan Đã</string>
 </resources>

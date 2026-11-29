@@ -23,6 +23,7 @@ import {
   docSuKienBaoDong, baoConDaGoi, type SuKienBaoDong,
   docCanhBaoHaiPhia, ghiHanhDongCanhBaoHaiPhia, type ChiTietCanhBaoHaiPhia,
   docCuocGoiThuKyBoMe, danhDauCuocGoiThuKyBoMe, type CuocGoiThuKyBoMe,
+  conNhacBoMe,
 } from '../tai-khoan';
 import { batNhanCanhBao, dangNhanTrenMayNay, type MaBatNhan } from '../lib/nhan-canh-bao';
 import { MA_TAI_KHOAN, THU_KY_UI } from '../catalog';
@@ -556,6 +557,26 @@ export function GuardianView({
 
   const [sentAlertToast, setSentAlertToast] = useState(false);
   const [messageDraft, setMessageDraft] = useState<string | null>(null);
+  const [trangThaiNhacKhan, setTrangThaiNhacKhan] = useState<string | null>(null);
+  const [dangGuiNhacKhan, setDangGuiNhacKhan] = useState(false);
+
+  const guiNhacKhanChoBoMe = async () => {
+    setDangGuiNhacKhan(true);
+    setTrangThaiNhacKhan(null);
+    try {
+      await conNhacBoMe();
+      setTrangThaiNhacKhan(tr('Đã gửi lời nhắc khoan chuyển tiền sang máy bố mẹ.'));
+    } catch (e: any) {
+      const ma = e?.ma;
+      setTrangThaiNhacKhan(
+        ma === 'BO_ME_CHUA_BAT_NHAC_KHAN'
+          ? tr('Bố mẹ chưa bật cho phép nhận nhắc khẩn từ máy con.')
+          : tr('Chưa gửi được lời nhắc sang máy bố mẹ. Con hãy gọi điện trực tiếp.')
+      );
+    } finally {
+      setDangGuiNhacKhan(false);
+    }
+  };
 
   useEffect(() => {
     const capNhat = () => {
@@ -920,6 +941,24 @@ export function GuardianView({
               {tr("Báo động SOS")}
             </button>
           </div>
+          {laThat && coPhien && (
+            <div className="mt-3 flex flex-col gap-1.5">
+              <button
+                type="button"
+                disabled={dangGuiNhacKhan}
+                onClick={() => { void guiNhacKhanChoBoMe(); }}
+                className="w-full min-h-[48px] py-2.5 px-4 bg-[#311068] hover:bg-[#4c1d95] disabled:opacity-60 text-white rounded-2xl font-extrabold text-[15px] flex items-center justify-center gap-2 transition-colors"
+              >
+                <AlertTriangle size={16} className="text-amber-300 shrink-0" />
+                {tr("Nhắc bố mẹ khoan chuyển tiền")}
+              </button>
+              {trangThaiNhacKhan && (
+                <p role="status" className="text-[14px] font-semibold text-slate-700 leading-snug text-center">
+                  {trangThaiNhacKhan}
+                </p>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Card 2: REMOTE PROTECTION TOGGLES (Cols: 5) */}

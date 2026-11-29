@@ -66,6 +66,7 @@ public class TheoDoiCuocGoi extends Service {
     private static final String KENH = "khoanda_cuoc_goi_dai_v1";
     private static final int MA_THUONG_TRUC = 3001;
     private static final int MA_NHAC = 3002;
+    private static final int MA_KIEM_CON = 3003;
 
     static final String KHO = "khoanda_cuoc_goi";
     static final String KHOA_BAT = "theo_doi_dang_bat";
@@ -74,6 +75,12 @@ public class TheoDoiCuocGoi extends Service {
     static final String KHOA_NOI_DUNG = "chu_noi_dung";
     static final String KHOA_NUT_ON = "chu_nut_on";
     static final String KHOA_NUT_MO = "chu_nut_mo";
+    static final String KHOA_CON_BAT = "kiem_con_dang_bat";
+    static final String KHOA_CON_TIEU_DE = "kiem_con_tieu_de";
+    static final String KHOA_CON_NUT_KIEM = "kiem_con_nut_kiem";
+    static final String KHOA_CON_NUT_ON = "kiem_con_nut_on";
+    static final String KHOA_NHAN_GOI_GAN_DAY = "nhan_goi_gan_day";
+    static final String KHOA_NHAN_GOI_LUC = "nhan_goi_luc";
 
     /**
      * ⚠️ 25 PHÚT LÀ MỘT LỰA CHỌN, KHÔNG PHẢI MỘT PHÁT HIỆN.
@@ -233,6 +240,7 @@ public class TheoDoiCuocGoi extends Service {
                     if (GiamSatUngDung.daBatQuyen(TheoDoiCuocGoi.this)) {
                         GiamSatUngDung.kiemTraNhip(TheoDoiCuocGoi.this);
                     }
+                    kiemTraTroNangMoiTrongCuocGoi();
                 } catch (Throwable ignored) { }
                 tay.postDelayed(this, 5000L);
             }
@@ -365,10 +373,94 @@ public class TheoDoiCuocGoi extends Service {
      * chuông là đếm sai. Cũng không hiện gì lúc chuông reo: chen vào giữa lúc
      * bác đang với tay bắt máy là làm phiền không có lý do.
      */
+    /** Tránh hiện lại dải kiểm tra máy con trong cùng một cuộc gọi khi bác vừa bấm "Tôi ổn". */
+    private boolean daBoQuaThanhKiemCon = false;
+    /** Danh sách gói Trợ năng đã bật trước khi cuộc gọi bắt đầu — để phát hiện kẻ xấu dụ bật giữa cuộc gọi. */
+    private java.util.Set<String> tapTroNangBanDau = null;
+
+    private static java.util.Set<String> docGoiTroNang(Context ctx) {
+        java.util.Set<String> goi = new java.util.LinkedHashSet<>();
+        try {
+            String bat = android.provider.Settings.Secure.getString(
+                    ctx.getContentResolver(), android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+            if (bat != null && !bat.trim().isEmpty()) {
+                for (String phan : bat.split(":")) {
+                    int cheo = phan.indexOf('/');
+                    if (cheo > 0) goi.add(phan.substring(0, cheo));
+                    else if (!phan.trim().isEmpty()) goi.add(phan.trim());
+                }
+            }
+        } catch (Throwable ignored) { }
+        return goi;
+    }
+
+    private void ghiNhanMocTroNangBatDau() {
+        if (tapTroNangBanDau == null) {
+            tapTroNangBanDau = docGoiTroNang(this);
+        }
+    }
+
+    private void kiemTraTroNangMoiTrongCuocGoi() {
+        if (!CuocGoi.dangHoacVuaGoi(this, System.currentTimeMillis())) return;
+        if (tapTroNangBanDau == null) {
+            tapTroNangBanDau = docGoiTroNang(this);
+            return;
+        }
+        java.util.Set<String> hienTai = docGoiTroNang(this);
+        android.content.pm.PackageManager pm = getPackageManager();
+        for (String p : hienTai) {
+            if (tapTroNangBanDau.contains(p) || getPackageName().equals(p)) continue;
+            boolean heThong = false;
+            try {
+                android.content.pm.ApplicationInfo ai = pm.getApplicationInfo(p, 0);
+                heThong = (ai.flags & android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0
+                        || (ai.flags & android.content.pm.ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0;
+            } catch (Throwable ignored) { }
+            tapTroNangBanDau.addAll(hienTai);
+            if (!heThong) {
+                CuocGoi.batManCanhBao(this, "bat-tro-nang-trong-cuoc-goi",
+                        R.string.tb_tro_nang_cuoc_goi_tieu_de, R.string.tb_tro_nang_cuoc_goi_noi_dung);
+                return;
+            }
+        }
+    }
+
+    private String layHuyHieuNhanCuocGoi(SharedPreferences sp) {
+        try {
+            String maNhan = sp.getString(KHOA_NHAN_GOI_GAN_DAY, null);
+            long luc = sp.getLong(KHOA_NHAN_GOI_LUC, 0L);
+            if (maNhan == null || luc <= 0L || (System.currentTimeMillis() - luc) > 60_000L) return null;
+            if (KhoNhanSoDienThoai.NHAN_QUOC_TE_RUI_RO.equals(maNhan)
+                    || KhoNhanSoDienThoai.NHAN_QUOC_TE_LA.equals(maNhan)) {
+                return getString(R.string.bb_nhan_quoc_te);
+            }
+            if (KhoNhanSoDienThoai.NHAN_TONG_DAI_AO.equals(maNhan)
+                    || KhoNhanSoDienThoai.NHAN_1900.equals(maNhan)) {
+                return getString(R.string.bb_nhan_tong_dai);
+            }
+            return getString(R.string.bb_nhan_da_gan);
+        } catch (Throwable ignored) {
+            return null;
+        }
+    }
+
     private void doiTrangThai(int state) {
-        if (state == TelephonyManager.CALL_STATE_OFFHOOK) {
+        if (state == TelephonyManager.CALL_STATE_RINGING) {
+            ghiNhanMocTroNangBatDau();
+            hienThanhKiemTraConTrongCuocGoi();
+        } else if (state == TelephonyManager.CALL_STATE_OFFHOOK) {
+            ghiNhanMocTroNangBatDau();
+            hienThanhKiemTraConTrongCuocGoi();
             datHen();
         } else if (state == TelephonyManager.CALL_STATE_IDLE) {
+            daBoQuaThanhKiemCon = false;
+            tapTroNangBanDau = null;
+            try {
+                getSharedPreferences(KHO, MODE_PRIVATE).edit()
+                        .remove(KHOA_NHAN_GOI_GAN_DAY)
+                        .remove(KHOA_NHAN_GOI_LUC)
+                        .apply();
+            } catch (Throwable ignored) { }
             // Phần 4: chỉ một mốc thời gian, để "vừa gác máy + mã tới" vẫn bắt được. Xem CuocGoi.
             CuocGoi.lucGacMay = System.currentTimeMillis();
             huyHen();
@@ -379,7 +471,10 @@ public class TheoDoiCuocGoi extends Service {
              */
             try {
                 NotificationManager nm = getSystemService(NotificationManager.class);
-                if (nm != null) nm.cancel(MA_NHAC);
+                if (nm != null) {
+                    nm.cancel(MA_NHAC);
+                    nm.cancel(MA_KIEM_CON);
+                }
             } catch (Throwable t) {
                 // không sao
             }
@@ -388,6 +483,54 @@ public class TheoDoiCuocGoi extends Service {
             } catch (Throwable t) {
                 // không sao
             }
+        }
+    }
+
+    /**
+     * Hiện dải "Kiểm tra máy của con" gọn trên mép màn hình (và thông báo phụ nếu chưa có
+     * quyền vẽ đè) mỗi khi có cuộc gọi đến / đang nói chuyện — kể cả số lạ lẫn số đã lưu.
+     */
+    private void hienThanhKiemTraConTrongCuocGoi() {
+        if (daBoQuaThanhKiemCon) return;
+        SharedPreferences sp = getSharedPreferences(KHO, MODE_PRIVATE);
+        if (!sp.getBoolean(KHOA_CON_BAT, true)) return;
+        String tieuDe = sp.getString(KHOA_CON_TIEU_DE, null);
+        String nutKiem = sp.getString(KHOA_CON_NUT_KIEM, null);
+        String nutOn = sp.getString(KHOA_CON_NUT_ON, null);
+        if (tieuDe == null || nutKiem == null || nutOn == null) return;
+        String huyHieu = layHuyHieuNhanCuocGoi(sp);
+        String tieuDeHien = (huyHieu != null && !huyHieu.isEmpty()) ? (huyHieu + " · " + tieuDe) : tieuDe;
+
+        boolean daVeOverlay = false;
+        try {
+            if (PopupDeManHinh.daBatQuyen(this)) {
+                String ket = PopupDeManHinh.hienThanhKiemTraCon(this, tieuDeHien, nutKiem, nutOn, new Runnable() {
+                    @Override public void run() { daBoQuaThanhKiemCon = true; }
+                });
+                daVeOverlay = "hien".equals(ket);
+            }
+        } catch (Throwable ignored) { }
+
+        if (!daVeOverlay) {
+            try {
+                NotificationManager nm = getSystemService(NotificationManager.class);
+                if (nm == null) return;
+                Intent mo = new Intent(Intent.ACTION_VIEW,
+                        Uri.parse("khoanda://loi-tat/kiem-tra-may-con"), this, MainActivity.class);
+                mo.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                PendingIntent pi = PendingIntent.getActivity(this, 13, mo,
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                Notification tb = new Notification.Builder(this, KENH)
+                        .setSmallIcon(R.drawable.loi_tat_goi)
+                        .setContentTitle(tieuDe)
+                        .setContentText(nutKiem)
+                        .setPriority(Notification.PRIORITY_HIGH)
+                        .setCategory(Notification.CATEGORY_CALL)
+                        .setAutoCancel(true)
+                        .setContentIntent(pi)
+                        .build();
+                nm.notify(MA_KIEM_CON, tb);
+            } catch (Throwable ignored) { }
         }
     }
 

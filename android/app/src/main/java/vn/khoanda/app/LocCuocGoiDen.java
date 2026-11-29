@@ -35,6 +35,7 @@ public class LocCuocGoiDen extends CallScreeningService {
                 String so = handle.getSchemeSpecificPart();
                 KhoNhanSoDienThoai.KetQuaTraCuu kq = KhoNhanSoDienThoai.traCuu(this, so);
                 if (kq.canCanhBao) {
+                    luuNhanCuocGoiCucBo(kq);
                     hienCanhBaoNhan(kq);
                 }
             }
@@ -70,6 +71,23 @@ public class LocCuocGoiDen extends CallScreeningService {
             ThongBaoCanhBao.hien(this, getString(tieuDe), getString(noiDung), ThongBaoCanhBao.DICH_KIEM_TIN);
         } catch (Throwable ignored) {
             // Bỏ qua nếu thiết bị chặn thông báo.
+        }
+    }
+
+    /**
+     * Chi luu ma nhan phi dinh danh (khong luu so dien thoai) de hien huy hieu tren
+     * dai kiem tra may con khi cuoc goi bat dau (§6.9).
+     */
+    private void luuNhanCuocGoiCucBo(KhoNhanSoDienThoai.KetQuaTraCuu kq) {
+        if (kq == null || kq.maNhan == null) return;
+        try {
+            getSharedPreferences(TheoDoiCuocGoi.KHO, MODE_PRIVATE)
+                    .edit()
+                    .putString(TheoDoiCuocGoi.KHOA_NHAN_GOI_GAN_DAY, kq.maNhan)
+                    .putLong(TheoDoiCuocGoi.KHOA_NHAN_GOI_LUC, System.currentTimeMillis())
+                    .apply();
+        } catch (Throwable ignored) {
+            // Bo qua neu khong ghi duoc SharedPreferences.
         }
     }
 }

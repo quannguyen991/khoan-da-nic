@@ -142,6 +142,8 @@ export interface HoiNhanhProps {
   familyMembers?: { name: string; phone: string }[];
   /** Chỉ màn trình diễn truyền: nút "Hỏi con" chạy trên bản giả lập, không mạng. */
   hoiConApi?: ApiHoiCon;
+  /** Mở từ nút đè cuộc gọi `khoanda://loi-tat/kiem-tra-may-con` ⇒ gửi tín hiệu hỏi ngay. */
+  tuDongHoiCon?: boolean;
 }
 
 type KetQua = {
@@ -169,7 +171,7 @@ type KetQua = {
 const NEN_MAN = 'min-h-full w-full bg-transparent text-[color:var(--color-ink)] flex flex-col p-5 pb-24 overflow-y-auto';
 const NUT_TRON = 'grid place-items-center w-12 h-12 rounded-full bg-white border border-[#e9dcff] text-[color:var(--color-ink)] shadow-[0_6px_14px_-8px_rgba(90,30,160,0.45)] transition-transform duration-150 ease-out active:scale-95 motion-reduce:transition-none';
 
-export function HoiNhanhView({ setView, t, lang = 'vi', onTriggerEmergency, familyMembers, hoiConApi }: HoiNhanhProps) {
+export function HoiNhanhView({ setView, t, lang = 'vi', onTriggerEmergency, familyMembers, hoiConApi, tuDongHoiCon = false }: HoiNhanhProps) {
   const [selectedBranch, setSelectedBranch] = useState<string | null>(null);
   const [questionQueue, setQuestionQueue] = useState<string[]>([]);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
@@ -575,7 +577,7 @@ export function HoiNhanhView({ setView, t, lang = 'vi', onTriggerEmergency, fami
       </div>
 
       {/* Người gọi xưng là con, cháu ⇒ hỏi con qua kênh khác, một chạm (23/9/2026). */}
-      <HoiCon t={t} familyMembers={familyMembers} api={hoiConApi} nhipMs={hoiConApi ? 700 : undefined} />
+      <HoiCon t={t} familyMembers={familyMembers} api={hoiConApi} nhipMs={hoiConApi ? 700 : undefined} autoStart={tuDongHoiCon} />
 
       <div className="flex flex-col gap-3 mb-6">
         {MA_NHANH.map((ma) => {

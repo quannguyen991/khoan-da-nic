@@ -1124,8 +1124,37 @@ app.post('/api/gia-dinh/hoi-con', canPhien, baoDongRoute(async (req) =>
   (await lopBaoDong(req)).hoiCon(req.taiKhoanId)));
 app.get('/api/gia-dinh/hoi-con/dang-cho', canPhien, baoDongRoute(async (req) =>
   (await lopBaoDong(req)).hoiDangCho(req.taiKhoanId)));
+app.get('/api/gia-dinh/hoi-con/luong', canPhien, async (req, res) => {
+  res.writeHead(200, {
+    'content-type': 'text/event-stream; charset=utf-8',
+    'cache-control': 'no-cache, no-transform',
+    connection: 'keep-alive',
+    'x-accel-buffering': 'no',
+  });
+  const guiSuKien = (suKien) => {
+    try { res.write(`data: ${JSON.stringify(suKien)}\n\n`); } catch {}
+  };
+  guiSuKien({ loai: 'ket_noi', luc: Date.now() });
+  const huyNghe = BDG.dangKyNgheHoi(req.taiKhoanId, guiSuKien);
+  const nhipGiu = setInterval(() => {
+    try { res.write(': ping\n\n'); } catch {}
+  }, 20_000);
+  req.on('close', () => {
+    clearInterval(nhipGiu);
+    huyNghe();
+  });
+});
+app.get('/api/gia-dinh/cho-con-nhac-khan', canPhien, chanGiaDinh, baoDongRoute(async (req) =>
+  (await lopBaoDong(req)).docChoConNhacKhan(req.taiKhoanId)));
+app.put('/api/gia-dinh/cho-con-nhac-khan', chanProof, canPhien, baoDongRoute(async (req) =>
+  (await lopBaoDong(req)).datChoConNhacKhan(req.taiKhoanId, req.body?.choConNhacKhan)));
+app.post('/api/gia-dinh/nhac-bo-me', canPhien, baoDongRoute(async (req) =>
+  (await lopBaoDong(req)).nhacBoMe(req.taiKhoanId, req.body?.boMeId)));
+
 app.get('/api/gia-dinh/hoi-con/:id', canPhien, baoDongRoute(async (req) =>
   (await lopBaoDong(req)).docHoi(req.taiKhoanId, req.params.id)));
+app.post('/api/gia-dinh/hoi-con/:id/xac-nhan-may', canPhien, baoDongRoute(async (req) =>
+  (await lopBaoDong(req)).xacNhanMayCon(req.taiKhoanId, req.params.id)));
 app.post('/api/gia-dinh/hoi-con/:id/tra-loi', canPhien, baoDongRoute(async (req) =>
   (await lopBaoDong(req)).traLoiHoi(req.taiKhoanId, req.params.id, req.body?.traLoi)));
 
@@ -1422,9 +1451,16 @@ for (const [duong, ham] of [['duyet', 'duyet'], ['tu-choi', 'tuChoi'], ['go', 'g
   });
 }
 
+/** Kiểm tra chéo ẩn danh mã băm SHA-256 (64 hex) của STK — không bao giờ nhận STK thô (§6.9). */
+app.post('/api/cong-dong/kiem-hash-stk', chanDoc, (req, res) => {
+  const kq = CONG_DONG.kiemHashStk(req.body?.hashSha256);
+  if (!kq.hopLe) return res.status(400).json({ ok: false, maLoi: 'HASH_KHONG_HOP_LE' });
+  return res.json({ ok: true, trung: kq.trung, soLuongKho: kq.soLuongKho });
+});
+
 /** Cổng duyệt nội bộ — không có đường duyệt công khai. */
 app.post('/api/cong-dong/canh-giac/:id/duyet', chanDoc, (req, res) => {
-  const ban = CONG_DONG.duyet(req.params.id, req.get('x-khoan-da-review-token'));
+  const ban = CONG_DONG.duyet(req.params.id, req.get('x-khoan-da-review-token'), { hashStk: req.body?.hashSha256 });
   if (!ban) return res.status(403).json({ ok: false, maLoi: 'KHONG_GOI_DUOC' });
   return res.json({ ok: true, baiViet: ban });
 });

@@ -391,7 +391,18 @@ export type TraLoiHoi = 'CO' | 'KHONG';
 export interface KetQuaHoiCon {
   hoiId: string; tenBoMe: string; hetHan: number; conHan: boolean;
   traLoi: { ten: string; traLoi: TraLoiHoi; luc: number }[];
+  mayConHoatDong?: { ten: string; luc: number }[];
   guiToi: { ten: string; trangThai: string }[];
+}
+export interface SuKienLuongHoiCon {
+  loai: 'ket_noi' | 'hoi_moi' | 'may_con' | 'tra_loi' | 'con_nhac_dung';
+  hoiId?: string;
+  tenBoMe?: string;
+  tenCon?: string;
+  ten?: string;
+  traLoi?: TraLoiHoi;
+  hetHan?: number;
+  luc?: number;
 }
 /** Máy bố mẹ: hỏi mọi người con đã ghép. `guiToi` nói THẬT ai đã được báo tới. */
 export async function hoiConDangGoi(): Promise<{ hoiId: string; hetHan: number; guiToi: { ten: string; trangThai: string }[] }> {
@@ -404,8 +415,78 @@ export async function docHoiCon(id: string): Promise<KetQuaHoiCon> {
 export async function hoiConDangCho(): Promise<{ hoi: { hoiId: string; tenBoMe: string; hetHan: number }[] }> {
   return goi('/api/gia-dinh/hoi-con/dang-cho', {}, true);
 }
+/** Máy con: báo lại ngay trong <2s là app con đang hoạt động bình thường. */
+export async function xacNhanMayCon(id: string): Promise<{ daGhi: boolean; luc?: number }> {
+  return goi(`/api/gia-dinh/hoi-con/${encodeURIComponent(id)}/xac-nhan-may`, { method: 'POST', body: '{}' }, true);
+}
 export async function traLoiHoiCon(id: string, traLoi: TraLoiHoi): Promise<{ daGhi: boolean }> {
   return goi(`/api/gia-dinh/hoi-con/${encodeURIComponent(id)}/tra-loi`, { method: 'POST', body: JSON.stringify({ traLoi }) }, true);
+}
+export async function docChoConNhacKhan(): Promise<{ choConNhacKhan: boolean }> {
+  return goi('/api/gia-dinh/cho-con-nhac-khan', {}, true);
+}
+export async function datChoConNhacKhan(choConNhacKhan: boolean): Promise<{ choConNhacKhan: boolean }> {
+  return goi('/api/gia-dinh/cho-con-nhac-khan', {
+    method: 'PUT',
+    body: JSON.stringify({ choConNhacKhan }),
+  }, true);
+}
+export async function conNhacBoMe(boMeId?: string): Promise<{ ok: boolean; luc?: number; guiToi?: { ten: string; trangThai: string }[] }> {
+  return goi('/api/gia-dinh/nhac-bo-me', {
+    method: 'POST',
+    body: JSON.stringify(boMeId ? { boMeId } : {}),
+  }, true);
+}
+export async function kiemHashStkCongDong(hashSha256: string): Promise<{ ok: boolean; trung: boolean }> {
+  const res = await fetch(api('/api/cong-dong/kiem-hash-stk'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ hashSha256 }),
+  });
+  if (!res.ok) return { ok: false, trung: false };
+  return res.json();
+}
+/** Luồng SSE thời gian thực cho bố mẹ & con khi app đang mở (< 2 giây). */
+export function moLuongHoiCon(onSuKien: (ev: SuKienLuongHoiCon) => void): () => void {
+  const p = docPhien();
+  if (!p || typeof AbortController === 'undefined') return () => {};
+  let daDung = false;
+  const ctl = new AbortController();
+
+  const chay = async () => {
+    try {
+      const r = await fetch(api('/api/gia-dinh/hoi-con/luong'), {
+        headers: { Authorization: `Bearer ${p.token}` },
+        signal: ctl.signal,
+      });
+      if (!r.ok || !r.body) return;
+      const reader = r.body.getReader();
+      const dec = new TextDecoder();
+      let buf = '';
+      while (!daDung) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let idx = buf.indexOf('\n\n');
+        while (idx !== -1) {
+          const khoi = buf.slice(0, idx);
+          buf = buf.slice(idx + 2);
+          for (const dong of khoi.split('\n')) {
+            if (!dong.startsWith('data:')) continue;
+            try {
+              onSuKien(JSON.parse(dong.slice(5).trim()) as SuKienLuongHoiCon);
+            } catch { /* bỏ qua dòng không hợp lệ */ }
+          }
+          idx = buf.indexOf('\n\n');
+        }
+      }
+    } catch { /* tự rơi về poll ngắn định kỳ */ }
+  };
+  void chay();
+  return () => {
+    daDung = true;
+    ctl.abort();
+  };
 }
 
 // ─────────── "Máy bố mẹ còn được bảo vệ không?" — nhịp báo về (23/9/2026) ───────────

@@ -92,6 +92,7 @@ public class VpnLocDns extends VpnService {
     private void khoiDongVpn() {
         if (chay && tunFd != null) return;
         try {
+            BoLocTenMien.taiTuKho(this);
             taoKenh();
             startForeground(MA_THONG_BAO, thongBaoThuongTruc());
 

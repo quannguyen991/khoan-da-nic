@@ -186,6 +186,8 @@ public class DocThongBao extends NotificationListenerService {
         }
 
         Bundle x = n.extras;
+        CharSequence tieuDeCs = x.getCharSequence(Notification.EXTRA_TITLE);
+        String tieuDeTin = tieuDeCs != null ? tieuDeCs.toString() : "";
         CharSequence than = x.getCharSequence(Notification.EXTRA_TEXT);
         CharSequence day = x.getCharSequence(Notification.EXTRA_BIG_TEXT);
 
@@ -211,7 +213,7 @@ public class DocThongBao extends NotificationListenerService {
         // Phần 4 (23/9/2026): mã tới trong lúc đang gọi thì TỰ MỞ màn cảnh báo — xem CuocGoi.
         if (kiemTienRaTrongCuocGoi(noiDung)) return;
         if (kiemMaTrongCuocGoi(noiDung)) return;
-        sangLocTaiCho(noiDung);
+        sangLocTaiCho(noiDung, tieuDeTin);
     }
 
     /**
@@ -339,7 +341,9 @@ public class DocThongBao extends NotificationListenerService {
                     + "|t\u00e0i kho\u1ea3n an to\u00e0n|tai khoan an toan|n\u1ed9p ti\u1ec1n|nop tien|so tai khoan|\\bstk\\b"
                     + "|\u0111\u00f3ng ph\u00ed|dong phi|ti\u1ec1n c\u1ecdc|tien coc|ph\u00ed h\u1ed3 s\u01a1|phi ho so"
                     + "|t\u1ea1m gi\u1eef|tam giu|b\u1ea3o l\u00e3nh|bao lanh|ho\u00e0n thu\u1ebf|hoan thue"
-                    + "|c\u1eaft \u0111i\u1ec7n|cat dien|gi\u1ea3i ng\u00e2n|giai ngan|n\u00e2ng h\u1ea1n m\u1ee9c|nang han muc)",
+                    + "|c\u1eaft \u0111i\u1ec7n|cat dien|gi\u1ea3i ng\u00e2n|giai ngan|n\u00e2ng h\u1ea1n m\u1ee9c|nang han muc"
+                    + "|h\u1ed9i vi\u00ean|hoi vien|tr\u1eeb[^.]{0,18}th\u00e1ng|tru[^.]{0,18}thang"
+                    + "|mua h\u00e0ng \u1ea3o|mua hang ao|th\u00f4ng quan|thong quan|thu h\u1ed3i v\u1ed1n|thu hoi von|ph\u00ed k\u00edch ho\u1ea1t|phi kich hoat)",
                     Pattern.CASE_INSENSITIVE);
 
     private static final Pattern DAU_HIEU_EP =
@@ -391,8 +395,69 @@ public class DocThongBao extends NotificationListenerService {
     private static final Pattern CANH_BAO_NGAN_HANG_THAT = Pattern.compile(
             "\\b(khong chia se|khong cung cap|tuyet doi khong|canh bao|khuyen cao)\\b");
     private static final Pattern URL_HOST_PATTERN = Pattern.compile(
-            "\\b(?:https?://)?((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,24})(/[^\\s<>\"')\\]]*)?",
+            "(?:^|[\\s(\\[<\"':])(?:https?://)?((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,24})(/[^\\s<>\"')\\]]*)?",
             Pattern.CASE_INSENSITIVE);
+
+    private static final java.util.Set<String> MAO_DANH_BO_SUNG = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private static final java.util.Set<String> CAI_APP_BO_SUNG = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private static final java.util.Set<String> BI_MAT_BO_SUNG = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private static final java.util.Set<String> DUOI_MIEN_BO_SUNG = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private static final java.util.Set<String> ALLOWLIST_BO_SUNG = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private static volatile boolean daTaiTang0 = false;
+
+    public static void dongBoTuJson(Context ctx, String json) {
+        if (json == null || json.trim().isEmpty()) return;
+        try {
+            if (ctx != null) {
+                ctx.getApplicationContext().getSharedPreferences("khoanda_tang0", Context.MODE_PRIVATE)
+                        .edit()
+                        .putString("bo_luat_json", json)
+                        .apply();
+            }
+            apDungJsonTang0(json);
+            BoLocTenMien.dongBoTuJson(ctx, json);
+        } catch (Throwable ignored) { }
+    }
+
+    private static void taiTuKhoNeuCan(Context ctx) {
+        if (daTaiTang0 || ctx == null) return;
+        daTaiTang0 = true;
+        try {
+            String json = ctx.getApplicationContext().getSharedPreferences("khoanda_tang0", Context.MODE_PRIVATE)
+                    .getString("bo_luat_json", null);
+            if (json != null && !json.isEmpty()) {
+                apDungJsonTang0(json);
+            }
+        } catch (Throwable ignored) { }
+    }
+
+    private static void apDungJsonTang0(String json) {
+        try {
+            org.json.JSONObject obj = new org.json.JSONObject(json);
+            napMangBoDau(obj.optJSONArray("maoDanh"), MAO_DANH_BO_SUNG);
+            napMangBoDau(obj.optJSONArray("caiApp"), CAI_APP_BO_SUNG);
+            napMangBoDau(obj.optJSONArray("biMat"), BI_MAT_BO_SUNG);
+            napMangNguyenBan(obj.optJSONArray("duoiMienRuiRo"), DUOI_MIEN_BO_SUNG);
+            napMangNguyenBan(obj.optJSONArray("allowlistTenMien"), ALLOWLIST_BO_SUNG);
+            daTaiTang0 = true;
+        } catch (Throwable ignored) { }
+    }
+
+    private static void napMangBoDau(org.json.JSONArray arr, java.util.Set<String> dich) {
+        if (arr == null) return;
+        for (int i = 0; i < arr.length(); i++) {
+            String s = boDau(arr.optString(i, "")).trim();
+            if (s.length() >= 3) dich.add(s);
+        }
+    }
+
+    private static void napMangNguyenBan(org.json.JSONArray arr, java.util.Set<String> dich) {
+        if (arr == null) return;
+        for (int i = 0; i < arr.length(); i++) {
+            String s = arr.optString(i, "").trim().toLowerCase(Locale.ROOT);
+            if (!s.isEmpty()) dich.add(s);
+        }
+    }
 
     static String boDau(String s) {
         if (s == null) return "";
@@ -406,21 +471,36 @@ public class DocThongBao extends NotificationListenerService {
         for (String d : ALLOWLIST_TEN_MIEN) {
             if (host.equals(d) || host.endsWith("." + d)) return true;
         }
+        for (String d : ALLOWLIST_BO_SUNG) {
+            if (host.equals(d) || host.endsWith("." + d)) return true;
+        }
         for (String h : ALLOWLIST_HAU_TO) {
             if (host.equals(h) || host.endsWith("." + h)) return true;
         }
         return false;
     }
 
+    public static boolean laTinDangKiem(String noiDung) {
+        return laTinDangKiem(noiDung, "");
+    }
+
     /**
      * Sàng lọc Tầng 0 100% offline trên máy (khớp `tang-0-cuc-bo.ts` + hàng rào phủ định).
      * Hàm thuần — KHÔNG gọi mạng, KHÔNG ra nhãn rủi ro (§4.2).
      */
-    public static boolean laTinDangKiem(String noiDung) {
+    public static boolean laTinDangKiem(String noiDung, String tieuDeTin) {
         if (noiDung == null || noiDung.trim().length() < 12) return false;
         String kd = boDau(noiDung);
+        String kdTieuDe = boDau(tieuDeTin == null ? "" : tieuDeTin);
 
-        boolean coMaoDanh = DAU_HIEU_CO_QUAN.matcher(noiDung).find() || DAU_HIEU_CO_QUAN.matcher(kd).find();
+        boolean coMaoDanh = DAU_HIEU_CO_QUAN.matcher(noiDung).find()
+                || DAU_HIEU_CO_QUAN.matcher(kd).find()
+                || DAU_HIEU_CO_QUAN.matcher(kdTieuDe).find();
+        if (!coMaoDanh && !MAO_DANH_BO_SUNG.isEmpty()) {
+            for (String m : MAO_DANH_BO_SUNG) {
+                if (kd.contains(m) || kdTieuDe.contains(m)) { coMaoDanh = true; break; }
+            }
+        }
         boolean coTien = DAU_HIEU_TIEN.matcher(noiDung).find() || DAU_HIEU_TIEN.matcher(kd).find();
         boolean coEp = DAU_HIEU_EP.matcher(noiDung).find() || DAU_HIEU_EP.matcher(kd).find();
 
@@ -442,7 +522,11 @@ public class DocThongBao extends NotificationListenerService {
             if (!host.isEmpty() && !trongAllowlist(host)) {
                 coLinkNgoai = true;
                 int dot = host.lastIndexOf('.');
-                if (dot >= 0 && DUOI_MIEN_RUI_RO.contains(host.substring(dot + 1))) {
+                String ext = dot >= 0 ? host.substring(dot + 1) : "";
+                if (!ext.isEmpty() && (DUOI_MIEN_RUI_RO.contains(ext) || DUOI_MIEN_BO_SUNG.contains(ext))) {
+                    coDuoiRuiRo = true;
+                }
+                if (BoLocTenMien.nenChan(host)) {
                     coDuoiRuiRo = true;
                 }
             }
@@ -454,16 +538,26 @@ public class DocThongBao extends NotificationListenerService {
                 if (kd.contains(c)) { coCaiApp = true; break; }
             }
         }
+        if (!coCaiApp) {
+            for (String c : CAI_APP_BO_SUNG) {
+                if (kd.contains(c)) { coCaiApp = true; break; }
+            }
+        }
         boolean coBiMat = false;
         for (String c : CUM_BI_MAT) {
             if (kd.contains(c)) { coBiMat = true; break; }
+        }
+        if (!coBiMat) {
+            for (String c : BI_MAT_BO_SUNG) {
+                if (kd.contains(c)) { coBiMat = true; break; }
+            }
         }
 
         boolean r1 = coMaoDanh && coLinkNgoai;
         boolean r2 = coCaiApp && (coUrl || kd.contains("apk") || kd.contains("anydesk")
                 || kd.contains("teamviewer") || kd.contains("ultraview") || kd.contains("tro nang"));
         boolean r8 = coMa && coEp;
-        boolean r5 = coDuoiRuiRo && (coMaoDanh || coTien || coEp);
+        boolean r5 = coDuoiRuiRo && (coMaoDanh || coTien || coEp || coUrl);
         boolean r7 = coBiMat && (coMaoDanh || coTien || coMa);
         boolean coDien = (coTien && coEp) || (coMaoDanh && (coTien || coMa));
 
@@ -483,11 +577,12 @@ public class DocThongBao extends NotificationListenerService {
         return false;
     }
 
-    private void sangLocTaiCho(String noiDung) {
+    private void sangLocTaiCho(String noiDung, String tieuDeTin) {
+        taiTuKhoNeuCan(this);
         if (coTinHieuTienHoacLink(noiDung)) {
             tinNhanTienStkGanDayLuc = System.currentTimeMillis();
         }
-        if (!laTinDangKiem(noiDung)) return;
+        if (!laTinDangKiem(noiDung, tieuDeTin)) return;
 
         try {
             /*
@@ -518,10 +613,24 @@ public class DocThongBao extends NotificationListenerService {
     @Override
     public void onNotificationRemoved(StatusBarNotification sbn) {
         if (sbn == null || !laAppNhanTin(this, sbn.getPackageName())) return;
+        boolean dangTrongCuocGoi = CuocGoi.dangHoacVuaGoi(this, System.currentTimeMillis());
         synchronized (HANG) {
             for (Tin t : HANG) {
-                if (t.luc == sbn.getPostTime() && t.tuApp.equals(sbn.getPackageName())) return;
+                if (t.luc == sbn.getPostTime() && t.tuApp.equals(sbn.getPackageName())) {
+                    boolean coDauHieuNhayCam = coTinHieuTienHoacLink(t.noiDung)
+                            || DAU_HIEU_MA.matcher(boDau(t.noiDung)).find()
+                            || laTinDangKiem(t.noiDung);
+                    if (dangTrongCuocGoi && coDauHieuNhayCam) {
+                        CuocGoi.batManCanhBao(this, "thu-hoi-trong-cuoc-goi",
+                                R.string.tb_thu_hoi_cuoc_goi_tieu_de, R.string.tb_thu_hoi_cuoc_goi_noi_dung);
+                    }
+                    return;
+                }
             }
+        }
+        if (dangTrongCuocGoi) {
+            CuocGoi.batManCanhBao(this, "thu-hoi-trong-cuoc-goi",
+                    R.string.tb_thu_hoi_cuoc_goi_tieu_de, R.string.tb_thu_hoi_cuoc_goi_noi_dung);
         }
         them(sbn.getPackageName(), "", DA_XOA, sbn.getPostTime());
     }

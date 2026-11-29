@@ -94,6 +94,25 @@ public class PopupDeManHinh {
      *                     Android không cho đọc trạng thái.
      */
     public static String hien(final Context ctx, String tieuDe, String nutMo, String nutOn) {
+        return hienVoiDich(ctx, 0xFF7F1D1D, tieuDe, nutMo, null, nutOn, null);
+    }
+
+    /**
+     * Thanh nổi gọn đặt ở mép trên khi có cuộc gọi đến / đang gọi (di động lẫn Zalo/Messenger),
+     * cho phép bác bấm một chạm gửi thẳng tín hiệu kiểm tra sang máy của con cháu.
+     */
+    public static String hienThanhKiemTraCon(final Context ctx, String tieuDe, String nutKiemTra, String nutOn, final Runnable khiDong) {
+        return hienVoiDich(ctx, 0xFF311068, tieuDe, nutKiemTra, "khoanda://loi-tat/kiem-tra-may-con", nutOn, khiDong);
+    }
+
+    private static String hienVoiDich(
+            final Context ctx,
+            int mauNen,
+            String tieuDe,
+            String nutChinh,
+            final String deepLinkDich,
+            String nutOn,
+            final Runnable khiDong) {
         /*
          * ═════ DÙNG APPLICATION CONTEXT, KHÔNG DÙNG ACTIVITY — 21/8/2026 ═════
          *
@@ -110,13 +129,13 @@ public class PopupDeManHinh {
         if (!daBatQuyen(ung)) return "chua_co_quyen";
         // ⚠️ §11 — thiếu chữ thì KHÔNG hiện. Hiện một dải trống hoặc một câu mặc
         // định do lớp native bịa ra là phá luật "mọi chuỗi đến từ catalog".
-        if (tieuDe == null || nutMo == null || nutOn == null) return "thieu_chu";
+        if (tieuDe == null || nutChinh == null || nutOn == null) return "thieu_chu";
 
         an(ung);   // không chồng hai dải lên nhau
 
         LinearLayout khung = new LinearLayout(ung);
         khung.setOrientation(LinearLayout.VERTICAL);
-        khung.setBackgroundColor(0xFF7F1D1D);
+        khung.setBackgroundColor(mauNen);
         int p = (int) (16 * ung.getResources().getDisplayMetrics().density);
         khung.setPadding(p, p, p, p);
 
@@ -134,17 +153,24 @@ public class PopupDeManHinh {
         hang.setPadding(0, p / 2, 0, 0);
 
         Button moApp = new Button(ung);
-        moApp.setText(nutMo);
+        moApp.setText(nutChinh);
         moApp.setTextSize(17);
+        moApp.setAllCaps(false);
         // §4.4 — vùng chạm tối thiểu 52dp.
         moApp.setMinHeight((int) (52 * ung.getResources().getDisplayMetrics().density));
         moApp.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
-                Intent i = ung.getPackageManager().getLaunchIntentForPackage(ung.getPackageName());
+                Intent i;
+                if (deepLinkDich != null) {
+                    i = new Intent(Intent.ACTION_VIEW, Uri.parse(deepLinkDich), ung, MainActivity.class);
+                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                } else {
+                    i = ung.getPackageManager().getLaunchIntentForPackage(ung.getPackageName());
+                    if (i != null) {
+                        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    }
+                }
                 if (i != null) {
-                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                    // Khởi từ application context thì BẮT BUỘC có NEW_TASK,
-                    // không thì Android ném AndroidRuntimeException.
                     i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     ung.startActivity(i);
                 }
@@ -157,9 +183,13 @@ public class PopupDeManHinh {
         Button toiOn = new Button(ung);
         toiOn.setText(nutOn);
         toiOn.setTextSize(17);
+        toiOn.setAllCaps(false);
         toiOn.setMinHeight((int) (52 * ung.getResources().getDisplayMetrics().density));
         toiOn.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { an(ung); }
+            @Override public void onClick(View v) {
+                an(ung);
+                if (khiDong != null) khiDong.run();
+            }
         });
         hang.addView(toiOn);
 

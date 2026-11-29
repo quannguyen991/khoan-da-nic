@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { ChevronLeft, Check } from 'lucide-react';
 import type { ViewState } from '../App';
 import {
-  docPhien, dangKy, dangNhap, docQuyTacBao, datQuyTacBao, LoiTaiKhoan,
+  docPhien, dangKy, dangNhap, docQuyTacBao, datQuyTacBao,
+  docChoConNhacKhan, datChoConNhacKhan, LoiTaiKhoan,
   type HoSo, type NguoiDaGhep, type QuyTacBao,
 } from '../tai-khoan';
 import { ManGhepConChau } from './GhepConChau';
@@ -54,6 +55,7 @@ export function ManConCaiGiup({ t, setView, onDangNhapXong, onDanhSachGhep, onDi
   const [dangLam, setDangLam] = useState(false);
   const [quyTac, setQuyTac] = useState<QuyTacBao>({ baoKhiCao: false, baoQuaSms: false, baoKhiNghiNgo: false, baoKhiChuaKiem: false, baoKhiOtpTrongCuocGoi: false, choConXemBaoVe: false });
   const [daLuuQuyTac, setDaLuuQuyTac] = useState(false);
+  const [choConNhacKhan, setChoConNhacKhan] = useState(false);
   /*
    * ⚠️ `laApk()` TRẢ PROMISE (phải hỏi cầu nối native). Viết `laApk() && …` thẳng
    * trong JSX là điều kiện LUÔN ĐÚNG — công tắc chỉ-APK sẽ hiện cả trên web. Hỏi
@@ -91,6 +93,7 @@ export function ManConCaiGiup({ t, setView, onDangNhapXong, onDanhSachGhep, onDi
   useEffect(() => {
     if (buoc !== 'quy_tac' || !docPhien()) return;
     void docQuyTacBao().then(setQuyTac).catch(() => undefined);
+    void docChoConNhacKhan().then((r) => setChoConNhacKhan(r.choConNhacKhan === true)).catch(() => undefined);
   }, [buoc]);
 
   const tiep = () => {
@@ -254,6 +257,22 @@ export function ManConCaiGiup({ t, setView, onDangNhapXong, onDanhSachGhep, onDi
             <span className="flex flex-col gap-0.5">
               <span className="text-[16px] font-bold text-[#2e1065] leading-snug">{t('Cho con xem máy này còn được bảo vệ không')}</span>
               <span className="text-[14px] text-slate-700 leading-snug">{t('Chỉ gửi bật/tắt của các quyền bảo vệ. Không gửi tin nhắn, vị trí hay pin.')}</span>
+            </span>
+          </label>
+          <label className="flex items-center gap-3 min-h-[56px] rounded-[18px] border-2 border-[#2e1065] px-4 py-3">
+            <input
+              type="checkbox"
+              className="w-6 h-6 shrink-0 accent-[#6d28d9]"
+              checked={choConNhacKhan}
+              onChange={(e) => {
+                const bat = e.target.checked;
+                setChoConNhacKhan(bat);
+                void datChoConNhacKhan(bat).then((r) => setChoConNhacKhan(r.choConNhacKhan)).catch(() => undefined);
+              }}
+            />
+            <span className="flex flex-col gap-0.5">
+              <span className="text-[16px] font-bold text-[#2e1065] leading-snug">{t('Cho phép con nhắn khẩn trực tiếp lên màn hình của bác')}</span>
+              <span className="text-[14px] text-slate-700 leading-snug">{t('Khi con cháu thấy dấu hiệu đáng ngờ, con có thể bấm nút nhắc bác khoan chuyển tiền.')}</span>
             </span>
           </label>
           {/*

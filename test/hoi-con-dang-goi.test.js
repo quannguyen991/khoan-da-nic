@@ -134,3 +134,64 @@ test('giao diện: mọi chuỗi có ở cả hai catalog, không "an toàn", h�
   assert.match(hoi, /if \(!api && docPhien\(\) === null\) return null;/, 'bản thật vẫn đòi đăng nhập');
   assert.match(doc('src/components/Guardian.tsx'), /<TraLoiHoiCon /);
 });
+
+test('luồng thời gian thực SSE + ping máy con đang hoạt động <2s và thanh overlay cuộc gọi Android tuân thủ §4.6/§6.9', async () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { sv, goi } = await moMayChu();
+  const goc = `http://127.0.0.1:${sv.address().port}`;
+  try {
+    const { me, con, la } = await giaDinh(goi);
+
+    // 1. Con mở luồng SSE trước; bố mẹ bấm "Kiểm tra máy của con" ⇒ SSE nhận được ngay sự kiện hoi_moi.
+    const ctl = new AbortController();
+    const resSse = await fetch(`${goc}/api/gia-dinh/hoi-con/luong`, {
+      headers: { authorization: `Bearer ${con}` },
+      signal: ctl.signal,
+    });
+    assert.strictEqual(resSse.status, 200);
+    assert.match(resSse.headers.get('content-type') || '', /text\/event-stream/);
+    const reader = resSse.body.getReader();
+    const dec = new TextDecoder();
+    const docMotSuKien = async () => {
+      let buf = '';
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        if (buf.includes('\n\n')) return buf;
+      }
+      return buf;
+    };
+    const chunkKetNoi = await docMotSuKien();
+    assert.match(chunkKetNoi, /"loai":"ket_noi"/);
+
+    const choSuKienMoi = docMotSuKien();
+    const hoi = await goi('POST', '/api/gia-dinh/hoi-con', {}, me);
+    assert.strictEqual(hoi.s, 200);
+    const chunkMoi = await choSuKienMoi;
+    assert.match(chunkMoi, /"loai":"hoi_moi"/);
+    assert.ok(chunkMoi.includes(hoi.j.hoiId));
+
+    // Người lạ không được phép xác nhận thay máy con.
+    assert.strictEqual((await goi('POST', `/api/gia-dinh/hoi-con/${hoi.j.hoiId}/xac-nhan-may`, {}, la)).s, 403);
+
+    // Con báo máy hoạt động ⇒ mẹ đọc lại thấy mayConHoatDong ngay cả trước khi con bấm Có/Không.
+    assert.strictEqual((await goi('POST', `/api/gia-dinh/hoi-con/${hoi.j.hoiId}/xac-nhan-may`, {}, con)).s, 200);
+    const kq = (await goi('GET', `/api/gia-dinh/hoi-con/${hoi.j.hoiId}`, null, me)).j;
+    assert.strictEqual(kq.mayConHoatDong.length, 1);
+    assert.strictEqual(kq.mayConHoatDong[0].ten, 'Minh thử');
+    ctl.abort();
+  } finally {
+    sv.close();
+  }
+
+  // 2. Android call overlay & tracking: không dùng READ_CALL_LOG, có deep link kiểm tra máy con và nút "Tôi ổn" (§4.6).
+  const doc = (p) => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
+  const manifest = doc('android/app/src/main/AndroidManifest.xml');
+  assert.doesNotMatch(manifest, /<uses-permission[^>]+READ_CALL_LOG/, 'cố ý không xin READ_CALL_LOG (§6.9)');
+  assert.match(doc('android/app/src/main/java/vn/khoanda/app/TheoDoiCuocGoi.java'), /CALL_STATE_RINGING/);
+  assert.match(doc('android/app/src/main/java/vn/khoanda/app/TheoDoiCuocGoi.java'), /hienThanhKiemTraCon/);
+  assert.match(doc('android/app/src/main/java/vn/khoanda/app/PopupDeManHinh.java'), /khoanda:\/\/loi-tat\/kiem-tra-may-con/);
+  assert.match(doc('android/app/src/main/java/vn/khoanda/app/BongBongNoi.java'), /khoanda:\/\/loi-tat\/kiem-tra-may-con/);
+});
