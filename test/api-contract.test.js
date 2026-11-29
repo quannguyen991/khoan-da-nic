@@ -165,6 +165,26 @@ test('§6.10 — có critical override thì TRẢ NGAY, không chờ AI', async 
     'không gọi AI thì đừng nói là AI không phản hồi');
 });
 
+/*
+ * Đo trên khoanda.com 29/11/2026: ghi âm hỏng (không ra chữ) và QR không kèm chữ
+ * đều khai `ai_khong_phan_hoi` — "Lượt này AI không trả lời được" — trong khi AI
+ * vẫn sống, chỉ là không có chữ nào để đưa cho nó. Đúng câu §6.10 cấm ở test trên.
+ */
+test('không có chữ nào cho AI đọc ⇒ khai ai_khong_chay, KHÔNG khai ai_khong_phan_hoi', async () => {
+  for (const than of [
+    { vanBan: '', ghiAm: true, ghiAmFailed: true, ghiAmMaLoi: 'KHONG_CO_TIENG_NOI' },
+    { vanBan: '', ghiAm: true, ghiAmFailed: true, ghiAmMaLoi: 'CHUA_TAI_MODEL' },
+    { qrChuoi: 'http://vcb-hoantien.xyz/nhan-tien?id=123' },
+  ]) {
+    const { status, body } = await goi('/api/analyze', than);
+    assert.strictEqual(status, 200);
+    assert.strictEqual(body.aiDaChay, false);
+    assert.ok(!body.chuaKiem.includes('ai_khong_phan_hoi'),
+      `${JSON.stringify(than)} -> [${body.chuaKiem}]`);
+    assert.ok(body.chuaKiem.includes('ai_khong_chay'), `[${body.chuaKiem}]`);
+  }
+});
+
 test('/api/suc-khoe cho biết AI có cấu hình hay không, KHÔNG lộ khoá', async () => {
   const res = await fetch(goc + '/api/suc-khoe');
   const b = await res.json();

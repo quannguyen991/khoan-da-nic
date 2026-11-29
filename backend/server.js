@@ -611,6 +611,15 @@ async function xuLyPhanTich(req, res) {
         lyDoLoai: boLoc,
       };
     }
+  } else if (!coVanBan && !(anh && moHinhDocDuocAnh)) {
+    /*
+     * KHÔNG CÓ CHỮ NÀO ĐỂ ĐƯA CHO AI — 29/11/2026.
+     * Ghi âm hỏng không ra chữ, hoặc chỉ có chuỗi QR. Không gọi AI thì đó KHÔNG phải
+     * lỗi AI: để `llmSignals` là undefined ⇒ `aiDaChay: false` ⇒ Phiếu khai
+     * `ai_khong_chay` ("không có AI đọc"), không khai `ai_khong_phan_hoi` ("AI không
+     * trả lời được") — câu sau là nói sai về một AI đang sống (§6.10, §4.3).
+     */
+    llmSignals = undefined;
   } else {
     aiError = 'AI_NOT_CONFIGURED';
   }
