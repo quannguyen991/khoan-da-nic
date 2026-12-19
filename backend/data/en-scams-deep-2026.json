@@ -1,0 +1,4192 @@
+{
+  "phienBan": "2026.12.12-en-deep-v2",
+  "crawledAt": "2026-12-12T15:31:40.580Z",
+  "ghiChu": "Deep 2025-2026 English/global scam advisories crawled live from verified government, CERT, and cybercrime research portals (§6.8 safe hosts only, §6.9 scrubPii clean, §11 verified URLs only, §12 no personal accusations).",
+  "stats": {
+    "totalAdvisories": 135,
+    "totalEvalUtterances": 224,
+    "byEcosystem": {
+      "gov_courier_atm_imposter": 29,
+      "toll_postal_smishing": 5,
+      "recovery_payment_web3_quishing_travel": 39,
+      "clickfix_meeting_malware": 19,
+      "tech_support_callback": 11,
+      "pig_butchering_crypto": 8,
+      "ai_voice_deepfake_sextortion": 17,
+      "task_job_mule": 7
+    },
+    "byRegion": {
+      "UK": 7,
+      "US": 38,
+      "AU": 24,
+      "GLOBAL": 41,
+      "CA": 19,
+      "EU": 1,
+      "SG": 5
+    },
+    "bySource": {
+      "GOV.UK / HMRC": 5,
+      "FTC Consumer Alerts": 12,
+      "Scamwatch Australia (NASC)": 24,
+      "Malwarebytes Labs": 42,
+      "Canadian Anti-Fraud Centre": 18,
+      "FBI IC3 Public Service Announcement": 10,
+      "CSA Singapore": 5,
+      "KnowBe4 Blog": 4,
+      "Malwarebytes Labs (RSS)": 1,
+      "IRS Newsroom": 12,
+      "GOV.UK HMRC Scam Alerts": 1,
+      "GOV.UK Fraud & Scam Alerts": 1
+    },
+    "evalByHo": {
+      "tax_benefit_imposter": 39,
+      "postal_smishing": 6,
+      "payment_app_scam": 51,
+      "clickfix_malware": 28,
+      "bank_imposter": 6,
+      "tech_support_callback": 22,
+      "charity_disaster_scam": 2,
+      "fake_job_mule": 9,
+      "sextortion_email": 17,
+      "pig_butchering": 14,
+      "romance_ai_scam": 8,
+      "fake_meeting_malware": 4,
+      "gov_imposter_courier": 5,
+      "task_optimization_scam": 2,
+      "ai_voice_deepfake": 2,
+      "sim_swap_takeover": 1,
+      "travel_booking_phishing": 2,
+      "web3_drainer": 2,
+      "bec_deepfake_wire": 3,
+      "apple_icloud_phishing": 1
+    },
+    "evalByMucDo": {
+      "CAO": 28,
+      "NGHI_NGO": 196
+    }
+  },
+  "sources": [
+    {
+      "name": "FTC Consumer Alerts p5",
+      "url": "https://consumer.ftc.gov/consumer-alerts?page=5",
+      "status": 200,
+      "discovered": 11
+    },
+    {
+      "name": "FTC Consumer Alerts p0",
+      "url": "https://consumer.ftc.gov/consumer-alerts",
+      "status": 200,
+      "discovered": 14
+    },
+    {
+      "name": "FTC Consumer Alerts p4",
+      "url": "https://consumer.ftc.gov/consumer-alerts?page=4",
+      "status": 200,
+      "discovered": 16
+    },
+    {
+      "name": "FTC Consumer Alerts p3",
+      "url": "https://consumer.ftc.gov/consumer-alerts?page=3",
+      "status": 200,
+      "discovered": 18
+    },
+    {
+      "name": "FTC Consumer Alerts p1",
+      "url": "https://consumer.ftc.gov/consumer-alerts?page=1",
+      "status": 200,
+      "discovered": 13
+    },
+    {
+      "name": "FTC Consumer Alerts p7",
+      "url": "https://consumer.ftc.gov/consumer-alerts?page=7",
+      "status": 200,
+      "discovered": 14
+    },
+    {
+      "name": "FTC Consumer Alerts p2",
+      "url": "https://consumer.ftc.gov/consumer-alerts?page=2",
+      "status": 200,
+      "discovered": 15
+    },
+    {
+      "name": "FTC Consumer Alerts p8",
+      "url": "https://consumer.ftc.gov/consumer-alerts?page=8",
+      "status": 200,
+      "discovered": 18
+    },
+    {
+      "name": "FTC Consumer Alerts p9",
+      "url": "https://consumer.ftc.gov/consumer-alerts?page=9",
+      "status": 200,
+      "discovered": 15
+    },
+    {
+      "name": "FTC Consumer Alerts p10",
+      "url": "https://consumer.ftc.gov/consumer-alerts?page=10",
+      "status": 200,
+      "discovered": 15
+    },
+    {
+      "name": "FTC Consumer Alerts p11",
+      "url": "https://consumer.ftc.gov/consumer-alerts?page=11",
+      "status": 200,
+      "discovered": 14
+    },
+    {
+      "name": "FTC Consumer Alerts p12",
+      "url": "https://consumer.ftc.gov/consumer-alerts?page=12",
+      "status": 200,
+      "discovered": 15
+    },
+    {
+      "name": "FTC Consumer Alerts p6",
+      "url": "https://consumer.ftc.gov/consumer-alerts?page=6",
+      "status": 200,
+      "discovered": 18
+    },
+    {
+      "name": "FTC Consumer Alerts p13",
+      "url": "https://consumer.ftc.gov/consumer-alerts?page=13",
+      "status": 200,
+      "discovered": 13
+    },
+    {
+      "name": "FTC Consumer Alerts p14",
+      "url": "https://consumer.ftc.gov/consumer-alerts?page=14",
+      "status": 200,
+      "discovered": 13
+    },
+    {
+      "name": "FTC Consumer Alerts p16",
+      "url": "https://consumer.ftc.gov/consumer-alerts?page=16",
+      "status": 200,
+      "discovered": 13
+    },
+    {
+      "name": "Scamwatch AU News p2",
+      "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts?page=2",
+      "status": 200,
+      "discovered": 10
+    },
+    {
+      "name": "Scamwatch AU News p1",
+      "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts?page=1",
+      "status": 200,
+      "discovered": 7
+    },
+    {
+      "name": "Scamwatch AU News p0",
+      "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts",
+      "status": 200,
+      "discovered": 10
+    },
+    {
+      "name": "Scamwatch AU News p3",
+      "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts?page=3",
+      "status": 200,
+      "discovered": 8
+    },
+    {
+      "name": "Scamwatch AU News p5",
+      "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts?page=5",
+      "status": 200,
+      "discovered": 8
+    },
+    {
+      "name": "Scamwatch AU Types of Scams",
+      "url": "https://www.scamwatch.gov.au/types-of-scams",
+      "status": 200,
+      "discovered": 18
+    },
+    {
+      "name": "Scamwatch AU News p4",
+      "url": "https://www.scamwatch.gov.au/about-us/news-and-alerts?page=4",
+      "status": 200,
+      "discovered": 7
+    },
+    {
+      "name": "Malwarebytes Scams p2",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/2",
+      "status": 200,
+      "discovered": 7
+    },
+    {
+      "name": "Malwarebytes Scams p3",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/3",
+      "status": 200,
+      "discovered": 7
+    },
+    {
+      "name": "Malwarebytes Scams p1",
+      "url": "https://www.malwarebytes.com/blog/category/scams",
+      "status": 200,
+      "discovered": 4
+    },
+    {
+      "name": "Malwarebytes Scams p4",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/4",
+      "status": 200,
+      "discovered": 8
+    },
+    {
+      "name": "Malwarebytes Scams p5",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/5",
+      "status": 200,
+      "discovered": 8
+    },
+    {
+      "name": "Malwarebytes Scams p6",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/6",
+      "status": 200,
+      "discovered": 6
+    },
+    {
+      "name": "Malwarebytes Scams p7",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/7",
+      "status": 200,
+      "discovered": 9
+    },
+    {
+      "name": "Malwarebytes Scams p8",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/8",
+      "status": 200,
+      "discovered": 8
+    },
+    {
+      "name": "Malwarebytes Scams p9",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/9",
+      "status": 200,
+      "discovered": 9
+    },
+    {
+      "name": "Malwarebytes Scams p10",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/10",
+      "status": 200,
+      "discovered": 5
+    },
+    {
+      "name": "FTC Consumer Alerts p15",
+      "url": "https://consumer.ftc.gov/consumer-alerts?page=15",
+      "status": 200,
+      "discovered": 15
+    },
+    {
+      "name": "Malwarebytes Scams p11",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/11",
+      "status": 200,
+      "discovered": 4
+    },
+    {
+      "name": "Malwarebytes Scams p12",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/12",
+      "status": 200,
+      "discovered": 8
+    },
+    {
+      "name": "Malwarebytes Scams p13",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/13",
+      "status": 200,
+      "discovered": 7
+    },
+    {
+      "name": "Malwarebytes Scams p15",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/15",
+      "status": 200,
+      "discovered": 6
+    },
+    {
+      "name": "Malwarebytes Scams p14",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/14",
+      "status": 200,
+      "discovered": 7
+    },
+    {
+      "name": "Malwarebytes Scams p17",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/17",
+      "status": 200,
+      "discovered": 4
+    },
+    {
+      "name": "Malwarebytes Scams p18",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/18",
+      "status": 200,
+      "discovered": 6
+    },
+    {
+      "name": "Malwarebytes Scams p20",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/20",
+      "status": 200,
+      "discovered": 6
+    },
+    {
+      "name": "Malwarebytes Scams p19",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/19",
+      "status": 200,
+      "discovered": 6
+    },
+    {
+      "name": "Malwarebytes Scams p21",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/21",
+      "status": 200,
+      "discovered": 8
+    },
+    {
+      "name": "Malwarebytes Scams p22",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/22",
+      "status": 200,
+      "discovered": 7
+    },
+    {
+      "name": "Malwarebytes Scams p24",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/24",
+      "status": 200,
+      "discovered": 8
+    },
+    {
+      "name": "Malwarebytes Scams p23",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/23",
+      "status": 200,
+      "discovered": 8
+    },
+    {
+      "name": "Malwarebytes Scams p16",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/16",
+      "status": 200,
+      "discovered": 5
+    },
+    {
+      "name": "FBI IC3 PSA Index",
+      "url": "https://www.ic3.gov/PSA",
+      "status": 200,
+      "discovered": 29
+    },
+    {
+      "name": "Malwarebytes Scams p25",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/25",
+      "status": 200,
+      "discovered": 7
+    },
+    {
+      "name": "Malwarebytes Scams p26",
+      "url": "https://www.malwarebytes.com/blog/category/scams/page/26",
+      "status": 200,
+      "discovered": 6
+    },
+    {
+      "name": "Malwarebytes Threat Intel p1",
+      "url": "https://www.malwarebytes.com/blog/category/threat-intel",
+      "status": 200,
+      "discovered": 9
+    },
+    {
+      "name": "Malwarebytes Threat Intel p2",
+      "url": "https://www.malwarebytes.com/blog/category/threat-intel/page/2",
+      "status": 200,
+      "discovered": 4
+    },
+    {
+      "name": "Malwarebytes Threat Intel p3",
+      "url": "https://www.malwarebytes.com/blog/category/threat-intel/page/3",
+      "status": 200,
+      "discovered": 6
+    },
+    {
+      "name": "Malwarebytes Threat Intel p5",
+      "url": "https://www.malwarebytes.com/blog/category/threat-intel/page/5",
+      "status": 200,
+      "discovered": 8
+    },
+    {
+      "name": "Malwarebytes Threat Intel p6",
+      "url": "https://www.malwarebytes.com/blog/category/threat-intel/page/6",
+      "status": 200,
+      "discovered": 6
+    },
+    {
+      "name": "Malwarebytes Threat Intel p7",
+      "url": "https://www.malwarebytes.com/blog/category/threat-intel/page/7",
+      "status": 200,
+      "discovered": 8
+    },
+    {
+      "name": "Malwarebytes Threat Intel p8",
+      "url": "https://www.malwarebytes.com/blog/category/threat-intel/page/8",
+      "status": 200,
+      "discovered": 7
+    },
+    {
+      "name": "Malwarebytes Threat Intel p9",
+      "url": "https://www.malwarebytes.com/blog/category/threat-intel/page/9",
+      "status": 200,
+      "discovered": 3
+    },
+    {
+      "name": "Malwarebytes Threat Intel p10",
+      "url": "https://www.malwarebytes.com/blog/category/threat-intel/page/10",
+      "status": 200,
+      "discovered": 6
+    },
+    {
+      "name": "Malwarebytes Threat Intel p4",
+      "url": "https://www.malwarebytes.com/blog/category/threat-intel/page/4",
+      "status": 200,
+      "discovered": 7
+    },
+    {
+      "name": "CAFC Canada A-Z",
+      "url": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/azindex-eng.htm",
+      "status": 200,
+      "discovered": 29
+    },
+    {
+      "name": "CSA Singapore Advisories",
+      "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories",
+      "status": 200,
+      "discovered": 45
+    },
+    {
+      "name": "IRS Dirty Dozen",
+      "url": "https://www.irs.gov/newsroom/dirty-dozen",
+      "status": 200,
+      "discovered": 11
+    },
+    {
+      "name": "IRS Tax Scams",
+      "url": "https://www.irs.gov/newsroom/tax-scams-consumer-alerts",
+      "status": 200,
+      "discovered": 13
+    },
+    {
+      "name": "NCSC UK",
+      "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
+      "status": 200,
+      "discovered": 1
+    },
+    {
+      "name": "FBI IC3 Public Alerts (RSS)",
+      "url": "https://www.ic3.gov/PSA/RSS",
+      "status": 200,
+      "discovered": 1
+    },
+    {
+      "name": "GOV.UK HMRC Scam Alerts",
+      "url": "https://www.gov.uk/search/news-and-communications.atom?keywords=hmrc+scam",
+      "status": 200,
+      "discovered": 4
+    },
+    {
+      "name": "GOV.UK Fraud & Scam Alerts",
+      "url": "https://www.gov.uk/search/news-and-communications.atom?keywords=scam+phishing",
+      "status": 200,
+      "discovered": 6
+    },
+    {
+      "name": "Malwarebytes Labs (RSS)",
+      "url": "https://www.malwarebytes.com/blog/feed/index.xml",
+      "status": 200,
+      "discovered": 5
+    },
+    {
+      "name": "GOV.UK Delivery & Impersonation",
+      "url": "https://www.gov.uk/search/news-and-communications.atom?keywords=fraud+impersonation",
+      "status": 200,
+      "discovered": 5
+    },
+    {
+      "name": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/feed/",
+      "status": 200,
+      "discovered": 1
+    },
+    {
+      "name": "ACSC Australia",
+      "url": "https://www.cyber.gov.au/rss/advisories",
+      "status": 200,
+      "discovered": 2
+    },
+    {
+      "name": "KnowBe4 Blog",
+      "url": "https://blog.knowbe4.com/rss.xml",
+      "status": 200,
+      "discovered": 6
+    },
+    {
+      "name": "Schneier on Security",
+      "url": "https://www.schneier.com/feed/atom/",
+      "status": 200,
+      "discovered": 1
+    },
+    {
+      "name": "Troy Hunt",
+      "url": "https://www.troyhunt.com/rss/",
+      "status": 200,
+      "discovered": 1
+    },
+    {
+      "name": "FBI IC3 Cyber Advisories",
+      "url": "https://www.ic3.gov/CSA/RSS",
+      "status": 200,
+      "discovered": 1
+    },
+    {
+      "name": "Dark Reading",
+      "url": "https://www.darkreading.com/rss.xml",
+      "status": 200,
+      "discovered": 8
+    },
+    {
+      "name": "FTC Consumer Protection",
+      "url": "https://www.ftc.gov/feeds/press-release-consumer-protection.xml",
+      "status": 200,
+      "discovered": 2
+    },
+    {
+      "name": "The Hacker News",
+      "url": "https://feeds.feedburner.com/TheHackersNews",
+      "status": 200,
+      "discovered": 7
+    },
+    {
+      "name": "SANS ISC",
+      "url": "https://isc.sans.edu/rssfeed.xml",
+      "status": "ERR",
+      "error": "timeout:12000",
+      "discovered": 0
+    },
+    {
+      "name": "GOV.UK HMRC Phishing Examples",
+      "url": "https://www.gov.uk/government/publications/phishing-and-bogus-emails-hm-revenue-and-customs-examples/phishing-emails-and-bogus-contact-hm-revenue-and-customs-examples",
+      "status": 200,
+      "discovered": 5
+    }
+  ],
+  "advisories": [
+    {
+      "id": "en-deep-001",
+      "ngonNgu": "en",
+      "region": "UK",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "email",
+        "web",
+        "goi_dien"
+      ],
+      "coQuanNguon": "GOV.UK / HMRC",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-15",
+      "tieuDe": "HMRC Phishing & Bogus Contact: Emails",
+      "tomTatThuDoan": "click on the links to visit a website mentioned in a ‘tax rebate’ email",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.gov.uk/government/publications/phishing-and-bogus-emails-hm-revenue-and-customs-examples/phishing-emails-and-bogus-contact-hm-revenue-and-customs-examples",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-002",
+      "ngonNgu": "en",
+      "region": "UK",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "GOV.UK / HMRC",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-15",
+      "tieuDe": "HMRC Phishing & Bogus Contact: Suspicious phone calls",
+      "tomTatThuDoan": "HMRC is aware of an automated phone call scam which will tell you HMRC is filing a lawsuit against you, and to press 1 to speak to a caseworker to make a payment. This is a scam and you should end the call immediately.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.gov.uk/government/publications/phishing-and-bogus-emails-hm-revenue-and-customs-examples/phishing-emails-and-bogus-contact-hm-revenue-and-customs-examples",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-003",
+      "ngonNgu": "en",
+      "region": "UK",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "social",
+        "goi_dien"
+      ],
+      "coQuanNguon": "GOV.UK / HMRC",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-15",
+      "tieuDe": "HMRC Phishing & Bogus Contact: Social media scams",
+      "tomTatThuDoan": "A recent scam was identified on X (formerly Twitter) offering a tax refund.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.gov.uk/government/publications/phishing-and-bogus-emails-hm-revenue-and-customs-examples/phishing-emails-and-bogus-contact-hm-revenue-and-customs-examples",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-004",
+      "ngonNgu": "en",
+      "region": "UK",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "GOV.UK / HMRC",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-15",
+      "tieuDe": "HMRC Phishing & Bogus Contact: Refund companies",
+      "tomTatThuDoan": "HMRC is aware of companies that send emails or texts offering to claim tax refunds or rebates on your behalf, usually for a fee. These companies are not connected with HMRC in any way.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.gov.uk/government/publications/phishing-and-bogus-emails-hm-revenue-and-customs-examples/phishing-emails-and-bogus-contact-hm-revenue-and-customs-examples",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-005",
+      "ngonNgu": "en",
+      "region": "UK",
+      "ecosystem": "toll_postal_smishing",
+      "ho": "postal_smishing",
+      "attackVector": "sms_smishing",
+      "channels": [
+        "email",
+        "sms"
+      ],
+      "coQuanNguon": "GOV.UK / HMRC",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-15",
+      "tieuDe": "HMRC Phishing & Bogus Contact: HMRC Customs Duty scams",
+      "tomTatThuDoan": "HMRC is aware of a text and email scam where the customer is told they must pay Customs Duty to receive a valuable parcel which does not exist.",
+      "redFlagPhrases": [
+        "postal / parcel redelivery link",
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_DELIVERY_IMPERSONATION",
+        "WEB_BRAND_DOMAIN_MISMATCH",
+        "MAN_URGENCY",
+        "CRED_CARD_SECRET"
+      ],
+      "sourceUrl": "https://www.gov.uk/government/publications/phishing-and-bogus-emails-hm-revenue-and-customs-examples/phishing-emails-and-bogus-contact-hm-revenue-and-customs-examples",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-006",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "email",
+        "goi_dien"
+      ],
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-22",
+      "tieuDe": "That text or email about your “tax refund” is a scam",
+      "tomTatThuDoan": "Tax season is approaching, and if you’re getting a refund, scammers are looking to steal it before you’ve had a chance to claim it. So, before you respond to a text or email about a “tax refund” —",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/01/text-or-email-about-your-tax-refund-scam",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-007",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "toll_postal_smishing",
+      "ho": "postal_smishing",
+      "attackVector": "sms_smishing",
+      "channels": [
+        "sms"
+      ],
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-08-20",
+      "tieuDe": "That unexpected package you got could be a brushing scam",
+      "tomTatThuDoan": "Did you get a package you didn’t order? It could be a brushing scam where a scammer uses your name to leave a fake review for that package you didn’t order. It could also be a sign that someone has",
+      "redFlagPhrases": [
+        "postal / parcel redelivery link",
+        "WhatsApp / Telegram task optimization trap"
+      ],
+      "tinHieuLienQuan": [
+        "ID_DELIVERY_IMPERSONATION",
+        "WEB_BRAND_DOMAIN_MISMATCH",
+        "MAN_URGENCY",
+        "CRED_CARD_SECRET"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/08/unexpected-package-you-got-could-be-brushing-scam",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-008",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "social"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2025-12-03",
+      "tieuDe": "Scam alert: social media minimum age scams",
+      "tomTatThuDoan": "Scammers may pretend to be social media platforms or age verification providers, and ask you to verify your age or risk losing your account.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-social-media-minimum-age-scams",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-009",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "clickfix_meeting_malware",
+      "ho": "clickfix_malware",
+      "attackVector": "malicious_installer_extension",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-08-24",
+      "tieuDe": "Fake GTA 6 Extended Look and demo sites deliver an infostealer",
+      "tomTatThuDoan": "In other words, there is no legitimate GTA 6 demo or PC build to download. This isn’t the first fake GTA 6 offer we’ve seen. Earlier this year, scammers were charging people hundreds of dollars for fake GTA 6 early access .",
+      "redFlagPhrases": [
+        "fake Zoom / Teams meeting / browser malware"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_NONOFFICIAL_APP_SOURCE",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/threat-intel/2026/08/fake-gta-6-extended-look-and-demo-sites-deliver-an-infostealer",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-010",
+      "ngonNgu": "en",
+      "region": "CA",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "bank_imposter",
+      "attackVector": "search_ad_spoofing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "Canadian Anti-Fraud Centre",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-15",
+      "tieuDe": "Bank investigator",
+      "tomTatThuDoan": "You get an automated phone call claiming to be your financial institution, law enforcement, credit reporting agency or, in some cases, Amazon advising that there have been fraudulent transactions in your account. Fraudsters will request access to your computer or device to continue the “investigation”.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "ID_BANK_IMPERSONATION",
+        "CRED_BANK_LOGIN",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/b-investigator-enqueteur-eng.htm",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-011",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-15",
+      "tieuDe": "Hang up on unexpected calls saying you owe back taxes. Those are scams",
+      "tomTatThuDoan": "We’re seeing a big wave of reports about phone scams claiming you owe back taxes. But it’s not the IRS calling, it’s a scammer using a company name like “Tax Resolution Oversight Department.” If",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/01/hang-unexpected-calls-saying-you-owe-back-taxes-those-are-scams",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-012",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "tech_support_callback",
+      "ho": "tech_support_callback",
+      "attackVector": "email_callback",
+      "channels": [
+        "goi_dien",
+        "email"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-09-02",
+      "tieuDe": "Tech support scams look different now. Here’s what to watch for",
+      "tomTatThuDoan": "Once someone makes contact, the scammers may demand payment, ask for personal information, or try to persuade them to install remote access software.",
+      "redFlagPhrases": [
+        "remote access software takeover"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TECH_SUPPORT_IMPERSONATION",
+        "DEV_REMOTE_CONTROL_APP",
+        "WEB_POPUP_SUPPORT_NUMBER"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/scams/2026/09/tech-support-scams-look-different-now-heres-what-to-watch-for",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-013",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2025-06-23",
+      "tieuDe": "Scam alert: ACCC phone numbers spoofed by scammers",
+      "tomTatThuDoan": "Stop - Don’t give money or personal information to anyone if you’re unsure. Scammers will create a sense of urgency. Don’t rush to act. Say ‘no’, hang up, delete. Do not click on any links or download attachments from messages unless you are sure it is from someone you can trust.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-accc-phone-numbers-spoofed-by-scammers",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-014",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "clickfix_meeting_malware",
+      "ho": "clickfix_malware",
+      "attackVector": "browser_clickfix",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-05-12",
+      "tieuDe": "Fake Claude search results lure Mac users into ClickFix attack",
+      "tomTatThuDoan": "In reality, the ads resolve to real Claude shared chats, set up to look like official “Claude Code on Mac” or Apple Support guides. Independent research by BleepingComputer found another chat serving the same purpose.",
+      "redFlagPhrases": [
+        "ClickFix / fake CAPTCHA / terminal paste"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_NONOFFICIAL_APP_SOURCE",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/news/2026/05/fake-claude-search-results-lure-mac-users-into-clickfix-attack",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-015",
+      "ngonNgu": "en",
+      "region": "EU",
+      "ecosystem": "pig_butchering_crypto",
+      "ho": "pig_butchering",
+      "attackVector": "whatsapp_telegram_grooming",
+      "channels": [
+        "whatsapp",
+        "sms"
+      ],
+      "coQuanNguon": "FBI IC3 Public Service Announcement",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-01",
+      "tieuDe": "Investment Fraud Scheme Involving Cryptocurrency and Travel to Europe",
+      "tomTatThuDoan": "When asking for proof of cryptocurrency, the criminal actors direct the victim to provide their private keys, transfer the cryptocurrency to a wallet controlled by the criminal actors, or connect their cryptocurrency wallet to a malicious site. The criminal actors then steal the victim's funds and cease all communication.",
+      "redFlagPhrases": [
+        "Web3 wallet drainer / seed phrase / airdrop"
+      ],
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER",
+        "OFF_INVESTMENT_GUARANTEE",
+        "MAN_LOVE_BOMBING",
+        "MAN_COVER_STORY"
+      ],
+      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261201",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-016",
+      "ngonNgu": "en",
+      "region": "CA",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Canadian Anti-Fraud Centre",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-15",
+      "tieuDe": "Foreign money offers",
+      "tomTatThuDoan": "A fraudster contacts you asking for help to transfer a large sum of money from one country to another. The requests often appear to come from a lawyer or legal entity.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/offers-mon-offres-eng.htm",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-017",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "ai_voice_deepfake_sextortion",
+      "ho": "sextortion_email",
+      "attackVector": "extortion_email",
+      "channels": [
+        "email"
+      ],
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-10-13",
+      "tieuDe": "How to avoid deceptive sextortion assistance services and find real help",
+      "tomTatThuDoan": "Sextortion — when someone threatens to share your intimate images unless you pay — can be stressful and upsetting. And figuring out what to do can be overwhelming. While searching for help, you might",
+      "redFlagPhrases": [
+        "AI romance / sextortion blackmail"
+      ],
+      "tinHieuLienQuan": [
+        "MAN_EXTORTION_MEDIA_THREAT",
+        "MAN_FEAR_THREAT",
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/10/how-avoid-deceptive-sextortion-assistance-services-and-find-real-help",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-018",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "tech_support_callback",
+      "ho": "tech_support_callback",
+      "attackVector": "email_callback",
+      "channels": [
+        "goi_dien",
+        "email"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-08-27",
+      "tieuDe": "Fake Apple Pay charge brings the classic tech support scam to your phone",
+      "tomTatThuDoan": "iPhone users are being targeted in a new tech support scam, using a fake Apple Pay notification to trick users.",
+      "redFlagPhrases": [
+        "remote access software takeover"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TECH_SUPPORT_IMPERSONATION",
+        "DEV_REMOTE_CONTROL_APP",
+        "WEB_POPUP_SUPPORT_NUMBER",
+        "DEV_SCREEN_SHARE_BANKING",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/scams/2026/08/fake-apple-pay-charge-brings-the-classic-tech-support-scam-to-your-phone",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-019",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2025-05-30",
+      "tieuDe": "Fusion cell disrupts scam job networks targeting Australians",
+      "tomTatThuDoan": "Scammers advertise job opportunities so they can steal money and personal information. Stop and check any job ad that requires you paying money to make money. It could be a scam.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/fusion-cell-disrupts-scam-job-networks-targeting-australians",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-020",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "clickfix_meeting_malware",
+      "ho": "clickfix_malware",
+      "attackVector": "browser_clickfix",
+      "channels": [
+        "sms",
+        "web"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-04-28",
+      "tieuDe": "Fake CAPTCHA scam turns a quick click into a costly phone bill",
+      "tomTatThuDoan": "Researchers have documented a long‑running campaign that uses fake CAPTCHA pages to trick mobile users into sending dozens of international SMS messages in the background.",
+      "redFlagPhrases": [
+        "ClickFix / fake CAPTCHA / terminal paste"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_NONOFFICIAL_APP_SOURCE",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/news/2026/04/fake-captcha-scam-turns-a-quick-click-into-a-costly-phone-bill",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-021",
+      "ngonNgu": "en",
+      "region": "CA",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "bank_imposter",
+      "attackVector": "search_ad_spoofing",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Canadian Anti-Fraud Centre",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-15",
+      "tieuDe": "Card-not-present",
+      "tomTatThuDoan": "Fraudsters use stolen credit cards to order products or services. They ask for urgent shipping, so they can receive the order before the card owner discovers the charge.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "ID_BANK_IMPERSONATION",
+        "CRED_BANK_LOGIN",
+        "FIN_TRANSFER_REQUEST",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/card-fiche-eng.htm",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-022",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-10-13",
+      "tieuDe": "Scammers know your name, and they’re counting on you to reply",
+      "tomTatThuDoan": "That’s because a scammer needs to get you to engage before they can persuade you to hand over money or personal information. Sometimes, the first thing they ask you to give them is simply a reply. The Federal Trade Commission (FTC) has warned about similarly brief, apparently harmless messages that scammers use to start conversations.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/threat-intel/2026/10/your-whos-this-reply-is-exactly-what-text-scammers-want",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-023",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "tech_support_callback",
+      "ho": "tech_support_callback",
+      "attackVector": "email_callback",
+      "channels": [
+        "goi_dien",
+        "email"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-04-30",
+      "tieuDe": "More PayPal emails hijacked to deliver tech support scams",
+      "tomTatThuDoan": "Scammers have found another way to get deceptive messages delivered through PayPal’s legitimate services.",
+      "redFlagPhrases": [
+        "remote access software takeover"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TECH_SUPPORT_IMPERSONATION",
+        "DEV_REMOTE_CONTROL_APP",
+        "WEB_POPUP_SUPPORT_NUMBER"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/news/2026/04/more-paypal-emails-hijacked-to-deliver-tech-support-scams",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-024",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "social"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2025-03-11",
+      "tieuDe": "Australians better protected as reported scam losses fell by almost 26 per cent",
+      "tomTatThuDoan": "“We continue to be concerned about the high individual losses and emotional impact of scams. Scammers often make contact on social media and groom their victims over long periods of time. We urge Australians to never take investment advice or give money to people they have only met online,” Ms [TEN] said.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/australians-better-protected-as-reported-scam-losses-fell-by-almost-26-per-cent",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-025",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "clickfix_meeting_malware",
+      "ho": "clickfix_malware",
+      "attackVector": "malicious_installer_extension",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-04-09",
+      "tieuDe": "This fake Windows support website delivers password-stealing malware",
+      "tomTatThuDoan": "The combination of a localized phishing lure, a legitimately built MSI installer, an Electron wrapper, and a runtime-deployed Python payload shows how commodity stealers are evolving. Each layer serves a purpose: the MSI provides a familiar installation experience, the Electron shell helps the file appear clean, and the Python runtime...",
+      "redFlagPhrases": [
+        "ClickFix / fake CAPTCHA / terminal paste"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_NONOFFICIAL_APP_SOURCE",
+        "WEB_BRAND_DOMAIN_MISMATCH",
+        "CRED_BANK_LOGIN"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/scams/2026/04/this-fake-windows-support-website-delivers-password-stealing-malware",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-026",
+      "ngonNgu": "en",
+      "region": "CA",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "charity_disaster_scam",
+      "attackVector": "charity_social_lure",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Canadian Anti-Fraud Centre",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-15",
+      "tieuDe": "Charity and donation",
+      "tomTatThuDoan": "March 30, 2022 : The CAFC has received reports of charity frauds related to the situation in Ukraine. Unfortunately, fraudsters are attempting to use the situation in the Ukraine to steal your money.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_PRIZE_GIFT",
+        "FIN_TRANSFER_REQUEST",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/charity-donation-charite-eng.htm",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-027",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "task_job_mule",
+      "ho": "fake_job_mule",
+      "attackVector": "fake_job_recruiter",
+      "channels": [
+        "whatsapp",
+        "sms"
+      ],
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2025-02-27",
+      "tieuDe": "Fake check scam targets online car sellers",
+      "tomTatThuDoan": "Are you selling a car online? If so, know that scammers may target you. They’ll pretend to be a buyer and try to trick you into sending them money. Here’s how the scam works.",
+      "redFlagPhrases": [
+        "fake remote job / check-clearing / mule"
+      ],
+      "tinHieuLienQuan": [
+        "ID_EMPLOYER_JOB_IMPERSONATION",
+        "OFF_TASK_PREPAY",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2025/02/fake-check-scam-targets-online-car-sellers",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-028",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "ai_voice_deepfake_sextortion",
+      "ho": "sextortion_email",
+      "attackVector": "extortion_email",
+      "channels": [
+        "email"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-10-15",
+      "tieuDe": "Sextortion \"help\" firm took $60 million from victims, FTC alleges",
+      "tomTatThuDoan": "Most of the time, sextortion emails are a bluff sent to a large number of targets to see if one takes the bait. But sextortion can also involve intimate images that someone really possesses. In those cases, a criminal threatens to share the material unless the victim pays, sends more images, or complies with other demands.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation",
+        "AI romance / sextortion blackmail"
+      ],
+      "tinHieuLienQuan": [
+        "MAN_EXTORTION_MEDIA_THREAT",
+        "MAN_FEAR_THREAT",
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/news/2026/10/sextortion-help-firm-took-60-million-from-victims-ftc-alleges",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-029",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "pig_butchering_crypto",
+      "ho": "pig_butchering",
+      "attackVector": "whatsapp_telegram_grooming",
+      "channels": [
+        "whatsapp",
+        "sms"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-08-19",
+      "tieuDe": "Scammers are using fake crypto AML checkers to drain your wallet",
+      "tomTatThuDoan": "Be particularly cautious if an AML checker asks you to connect your wallet, approve unexpected access to your tokens, confirm a transaction, send crypto to complete a check, or share your recovery phrase or private key.",
+      "redFlagPhrases": [
+        "wrong-number / pig-butchering grooming",
+        "Web3 wallet drainer / seed phrase / airdrop"
+      ],
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER",
+        "OFF_INVESTMENT_GUARANTEE",
+        "MAN_LOVE_BOMBING",
+        "MAN_COVER_STORY"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/threat-intel/2026/08/scammers-are-using-fake-crypto-aml-checkers-to-drain-your-wallet",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-030",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "tech_support_callback",
+      "ho": "tech_support_callback",
+      "attackVector": "email_callback",
+      "channels": [
+        "goi_dien",
+        "email"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-04-21",
+      "tieuDe": "Real Apple notifications are being used to drive tech support scams",
+      "tomTatThuDoan": "Tech support scammers will try to convince callers to install some kind of remote desktop application to steal data from your computer, or ask for financial details so they can steal your money.",
+      "redFlagPhrases": [
+        "remote access software takeover"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TECH_SUPPORT_IMPERSONATION",
+        "DEV_REMOTE_CONTROL_APP",
+        "WEB_POPUP_SUPPORT_NUMBER"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/news/2026/04/real-apple-notifications-are-being-used-to-drive-tech-support-scams",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-031",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2025-02-11",
+      "tieuDe": "Scam alert: Investment bonds scam",
+      "tomTatThuDoan": "Scammers pretend they are from reputable organisations. They ask people to send them money so that it can be invested and generate high returns.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-investment-bonds-scam",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-032",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "clickfix_meeting_malware",
+      "ho": "clickfix_malware",
+      "attackVector": "browser_clickfix",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-03-13",
+      "tieuDe": "Attackers impersonate Temu in ClickFix $Temu airdrop scam",
+      "tomTatThuDoan": "We’ve covered ClickFix campaigns before: the fake CAPTCHAs , the fake Windows updates , the trick of getting victims to paste malicious commands into their own machines . Now we’ve identified a campaign that uses the opening initial steps seen in ClickFix attacks, but what happens after is different enough to warrant a closer look.",
+      "redFlagPhrases": [
+        "ClickFix / fake CAPTCHA / terminal paste"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_NONOFFICIAL_APP_SOURCE",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/threat-intel/2026/03/fake-temu-coin-airdrop-uses-clickfix-trick-to-install-stealthy-malware",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-033",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "sms"
+      ],
+      "coQuanNguon": "FBI IC3 Public Service Announcement",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-10-16",
+      "tieuDe": "Cyber Threat Actors Use a Variety of Techniques to Target Election and Campaign Officials",
+      "tomTatThuDoan": "In recent years, these actors have crafted increasingly sophisticated phishing and smishing campaigns that closely resemble legitimate communications, making it difficult for targets to distinguish fraudulent messages.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261016",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-034",
+      "ngonNgu": "en",
+      "region": "CA",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Canadian Anti-Fraud Centre",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-15",
+      "tieuDe": "Collection agency",
+      "tomTatThuDoan": "A fraudster calls to demand payment for a non-existent debt. They use high-pressure tactics to get you to pay immediately.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/agency-agence-eng.htm",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-035",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "ai_voice_deepfake_sextortion",
+      "ho": "romance_ai_scam",
+      "attackVector": "social_media_grooming",
+      "channels": [
+        "social"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-11-19",
+      "tieuDe": "Deepfake Elon Musk nearly costs viewers $4.7 million in crypto",
+      "tomTatThuDoan": "A giveaway that asks you to send crypto first to get more back is a scam",
+      "redFlagPhrases": [
+        "AI voice clone / deepfake / BEC wire"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ROMANCE_EMERGENCY",
+        "MAN_LOVE_BOMBING",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/ai/2026/11/deepfake-elon-musk-nearly-costs-viewers-4-7-million-in-crypto",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-036",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "pig_butchering_crypto",
+      "ho": "pig_butchering",
+      "attackVector": "wrong_number_sms_grooming",
+      "channels": [
+        "sms",
+        "whatsapp"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-08-19",
+      "tieuDe": "Your polite reply to that text is worth $2 on the dark web",
+      "tomTatThuDoan": "The scammers already have your number. They may have bought it in bulk from a data breach for a fraction of a cent per record. They already know the message was delivered because their SMS gateway received no delivery failure.",
+      "redFlagPhrases": [
+        "wrong-number / pig-butchering grooming"
+      ],
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER",
+        "OFF_INVESTMENT_GUARANTEE",
+        "MAN_LOVE_BOMBING",
+        "MAN_COVER_STORY"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/threat-intel/2026/08/your-polite-reply-to-that-text-is-worth-2-on-the-dark-web",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-037",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "tech_support_callback",
+      "ho": "tech_support_callback",
+      "attackVector": "email_callback",
+      "channels": [
+        "goi_dien",
+        "email"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-02-02",
+      "tieuDe": "How fake party invitations are being used to install remote access tools",
+      "tomTatThuDoan": "Be suspicious of invitations that ask you to download or open software",
+      "redFlagPhrases": [
+        "remote access software takeover"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TECH_SUPPORT_IMPERSONATION",
+        "DEV_REMOTE_CONTROL_APP",
+        "WEB_POPUP_SUPPORT_NUMBER"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/threat-intel/2026/02/how-fake-party-invitations-are-being-used-to-install-remote-access-tools",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-038",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "social"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2024-12-09",
+      "tieuDe": "Scam alert: Social media scams",
+      "tomTatThuDoan": "STOP – Don't send money or hand over personal information to anyone you have only met online. Always remember, if a deal or an offer appears too good to be true, then it probably is! Be wary if you are offered employment without an interview or if a prospective employer asks you to pay for training or access to work tasks.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/social-media-scams",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-039",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "clickfix_meeting_malware",
+      "ho": "clickfix_malware",
+      "attackVector": "malicious_installer_extension",
+      "channels": [
+        "social",
+        "web"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-02-20",
+      "tieuDe": "Facebook ads spread fake Windows 11 downloads that steal passwords and crypto wallets",
+      "tomTatThuDoan": "Attackers are running paid Facebook ads that look like official Microsoft promotions, then directing users to near-perfect clones of the Windows 11 download page. Click Download Now and instead of a Windows update, you get a malicious installer—one that silently steals saved passwords, browser sessions, and cryptocurrency wallet data.",
+      "redFlagPhrases": [
+        "ClickFix / fake CAPTCHA / terminal paste"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_NONOFFICIAL_APP_SOURCE",
+        "WEB_BRAND_DOMAIN_MISMATCH",
+        "CRED_BANK_LOGIN"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/scams/2026/02/facebook-ads-spread-fake-windows-11-downloads-that-steal-passwords-and-crypto-wallets",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-040",
+      "ngonNgu": "en",
+      "region": "CA",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Canadian Anti-Fraud Centre",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-15",
+      "tieuDe": "Subscription trap and continuity",
+      "tomTatThuDoan": "The fraudsters will continue to charge you until you contact the company and cancel the services.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/trap-piege-eng.htm",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-041",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "ai_voice_deepfake_sextortion",
+      "ho": "sextortion_email",
+      "attackVector": "extortion_email",
+      "channels": [
+        "email"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-07-27",
+      "tieuDe": "Sextortion scammers are exploiting ShinyHunters data leaks",
+      "tomTatThuDoan": "Sextortion scammers are using email addresses from data leaked by the ShinyHunters hacking group to add some credibility to their feeble attempts to convince people they have embarrassing information about them.",
+      "redFlagPhrases": [
+        "AI romance / sextortion blackmail"
+      ],
+      "tinHieuLienQuan": [
+        "MAN_EXTORTION_MEDIA_THREAT",
+        "MAN_FEAR_THREAT",
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/scams/2026/07/sextortion-scammers-are-exploiting-shinyhunters-data-leaks",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-042",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "pig_butchering_crypto",
+      "ho": "pig_butchering",
+      "attackVector": "whatsapp_telegram_grooming",
+      "channels": [
+        "whatsapp",
+        "sms"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-07-13",
+      "tieuDe": "Fake crypto gift card sites are getting harder to spot",
+      "tomTatThuDoan": "Scammers build lookalike sites that copy the same design language and sometimes even use a name that’s only one or two letters different from a legitimate platform. They’re designed to be mistaken for the real thing by anyone scrolling quickly or clicking through from an ad or search result.",
+      "redFlagPhrases": [
+        "wrong-number / pig-butchering grooming"
+      ],
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER",
+        "OFF_INVESTMENT_GUARANTEE",
+        "MAN_LOVE_BOMBING",
+        "MAN_COVER_STORY",
+        "FIN_GIFT_CARD_PAYMENT"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/threat-intel/2026/07/fake-crypto-gift-card-sites-are-getting-harder-to-spot",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-043",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "tech_support_callback",
+      "ho": "tech_support_callback",
+      "attackVector": "email_callback",
+      "channels": [
+        "email",
+        "goi_dien"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-30",
+      "tieuDe": "Fake PayPal invoice from Geek Squad is a tech support scam",
+      "tomTatThuDoan": "One of our employees received this suspicious email and showed it to me. Although it’s a pretty straightforward attempt to lure targets into calling the scammers, it’s worth writing up because it looks like it was sent out in bulk.",
+      "redFlagPhrases": [
+        "fake auto-renewal / callback invoice",
+        "remote access software takeover"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TECH_SUPPORT_IMPERSONATION",
+        "DEV_REMOTE_CONTROL_APP",
+        "WEB_POPUP_SUPPORT_NUMBER"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/news/2025/10/fake-paypal-invoice-from-geek-squad-is-a-tech-support-scam",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-044",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2024-12-04",
+      "tieuDe": "Scam alert: Online shopping scams",
+      "tomTatThuDoan": "Scammers are targeting online shoppers during the festive season, especially with Christmas shopping and Boxing Day sales.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/online-shopping-scams",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-045",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "clickfix_meeting_malware",
+      "ho": "fake_meeting_malware",
+      "attackVector": "malicious_installer_extension",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-02-24",
+      "tieuDe": "Fake Zoom meeting \"update\" silently installs unauthorized version of monitoring tool abused by cybercriminals to spy on victims",
+      "tomTatThuDoan": "The whole operation starts at [LINK], a website that opens as a Zoom waiting room. The moment it loads, it quietly sends a message back to the attackers letting them know someone has arrived.",
+      "redFlagPhrases": [
+        "fake Zoom / Teams meeting / browser malware"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_NONOFFICIAL_APP_SOURCE",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/scams/2026/02/fake-zoom-meeting-update-silently-installs-surveillance-software",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-046",
+      "ngonNgu": "en",
+      "region": "CA",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Canadian Anti-Fraud Centre",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-15",
+      "tieuDe": "Counterfeit bank notes",
+      "tomTatThuDoan": "Fraudsters may even create terms and conditions on websites selling these notes and attempt to evade counterfeit currency laws.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/counterfeit-bank-notes-billets-banque-contrefaits-eng.htm",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-047",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "ai_voice_deepfake_sextortion",
+      "ho": "sextortion_email",
+      "attackVector": "extortion_email",
+      "channels": [
+        "email"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-06-24",
+      "tieuDe": "\"Total access to all your devices.\" Sextortion scammers strike again",
+      "tomTatThuDoan": "Sextortion emails are messages claiming that scammers recorded you through your webcam while you watched pornography and now demand payment. They have been around for years and keep evolving with small changes in wording and fake technical detail.",
+      "redFlagPhrases": [
+        "AI romance / sextortion blackmail"
+      ],
+      "tinHieuLienQuan": [
+        "MAN_EXTORTION_MEDIA_THREAT",
+        "MAN_FEAR_THREAT",
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/scams/2026/06/total-access-to-all-your-devices-sextortion-scammers-strike-again",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-048",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "toll_postal_smishing",
+      "ho": "postal_smishing",
+      "attackVector": "sms_smishing",
+      "channels": [
+        "email",
+        "sms"
+      ],
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2024-12-02",
+      "tieuDe": "Scammers are delivering phishing messages this holiday season",
+      "tomTatThuDoan": "During the holiday season, you might expect to get more deliveries. Some might even be surprise gifts. Scammers are counting on that when they send fake delivery notifications to you by email and text",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "ID_DELIVERY_IMPERSONATION",
+        "WEB_BRAND_DOMAIN_MISMATCH",
+        "MAN_URGENCY",
+        "CRED_CARD_SECRET"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2024/12/scammers-are-delivering-phishing-messages-holiday-season",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-049",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "tech_support_callback",
+      "ho": "tech_support_callback",
+      "attackVector": "email_callback",
+      "channels": [
+        "web",
+        "goi_dien",
+        "email"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-05-09",
+      "tieuDe": "Google Chrome will use AI to block tech support scam websites",
+      "tomTatThuDoan": "On that, the Keyboard Lock API is a web technology that allows websites to “capture” keyboard input, meaning they can prevent certain key combinations (or all keys) from working as they normally do in your browser or operating system.",
+      "redFlagPhrases": [
+        "remote access software takeover"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TECH_SUPPORT_IMPERSONATION",
+        "DEV_REMOTE_CONTROL_APP",
+        "WEB_POPUP_SUPPORT_NUMBER"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/news/2025/05/google-chrome-will-use-ai-to-block-tech-support-scam-websites",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-050",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2024-11-20",
+      "tieuDe": "Scam alert: Card collection scam",
+      "tomTatThuDoan": "If a scammer has taken your money, bank card or personal details, contact your bank or card provider immediately to report the scam and ask them to stop any transactions. Call the police if your cash or card has been taken by someone you don’t know, or you feel unsafe.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-card-collection-scam",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-051",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "clickfix_meeting_malware",
+      "ho": "clickfix_malware",
+      "attackVector": "browser_clickfix",
+      "channels": [
+        "email",
+        "web"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-10",
+      "tieuDe": "Malicious Chrome extension secretly redirects your bank transfer",
+      "tomTatThuDoan": "The fake invoice . A phishing email carried an attachment that used a misleading double extension , .pfd.js . Opening it started a hidden PowerShell process. That process changed Chrome’s policy settings to make the extension look like it had been installed by an administrator.",
+      "redFlagPhrases": [
+        "ClickFix / fake CAPTCHA / terminal paste",
+        "fake Zoom / Teams meeting / browser malware",
+        "OTP / SIM swap / bank credential harvest"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_NONOFFICIAL_APP_SOURCE",
+        "WEB_BRAND_DOMAIN_MISMATCH",
+        "CRED_BANK_LOGIN"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/threat-intel/2026/12/malicious-chrome-extension-secretly-redirects-your-bank-transfer-to-attackers",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-052",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "sms",
+        "email",
+        "web"
+      ],
+      "coQuanNguon": "FBI IC3 Public Service Announcement",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-10-15",
+      "tieuDe": "Scammers Exploit 2026 U.S. Midterm Election to Perpetrate Multiple Fraud Schemes",
+      "tomTatThuDoan": "Victims receive a text message or email stating they are not registered to vote in their state and are encouraged to click a link that takes the victim to a fraudulent state voter registration page. This scheme is a means to steal PII for identity theft and potentially to further target victims for additional fraud schemes.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261015-3",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-053",
+      "ngonNgu": "en",
+      "region": "CA",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "sms",
+        "email"
+      ],
+      "coQuanNguon": "Canadian Anti-Fraud Centre",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-15",
+      "tieuDe": "CAFC Scam Advisory: Emergency",
+      "tomTatThuDoan": "Reports are showing a new variation where fraudsters contact you via email or text message, claiming to be a loved one asking for a favour. For this favour, they'll ask you to send money or gift cards.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/emergency-urgence-eng.htm",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-054",
+      "ngonNgu": "en",
+      "region": "SG",
+      "ecosystem": "clickfix_meeting_malware",
+      "ho": "clickfix_malware",
+      "attackVector": "malicious_installer_extension",
+      "channels": [
+        "goi_dien",
+        "whatsapp",
+        "web"
+      ],
+      "coQuanNguon": "CSA Singapore",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2026-10-28",
+      "tieuDe": "Advisory on Malware Campaigns Spreading Through WhatsApp",
+      "tomTatThuDoan": "Verify with the sender - If you receive an unexpected file, contact the sender through an alternative trusted communication channel, such as a phone call, to check if they really sent it.",
+      "redFlagPhrases": [
+        "WhatsApp / Telegram task optimization trap"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_NONOFFICIAL_APP_SOURCE",
+        "WEB_BRAND_DOMAIN_MISMATCH",
+        "CRED_BANK_LOGIN"
+      ],
+      "sourceUrl": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-013/",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-055",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "gov_imposter_courier",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "web",
+        "goi_dien"
+      ],
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2025-08-04",
+      "tieuDe": "Scammers are using fake websites in a twist on jury duty scams",
+      "tomTatThuDoan": "Scammers are still pretending to be the police, calling to say you’ve missed jury duty and need to pay. But in a new twist, some scammers are now telling you to visit a website to enter your personal",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_AUTHORITY_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2025/08/scammers-are-using-fake-websites-twist-jury-duty-scams",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-056",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "ai_voice_deepfake_sextortion",
+      "ho": "sextortion_email",
+      "attackVector": "extortion_email",
+      "channels": [
+        "email"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-03-11",
+      "tieuDe": "Sextortion \"I recorded you\" emails reuse passwords found in disposable inboxes",
+      "tomTatThuDoan": "The email claims the target’s device has been infected by a “drive-by exploit,” which supposedly gave the extortionist full access to the device. To add credibility, the scammer includes a password that actually belongs to the target.",
+      "redFlagPhrases": [
+        "AI romance / sextortion blackmail"
+      ],
+      "tinHieuLienQuan": [
+        "MAN_EXTORTION_MEDIA_THREAT",
+        "MAN_FEAR_THREAT",
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/news/2026/03/sextortion-i-recorded-you-emails-reuse-passwords-found-in-disposable-inboxes",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-057",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "toll_postal_smishing",
+      "ho": "postal_smishing",
+      "attackVector": "sms_smishing",
+      "channels": [
+        "sms"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-09-18",
+      "tieuDe": "Fake parcel delivery messages steal your card and bank details",
+      "tomTatThuDoan": "Parcel delivery phishing campaigns appear around the world under different courier names. In the United States, the messages commonly impersonate USPS and claim that a package has an invalid address or could not be delivered.",
+      "redFlagPhrases": [
+        "postal / parcel redelivery link",
+        "gold bar / cash courier / Bitcoin ATM"
+      ],
+      "tinHieuLienQuan": [
+        "ID_DELIVERY_IMPERSONATION",
+        "WEB_BRAND_DOMAIN_MISMATCH",
+        "MAN_URGENCY",
+        "CRED_CARD_SECRET"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/scams/2026/09/fake-parcel-delivery-messages-steal-your-card-and-bank-details",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-058",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "pig_butchering_crypto",
+      "ho": "pig_butchering",
+      "attackVector": "whatsapp_telegram_grooming",
+      "channels": [
+        "web",
+        "whatsapp",
+        "sms"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-05-07",
+      "tieuDe": "Massive AI investment scam network spans 15,500 domains",
+      "tomTatThuDoan": "Once you follow a link, the cloaking part of the operation kicks in. Cloaking is the trick that makes these scams so hard to see from the outside.",
+      "redFlagPhrases": [
+        "wrong-number / pig-butchering grooming"
+      ],
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER",
+        "OFF_INVESTMENT_GUARANTEE",
+        "MAN_LOVE_BOMBING",
+        "MAN_COVER_STORY"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/news/2026/05/massive-ai-investment-scam-network-spans-15500-domains",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-059",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "tech_support_callback",
+      "ho": "tech_support_callback",
+      "attackVector": "email_callback",
+      "channels": [
+        "email",
+        "web",
+        "goi_dien"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-04-17",
+      "tieuDe": "“Your shipment has arrived” email hides remote access software",
+      "tomTatThuDoan": "An attachment in an email impersonating DHL about a shipment contains a link to a preconfigured SimpleHelp remote access tool—an ideal starting point for attackers to explore a network, steal data, and drop additional malware.",
+      "redFlagPhrases": [
+        "remote access software takeover"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TECH_SUPPORT_IMPERSONATION",
+        "DEV_REMOTE_CONTROL_APP",
+        "WEB_POPUP_SUPPORT_NUMBER"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/news/2026/04/your-shipment-has-arrived-email-hides-remote-access-software",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-060",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "ai_voice_deepfake_sextortion",
+      "ho": "sextortion_email",
+      "attackVector": "extortion_email",
+      "channels": [
+        "email"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2024-10-24",
+      "tieuDe": "Scam alert: Bulk email extortion scam",
+      "tomTatThuDoan": "The scammer threatens you and tells you to pay money or the information will be released.",
+      "redFlagPhrases": [
+        "AI romance / sextortion blackmail"
+      ],
+      "tinHieuLienQuan": [
+        "MAN_EXTORTION_MEDIA_THREAT",
+        "MAN_FEAR_THREAT",
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-bulk-email-extortion-scam",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-061",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "clickfix_meeting_malware",
+      "ho": "clickfix_malware",
+      "attackVector": "malicious_installer_extension",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-10",
+      "tieuDe": "New Mac malware hides your browser from you while hackers use it",
+      "tomTatThuDoan": "Account takeover without your password. A live, signed-in browser session can let an attacker skip login prompts and, in many cases, the multifactor checks that follow them.",
+      "redFlagPhrases": [
+        "fake Zoom / Teams meeting / browser malware",
+        "OTP / SIM swap / bank credential harvest"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_NONOFFICIAL_APP_SOURCE",
+        "WEB_BRAND_DOMAIN_MISMATCH",
+        "CRED_BANK_LOGIN"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/threat-intel/2026/12/new-mac-malware-hides-your-browser-from-you-while-hackers-use-it",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-062",
+      "ngonNgu": "en",
+      "region": "CA",
+      "ecosystem": "ai_voice_deepfake_sextortion",
+      "ho": "sextortion_email",
+      "attackVector": "extortion_email",
+      "channels": [
+        "email"
+      ],
+      "coQuanNguon": "Canadian Anti-Fraud Centre",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-15",
+      "tieuDe": "CAFC Scam Advisory: Extortion",
+      "tomTatThuDoan": "Via email, a fraudster claims to have hacked your computer and recorded you performing an explicit act (i.e., masturbation). They often cite some of your personal information (e.g. Social Insurance Number) or a password you have used as proof of the hack.",
+      "redFlagPhrases": [
+        "AI romance / sextortion blackmail"
+      ],
+      "tinHieuLienQuan": [
+        "MAN_EXTORTION_MEDIA_THREAT",
+        "MAN_FEAR_THREAT",
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/extortion-extorsion-eng.htm",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-063",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "charity_disaster_scam",
+      "attackVector": "charity_social_lure",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-30",
+      "tieuDe": "How to avoid charity scams when donating this Giving Tuesday",
+      "tomTatThuDoan": "Tomorrow is Giving Tuesday, a great opportunity to donate money to causes you care about. While plenty of legitimate charities are counting on your support, scammers are also looking to steal from",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_PRIZE_GIFT",
+        "FIN_TRANSFER_REQUEST",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/11/how-avoid-charity-scams-when-donating-giving-tuesday",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-064",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "task_job_mule",
+      "ho": "task_optimization_scam",
+      "attackVector": "whatsapp_telegram_task",
+      "channels": [
+        "whatsapp",
+        "sms"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-11-02",
+      "tieuDe": "5 stars for sale: Inside the underground fake review trade",
+      "tomTatThuDoan": "Recently, our team exposed sophisticated scam kits designed to steal sensitive data and trick consumers. But underground marketplaces are not just for malware and stolen passwords. They also offer services designed to manipulate your opinion of the products and services you buy every day.",
+      "redFlagPhrases": [
+        "WhatsApp / Telegram task optimization trap"
+      ],
+      "tinHieuLienQuan": [
+        "ID_EMPLOYER_JOB_IMPERSONATION",
+        "OFF_TASK_PREPAY",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/threat-intel/2026/11/5-stars-for-sale-inside-the-underground-fake-review-trade",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-065",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "ai_voice_deepfake_sextortion",
+      "ho": "romance_ai_scam",
+      "attackVector": "social_media_grooming",
+      "channels": [
+        "social"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-03-24",
+      "tieuDe": "Scam compounds hiring \"AI models\" to seal the deal in deepfake video calls",
+      "tomTatThuDoan": "Scam compounds in Southeast Asia have already become modern slave farms, trapping victims and forcing many of them to become scammers for them. Now they’ve added another type of worker to the mix: so-called AI models.",
+      "redFlagPhrases": [
+        "AI voice clone / deepfake / BEC wire"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ROMANCE_EMERGENCY",
+        "MAN_LOVE_BOMBING",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/news/2026/03/scam-compounds-hiring-ai-models-to-seal-deal-in-deepfake-video-calls",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-066",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "toll_postal_smishing",
+      "ho": "postal_smishing",
+      "attackVector": "sms_smishing",
+      "channels": [
+        "email",
+        "whatsapp",
+        "social",
+        "sms"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-06-25",
+      "tieuDe": "Beware of \"Parcel Expert\" job offers: They're parcel mule scams",
+      "tomTatThuDoan": "Targets get “recruited” to work from home for shipping companies or retailers. Scammers reach them by email, direct messages on social media, WhatsApp, and any other channel they can think of. One job title that appears frequently is “Parcel Expert.”",
+      "redFlagPhrases": [
+        "postal / parcel redelivery link",
+        "WhatsApp / Telegram task optimization trap",
+        "fake remote job / check-clearing / mule"
+      ],
+      "tinHieuLienQuan": [
+        "ID_DELIVERY_IMPERSONATION",
+        "WEB_BRAND_DOMAIN_MISMATCH",
+        "MAN_URGENCY",
+        "CRED_CARD_SECRET"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/scams/2026/06/beware-of-parcel-expert-job-offers-theyre-parcel-mule-scams",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-067",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2024-10-22",
+      "tieuDe": "Scam alert: Scammers are targeting Australians in hardship",
+      "tomTatThuDoan": "The scammers will ask for your identity information and myGov login details.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-scammers-targeting-australians-in-hardship",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-068",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "clickfix_meeting_malware",
+      "ho": "clickfix_malware",
+      "attackVector": "malicious_installer_extension",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-08-11",
+      "tieuDe": "Fake CCleaner installs GhostDesk Chrome spyware",
+      "tomTatThuDoan": "The attack starts with a website that is a convincing imitation of the CCleaner download page. Once installed, the fake application launches an attack that modifies Chrome, installs malicious extension components, and gives attackers the ability to steal credentials, capture screenshots, and log keystrokes.",
+      "redFlagPhrases": [
+        "ClickFix / fake CAPTCHA / terminal paste"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_NONOFFICIAL_APP_SOURCE",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/threat-intel/2026/08/fake-ccleaner-installs-ghostdesk-chrome-spyware",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-069",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "email"
+      ],
+      "coQuanNguon": "FBI IC3 Public Service Announcement",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-09-17",
+      "tieuDe": "Scammers Impersonating Law Enforcement and Government Officials in Fraud Schemes",
+      "tomTatThuDoan": "Scammers primarily contact victims through unsolicited phone calls; however, other methods, including text messages and emails, are also used. Scammers often spoof authentic phone numbers, email addresses, employee names, and credentials of well-known government and law enforcement agencies, including IC3 .",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA260917",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-070",
+      "ngonNgu": "en",
+      "region": "CA",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Canadian Anti-Fraud Centre",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-15",
+      "tieuDe": "CAFC Scam Advisory: False billing",
+      "tomTatThuDoan": "Receipt of an unsolicited invoice and demand for payment, where no product or service was requested. Fraudsters will often use assumptive sales tactics; assuming you've said \"yes\" to a sale or offer.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/f-billing-facturation-eng.htm",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-071",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "gov_imposter_courier",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "email",
+        "goi_dien"
+      ],
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-06-11",
+      "tieuDe": "Ignore calls, texts, and emails threatening to arrest you for missing jury duty",
+      "tomTatThuDoan": "Did you get a call claiming you missed jury duty and need to pay? Followed by a text or email with official-looking documents saying there’s a warrant out for your arrest? As alarming as these things",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_AUTHORITY_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/06/ignore-calls-texts-and-emails-threatening-arrest-you-missing-jury-duty",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-072",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "task_job_mule",
+      "ho": "fake_job_mule",
+      "attackVector": "fake_job_recruiter",
+      "channels": [
+        "whatsapp",
+        "sms"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-11-17",
+      "tieuDe": "\"Amazon\" job offer promises $5,000 a month, but it's got all the signs of a scam",
+      "tomTatThuDoan": "Losing money: A fake employer might later send a check and ask you to return some of the money or use it to buy supplies. The FTC warns that fake checks can bounce after the money has been sent on.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation",
+        "fake remote job / check-clearing / mule"
+      ],
+      "tinHieuLienQuan": [
+        "ID_EMPLOYER_JOB_IMPERSONATION",
+        "OFF_TASK_PREPAY",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/threat-intel/2026/11/amazon-job-offer-promises-5000-a-month-but-its-got-all-the-signs-of-a-scam",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-073",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "ai_voice_deepfake_sextortion",
+      "ho": "ai_voice_deepfake",
+      "attackVector": "ai_voice_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-07-22",
+      "tieuDe": "'Car crash victim' calls mother for help and $15K bail money. But it's an AI voice scam",
+      "tomTatThuDoan": "A woman in Florida was tricked into giving thousands of dollars to a scammer after her daughter’s voice was AI-cloned and used in a scam.",
+      "redFlagPhrases": [
+        "AI voice clone / deepfake / BEC wire"
+      ],
+      "tinHieuLienQuan": [
+        "ID_FAMILY_IMPERSONATION",
+        "ID_FAMILY_EMERGENCY_THIRD_PARTY",
+        "MAN_URGENCY",
+        "MAN_SECRECY",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/news/2025/07/car-crash-victim-calls-mother-for-help-and-15k-bail-money-but-its-an-ai-voice-scammer",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-074",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "pig_butchering_crypto",
+      "ho": "pig_butchering",
+      "attackVector": "whatsapp_telegram_grooming",
+      "channels": [
+        "whatsapp",
+        "sms"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-05-19",
+      "tieuDe": "Scam alert: Fake crypto trading platforms",
+      "tomTatThuDoan": "Scammers are promoting fake crypto asset trading platforms to people who have joined ‘share trading’ or ‘stock tips’ messaging app groups. These platforms look real and show profits and trades, but in fact, there is no real trading, and the site contains fake data. Any money deposited into these platforms goes to the scammers.",
+      "redFlagPhrases": [
+        "wrong-number / pig-butchering grooming"
+      ],
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER",
+        "OFF_INVESTMENT_GUARANTEE",
+        "MAN_LOVE_BOMBING",
+        "MAN_COVER_STORY"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-fake-crypto-trading-platforms",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-075",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "clickfix_meeting_malware",
+      "ho": "clickfix_malware",
+      "attackVector": "malicious_installer_extension",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-04-15",
+      "tieuDe": "From fake Proton VPN sites to gaming mods, this Windows infostealer is everywhere",
+      "tomTatThuDoan": "We detected multiple campaigns using different platforms and lures to distribute NWHStealer. The stealer is loaded and executed in several ways, such as self-injection or injection into other processes like RegAsm (Microsoft’s Assembly Registration Tool). Often, additional wrappers such as MSI or Node.js are used as the initial loader.",
+      "redFlagPhrases": [
+        "fake Zoom / Teams meeting / browser malware"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_NONOFFICIAL_APP_SOURCE",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/threat-intel/2026/04/from-fake-proton-vpn-sites-to-gaming-mods-this-windows-infostealer-is-everywhere",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-076",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "email",
+        "web"
+      ],
+      "coQuanNguon": "FBI IC3 Public Service Announcement",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-09-01",
+      "tieuDe": "Malicious Cyber Actors Gain Access to Victim Accounts Through Consent Phishing",
+      "tomTatThuDoan": "OAuth consent phishing is a deceptive, sophisticated approach to access user accounts without requiring a password. It typically begins with a phishing email or direct message through a CMA and, when the user clicks the malicious link, they are redirected to a legitimate communication provider permission request screen.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA260901",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-077",
+      "ngonNgu": "en",
+      "region": "CA",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "Canadian Anti-Fraud Centre",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-15",
+      "tieuDe": "CAFC Scam Advisory: Directory",
+      "tomTatThuDoan": "A fraudster calls a business to confirm details such as the company's address and telephone number.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/directory-annuaire-eng.htm",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-078",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "ai_voice_deepfake_sextortion",
+      "ho": "sextortion_email",
+      "attackVector": "extortion_email",
+      "channels": [
+        "email",
+        "web"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-06-25",
+      "tieuDe": "Sextortion email scammers increase their \"Hello pervert\" money demands",
+      "tomTatThuDoan": "We know these emails are a big problem. We see thousands of people visiting our website a week looking to find information on sextortion emails like these. And now we’re seeing a new version with some features we haven’t seen in the past .",
+      "redFlagPhrases": [
+        "AI romance / sextortion blackmail"
+      ],
+      "tinHieuLienQuan": [
+        "MAN_EXTORTION_MEDIA_THREAT",
+        "MAN_FEAR_THREAT",
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/news/2025/06/sextortion-email-scammers-increase-their-hello-pervert-money-demands",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-079",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "ai_voice_deepfake_sextortion",
+      "ho": "romance_ai_scam",
+      "attackVector": "social_media_grooming",
+      "channels": [
+        "social"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-04-13",
+      "tieuDe": "Spot the signs of a relationship scam",
+      "tomTatThuDoan": "Anyone can be targeted. Scammers often go after people who want connection or support online. You may be at higher risk if you:",
+      "redFlagPhrases": [
+        "AI romance / sextortion blackmail"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ROMANCE_EMERGENCY",
+        "MAN_LOVE_BOMBING",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/spot-the-signs-of-a-relationship-scam",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-080",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "clickfix_meeting_malware",
+      "ho": "clickfix_malware",
+      "attackVector": "malicious_installer_extension",
+      "channels": [
+        "social",
+        "web"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-09-03",
+      "tieuDe": "StreamRat Android malware spreads through Meta and TikTok ads",
+      "tomTatThuDoan": "The ads promoted an Android banking Trojan and infostealer called StreamRat . It can monitor what’s on screen, capture information typed into apps, show convincing fake screens to steal usernames and passwords, and allow attackers to control the device remotely.",
+      "redFlagPhrases": [
+        "fake Zoom / Teams meeting / browser malware"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_NONOFFICIAL_APP_SOURCE",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/news/2026/09/streamrat-android-malware-spreads-through-meta-and-tiktok-ads",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-081",
+      "ngonNgu": "en",
+      "region": "CA",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Canadian Anti-Fraud Centre",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-15",
+      "tieuDe": "Office supplies",
+      "tomTatThuDoan": "A fraudster contacts your business to confirm your address. The fraudster may pretend to be your usual supplier or offer supplies at a discounted price. Once you confirm the address, they may send unsolicited business supplies, along with an invoice.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/office-bureau-eng.htm",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-082",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "task_job_mule",
+      "ho": "fake_job_mule",
+      "attackVector": "fake_job_recruiter",
+      "channels": [
+        "social",
+        "whatsapp",
+        "sms"
+      ],
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2024-07-12",
+      "tieuDe": "Scammers target young adults on social media with fake check scam",
+      "tomTatThuDoan": "Did you get a message on social from an “artist” asking to pay you for permission to paint your photo? It’s a scam. They don’t want to pay you — they want to take your money.",
+      "redFlagPhrases": [
+        "fake remote job / check-clearing / mule"
+      ],
+      "tinHieuLienQuan": [
+        "ID_EMPLOYER_JOB_IMPERSONATION",
+        "OFF_TASK_PREPAY",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2024/07/scammers-target-young-adults-social-media-fake-check-scam",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-083",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "ai_voice_deepfake_sextortion",
+      "ho": "romance_ai_scam",
+      "attackVector": "social_media_grooming",
+      "channels": [
+        "social"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-10-27",
+      "tieuDe": "Artificial Intimacy: Love and lies in the age of AI",
+      "tomTatThuDoan": "76% worry about someone creating a fake profile pretending to be them",
+      "redFlagPhrases": [
+        "AI romance / sextortion blackmail"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ROMANCE_EMERGENCY",
+        "MAN_LOVE_BOMBING",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/ai/2026/10/artificial-intimacy-love-and-lies-in-the-age-of-ai",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-084",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "sim_swap_takeover",
+      "attackVector": "account_takeover",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-04-07",
+      "tieuDe": "Scam alert: Watch out for mobile fraud",
+      "tomTatThuDoan": "If a scammer has your personal details, contact IDCARE on [STK] for support.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_SIM_SWAP_ESIM",
+        "CRED_OTP_SHARE",
+        "CRED_PASSWORD_PIN"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-watch-out-for-mobile-fraud",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-085",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "clickfix_meeting_malware",
+      "ho": "clickfix_malware",
+      "attackVector": "browser_clickfix",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-08-24",
+      "tieuDe": "Tracking PavinLoader across ClickFix and fake download campaigns",
+      "tomTatThuDoan": "We also found a PowerShell script uploaded to VirusTotal containing comments such as EDIT HERE and REPLACE with a real direct link to your .bat . The associated BAT file contains the string Automated builder helper .",
+      "redFlagPhrases": [
+        "ClickFix / fake CAPTCHA / terminal paste"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_NONOFFICIAL_APP_SOURCE",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/threat-intel/2026/08/tracking-pavinloader-across-clickfix-and-fake-download-campaigns",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-086",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "FBI IC3 Public Service Announcement",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-08-04",
+      "tieuDe": "Ongoing Threats of Swatting and Indicators for Community Members",
+      "tomTatThuDoan": "The FBI urges the public to consider the following measures:",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA260804",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-087",
+      "ngonNgu": "en",
+      "region": "CA",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Canadian Anti-Fraud Centre",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-15",
+      "tieuDe": "Grant and loan",
+      "tomTatThuDoan": "The site asks you to pay an upfront fee, either to receive a list of available grants or to complete the application. In some cases, the site may ask that you open a new business bank account to receive the money. Once you provide the details of the bank account, the fraudsters may use the account to launder money.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/loan-pret-eng.htm",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-088",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "gov_imposter_courier",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2025-04-08",
+      "tieuDe": "Scammers impersonate the Social Security Administration",
+      "tomTatThuDoan": "Your Social Security number is an important key for an identity thief. Scammers want it, and they think of all sorts of ways to trick you into giving it away. Here at the Federal Trade Commission, we",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_AUTHORITY_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2025/04/scammers-impersonate-social-security-administration",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-089",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "task_job_mule",
+      "ho": "fake_job_mule",
+      "attackVector": "fake_job_recruiter",
+      "channels": [
+        "email",
+        "social",
+        "web",
+        "whatsapp",
+        "sms"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-04-03",
+      "tieuDe": "That dream job offer from Coca-Cola or Ferrari? It’s a trap for your passwords",
+      "tomTatThuDoan": "But the trap is at the top. Overlaid on the page is a pop-up claiming “You’ve Been Invited to Apply” for a marketing role. It explains that you are accessing the page via a “direct email invitation to expedite the selection process.” It then asks you to either “Continue with Facebook” or to enter your email with a passcode.",
+      "redFlagPhrases": [
+        "fake remote job / check-clearing / mule",
+        "OTP / SIM swap / bank credential harvest"
+      ],
+      "tinHieuLienQuan": [
+        "ID_EMPLOYER_JOB_IMPERSONATION",
+        "OFF_TASK_PREPAY",
+        "FIN_TRANSFER_REQUEST",
+        "CRED_OTP_SHARE"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/threat-intel/2026/04/that-dream-job-offer-from-coca-cola-or-ferrari-its-a-trap-for-your-passwords",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-090",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "ai_voice_deepfake_sextortion",
+      "ho": "sextortion_email",
+      "attackVector": "extortion_email",
+      "channels": [
+        "goi_dien",
+        "email"
+      ],
+      "coQuanNguon": "KnowBe4 Blog",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-10",
+      "tieuDe": "New Extortion Group Launches SSO Vishing Attacks",
+      "tomTatThuDoan": "Researchers at ReversingLabs are tracking a new extortion group called “Inception” that’s using voice phishing (vishing) attacks to trick users into handing over single sign-on (SSO) credentials.",
+      "redFlagPhrases": [
+        "AI romance / sextortion blackmail"
+      ],
+      "tinHieuLienQuan": [
+        "MAN_EXTORTION_MEDIA_THREAT",
+        "MAN_FEAR_THREAT",
+        "FIN_CRYPTO_TRANSFER",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://blog.knowbe4.com/new-extortion-group-launches-sso-vishing-attacks",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-091",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "bank_imposter",
+      "attackVector": "search_ad_spoofing",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-03-19",
+      "tieuDe": "Scam alert: Personal loan scams",
+      "tomTatThuDoan": "Protect - If you’ve given money or personal information to someone you suspect is a scammer, act quickly. Visit the Scamwatch website for more information on what to do if you’ve been scammed.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "ID_BANK_IMPERSONATION",
+        "CRED_BANK_LOGIN",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-personal-loan-scams",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-092",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "clickfix_meeting_malware",
+      "ho": "clickfix_malware",
+      "attackVector": "malicious_installer_extension",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Malwarebytes Labs (RSS)",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-10",
+      "tieuDe": "Lattice loader uses Deno to deliver RATs to Windows PCs",
+      "tomTatThuDoan": "A Windows PC can look like it’s working normally while someone else has access to it. We found a Windows malware loader internally called Lattice that distributes various malware, mainly remote access Trojans (RATs) in the analyzed cases.",
+      "redFlagPhrases": [
+        "remote access software takeover"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_NONOFFICIAL_APP_SOURCE",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/threat-intel/2026/12/lattice-loader-uses-deno-to-deliver-rats-to-windows-pcs",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-093",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "FBI IC3 Public Service Announcement",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-07-20",
+      "tieuDe": "FBI Warns of Scammers Impersonating the IC3",
+      "tomTatThuDoan": "This Public Service Announcement ( PSA ) is an update to Alert Number I-04182025-PSA titled, \" FBI Warns of Scammers Impersonating the IC3. \" This PSA contains updated information about an ongoing fraud scheme where criminal scammers are impersonating FBI personnel facilitating Internet Crime Complaint Center ( IC3 ) complaints to...",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA260720",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-094",
+      "ngonNgu": "en",
+      "region": "CA",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "email",
+        "social"
+      ],
+      "coQuanNguon": "Canadian Anti-Fraud Centre",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-15",
+      "tieuDe": "Identity theft and fraud",
+      "tomTatThuDoan": "May 17, 2021: The CAFC is noting an increase in identity fraud reporting. Fraudsters are using personal information about Canadians to apply for government benefits, credit cards, bank accounts, cell phone accounts or even take over social media and email accounts.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/identity-identite-eng.htm",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-095",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "task_job_mule",
+      "ho": "fake_job_mule",
+      "attackVector": "fake_job_recruiter",
+      "channels": [
+        "whatsapp",
+        "sms"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-02-18",
+      "tieuDe": "Job scam uses fake Google Forms site to harvest Google logins",
+      "tomTatThuDoan": "Lures that promise remote job opportunities are very common these days. Here are a few pointers to help keep you safe from targeted attacks like this:",
+      "redFlagPhrases": [
+        "fake remote job / check-clearing / mule"
+      ],
+      "tinHieuLienQuan": [
+        "ID_EMPLOYER_JOB_IMPERSONATION",
+        "OFF_TASK_PREPAY",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/scams/2026/02/job-scam-uses-fake-google-forms-site-to-harvest-google-logins",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-096",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "travel_booking_phishing",
+      "attackVector": "host_portal_hijack",
+      "channels": [
+        "sms",
+        "email",
+        "web"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-02-09",
+      "tieuDe": "Scam alert: Qantas impersonation scam",
+      "tomTatThuDoan": "Scammers will use Qantas logos and branding to make the communication look real. The email or text message will urge you to click a link to either:",
+      "redFlagPhrases": [
+        "Booking.com / Airbnb / travel portal hijack"
+      ],
+      "tinHieuLienQuan": [
+        "WEB_BRAND_DOMAIN_MISMATCH",
+        "CRED_CARD_SECRET",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-qantas-impersonation-scam",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-097",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "clickfix_meeting_malware",
+      "ho": "clickfix_malware",
+      "attackVector": "malicious_installer_extension",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "KnowBe4 Blog",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-11",
+      "tieuDe": "Alert: Phishing Pages Target Spanish Speakers With Android Malware",
+      "tomTatThuDoan": "“DomainTools Investigations identified a website that poses as a Spanish-language Google Chrome update page and tricks visitors into installing a malicious Android app,” the researchers write. “The app installs BTMOB, a remote access trojan that its developer sells to criminals as a service.",
+      "redFlagPhrases": [
+        "remote access software takeover",
+        "fake Zoom / Teams meeting / browser malware"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_NONOFFICIAL_APP_SOURCE",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://blog.knowbe4.com/alert-phishing-pages-target-spanish-speakers-with-android-malware",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-098",
+      "ngonNgu": "en",
+      "region": "CA",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Canadian Anti-Fraud Centre",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-15",
+      "tieuDe": "CAFC Scam Advisory: Investment",
+      "tomTatThuDoan": "Fraudsters use fake online trading platforms and convince victims to transfer funds or cryptocurrency into their trading account. In most of the reports received at the CAFC , victims are instructed to purchase cryptocurrency from a legitimate exchange and transfer it to a crypto address controlled by the fraudster.",
+      "redFlagPhrases": [
+        "wrong-number / pig-butchering grooming"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/investment-investissement-eng.htm",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-099",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2025-12-19",
+      "tieuDe": "Scam alert: Festive season scams",
+      "tomTatThuDoan": "Scammers know you’ll be busy, distracted and spending more money at this time of year. While you’re hurrying to get last-minute gifts delivered on time and holidays booked, it’s important to slow down and be alert to scams.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-festive-season-scams",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-100",
+      "ngonNgu": "en",
+      "region": "CA",
+      "ecosystem": "clickfix_meeting_malware",
+      "ho": "clickfix_malware",
+      "attackVector": "browser_clickfix",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "KnowBe4 Blog",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-11",
+      "tieuDe": "ClickFix Campaign uses GTA VI as a Lure to Target PC Users",
+      "tomTatThuDoan": "“Interacting with the second button to download a copy of the game was more interesting,” Netcraft says. “The download link opened a fake verification prompt impersonating Cloudflare. Across our proxies we noted lure content in English, German, Spanish, French, Italian, and Portuguese.",
+      "redFlagPhrases": [
+        "ClickFix / fake CAPTCHA / terminal paste"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_NONOFFICIAL_APP_SOURCE",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://blog.knowbe4.com/clickfix-campaign-uses-gta-vi-as-a-lure-to-target-pc-users",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-101",
+      "ngonNgu": "en",
+      "region": "CA",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "sms",
+        "email",
+        "social"
+      ],
+      "coQuanNguon": "Canadian Anti-Fraud Centre",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-15",
+      "tieuDe": "CAFC Scam Advisory: Merchandise",
+      "tomTatThuDoan": "The CAFC is receiving reports of fraudsters targeting anyone selling goods on social media or online classifieds websites. Fraudsters will send a fake \"etransfer\" email or text message asking you to accept a transfer as payment.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/merchandise-marchandises-eng.htm",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-102",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "web3_drainer",
+      "attackVector": "web3_dapp",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2025-12-10",
+      "tieuDe": "Scam alert: Police and digital currency exchange impersonation scam",
+      "tomTatThuDoan": "You are then contacted by a second scammer claiming to represent the cryptocurrency platform. They too will provide the same reference number (CIRS) to confirm legitimacy. They will ask for your seed phrase or ask you transfer money from your platform or wallet to another account to secure it.",
+      "redFlagPhrases": [
+        "Web3 wallet drainer / seed phrase / airdrop"
+      ],
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER",
+        "CRED_PASSWORD_PIN",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-police-and-digital-currency-exchange-impersonation-scam",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-103",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "clickfix_meeting_malware",
+      "ho": "fake_meeting_malware",
+      "attackVector": "browser_clickfix",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "KnowBe4 Blog",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-08",
+      "tieuDe": "CyberheistNews Vol 16 #48 Protect Against Copy-and-Paste Attacks with ClickFix Simulations",
+      "tomTatThuDoan": "What makes this even harder for security teams to get ahead of is the sheer speed of the follow-up. Powered by generative AI, attackers can now spin up sophisticated, polymorphic, and nearly indistinguishable impersonation campaigns within just a few hours of stealing or otherwise receiving the data.",
+      "redFlagPhrases": [
+        "ClickFix / fake CAPTCHA / terminal paste"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_NONOFFICIAL_APP_SOURCE",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://blog.knowbe4.com/cyberheistnews-vol-16-48-protect-against-copy-and-paste-attacks-with-clickfix-simulations",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-104",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "tech_support_callback",
+      "ho": "tech_support_callback",
+      "attackVector": "browser_popup_callback",
+      "channels": [
+        "web",
+        "goi_dien",
+        "email"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-20",
+      "tieuDe": "Scam alert: Microsoft pop-up IT support scams",
+      "tomTatThuDoan": "The scammer may ask the victim to install remote access software that allows the scammer to view personal information, see online banking, move money, or make unauthorised payments.",
+      "redFlagPhrases": [
+        "remote access software takeover"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TECH_SUPPORT_IMPERSONATION",
+        "DEV_REMOTE_CONTROL_APP",
+        "WEB_POPUP_SUPPORT_NUMBER"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-microsoft-pop-up-it-support-scams",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-105",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "pig_butchering_crypto",
+      "ho": "pig_butchering",
+      "attackVector": "whatsapp_telegram_grooming",
+      "channels": [
+        "whatsapp",
+        "sms"
+      ],
+      "coQuanNguon": "FBI IC3 Public Service Announcement",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-06-15",
+      "tieuDe": "Scammers Use Couriers to Collect Cash in Cryptocurrency Investment Scams",
+      "tomTatThuDoan": "Once victims obtain cash and inform the primary scammer they have the funds, the scammer arranges to send couriers to retrieve the cash at victims' homes or public locations. Scammers provide victims with a U.S. dollar bill serial number or another form of code/password.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER",
+        "OFF_INVESTMENT_GUARANTEE",
+        "MAN_LOVE_BOMBING",
+        "MAN_COVER_STORY"
+      ],
+      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA260615",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-106",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "FBI IC3 Public Service Announcement",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-06-03",
+      "tieuDe": "Emerging Hospice Fraud Targeting Medicare Recipients",
+      "tomTatThuDoan": "The Federal Bureau of Investigation ( FBI ) is issuing this Public Service Announcement to warn the public of an emerging hospice fraud scheme that targets vulnerable Medicare recipients who are not in need of hospice services.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA260603",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-107",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2024-12-13",
+      "tieuDe": "You heard that correctly: Scammers are committing hospice fraud",
+      "tomTatThuDoan": "Did someone reach out and offer free, in-home perks like cooking and cleaning in exchange for your Medicare number? Don’t give it. That could be a scammer trying to commit hospice fraud.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2024/12/you-heard-correctly-scammers-are-committing-hospice-fraud",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-108",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "gov_imposter_courier",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "FBI IC3 Public Service Announcement",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-05-15",
+      "tieuDe": "IC3 Cryptocurrency Kiosk Complaint Data By State",
+      "tomTatThuDoan": "Cryptocurrency kiosks are ATM-like devices or electronic terminals that allow users to exchange cash and cryptocurrency. Criminals may direct victims to send funds via cryptocurrency kiosks. According to IC3 data, the use of cryptocurrency kiosks to perpetrate fraudulent activity against the US population is increasing.",
+      "redFlagPhrases": [
+        "gold bar / cash courier / Bitcoin ATM"
+      ],
+      "tinHieuLienQuan": [
+        "ID_AUTHORITY_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY",
+        "FIN_CASH_COURIER"
+      ],
+      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA260515-2",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-109",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "tech_support_callback",
+      "ho": "tech_support_callback",
+      "attackVector": "email_callback",
+      "channels": [
+        "goi_dien",
+        "email"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-07-14",
+      "tieuDe": "Scam alert: Fake purchase callback scams",
+      "tomTatThuDoan": "Scammers are sending fake messages that say you bought something you didn’t buy and tells you to call a phone number to stop or reverse the payment.",
+      "redFlagPhrases": [
+        "fake auto-renewal / callback invoice"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TECH_SUPPORT_IMPERSONATION",
+        "DEV_REMOTE_CONTROL_APP",
+        "WEB_POPUP_SUPPORT_NUMBER"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-fake-purchase-callback-scams",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-110",
+      "ngonNgu": "en",
+      "region": "SG",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "CSA Singapore",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2025-08-01",
+      "tieuDe": "Defending Against Scams Targeting National Day Celebrations",
+      "tomTatThuDoan": "Threat actors may deploy various scam tactics tailored to the festive occasion to trick unsuspecting individuals. These include:",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2025-017/",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-111",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-06-26",
+      "tieuDe": "Australian Taxation Office (ATO) and ‘myGov’ impersonation scams",
+      "tomTatThuDoan": "Scammers make phone calls, send fake emails, texts, or messages, and even create fake websites that look like the real thing but they’re not.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/australian-taxation-office-ato-and-mygov-impersonation-scams",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-112",
+      "ngonNgu": "en",
+      "region": "CA",
+      "ecosystem": "pig_butchering_crypto",
+      "ho": "pig_butchering",
+      "attackVector": "whatsapp_telegram_grooming",
+      "channels": [
+        "whatsapp",
+        "sms"
+      ],
+      "coQuanNguon": "Canadian Anti-Fraud Centre",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-15",
+      "tieuDe": "Relationship and romance",
+      "tomTatThuDoan": "Sometimes refered to as approval phishing. Fraudsters deceive you into granting access to your cryptocurrency accounts by those posing as trusted services. After they coach you on how to acquire cryptocurrency like Ethereum or Tron, they send you a fake request appears to come from the crypto service, asking you to “approve” access to...",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER",
+        "OFF_INVESTMENT_GUARANTEE",
+        "MAN_LOVE_BOMBING",
+        "MAN_COVER_STORY",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/romance-rencontre-eng.htm",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-113",
+      "ngonNgu": "en",
+      "region": "GLOBAL",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "web",
+        "goi_dien"
+      ],
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-09-02",
+      "tieuDe": "Tax refund scam targets Californians",
+      "tomTatThuDoan": "“Recently, the FTB received reports of a scam targeting taxpayers through text messages that appear to be from FTB. These text messages contain a link to a fraudulent version of certain FTB web pages, which are designed to steal personal and banking information.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/news/2025/09/tax-refund-scam-targets-californians",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-114",
+      "ngonNgu": "en",
+      "region": "CA",
+      "ecosystem": "ai_voice_deepfake_sextortion",
+      "ho": "bec_deepfake_wire",
+      "attackVector": "bec_email_deepfake",
+      "channels": [
+        "email"
+      ],
+      "coQuanNguon": "Canadian Anti-Fraud Centre",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-15",
+      "tieuDe": "Spear phishing",
+      "tomTatThuDoan": "Spear phishing frauds involve fraudsters pretending to be from legitimate sources to convince businesses or individuals to send them money. These frauds leverage existing relationships between the person receiving the email and the person sending it.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST",
+        "FIN_NEW_RECIPIENT",
+        "MAN_URGENCY",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://antifraudcentre-centreantifraude.ca/scams-fraudes/spear-phishing-harponnage-eng.htm",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-115",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "IRS Newsroom",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-01",
+      "tieuDe": "IRS wraps up 2023 Dirty Dozen list; reminds taxpayers and tax pros to be wary of scams and schemes, even after tax season",
+      "tomTatThuDoan": "Many of these schemes peak during filing season as people prepare their tax returns. In reality, these scams can occur throughout the year as fraudsters look for ways to steal money, personal information, data and more.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.irs.gov/newsroom/irs-wraps-up-2023-dirty-dozen-list-reminds-taxpayers-and-tax-pros-to-be-wary-of-scams-and-schemes-even-after-tax-season",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-116",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "IRS Newsroom",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-01",
+      "tieuDe": "IRS wraps up 2022 \"Dirty Dozen\" scams list; agency urges taxpayers to watch out for tax avoidance strategies",
+      "tomTatThuDoan": "The IRS urges taxpayers to not be misled into believing this storyline about digital assets and possibly exposing themselves to civil fraud penalties and criminal charges that could result from failure to report transactions involving digital assets.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.irs.gov/newsroom/irs-wraps-up-2022-dirty-dozen-scams-list-agency-urges-taxpayers-to-watch-out-for-tax-avoidance-strategies",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-117",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "IRS Newsroom",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-01",
+      "tieuDe": "IRS announces \"Dirty Dozen\" tax scams for 2021",
+      "tomTatThuDoan": "The IRS urges all taxpayers to be on guard, especially during the pandemic, not only for themselves, but also for other people in their lives.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.irs.gov/newsroom/irs-announces-dirty-dozen-tax-scams-for-2021",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-118",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "tech_support_callback",
+      "ho": "tech_support_callback",
+      "attackVector": "email_callback",
+      "channels": [
+        "goi_dien",
+        "email"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2024-05-28",
+      "tieuDe": "Scam alert: Hang up on remote access scammers",
+      "tomTatThuDoan": "Professional-sounding scammers ask you to download well-known screen-sharing (or remote desktop application) software. They then use this software to steal from you.",
+      "redFlagPhrases": [
+        "remote access software takeover"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TECH_SUPPORT_IMPERSONATION",
+        "DEV_REMOTE_CONTROL_APP",
+        "WEB_POPUP_SUPPORT_NUMBER",
+        "DEV_SCREEN_SHARE_BANKING",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-hang-up-on-remote-access-scammers",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-119",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "social",
+        "goi_dien"
+      ],
+      "coQuanNguon": "IRS Newsroom",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-01",
+      "tieuDe": "IRS unveils \"Dirty Dozen\" list of tax scams for 2020; Americans urged to be vigilant to these threats during the pandemic and its aftermath",
+      "tomTatThuDoan": "Fraudulent schemes normally start with unsolicited contact by telephone, text, social media, e-mail or in-person using a variety of tactics. Bogus websites use names similar to legitimate charities to trick people to send money or provide personal financial information.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.irs.gov/newsroom/irs-unveils-dirty-dozen-list-of-tax-scams-for-2020-americans-urged-to-be-vigilant-to-these-threats-during-the-pandemic-and-its-aftermath",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-120",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "IRS Newsroom",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-01",
+      "tieuDe": "IRS concludes \"Dirty Dozen\" list of tax scams for 2019: Agency encourages taxpayers to remain vigilant year-round",
+      "tomTatThuDoan": "Inflated Refund Claims: Taxpayers should take note of anyone promising inflated tax refunds. Those preparers who ask clients to sign a blank return, promise a big refund before looking at taxpayer records or charge fees based on a percentage of the refund are probably up to no good.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.irs.gov/newsroom/irs-concludes-dirty-dozen-list-of-tax-scams-for-2019-agency-encourages-taxpayers-to-remain-vigilant-year-round",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-121",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "IRS Newsroom",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-01",
+      "tieuDe": "IRS wraps up ‘Dirty Dozen’ list of tax scams for 2018; Encourages taxpayers to remain vigilant",
+      "tomTatThuDoan": "Inflated Refund Claims: Taxpayers should take note of anyone promising inflated tax refunds. Those preparers who ask clients to sign a blank return, promise a big refund before looking at taxpayer records or charge fees based on a percentage of the refund are probably up to no good.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.irs.gov/newsroom/irs-wraps-up-dirty-dozen-list-of-tax-scams-for-2018-encourages-taxpayers-to-remain-vigilant",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-122",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "IRS Newsroom",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-01",
+      "tieuDe": "IRS Summarizes \"Dirty Dozen\" List of Tax Scams for 2017",
+      "tomTatThuDoan": "\"We continue to work hard to protect taxpayers from identity theft and other scams,\" said IRS Commissioner John Koskinen. \"Taxpayers can and should stay alert to new schemes which seem to constantly evolve. We urge them to do all they can to avoid these pitfalls – whether old or new.\"",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.irs.gov/newsroom/irs-summarizes-dirty-dozen-list-of-tax-scams-for-2017",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-123",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "email",
+        "goi_dien"
+      ],
+      "coQuanNguon": "IRS Newsroom",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-01",
+      "tieuDe": "IRS Wraps Up the Dirty Dozen List of Tax Scams for 2016",
+      "tomTatThuDoan": "\"We are working hard to protect taxpayers from identity theft and other scams this filing season,\" said IRS Commissioner John Koskinen. \"Taxpayers have rights and should not be frightened into providing personal information or money to someone over the phone or in an email.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.irs.gov/newsroom/irs-wraps-up-the-dirty-dozen-list-of-tax-scams-for-2016",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-124",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "IRS Newsroom",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-01",
+      "tieuDe": "IRS Completes the \"Dirty Dozen\" Tax Scams for 2015",
+      "tomTatThuDoan": "\"We are doing everything we can to help taxpayers avoid scams as the tax season continues,\" said IRS Commissioner John Koskinen. \"Whether it's a phone scam or scheme to steal a taxpayer's identity, there are simple steps to take to help stop these con artists.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.irs.gov/newsroom/irs-completes-the-dirty-dozen-tax-scams-for-2015",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-125",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "IRS Newsroom",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-01",
+      "tieuDe": "IRS Releases the “Dirty Dozen” Tax Scams for 2014; Identity Theft, Phone Scams Lead List",
+      "tomTatThuDoan": "\"Taxpayers should be on the lookout for tax scams using the IRS name,” said IRS Commissioner John Koskinen. “These schemes jump every year at tax time. Scams can be sophisticated and take many different forms.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.irs.gov/newsroom/irs-releases-the-dirty-dozen-tax-scams-for-2014-identity-theft-phone-scams-lead-list",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-126",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "IRS Newsroom",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-01",
+      "tieuDe": "IRS: Beware of fake charities; check before donating",
+      "tomTatThuDoan": "In addition, the IRS urges anyone encountering a fake or suspicious charity to see the FBI's resources on Charity and Disaster Fraud .",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.irs.gov/newsroom/irs-beware-of-fake-charities-check-before-donating",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-127",
+      "ngonNgu": "en",
+      "region": "SG",
+      "ecosystem": "clickfix_meeting_malware",
+      "ho": "clickfix_malware",
+      "attackVector": "malicious_installer_extension",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "CSA Singapore",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2025-02-04",
+      "tieuDe": "Defending Against RedLine Stealer Malware",
+      "tomTatThuDoan": "Install anti-virus/anti-malware software and keep the software (and its definition files) updated. Perform a scan of the systems and networks regularly and scan all received files.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_NONOFFICIAL_APP_SOURCE",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2025-003/",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-128",
+      "ngonNgu": "en",
+      "region": "US",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "IRS Newsroom",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-01",
+      "tieuDe": "IRS joins effort to fight charity fraud during international recognition week",
+      "tomTatThuDoan": "\"We'd like to thank the Fraud Advisory Panel for reminding donors to remain vigilant,\" said IRS Director of Exempt Organizations & Government Entities Rob Malone. \"Unfortunately, natural disasters, like Hurricane Ian, provide an opportunity for charity scammers to take advantage of genuine efforts to help.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.irs.gov/newsroom/irs-joins-effort-to-fight-charity-fraud-during-international-recognition-week",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-129",
+      "ngonNgu": "en",
+      "region": "SG",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "apple_icloud_phishing",
+      "attackVector": "sms_smishing",
+      "channels": [
+        "sms"
+      ],
+      "coQuanNguon": "CSA Singapore",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2025-01-21",
+      "tieuDe": "Advisory on Phishing Texts Targeting Apple iMessage Users",
+      "tomTatThuDoan": "These messages often appear to come from legitimate sources and may request the user to reply with simple commands, such as \"Y\". The act of replying turns off iMessage's built-in phishing protection for this text.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "CRED_PASSWORD_PIN",
+        "WEB_BRAND_DOMAIN_MISMATCH",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2025-001/",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-130",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "ai_voice_deepfake_sextortion",
+      "ho": "sextortion_email",
+      "attackVector": "extortion_email",
+      "channels": [
+        "email"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2023-02-13",
+      "tieuDe": "Have a heart-to-heart with loved ones to help stop scams this Valentine's Day",
+      "tomTatThuDoan": "“Warn them not to share personal photos or videos as these can be used by scammers to blackmail their victims and tell them to contact their bank immediately if they have lost money,” Ms [TEN] said.",
+      "redFlagPhrases": [
+        "AI romance / sextortion blackmail"
+      ],
+      "tinHieuLienQuan": [
+        "MAN_EXTORTION_MEDIA_THREAT",
+        "MAN_FEAR_THREAT",
+        "FIN_CRYPTO_TRANSFER",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/have-a-heart-to-heart-with-loved-ones-to-help-stop-scams-this-valentines-day",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-131",
+      "ngonNgu": "en",
+      "region": "SG",
+      "ecosystem": "recovery_payment_web3_quishing_travel",
+      "ho": "payment_app_scam",
+      "attackVector": "marketplace_payment_scam",
+      "channels": [
+        "web"
+      ],
+      "coQuanNguon": "CSA Singapore",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-11-22",
+      "tieuDe": "Defending Against Multi-Factor Authentication (MFA) Bypass Attacks",
+      "tomTatThuDoan": "Attackers may position themselves in the middle of the communication between a user and an application to steal sensitive information such as passwords or MFA codes. One common method involves phishing emails, which lure victims into MiTM attacks.",
+      "redFlagPhrases": [
+        "unsolicited urgent verification or payment demand"
+      ],
+      "tinHieuLienQuan": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2024-020/",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-132",
+      "ngonNgu": "en",
+      "region": "UK",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "GOV.UK HMRC Scam Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-03",
+      "tieuDe": "Thousands to benefit from extra support through HMRC funding for voluntary and community organisations",
+      "tomTatThuDoan": "Advice Direct Scotland Advice Direct Scotland is a national Scottish advice and advocacy charity, providing free, independent and practical support on tax, benefits, energy, money and debt, consumer rights, employment, housing and more.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.gov.uk/government/news/thousands-to-benefit-from-extra-support-through-hmrc-funding-for-voluntary-and-community-organisations",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-133",
+      "ngonNgu": "en",
+      "region": "UK",
+      "ecosystem": "gov_courier_atm_imposter",
+      "ho": "tax_benefit_imposter",
+      "attackVector": "phone_vishing",
+      "channels": [
+        "goi_dien"
+      ],
+      "coQuanNguon": "GOV.UK Fraud & Scam Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-17",
+      "tieuDe": "Nearly 2,000 Self Assessment scams reported",
+      "tomTatThuDoan": "In the last 12 months, HMRC received a total of 48,119 reports of scams where fraudsters impersonated the department.",
+      "redFlagPhrases": [
+        "government / tax / benefit impersonation"
+      ],
+      "tinHieuLienQuan": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.gov.uk/government/news/nearly-2000-self-assessment-scams-reported",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-134",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "ai_voice_deepfake_sextortion",
+      "ho": "bec_deepfake_wire",
+      "attackVector": "bec_email_deepfake",
+      "channels": [
+        "email"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-01-26",
+      "tieuDe": "Business email compromise scams",
+      "tomTatThuDoan": "Scammers pretend to be from a business you’ve used and send you an invoice with new payee information. The aim is to get you to redirect a legitimate payment to a scammer. You think you are paying for the products or services you ordered, when really you're sending money to a scammer.",
+      "redFlagPhrases": [
+        "AI voice clone / deepfake / BEC wire"
+      ],
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST",
+        "FIN_NEW_RECIPIENT",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/types-of-scams/business-email-compromise-scams",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    },
+    {
+      "id": "en-deep-135",
+      "ngonNgu": "en",
+      "region": "AU",
+      "ecosystem": "task_job_mule",
+      "ho": "fake_job_mule",
+      "attackVector": "fake_job_recruiter",
+      "channels": [
+        "whatsapp",
+        "sms"
+      ],
+      "coQuanNguon": "Scamwatch Australia (NASC)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2024-01-22",
+      "tieuDe": "Scam alert: Jobs and 'side hustle' scams",
+      "tomTatThuDoan": "Scammers offer them online work from home, where you have to pay money before you can start earning it.",
+      "redFlagPhrases": [
+        "fake remote job / check-clearing / mule"
+      ],
+      "tinHieuLienQuan": [
+        "ID_EMPLOYER_JOB_IMPERSONATION",
+        "OFF_TASK_PREPAY",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-jobs-and-side-hustle-scams",
+      "crawledAt": "2026-12-12T15:31:40.580Z"
+    }
+  ]
+}

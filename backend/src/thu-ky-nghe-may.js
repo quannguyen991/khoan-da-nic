@@ -14,9 +14,14 @@
 const crypto = require('node:crypto');
 const { goiChat } = require('./ai/fable-client');
 const {
+  CHE_DO_LOA_NGOAI,
   LOI_CHAO_MO_DAU,
+  LOI_CHAO_LOA_NGOAI,
   LOI_NHAN_DU_PHONG,
   danhGiaLuotCuocGoi,
+  danhGiaLuotCoPilot,
+  layKichBanCupMayLichSu,
+  taoTomTatGiaDinh,
   trichTinHieuThuKy,
 } = require('./thu-ky-bo-luat');
 
@@ -30,7 +35,7 @@ const TRANG_THAI_CUOC_GOI = new Set([
 ]);
 
 const KET_QUA_XAC_MINH = new Set(['hop_le', 'dang_ngo', 'khong_ro']);
-const CHE_DO_HOP_LE = new Set(['so_la_qua_thu_ky', 'chi_ghi_loi_nhan', 'tat']);
+const CHE_DO_HOP_LE = new Set(['so_la_qua_thu_ky', 'chi_ghi_loi_nhan', CHE_DO_LOA_NGOAI, 'tat']);
 const PHAM_VI_CHIA_SE_HOP_LE = new Set(['chi_tom_tat', 'tom_tat_va_ban_ghi']);
 
 // Khóa HMAC riêng cho phiên khách trong tiến trình (hoặc từ biến môi trường nếu chạy đa phiên bản).
@@ -60,9 +65,10 @@ function chuanHoaSo(so = '') {
 
 function cheSoLuuKho(so = '') {
   const s = String(so || '').trim();
-  if (!s || s === 'Số lạ' || s.includes('*')) return s.slice(0, 30) || 'Số lạ';
+  if (!s || s === 'Số lạ') return 'Số lạ';
+  if (/^\d{1,4}\*{2,}\d{1,4}$/.test(s)) return s.slice(0, 30);
   const chiSo = s.replace(/\D/g, '');
-  if (chiSo.length < 7) return s.slice(0, 24);
+  if (chiSo.length < 7) return s.replace(/\*/g, '').slice(0, 24) || 'Số lạ';
   return `${chiSo.slice(0, 4)}***${chiSo.slice(-3)}`;
 }
 
@@ -75,6 +81,7 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
     nguoiHoTro: [],
     phamViChiaSe: 'chi_tom_tat',
     nhanLoiNhanQua: 'ca_hai',
+    tuDongBaoNguoiThan: false,
     danhSachTinCay: [],
     capNhatLuc: Date.now(),
   };
@@ -91,12 +98,14 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
     const {
       hoiThoai: _boHoiThoai,
       thucThe: _boThucThe,
+      coPilot: _boCoPilot,
       soNguoiGoi,
       ...phanAnToan
     } = muc;
     return {
       ...phanAnToan,
       soNguoiGoi: cheSoLuuKho(soNguoiGoi),
+      tomTatChoGiaDinh: muc.tomTatChoGiaDinh || taoTomTatGiaDinh(muc),
     };
   }
 
@@ -158,6 +167,9 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
     }
     if (['bac', 'nguoi_than', 'ca_hai'].includes(duLieu.nhanLoiNhanQua)) {
       cauHinh.nhanLoiNhanQua = duLieu.nhanLoiNhanQua;
+    }
+    if (typeof duLieu.tuDongBaoNguoiThan === 'boolean') {
+      cauHinh.tuDongBaoNguoiThan = duLieu.tuDongBaoNguoiThan;
     }
     if (Array.isArray(duLieu.nguoiHoTro)) {
       cauHinh.nguoiHoTro = duLieu.nguoiHoTro
@@ -233,26 +245,55 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
     return null;
   }
 
-  function batDauCuocGoi({ soNguoiGoi = 'Số lạ', giaLap = false } = {}) {
+  function batDauCuocGoi({ soNguoiGoi = 'Số lạ', giaLap = false, cheDo, lang = 'vi' } = {}) {
     const id = `cg_${crypto.randomUUID().slice(0, 8)}`;
     const laTinCay = kiemTraLaSoTinCay(soNguoiGoi);
+    const cheDoPhien = cheDo === CHE_DO_LOA_NGOAI
+      ? CHE_DO_LOA_NGOAI
+      : (cauHinh.cheDo === CHE_DO_LOA_NGOAI ? CHE_DO_LOA_NGOAI : 'so_la_qua_thu_ky');
+    const laLoaNgoai = cheDoPhien === CHE_DO_LOA_NGOAI;
+    const ngonNgu = lang === 'en' ? 'en' : 'vi';
+
+    const tomTatBanDau = taoTomTatGiaDinh({
+      cheDo: cheDoPhien,
+      soNguoiGoi,
+      nhanRuiRo: 'CHUA_THAY',
+      trangThaiPhanLoai: laTinCay && !laLoaNgoai ? 'nguoi_quen' : 'khong_du_thong_tin',
+      callerClaim: laTinCay ? 'Số đã lưu trong danh bạ tin cậy' : 'Chưa rõ',
+      signals: [],
+    }, { lang: ngonNgu });
+
+    const coPilotBanDau = laLoaNgoai
+      ? {
+          cheDo: CHE_DO_LOA_NGOAI,
+          mucCanhBao: 'CHUA_THAY',
+          nenCupMay: false,
+          goiYNguoiNghe: LOI_CHAO_LOA_NGOAI,
+          kichBanCupMayLichSu: layKichBanCupMayLichSu(null, { lang: ngonNgu }),
+          buocTiepTheo: ['bat_loa_ngoai_nghe_tiep', 'khong_doc_otp_khong_chuyen_tien'],
+          tomTatChoGiaDinh: tomTatBanDau,
+        }
+      : null;
 
     const phien = {
       id,
+      cheDo: cheDoPhien,
       soNguoiGoi: String(soNguoiGoi || 'Số lạ').slice(0, 40),
       giaLap: Boolean(giaLap),
       batDauLuc: Date.now(),
-      trangThaiPhien: laTinCay && cauHinh.cheDo === 'so_la_qua_thu_ky' ? 'chuyen_thang' : 'dang_hoat_dong',
+      trangThaiPhien: laTinCay && !laLoaNgoai && cauHinh.cheDo === 'so_la_qua_thu_ky' ? 'chuyen_thang' : 'dang_hoat_dong',
       soLuotHoiLaiKhongRo: 0,
       daHoiLamRo: false,
       hoiThoai: [
         {
           vai: 'thu_ky',
-          noiDung: laTinCay ? 'Số trong danh bạ tin cậy, kết nối trực tiếp tới chủ máy.' : LOI_CHAO_MO_DAU,
+          noiDung: laLoaNgoai
+            ? LOI_CHAO_LOA_NGOAI
+            : (laTinCay ? 'Số trong danh bạ tin cậy, kết nối trực tiếp tới chủ máy.' : LOI_CHAO_MO_DAU),
           luc: Date.now(),
         },
       ],
-      trangThaiPhanLoai: laTinCay ? 'nguoi_quen' : 'khong_du_thong_tin',
+      trangThaiPhanLoai: laTinCay && !laLoaNgoai ? 'nguoi_quen' : 'khong_du_thong_tin',
       nhanRuiRo: 'CHUA_THAY',
       callerClaim: laTinCay ? 'Số đã lưu trong danh bạ tin cậy (số hiển thị chưa chứng minh tuyệt đối danh tính)' : 'Chưa rõ',
       purpose: laTinCay ? 'Cuộc gọi từ số tin cậy' : '',
@@ -265,6 +306,8 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
       giaiThichChoBac: laTinCay ? 'Số này nằm trong danh bạ tin cậy do gia đình chọn.' : 'Đang chờ người gọi trình bày lý do.',
       summary: laTinCay ? 'Số được chọn là tin cậy, cho đi thẳng theo cấu hình.' : 'Cuộc gọi mới tiếp nhận, đang chờ người gọi trình bày.',
       recommendedAction: laTinCay ? 'connect_if_enabled' : 'wait_caller',
+      coPilot: coPilotBanDau,
+      tomTatChoGiaDinh: tomTatBanDau,
       claimedBy: null,
       claimedAt: null,
       danhDau: null,
@@ -276,7 +319,7 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
       if (cuNhat) phienDangChay.delete(cuNhat);
     }
     phienDangChay.set(id, phien);
-    if (laTinCay) {
+    if (laTinCay && !laLoaNgoai) {
       luuHoanTat(phien);
     }
     return dinhDangPhien(phien);
@@ -296,8 +339,10 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
 
   function dinhDangPhien(phien, apDungQuyenChiaSe = false) {
     const chiaSeDayDu = !apDungQuyenChiaSe || cauHinh.phamViChiaSe === 'tom_tat_va_ban_ghi';
+    const tomTatChoGiaDinh = phien.tomTatChoGiaDinh || taoTomTatGiaDinh(phien);
     return {
       id: phien.id,
+      cheDo: phien.cheDo || 'so_la_qua_thu_ky',
       soNguoiGoi: phien.soNguoiGoi,
       giaLap: phien.giaLap,
       batDauLuc: phien.batDauLuc,
@@ -315,6 +360,8 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
       giaiThichChoBac: phien.giaiThichChoBac || '',
       summary: phien.summary,
       recommended_action: phien.recommendedAction,
+      coPilot: phien.coPilot || null,
+      tomTatChoGiaDinh,
       claimedBy: phien.claimedBy,
       claimedAt: phien.claimedAt,
       danhDau: phien.danhDau,
@@ -337,6 +384,10 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
       return { error: 'CALL_ALREADY_ENDED', phien: dinhDangPhien(phien) };
     }
 
+    const laLoaNgoai = phien.cheDo === CHE_DO_LOA_NGOAI || tuyChon?.cheDo === CHE_DO_LOA_NGOAI;
+    if (laLoaNgoai) phien.cheDo = CHE_DO_LOA_NGOAI;
+    const ngonNgu = tuyChon?.lang === 'en' ? 'en' : 'vi';
+
     const vanBanSach = String(loiNoi || '').trim().slice(0, 1000);
     phien.hoiThoai.push({
       vai: 'nguoi_goi',
@@ -345,12 +396,38 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
     });
 
     if (khongNgheRo || vanBanSach.length < 3) {
-      const kqKhongRo = danhGiaLuotCuocGoi({
-        toanBoLoiNguoiGoi: '',
-        daHoiLamRo: phien.daHoiLamRo,
-        soLuotHoiLaiKhongRo: phien.soLuotHoiLaiKhongRo,
-        khongNgheRo: true,
-      });
+      const kqKhongRo = laLoaNgoai
+        ? danhGiaLuotCoPilot({
+            toanBoLoiNguoiGoi: '',
+            daHoiLamRo: phien.daHoiLamRo,
+            soLuotHoiLaiKhongRo: phien.soLuotHoiLaiKhongRo,
+            khongNgheRo: true,
+            soNguoiGoi: phien.soNguoiGoi,
+            ketThucCuocGoi: tuyChon?.ketThucCuocGoi === true,
+            trangThaiTruoc: {
+              nhanRuiRo: phien.nhanRuiRo,
+              trangThaiPhanLoai: phien.trangThaiPhanLoai,
+              signals: phien.signals,
+              hoKichBan: phien.hoKichBan,
+              diemRuiRo: phien.diemRuiRo,
+              urgency: phien.urgency,
+              confidence: phien.confidence,
+              thucThe: phien.thucThe,
+              callerClaim: phien.callerClaim,
+              purpose: phien.purpose,
+              summary: phien.summary,
+              giaiThichChoBac: phien.giaiThichChoBac,
+              recommendedAction: phien.recommendedAction,
+              coPilot: phien.coPilot,
+            },
+            lang: ngonNgu,
+          })
+        : danhGiaLuotCuocGoi({
+            toanBoLoiNguoiGoi: '',
+            daHoiLamRo: phien.daHoiLamRo,
+            soLuotHoiLaiKhongRo: phien.soLuotHoiLaiKhongRo,
+            khongNgheRo: true,
+          });
       if (kqKhongRo.tangLuotKhongRo) phien.soLuotHoiLaiKhongRo += 1;
       phien.trangThaiPhanLoai = kqKhongRo.trangThaiPhanLoai;
       phien.nhanRuiRo = kqKhongRo.nhanRuiRo;
@@ -365,8 +442,16 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
       phien.purpose = kqKhongRo.purpose;
       phien.summary = kqKhongRo.summary;
       phien.recommendedAction = kqKhongRo.recommendedAction;
+      if (laLoaNgoai) {
+        phien.coPilot = kqKhongRo.coPilot;
+        phien.tomTatChoGiaDinh = kqKhongRo.coPilot.tomTatChoGiaDinh;
+      } else {
+        phien.tomTatChoGiaDinh = taoTomTatGiaDinh(phien, { lang: ngonNgu });
+      }
       if (kqKhongRo.ketThuc) {
         phien.trangThaiPhien = 'ket_thuc';
+        luuHoanTat(phien);
+      } else if (laLoaNgoai && (phien.nhanRuiRo === 'CAO' || phien.nhanRuiRo === 'NGHI_NGO' || phien.trangThaiPhanLoai === 'khan_cap')) {
         luuHoanTat(phien);
       }
       const latencyMs = Math.max(1, Date.now() - t0);
@@ -376,6 +461,7 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
       return {
         loiDap: kqKhongRo.loiDap,
         ketThuc: phien.trangThaiPhien === 'ket_thuc',
+        ...(laLoaNgoai ? { coPilot: kqKhongRo.coPilot } : {}),
         latencyMs,
         phien: dinhDangPhien(phien),
       };
@@ -394,14 +480,42 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
       aiLoi = true;
     }
 
-    const kq = danhGiaLuotCuocGoi({
-      toanBoLoiNguoiGoi,
-      daHoiLamRo: phien.daHoiLamRo,
-      soLuotHoiLaiKhongRo: phien.soLuotHoiLaiKhongRo,
-      khongNgheRo: false,
-      aiLoi,
-      aiTomTat,
-    });
+    const kq = laLoaNgoai
+      ? danhGiaLuotCoPilot({
+          toanBoLoiNguoiGoi,
+          daHoiLamRo: phien.daHoiLamRo,
+          soLuotHoiLaiKhongRo: phien.soLuotHoiLaiKhongRo,
+          khongNgheRo: false,
+          aiLoi,
+          aiTomTat,
+          soNguoiGoi: phien.soNguoiGoi,
+          ketThucCuocGoi: tuyChon?.ketThucCuocGoi === true,
+          trangThaiTruoc: {
+            nhanRuiRo: phien.nhanRuiRo,
+            trangThaiPhanLoai: phien.trangThaiPhanLoai,
+            signals: phien.signals,
+            hoKichBan: phien.hoKichBan,
+            diemRuiRo: phien.diemRuiRo,
+            urgency: phien.urgency,
+            confidence: phien.confidence,
+            thucThe: phien.thucThe,
+            callerClaim: phien.callerClaim,
+            purpose: phien.purpose,
+            summary: phien.summary,
+            giaiThichChoBac: phien.giaiThichChoBac,
+            recommendedAction: phien.recommendedAction,
+            coPilot: phien.coPilot,
+          },
+          lang: ngonNgu,
+        })
+      : danhGiaLuotCuocGoi({
+          toanBoLoiNguoiGoi,
+          daHoiLamRo: phien.daHoiLamRo,
+          soLuotHoiLaiKhongRo: phien.soLuotHoiLaiKhongRo,
+          khongNgheRo: false,
+          aiLoi,
+          aiTomTat,
+        });
 
     if (kq.tangHoiLamRo) phien.daHoiLamRo = true;
     phien.trangThaiPhanLoai = kq.trangThaiPhanLoai;
@@ -418,8 +532,17 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
     phien.summary = kq.summary;
     phien.recommendedAction = kq.recommendedAction;
 
+    if (laLoaNgoai) {
+      phien.coPilot = kq.coPilot;
+      phien.tomTatChoGiaDinh = kq.coPilot.tomTatChoGiaDinh;
+    } else {
+      phien.tomTatChoGiaDinh = taoTomTatGiaDinh(phien, { lang: ngonNgu });
+    }
+
     if (kq.ketThuc) {
       phien.trangThaiPhien = 'ket_thuc';
+      luuHoanTat(phien);
+    } else if (laLoaNgoai && (phien.nhanRuiRo === 'CAO' || phien.nhanRuiRo === 'NGHI_NGO' || phien.trangThaiPhanLoai === 'khan_cap')) {
       luuHoanTat(phien);
     }
 
@@ -433,9 +556,34 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
     return {
       loiDap,
       ketThuc: phien.trangThaiPhien === 'ket_thuc',
+      ...(laLoaNgoai ? { coPilot: kq.coPilot } : {}),
       latencyMs,
       phien: dinhDangPhien(phien),
     };
+  }
+
+  function ketThucCuocGoi(id, tuyChon = {}) {
+    const phien = phienDangChay.get(id);
+    if (!phien) return null;
+    phien.trangThaiPhien = 'ket_thuc';
+    const ngonNgu = tuyChon?.lang === 'en' ? 'en' : 'vi';
+    phien.tomTatChoGiaDinh = taoTomTatGiaDinh(phien, { lang: ngonNgu });
+    luuHoanTat(phien);
+    return {
+      phien: dinhDangPhien(phien),
+      tomTatChoGiaDinh: phien.tomTatChoGiaDinh,
+    };
+  }
+
+  function layTomTatGiaDinh(id, tuyChon = {}) {
+    const ngonNgu = tuyChon?.lang === 'en' ? 'en' : 'vi';
+    const phien = phienDangChay.get(id);
+    if (phien) {
+      return taoTomTatGiaDinh(phien, { lang: ngonNgu });
+    }
+    const muc = danhSachCuocGoi.find((x) => x.id === id);
+    if (!muc) return null;
+    return muc.tomTatChoGiaDinh || taoTomTatGiaDinh(muc, { lang: ngonNgu });
   }
 
   function layDanhSachCuocGoi() {
@@ -510,6 +658,8 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
     capNhatCauHinh,
     batDauCuocGoi,
     xuLyLuotNguoiGoi,
+    ketThucCuocGoi,
+    layTomTatGiaDinh,
     layDanhSachCuocGoi,
     nhanKiemTra,
     danhDauCuocGoi,
@@ -548,7 +698,9 @@ module.exports = {
   taoQuanLyStoreThuKy,
   taoTokenPhienKhach,
   xacMinhTokenPhienKhach,
+  CHE_DO_LOA_NGOAI,
   LOI_CHAO_MO_DAU,
+  LOI_CHAO_LOA_NGOAI,
   LOI_NHAN_DU_PHONG,
   TRANG_THAI_CUOC_GOI,
 };

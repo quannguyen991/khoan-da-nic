@@ -1,0 +1,1856 @@
+{
+  "phienBan": "2026.12.18+5",
+  "generatedAt": "2026-12-18T15:40:06.842Z",
+  "policyNote": "Computed strictly from public open threat-intel feeds without connecting to target phishing domains (§6.8, §6.9). Zero PII stored.",
+  "corpusStats": {
+    "totalRawCandidatesScanned": 2158957,
+    "totalStandaloneScanned": 1810887,
+    "totalSharedSubdomainsScanned": 348070,
+    "uniqueSampledStandalone": 9702,
+    "uniqueSampledSharedSubdomains": 1500,
+    "liveFeedCount": 15,
+    "feedBreakdown": [
+      {
+        "name": "OpenPhish",
+        "url": "https://openphish.com/feed.txt",
+        "status": 200,
+        "parsedCandidates": 299,
+        "newPriority": 9,
+        "newStandalone": 65,
+        "newSharedSubdomains": 206
+      },
+      {
+        "name": "PhishStats",
+        "url": "https://api.phishstats.info/api/phishing?_sort=-id&_size=100",
+        "status": 200,
+        "parsedCandidates": 100,
+        "newPriority": 4,
+        "newStandalone": 63,
+        "newSharedSubdomains": 21
+      },
+      {
+        "name": "Phishing.Database (New Today)",
+        "url": "https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-domains-NEW-today.txt",
+        "status": 200,
+        "parsedCandidates": 3,
+        "newPriority": 0,
+        "newStandalone": 2,
+        "newSharedSubdomains": 1
+      },
+      {
+        "name": "URLhaus (Abuse.ch)",
+        "url": "https://urlhaus.abuse.ch/downloads/hostfile/",
+        "status": 410,
+        "error": "http_410"
+      },
+      {
+        "name": "CERT.PL",
+        "url": "https://hole.cert.pl/domains/v2/domains.txt",
+        "status": 200,
+        "parsedCandidates": 132172,
+        "newPriority": 549,
+        "newStandalone": 500,
+        "newSharedSubdomains": 173
+      },
+      {
+        "name": "BlocklistProject (Phishing)",
+        "url": "https://blocklistproject.github.io/Lists/phishing.txt",
+        "status": 200,
+        "parsedCandidates": 188823,
+        "newPriority": 500,
+        "newStandalone": 450,
+        "newSharedSubdomains": 173
+      },
+      {
+        "name": "BlocklistProject (Scam)",
+        "url": "https://blocklistproject.github.io/Lists/scam.txt",
+        "status": 200,
+        "parsedCandidates": 8526,
+        "newPriority": 46,
+        "newStandalone": 400,
+        "newSharedSubdomains": 8
+      },
+      {
+        "name": "BlocklistProject (Fraud)",
+        "url": "https://blocklistproject.github.io/Lists/fraud.txt",
+        "status": 200,
+        "parsedCandidates": 284964,
+        "newPriority": 468,
+        "newStandalone": 450,
+        "newSharedSubdomains": 137
+      },
+      {
+        "name": "Phishing.Database (Active)",
+        "url": "https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-ACTIVE.txt",
+        "status": 200,
+        "parsedCandidates": 385960,
+        "newPriority": 550,
+        "newStandalone": 500,
+        "newSharedSubdomains": 173
+      },
+      {
+        "name": "PhishingArmy",
+        "url": "https://phishing.army/download/phishing_army_blocklist.txt",
+        "status": 200,
+        "parsedCandidates": 151047,
+        "newPriority": 239,
+        "newStandalone": 445,
+        "newSharedSubdomains": 136
+      },
+      {
+        "name": "HaGeZi TIF Mini",
+        "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/domains/tif.mini.txt",
+        "status": 404,
+        "error": "http_404"
+      },
+      {
+        "name": "HaGeZi Fake-Shop",
+        "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/domains/fake.txt",
+        "status": 404,
+        "error": "http_404"
+      },
+      {
+        "name": "DigitalSide Threat-Intel",
+        "url": "https://raw.githubusercontent.com/davidonzo/Threat-Intel/master/lists/latestdomains.txt",
+        "status": 200,
+        "parsedCandidates": 132,
+        "newPriority": 1,
+        "newStandalone": 26,
+        "newSharedSubdomains": 1
+      },
+      {
+        "name": "MetaMask Eth-Phishing-Detect",
+        "url": "https://raw.githubusercontent.com/MetaMask/eth-phishing-detect/main/src/config.json",
+        "status": 200,
+        "parsedCandidates": 121488,
+        "newPriority": 549,
+        "newStandalone": 500,
+        "newSharedSubdomains": 161
+      },
+      {
+        "name": "ScamSniffer",
+        "url": "https://raw.githubusercontent.com/scamsniffer/scam-database/main/blacklist/domains.json",
+        "status": 200,
+        "parsedCandidates": 366917,
+        "newPriority": 598,
+        "newStandalone": 500,
+        "newSharedSubdomains": 230
+      },
+      {
+        "name": "Polkadot Phishing",
+        "url": "https://raw.githubusercontent.com/polkadot-js/phishing/master/all.json",
+        "status": 200,
+        "parsedCandidates": 54852,
+        "newPriority": 394,
+        "newStandalone": 398,
+        "newSharedSubdomains": 133
+      },
+      {
+        "name": "Scam-Blocklist (Jarelllama)",
+        "url": "https://raw.githubusercontent.com/jarelllama/Scam-Blocklist/main/lists/wildcard_domains/scams.txt",
+        "status": 200,
+        "parsedCandidates": 457488,
+        "newPriority": 549,
+        "newStandalone": 500,
+        "newSharedSubdomains": 170
+      },
+      {
+        "name": "ShadowWhisperer (Scam)",
+        "url": "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Scam",
+        "status": 200,
+        "parsedCandidates": 6186,
+        "newPriority": 0,
+        "newStandalone": 382,
+        "newSharedSubdomains": 0
+      }
+    ]
+  },
+  "categoryDistribution": {
+    "corpusScanned": {
+      "general_phish": 1518699,
+      "crypto_drainer": 565320,
+      "tech_social": 57342,
+      "bank_finance": 10566,
+      "postal_toll": 6771,
+      "vn_lookalike": 259
+    },
+    "sampledDataset": {
+      "general_phish": 4362,
+      "crypto_drainer": 3850,
+      "tech_social": 1819,
+      "postal_toll": 501,
+      "bank_finance": 412,
+      "vn_lookalike": 258
+    }
+  },
+  "topAbusedTlds": [
+    {
+      "tld": "com",
+      "count": 745702,
+      "sharePct": 34.54,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "dev",
+      "count": 93318,
+      "sharePct": 4.32,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "shop",
+      "count": 90624,
+      "sharePct": 4.2,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "app",
+      "count": 84473,
+      "sharePct": 3.91,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "xyz",
+      "count": 72459,
+      "sharePct": 3.36,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "io",
+      "count": 71273,
+      "sharePct": 3.3,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "net",
+      "count": 69836,
+      "sharePct": 3.23,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "org",
+      "count": 66864,
+      "sharePct": 3.1,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "top",
+      "count": 63212,
+      "sharePct": 2.93,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "stream",
+      "count": 53032,
+      "sharePct": 2.46,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "site",
+      "count": 33209,
+      "sharePct": 1.54,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "sbs",
+      "count": 31962,
+      "sharePct": 1.48,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "live",
+      "count": 31742,
+      "sharePct": 1.47,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "info",
+      "count": 29176,
+      "sharePct": 1.35,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "online",
+      "count": 23380,
+      "sharePct": 1.08,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "ru",
+      "count": 21651,
+      "sharePct": 1,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "cc",
+      "count": 21650,
+      "sharePct": 1,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "cyou",
+      "count": 20486,
+      "sharePct": 0.95,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "click",
+      "count": 17426,
+      "sharePct": 0.81,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "pro",
+      "count": 16822,
+      "sharePct": 0.78,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "cfd",
+      "count": 15959,
+      "sharePct": 0.74,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "vip",
+      "count": 14944,
+      "sharePct": 0.69,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "co",
+      "count": 13601,
+      "sharePct": 0.63,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "store",
+      "count": 13512,
+      "sharePct": 0.63,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "br",
+      "count": 11821,
+      "sharePct": 0.55,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "pl",
+      "count": 11490,
+      "sharePct": 0.53,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "me",
+      "count": 10761,
+      "sharePct": 0.5,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "icu",
+      "count": 10733,
+      "sharePct": 0.5,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "tk",
+      "count": 10542,
+      "sharePct": 0.49,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "cn",
+      "count": 10425,
+      "sharePct": 0.48,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "uk",
+      "count": 10336,
+      "sharePct": 0.48,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "in",
+      "count": 10297,
+      "sharePct": 0.48,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "link",
+      "count": 9770,
+      "sharePct": 0.45,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "de",
+      "count": 9614,
+      "sharePct": 0.45,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "digital",
+      "count": 9205,
+      "sharePct": 0.43,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "us",
+      "count": 8790,
+      "sharePct": 0.41,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "lol",
+      "count": 8535,
+      "sharePct": 0.4,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "club",
+      "count": 8453,
+      "sharePct": 0.39,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "id",
+      "count": 7782,
+      "sharePct": 0.36,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "au",
+      "count": 7065,
+      "sharePct": 0.33,
+      "inCurrentRiskyTlds": false
+    }
+  ],
+  "topAbusedStandaloneTlds": [
+    {
+      "tld": "com",
+      "count": 650225,
+      "sharePct": 35.91,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "shop",
+      "count": 90624,
+      "sharePct": 5,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "xyz",
+      "count": 72459,
+      "sharePct": 4,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "net",
+      "count": 64861,
+      "sharePct": 3.58,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "top",
+      "count": 63212,
+      "sharePct": 3.49,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "stream",
+      "count": 53032,
+      "sharePct": 2.93,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "org",
+      "count": 45140,
+      "sharePct": 2.49,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "site",
+      "count": 33202,
+      "sharePct": 1.83,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "sbs",
+      "count": 31962,
+      "sharePct": 1.76,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "live",
+      "count": 31742,
+      "sharePct": 1.75,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "info",
+      "count": 29176,
+      "sharePct": 1.61,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "online",
+      "count": 23380,
+      "sharePct": 1.29,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "app",
+      "count": 22969,
+      "sharePct": 1.27,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "ru",
+      "count": 21651,
+      "sharePct": 1.2,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "cc",
+      "count": 21650,
+      "sharePct": 1.2,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "cyou",
+      "count": 20486,
+      "sharePct": 1.13,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "click",
+      "count": 17426,
+      "sharePct": 0.96,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "pro",
+      "count": 16822,
+      "sharePct": 0.93,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "cfd",
+      "count": 15959,
+      "sharePct": 0.88,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "vip",
+      "count": 14944,
+      "sharePct": 0.83,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "io",
+      "count": 13522,
+      "sharePct": 0.75,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "store",
+      "count": 13512,
+      "sharePct": 0.75,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "br",
+      "count": 11821,
+      "sharePct": 0.65,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "pl",
+      "count": 11490,
+      "sharePct": 0.63,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "co",
+      "count": 11012,
+      "sharePct": 0.61,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "icu",
+      "count": 10733,
+      "sharePct": 0.59,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "tk",
+      "count": 10542,
+      "sharePct": 0.58,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "cn",
+      "count": 10425,
+      "sharePct": 0.58,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "uk",
+      "count": 10336,
+      "sharePct": 0.57,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "in",
+      "count": 10297,
+      "sharePct": 0.57,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "de",
+      "count": 9614,
+      "sharePct": 0.53,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "digital",
+      "count": 9205,
+      "sharePct": 0.51,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "us",
+      "count": 8790,
+      "sharePct": 0.49,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "lol",
+      "count": 8535,
+      "sharePct": 0.47,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "club",
+      "count": 8453,
+      "sharePct": 0.47,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "id",
+      "count": 7782,
+      "sharePct": 0.43,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "au",
+      "count": 7065,
+      "sharePct": 0.39,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "network",
+      "count": 6383,
+      "sharePct": 0.35,
+      "inCurrentRiskyTlds": false
+    },
+    {
+      "tld": "lat",
+      "count": 6235,
+      "sharePct": 0.34,
+      "inCurrentRiskyTlds": true
+    },
+    {
+      "tld": "win",
+      "count": 5677,
+      "sharePct": 0.31,
+      "inCurrentRiskyTlds": true
+    }
+  ],
+  "topSharedHostingRoots": [
+    {
+      "root": "pages.dev",
+      "count": 75183,
+      "sharePct": 21.6
+    },
+    {
+      "root": "webflow.io",
+      "count": 34457,
+      "sharePct": 9.9
+    },
+    {
+      "root": "vercel.app",
+      "count": 28959,
+      "sharePct": 8.32
+    },
+    {
+      "root": "duckdns.org",
+      "count": 21331,
+      "sharePct": 6.13
+    },
+    {
+      "root": "netlify.app",
+      "count": 17469,
+      "sharePct": 5.02
+    },
+    {
+      "root": "weeblysite.com",
+      "count": 17408,
+      "sharePct": 5
+    },
+    {
+      "root": "weebly.com",
+      "count": 16487,
+      "sharePct": 4.74
+    },
+    {
+      "root": "000webhostapp.com",
+      "count": 15916,
+      "sharePct": 4.57
+    },
+    {
+      "root": "web.app",
+      "count": 13936,
+      "sharePct": 4
+    },
+    {
+      "root": "appspot.com",
+      "count": 13079,
+      "sharePct": 3.76
+    },
+    {
+      "root": "github.io",
+      "count": 11620,
+      "sharePct": 3.34
+    },
+    {
+      "root": "gitbook.io",
+      "count": 9768,
+      "sharePct": 2.81
+    },
+    {
+      "root": "blogspot.com",
+      "count": 7433,
+      "sharePct": 2.14
+    },
+    {
+      "root": "workers.dev",
+      "count": 7356,
+      "sharePct": 2.11
+    },
+    {
+      "root": "firebaseapp.com",
+      "count": 7303,
+      "sharePct": 2.1
+    },
+    {
+      "root": "r2.dev",
+      "count": 7074,
+      "sharePct": 2.03
+    },
+    {
+      "root": "godaddysites.com",
+      "count": 6164,
+      "sharePct": 1.77
+    },
+    {
+      "root": "glitch.me",
+      "count": 5371,
+      "sharePct": 1.54
+    },
+    {
+      "root": "dweb.link",
+      "count": 4658,
+      "sharePct": 1.34
+    },
+    {
+      "root": "wixsite.com",
+      "count": 2422,
+      "sharePct": 0.7
+    },
+    {
+      "root": "repl.co",
+      "count": 1961,
+      "sharePct": 0.56
+    },
+    {
+      "root": "pantheonsite.io",
+      "count": 1525,
+      "sharePct": 0.44
+    },
+    {
+      "root": "amazonaws.com",
+      "count": 1474,
+      "sharePct": 0.42
+    },
+    {
+      "root": "windows.net",
+      "count": 1474,
+      "sharePct": 0.42
+    },
+    {
+      "root": "wordpress.com",
+      "count": 1257,
+      "sharePct": 0.36
+    },
+    {
+      "root": "cf-ipfs.com",
+      "count": 1229,
+      "sharePct": 0.35
+    },
+    {
+      "root": "azurewebsites.net",
+      "count": 1189,
+      "sharePct": 0.34
+    },
+    {
+      "root": "ddns.net",
+      "count": 1086,
+      "sharePct": 0.31
+    },
+    {
+      "root": "googleapis.com",
+      "count": 895,
+      "sharePct": 0.26
+    },
+    {
+      "root": "surge.sh",
+      "count": 842,
+      "sharePct": 0.24
+    }
+  ],
+  "topImpersonatedBrands": [
+    {
+      "brand": "ledger_trezor",
+      "group": "crypto_drainer",
+      "corpusCount": 13561,
+      "sampledCount": 348
+    },
+    {
+      "brand": "telegram_whatsapp",
+      "group": "tech_social",
+      "corpusCount": 11755,
+      "sampledCount": 176
+    },
+    {
+      "brand": "facebook_instagram",
+      "group": "tech_social",
+      "corpusCount": 11033,
+      "sampledCount": 380
+    },
+    {
+      "brand": "coinbase",
+      "group": "crypto_drainer",
+      "corpusCount": 9279,
+      "sampledCount": 242
+    },
+    {
+      "brand": "microsoft_office",
+      "group": "tech_social",
+      "corpusCount": 8189,
+      "sampledCount": 296
+    },
+    {
+      "brand": "l2_airdrop_protocols",
+      "group": "crypto_drainer",
+      "corpusCount": 7444,
+      "sampledCount": 355
+    },
+    {
+      "brand": "uniswap_pancakeswap",
+      "group": "crypto_drainer",
+      "corpusCount": 7349,
+      "sampledCount": 225
+    },
+    {
+      "brand": "amazon",
+      "group": "tech_social",
+      "corpusCount": 6615,
+      "sampledCount": 327
+    },
+    {
+      "brand": "metamask",
+      "group": "crypto_drainer",
+      "corpusCount": 6603,
+      "sampledCount": 123
+    },
+    {
+      "brand": "steam_roblox_discord",
+      "group": "tech_social",
+      "corpusCount": 4983,
+      "sampledCount": 205
+    },
+    {
+      "brand": "paypal",
+      "group": "bank_finance",
+      "corpusCount": 4392,
+      "sampledCount": 86
+    },
+    {
+      "brand": "netflix",
+      "group": "tech_social",
+      "corpusCount": 4281,
+      "sampledCount": 69
+    },
+    {
+      "brand": "kraken_kucoin_bybit_okx",
+      "group": "crypto_drainer",
+      "corpusCount": 4143,
+      "sampledCount": 172
+    },
+    {
+      "brand": "apple_icloud",
+      "group": "tech_social",
+      "corpusCount": 4021,
+      "sampledCount": 246
+    },
+    {
+      "brand": "trustwallet_phantom",
+      "group": "crypto_drainer",
+      "corpusCount": 3244,
+      "sampledCount": 146
+    },
+    {
+      "brand": "binance",
+      "group": "crypto_drainer",
+      "corpusCount": 3030,
+      "sampledCount": 175
+    },
+    {
+      "brand": "usps",
+      "group": "postal_toll",
+      "corpusCount": 2630,
+      "sampledCount": 11
+    },
+    {
+      "brand": "inpost_laposte_postnl",
+      "group": "postal_toll",
+      "corpusCount": 1437,
+      "sampledCount": 222
+    },
+    {
+      "brand": "walletconnect_dapp",
+      "group": "crypto_drainer",
+      "corpusCount": 1420,
+      "sampledCount": 69
+    },
+    {
+      "brand": "bankofamerica",
+      "group": "bank_finance",
+      "corpusCount": 1346,
+      "sampledCount": 65
+    },
+    {
+      "brand": "santander",
+      "group": "bank_finance",
+      "corpusCount": 1165,
+      "sampledCount": 52
+    },
+    {
+      "brand": "wellsfargo",
+      "group": "bank_finance",
+      "corpusCount": 651,
+      "sampledCount": 20
+    },
+    {
+      "brand": "dhl",
+      "group": "postal_toll",
+      "corpusCount": 490,
+      "sampledCount": 68
+    },
+    {
+      "brand": "barclays",
+      "group": "bank_finance",
+      "corpusCount": 476,
+      "sampledCount": 37
+    },
+    {
+      "brand": "fedex",
+      "group": "postal_toll",
+      "corpusCount": 363,
+      "sampledCount": 27
+    },
+    {
+      "brand": "royalmail_evri",
+      "group": "postal_toll",
+      "corpusCount": 326,
+      "sampledCount": 5
+    },
+    {
+      "brand": "revolut",
+      "group": "bank_finance",
+      "corpusCount": 305,
+      "sampledCount": 29
+    },
+    {
+      "brand": "chase",
+      "group": "bank_finance",
+      "corpusCount": 280,
+      "sampledCount": 15
+    },
+    {
+      "brand": "hsbc",
+      "group": "bank_finance",
+      "corpusCount": 228,
+      "sampledCount": 21
+    },
+    {
+      "brand": "ezpass_toll",
+      "group": "postal_toll",
+      "corpusCount": 173,
+      "sampledCount": 5
+    },
+    {
+      "brand": "shopee_lazada_vn",
+      "group": "vn",
+      "corpusCount": 130,
+      "sampledCount": 127
+    },
+    {
+      "brand": "creditagricole_sg_bnp",
+      "group": "bank_finance",
+      "corpusCount": 126,
+      "sampledCount": 11
+    },
+    {
+      "brand": "ups",
+      "group": "postal_toll",
+      "corpusCount": 87,
+      "sampledCount": 4
+    },
+    {
+      "brand": "techcombank",
+      "group": "vn",
+      "corpusCount": 14,
+      "sampledCount": 14
+    },
+    {
+      "brand": "viettel_vnpost",
+      "group": "vn",
+      "corpusCount": 14,
+      "sampledCount": 6
+    },
+    {
+      "brand": "momo_zalopay_vnpay",
+      "group": "vn",
+      "corpusCount": 13,
+      "sampledCount": 13
+    },
+    {
+      "brand": "vietcombank",
+      "group": "vn",
+      "corpusCount": 10,
+      "sampledCount": 9
+    },
+    {
+      "brand": "acb",
+      "group": "vn",
+      "corpusCount": 3,
+      "sampledCount": 3
+    },
+    {
+      "brand": "bidv",
+      "group": "vn",
+      "corpusCount": 3,
+      "sampledCount": 3
+    },
+    {
+      "brand": "vneid_dichvucong",
+      "group": "vn",
+      "corpusCount": 3,
+      "sampledCount": 3
+    },
+    {
+      "brand": "vpbank",
+      "group": "vn",
+      "corpusCount": 3,
+      "sampledCount": 3
+    },
+    {
+      "brand": "mbbank",
+      "group": "vn",
+      "corpusCount": 1,
+      "sampledCount": 1
+    },
+    {
+      "brand": "tpbank",
+      "group": "vn",
+      "corpusCount": 1,
+      "sampledCount": 1
+    }
+  ],
+  "vnImpersonatedBrands": [
+    {
+      "brand": "shopee_lazada_vn",
+      "group": "vn",
+      "corpusCount": 130,
+      "sampledCount": 127
+    },
+    {
+      "brand": "techcombank",
+      "group": "vn",
+      "corpusCount": 14,
+      "sampledCount": 14
+    },
+    {
+      "brand": "viettel_vnpost",
+      "group": "vn",
+      "corpusCount": 14,
+      "sampledCount": 6
+    },
+    {
+      "brand": "momo_zalopay_vnpay",
+      "group": "vn",
+      "corpusCount": 13,
+      "sampledCount": 13
+    },
+    {
+      "brand": "vietcombank",
+      "group": "vn",
+      "corpusCount": 10,
+      "sampledCount": 9
+    },
+    {
+      "brand": "acb",
+      "group": "vn",
+      "corpusCount": 3,
+      "sampledCount": 3
+    },
+    {
+      "brand": "bidv",
+      "group": "vn",
+      "corpusCount": 3,
+      "sampledCount": 3
+    },
+    {
+      "brand": "vneid_dichvucong",
+      "group": "vn",
+      "corpusCount": 3,
+      "sampledCount": 3
+    },
+    {
+      "brand": "vpbank",
+      "group": "vn",
+      "corpusCount": 3,
+      "sampledCount": 3
+    },
+    {
+      "brand": "mbbank",
+      "group": "vn",
+      "corpusCount": 1,
+      "sampledCount": 1
+    },
+    {
+      "brand": "tpbank",
+      "group": "vn",
+      "corpusCount": 1,
+      "sampledCount": 1
+    }
+  ],
+  "recurringPhishingTokens": [
+    {
+      "token": "app",
+      "count": 21027,
+      "sharePct": 0.97
+    },
+    {
+      "token": "claim",
+      "count": 16557,
+      "sharePct": 0.77
+    },
+    {
+      "token": "support",
+      "count": 13563,
+      "sharePct": 0.63
+    },
+    {
+      "token": "login",
+      "count": 10520,
+      "sharePct": 0.49
+    },
+    {
+      "token": "auth",
+      "count": 9313,
+      "sharePct": 0.43
+    },
+    {
+      "token": "mail",
+      "count": 8697,
+      "sharePct": 0.4
+    },
+    {
+      "token": "airdrop",
+      "count": 8616,
+      "sharePct": 0.4
+    },
+    {
+      "token": "help",
+      "count": 7948,
+      "sharePct": 0.37
+    },
+    {
+      "token": "account",
+      "count": 6744,
+      "sharePct": 0.31
+    },
+    {
+      "token": "secure",
+      "count": 6704,
+      "sharePct": 0.31
+    },
+    {
+      "token": "crypto",
+      "count": 5554,
+      "sharePct": 0.26
+    },
+    {
+      "token": "id",
+      "count": 4926,
+      "sharePct": 0.23
+    },
+    {
+      "token": "wallet",
+      "count": 4648,
+      "sharePct": 0.22
+    },
+    {
+      "token": "online",
+      "count": 4419,
+      "sharePct": 0.2
+    },
+    {
+      "token": "portal",
+      "count": 4107,
+      "sharePct": 0.19
+    },
+    {
+      "token": "web3",
+      "count": 3669,
+      "sharePct": 0.17
+    },
+    {
+      "token": "connect",
+      "count": 3330,
+      "sharePct": 0.15
+    },
+    {
+      "token": "update",
+      "count": 3070,
+      "sharePct": 0.14
+    },
+    {
+      "token": "service",
+      "count": 3051,
+      "sharePct": 0.14
+    },
+    {
+      "token": "verify",
+      "count": 3013,
+      "sharePct": 0.14
+    },
+    {
+      "token": "security",
+      "count": 2987,
+      "sharePct": 0.14
+    },
+    {
+      "token": "mint",
+      "count": 2890,
+      "sharePct": 0.13
+    },
+    {
+      "token": "nft",
+      "count": 2600,
+      "sharePct": 0.12
+    },
+    {
+      "token": "reward",
+      "count": 2391,
+      "sharePct": 0.11
+    },
+    {
+      "token": "bridge",
+      "count": 2267,
+      "sharePct": 0.11
+    },
+    {
+      "token": "dapp",
+      "count": 2171,
+      "sharePct": 0.1
+    },
+    {
+      "token": "stake",
+      "count": 1986,
+      "sharePct": 0.09
+    },
+    {
+      "token": "token",
+      "count": 1901,
+      "sharePct": 0.09
+    },
+    {
+      "token": "cloud",
+      "count": 1749,
+      "sharePct": 0.08
+    },
+    {
+      "token": "swap",
+      "count": 1659,
+      "sharePct": 0.08
+    },
+    {
+      "token": "verification",
+      "count": 1655,
+      "sharePct": 0.08
+    },
+    {
+      "token": "defi",
+      "count": 1408,
+      "sharePct": 0.07
+    },
+    {
+      "token": "staking",
+      "count": 1391,
+      "sharePct": 0.06
+    },
+    {
+      "token": "tracking",
+      "count": 1376,
+      "sharePct": 0.06
+    },
+    {
+      "token": "presale",
+      "count": 1271,
+      "sharePct": 0.06
+    },
+    {
+      "token": "pay",
+      "count": 1174,
+      "sharePct": 0.05
+    },
+    {
+      "token": "webmail",
+      "count": 1037,
+      "sharePct": 0.05
+    },
+    {
+      "token": "post",
+      "count": 869,
+      "sharePct": 0.04
+    },
+    {
+      "token": "refund",
+      "count": 845,
+      "sharePct": 0.04
+    },
+    {
+      "token": "bank",
+      "count": 802,
+      "sharePct": 0.04
+    },
+    {
+      "token": "delivery",
+      "count": 751,
+      "sharePct": 0.03
+    },
+    {
+      "token": "bonus",
+      "count": 745,
+      "sharePct": 0.03
+    },
+    {
+      "token": "sync",
+      "count": 732,
+      "sharePct": 0.03
+    },
+    {
+      "token": "node",
+      "count": 700,
+      "sharePct": 0.03
+    },
+    {
+      "token": "payment",
+      "count": 663,
+      "sharePct": 0.03
+    },
+    {
+      "token": "card",
+      "count": 603,
+      "sharePct": 0.03
+    },
+    {
+      "token": "client",
+      "count": 590,
+      "sharePct": 0.03
+    },
+    {
+      "token": "confirm",
+      "count": 584,
+      "sharePct": 0.03
+    },
+    {
+      "token": "revoke",
+      "count": 506,
+      "sharePct": 0.02
+    },
+    {
+      "token": "billing",
+      "count": 502,
+      "sharePct": 0.02
+    }
+  ],
+  "cryptoDrainerPatterns": {
+    "totalScanned": 565353,
+    "sampledStandalone": 3339,
+    "sampledSharedSubdomains": 511,
+    "topTlds": [
+      {
+        "tld": "com",
+        "count": 157565,
+        "sharePct": 27.87
+      },
+      {
+        "tld": "dev",
+        "count": 58519,
+        "sharePct": 10.35
+      },
+      {
+        "tld": "xyz",
+        "count": 49125,
+        "sharePct": 8.69
+      },
+      {
+        "tld": "app",
+        "count": 45236,
+        "sharePct": 8
+      },
+      {
+        "tld": "io",
+        "count": 24675,
+        "sharePct": 4.36
+      },
+      {
+        "tld": "net",
+        "count": 22346,
+        "sharePct": 3.95
+      },
+      {
+        "tld": "org",
+        "count": 19966,
+        "sharePct": 3.53
+      },
+      {
+        "tld": "top",
+        "count": 13305,
+        "sharePct": 2.35
+      },
+      {
+        "tld": "live",
+        "count": 10783,
+        "sharePct": 1.91
+      },
+      {
+        "tld": "online",
+        "count": 10410,
+        "sharePct": 1.84
+      },
+      {
+        "tld": "site",
+        "count": 9346,
+        "sharePct": 1.65
+      },
+      {
+        "tld": "pro",
+        "count": 7695,
+        "sharePct": 1.36
+      },
+      {
+        "tld": "cc",
+        "count": 6526,
+        "sharePct": 1.15
+      },
+      {
+        "tld": "info",
+        "count": 6495,
+        "sharePct": 1.15
+      },
+      {
+        "tld": "network",
+        "count": 6105,
+        "sharePct": 1.08
+      },
+      {
+        "tld": "co",
+        "count": 4845,
+        "sharePct": 0.86
+      },
+      {
+        "tld": "icu",
+        "count": 4702,
+        "sharePct": 0.83
+      },
+      {
+        "tld": "fun",
+        "count": 4682,
+        "sharePct": 0.83
+      },
+      {
+        "tld": "finance",
+        "count": 3745,
+        "sharePct": 0.66
+      },
+      {
+        "tld": "tech",
+        "count": 3692,
+        "sharePct": 0.65
+      }
+    ],
+    "topSharedRoots": [
+      {
+        "root": "pages.dev",
+        "count": 56490
+      },
+      {
+        "root": "vercel.app",
+        "count": 12412
+      },
+      {
+        "root": "netlify.app",
+        "count": 11860
+      },
+      {
+        "root": "webflow.io",
+        "count": 11056
+      },
+      {
+        "root": "web.app",
+        "count": 5476
+      },
+      {
+        "root": "gitbook.io",
+        "count": 2849
+      },
+      {
+        "root": "firebaseapp.com",
+        "count": 1319
+      },
+      {
+        "root": "github.io",
+        "count": 1295
+      },
+      {
+        "root": "godaddysites.com",
+        "count": 1184
+      },
+      {
+        "root": "workers.dev",
+        "count": 922
+      },
+      {
+        "root": "onrender.com",
+        "count": 630
+      },
+      {
+        "root": "blogspot.com",
+        "count": 514
+      },
+      {
+        "root": "arweave.net",
+        "count": 406
+      },
+      {
+        "root": "dweb.link",
+        "count": 403
+      },
+      {
+        "root": "framer.ai",
+        "count": 304
+      }
+    ],
+    "topTokens": [
+      {
+        "token": "claim",
+        "count": 15595
+      },
+      {
+        "token": "app",
+        "count": 13078
+      },
+      {
+        "token": "airdrop",
+        "count": 8616
+      },
+      {
+        "token": "auth",
+        "count": 3838
+      },
+      {
+        "token": "wallet",
+        "count": 3652
+      },
+      {
+        "token": "web3",
+        "count": 3528
+      },
+      {
+        "token": "portal",
+        "count": 2829
+      },
+      {
+        "token": "connect",
+        "count": 2791
+      },
+      {
+        "token": "mint",
+        "count": 2667
+      },
+      {
+        "token": "login",
+        "count": 2532
+      },
+      {
+        "token": "crypto",
+        "count": 2435
+      },
+      {
+        "token": "nft",
+        "count": 2347
+      },
+      {
+        "token": "secure",
+        "count": 2256
+      },
+      {
+        "token": "reward",
+        "count": 2229
+      },
+      {
+        "token": "dapp",
+        "count": 2082
+      },
+      {
+        "token": "stake",
+        "count": 1930
+      },
+      {
+        "token": "help",
+        "count": 1759
+      },
+      {
+        "token": "token",
+        "count": 1755
+      },
+      {
+        "token": "bridge",
+        "count": 1738
+      },
+      {
+        "token": "support",
+        "count": 1510
+      },
+      {
+        "token": "swap",
+        "count": 1491
+      },
+      {
+        "token": "mail",
+        "count": 1466
+      },
+      {
+        "token": "staking",
+        "count": 1363
+      },
+      {
+        "token": "defi",
+        "count": 1337
+      },
+      {
+        "token": "presale",
+        "count": 1245
+      },
+      {
+        "token": "verify",
+        "count": 1016
+      },
+      {
+        "token": "sync",
+        "count": 651
+      },
+      {
+        "token": "cloud",
+        "count": 615
+      },
+      {
+        "token": "refund",
+        "count": 597
+      },
+      {
+        "token": "node",
+        "count": 565
+      }
+    ],
+    "topCompoundBigrams": [
+      {
+        "pattern": "web3-airdrop",
+        "count": 191
+      },
+      {
+        "pattern": "wallet-connect",
+        "count": 142
+      },
+      {
+        "pattern": "claim-airdrop",
+        "count": 131
+      },
+      {
+        "pattern": "connect-dapp",
+        "count": 99
+      },
+      {
+        "pattern": "web3-app",
+        "count": 68
+      },
+      {
+        "pattern": "connect-wallet",
+        "count": 66
+      },
+      {
+        "pattern": "airdrop-claim",
+        "count": 65
+      },
+      {
+        "pattern": "dapp-connect",
+        "count": 54
+      },
+      {
+        "pattern": "app-auth",
+        "count": 46
+      },
+      {
+        "pattern": "auth-app",
+        "count": 38
+      },
+      {
+        "pattern": "secure-app",
+        "count": 38
+      },
+      {
+        "pattern": "app-claim",
+        "count": 37
+      },
+      {
+        "pattern": "wallet-login",
+        "count": 37
+      },
+      {
+        "pattern": "login-secure",
+        "count": 36
+      },
+      {
+        "pattern": "wallet-app",
+        "count": 36
+      },
+      {
+        "pattern": "login-auth",
+        "count": 35
+      },
+      {
+        "pattern": "mail-app",
+        "count": 34
+      },
+      {
+        "pattern": "mint-nft",
+        "count": 34
+      },
+      {
+        "pattern": "mint-online",
+        "count": 34
+      },
+      {
+        "pattern": "web3-wallet",
+        "count": 34
+      },
+      {
+        "pattern": "web3-connect",
+        "count": 33
+      },
+      {
+        "pattern": "app-web3",
+        "count": 32
+      },
+      {
+        "pattern": "connect-claim",
+        "count": 31
+      },
+      {
+        "pattern": "claim-web3",
+        "count": 28
+      },
+      {
+        "pattern": "web3-claim",
+        "count": 28
+      }
+    ]
+  },
+  "recommendationsForRuleSynthesizer": {
+    "surgingCandidateRiskyTlds": [
+      "cn",
+      "digital",
+      "lol",
+      "network"
+    ],
+    "topAbusedPaaSPlatforms": [
+      "pages.dev",
+      "webflow.io",
+      "vercel.app",
+      "duckdns.org",
+      "netlify.app",
+      "weeblysite.com",
+      "weebly.com",
+      "000webhostapp.com",
+      "web.app",
+      "appspot.com",
+      "github.io",
+      "gitbook.io"
+    ],
+    "topCryptoDrainerTokens": [
+      "claim",
+      "app",
+      "airdrop",
+      "auth",
+      "wallet",
+      "web3",
+      "portal",
+      "connect",
+      "mint",
+      "login",
+      "crypto",
+      "nft",
+      "secure",
+      "reward",
+      "dapp"
+    ],
+    "topPhishingActionTokens": [
+      "app",
+      "claim",
+      "support",
+      "login",
+      "auth",
+      "mail",
+      "airdrop",
+      "help",
+      "account",
+      "secure",
+      "crypto",
+      "id",
+      "wallet",
+      "online",
+      "portal",
+      "web3",
+      "connect",
+      "update",
+      "service",
+      "verify"
+    ]
+  }
+}

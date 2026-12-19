@@ -401,6 +401,10 @@ export const CHUA_KIEM: Record<string, Cap> = {
     'Cháu nghe ra chữ, nhưng máy không cho biết nghe có chuẩn không',
     'I got the words, but the device did not report how accurate they are',
   ),
+  khong_doc_duoc_quyen_ung_dung: c(
+    'Chưa đọc được quyền của ứng dụng vừa cài trên máy',
+    'Could not read permissions of the newly installed app',
+  ),
 };
 
 // ═══════════════ AI chạy ở đâu — §11 minh bạch ═══════════════
@@ -857,6 +861,14 @@ export const MA_TAI_KHOAN: Record<string, Cap> = {
   KHONG_CO_CANH_BAO: c(
     'Cháu không tìm thấy cảnh báo này nữa.',
     'This alert could not be found.',
+  ),
+  USER_CONSENT_REQUIRED: c(
+    'Tính năng đóng góp mẫu ẩn danh chỉ hoạt động khi bác tự bật đồng ý.',
+    'Anonymous sample sharing only works after you turn on explicit consent.',
+  ),
+  KHONG_LUU_DUOC_MAU: c(
+    'Chưa nhận được mẫu ẩn danh này. Bác kiểm tra lại nội dung tối thiểu nhé.',
+    'Could not save this anonymized sample. Please check that the text is long enough.',
   ),
   KET_QUA_KHONG_HOP_LE: c(
     'Kết quả gửi lên không đúng dạng nên cháu chưa ghi nhận được.',
@@ -1428,6 +1440,10 @@ export const THEO_DOI_72_GIO: Record<string, Cap> = {
     'Hết 72 giờ theo dõi. Nếu còn ai liên lạc về chuyện tiền, bác vẫn hỏi con cháu trước.',
     'The 72-hour watch is over. If anyone contacts you about the money, still ask your family first.',
   ),
+  XUAT_HO_SO_72H: c(
+    'Xuất hồ sơ 72 giờ (bản in & JSON)',
+    'Export 72-hour packet (print & JSON)',
+  ),
 };
 
 // ═══════════════ Số tổng đài ngân hàng ═══════════════
@@ -1648,6 +1664,98 @@ export const THU_KY_UI: Record<string, Cap> = {
   GD_CHUA_CO_CUOC_GOI: c('Chưa có cuộc gọi số lạ nào được ghi nhận từ máy bố mẹ.', 'No screened unknown calls recorded from your parents’ device yet.'),
   GD_BAO_NHAM_NUT: c('Đánh dấu là báo nhầm', 'Mark as false alarm'),
   GD_DA_GHI_BAO_NHAM: c('Đã ghi nhận là báo nhầm để hiệu chỉnh ngưỡng (§4.6).', 'Recorded as a false alarm for threshold calibration (§4.6).'),
+  CO_PILOT_CHE_DO_THU_KY: c('Thư ký hỏi hộ', 'Screening mode'),
+  CO_PILOT_CHE_DO_LOA_NGOAI: c('Loa ngoài tại chỗ (Co-Pilot)', 'Speakerphone Co-Pilot'),
+  CO_PILOT_TIEU_DE: c('Trợ lý loa ngoài tại chỗ', 'Live Speakerphone Co-Pilot'),
+  CO_PILOT_MO_TA: c('Khi đang bật loa ngoài, ghi nhận lời người gọi để xem gợi ý tại chỗ, câu cúp máy lịch sự và tóm tắt sạch gửi gia đình.', 'While on speakerphone, log what the caller says for live guidance, polite hang-up scripts, and a clean family summary.'),
+  CO_PILOT_BAT_DAU: c('Bắt đầu phiên loa ngoài', 'Start speakerphone session'),
+  CO_PILOT_GUI_LUOT: c('Phân tích lời vừa nghe', 'Analyze caller statement'),
+  CO_PILOT_KET_THUC: c('Kết thúc & tạo tóm tắt gia đình', 'End call & build family summary'),
+  CO_PILOT_NEN_CUP_MAY: c('Khuyến nghị: Đọc câu từ chối lịch sự, tắt máy và gọi người thân', 'Suggested: Read polite hang-up line, end call, and call family'),
+  CO_PILOT_CAU_CUP_MAY: c('Câu cúp máy lịch sự bác có thể đọc hoặc phát loa:', 'Polite hang-up scripts you can read or play aloud:'),
+  CO_PILOT_DOC_TO: c('Phát loa câu này', 'Speak this line'),
+  CO_PILOT_CHEP: c('Chép câu', 'Copy line'),
+  CO_PILOT_TOM_TAT_GIA_DINH: c('Tóm tắt sạch gửi cho gia đình (§6.9):', 'Clean family status summary (§6.9):'),
+  CO_PILOT_PLACEHOLDER: c('Gõ hoặc đọc lời đầu dây bên kia đang nói...', 'Type or dictate what the caller just said...'),
+  CO_PILOT_CON_DANG_NGHE: c('Phiên loa ngoài đang mở · Khoan Đã không tự ngắt cuộc gọi thay bác.', 'Speakerphone session active · Khoan Đã never ends calls on your behalf.'),
+  CO_PILOT_MIC: c('Nói bằng micro', 'Speak with microphone'),
+  CO_PILOT_SO_GOI_LABEL: c('Số hoặc tên người gọi (tuỳ chọn)', 'Caller number or label (optional)'),
+  CO_PILOT_SO_GOI_PLACEHOLDER: c('Ví dụ: Số lạ hoặc 0981...', 'Example: Unknown caller or 0981...'),
+  CO_PILOT_DA_CHEP: c('Đã chép câu trả lời', 'Line copied'),
+  LOI_KET_NOI_MAY_CHU: c('Không kết nối được tới máy chủ Thư ký nghe máy hộ.', 'Could not reach the Call Screening Assistant server.'),
+  LOI_CHUA_CO_GIONG: c('Máy chưa có giọng đọc phù hợp. Vui lòng kiểm tra cài đặt giọng nói.', 'No matching speech voice found on this device. Please check voice settings.'),
+  LOI_PHAT_GIONG: c('Không phát được giọng đọc trên thiết bị này.', 'Could not play speech on this device.'),
+  LOI_BAT_DAU_CUOC_GOI: c('Chưa bắt đầu được cuộc gọi thử nghiệm.', 'Could not start the test call.'),
+  LOI_GUI_LUOT: c('Không gửi được lượt hội thoại.', 'Could not send this conversation turn.'),
+  LOI_CHAY_KICH_BAN: c('Không chạy được kịch bản kiểm thử.', 'Could not run the test scenario.'),
+  LOI_DANH_GIA_BO_LUAT: c('Không chạy được đánh giá bộ luật.', 'Could not run rule-pack evaluation.'),
+  LOI_CO_PILOT_BAT_DAU: c('Chưa bắt đầu được phiên loa ngoài tại chỗ.', 'Could not start speakerphone co-pilot session.'),
+  LOI_CO_PILOT_GUI_LUOT: c('Không phân tích được lượt loa ngoài.', 'Could not analyze that speakerphone statement.'),
+  LOI_CO_PILOT_KET_THUC: c('Chưa kết thúc được phiên loa ngoài.', 'Could not end the speakerphone session.'),
+  LOI_MIC_NGHE_MAY: c('Không nghe được giọng nói trên máy. Vui lòng kiểm tra quyền micro.', 'Could not hear voice input on this device. Please check microphone permission.'),
+  LOI_MIC_TRINH_DUYET: c('Trình duyệt hiện tại chưa hỗ trợ nhận giọng nói trực tiếp. Vui lòng gõ chữ hoặc chọn kịch bản.', 'Live browser speech recognition is unavailable here. Please type or pick a scenario.'),
+  LOI_MIC_QUYEN: c('Không nghe được micro. Vui lòng kiểm tra quyền micro.', 'Microphone unavailable. Please check microphone permission.'),
+  LOI_LUU_CAU_HINH: c('Chưa lưu được cấu hình.', 'Could not save settings.'),
+  TB_DA_LUU_CAU_HINH: c('Đã lưu thiết lập Thư ký nghe máy hộ.', 'Call Screening Assistant settings saved.'),
+  NHAP_LOI_NGUOI_GOI: c('Nhập lời người gọi nói...', 'Type what the caller said...'),
+};
+
+export const SHIELD_CHUA_KIEM: Record<string, Cap> = {
+  chua_tra_loi_du_bon_cau_hoi: c(
+    'Bác chưa trả lời đủ cả 4 câu kiểm tra trước khi đi',
+    'Not all 4 pre-event safety questions were answered yet',
+  ),
+  khong_doc_duoc_hop_dong_hoac_anh: c(
+    'Chưa đọc được chữ trên hợp đồng hoặc ảnh chụp giấy tờ',
+    'Could not read text from the paper contract or photo',
+  ),
+  chua_kiem_toan_bo_trang_hop_dong: c(
+    'Chỉ mới rà soát đoạn chữ cung cấp, chưa kiểm toàn bộ các trang hợp đồng',
+    'Only the supplied excerpt was checked, not every page of the contract',
+  ),
+  chua_xac_minh_don_vi_tochuc: c(
+    'Chưa xác minh độc lập đơn vị tổ chức qua kênh chính thức',
+    'Organizing entity has not been independently verified through an official channel',
+  ),
+  khong_ket_noi_may_chu: c(
+    'Chưa kết nối được máy chủ nên chưa hoàn tất kiểm tra',
+    'Could not connect to the server to complete this check',
+  ),
+  co_phan_chua_kiem_duoc: c(
+    'Có phần chưa kiểm tra được',
+    'Some parts could not be checked',
+  ),
+  chua_co_ghi_chu_bo_sung: c(
+    'Chưa có ghi chú mô tả thêm hoàn cảnh chuyến đi để đối chiếu kỹ hơn',
+    'No additional trip notes were provided for deeper context review',
+  ),
+  khong_co_van_ban_chi_tiet_tu_anh: c(
+    'Chưa trích được văn bản chi tiết từ ảnh chụp — mới đối chiếu dấu hiệu nhìn thấy trên ảnh',
+    'No detailed text was extracted from the photo — only visual cues from the image were reviewed',
+  ),
+};
+
+export const SHIELD_UI: Record<string, Cap> = {
+  O_TAI_KHOAN_NHAN_DA_CHE: c(
+    'Số tài khoản bên nhận (chỉ giữ 3 số đầu/cuối và mã băm SHA-256 cục bộ, không giữ trọn dãy số tài khoản thô)',
+    'Recipient account number (keeps only first/last 3 digits and local SHA-256 hash; never stores the full raw account sequence)',
+  ),
+  NHAC_DANG_CHO: c(
+    'Đang hẹn nhắc kiểm tra an toàn khi Khoan Đã còn mở lúc',
+    'Safety check-in reminder scheduled while Khoan Đã stays open for',
+  ),
+  NHAC_MO_APP: c(
+    'Lời nhắc sẽ reo khi Khoan Đã còn mở. Nếu cần rời màn hình hoặc khóa máy, bác hãy đặt thêm chuông báo thức trên điện thoại để không lỡ giờ.',
+    'This reminder rings while Khoan Đã stays open. If you switch away or lock your phone, also set a phone alarm so you do not miss it.',
+  ),
+  NHAC_DEN_GIO_TIEU_DE: c(
+    'Nhắc kiểm tra khi tới nơi',
+    'Check-in reminder',
+  ),
+  NHAC_TOI_ON_XONG: c(
+    'Tôi ổn / Đã nhắc xong',
+    'I am fine / Dismiss',
+  ),
 };
 
 export function tra(bang: Record<string, Cap>, ma: string, lang: Lang): string | null {

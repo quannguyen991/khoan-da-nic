@@ -15,7 +15,9 @@ module.exports = {
                                //   FIN_ACCOUNT_OPENING_FOR_OTHERS, CRED_ID_BIOMETRIC_DOCS,
                                //   DEV_SIM_SWAP_ESIM (người dùng duyệt)
                                // 1.2.0 (24/9/2026): 64 — thêm MAN_HEALTH_MIRACLE_CLAIM
-  RULE_VERSION: '1.6.12',      // cap nhóm + 26 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+  RULE_VERSION: '1.6.13',      // cap nhóm + 26 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+                               // 1.6.13 (19/12/2026): ranh giới từ cho "để" và "(?<!người )nhắn", "(?<!được )ứng trước" —
+                               //   tin OTP giao dịch thật của ngân hàng ("…den TK Nguoi nhan…") không còn lên CAO.
                                // 1.6.12 (26/11/2026): mở rộng từ crawl 35 nhóm Facebook chống lừa đảo (vi-VN@1.3.5) —
                                //   "card điện thoại", "mua hàng ảo / đặt thêm đơn hàng để rút", "thu hồi vốn bị treo",
                                //   "chỉ cho chỗ lấy lại tiền", "đóng phí thông quan nhận quà".

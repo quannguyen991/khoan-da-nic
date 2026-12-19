@@ -1,4 +1,6 @@
 'use strict';
+
+const { traMienLua } = require('../detect/mien-lua-da-biet');
 /**
  * §6.1 — THỨ TỰ PIPELINE, KHÔNG ĐƯỢC ĐẢO.
  * §4.3 — SÀN ĐẦU VÀO KHÔNG ĐỌC ĐƯỢC: unreadableInputFloor().
@@ -15,6 +17,7 @@ const { evaluateOverrides } = require('./critical-overrides');
 const { locTheoEvidence, locTheoScopeChiTiet } = require('./evidence-validator');
 const { phanTichUrl, trichUrlChiTiet } = require('./url-analyzer');
 const { phanTichChuoiQr } = require('./vietqr-analyzer');
+const { phanTichLienHe } = require('./contact-indicator-analyzer');
 const { laTinHieu } = require('./signal-registry');
 const { coDinhCuocGoi } = require('./co-dinh-cuoc-goi');
 const { nhanHopDong } = require('../risk-labels');
@@ -426,7 +429,7 @@ function analyze(input = {}, nguCanhTinCay = {}) {
 
   const ctx = buildContext(vanBan, { sourceId: 'van_ban' });
   const direct = directPrecheck(ctx, docNguCanhTinCay(nguCanhTinCay));
-  const web = [...phanTichUrl(nguonWeb), ...qrPhanTich.signals];
+  const web = [...phanTichUrl(nguonWeb), ...qrPhanTich.signals, ...phanTichLienHe(vanBan)];
 
   /**
    * ⚠️ "AI ĐÃ ĐỌC, KHÔNG THẤY GÌ" ≠ "AI KHÔNG CHẠY" — §4.3, LẦN THỨ NĂM.
@@ -695,6 +698,20 @@ function analyze(input = {}, nguCanhTinCay = {}) {
    * một nút do chính bác bấm.
    */
   if (input.caseContext?.outcome === 'money_lost') riskLabel = 'HIGH';
+
+  /*
+   * ══════ SÀN "TÊN MIỀN ĐÃ CÓ TRONG DANH SÁCH LỪA ĐẢO" — thêm 19/12/2026 ══════
+   *
+   * `WEB_BRAND_DOMAIN_MISMATCH` nặng 16 điểm, dưới ngưỡng 20. Nên một tin chỉ có mỗi đường link
+   * trỏ tới tên miền đã nằm trong danh sách phishing (crawl threat-intel / SMS lừa đảo thật) vẫn ra
+   * "Chưa thấy dấu hiệu rủi ro". Đó là câu §4.3 cấm: ta ĐÃ BIẾT tên miền đó, không phải chưa biết.
+   *
+   * ⚠️ LÀ MỘT SÀN, KHÔNG PHẢI OVERRIDE. Không đụng trọng số, ngưỡng 20/45, cap 69 hay CO-01…CO-10
+   * (§12). Chỉ NÂNG lên NGHI_NGO, không bao giờ hạ (§4.2). Lên CAO vẫn phải do bộ luật quyết.
+   */
+  if (riskLabel === 'NO_SIGNS_FOUND' && urlList.some((u) => traMienLua(u).khop)) {
+    riskLabel = 'SUSPICIOUS';
+  }
 
   /*
    * ══════ SÀN "MÃ QR MỞ RA TÊN MIỀN GIẢ THƯƠNG HIỆU" — thêm 29/11/2026 ══════

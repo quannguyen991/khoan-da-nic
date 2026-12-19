@@ -11,6 +11,10 @@ import android.util.Base64;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
 
 /**
  * NHẬN NỘI DUNG CHIA SẺ TỪ APP KHÁC, VÀ NHẬN LỐI TẮT.
@@ -58,6 +62,8 @@ public final class NhanChiaSe {
         public String anh;
         /** Lối tắt bác vừa bấm, ví dụ `dang-bi-goi`. */
         public String loiTat;
+        /** Các mã enum cờ quyền rủi ro an toàn từ query `?riskFlags=...` (không mang tên gói/PII). */
+        public List<String> riskFlags;
         /**
          * Ảnh này do NÚT CHỤP MÀN HÌNH của bong bóng nổi tạo ra (không phải ảnh bác chia sẻ sang).
          * Tầng web dùng cờ này để đặt ảnh vào ô xem trước và ĐỢI BÁC BẤM "Kiểm tra" — chụp màn hình
@@ -89,6 +95,20 @@ public final class NhanChiaSe {
             KetQua r = new KetQua();
             // khoanda://loi-tat/dang-bi-goi  →  "dang-bi-goi"
             r.loiTat = data.getLastPathSegment();
+            String rawFlags = data.getQueryParameter("riskFlags");
+            if (rawFlags != null && !rawFlags.trim().isEmpty()) {
+                Set<String> sach = new LinkedHashSet<>();
+                for (String token : rawFlags.split(",")) {
+                    String f = token == null ? "" : token.trim();
+                    if (f.matches("^[A-Z0-9_]{3,64}$")) {
+                        sach.add(f);
+                        if (sach.size() >= 16) break;
+                    }
+                }
+                if (!sach.isEmpty()) {
+                    r.riskFlags = Collections.unmodifiableList(new ArrayList<>(sach));
+                }
+            }
             /*
              * 30/10/2026 — ẢNH VỪA CHỤP TỪ NÚT NỔI. Không phải lối tắt điều hướng: đây là NỘI DUNG,
              * nên đổi thành `anh` để tầng web đưa vào đúng đường "bác chia sẻ một ảnh sang" (cùng

@@ -14,14 +14,13 @@
  * ② CHỈ LÀM TĂNG CẢNH GIÁC (§4.2). Ứng viên chỉ là MẪU KHỚP THÊM cho một tín hiệu
  *    DƯƠNG đã có trong bộ luật (danh sách `TIN_HIEU_CHO_PHEP`). Không điểm, không
  *    ngưỡng, không chốt chặn, không cụm "hạ mức", không tắt tín hiệu nào. Cụm chứa
- *    từ phủ định / giọng cảnh báo bị chặn ngay từ cửa — bài học "ch play" ở §12.
+ *    từ phủ định / giọng cảnh báo / cụm trong `suppressors` bị chặn ngay từ cửa.
  *
  * ③ §11 — KHÔNG ỨNG VIÊN NÀO THIẾU NGUỒN. Phải có tên nguồn + đường dẫn https; nếu có
  *    trích dẫn thì cụm PHẢI nằm nguyên văn trong đó (AI bịa cụm thì bị loại).
  *
  * ④ KHÔNG TỰ KHỚP VÀO TIN LÀNH. Cụm bị loại nếu nằm trong bất kỳ tin lành nào của bộ
- *    mẫu (`eval/dataset`, mức CHUA_THAY). Đây là phép thử chính xác, vì mẫu là cụm
- *    nguyên văn chứ không phải biểu thức rộng.
+ *    mẫu (`eval/dataset`, mức CHUA_THAY).
  *
  * ⑤ §4.3 — AI KHÔNG CHẠY ≠ AI DUYỆT XONG. Ứng viên chưa qua AI nằm ở `cho_ai` và giao
  *    diện quản trị ghi rõ "chưa qua AI". Mất AI chỉ làm luồng chậm lại, không làm
@@ -36,6 +35,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const { boDau } = require('./analysis/context-builder');
+const { SIGNALS, laTinHieu } = require('./analysis/signal-registry');
 const registry = require('./analysis/locale-pack-registry');
 
 const BANG = 'tu_vung_ung_vien';
@@ -47,10 +47,27 @@ const TOI_DA_UNG_VIEN_MOI_LUOT = 40;
 const TRANG_THAI = Object.freeze(['cho_ai', 'cho_duyet', 'ai_loai', 'tu_dong_loai', 'tu_choi', 'da_nap', 'da_go']);
 
 /**
- * Chỉ tín hiệu DƯƠNG, không nằm trong bảng `suppressors` của gói. Mỗi mục đã có sẵn trong
- * `directPatterns` vi-VN; test chặn việc thêm tín hiệu lạ.
+ * Tín hiệu DƯƠNG an toàn từ `signal-registry.js`:
+ * - Phủ toàn bộ tín hiệu `direct` / `direct+llm` / `hybrid` dương an toàn (không có
+ *   trong `suppressors`, không nằm trong danh sách tắt có điều kiện C.4), cộng
+ *   các tín hiệu định danh/chào mời cốt lõi sẵn có trong gói `vi-VN`.
+ * - Loại bỏ tuyệt đối tín hiệu có `suppressors` (`CRED_OTP_SHARE`, `FIN_TRANSFER_REQUEST`,
+ *   `FIN_GIFT_CARD_PAYMENT`, `FIN_PRECIOUS_METAL_PURCHASE`), tín hiệu tắt có điều kiện
+ *   (`MAN_KEEP_CALL_ACTIVE`, `ID_FAMILY_IMPERSONATION`, `ID_CONTACT_ACCOUNT_TAKEOVER`),
+ *   `MAN_URGENCY`, và các tín hiệu `CASE_*` (§6.11).
  */
-const TIN_HIEU_CHO_PHEP = Object.freeze([
+const TIN_HIEU_LOAI_TRU = new Set([
+  'MAN_URGENCY',
+  'CRED_OTP_SHARE',
+  'FIN_TRANSFER_REQUEST',
+  'FIN_GIFT_CARD_PAYMENT',
+  'FIN_PRECIOUS_METAL_PURCHASE',
+  'MAN_KEEP_CALL_ACTIVE',
+  'ID_FAMILY_IMPERSONATION',
+  'ID_CONTACT_ACCOUNT_TAKEOVER',
+]);
+
+const TIN_HIEU_CO_SAN_CU = [
   'ID_AUTHORITY_IMPERSONATION',
   'ID_BANK_IMPERSONATION',
   'ID_TAX_BENEFIT_IMPERSONATION',
@@ -62,11 +79,65 @@ const TIN_HIEU_CHO_PHEP = Object.freeze([
   'FIN_SAFE_ACCOUNT',
   'OFF_PRIZE_GIFT',
   'MAN_SECRECY',
+];
+
+const TIN_HIEU_DIRECT_HYBRID_AN_TOAN = (() => {
+  const packVi = registry.PACKS['vi-VN'];
+  const supVi = new Set(Object.keys(packVi.suppressors || {}));
+  const condSupVi = new Set([
+    ...(packVi.verifiedChannelSuppressed || []),
+    ...(packVi.verifiedRelationshipSuppressed || []),
+  ]);
+  const ra = [];
+  for (const [id, meta] of Object.entries(SIGNALS)) {
+    if (!['direct', 'direct+llm', 'hybrid'].includes(meta.detector)) continue;
+    if (!Array.isArray(packVi.directPatterns?.[id]) || packVi.directPatterns[id].length === 0) continue;
+    if (supVi.has(id) || condSupVi.has(id) || TIN_HIEU_LOAI_TRU.has(id)) continue;
+    ra.push(id);
+  }
+  return ra;
+})();
+
+const TIN_HIEU_CHO_PHEP = Object.freeze([
+  ...new Set([...TIN_HIEU_CO_SAN_CU, ...TIN_HIEU_DIRECT_HYBRID_AN_TOAN]),
 ]);
 
+function laTinHieuChoPhep(id) {
+  if (!TIN_HIEU_CHO_PHEP.includes(id) || !laTinHieu(id)) return false;
+  const packVi = registry.PACKS['vi-VN'];
+  if (!Array.isArray(packVi.directPatterns?.[id]) || packVi.directPatterns[id].length === 0) return false;
+  if (packVi.suppressors?.[id]) return false;
+  if (packVi.verifiedChannelSuppressed?.includes(id)) return false;
+  if (packVi.verifiedRelationshipSuppressed?.includes(id)) return false;
+  return true;
+}
+
 /** Giọng cảnh báo / phủ định / tên kho ứng dụng thật — cụm có chúng thì không bao giờ là dấu hiệu. */
-const TU_CHAN_CO_DAU = /(^|\s)(không|đừng|chớ|chẳng|nếu|cảnh báo|lừa đảo|giả mạo|mạo danh|an toàn|chính thức|ch play|google play|app store|khuyến cáo|lưu ý)(\s|$)/u;
-const TU_CHAN_KHONG_DAU = /(^|\s)(khong|chang|canh bao|lua dao|gia mao|mao danh|an toan|chinh thuc|ch play|google play|app store|khuyen cao|luu y)(\s|$)/;
+const TU_CHAN_CO_DAU = /(^|\s)(không|đừng|chớ|chẳng|chưa|nếu|cảnh báo|lừa đảo|giả mạo|mạo danh|an toàn|chính thức|ch play|google play|app store|khuyến cáo|lưu ý)(\s|$)/u;
+const TU_CHAN_KHONG_DAU = /(?<=^|\s)(khong|dung|chang|chua|neu|canh bao|lua dao|gia mao|mao danh|an toan|chinh thuc|ch play|google play|app store|khuyen cao|luu y)(?=\s|$)/;
+// 3 từ 'chua', 'dung', 'neu' khi còn dấu tiếng Việt có nghĩa khác hẳn ('chữa', 'dụng' trong 'tín dụng'/'ứng dụng', 'nêu');
+// chỉ chặn không dấu khi nguyên từ trong cụm đã chuẩn hóa thực sự viết không dấu.
+const TU_CHAN_KHONG_DAU_CAN_NGUYEN_VAN = new Set(['chua', 'dung', 'neu']);
+
+function khopTuChanKhongDau(c, g) {
+  const dsTuCoDau = new Set(String(c || '').split(' ').filter(Boolean));
+  const re = new RegExp(TU_CHAN_KHONG_DAU.source, 'g');
+  let m;
+  while ((m = re.exec(g)) !== null) {
+    const cumKhop = m[1];
+    if (!TU_CHAN_KHONG_DAU_CAN_NGUYEN_VAN.has(cumKhop) || dsTuCoDau.has(cumKhop)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+const CUM_SUPPRESSOR_KHONG_DAU = Object.freeze(
+  Object.values(registry.PACKS['vi-VN'].suppressors || {})
+    .flat()
+    .map((s) => String(s || '').trim().toLowerCase())
+    .filter(Boolean),
+);
 
 class LoiTuVung extends Error {
   constructor(ma, chiTiet) { super(ma); this.name = 'LoiTuVung'; this.ma = ma; this.chiTiet = chiTiet; }
@@ -81,9 +152,26 @@ const mauTuCum = (cum) => `\\b${chuanCum(cum).split(' ').map(thoatRegex).join('\
 
 // ───────────────────────── tin lành để thử ─────────────────────────
 
+function macDinhThuMucTinLanh() {
+  const ungVien = [
+    path.join(__dirname, '..', '..', 'eval', 'dataset'), // chạy từ backend/src
+    path.join(__dirname, '..', 'eval', 'dataset'),       // chạy từ bundle dist/server.cjs
+    path.join(__dirname, 'eval', 'dataset'),             // dự phòng ngang cấp
+    path.join(process.cwd(), 'eval', 'dataset'),         // dự phòng theo cwd
+  ];
+  for (const dir of ungVien) {
+    try {
+      if (fs.existsSync(dir) && fs.readdirSync(dir).some((t) => t.endsWith('.jsonl'))) {
+        return dir;
+      }
+    } catch { /* bỏ qua đường dẫn không truy cập được */ }
+  }
+  return ungVien[0];
+}
+
 let _tinLanh = null;
 /** Đọc một lần: các mẫu mức CHUA_THAY của bộ mẫu. Không đọc được ⇒ NÉM (không có phép thử thì không duyệt). */
-function docTinLanh(thuMuc = path.join(__dirname, '..', '..', 'eval', 'dataset')) {
+function docTinLanh(thuMuc = macDinhThuMucTinLanh()) {
   if (_tinLanh && thuMuc === _tinLanh.thuMuc) return _tinLanh.ds;
   const ds = [];
   for (const ten of fs.readdirSync(thuMuc).filter((t) => t.endsWith('.jsonl'))) {
@@ -112,8 +200,9 @@ function kiemCum(cum, { tinLanh = docTinLanh() } = {}) {
   if (c.length < 8 || c.length > 60) return { ok: false, ma: 'CUM_DO_DAI_KHONG_HOP_LE' };
   if (!/^[\p{L}\p{N} ._-]+$/u.test(c)) return { ok: false, ma: 'CUM_CO_KY_TU_LA' };
   if (c.split(' ').length < 2) return { ok: false, ma: 'CUM_CHI_MOT_TU' };
-  if (TU_CHAN_CO_DAU.test(c) || TU_CHAN_KHONG_DAU.test(gap(c))) return { ok: false, ma: 'CUM_GIONG_CANH_BAO_HOAC_PHU_DINH' };
   const g = gap(c);
+  if (TU_CHAN_CO_DAU.test(c) || khopTuChanKhongDau(c, g)) return { ok: false, ma: 'CUM_GIONG_CANH_BAO_HOAC_PHU_DINH' };
+  if (CUM_SUPPRESSOR_KHONG_DAU.some((s) => g.includes(s))) return { ok: false, ma: 'CUM_GIONG_CANH_BAO_HOAC_PHU_DINH' };
   const trung = tinLanh.find((m) => m.gap.includes(g));
   if (trung) return { ok: false, ma: 'CUM_NAM_TRONG_TIN_LANH', chiTiet: trung.id };
   return { ok: true, cum: c };
@@ -131,7 +220,7 @@ const idUngVien = (tinHieu, cum) => crypto.createHash('sha1').update(`${tinHieu}
  * Ứng viên qua cửa cứng vào `cho_ai`.
  */
 async function deXuat(kho, { cum, tinHieu, nguon, trichBao, tu = 'quan_tri' }, tuyChon = {}) {
-  if (!TIN_HIEU_CHO_PHEP.includes(tinHieu)) return { loi: 'TIN_HIEU_KHONG_DUOC_PHEP' };
+  if (!laTinHieuChoPhep(tinHieu)) return { loi: 'TIN_HIEU_KHONG_DUOC_PHEP' };
   if (!laNguonHopLe(nguon)) return { loi: 'THIEU_NGUON' };
   const kiem = kiemCum(cum, tuyChon);
   if (!kiem.ok) return { loi: kiem.ma, chiTiet: kiem.chiTiet };
@@ -198,7 +287,7 @@ async function napLai(kho) {
   const ds = (await kho.liet(BANG)).filter((u) => u.trangThai === 'da_nap');
   const theoTinHieu = {};
   for (const u of ds.slice(0, TOI_DA_DANG_NAP)) {
-    if (!TIN_HIEU_CHO_PHEP.includes(u.tinHieu)) continue;          // hàng rào thứ hai, phòng kho bị sửa tay
+    if (!laTinHieuChoPhep(u.tinHieu)) continue;                    // hàng rào thứ hai, phòng kho bị sửa tay
     if (!kiemCum(u.cum).ok) continue;                               // và cửa cứng chạy lại lúc nạp
     (theoTinHieu[u.tinHieu] ||= []).push({ pattern: mauTuCum(u.cum), scope: 'khong_canh_bao', nguon: 'tu_vung_dong', idUngVien: u.id });
   }
@@ -210,6 +299,7 @@ async function napLai(kho) {
 async function duyet(kho, id, nguoi = 'quan_tri') {
   const u = await kho.doc(BANG, id);
   if (!u) throw new LoiTuVung('KHONG_THAY_UNG_VIEN');
+  if (!laTinHieuChoPhep(u.tinHieu)) throw new LoiTuVung('TIN_HIEU_KHONG_DUOC_PHEP', u.tinHieu);
   if (u.trangThai !== 'cho_duyet' && u.trangThai !== 'cho_ai') throw new LoiTuVung('TRANG_THAI_KHONG_DUYET_DUOC', u.trangThai);
   const dangNap = (await kho.liet(BANG)).filter((x) => x.trangThai === 'da_nap').length;
   if (dangNap >= TOI_DA_DANG_NAP) throw new LoiTuVung('DA_DAY');
@@ -321,7 +411,7 @@ function henGio(layKho, { sauMs = 120_000, moiMs = 24 * 3600_000, log = console 
 }
 
 module.exports = {
-  TIN_HIEU_CHO_PHEP, TRANG_THAI, LoiTuVung, BANG,
-  kiemCum, mauTuCum, deXuat, aiDuyetTruoc, duyet, tuChoi, go, liet, napLai, thuThap, henGio,
+  TIN_HIEU_CHO_PHEP, TIN_HIEU_LOAI_TRU, TRANG_THAI, LoiTuVung, BANG,
+  laTinHieuChoPhep, kiemCum, mauTuCum, deXuat, aiDuyetTruoc, duyet, tuChoi, go, liet, napLai, thuThap, henGio,
   dungLoiNhacDuyet, dungLoiNhacTrich, docTinLanh,
 };

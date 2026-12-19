@@ -1,5 +1,5 @@
 {
-  "phienBan": 1,
+  "phienBan": "1+cho-duyet",
   "ghiChu": "Mục chưa có người duyệt KHÔNG hiện trong ứng dụng. Duyệt bằng scripts/duyet-canh-bao.js, ghi tên người thật. Tóm tắt viết bằng lời của Khoan Đã, không chép bài gốc. Ngày 17/9/2026 Claude đã đọc lại từng trang để đối chiếu tóm tắt; người duyệt vẫn phải tự mở trang gốc trước khi duyệt.",
   "canhBao": [
     {
@@ -109,6 +109,21 @@
         "boi": "quannguyen991",
         "luc": "2026-09-17"
       }
+    },
+    {
+      "id": "cong-an-kha-son-gia-danh-cong-an-2026-12",
+      "maThuDoan": "gia_danh_cong_an",
+      "nguon": "a_canh_bao_chinh_thuc",
+      "coQuan": "Công an xã Kha Sơn",
+      "ngayCongBo": "2026-12-10",
+      "tomTat": "Công an địa phương kịp thời ngăn một người dân sắp chuyển khoảng 100 triệu đồng cho kẻ giả danh công an qua mạng.",
+      "tomTatEn": "Local police stopped a resident who was about to transfer about 100 million dong to someone posing as police online.",
+      "sourceUrl": "https://bocongan.gov.vn/bai-viet/cong-an-xa-kha-son-kip-thoi-ngan-chan-vu-viec-doi-tuong-gia-danh-cong-an-lua-dao-chiem-doat-tai-san-1796959524",
+      "tinHieuLienQuan": [
+        "ID_AUTHORITY_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "FIN_TRANSFER_REQUEST"
+      ]
     }
   ]
 }

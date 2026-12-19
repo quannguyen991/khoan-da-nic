@@ -1,0 +1,202 @@
+{
+  "version": "2026.12.18+5",
+  "updatedAt": "2026-12-18T15:38:57.280Z",
+  "policyNote": "Static pattern knowledge for contact-indicator analysis (zero real PII stored; all patterns generalize prefix/domain/brand spoofing mechanics).",
+  "freeWebmailDomains": [
+    "gmail.com",
+    "googlemail.com",
+    "yahoo.com",
+    "yahoo.com.vn",
+    "ymail.com",
+    "outlook.com",
+    "hotmail.com",
+    "live.com",
+    "icloud.com",
+    "proton.me",
+    "protonmail.com",
+    "mail.ru",
+    "yandex.ru",
+    "qq.com",
+    "163.com",
+    "126.com"
+  ],
+  "riskyEmailTlds": [
+    "top",
+    "xyz",
+    "icu",
+    "cc",
+    "shop",
+    "click",
+    "site",
+    "live",
+    "sbs",
+    "tk",
+    "ml",
+    "ga",
+    "cf",
+    "gq",
+    "vip",
+    "online",
+    "buzz",
+    "cfd",
+    "work"
+  ],
+  "highRiskInternationalPrefixes": [
+    {
+      "prefix": "+00",
+      "label": "Đầu số VoIP giả mạo (+00)"
+    },
+    {
+      "prefix": "+870",
+      "label": "Vệ tinh Inmarsat (+870)"
+    },
+    {
+      "prefix": "+881",
+      "label": "Vệ tinh quốc tế (+881)"
+    },
+    {
+      "prefix": "+882",
+      "label": "Mạng quốc tế (+882)"
+    },
+    {
+      "prefix": "+883",
+      "label": "Mạng quốc tế (+883)"
+    },
+    {
+      "prefix": "+224",
+      "label": "Quốc tế rủi ro cao (+224)"
+    },
+    {
+      "prefix": "+231",
+      "label": "Quốc tế rủi ro cao (+231)"
+    },
+    {
+      "prefix": "+234",
+      "label": "Quốc tế rủi ro cao (+234)"
+    },
+    {
+      "prefix": "+247",
+      "label": "Quốc tế rủi ro cao (+247)"
+    },
+    {
+      "prefix": "+252",
+      "label": "Quốc tế rủi ro cao (+252)"
+    },
+    {
+      "prefix": "+371",
+      "label": "Quốc tế rủi ro cao (+371)"
+    },
+    {
+      "prefix": "+375",
+      "label": "Quốc tế rủi ro cao (+375)"
+    },
+    {
+      "prefix": "+855",
+      "label": "Khu vực biên giới rủi ro (+855)"
+    },
+    {
+      "prefix": "+95",
+      "label": "Khu vực biên giới rủi ro (+95)"
+    },
+    {
+      "prefix": "+63",
+      "label": "Khu vực rủi ro cao (+63)"
+    },
+    {
+      "prefix": "+856",
+      "label": "Khu vực biên giới rủi ro (+856)"
+    }
+  ],
+  "freemailImpersonationKeywords": {
+    "authority": [
+      "cucthue",
+      "tongcucthue",
+      "etax",
+      "congan",
+      "bocongan",
+      "vks",
+      "viensat",
+      "toaan",
+      "bhxh",
+      "vssid",
+      "vneid",
+      "dichvucong",
+      "csgt",
+      "irs",
+      "hmrc",
+      "ato",
+      "mygov",
+      "singpass",
+      "medicare",
+      "servicecanada",
+      "cra"
+    ],
+    "bankOrPayment": [
+      "vietcombank",
+      "vcb",
+      "techcombank",
+      "mbbank",
+      "bidv",
+      "agribank",
+      "vietinbank",
+      "vpbank",
+      "sacombank",
+      "acb",
+      "tpbank",
+      "momo",
+      "zalopay",
+      "vnpay",
+      "paypal",
+      "zelle",
+      "payid",
+      "venmo",
+      "interac",
+      "barclays",
+      "lloyds",
+      "commbank",
+      "dbs"
+    ],
+    "techOrPlatform": [
+      "meta",
+      "facebook",
+      "fb-support",
+      "subprofile",
+      "apple",
+      "icloud",
+      "microsoft",
+      "geeksquad",
+      "norton",
+      "mcafee",
+      "amazon",
+      "shopee",
+      "lazada",
+      "tiktok"
+    ]
+  },
+  "callbackBrands": [
+    "norton",
+    "mcafee",
+    "geek squad",
+    "paypal",
+    "amazon",
+    "apple id",
+    "microsoft",
+    "best buy",
+    "lifelock"
+  ],
+  "spoofedBrandnames": [
+    "V1etcombank",
+    "Vietcom-Bank",
+    "Techcom-Bank",
+    "MB-Bank",
+    "CSGT-VN",
+    "eTax-VN",
+    "BHXH-VN",
+    "VNeID-VN",
+    "Meta-Care",
+    "Meta-VN",
+    "Zelle-Pay",
+    "PayID-AU",
+    "HMRC-UK"
+  ]
+}

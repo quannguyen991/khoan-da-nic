@@ -11,8 +11,11 @@ import android.os.Build;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Deque;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * NGHE SỰ KIỆN CÀI ỨNG DỤNG MỚI — §PROMPT 4.
@@ -64,14 +67,66 @@ public class NhanAppMoi extends BroadcastReceiver {
         public final String installer;
         public final boolean laCapNhat;
         public final long luc;
+        public final List<String> coQuyenRuiRo;
+        public final List<String> quyenYeuCau;
+        public final boolean docDuocQuyen;
 
         AppMoi(String goi, String tenHienThi, String installer, boolean laCapNhat, long luc) {
+            this(goi, tenHienThi, installer, laCapNhat, luc, Collections.emptyList(), Collections.emptyList(), false);
+        }
+
+        AppMoi(String goi, String tenHienThi, String installer, boolean laCapNhat, long luc, List<String> coQuyenRuiRo) {
+            this(goi, tenHienThi, installer, laCapNhat, luc, coQuyenRuiRo, Collections.emptyList(), false);
+        }
+
+        AppMoi(String goi, String tenHienThi, String installer, boolean laCapNhat, long luc,
+               List<String> coQuyenRuiRo, List<String> quyenYeuCau, boolean docDuocQuyen) {
             this.goi = goi;
             this.tenHienThi = tenHienThi;
             this.installer = installer;
             this.laCapNhat = laCapNhat;
             this.luc = luc;
+            this.coQuyenRuiRo = locCoAnToan(coQuyenRuiRo);
+            this.quyenYeuCau = locTenQuyenAnToan(quyenYeuCau);
+            this.docDuocQuyen = docDuocQuyen;
         }
+    }
+
+    static List<String> locTenQuyenAnToan(List<String> perms) {
+        if (perms == null || perms.isEmpty()) return Collections.emptyList();
+        Set<String> sach = new LinkedHashSet<>();
+        for (String p : perms) {
+            if (p != null && p.matches("^[A-Za-z0-9_.]{3,96}$")) {
+                sach.add(p);
+            }
+        }
+        return Collections.unmodifiableList(new ArrayList<>(sach));
+    }
+
+    static List<String> locCoAnToan(List<String> flags) {
+        if (flags == null || flags.isEmpty()) return Collections.emptyList();
+        Set<String> sach = new LinkedHashSet<>();
+        for (String f : flags) {
+            if (f != null && f.matches("^[A-Z0-9_]{3,64}$")) {
+                sach.add(f);
+            }
+        }
+        return Collections.unmodifiableList(new ArrayList<>(sach));
+    }
+
+    /**
+     * Gắn DUY NHẤT các mã enum an toàn vào deep-link thông báo (§6.9 — tuyệt đối không mang tên gói,
+     * tên hiển thị hay dữ liệu người dùng).
+     */
+    static String taoDichCanhBao(List<String> coRuiRo) {
+        List<String> sach = locCoAnToan(coRuiRo);
+        if (sach.isEmpty()) return ThongBaoCanhBao.DICH_DUNG_60S;
+        StringBuilder sb = new StringBuilder(ThongBaoCanhBao.DICH_DUNG_60S).append("?riskFlags=");
+        for (int i = 0; i < sach.size(); i++) {
+            if (i > 0) sb.append(',');
+            sb.append(sach.get(i));
+        }
+        return sb.toString();
     }
 
     private static final Deque<AppMoi> DEM = new ArrayDeque<>();
@@ -131,8 +186,12 @@ public class NhanAppMoi extends BroadcastReceiver {
             lucCuoi = bayGio;
         }
 
-        them(new AppMoi(goi, docTenHienThi(ctx, goi), docNguonCai(ctx, goi),
-                false, bayGio));
+        final String tenHienThi = docTenHienThi(ctx, goi);
+        final String nguonCai = docNguonCai(ctx, goi);
+        final GiamSatUngDung.ThongTinQuyenGoi ttQuyen = GiamSatUngDung.kiemTraQuyenGoiMoi(ctx, goi, nguonCai);
+
+        them(new AppMoi(goi, tenHienThi, nguonCai, false, bayGio,
+                ttQuyen.coRuiRo, ttQuyen.quyenYeuCau, ttQuyen.docDuocQuyen));
 
         /*
          * ⚠️ RECEIVER KHÔNG DỰNG MÀN CẢNH BÁO, VÀ KHÔNG QUYẾT ĐỊNH MỨC.
@@ -141,15 +200,15 @@ public class NhanAppMoi extends BroadcastReceiver {
          * bậc chữ bác đã chọn, và nơi có bộ luật DUY NHẤT. Ở đây chỉ dựng một
          * thông báo TRUNG TÍNH để mở app; câu chữ và nhãn do tầng web quyết.
          *
-         * Chuỗi ở đây CỐ Ý không mang nhãn rủi ro nào (§4.1) và không hứa hẹn
-         * gì — nó chỉ nói có việc cần xem, và mọi kết luận nằm sau khi mở app.
+         * Chỉ truyền các mã enum rủi ro quyền an toàn qua deep-link, không kèm dữ liệu người dùng.
          *
          * ✅ KHOẢN NỢ CHUỖI MÃ CỨNG ĐÃ TRẢ (23/9/2026): hai câu nằm ở `strings.xml`
          * theo ngôn ngữ máy (values / values-en), đúng §4.1.
          */
         ThongBaoCanhBao.hien(ctx,
                 ctx.getString(R.string.tb_app_moi_tieu_de),
-                ctx.getString(R.string.tb_app_moi_noi_dung));
+                ctx.getString(R.string.tb_app_moi_noi_dung),
+                taoDichCanhBao(ttQuyen.coRuiRo));
     }
 
     private static String goiCuoi = null;

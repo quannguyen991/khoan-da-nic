@@ -368,6 +368,13 @@ public class KhoanDaPlugin extends Plugin {
             o.put("installer", m.installer);   // null = cai bang tep .apk tai tay
             o.put("laCapNhat", m.laCapNhat);
             o.put("thoiDiem", m.luc);
+            JSArray perms = new JSArray();
+            if (m.quyenYeuCau != null) {
+                for (String p : m.quyenYeuCau) perms.put(p);
+            }
+            o.put("quyenYeuCau", perms);
+            o.put("docDuocQuyen", m.docDuocQuyen);
+            o.put("coQuyenRuiRo", m.coQuyenRuiRo != null && !m.coQuyenRuiRo.isEmpty());
             ds.put(o);
         }
         JSObject r = new JSObject();
@@ -867,6 +874,11 @@ public class KhoanDaPlugin extends Plugin {
         if (k.vanBan != null) r.put("vanBan", k.vanBan);
         if (k.anh != null) r.put("anh", k.anh);
         if (k.loiTat != null) r.put("loiTat", k.loiTat);
+        if (k.riskFlags != null && !k.riskFlags.isEmpty()) {
+            JSArray rf = new JSArray();
+            for (String f : k.riskFlags) rf.put(f);
+            r.put("riskFlags", rf);
+        }
         if (k.tuChup) r.put("tuChup", true);
         // §4.3 — ca hỏng có mã riêng, KHÔNG im lặng.
         if (k.maLoi != null) r.put("maLoi", k.maLoi);
@@ -1681,6 +1693,7 @@ public class KhoanDaPlugin extends Plugin {
             return;
         }
         DocThongBao.dongBoTuJson(getContext(), json);
+        BoLocTenMien.dongBoTuJson(getContext(), json);
         JSObject r = new JSObject();
         r.put("ok", true);
         call.resolve(r);

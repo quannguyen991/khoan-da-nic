@@ -1,14 +1,17 @@
 {
   "manifest_version": 3,
   "name": "Khoan Đã — Tiện ích cảnh giác trên trình duyệt",
-  "version": "1.0.0",
-  "description": "Sàng lọc Tầng 0 100% cục bộ trên máy tính: nhận diện tên miền mạo danh, link rút gọn, tệp APK và dấu hiệu xin mã OTP trên web chat.",
+  "version": "1.1.0",
+  "description": "Sàng lọc Tầng 0 100% cục bộ trên máy tính: đối chiếu danh sách hash offline, canh biểu mẫu OTP/CCCD/CVV/mật khẩu, cảnh báo tải .apk và công cụ điều khiển từ xa.",
   "permissions": [
     "activeTab"
   ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'none'"
+  },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Khoan Đã — Kiểm link & tin nhắn"
+    "default_title": "Khoan Đã — Kiểm link, biểu mẫu & tin nhắn"
   },
   "content_scripts": [
     {
@@ -20,7 +23,8 @@
         "tang0-rules.js",
         "content.js"
       ],
-      "run_at": "document_idle"
+      "run_at": "document_idle",
+      "all_frames": true
     }
   ]
 }
