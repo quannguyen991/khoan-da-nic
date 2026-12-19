@@ -1430,8 +1430,10 @@ const khoIntel = taoKho();
  * ⚠️ HỎNG THÌ KHO RỖNG, MÁY CHỦ VẪN CHẠY. Ra-đa là ngữ cảnh đi kèm; phân tích
  * lừa đảo không được chết theo một tệp dữ liệu gõ sai.
  */
+let ketQuaNapRaDa = null; // đọc ở /api/suc-khoe — null = chưa nạp được
 try {
   const kq = napTuDuLieu(khoIntel, require('./data/canh-bao-chinh-thuc.json'));
+  ketQuaNapRaDa = { nap: kq.nap, daDuyet: kq.daDuyet, loi: kq.loi.length };
   console.log(`[ra-da] nạp ${kq.nap} cảnh báo chính thức, ${kq.daDuyet} đã duyệt, ${kq.loi.length} lỗi`);
   for (const l of kq.loi) console.error('[ra-da]', l.id, l.ma);
 } catch (e) {
@@ -2001,6 +2003,21 @@ app.get('/api/suc-khoe', async (req, res) => {
      */
     kiemModel,
     kho,
+    /*
+     * 19/12/2026 — DỮ LIỆU CRAWL ĐÃ NẠP VÀO ĐƯỜNG PHÂN TÍCH. Chỉ số đếm và phiên bản, không có nội dung.
+     * `null` = KHÔNG nạp được (khác với 0 mục): §4.3 — không kiểm được ≠ đã kiểm, không thấy gì.
+     * `choDuyet` là mục Ra-đa chưa có người ký duyệt, người dùng chưa thấy.
+     */
+    duLieuDaNap: (() => {
+      let mienLua = null;
+      try { mienLua = require('./src/detect/mien-lua-da-biet').thongKeMienLua(); } catch { /* giữ null */ }
+      const r = ketQuaNapRaDa;
+      return {
+        mienLuaDaBiet: mienLua && mienLua.tongTenMien > 0 ? mienLua : null,
+        raDaChinhThuc: r ? { daNap: r.nap, daDuyet: r.daDuyet, choDuyet: r.nap - r.daDuyet, loi: r.loi } : null,
+        luatVersion: require('./src/version').RULE_VERSION,
+      };
+    })(),
     /**
      * Phần 3 (23/9/2026) — máy chủ có gửi được cảnh báo cho con không. `false` ⇒
      * mọi báo động ra `CHUA_CAU_HINH_PUSH`, và màn bố mẹ nói đúng như vậy.

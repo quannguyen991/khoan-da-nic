@@ -192,3 +192,14 @@ test('/api/suc-khoe cho biết AI có cấu hình hay không, KHÔNG lộ khoá'
   assert.strictEqual(typeof b.aiCauHinh, 'boolean');
   assert.ok(!JSON.stringify(b).includes('sk-'));
 });
+
+test('/api/suc-khoe khai dữ liệu crawl đã nạp: số đếm + phiên bản, không lộ tên miền', async () => {
+  const b = await (await fetch(goc + '/api/suc-khoe')).json();
+  const d = b.duLieuDaNap;
+  assert.ok(d, 'thiếu duLieuDaNap');
+  assert.ok(d.mienLuaDaBiet && d.mienLuaDaBiet.tongTenMien > 10000, 'chưa nạp danh sách tên miền');
+  assert.ok(d.raDaChinhThuc && d.raDaChinhThuc.daNap >= 7 && d.raDaChinhThuc.loi === 0);
+  assert.strictEqual(d.raDaChinhThuc.choDuyet, d.raDaChinhThuc.daNap - d.raDaChinhThuc.daDuyet);
+  assert.match(d.luatVersion, /^\d+\.\d+\.\d+$/);
+  assert.ok(!JSON.stringify(d).includes('vietinbamk'), 'không được lộ tên miền cụ thể');
+});
