@@ -88,7 +88,10 @@ module.exports = {
                                // 1.3.0 (2/9/2026): thêm extortion+transfer,
                                //   keepcall+fear+transfer, secrecy+isolation+transfer,
                                //   brandmismatch+pressure; coverstory+transfer 10->12
-  PROMPT_VERSION: '1.4.2',     // lời nhắc trong llm-extractor.js
+  PROMPT_VERSION: '1.4.3',     // lời nhắc trong llm-extractor.js
+                               // 1.4.3 (21/12/2026): thêm hướng dẫn & ví dụ D cho văn nói người cao tuổi
+                               //   kể lan man / tường thuật cuộc gọi đang diễn ra; nới khớp cụm mờ evidence
+                               //   (>= 75% token thật + cụm 3 từ gốc) và KHUNG_DANG_BI_DAT ở context-builder.js.
                                // 1.4.2 (26/11/2026): bổ sung mô tả MAN_ANALYZER_INJECTION bị khuyết trong
                                //   signal-descriptions.js và cấm rút gọn trích dẫn bằng "..." trong llm-extractor.js.
                                // 1.4.1 (26/11/2026): làm rõ ranh giới chiều hành động & phủ định trong

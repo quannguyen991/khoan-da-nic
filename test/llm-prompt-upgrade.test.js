@@ -54,6 +54,7 @@ test('llm-extractor.js CHI_THI giữ nguyên kỷ luật §4.2, hỗ trợ obfus
   assert.match(CHI_THI, /chuy3n t1en|O\.T\.P|V N e I D/);
   assert.match(CHI_THI, /disposable|VoIP|Zelle\/PayID|callback/i);
   assert.match(CHI_THI, /Ví dụ C, KHÔNG có tín hiệu nào/);
+  assert.match(CHI_THI, /Ví dụ D, người cao tuổi kể lan man/);
   assert.match(CHI_THI, /CẢNH BÁO \/ TUYÊN TRUYỀN/);
 
   for (const id of SIGNAL_IDS) {

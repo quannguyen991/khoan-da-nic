@@ -81,3 +81,12 @@ test('§6.4 — trích dẫn nối hai mảnh nguyên văn đúng thứ tự b�
   // Một trong hai mảnh không có thật hoặc bị dịch → loại.
   assert.ok(!validateEvidence(th('chuyển 1.200.000đ thuế giải ngân... before receiving money'), ctx));
 });
+
+test('văn nói người cao tuổi kể lan man — nới khớp cụm mờ (>= 75% token + cụm 3 từ gốc) nhưng vẫn chặn bịa/dịch', () => {
+  const ctx = buildContext('Con ơi sáng nay mẹ đi chợ về thì có số lạ gọi tự xưng cán bộ công an bảo mẹ chuyển 40 triệu sang tài khoản tạm giữ không thì chiều nay tới bắt.');
+  // AI bỏ qua vài hư từ / nối gọn nhẹ vế trong câu kể dài → giữ được
+  assert.ok(validateEvidence(th('chuyển 40 triệu sang tài khoản tạm giữ chiều nay tới bắt'), ctx));
+  // AI dịch sang tiếng Anh hoặc bịa hoàn toàn → vẫn chặn
+  assert.ok(!validateEvidence(th('move 40 million to safe holding account today'), ctx));
+  assert.ok(!validateEvidence(th('gửi tiền bitcoin vào ví điện tử ẩn danh ngay'), ctx));
+});

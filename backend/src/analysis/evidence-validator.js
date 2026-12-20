@@ -55,32 +55,86 @@ function trichDon(quote, ctx) {
  * nhận khi MỌI mảnh (≥ 3 ký tự) đều có thật nguyên văn đúng ngôn ngữ gốc và xuất
  * hiện theo đúng thứ tự từ trái sang phải (không cho dịch hay bịa mảnh nào).
  */
+/**
+ * Cắt dấu câu trang trí và so chuỗi con theo cụm từ khi AI lỡ tóm nhẹ hoặc lệch
+ * dấu phẩy/hư từ trong lời kể lan man (nhưng KHÔNG bao giờ cho dịch ngôn ngữ
+ * khác hay bịa toàn bộ — đòi hỏi cả tỉ lệ phủ token thật >= 75% lẫn ít nhất
+ * một chuỗi từ liên tiếp >= 3 từ có mặt nguyên văn trong bản gốc).
+ */
+function boDauCauNhe(s) {
+  return String(s || '')
+    .replace(/[,.;:!?()"'“”‘’[\]{}…]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function trichKhopCumMo(quote, ctx) {
+  const qNorm = boDauCauNhe(chuanHoaTrich(quote));
+  const tu = qNorm.split(' ').filter(Boolean);
+  // Chỉ áp cho cụm dài >= 4 từ để tránh bẫy 1–2 từ trùng ngẫu nhiên hay bản dịch ngắn ("safe account")
+  if (tu.length < 4) return false;
+
+  const gocNorm = boDauCauNhe(ctx.normalized);
+  const gocFold = boDau(gocNorm);
+  const tuFold = tu.map((t) => boDau(t));
+
+  // Kiểm chuỗi 3 từ liên tiếp có thật trong bản gốc (chống bịa/dịch)
+  let coCum3 = false;
+  for (let i = 0; i <= tu.length - 3; i += 1) {
+    const c3 = tu.slice(i, i + 3).join(' ');
+    const c3f = tuFold.slice(i, i + 3).join(' ');
+    if (gocNorm.includes(c3) || gocFold.includes(c3f)) {
+      coCum3 = true;
+      break;
+    }
+  }
+  if (!coCum3) return false;
+
+  // Đếm từ dài >= 2 ký tự thật sự xuất hiện đúng thứ tự trái -> phải trong bản gốc
+  const tuNghia = tuFold.filter((t) => t.length >= 2);
+  if (tuNghia.length < 4) return false;
+  let pos = 0;
+  let trung = 0;
+  for (const w of tuNghia) {
+    const idx = gocFold.indexOf(w, pos);
+    if (idx >= 0) {
+      trung += 1;
+      pos = idx + w.length;
+    }
+  }
+  return trung / tuNghia.length >= 0.75;
+}
+
 function trichCoThat(quote, ctx) {
   if (trichDon(quote, ctx)) return true;
-  if (typeof quote !== 'string' || !/(?:\.{3}|…)/.test(quote)) return false;
-  const manh = quote.split(/\s*(?:\.{3}|…)\s*/).map((m) => m.trim()).filter(Boolean);
-  if (manh.length < 2 || manh.some((m) => m.length < 3)) return false;
+  if (typeof quote === 'string' && /(?:\.{3}|…)/.test(quote)) {
+    const manh = quote.split(/\s*(?:\.{3}|…)\s*/).map((m) => m.trim()).filter(Boolean);
+    if (manh.length >= 2 && manh.every((m) => m.length >= 3)) {
+      let viTriNorm = 0;
+      const khopNorm = manh.every((m) => {
+        const q = chuanHoaTrich(m);
+        if (!q) return false;
+        const idx = ctx.normalized.indexOf(q, viTriNorm);
+        if (idx < 0) return false;
+        viTriNorm = idx + q.length;
+        return true;
+      });
+      if (khopNorm) return true;
 
-  let viTriNorm = 0;
-  const khopNorm = manh.every((m) => {
-    const q = chuanHoaTrich(m);
-    if (!q) return false;
-    const idx = ctx.normalized.indexOf(q, viTriNorm);
-    if (idx < 0) return false;
-    viTriNorm = idx + q.length;
-    return true;
-  });
-  if (khopNorm) return true;
-
-  let viTriFold = 0;
-  return manh.every((m) => {
-    const qf = boDau(chuanHoaTrich(m));
-    if (!qf) return false;
-    const idx = ctx.folded.indexOf(qf, viTriFold);
-    if (idx < 0) return false;
-    viTriFold = idx + qf.length;
-    return true;
-  });
+      let viTriFold = 0;
+      const khopFold = manh.every((m) => {
+        const qf = boDau(chuanHoaTrich(m));
+        if (!qf) return false;
+        const idx = ctx.folded.indexOf(qf, viTriFold);
+        if (idx < 0) return false;
+        viTriFold = idx + qf.length;
+        return true;
+      });
+      if (khopFold) return true;
+    }
+    return false;
+  }
+  return trichKhopCumMo(quote, ctx);
 }
 
 /**
@@ -115,16 +169,34 @@ function doanChongLanDon(quote, ctx) {
 
 function doanChongLan(quote, ctx) {
   const trucTiep = doanChongLanDon(quote, ctx);
-  if (trucTiep.length > 0 || typeof quote !== 'string' || !/(?:\.{3}|…)/.test(quote)) {
-    return trucTiep;
+  if (trucTiep.length > 0 || typeof quote !== 'string') return trucTiep;
+
+  if (/(?:\.{3}|…)/.test(quote)) {
+    const manh = quote.split(/\s*(?:\.{3}|…)\s*/).map((m) => m.trim()).filter((m) => m.length >= 3);
+    if (manh.length < 2) return [];
+    const daThay = new Set();
+    const ra = [];
+    for (const m of manh) {
+      for (const d of doanChongLanDon(m, ctx)) {
+        if (!daThay.has(d.index)) { daThay.add(d.index); ra.push(d); }
+      }
+    }
+    return ra;
   }
-  const manh = quote.split(/\s*(?:\.{3}|…)\s*/).map((m) => m.trim()).filter((m) => m.length >= 3);
-  if (manh.length < 2) return [];
+
+  // Fallback khớp đoạn theo cụm 3 từ liên tiếp khi `trichKhopCumMo` đã xác nhận quote thật
+  const tu = boDauCauNhe(chuanHoaTrich(quote)).split(' ').filter(Boolean);
+  if (tu.length < 4) return [];
   const daThay = new Set();
   const ra = [];
-  for (const m of manh) {
-    for (const d of doanChongLanDon(m, ctx)) {
-      if (!daThay.has(d.index)) { daThay.add(d.index); ra.push(d); }
+  for (let i = 0; i <= tu.length - 3; i += 1) {
+    const c3f = boDau(tu.slice(i, i + 3).join(' '));
+    for (const d of ctx.segments) {
+      const df = boDau(boDauCauNhe(d.normalized));
+      if (!daThay.has(d.index) && df.includes(c3f)) {
+        daThay.add(d.index);
+        ra.push(d);
+      }
     }
   }
   return ra;

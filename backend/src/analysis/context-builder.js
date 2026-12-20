@@ -613,10 +613,19 @@ const KHUNG_QUA_KHU = new RegExp([
   '^\\s*i\\s+(told|sent|transferred|paid|gave|installed|opened|called)',
   // Mở rộng mốc thời gian quá khứ: "Năm ngoái mẹ suýt bị lừa…" là lời KỂ LẠI,
   // không phải yêu cầu đang diễn ra.
-  '^\\s*(hôm qua|hôm trước|tuần trước|tháng trước|năm ngoái|năm trước|dạo trước|hồi đó|lúc nãy|ban nãy)',
+  // ⚠️ "lúc nãy" / "ban nãy" / "hồi sáng" KHÔNG có mặt ở đây nếu ngay trong câu đang
+  // kể lại lời người lạ thúc ép chuyển tiền / đọc mã / cài app (bảo vệ qua `KHUNG_TUONG_THUAT_DANG_BI_DAT`).
+  '^\\s*(hôm qua|hôm trước|tuần trước|tháng trước|năm ngoái|năm trước|dạo trước|hồi đó)',
   '\\b(suýt|đã từng|có lần)\\b[^.]{0,20}(bị lừa|mắc lừa)',
   '^\\s*[^.,]{0,30}\\btôi đã\\s',
 ].join('|'));
+
+/**
+ * Người cao tuổi kể lại việc VỪA XẢY RA ("nó bảo tôi chuyển ngay", "bên kia
+ * cứ giục đọc mã OTP", "anh công an dọa không nộp là bắt") — không phải chuyện
+ * đã xong từ lâu, nên phải giữ `request_command` nếu có động từ rủi ro.
+ */
+const KHUNG_DANG_BI_DAT = /(nó|họ|bên kia|anh (?:ấy|ta|công an)|cán bộ|nhân viên|người ta|đầu dây)[^.]{0,35}(bảo|nói|dọa|doạ|giục|hối|bắt|yêu cầu|đòi|ép)[^.]{0,40}(chuyển|gửi|nộp|đọc|nhập|cài|tải|bấm|mở|khóa|khoá|bắt)/;
 
 const KHUNG_TU_QUYET = new RegExp([
   'i\\s+(want|need|decided|am going|chose)\\s+to',
@@ -956,12 +965,12 @@ function phanLoai(n) {
 
   // C.3 bẫy 4: chỉ nhận quá khứ khi nó ở MỆNH ĐỀ CHÍNH (đầu câu).
   // "…to the account I gave you" nằm giữa câu — là mệnh đề phụ, không tính.
-  if (KHUNG_QUA_KHU.test(n)) return 'past_event';
+  if (KHUNG_QUA_KHU.test(n) && !KHUNG_DANG_BI_DAT.test(n)) return 'past_event';
 
   // §12 — khung "tự quyết định" CÓ THỂ BỊ BÁC BỎ. Xem khối KHUNG_DOI_HOI.
   // Không ai vừa "tự quyết định" vừa bị hối chuyển tiền vào một tài khoản.
   if (KHUNG_TU_QUYET.test(n) && !KHUNG_DOI_HOI.test(n)) return 'self_directed';
-  if (KHUNG_MENH_LENH.test(n)) return 'request_command';
+  if (KHUNG_MENH_LENH.test(n) || KHUNG_DANG_BI_DAT.test(n)) return 'request_command';
 
   // C.3 bẫy 1 + 2: không nhận ra được thì là `unknown` — và `unknown` VẪN ĐƯỢC
   // PHÂN TÍCH. Danh tính và sức ép hầu như luôn nằm ở câu tường thuật.

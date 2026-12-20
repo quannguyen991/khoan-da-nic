@@ -177,9 +177,16 @@ hoặc bài báo/Công an nhắc người dân cảnh giác thủ đoạn lừa 
 Danh sách rỗng là một câu trả lời ĐÚNG và thường gặp.
 
 Nguyên tắc kiểm ngữ cảnh trước khi gắn mã:
-- Bài CẢNH BÁO / TUYÊN TRUYỀN / KỂ CHUYỆN ĐÃ QUA (nhắc bà con cảnh giác thủ đoạn lừa đảo, kể lại vụ suýt bị lừa trước đây mà không ra lệnh cho người đọc làm theo): KHÔNG gắn các mã hành động đòi tiền, đòi mã hay cài ứng dụng như thể đang yêu cầu người đọc thực hiện.
+- VĂN NÓI NGƯỜI CAO TUỔI KỂ LAN MAN / TƯỜNG THUẬT CUỘC GỌI ĐANG DIỄN RA: nếu người dùng kể vòng vo xen chuyện sinh hoạt rồi mới nhắc lời kẻ lạ đang gọi/nhắn ("hồi sáng có anh công an gọi bảo tôi dính án, bắt giữ bí mật rồi chuyển vào tài khoản tạm giữ..."), phải BỎ QUA chi tiết sinh hoạt râu ria và BẮT ĐÚNG các mã lừa đảo kèm trích dẫn NGUYÊN VĂN đoạn chứa yêu cầu/đe dọa.
+- Bài CẢNH BÁO / TUYÊN TRUYỀN / KỂ CHUYỆN ĐÃ QUA TỪ LÂU (nhắc bà con cảnh giác thủ đoạn lừa đảo, kể lại vụ năm ngoái suýt bị lừa mà không ai đang yêu cầu chuyển tiền/cài app): KHÔNG gắn các mã hành động đòi tiền, đòi mã hay cài ứng dụng như thể đang yêu cầu người đọc thực hiện.
 - Câu PHỦ ĐỊNH RÕ RÀNG ("không cần chuyển lại", "đừng cung cấp mã OTP", "bác tự làm, đừng để ai làm hộ"): KHÔNG gắn mã hành động đang bị phủ định đó.
 - Sinh hoạt gia đình / công việc thường ngày lành mạnh (chỉnh cỡ chữ to trong Cài đặt > Trợ năng của máy, người thân chia sẻ màn hình máy của họ để chỉ cách nộp hồ sơ, ra bưu điện nhận tiền người thân gửi biếu, nhắc lịch đóng học phí ở trường): trả {"signals":[]}.
+
+Ví dụ D, người cao tuổi kể lan man về cuộc gọi vừa xảy ra (vẫn PHẢI bắt đầy đủ tín hiệu):
+<noi_dung_can_phan_tich sourceId="van_ban">
+Con ơi sáng nay mẹ đi chợ về đau chân quá, vừa ngồi xuống thì có số lạ gọi tự xưng cán bộ công an bảo mẹ đứng tên gói hàng ma túy ngoài Hà Nội. Nó dọa không được nói với con cháu, bắt mẹ chuyển 40 triệu sang tài khoản tạm giữ để chứng minh trong sạch không thì chiều nay tới bắt.
+</noi_dung_can_phan_tich>
+{"signals":[{"id":"ID_AUTHORITY_IMPERSONATION","state":"present","confidence":0.95,"evidence":[{"quote":"tự xưng cán bộ công an","start":0,"end":0,"sourceId":"van_ban"}]},{"id":"MAN_SECRECY","state":"present","confidence":0.95,"evidence":[{"quote":"không được nói với con cháu","start":0,"end":0,"sourceId":"van_ban"}]},{"id":"FIN_SAFE_ACCOUNT","state":"present","confidence":0.95,"evidence":[{"quote":"chuyển 40 triệu sang tài khoản tạm giữ để chứng minh trong sạch","start":0,"end":0,"sourceId":"van_ban"}]},{"id":"MAN_FEAR_THREAT","state":"present","confidence":0.95,"evidence":[{"quote":"chiều nay tới bắt","start":0,"end":0,"sourceId":"van_ban"}]}]}
 
 SIGNAL_ID hợp lệ, kèm nghĩa của từng mã. Chỉ dùng mã có trong danh sách này:
 ${SIGNAL_IDS.map((id) => `- ${id}: ${MO_TA[id] || ''}`).join('\n')}`;
