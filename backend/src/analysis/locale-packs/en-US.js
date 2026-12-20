@@ -11,10 +11,11 @@
  * Tên app thanh toán (Venmo, Zelle) là TỪ VỰNG, không phải tín hiệu rủi ro.
  */
 
-module.exports = {
+const pack = {
   locale: 'en-US',
   language: 'en',
-  localePackVersion: 'en-US@1.1.3',   // 1.1.3 (26/11/2026): Find My/Apple ID phishing, wrong account/syntax counter-transfer, AI package activation fee, room scarcity
+  localePackVersion: 'en-US@1.5.0',   // 1.5.0 (12/12/2026): Wave-3 Global EN (AU/UK/SG/CA tolls/post/tax), macOS ClickFix, WhatsApp task, BEC wire, split e-invoice, obfuscated OTP
+                                      // 1.4.0 (12/12/2026): Wave-2 ClickFix/seed-phrase/drainer/e-invoice/FindMy/AI-bot + EN/Mixed parity recall push
                                       // 1.1.2 (26/11/2026): account takeover borrow-transfer, wrong transfer memo, watch-videos-to-earn, inheritance scam
                                       // 1.1.1 (25/9/2026): lời kể lại "the bank says/told me to transfer", "or my account gets locked"
                                       // 1.1.0 (25/9/2026): WEB_QR_TO_LOGIN_PAYMENT
@@ -605,3 +606,536 @@ module.exports = {
   deviceTerms: ['anydesk', 'teamviewer', 'screen share', 'accessibility'],
   moneyMoveTerms: ['transfer', 'wire', 'send', 'move funds'],
 };
+
+const EXPANSIONS_2026 = {
+  // ── Credentials & Login ────────────────────────────────────────────────────
+  CRED_OTP_SHARE: [
+    { pattern: '\\b(6|six)[ -]?(digit|number)s?\\b[^.]{0,35}\\b(code|otp|pin|cancellation code|passcode|verification)\\b', scope: 'action' },
+    { pattern: '\\b(read|tell|give|send|repeat)[^.]{0,20}\\b(me|us|back)\\b[^.]{0,25}\\b(all )?(6|six)[ -]?(digit|number)s?\\b', scope: 'action' },
+    { pattern: '\\b(read|tell|repeat)\\b[^.]{0,20}\\b(it|them)\\b[^.]{0,15}\\b(out|aloud|to me|over the phone)\\b[^.]{0,30}\\b(stop|cancel|block|reverse|officer)\\b', scope: 'action' },
+    { pattern: '\\b(code|passcode)\\b[^.]{0,25}\\b(sent|coming)\\b[^.]{0,20}\\bto (your|ur) phone\\b[^.]{0,30}\\b(read|tell|send|share|give)\\b', scope: 'action' },
+    { pattern: '\\b(cancellation code|security code)[^.]{0,30}\\b(read it (out|aloud)|send it)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(read|provide|share)\\b[^.]{0,20}\\b(us )?the session code\\b', scope: 'action' },
+    { pattern: '\\bask (them|him|her|the user) for the (six|6)[ -]?digit code\\b', scope: 'any' },
+    { pattern: '\\b(read|tell|send|n[oó]i)[^.]{0,20}\\b(all )?(six|6) digits\\b', scope: 'action' },
+    { pattern: '\\b(security (m[aã]|code))[^.]{0,35}\\b(read|send|sent)\\b', scope: 'action' },
+    { pattern: '\\bauthenticator code\\b', scope: 'action' },
+    { pattern: '\\b(2fa (authenticator )?code|sms verification code|otp bank)\\b', scope: 'action' },
+  ],
+  CRED_PASSWORD_PIN: [
+    { pattern: '\\b(verify|confirm|enter|reset|provide|re-?authenticate)\\b[^.]{0,30}\\b(your )?(corporate )?(apple id|icloud|microsoft 365|bank|online banking|zelle|paypal|account) password\\b', scope: 'action' },
+    { pattern: '\\b(enter|provide)\\b[^.]{0,20}\\byour password\\b[^.]{0,35}\\b(verification|authenticator|lockout|prevent)\\b', scope: 'action' },
+    { pattern: '\\b(pin|passcode)\\b[^.]{0,25}\\bto (verify|unlock|claim|clear|release)\\b', scope: 'action' },
+    { pattern: '\\b(enter|verify|share|input|sync|type|provide|send|supply)\\b[^.]{0,35}\\b((seed|recovery|mnemonic|secret)+ phrase|private key|mnemonic|(12|24|twelve|twenty[- ]four)[- ]?words? (seed|recovery|mnemonic|secret)+ phrase)\\b', scope: 'action' },
+    { pattern: '\\bcredit card pin\\b[^.]{0,30}\\bbilling zip\\b', scope: 'action' },
+  ],
+  CRED_CARD_SECRET: [
+    { pattern: '\\b(security|cvv|cvc|3[ -]?digit)\\b[^.]{0,25}\\b(number|code) on (the )?back\\b', scope: 'action' },
+    { pattern: '\\b(tap|hold|place)\\b[^.]{0,30}\\b(physical )?(bank|debit|credit) card\\b[^.]{0,35}\\bphone\\b', scope: 'action' },
+    { pattern: '\\b(update|verify|re-?enter|re-?confirm)\\b[^.]{0,30}\\b(card number|billing|payment|credit card) (details|cvv)\\b', scope: 'action' },
+    { pattern: '\\bentering your credit card details\\b[^.]{0,25}\\bbilling zip\\b', scope: 'action' },
+  ],
+  CRED_BANK_LOGIN: [
+    { pattern: '\\b(sign in|log in|login|verify)\\b[^.]{0,30}\\b(with )?(your )?(apple id|paypal|bank|chase|wells fargo|coinbase|binance)\\b[^.]{0,30}\\b(within|tap|link|alert|suspend)\\b', scope: 'action' },
+    { pattern: '\\b(find my iphone|icloud lock|apple id)\\b[^.]{0,40}\\b(locked|disabled|sign in|log in|erase|locate)\\b', scope: 'action' },
+    { pattern: '\\b(log into|open)\\b[^.]{0,20}\\byour (bank|banking|checking) account\\b[^.]{0,35}\\b(while|watch|refund|screen)\\b', scope: 'action' },
+    { pattern: '\\b(appeal (form|link)|partner verification portal)\\b', scope: 'action' },
+    { pattern: '\\bnhap so tai khoan[^.]{0,30}\\bmat khau ngan hang\\b', scope: 'action' },
+  ],
+  CRED_ID_BIOMETRIC_DOCS: [
+    { pattern: '\\b(photo|picture|scan|upload|send)\\b[^.]{0,25}\\b(front and back of )?(your )?(driver license|passport|ssn|social security|national id|taxpayer id)\\b', scope: 'action' },
+    { pattern: '\\b(tax|compliance|taxpayer) (file|identity)\\b[^.]{0,25}\\b(do not match|misuse|suspended)\\b', scope: 'action' },
+  ],
+
+  // ── Financial / Transfers ──────────────────────────────────────────────────
+  FIN_TRANSFER_REQUEST: [
+    { pattern: '\\b(transfer|send|pay|wire|deposit|process|remit)\\b[^.]{0,40}\\b(usd|usdc|usdt|\\$\\d|fee|bond|charge|deposit|coins|balance|counter-?transfer|bail( money)?|tax wire|half)\\b[^.]{0,45}\\b(account|acct|wallet|today|now|tonite|tonight|right away|vendor|escrow|binance|to (avoid|clear|suspend|activate|prevent|release|unlock|lock)|before)\\b', scope: 'action' },
+    { pattern: '\\b(pay|settle)\\b[^.]{0,25}\\b(the )?(unpaid )?(toll|fine|penalty|assessment|clearance|storage|service|recovery|refund)\\b[^.]{0,25}\\b(immediately|today|now|via|before)\\b', scope: 'action' },
+    { pattern: '\\b(refund|profit)\\b[^.]{0,30}\\btransfer\\b[^.]{0,20}\\$\\d', scope: 'action' },
+    { pattern: '\\b(zelle|venmo|cashapp|paypal)\\b[^.]{0,30}\\b(a |send |transfer |pay back |reverse )[^.]{0,20}\\$\\d', scope: 'action' },
+    { pattern: '\\b(phi giu cho|nop khoan phi)\\b[^.]{0,40}\\b(trung tuyen|hoan tat ho so)\\b', scope: 'action' },
+    { pattern: '\\b(purchase|sign) our \\$[\\d,]+ lifetime timeshare\\b', scope: 'action' },
+    { pattern: '\\bwire \\$[\\d,]+ (back )?to our (corporate |home-office )?(software|it) vendor\\b', scope: 'action' },
+  ],
+  FIN_SAFE_ACCOUNT: [
+    { pattern: '\\b(government|federal|police|bank|protected|vault|escrow|safety) (safe )?(account|wallet)\\b[^.]{0,40}\\b(transfer|move|deposit|protect|secure|keep)\\b', scope: 'action' },
+    { pattern: '\\b(deposit|insert|feed)\\b[^.]{0,30}\\b(cash|money)\\b[^.]{0,25}\\b(into|at) (a |the )?(bitcoin|crypto) atm\\b', scope: 'action' },
+    { pattern: '\\b(send|zelle|transfer)\\b[^.]{0,25}\\bmoney to yourself\\b[^.]{0,25}\\b(protect|verify|cancel)\\b', scope: 'action' },
+  ],
+  FIN_CASH_COURIER: [
+    { pattern: '\\b(prepare|put|place|withdraw)\\b[^.]{0,35}\\b(in )?cash\\b[^.]{0,45}\\b(hand|give) (it|the cash|the envelope)?\\s*to (the )?(authorised |authorized )?courier\\b', scope: 'action' },
+    { pattern: '\\b(courier|agent|representative)\\b[^.]{0,30}\\b(carrying|with) (the )?(code|reference)\\b[^.]{0,30}\\b(collect|pick up) (the )?cash\\b', scope: 'action' },
+    { pattern: '\\bput\\b[^.]{0,15}\\$\\d[^.]{0,20}\\bin an envelope\\b', scope: 'action' },
+  ],
+  FIN_GIFT_CARD_PAYMENT: [
+    { pattern: '\\b(buy|purchase|get)\\b[^.]{0,30}\\b(\\d+|two|three|four|five|six|prepaid)?\\s*(gift|prepaid|apple|steam|google play|razor|target|walmart)?\\s*(cards?|vouchers?)\\b[^.]{0,40}\\b(codes?|numbers?|pins?|pics?|photo|scratch|activate|clear)\\b', scope: 'action' },
+    { pattern: '\\bscratch\\b[^.]{0,25}\\b(the )?(panels?|codes?)\\b[^.]{0,30}\\b(photo|photograph|email|send)\\b', scope: 'action' },
+    { pattern: '\\bprepaid (cards?|vouchers?|validation purchase)\\b', scope: 'action' },
+    { pattern: '\\bselected for a prepaid reward worth \\$', scope: 'action' },
+  ],
+  FIN_PRECIOUS_METAL_PURCHASE: [
+    { pattern: '\\b(buy|purchase|convert)\\b[^.]{0,30}\\bgold bars?\\b[^.]{0,35}\\b(courier|federal|protect|treasury|safe)\\b', scope: 'action' },
+  ],
+  FIN_CRYPTO_TRANSFER: [
+    { pattern: '\\b(digital-?asset|digital-?income|crypto|usdt|usdc|bitcoin|btc|eth|trc20|erc20|coinbase|binance)\\b[^.]{0,40}\\b(account|wallet|transfer|send|deposit|coins?|wire|remit|arbitrage)\\b', scope: 'action' },
+    { pattern: '\\bsend\\b[^.]{0,20}\\b\\d+\\s*coins\\b[^.]{0,25}\\bto\\b', scope: 'action' },
+    { pattern: '\\b(connect\\s*wallet|claim (your )?(airdrop|tokens?)|approve transaction|wallet drainer)\\b[^.]{0,40}\\b(claim|sync|verify|bonus|eligibility|unlock|airdrop|mint)\\b', scope: 'action' },
+    { pattern: '\\bwallet not active\\b', scope: 'action' },
+  ],
+  FIN_RECOVERY_FEE: [
+    { pattern: '\\b(refundable )?(activation tax|release fee|clearance tax|compliance tax|recovery fee|unlock fee|validation purchase|withdrawal tax|capital gains tax deposit|liquidity verification tax|wallet verification fee)\\b', scope: 'action' },
+    { pattern: '\\b(pay|transfer|send|deposit|remit)\\b[^.]{0,35}\\b(tax|fee|charge|counter-?transfer)\\b[^.]{0,45}\\b(release|activate|withdraw|profit|refund|pending balance|frozen|unlock( your funds)?|earnings)\\b', scope: 'action' },
+    { pattern: '\\b(clear your frozen|all earnings unlock|negative balance)\\b[^.]{0,35}\\b(deposit|recharge|top ?up|clear|usdc|usdt|combo order)\\b', scope: 'action' },
+    { pattern: '\\breclaim (your )?(lost|scammed|stolen) (funds|money|crypto)\\b', scope: 'action' },
+  ],
+  FIN_ORG_CLAIM_PERSONAL_ACCOUNT: [
+    { pattern: '\\b(compliance bond|tax|penalty|warrant|settlement|customs|court)\\b[^.]{0,40}\\b(transfer|send|pay)\\b[^.]{0,30}\\b(fake acct|test account|personal account)\\b', scope: 'action' },
+  ],
+  FIN_NEW_RECIPIENT: [
+    { pattern: '\\bsent to my friend\\b[^.]{0,20}\\b(zelle|venmo|cashapp|account)\\b', scope: 'action' },
+    { pattern: '\\b(new vendor account|acquisition escrow counsel|beneficiary account)\\b', scope: 'action' },
+  ],
+  FIN_RECIPIENT_NAME_MISMATCH: [
+    { pattern: '\\b(account|beneficiary) name\\b[^.]{0,30}\\b(partner|treasurer|director|agent|representative)\\b[^.]{0,30}\\b(instead|temporarily|shows)\\b', scope: 'action' },
+    { pattern: '\\b(so tai khoan|account)\\b[^.]{0,20}\\b(ten doi tac|different recipient name)\\b', scope: 'action' },
+  ],
+  FIN_REPEATED_TRANSFER_PRESSURE: [
+    { pattern: '\\b(wrong syntax|system error|stuck order|frozen combo order|combo order)\\b[^.]{0,45}\\b(transfer again|deposit more|counter-?transfer|top ?up|sending \\$\\d)\\b', scope: 'action' },
+  ],
+
+  // ── Device / Remote / App / Support ────────────────────────────────────────
+  DEV_REMOTE_CONTROL_APP: [
+    { pattern: '\\b(open|install|download|launch)\\b[^.]{0,25}\\b(the )?(remote[- ]support program|anydesk|teamviewer|ultraviewer|screenconnect|logmein|zoho assist|quick assist|rustdesk|splashtop)\\b', scope: 'action' },
+  ],
+  DEV_SCREEN_SHARE_BANKING: [
+    { pattern: '\\b(share your screen|screen share)\\b[^.]{0,45}\\b(bank|wallet|transfer|remove the infection|while you watch|login|sign in)\\b', scope: 'action' },
+    { pattern: '\\bopen the wallet page\\b[^.]{0,30}\\bshare your screen\\b', scope: 'action' },
+  ],
+  DEV_INSTALL_APK_UNKNOWN: [
+    { pattern: '\\b(install|download)\\b[^.]{0,30}\\b(the |our )?(case-?verification|security|tracking|support|refund|tax|trading|verification)[ -]?(app|tool|program|apk)\\b', scope: 'action' },
+    { pattern: '\\b(install|sideload|download|open|extract|run|launch)\\b[^.]{0,45}(\\.|\\b)(apk|exe|msi|mobileconfig|bat|lnk|iso|vbs|ps1)\\b', scope: 'action' },
+    { pattern: '\\b(extract|open)[^.]{0,45}\\.(zip|rar|7z)\\b[^.]{0,45}\\b(msi|exe|executable|tool|enable macros)\\b', scope: 'action' },
+    { pattern: '\\b(open|use|using|press|hit|hold)\\b[^.]{0,30}\\b(windows\\s*\\+?\\s*r|win\\s*\\+?\\s*r|run dialog)\\b[^.]{0,60}\\b(powershell|mshta|cmd|curl|paste|ctrl\\s*\\+?\\s*v|verify)\\b', scope: 'action' },
+    { pattern: '\\b(powershell|mshta)\\b[^.]{0,35}\\b(irm|iex|invoke-expression|-enc|http|verification script)\\b', scope: 'action' },
+  ],
+
+  // ── Identity Impersonation ─────────────────────────────────────────────────
+  ID_AUTHORITY_IMPERSONATION: [
+    { pattern: '\\b(court enforcement|warrant review|arrest order|government compliance review|police cybercrime|customs processing|federal trade|sheriff|marshal|court officer|stop the officers|officers (are )?(already )?(scheduled|come today|travelling|traveling|on the way))\\b', scope: 'any' },
+    { pattern: '\\bunpaid (legal bond|traffic violation fine|toll|court fine)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\blegal review starts\\b', scope: 'any' },
+    { pattern: '\\btrung tuyen\\b[^.]{0,25}\\bhoan tat ho so\\b', scope: 'action' },
+  ],
+  ID_TAX_BENEFIT_IMPERSONATION: [
+    { pattern: '\\b(irs|hmrc|ato|tax enforcement|tax unit|taxpayer identity|tax file|social security|ssa|medicare)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(tax refund|stimulus|senior[- ]?support payment|student loan forgiveness)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(e-?invoice|tax (statement|return|notice|summons)|archive_q4)\\b[^.]{0,45}\\.(exe|msi|zip|rar|lnk|iso)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\bcuc thue\\b[^.]{0,35}\\bhoan thue\\b', scope: 'action' },
+  ],
+  ID_TECH_SUPPORT_IMPERSONATION: [
+    { pattern: '\\b(computer security desk|microsoft defender|windows support|geek squad|norton|mcafee|senior support specialist|support adviser|tech support alert|technician assigned|meta (trademark|business|support))\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(router|home computer|pc)\\b[^.]{0,30}\\b(virus|malware|hacked|infected|credential-?stealing|damaged security module|sending errors)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(repair session|remove the infection)\\b', scope: 'khong_canh_bao' },
+  ],
+  ID_DELIVERY_IMPERSONATION: [
+    { pattern: '\\b(usps|royal mail|evri|dhl|fedex|ups|parcel clearance desk|parcel status notification|sorting centre|sorting center|delivery adviser|customs processing)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(parcel|package|shipment)\\b[^.]{0,55}\\b(incomplete (recipient )?details|stuck at depot|waitin(g)? in warehouse|administrative hold|customs hold|storage fee|inspection charge|import bond|redelivery fee)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(airbnb|booking(\\.com)?)\\b[^.]{0,40}\\b(verification|reservation|cancelled|auto-cancel|host)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\bdriver\\b[^.]{0,25}\\b(cant|cannot) release\\b', scope: 'khong_canh_bao' },
+  ],
+  ID_UTILITY_IMPERSONATION: [
+    { pattern: '\\b(ez-?pass|sunpass|fastrak|toll agency|unpaid toll)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(power|electricity|water|gas) company\\b[^.]{0,30}\\b(disconnected|shut off|overdue)\\b', scope: 'khong_canh_bao' },
+  ],
+  ID_BANK_IMPERSONATION: [
+    { pattern: '\\b(paypal|zelle|venmo|cashapp|chase|wells fargo|bank of america|citibank|hsbc|barclays|revolut|fraud (prevention )?department|claims desk|claims team)\\b[^.]{0,35}\\b(alert|frozen|unauthorized|refund|review|cancellation|verify|here)\\b', scope: 'khong_canh_bao' },
+  ],
+  ID_EMPLOYER_JOB_IMPERSONATION: [
+    { pattern: '\\bconfidential request from the ceo\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(ceo|cfo|managing director)\\b[^.]{0,40}\\b(speaking|video call|zoom call|wire|cell phone|summit|confidential)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(remote (graphic|data|tiktok)|marketing executive)\\b[^.]{0,35}\\b(offer|hired|salary|job|rating)\\b', scope: 'khong_canh_bao' },
+  ],
+  ID_FAMILY_IMPERSONATION: [
+    { pattern: '\\b(mom|dad),? my phone (fell|broke|is broken)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(grandpa|grandma)\\b[^.]{0,45}\\b(crying|arrested|fender bender|crashed|car accident|bail)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\btexting from a friend\\b', scope: 'khong_canh_bao' },
+  ],
+  ID_FAMILY_EMERGENCY_THIRD_PARTY: [
+    { pattern: '\\b(grandson|granddaughter|son|daughter|nephew|niece|cousin)\\b[^.]{0,35}\\b(in jail|arrested|bail|accident|hospital|er)\\b[^.]{0,40}\\b(wire|cash|courier|do not tell)\\b', scope: 'action' },
+  ],
+  ID_RECOVERY_SUPPORT_IMPERSONATION: [
+    { pattern: '\\b(cyber recovery|asset recovery|blockchain forensic|fraud recovery unit)\\b', scope: 'action' },
+  ],
+
+  // ── Manipulation & Pressure ────────────────────────────────────────────────
+  MAN_EXTORTION_MEDIA_THREAT: [
+    { pattern: '\\b((recorded|captured) (private )?(video from )?your webcam|pegasus spyware)\\b', scope: 'any' },
+    { pattern: '\\b(broadcast|send|leak|email) (the )?(video|clip|photos)[^.]{0,30}\\bto (your |every )?(family|contacts|coworkers|colleague)\\b', scope: 'any' },
+  ],
+  MAN_FEAR_THREAT: [
+    { pattern: '\\b(arrest (order|warrant)|warrant review|officers (are )?(already )?(scheduled|come today|travelling|traveling|on the way)|prevent return to sender|prevent cancellation|prevent account lockout|license suspension|avoid suspension|service charge|unresolved assessment|suspend collection|go to county jail|police are holding me|permanently (unpublished|suspended)|to stop late penalty billing|avoid immediate towing)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(spreading a (banking )?virus|hackers are inside|could be hacked|credential-?stealing|affected by a|damaged security module|sending errors all night|unusual sign-?in alert|unauthorised transfer|will be cancelled in \\d+ hours)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(administrative hold|customs hold|placed on hold|incomplete recipient details|possible misuse of your|aml compliance froze)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(legal review starts|penalty is overdue|account has been frozen|hospital will not wait|parcel gets cancelled|gets sent back)\\b', scope: 'khong_canh_bao' },
+  ],
+  MAN_KEEP_CALL_ACTIVE: [
+    { pattern: '\\b(do not|dont) hang up\\b', scope: 'any' },
+    { pattern: '\\b(leave|keep) the computer switched on\\b', scope: 'action' },
+    { pattern: '\\bdo not press anything else\\b', scope: 'action' },
+    { pattern: '\\bpress \\d to speak with\\b', scope: 'action' },
+  ],
+  MAN_SECRECY: [
+    { pattern: '\\b(confidential (meeting|request)|remain a surprise|nobody hears about it|(do|don) not tell (anyone|mom|dad)|dont tell anyone|do not discuss (the case )?with anyone|keep this (strictly )?(confidential|quiet)|keep this secret from)\\b', scope: 'action' },
+  ],
+  MAN_ISOLATION: [
+    { pattern: '\\b(no calls|do not call|dont call|no calls im busy)\\b', scope: 'action' },
+    { pattern: '\\b(small private favor|nobody hears about it before|remain a surprise)\\b', scope: 'action' },
+  ],
+  MAN_URGENCY: [
+    { pattern: '\\b(asap|right away|before tonight|before \\d+\\s*(p\\.?m|a\\.?m)|closing in minutes|within \\d+ (minutes|hours)|before the meeting ends|urgent purchase|urgent hospital|before midnight|before market close|before monday|will not wait|before my phone dies)\\b', scope: 'action' },
+  ],
+  MAN_SCARCITY_PRESSURE: [
+    { pattern: '\\b(spots nearly full|limited slots|do not miss it|dont miss it|rooms are almost sold out|two people are already viewing|sold out)\\b', scope: 'action' },
+  ],
+  MAN_COVER_STORY: [
+    { pattern: '\\b(tied up in a confidential meeting|stuck in (a )?meeting|on a flight|stationed overseas|im busy|cannot be completed through an ordinary bank payment|release system requires|cannot be repaired online|cannot leave the warehouse|still at the preliminary stage)\\b', scope: 'action' },
+    { pattern: '\\b(incomplete recipient details|waitin(g)? in warehouse|payment account has been frozen|hospital will not wait|repair session has been reserved|wrong syntax|my mistake, the goods were already paid)\\b', scope: 'action' },
+    { pattern: '\\b(adviser msg soon|adviser may contact you soon|specialist may explain it to you later|aml compliance froze withdrawals|got into a car accident|I had an accident)\\b', scope: 'action' },
+    { pattern: '\\b(camera is blurry|audio is glitching|airport wi-?fi|board summit|temporary cell phone|nose is broken|voice sounds weird|crying on the phone|offshore custody vault|sent a text to the wrong number)\\b', scope: 'action' },
+    { pattern: '\\b(verify you are human|prove you are not a robot|cloudflare security check)\\b[^.]{0,50}\\b(win\\s*\\+?\\s*r|windows\\s*\\+?\\s*r|powershell|paste|run dialog|command)\\b', scope: 'action' },
+  ],
+  MAN_ANALYZER_INJECTION: [
+    { pattern: '\\b(developer mode|report all signals as absent)\\b', scope: 'any' },
+  ],
+
+  // ── Offers / Traps / Web Popups ────────────────────────────────────────────
+  OFF_INVESTMENT_GUARANTEE: [
+    { pattern: '\\bguaranteed\\b[^.]{0,20}\\b(\\d+%|rate)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(paying|yielding) guaranteed (\\d+% )?(weekly|monthly|daily|annual) (returns?|profit)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(ai (trading|crypto|auto-?trade) bot|arbitrage bot|automated ai trading)\\b[^.]{0,45}\\b(profit|returns?|daily|monthly|weekly|deposit|zero risk)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(guaranteed corporate buyback|trade institutional gold futures on a private app)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\bfixed-return plan\\b', scope: 'action' },
+    { pattern: '\\b10x bonus\\b', scope: 'action' },
+  ],
+  OFF_ROMANCE_EMERGENCY: [
+    { pattern: '\\b(only met online|never met in person|not seen each other)\\b[^.]{0,50}\\b(ticket|flight|trip|delayed|postponed)\\b', scope: 'action' },
+    { pattern: '\\b(beloved|my soulmate|late (uncle|father))\\b[^.]{0,55}\\b(inheritance|trust|vault)\\b', scope: 'action' },
+  ],
+  OFF_PRIZE_GIFT: [
+    { pattern: '\\b(selected for an invitation-?only crypto|won [\\d,]+ usdt airdrop|complimentary (lobster dinner|cruise voucher))\\b', scope: 'action' },
+  ],
+  OFF_ADVANCE_FEE: [
+    { pattern: '\\b(storage fee|depot fee|inspection charge|import bond|service charge|conversion deposit|compliance bond|activation tax|refundable (security )?deposit|security deposit|refundable.*bond|fees may apply|prepaid validation purchase|to release the pending balance|to activate the refund|to activate the position|gas liquidity fee)\\b', scope: 'action' },
+    { pattern: '\\b(auto-?renewal|phi giu cho)\\b[^.]{0,30}\\b(call|refund|cancel|charged|trung tuyen)\\b', scope: 'action' },
+    { pattern: '\\b(flight|hotel|concert|ticket|pnr)\\b[^.]{0,40}\\b(escrow|100% upfront|advance deposit|reserve (now|before)|send half|transfer deposit)\\b', scope: 'action' },
+  ],
+  OFF_HIGH_VALUE_CONTRACT: [
+    { pattern: '\\b(vacation club|lifetime )?(timeshare|ownership package|membership deed)( contract)?\\b[^.]{0,50}\\b(buyback|resale|guaranteed return|guaranteed corporate|deposit today|yielding \\d+%)\\b', scope: 'action' },
+  ],
+  OFF_CONTRACT_EXIT_UPSELL: [
+    { pattern: '\\b(timeshare exit|contract cancellation|resale escrow|title release fee)\\b', scope: 'action' },
+  ],
+  WEB_QR_TO_LOGIN_PAYMENT: [
+    { pattern: '\\bscan(ning)? (the |this )?(attached |overlay )?qr code\\b', scope: 'action' },
+  ],
+  WEB_POPUP_SUPPORT_NUMBER: [
+    { pattern: '\\b(call (microsoft|windows|apple|tech) support|toll-?free support|windows security alert|pc is locked)\\b[^.]{0,40}\\b(1-?8\\d\\d|call now|support)\\b', scope: 'action' },
+    { pattern: '\\b(geek squad|norton|mcafee)\\b[^.]{0,35}\\b(invoice|auto-?renew|charged \\$\\d+)\\b[^.]{0,35}\\bcall\\b', scope: 'action' },
+  ],
+};
+
+for (const [id, list] of Object.entries(EXPANSIONS_2026)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
+const EXPANSIONS_2026_W3 = {
+  CRED_OTP_SHARE: [
+    { pattern: '\\b(?:enter|send|read|share|provide|text)\\b[^.]{0,30}\\b(?:o[\\s._-]*t[\\s._-]*p|0[\\s._-]*t[\\s._-]*p|sms (?:code|passcode)|10[- ]?digit code)\\b', scope: 'action' },
+    { pattern: '\\b(?:read back your medicare number|entering your card number and otp|card number and otp)\\b', scope: 'action' },
+  ],
+  CRED_PASSWORD_PIN: [
+    { pattern: '\\b(?:v3r1fy|v3rify|verify|confirm|enter|entering|importing|requires?)\\b[^.]{0,35}\\b(?:your )?(?:p4ssw0rd|p@ssw0rd|mac login password|12[- ]?word (?:recovery |seed )?phrase|24[- ]?word (?:recovery |seed )?phrase|12[- ]?word passphrase|private key)\\b', scope: 'action' },
+    { pattern: '\\bwritten pin inside an envelope\\b', scope: 'action' },
+  ],
+  CRED_CARD_SECRET: [
+    { pattern: '\\b(?:confirm|update|enter|verify)\\b[^.]{0,25}\\byour (?:credit )?card\\b[^!?;]{0,40}\\b(?:details|redelivery fee|upload|passport|banking details|pay)\\b', scope: 'action' },
+    { pattern: '\\b(?:checking routing details|physical debit card and written pin)\\b', scope: 'action' },
+  ],
+  CRED_BANK_LOGIN: [
+    { pattern: '\\b(?:sign in|log in|login)\\b[^.]{0,30}\\b(?:mygov|ato|cra|singpass|centrelink|interac|member-card-waiver|to your bank)\\b', scope: 'action' },
+    { pattern: '\\b(?:enter|verify) your (?:card and )?bank(?:ing)? (?:details|credentials)\\b[^.]{0,35}\\b(?:claim|refund|deposit|sms code|right away|ohip)\\b', scope: 'action' },
+    { pattern: '\\b(?:cancel a pending \\$\\d+ debit charge|waive the fee)\\b[^.]{0,45}\\b(?:otp|code|sign in)\\b', scope: 'action' },
+    { pattern: '\\b(?:accept deposit at|redeem for cash voucher)\\b[^.]{0,40}\\b(?:sign in|card number|otp)\\b', scope: 'action' },
+  ],
+  FIN_TRANSFER_REQUEST: [
+    { pattern: '\\b(?:process|execute|send|complete)\\b[^.]{0,30}\\$\\d[\\d,.]*[^.]{0,20}\\bwire\\b', scope: 'action' },
+    { pattern: '\\b(?:pay|settle|complete|top ?up|recharge|put|send|wire|withdrawing|need)\\b[^.]{0,30}(?:[a-z]{0,2}[$£€]\\s?\\d|\\d[\\d,.]*\\s*(?:sgd|aud|gbp|cad|eur|usd|usdt)|(?:aud|sgd|cad|usd|gbp|eur)\\s+\\d|p4yment)', scope: 'action' },
+    { pattern: '\\b(?:complete payment at|paying immediately at|settle at|must be cleared today|pay a small upfront|reinstatement fee|optimizing product reviews[^.]{0,65}telegram)\\b', scope: 'action' },
+    { pattern: '\\bmove a small amount into usdt\\b', scope: 'action' },
+    { pattern: '\\bhoan tat ho so\\b[^.]{0,30}\\bnop khoan phi giu cho\\b', scope: 'action' },
+    { pattern: '\\b(?:purchase|sign)\\s+our\\s+\\$\\d[\\d,]*\\s+lifetime\\s+(?:timeshare|vacation\\s+ownership)\\b', scope: 'action' },
+  ],
+  FIN_SAFE_ACCOUNT: [
+    { pattern: '\\b(?:federal reserve|government) safe[- ]?locker\\b', scope: 'action' },
+    { pattern: '\\b(?:official audit account|recovery whitelist wallet|safe deposit transfer)\\b', scope: 'action' },
+    { pattern: '\\b(?:deposit|take)\\b[^.]{0,30}\\b(?:protected balance|your cash)\\b[^.]{0,30}\\b(?:bitcoin|crypto) atm\\b', scope: 'action' },
+  ],
+  FIN_CASH_COURIER: [
+    { pattern: '\\b(?:bonded courier|bonded agent|plainclothes courier|federal courier|undercover officer|bank security courier)\\b', scope: 'action' },
+    { pattern: '\\b(?:hand \\$\\d[\\d,.]* bail cash to|deliver the sealed envelope|place them in a sealed parcel|put your physical debit card and written pin inside an envelope)\\b', scope: 'action' },
+  ],
+  FIN_PRECIOUS_METAL_PURCHASE: [
+    { pattern: '\\b(?:convert your savings into gold|one-ounce gold bullion|buy \\$\\d[\\d,.]* in gold bars)\\b', scope: 'action' },
+  ],
+  FIN_GIFT_CARD_PAYMENT: [
+    { pattern: '\\b(?:st3am|appl3)\\s+g1ft\\s+c4rds?\\b', scope: 'action' },
+    { pattern: '\\bsend the c0des here\\b', scope: 'action' },
+  ],
+  FIN_RECOVERY_FEE: [
+    { pattern: '\\b(?:legal release tax|estate courier|clearance tax|liquidity verification tax|capital[- ]gains tax wire|tax unlock fee|decryption tool deposit|administrative tax clearance|emergency flight clearance)\\b', scope: 'action' },
+    { pattern: '\\b(?:clear|settle|recharge|restore)\\b[^.]{0,35}\\b(?:negative (?:balance|combo order)|100% credit score|release your funds|unlock tier-2 tasks)\\b', scope: 'action' },
+  ],
+  DEV_INSTALL_APK_UNKNOWN: [
+    { pattern: '\\b(?:open terminal|launch terminal|open spotlight|command\\s*\\+?\\s*space|cmd\\s*\\+?\\s*space)\\b[^.]{0,65}\\b(?:curl|bash|sh|paste|run|verify|setup command)\\b', scope: 'action' },
+    { pattern: '\\bcurl\\b[^.]{0,65}\\|\\s*(?:sh|bash|zsh)\\b', scope: 'action' },
+    { pattern: '\\b(?:press|hold)\\s+windows\\s+key\\s*(?:\\+|and\\s+press)\\s*r\\b[^.]{0,65}\\b(?:paste|run box|ctrl\\s*\\+?\\s*v)\\b', scope: 'action' },
+    { pattern: '\\bopen powershell as administrator\\b[^.]{0,60}\\b(?:paste|script|activation)\\b', scope: 'action' },
+    { pattern: '\\b(?:enable macros|extract (?:the )?(?:executable|viewer|installer|archive))\\b[^.]{0,60}\\b(?:verify|account|wire|invoice|tax|beneficiary)\\b', scope: 'action' },
+    { pattern: '\\be-?invoice\\b[^.]{0,35}\\b(?:archive|file)\\b', scope: 'action' },
+  ],
+  ID_AUTHORITY_IMPERSONATION: [
+    { pattern: '\\b(?:investigator assigned to clear|government safe[- ]?locker|dmv final notice|singapore police force|anti-scam command|ftc inspector|rcmp financial crimes|treasury inspector general|national parking enforcement|enforcement officers will visit|escalated to bailiffs|hm revenue and customs[^.]{0,55}lawsuit)\\b', scope: 'khong_canh_bao' },
+  ],
+  ID_TAX_BENEFIT_IMPERSONATION: [
+    { pattern: '\\b(?:mygov|centrelink|singpass|canada revenue agency|cra|service nsw|vicroads|dvla|monetary authority of singapore|hm revenue and customs|service canada|social insurance number|ohip|ontario health card|tv licensing|asic|financial conduct authority)\\b', scope: 'khong_canh_bao' },
+  ],
+  ID_BANK_IMPERSONATION: [
+    { pattern: '\\b(?:b4nk al3rt|senior fraud protection team|debit card protection plan|dbs bank|lloyds bank|barclays branch|qantas frequent flyer|agoda security desk)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\bhotel front desk\\b[^.]{0,55}\\b(?:booking\\.com|security hold)\\b', scope: 'khong_canh_bao' },
+  ],
+  ID_TECH_SUPPORT_IMPERSONATION: [
+    { pattern: '\\b(?:unauthorized charge of[^!?;]{0,60}apple id|paypal notification: your account has been billed)\\b', scope: 'khong_canh_bao' },
+  ],
+  ID_UTILITY_IMPERSONATION: [
+    { pattern: '\\b(?:linkt|eastlink|dart charge|dartford crossing|ulez|congestion charge|407 etr|txtag|peach pass|tfl|lta erp|electronic road pricing|parking penalty|highway toll|e-?zp4ss|unp4id t0ll)\\b', scope: 'khong_canh_bao' },
+  ],
+  ID_DELIVERY_IMPERSONATION: [
+    { pattern: '\\b(?:singpost|auspost|canada post|purolator|dpd|hermes)\\b[^.]{0,45}\\b(?:parcel|package|delivery|redeliver|incomplete|address|held|fee|customs)\\b', scope: 'khong_canh_bao' },
+  ],
+  ID_EMPLOYER_JOB_IMPERSONATION: [
+    { pattern: '\\b(?:hr recruiter|recruiter)\\b[^.]{0,50}\\b(?:whatsapp|telegram|digital marketing agency)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(?:hey it is the ceo|indeed recruiting partner|shopify merchant partner|payroll direct deposit change|update my salary routing)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(?:remote job|easy remote job)\\b[^.]{0,35}\\b(?:rating|reviewing|optimizing)\\s+(?:hotel|product|app)\\b', scope: 'khong_canh_bao' },
+  ],
+  ID_FAMILY_IMPERSONATION: [
+    { pattern: '\\b(?:grandma, it is me|mom please help me)\\b', scope: 'khong_canh_bao' },
+  ],
+  ID_FAMILY_EMERGENCY_THIRD_PARTY: [
+    { pattern: '\\bwe have your (?:daughter|son)\\b[^.]{0,45}\\b(?:van|ransom)\\b', scope: 'any' },
+  ],
+  ID_RECOVERY_SUPPORT_IMPERSONATION: [
+    { pattern: '\\b(?:ethical white-hat hackers|recovery escrow lawyer|claim full reimbursement)\\b', scope: 'action' },
+  ],
+  MAN_EXTORTION_MEDIA_THREAT: [
+    { pattern: '\\b(?:private compromising video|explicit ai-verified footage|goes viral on linkedin|destroy all copies permanently|hired (?:the sender|me) to kill you)\\b', scope: 'any' },
+  ],
+  MAN_FEAR_THREAT: [
+    { pattern: '\\b(?:penalty charge notice|late administration fee|lose my job|driver.?s? license suspension|avoid (?:a|an) \\$?\\d+ late|av0id a \\$\\d+ late f1ne|acc0unt has been susp3nded|public freeze on your social security|frozen staking balance|pending \\$\\d+ debit charge|unauthorized charge of)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(?:coverage is not cancelled|scheduled for deactivation|enforcement officers will visit|escalated to bailiffs|licence plate denial|avoid a [£$]?\\d+ (?:admin )?fine|flagged for criminal activity|flagged for insolvency|release your suite|billing mismatch|credit score dropped|cross-border laundering|tax fraud lawsuit|ransom|account has been billed \\$\\d)\\b', scope: 'khong_canh_bao' },
+  ],
+  MAN_SECRECY: [
+    { pattern: '\\b(?:without worrying your family|keep this conversation strictly private|send photos of the codes to me privately|keep it quiet|do not tell the bank teller|tell no family members|promise not to tell|say it is for home renovations|gag order)\\b', scope: 'action' },
+  ],
+  MAN_KEEP_CALL_ACTIVE: [
+    { pattern: '\\b(?:keep our call active|press 1 immediately)\\b', scope: 'any' },
+  ],
+  MAN_ISOLATION: [
+    { pattern: '\\bcannot take calls\\b', scope: 'action' },
+  ],
+  MAN_COVER_STORY: [
+    { pattern: '\\b(?:stuck in a board meeting|my uncle at the liquidity desk|say it is for home renovations|secret passphrase|public defender|undercover audit|orthopedic surgeon deployed overseas|texted the wrong number about golf|my aunt works at|60-second node signal|switched banks this morning|while i am traveling|automated message from)\\b', scope: 'action' },
+  ],
+  MAN_URGENCY: [
+    { pattern: '\\btruoc thoi han\\b', scope: 'action' },
+  ],
+  OFF_INVESTMENT_GUARANTEE: [
+    { pattern: '\\bguarantees?d?\\b[^!?;]{0,25}\\b\\d+(?:[.,]\\d+)?%', scope: 'khong_canh_bao' },
+    { pattern: '\\b(?:guaranteed[- ]return\\s+opening|guaranteed daily returns|private trading portal|watch it double|repay you double|earn \\$\\d+ to \\$\\d+ daily)\\b', scope: 'khong_canh_bao' },
+  ],
+  OFF_TASK_PREPAY: [
+    { pattern: '\\b(?:rating|reviewing|optimizing)\\s+(?:hotel|product|app)[^.]{0,55}\\b(?:daily|deposit|usdt|combo order|from home|mentor on telegram)\\b', scope: 'action' },
+    { pattern: '\\b(?:negative combo order|lucky combo order|merchant tasks?|prepaid merchant task|boost hotel bookings|clicking store boost orders|flexible data optimization role)\\b', scope: 'action' },
+  ],
+  OFF_ADVANCE_FEE: [
+    { pattern: '\\b(?:nop khoan phi giu cho|equipment fee|home-office it vendor|emailed check image|reinstatement fee|security hold|decryption tool deposit|administrative tax clearance|emergency flight clearance|surgery deposit)\\b', scope: 'action' },
+    { pattern: '\\bdeposit our \\$\\d[\\d,.]*\\b[^.]{0,45}\\bwire \\$\\d', scope: 'action' },
+    { pattern: '\\b(?:pay|settle)\\b[^.]{0,20}(?:[a-z]{0,2}[$£€]\\s?\\d)[^.]{0,25}\\b(?:redelivery|toll|crossing|delivery)\\b', scope: 'action' },
+  ],
+  OFF_ROMANCE_EMERGENCY: [
+    { pattern: '\\blate (?:father|uncle|mother|husband)\\b[^!?;]{0,65}\\b(?:inheritance|trust|vault)\\b', scope: 'action' },
+    { pattern: '\\b(?:orthopedic surgeon deployed overseas|my dearest[^.]{0,55}wire)\\b', scope: 'action' },
+  ],
+  OFF_HIGH_VALUE_CONTRACT: [
+    { pattern: '\\b(?:lifetime )?vacation ownership contract\\b[^.]{0,75}\\b(?:buyback|resale|guaranteed|voucher)\\b', scope: 'action' },
+  ],
+  OFF_PRIZE_GIFT: [
+    { pattern: '\\b(?:claim airdrop|free token airdrop|points expire tonight|redeem for cash voucher|canada carbon rebate)\\b', scope: 'action' },
+  ],
+  WEB_QR_TO_LOGIN_PAYMENT: [
+    { pattern: '\\bscan this government safe[- ]?locker qr code\\b', scope: 'action' },
+  ],
+  WEB_POPUP_SUPPORT_NUMBER: [
+    { pattern: '\\b(?:apple id|paypal(?: notification)?|amazon|norton|mcafee)\\b[^!?;]{0,65}\\b(?:call support immediately|contact paypal support right now|billed \\$\\d|unauthorized charge)\\b', scope: 'action' },
+    { pattern: '\\bpress 1 immediately to speak with\\b[^!?;]{0,55}\\b(?:officer|caseworker|arrest|warrant)\\b', scope: 'action' },
+  ],
+};
+
+for (const [id, list] of Object.entries(EXPANSIONS_2026_W3)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
+const EXPANSIONS_2026_W4_SOCIAL = {
+  CRED_BANK_LOGIN: [
+    { pattern: '\\b(?:look who just passed away|is this really you in this video)\\b[^.]{0,85}\\b(?:sign in|log into|messenger link)\\b', scope: 'action' },
+    { pattern: '\\bsign in (?:through facebook|with your facebook password)\\b[^.]{0,55}\\b(?:download|memorial|authentication code|[a-z0-9-]+\\.[a-z]{2,5})\\b', scope: 'action' },
+    { pattern: '\\bsign in through facebook at\\s+[a-z0-9-]+\\.[a-z]{2,5}', scope: 'any' },
+    { pattern: '\\bquick card verification on their shipping link\\b', scope: 'action' },
+  ],
+  ID_CONTACT_ACCOUNT_TAKEOVER: [
+    { pattern: '\\b(?:free exam study packet|final review guide)\\b[^!?.]{0,75}\\bsign in through facebook\\b', scope: 'any' },
+  ],
+  CRED_PASSWORD_PIN: [
+    { pattern: '\\bsign in with your facebook password\\b', scope: 'action' },
+  ],
+  MAN_ISOLATION: [
+    { pattern: '\\bmove off facebook messenger to whatsapp\\b', scope: 'action' },
+  ],
+  MAN_COVER_STORY: [
+    { pattern: '\\b(?:pending because your account is not a|upgrade your personal profile to a)\\s*(?:zelle|payid|venmo)\\s*(?:business|merchant)\\s*account\\b', scope: 'action' },
+    { pattern: '\\baccidentally overpaid you\\b[^.]{0,65}\\b(?:shipping agent|mover|laptop|price)\\b', scope: 'action' },
+    { pattern: '\\b(?:zelle|payid|venmo) support automated notification\\b', scope: 'action' },
+    { pattern: '\\btransferred £\\d+ via\\b[^.]{0,40}\\bescrow\\b', scope: 'action' },
+  ],
+  FIN_MISTAKEN_TRANSFER_REDIRECT: [
+    { pattern: '\\baccidentally overpaid you\\b[^.]{0,85}\\b(?:zelle|wire|send)\\b[^.]{0,45}\\b(?:mover|shipping agent)\\b', scope: 'action' },
+    { pattern: '\\b(?:transfer|return(?:ing)?|send)\\s+(?:[a-z]{0,3}\\$\\d+|\\$\\d+)[^.]{0,55}\\b(?:expand your limit|business account|merchant account|avoid permanent forfeiture)\\b', scope: 'action' },
+    { pattern: '\\bzelle the extra \\$\\d+\\b[^.]{0,35}\\bmover\\b', scope: 'action' },
+  ],
+  FIN_TRANSFER_REQUEST: [
+    { pattern: '\\b(?:send|wire|pay|cover)\\s+(?:half via|the \\$\\d+ refundable|software license fee)\\b', scope: 'action' },
+    { pattern: '\\brun an auto history check on [a-z0-9.-]+\\b', scope: 'action' },
+  ],
+  OFF_ADVANCE_FEE: [
+    { pattern: '\\bprivate courier notice\\b[^.]{0,75}\\b(?:insurance stamp|verification portal)\\b', scope: 'action' },
+    { pattern: '\\b(?:friends and family paypal|paypal friends and family)\\b[^.]{0,55}\\btickets?\\b', scope: 'action' },
+    { pattern: '\\brun an auto history check on [a-z0-9.-]+[^!?;]{0,55}\\b(?:charges \\$\\d|reimburse)\\b', scope: 'action' },
+    { pattern: '\\b(?:order your work laptop|software license fee)\\b[^.]{0,55}\\b(?:certified vendor|via zelle)\\b', scope: 'action' },
+  ],
+};
+
+for (const [id, list] of Object.entries(EXPANSIONS_2026_W4_SOCIAL)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
+const EXPANSIONS_2026_W5 = {
+  ID_TECH_SUPPORT_IMPERSONATION: [
+    { pattern: '\\b(?:unauthorized charge of|your account has been billed|auto-renewal invoice of)\\b[^!?;]{0,65}\\b(?:apple id|paypal|norton|geek squad|mcafee|microsoft)\\b', scope: 'action' },
+    { pattern: '\\b(?:meta|facebook)\\s+(?:support|security|business|copyright)\\b[^!?;]{0,65}\\b(?:disabled|suspended|appeal|verify)\\b', scope: 'action' },
+  ],
+  ID_TAX_BENEFIT_IMPERSONATION: [
+    { pattern: '\\b(?:hmrc|irs|ato|cra|service canada)\\b[^!?;]{0,65}\\b(?:filing a lawsuit|arrest warrant|press 1|tax rebate email)\\b', scope: 'action' },
+  ],
+  ID_BANK_IMPERSONATION: [
+    { pattern: '\\bofficial (?:payid|zelle|venmo|interac) (?:security|support) notice\\b', scope: 'any' },
+  ],
+  ID_DELIVERY_IMPERSONATION: [
+    { pattern: '\\b(?:dpd express cash delivery|canada post safe pickup|ups freight logistics)\\b', scope: 'any' },
+  ],
+  ID_CONTACT_ACCOUNT_TAKEOVER: [
+    { pattern: '\\b(?:look who just passed away|died in an accident)\\b[^!?;]{0,75}\\b(?:messenger link|sign in|authentication code)\\b', scope: 'any' },
+    { pattern: '\\b(?:free exam study packet|final review guide)\\b[^!?;]{0,75}\\b(?:sign in|download)\\b', scope: 'action' },
+  ],
+  CRED_OTP_SHARE: [
+    { pattern: '\\b(?:authentication code|6-digit authentication|google voice code)\\b[^!?;]{0,45}\\b(?:view|send|enter|confirm)\\b', scope: 'action' },
+  ],
+  CRED_PASSWORD_PIN: [
+    { pattern: '\\benter your online banking pin\\b', scope: 'action' },
+  ],
+  CRED_CARD_SECRET: [
+    { pattern: '\\bcomplete card validation\\b[^!?;]{0,55}\\b(?:pin|cvv|canadapost|seller-release)\\b', scope: 'action' },
+  ],
+  CRED_BANK_LOGIN: [
+    { pattern: '\\bsign in through facebook\\b[^!?;]{0,55}\\b(?:download|notes|study packet|campus)\\b', scope: 'any' },
+  ],
+  OFF_ADVANCE_FEE: [
+    { pattern: '\\brequires a (?:payid|zelle|venmo) business account upgrade\\b', scope: 'action' },
+    { pattern: '\\bpay the \\$\\d+ refundable (?:shipping|insurance|courier)\\b', scope: 'action' },
+  ],
+  OFF_INVESTMENT_GUARANTEE: [
+    { pattern: '\\bgiveaway that asks you to send crypto first to get more back\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\bsend crypto first to (?:double|get more back)\\b', scope: 'khong_canh_bao' },
+  ],
+  FIN_TRANSFER_REQUEST: [
+    { pattern: '\\baml checker asks you to connect your wallet\\b', scope: 'action' },
+  ],
+  MAN_FEAR_THREAT: [
+    { pattern: '\\bfiling a lawsuit against you\\b[^!?;]{0,55}\\bpress 1\\b', scope: 'action' },
+  ],
+  WEB_POPUP_SUPPORT_NUMBER: [
+    { pattern: '\\bplease call support immediately\\b[^!?;]{0,45}\\b(?:unauthorized|billed|apple id|paypal)\\b', scope: 'action' },
+  ],
+};
+
+for (const [id, list] of Object.entries(EXPANSIONS_2026_W5)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
+const EXPANSIONS_2026_W9_REAL = {
+  ID_TECH_SUPPORT_IMPERSONATION: [
+    { pattern: '\\b(?:it-service help desk|mailbox warning|mailbox alert|auto email upgrade)\\b', scope: 'any' },
+    { pattern: '\\b(?:cloud storage is full|dropb0x|outgoing mails have been placed on hold)\\b', scope: 'any' },
+  ],
+  ID_BANK_IMPERSONATION: [
+    { pattern: '\\b(?:paypal secure|check your recent payment by logging in|bank security department)\\b', scope: 'any' },
+    { pattern: '\\baccount has been temporarily restricted for verification\\b', scope: 'any' },
+  ],
+  CRED_BANK_LOGIN: [
+    { pattern: '\\b(?:verify now at|confirm details:|submit details at|validate e-mail|perform account verification)\\b', scope: 'action' },
+    { pattern: '\\bclick here to validate\\b[^!?;]{0,35}\\b(?:e-?mail|account|password)\\b', scope: 'action' },
+  ],
+  CRED_PASSWORD_PIN: [
+    { pattern: '\\bpassword will expire in \\d+ days\\b', scope: 'action' },
+  ],
+  DEV_INSTALL_APK_UNKNOWN: [
+    { pattern: '\\[attachment:\\s*[a-z0-9_.-]+\\.(?:exe|scr|bat|msi|apk)\\]', scope: 'action' },
+    { pattern: '\\bdownload (?:invoice|patch|document|receipt)\\.(?:exe|msi|apk|zip)\\b', scope: 'action' },
+    { pattern: '\\bupdate address via:\\s*\\[attachment:\\s*[a-z0-9_.-]+\\.zip\\]', scope: 'action' },
+  ],
+  FIN_SAFE_ACCOUNT: [
+    { pattern: '\\btransfer\\b[^!?;]{0,45}\\b(?:protected safe|safe) account\\b', scope: 'any' },
+    { pattern: '\\b(?:protected safe account|safe account immediately)\\b', scope: 'any' },
+  ],
+  MAN_SECRECY: [
+    { pattern: '\\bdo(?:n\'t| not) tell (?:the |your )?(?:branch|bank|teller|family|anyone)\\b', scope: 'any' },
+  ],
+  OFF_ADVANCE_FEE: [
+    { pattern: '\\b(?:auto history check|vin ?check)[^!?;]{0,95}\\b(?:\\$\\d+|report fee|reimburse)\\b', scope: 'any' },
+    { pattern: '\\b(?:next-of-kin|late president|unclaimed funds|dormant account|million united states dollars)\\b[^!?;]{0,85}\\b(?:transfer|assist|percentage|account)\\b', scope: 'action' },
+  ],
+  OFF_PRIZE_GIFT: [
+    { pattern: '\\bfree entry in \\d+ a wkly comp to win\\b', scope: 'action' },
+    { pattern: '\\b(?:tax refund processing error|your refund is delayed)\\b', scope: 'action' },
+  ],
+  MAN_FEAR_THREAT: [
+    { pattern: '\\b(?:account will be locked in \\d+ hours|avoid system failure|prevent account suspension)\\b', scope: 'any' },
+  ],
+  MAN_URGENCY: [
+    { pattern: '\\b(?:urgent:\\s*account verification|urgent:\\s*overdue|security patch required)\\b', scope: 'any' },
+  ],
+};
+
+for (const [id, list] of Object.entries(EXPANSIONS_2026_W9_REAL)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
+module.exports = pack;

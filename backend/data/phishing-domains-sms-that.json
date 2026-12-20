@@ -1,0 +1,3191 @@
+{
+  "phienBan": "2026.12.19+1",
+  "taoLuc": "2026-12-19",
+  "policyNote": "Tên miền trích từ URL viết rõ trong tin lừa đảo/smishing THẬT (real-sms-vn-2026, Smishing_Dataset). Không mở các URL này (§6.8). Đã loại allowlist, tên miền chính chủ, link rút gọn, gốc nền tảng dùng chung và mọi tên miền xuất hiện trong tin lành cùng kho. Không chứa nội dung tin nhắn, không chứa số điện thoại.",
+  "nguon": [
+    "trannguyenthaituan/vietnamese_sms_dataset (CC BY 4.0)",
+    "shaghayegh-hp/Smishing_Dataset"
+  ],
+  "canhBaoDoLuong": "eval/du-lieu-mo lấy từ cùng kho — số bắt được nhờ danh sách này trên du-lieu-mo là đo trong mẫu.",
+  "soLuotBiLoai": 180,
+  "tongSo": 288,
+  "domains": [
+    "11zalo.com",
+    "682667com-dhxl.top",
+    "79codethantai.biz",
+    "868qbet.com",
+    "92wbj4jzupst.com",
+    "a8858.com",
+    "acb-online.cc",
+    "af1234.com",
+    "airtel-mnp.com",
+    "allcryptowallets.at",
+    "alpha-ebanking.xyz",
+    "amazon-top-coupon.com",
+    "apk-chinhphu.cc",
+    "bank.vip",
+    "bao-mat.vip",
+    "baohiem-xahoi.vip",
+    "bds-dautu.online",
+    "bds-sukien.cc",
+    "bidv.cc",
+    "bidv.xyz",
+    "bidvsmat.com",
+    "binhchon-idol.club",
+    "business-tiktok.store",
+    "buuphat-khancap.vip",
+    "cancel-deletion.top",
+    "capnhat-diachi.top",
+    "capnhat-hdoan.cc",
+    "casinothuong.club",
+    "chinhchu-ban.top",
+    "chinhphu-gov.vip",
+    "chuanhoathongtin-vinaphone.top",
+    "citi-06.com",
+    "citibankaccount.info",
+    "claimrefund.info",
+    "clb-henho.cc",
+    "co-phan-onl.cc",
+    "co6.info",
+    "cohoivieclam.shop",
+    "condotel-dautu.top",
+    "confirmation-id14373445.com",
+    "cp2we.app.link",
+    "ctacq.cc",
+    "ctv-danhgia.online",
+    "ctv-review.top",
+    "cucduongbo.top",
+    "cxes.click",
+    "daily-qr.online",
+    "dangky-the.cc",
+    "datphong-suco.cc",
+    "dautu-40.online",
+    "dautu-thongminh.online",
+    "dautu-vang.club",
+    "denywhence.network",
+    "dichvucong.vip",
+    "dichvucongg.top",
+    "dichvucongs.top",
+    "dljj.shop",
+    "doi-lich-bay.top",
+    "duan-bds.vip",
+    "e9zo.com",
+    "eddbofaprocess.info",
+    "eddphelp.info",
+    "ee8qbet.com",
+    "facebook-business-help-center-fanpage-checkpoint1203.ml",
+    "facebook-helpdesk.blogspot.de",
+    "fanpage-support.vip",
+    "financialmarketsworld.com",
+    "forex-dautu.top",
+    "freekm.me",
+    "gachno-dienluc.top",
+    "game-prices.com",
+    "gamebai-doithuong.cc",
+    "gamemono.net",
+    "gamevip05.vip",
+    "gdt-gov.vip",
+    "gemhay.me",
+    "getphonelive.website",
+    "giahan-kenh.cc",
+    "giahan-voucher.top",
+    "giatruyen-vn.online",
+    "giftpro1.com",
+    "goiqua-trian.vip",
+    "gopvon-dau-tu.top",
+    "gopvon-dautu.online",
+    "gov-vn.cc",
+    "gov-xacthuc.cc",
+    "gtcrea8.com",
+    "henlich-giaohang.cc",
+    "hethong-chinhphu.top",
+    "hi593.com",
+    "ho-so-dieu-tra.net",
+    "ho-so-online.vip",
+    "hoa-don-dien-tu.online",
+    "hoantien-casino.vip",
+    "hoantien-donhang.top",
+    "hoantien-vi.club",
+    "hopdong-baohiem.top",
+    "hopdong-datcoc.top",
+    "hopdong-dautu.vip",
+    "hopdong-dongthuan.cc",
+    "hopdong-gopvon.top",
+    "hopdong-loi.vip",
+    "hopdong-muavang.online",
+    "hopdong-thongminh.cc",
+    "hopdong-uythac.top",
+    "hopdong-uythac.vip",
+    "hopqua-mayman.vip",
+    "hoso-online.vip",
+    "huy-donhang.top",
+    "huy-the-visa-vn.com",
+    "huy-the-visa.top",
+    "i-pay.vip",
+    "i-sacombank.com",
+    "ib-portal.cc",
+    "icloud-appeal.cc",
+    "indianelder.business",
+    "invip.run",
+    "jet-casino-zahorovod3.top",
+    "jf245-fedex.me",
+    "job-online.vip",
+    "job-tuyendung.top",
+    "keonhacai.top",
+    "khaibao-haiquan.top",
+    "khang-cao.cc",
+    "khaosat-vietnam.cc",
+    "khoahoc-onl.vip",
+    "khoifuc-matkhau.top",
+    "khosim-giare.cc",
+    "khuyenmai-khung.top",
+    "kiemtien-crypto.cc",
+    "kiemtien-online.vip",
+    "kiemtra-traiphieu.cc",
+    "kinhdoanh-onl.top",
+    "kinhdoanh-online.top",
+    "kynighivjp.online",
+    "kyso-hdoan.vip",
+    "kyso-margin.top",
+    "l.ead.me",
+    "lazadamtdt.com",
+    "lc79.sh",
+    "lich-baotri.net",
+    "lindsy352.preview.softr.app",
+    "login-online.com.vn",
+    "mo-khoa-tkhoan.cc",
+    "mobifun.mobi",
+    "momo-live.vip",
+    "momovuive.fun",
+    "money-easilycqe.buzz",
+    "my03.com",
+    "myverifylink.cf",
+    "n9989.com",
+    "nhanloc-lixi.top",
+    "nhanqua.sale",
+    "nhansach.top",
+    "nhansu-online.cc",
+    "nhansu-online.vip",
+    "nibtt9-upse.us",
+    "nohu-jackpot.online",
+    "nohu-online.cc",
+    "nohucode50k.club",
+    "nuoibo-onl.online",
+    "oasioa.cf",
+    "odbnk.space",
+    "onetouch.ng",
+    "opaxa.icu",
+    "phiquanly-thongbao.vip",
+    "pk7989.com",
+    "poiasj5.cf",
+    "processingprotection.me",
+    "profib04.com",
+    "pyr-upsi.website",
+    "qua-tang-sn.top",
+    "qua-tri-an.vip",
+    "quanly-danhmuc.vip",
+    "quatang-andanhanh.cc",
+    "quayhu-vjp.online",
+    "quy-dautu.top",
+    "restart-membership.com",
+    "review-kiemtien.cc",
+    "romualdo.exe.it",
+    "rutthuong-jackpot.online",
+    "ryanb-sexyvideoclips.blogspot.sg",
+    "s950712130.onlinehome.us",
+    "s952788954.onlinehome.us",
+    "s953223476.onlinehome.us",
+    "s953495841.onlinehome.us",
+    "s953782679.onlinehome.us",
+    "s954844695.onlinehome.us",
+    "s954845653.onlinehome.us",
+    "s955064170.onlinehome.us",
+    "schvucongs.top",
+    "scre-b0llafca.live",
+    "sec03boa.com",
+    "senid.vn",
+    "sexphotoss490.000webhostapp.com",
+    "sfi4.com",
+    "shhubsexxygirllove.blogspot.com",
+    "sidedeity.finance",
+    "storage-upgrade.top",
+    "suadoi-hoso.top",
+    "suco-donhang.cc",
+    "sxlph.club",
+    "taichinh-ctv.top",
+    "tgatgj.xyz",
+    "thanh-toan.vip",
+    "thanhly-hopdong.vip",
+    "the-thao-onl.cc",
+    "the-trian.cc",
+    "thethao-onl.vip",
+    "thuezalo.com",
+    "thutuc-luukho.cc",
+    "thutuc-rutgoc.online",
+    "tiendo-bangiao.cc",
+    "tikihethongmuasam12h.com",
+    "tiktok25881.shop",
+    "tiktokshopvn.com",
+    "tim-ban-phuong.cc",
+    "tin-noi-bo.top",
+    "tinder-garten.de",
+    "tnews.to",
+    "tra-cuu-suco.vip",
+    "traothuong.top",
+    "tuyen-ctv.cc",
+    "tuyendung-ctv.top",
+    "tuyendung-idol.cc",
+    "tuyendung-nhansu.club",
+    "tuyendung-onl.cc",
+    "tuyendung-taixe.vip",
+    "ua49.com",
+    "usdt777.vip",
+    "user-bo2faedd.com",
+    "uudai-data4g.com",
+    "uudai-kynighi.vip",
+    "uudai-lamdep.club",
+    "v8.casino",
+    "v8ab11.com",
+    "v8abwc.com",
+    "vandon-quocte.vip",
+    "vay-nhanh.online",
+    "vay-nhanh.top",
+    "vay-tieudung.top",
+    "vay-tieudung.vip",
+    "vaycaptoc.cc",
+    "vaytochanh.cc",
+    "verifywellsfargo.ga",
+    "vev.site",
+    "vib-diem.com",
+    "vie999.com",
+    "vietcom-priority-vn.com",
+    "vietcom.cc",
+    "vietjet.ve",
+    "visa-reactivate.info",
+    "vn-ctt.vip",
+    "vn-dll.vip",
+    "vn-gll.top",
+    "vn-hb.life",
+    "vn-ms.top",
+    "vn-mtt.top",
+    "vn-nng.top",
+    "vn-sp.top",
+    "vn-utt.xyz",
+    "vn-zy.top",
+    "vniatinbanks.cc",
+    "vnietinbank.com",
+    "vnipay.top",
+    "voucher-khung.cc",
+    "voucher-sinhnhat.vip",
+    "web3pi.icu",
+    "weblaunch.hu",
+    "webpage.ren",
+    "wfveri-info.com",
+    "win22.org",
+    "wtudl.icu",
+    "wu-ji.com",
+    "ww98dt3.cc",
+    "wwj4w-fedex.us",
+    "xacminh-ruttien.vip",
+    "xacminh-the.cc",
+    "xacthuc-chuky.cc",
+    "xacthuc-otp.online",
+    "xd8qe5.cc",
+    "xpl.asia",
+    "xulydonhangtiki.com",
+    "youtubem.com",
+    "zaloraglobal8.com",
+    "zgz.nu",
+    "zireesso.shop",
+    "zwbq.shop"
+  ],
+  "entries": [
+    {
+      "mien": "11zalo.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "682667com-dhxl.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "79codethantai.biz",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "868qbet.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "92wbj4jzupst.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "delivery_smishing"
+      ]
+    },
+    {
+      "mien": "a8858.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "acb-online.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "af1234.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "sms_spam_scam_real"
+      ]
+    },
+    {
+      "mien": "airtel-mnp.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "sms_spam_scam_real"
+      ]
+    },
+    {
+      "mien": "allcryptowallets.at",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "alpha-ebanking.xyz",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "amazon-top-coupon.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "viec_nhe_luong_cao"
+      ]
+    },
+    {
+      "mien": "apk-chinhphu.cc",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "bank.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "bao-mat.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "baohiem-xahoi.vip",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_co_quan_thue"
+      ]
+    },
+    {
+      "mien": "bds-dautu.online",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "bds-sukien.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "bidv.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "bidv.xyz",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "bidvsmat.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "binhchon-idol.club",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "business-tiktok.store",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "viec_nhe_luong_cao"
+      ]
+    },
+    {
+      "mien": "buuphat-khancap.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_cong_an"
+      ]
+    },
+    {
+      "mien": "cancel-deletion.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "capnhat-diachi.top",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_giao_hang",
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "capnhat-hdoan.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "casinothuong.club",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "chinhchu-ban.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "chinhphu-gov.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_cong_an"
+      ]
+    },
+    {
+      "mien": "chuanhoathongtin-vinaphone.top",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_co_quan_thue"
+      ]
+    },
+    {
+      "mien": "citi-06.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "citibankaccount.info",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "claimrefund.info",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "gov_tax_smishing"
+      ]
+    },
+    {
+      "mien": "clb-henho.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_co_quan_thue"
+      ]
+    },
+    {
+      "mien": "co-phan-onl.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "co6.info",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "delivery_smishing"
+      ]
+    },
+    {
+      "mien": "cohoivieclam.shop",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_giao_hang"
+      ]
+    },
+    {
+      "mien": "condotel-dautu.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "confirmation-id14373445.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "viec_nhe_luong_cao"
+      ]
+    },
+    {
+      "mien": "cp2we.app.link",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "ctacq.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "ctv-danhgia.online",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "viec_nhe_luong_cao"
+      ]
+    },
+    {
+      "mien": "ctv-review.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "viec_nhe_luong_cao"
+      ]
+    },
+    {
+      "mien": "cucduongbo.top",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_cong_an",
+        "phat_nguoi"
+      ]
+    },
+    {
+      "mien": "cxes.click",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "job_task_scam"
+      ]
+    },
+    {
+      "mien": "daily-qr.online",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "viec_nhe_luong_cao"
+      ]
+    },
+    {
+      "mien": "dangky-the.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "datphong-suco.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "tin_dung_vay_nong"
+      ]
+    },
+    {
+      "mien": "dautu-40.online",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "dautu-thongminh.online",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "dautu-vang.club",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "denywhence.network",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "sms_spam_scam_real"
+      ]
+    },
+    {
+      "mien": "dichvucong.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "dichvucongg.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "dichvucongs.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "phat_nguoi"
+      ]
+    },
+    {
+      "mien": "dljj.shop",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "doi-lich-bay.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "duan-bds.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "tin_dung_vay_nong"
+      ]
+    },
+    {
+      "mien": "e9zo.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "eddbofaprocess.info",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "eddphelp.info",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "ee8qbet.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "facebook-business-help-center-fanpage-checkpoint1203.ml",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "facebook-helpdesk.blogspot.de",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "fanpage-support.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "phat_nguoi"
+      ]
+    },
+    {
+      "mien": "financialmarketsworld.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "forex-dautu.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "freekm.me",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "gachno-dienluc.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "game-prices.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "gamebai-doithuong.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "gamemono.net",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "gamevip05.vip",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "gdt-gov.vip",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_co_quan_thue"
+      ]
+    },
+    {
+      "mien": "gemhay.me",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "getphonelive.website",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_giao_hang"
+      ]
+    },
+    {
+      "mien": "giahan-kenh.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "giahan-voucher.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "giatruyen-vn.online",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "giftpro1.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "goiqua-trian.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "gopvon-dau-tu.top",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "gopvon-dautu.online",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "gov-vn.cc",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "gov-xacthuc.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_cong_an"
+      ]
+    },
+    {
+      "mien": "gtcrea8.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "prize_lottery_spam"
+      ]
+    },
+    {
+      "mien": "henlich-giaohang.cc",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_giao_hang"
+      ]
+    },
+    {
+      "mien": "hethong-chinhphu.top",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_cong_an"
+      ]
+    },
+    {
+      "mien": "hi593.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "ho-so-dieu-tra.net",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_cong_an",
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "ho-so-online.vip",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_cong_an"
+      ]
+    },
+    {
+      "mien": "hoa-don-dien-tu.online",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "hoantien-casino.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "hoantien-donhang.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_giao_hang"
+      ]
+    },
+    {
+      "mien": "hoantien-vi.club",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "hopdong-baohiem.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_cong_an"
+      ]
+    },
+    {
+      "mien": "hopdong-datcoc.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "hopdong-dautu.vip",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "hopdong-dongthuan.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "hopdong-gopvon.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "phat_nguoi"
+      ]
+    },
+    {
+      "mien": "hopdong-loi.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "hopdong-muavang.online",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "hopdong-thongminh.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "hopdong-uythac.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "hopdong-uythac.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "hopqua-mayman.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "hoso-online.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "tin_dung_vay_nong"
+      ]
+    },
+    {
+      "mien": "huy-donhang.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_giao_hang"
+      ]
+    },
+    {
+      "mien": "huy-the-visa-vn.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "huy-the-visa.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "i-pay.vip",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "i-sacombank.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "ib-portal.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "icloud-appeal.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "indianelder.business",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "delivery_smishing"
+      ]
+    },
+    {
+      "mien": "invip.run",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "jet-casino-zahorovod3.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "jf245-fedex.me",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "delivery_smishing"
+      ]
+    },
+    {
+      "mien": "job-online.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "job-tuyendung.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_co_quan_thue"
+      ]
+    },
+    {
+      "mien": "keonhacai.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "khaibao-haiquan.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_giao_hang"
+      ]
+    },
+    {
+      "mien": "khang-cao.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "khaosat-vietnam.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "khoahoc-onl.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "khoifuc-matkhau.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "khosim-giare.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "khuyenmai-khung.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "kiemtien-crypto.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "kiemtien-online.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "kiemtra-traiphieu.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "kinhdoanh-onl.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "viec_nhe_luong_cao"
+      ]
+    },
+    {
+      "mien": "kinhdoanh-online.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "kynighivjp.online",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "kyso-hdoan.vip",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_co_quan_thue"
+      ]
+    },
+    {
+      "mien": "kyso-margin.top",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "l.ead.me",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "lazadamtdt.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "lc79.sh",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "lich-baotri.net",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "lindsy352.preview.softr.app",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "login-online.com.vn",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "mo-khoa-tkhoan.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "mobifun.mobi",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "prize_lottery_spam"
+      ]
+    },
+    {
+      "mien": "momo-live.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "momovuive.fun",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "money-easilycqe.buzz",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "tin_dung_vay_nong"
+      ]
+    },
+    {
+      "mien": "my03.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "myverifylink.cf",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "n9989.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "nhanloc-lixi.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "nhanqua.sale",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "nhansach.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "nhansu-online.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "nhansu-online.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "viec_nhe_luong_cao"
+      ]
+    },
+    {
+      "mien": "nibtt9-upse.us",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "delivery_smishing"
+      ]
+    },
+    {
+      "mien": "nohu-jackpot.online",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "nohu-online.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "nohucode50k.club",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "nuoibo-onl.online",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "oasioa.cf",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "odbnk.space",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "onetouch.ng",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "sms_spam_scam_real"
+      ]
+    },
+    {
+      "mien": "opaxa.icu",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "phiquanly-thongbao.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "pk7989.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "poiasj5.cf",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "processingprotection.me",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "profib04.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "pyr-upsi.website",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "delivery_smishing"
+      ]
+    },
+    {
+      "mien": "qua-tang-sn.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "qua-tri-an.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_giao_hang"
+      ]
+    },
+    {
+      "mien": "quanly-danhmuc.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "quatang-andanhanh.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "quayhu-vjp.online",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "quy-dautu.top",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "restart-membership.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "review-kiemtien.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "romualdo.exe.it",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "rutthuong-jackpot.online",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "ryanb-sexyvideoclips.blogspot.sg",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "s950712130.onlinehome.us",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "s952788954.onlinehome.us",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "s953223476.onlinehome.us",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "s953495841.onlinehome.us",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "s953782679.onlinehome.us",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "s954844695.onlinehome.us",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "s954845653.onlinehome.us",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "s955064170.onlinehome.us",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "schvucongs.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "phat_nguoi"
+      ]
+    },
+    {
+      "mien": "scre-b0llafca.live",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "sec03boa.com",
+      "soTin": 2,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "senid.vn",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "sexphotoss490.000webhostapp.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "sfi4.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "prize_lottery_spam"
+      ]
+    },
+    {
+      "mien": "shhubsexxygirllove.blogspot.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "sidedeity.finance",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "storage-upgrade.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "suadoi-hoso.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "suco-donhang.cc",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_giao_hang"
+      ]
+    },
+    {
+      "mien": "sxlph.club",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_giao_hang"
+      ]
+    },
+    {
+      "mien": "taichinh-ctv.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "viec_nhe_luong_cao"
+      ]
+    },
+    {
+      "mien": "tgatgj.xyz",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "thanh-toan.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "thanhly-hopdong.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_cong_an"
+      ]
+    },
+    {
+      "mien": "the-thao-onl.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_giao_hang"
+      ]
+    },
+    {
+      "mien": "the-trian.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "thethao-onl.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "thuezalo.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_co_quan_thue"
+      ]
+    },
+    {
+      "mien": "thutuc-luukho.cc",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te",
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "thutuc-rutgoc.online",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "tiendo-bangiao.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "tikihethongmuasam12h.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_giao_hang"
+      ]
+    },
+    {
+      "mien": "tiktok25881.shop",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "tiktokshopvn.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "tim-ban-phuong.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "tin-noi-bo.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "tinder-garten.de",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "tnews.to",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "quang_cao_thuc_pham_chuc_nang"
+      ]
+    },
+    {
+      "mien": "tra-cuu-suco.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "traothuong.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "tuyen-ctv.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "viec_nhe_luong_cao"
+      ]
+    },
+    {
+      "mien": "tuyendung-ctv.top",
+      "soTin": 4,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_giao_hang",
+        "viec_nhe_luong_cao"
+      ]
+    },
+    {
+      "mien": "tuyendung-idol.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "tuyendung-nhansu.club",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_giao_hang"
+      ]
+    },
+    {
+      "mien": "tuyendung-onl.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "tuyendung-taixe.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_giao_hang"
+      ]
+    },
+    {
+      "mien": "ua49.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "usdt777.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "user-bo2faedd.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "uudai-data4g.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_nha_mang"
+      ]
+    },
+    {
+      "mien": "uudai-kynighi.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "uudai-lamdep.club",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "v8.casino",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "v8ab11.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "v8abwc.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "vandon-quocte.vip",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_co_quan_thue",
+        "gia_danh_giao_hang"
+      ]
+    },
+    {
+      "mien": "vay-nhanh.online",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "tin_dung_vay_nong"
+      ]
+    },
+    {
+      "mien": "vay-nhanh.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "vay-tieudung.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "tin_dung_vay_nong"
+      ]
+    },
+    {
+      "mien": "vay-tieudung.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_cong_an"
+      ]
+    },
+    {
+      "mien": "vaycaptoc.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_cong_an"
+      ]
+    },
+    {
+      "mien": "vaytochanh.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "tin_dung_vay_nong"
+      ]
+    },
+    {
+      "mien": "verifywellsfargo.ga",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "vev.site",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "vib-diem.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "tin_dung_vay_nong"
+      ]
+    },
+    {
+      "mien": "vie999.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "vietcom-priority-vn.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "vietcom.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "vietjet.ve",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "visa-reactivate.info",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "vn-ctt.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "vn-dll.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "vn-gll.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "vn-hb.life",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "vn-ms.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "vn-mtt.top",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "vn-nng.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "vn-sp.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "vn-utt.xyz",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "vn-zy.top",
+      "soTin": 2,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te",
+        "tin_dung_vay_nong"
+      ]
+    },
+    {
+      "mien": "vniatinbanks.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "vnietinbank.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "vnipay.top",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "voucher-khung.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "voucher-sinhnhat.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "web3pi.icu",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "weblaunch.hu",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "webpage.ren",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "delivery_smishing"
+      ]
+    },
+    {
+      "mien": "wfveri-info.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    },
+    {
+      "mien": "win22.org",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "sms_spam_scam_real"
+      ]
+    },
+    {
+      "mien": "wtudl.icu",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "wu-ji.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "ww98dt3.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "wwj4w-fedex.us",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "delivery_smishing"
+      ]
+    },
+    {
+      "mien": "xacminh-ruttien.vip",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "xacminh-the.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "sms_lua_dao_thuc_te"
+      ]
+    },
+    {
+      "mien": "xacthuc-chuky.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "du_dau_tu_loi_nhuan_cao"
+      ]
+    },
+    {
+      "mien": "xacthuc-otp.online",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_ngan_hang"
+      ]
+    },
+    {
+      "mien": "xd8qe5.cc",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "tin_dung_vay_nong"
+      ]
+    },
+    {
+      "mien": "xpl.asia",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "tin_dung_vay_nong"
+      ]
+    },
+    {
+      "mien": "xulydonhangtiki.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "gia_danh_giao_hang"
+      ]
+    },
+    {
+      "mien": "youtubem.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "viec_nhe_luong_cao"
+      ]
+    },
+    {
+      "mien": "zaloraglobal8.com",
+      "soTin": 1,
+      "ngonNgu": [
+        "vi"
+      ],
+      "ho": [
+        "trung_thuong_qua_tang"
+      ]
+    },
+    {
+      "mien": "zgz.nu",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "sms_spam_scam_real"
+      ]
+    },
+    {
+      "mien": "zireesso.shop",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "prize_lottery_spam"
+      ]
+    },
+    {
+      "mien": "zwbq.shop",
+      "soTin": 1,
+      "ngonNgu": [
+        "en"
+      ],
+      "ho": [
+        "bank_phishing_sms"
+      ]
+    }
+  ]
+}

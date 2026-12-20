@@ -1,0 +1,372 @@
+{
+  "version": "2026.12.19+7",
+  "crawledAt": "2026-12-19T14:59:34.083Z",
+  "sourceName": "Public Crypto Recovery Scam Websites 2026 (CC BY 4.0)",
+  "sourceUrl": "https://huggingface.co/datasets/ocodata/crypto-recovery-scams-2026-11",
+  "license": "CC-BY-4.0",
+  "totalDomains": 36,
+  "domains": [
+    "anderson-recovery.co.uk",
+    "assetrecoverygroupinc.com",
+    "atlasglobalrecoverysolutions.com",
+    "binaryforexrecovery.com",
+    "blocksafeassetrecovery.com",
+    "buronrecov.com",
+    "car-center.org",
+    "digital-recovery-office.com",
+    "financialrecoverysolutions.co",
+    "firstrecovery.ltd",
+    "funds-recovery.com",
+    "gr-center.com",
+    "kryptoassetrecovery.com",
+    "lp.oakfortrecovery.net",
+    "mmrecoverylimited.org.uk",
+    "mychargeback.co.uk",
+    "pgiminvest.com",
+    "pruindemnity.com",
+    "pruiporecovery.com",
+    "reclaim-experts.com",
+    "reclaimexperts.co.uk",
+    "reclaimexperts.org",
+    "reclaimfund.ltd",
+    "recoverbtc.com",
+    "recovermyinvestment.co.uk",
+    "recoverxonline.top",
+    "recovery-global.com",
+    "recovery-office.com",
+    "recoveryandresolution.com",
+    "recoveryfunds.help",
+    "recoverynorway.com",
+    "recoveryoptionfx.com",
+    "scamsrecovery.com",
+    "spsec.com",
+    "titanfundrecovery.com",
+    "traderrecovery.co.uk"
+  ],
+  "entries": [
+    {
+      "domain": "reclaim-experts.com",
+      "source": "fca",
+      "date": "2026-08-28",
+      "fcaClone": true,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "kryptoassetrecovery.com",
+      "source": "fca",
+      "date": "2026-07-14",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "blocksafeassetrecovery.com",
+      "source": "fca",
+      "date": "2026-03-06",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "recovermyinvestment.co.uk",
+      "source": "fca",
+      "date": "2026-02-13",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "buronrecov.com",
+      "source": "fca",
+      "date": "2025-10-16",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "digital-recovery-office.com",
+      "source": "fca",
+      "date": "2025-07-29",
+      "fcaClone": true,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "recovery-office.com",
+      "source": "fca",
+      "date": "2025-07-29",
+      "fcaClone": true,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "recoverbtc.com",
+      "source": "fca",
+      "date": "2024-07-31",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "recoverynorway.com",
+      "source": "fca",
+      "date": "2023-08-22",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "recoveryoptionfx.com",
+      "source": "fca",
+      "date": "2023-08-07",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "recoveryandresolution.com",
+      "source": "fca",
+      "date": "2023-07-26",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "car-center.org",
+      "source": "fca",
+      "date": "2023-07-04",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "mychargeback.co.uk",
+      "source": "fca",
+      "date": "2023-02-28",
+      "fcaClone": true,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "recoverxonline.top",
+      "source": "fca",
+      "date": "2023-02-28",
+      "fcaClone": true,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "recoveryfunds.help",
+      "source": "fca",
+      "date": "2023-02-28",
+      "fcaClone": true,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "mmrecoverylimited.org.uk",
+      "source": "fca",
+      "date": "2023-01-24",
+      "fcaClone": true,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "recovery-global.com",
+      "source": "fca",
+      "date": "2022-12-23",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "financialrecoverysolutions.co",
+      "source": "fca",
+      "date": "2022-11-24",
+      "fcaClone": true,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "gr-center.com",
+      "source": "fca",
+      "date": "2022-10-14",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "titanfundrecovery.com",
+      "source": "fca",
+      "date": "2022-10-05",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "reclaimexperts.co.uk",
+      "source": "fca",
+      "date": "2022-08-03",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "reclaimexperts.org",
+      "source": "fca",
+      "date": "2022-08-03",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "scamsrecovery.com",
+      "source": "fca",
+      "date": "2021-10-14",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "atlasglobalrecoverysolutions.com",
+      "source": "fca",
+      "date": "2021-05-19",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "binaryforexrecovery.com",
+      "source": "fca",
+      "date": "2021-04-09",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "traderrecovery.co.uk",
+      "source": "fca",
+      "date": "2021-03-05",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "anderson-recovery.co.uk",
+      "source": "fca",
+      "date": "2020-10-28",
+      "fcaClone": true,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "reclaimfund.ltd",
+      "source": "fca",
+      "date": "2020-09-18",
+      "fcaClone": true,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "lp.oakfortrecovery.net",
+      "source": "fca",
+      "date": "2020-08-14",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "pgiminvest.com",
+      "source": "fca",
+      "date": "2020-05-12",
+      "fcaClone": true,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "pruindemnity.com",
+      "source": "fca",
+      "date": "2020-05-12",
+      "fcaClone": true,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "pruiporecovery.com",
+      "source": "fca",
+      "date": "2020-05-12",
+      "fcaClone": true,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "spsec.com",
+      "source": "fca",
+      "date": "2020-05-12",
+      "fcaClone": true,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "funds-recovery.com",
+      "source": "fca",
+      "date": "2020-04-06",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "firstrecovery.ltd",
+      "source": "fca",
+      "date": "2020-01-31",
+      "fcaClone": true,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    },
+    {
+      "domain": "assetrecoverygroupinc.com",
+      "source": "fca",
+      "date": "2019-08-16",
+      "fcaClone": false,
+      "feeFirst": false,
+      "guaranteedPromise": false,
+      "fakePolicePartner": false
+    }
+  ]
+}

@@ -51,6 +51,11 @@ const { docToMayChu, chuanHoaYeuCau, LoiDocTo } = require('./src/doc-to-may-chu'
 const { kiemTepAmThanh } = require('./src/media-validation');
 const { goBangAmThanh } = require('./src/go-bang-am-thanh');
 const { taoRouterThuKy } = require('./src/routes/thu-ky-routes');
+const { taoQuanLyStoreThuKy } = require('./src/thu-ky-nghe-may');
+const { taoRouterIntel } = require('./src/routes/intel-routes');
+const { taoRouterShield } = require('./src/routes/shield-routes');
+const { taoRouterB2bCognitive, taoGioiHanB2b } = require('./src/routes/b2b-cognitive-routes');
+const { submitOptInFeedbackSample } = require('./src/mau-that-anonymizer');
 const { guiPushHaiPhia } = require('./src/push-hai-phia');
 const { bocLinkRutGonAnToan } = require('./src/link-expander');
 
@@ -282,6 +287,20 @@ app.get('/healthz', (req, res) => {
   res.set('cache-control', 'no-store').type('text/plain').send('ok');
 });
 
+app.use(
+  '/api/mau-that/dong-gop',
+  express.json({ limit: '32kb' }),
+  (err, req, res, next) => {
+    if (err && err.type === 'entity.too.large') {
+      return res.status(413).json({ ok: false, maLoi: 'FILE_TOO_LARGE' });
+    }
+    if (err && (err.type === 'entity.parse.failed' || err instanceof SyntaxError)) {
+      return res.status(400).json({ ok: false, maLoi: 'JSON_KHONG_HOP_LE' });
+    }
+    return next(err);
+  },
+);
+
 app.use(express.json({ limit: '8mb' }));
 
 // §6.7 — JSON hỏng trả 400 có cấu trúc, KHÔNG 500 trắng trang.
@@ -313,7 +332,7 @@ app.use((err, req, res, next) => {
  * còn nguyên 30 lượt.
  */
 const soLuot = new Map();
-const gioiHanTanSuat = (ngan) => function chan(req, res, next) {
+const gioiHanTanSuat = (ngan, toiDa = SO_LUOT_TOI_DA) => function chan(req, res, next) {
   const khoa = `${ngan}|${req.ip || 'khong_ro'}`;
   const gio = Date.now();
   if (soLuot.size > 5000) {
@@ -325,7 +344,7 @@ const gioiHanTanSuat = (ngan) => function chan(req, res, next) {
   if (gio - muc.moc > CUA_SO_RATE) { muc.dem = 0; muc.moc = gio; }
   muc.dem += 1;
   soLuot.set(khoa, muc);
-  if (muc.dem > SO_LUOT_TOI_DA) return res.status(429).json({ maLoi: 'RATE_LIMITED' });
+  if (muc.dem > toiDa) return res.status(429).json({ maLoi: 'RATE_LIMITED' });
   return next();
 };
 
@@ -333,6 +352,8 @@ const chanPhanTich = gioiHanTanSuat('phan_tich');
 const chanProof = gioiHanTanSuat('proof');
 const chanDoc = gioiHanTanSuat('doc');
 const chanVuViec = gioiHanTanSuat('vu_viec');
+const chanDongGop = gioiHanTanSuat('dong_gop', 10);
+const chanB2b = taoGioiHanB2b({ max: 300, windowMs: CUA_SO_RATE });
 
 /**
  * ⚠️ ĐỌC CỦA GIA ĐÌNH ĐẾM THEO TÀI KHOẢN, KHÔNG THEO IP — sửa 23/9/2026, đo được.
@@ -1409,12 +1430,26 @@ const khoIntel = taoKho();
  * ⚠️ HỎNG THÌ KHO RỖNG, MÁY CHỦ VẪN CHẠY. Ra-đa là ngữ cảnh đi kèm; phân tích
  * lừa đảo không được chết theo một tệp dữ liệu gõ sai.
  */
+let ketQuaNapRaDa = null; // đọc ở /api/suc-khoe — null = chưa nạp được
 try {
   const kq = napTuDuLieu(khoIntel, require('./data/canh-bao-chinh-thuc.json'));
+  ketQuaNapRaDa = { nap: kq.nap, daDuyet: kq.daDuyet, loi: kq.loi.length };
   console.log(`[ra-da] nạp ${kq.nap} cảnh báo chính thức, ${kq.daDuyet} đã duyệt, ${kq.loi.length} lỗi`);
   for (const l of kq.loi) console.error('[ra-da]', l.id, l.ma);
 } catch (e) {
   console.error('[ra-da] không nạp được tệp cảnh báo chính thức:', e?.message);
+}
+
+/*
+ * TÊN MIỀN LỪA ĐẢO ĐÃ BIẾT — nạp sẵn lúc khởi động (~0,4 giây cho ~11.000 tên miền), để lượt
+ * phân tích đầu tiên có đường link không phải gánh thời gian nạp. Hỏng thì danh sách rỗng,
+ * phân tích vẫn chạy — xem `detect/mien-lua-da-biet.js`.
+ */
+try {
+  const tk = require('./src/detect/mien-lua-da-biet').thongKeMienLua();
+  console.log(`[mien-lua] nạp ${tk.tongTenMien} tên miền (crawl ${tk.crawl}, nền tảng ${tk.crawlNenTang}, SMS thật ${tk.smsThat}), hash ${tk.phienBanHash}`);
+} catch (e) {
+  console.error('[mien-lua] không nạp được danh sách tên miền:', e?.message);
 }
 
 /*
@@ -1642,9 +1677,15 @@ app.get('/api/detect/bo-luat', chanDoc, (req, res) => {
  * §12 — chỉ báo. KHÔNG có đường gỡ app, không có đường khoá máy.
  */
 app.post('/api/detect/ung-dung', chanPhanTich, (req, res) => {
-  const { goi, tenHienThi, installer, thoiDiem, laCapNhat } = req.body || {};
+  const {
+    goi, tenHienThi, installer, thoiDiem, laCapNhat,
+    quyenYeuCau, requestedPermissions, docDuocQuyen,
+  } = req.body || {};
   soLuotQuet += 1;
-  res.json(UDL.phanTichCaiDat({ goi, tenHienThi, installer, thoiDiem, laCapNhat }));
+  res.json(UDL.phanTichCaiDat({
+    goi, tenHienThi, installer, thoiDiem, laCapNhat,
+    quyenYeuCau, requestedPermissions, docDuocQuyen,
+  }));
 });
 
 /**
@@ -1962,6 +2003,21 @@ app.get('/api/suc-khoe', async (req, res) => {
      */
     kiemModel,
     kho,
+    /*
+     * 19/12/2026 — DỮ LIỆU CRAWL ĐÃ NẠP VÀO ĐƯỜNG PHÂN TÍCH. Chỉ số đếm và phiên bản, không có nội dung.
+     * `null` = KHÔNG nạp được (khác với 0 mục): §4.3 — không kiểm được ≠ đã kiểm, không thấy gì.
+     * `choDuyet` là mục Ra-đa chưa có người ký duyệt, người dùng chưa thấy.
+     */
+    duLieuDaNap: (() => {
+      let mienLua = null;
+      try { mienLua = require('./src/detect/mien-lua-da-biet').thongKeMienLua(); } catch { /* giữ null */ }
+      const r = ketQuaNapRaDa;
+      return {
+        mienLuaDaBiet: mienLua && mienLua.tongTenMien > 0 ? mienLua : null,
+        raDaChinhThuc: r ? { daNap: r.nap, daDuyet: r.daDuyet, choDuyet: r.nap - r.daDuyet, loi: r.loi } : null,
+        luatVersion: require('./src/version').RULE_VERSION,
+      };
+    })(),
     /**
      * Phần 3 (23/9/2026) — máy chủ có gửi được cảnh báo cho con không. `false` ⇒
      * mọi báo động ra `CHUA_CAU_HINH_PUSH`, và màn bố mẹ nói đúng như vậy.
@@ -2004,8 +2060,10 @@ app.post('/api/doc-to', chanDocTo, async (req, res) => {
 });
 
 /**
- * ─────────────────── THƯ KÝ NGHE MÁY HỘ (ROUTER TÁCH MÔ-ĐUN, CÔ LẬP PHIÊN) ───────────────────
+ * ─────────────────── THƯ KÝ NGHE MÁY HỘ & CO-PILOT (DÙNG CHUNG STORE PHIÊN) ───────────────────
  */
+const quanLyThuKy = taoQuanLyStoreThuKy();
+
 app.use('/api/thu-ky', taoRouterThuKy({
   KP,
   TK,
@@ -2013,7 +2071,91 @@ app.use('/api/thu-ky', taoRouterThuKy({
   chanPhanTich,
   guiPushHaiPhia,
   guiThatFcmV1,
+  quanLyThuKy,
 }));
+
+/**
+ * ─────────────────── TÌNH BÁO CỘNG ĐỒNG & RDAP AN TOÀN (/api/intel/*) ───────────────────
+ */
+app.use('/api/intel', taoRouterIntel({
+  KP,
+  chanDoc,
+  chanPhanTich,
+  congDong: CONG_DONG,
+}));
+
+/**
+ * ─────────────────── LÁ CHẮN TRƯỚC SỰ KIỆN, HỢP ĐỒNG GIẤY, VIETQR & CO-PILOT (/api/shield/*) ───────────────────
+ */
+app.use('/api/shield', taoRouterShield({
+  KP,
+  TK,
+  chanDoc,
+  chanPhanTich,
+  congDong: CONG_DONG,
+  guiPushHaiPhia,
+  guiThatFcmV1,
+  quanLyThuKy,
+}));
+
+/**
+ * ─────────────────── B2B2C COGNITIVE PAUSE API (/api/b2b/*) ───────────────────
+ */
+app.use('/api/b2b', taoRouterB2bCognitive({
+  chanB2b,
+  chanDoc,
+  kiemHashCongDong: CONG_DONG.kiemHashStk,
+  KP,
+}));
+
+/**
+ * ─────────────────── ĐÓNG GÓP MẪU ẨN DANH OPT-IN (§6.9 · §6.10 · §12) ───────────────────
+ * Mặc định TẮT ở UI; chỉ lưu khi userConsent === true, thân JSON <= 32KB, văn bản <= 5000 ký tự.
+ */
+app.post(
+  '/api/mau-that/dong-gop',
+  chanDongGop,
+  (req, res) => {
+    const b = req.body;
+    if (!b || typeof b !== 'object' || Array.isArray(b)) {
+      return res.status(400).json({ ok: false, maLoi: 'JSON_KHONG_HOP_LE' });
+    }
+    if (b.userConsent !== true) {
+      return res.status(400).json({ ok: false, maLoi: 'USER_CONSENT_REQUIRED' });
+    }
+    const thoVanBan = typeof b.text === 'string'
+      ? b.text
+      : (typeof b.noiDung === 'string' ? b.noiDung : (typeof b.vanBan === 'string' ? b.vanBan : ''));
+    if (thoVanBan.length > GIOI_HAN_VAN_BAN) {
+      return res.status(400).json({ ok: false, maLoi: 'INPUT_TOO_LONG', toiDa: GIOI_HAN_VAN_BAN });
+    }
+    if (typeof b.note === 'string' && b.note.length > 240) {
+      return res.status(400).json({ ok: false, maLoi: 'INPUT_TOO_LONG', toiDa: 240 });
+    }
+
+    const outputDir = process.env.KHOAN_DA_MAU_THAT_CHO_DUYET_DIR
+      ? path.resolve(process.env.KHOAN_DA_MAU_THAT_CHO_DUYET_DIR)
+      : path.join(__dirname, '..', 'eval', 'mau-that', 'cho-duyet');
+    const kq = submitOptInFeedbackSample(b, { outputDir });
+    if (!kq.ok) {
+      const maLoi = kq.reason === 'USER_CONSENT_REQUIRED'
+        ? 'USER_CONSENT_REQUIRED'
+        : kq.reason === 'INVALID_PAYLOAD'
+          ? 'JSON_KHONG_HOP_LE'
+          : (kq.reason === 'TEXT_TOO_LONG' || kq.reason === 'NOTE_TOO_LONG')
+            ? 'INPUT_TOO_LONG'
+            : 'KHONG_LUU_DUOC_MAU';
+      return res.status(400).json({ ok: false, maLoi, lyDo: kq.reason || 'INVALID' });
+    }
+    return res.status(202).json({
+      ok: true,
+      saved: true,
+      id: kq.candidate.id,
+      loaiPiiDaChe: kq.candidate.loai_pii_da_che,
+      daCheMauCoBan: kq.candidate.da_che_mau_co_ban === true,
+    });
+  },
+);
 
 /**
  * ─────────────────── THÔNG BÁO ĐẨY ───────────────────
@@ -2173,6 +2315,7 @@ async function khoiDongTuVung() {
   try {
     const kho = await KP.khoChung();
     await khoCanhBao.taiTuKho(kho);
+    if (typeof CONG_DONG.taiTuKho === 'function') await CONG_DONG.taiTuKho(kho);
     const n = await TV.napLai(kho);
     console.log(`[tu-vung] nạp ${n} mẫu đã duyệt`);
   } catch (e) {

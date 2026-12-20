@@ -58,7 +58,7 @@ import { translations, Lang, t as translate } from './i18n';
  * Backend trả ENUM và MÃ; chữ tiếng Việt / tiếng Anh nằm ở `catalog.ts`, và
  * CHỈ ở đó. Hệ quả cố ý: đổi ngôn ngữ KHÔNG THỂ làm đổi kết luận.
  */
-import { NHAN, MA_LY_DO, CHUA_KIEM, CHUA_LAY_TIN, NOI_CHAY_AI, tra, traNhieu, CHU_NATIVE , TRANG_THAI_MAY, NHAC_CUOC_GOI, MA_TAI_KHOAN, KHUNG_KICH_BAN, KET_KICH_BAN, MA_BUOC, KHUNG_PHUC_HOI, BUOC_PHUC_HOI, CANH_BAO_PHUC_HOI, QUY_TAC_KHUNG, MAN_HO_SO, MAN_RA_DA, DOI_PHAN_UNG, SO_NGAN_HANG, VIETQR_UI } from './catalog';
+import { NHAN, MA_LY_DO, CHUA_KIEM, CHUA_LAY_TIN, NOI_CHAY_AI, tra, traNhieu, CHU_NATIVE , TRANG_THAI_MAY, NHAC_CUOC_GOI, MA_TAI_KHOAN, KHUNG_KICH_BAN, KET_KICH_BAN, MA_BUOC, KHUNG_PHUC_HOI, BUOC_PHUC_HOI, CANH_BAO_PHUC_HOI, QUY_TAC_KHUNG, MAN_HO_SO, MAN_RA_DA, DOI_PHAN_UNG, SO_NGAN_HANG, VIETQR_UI, SHIELD_UI } from './catalog';
 import { api } from './api-goc';
 import {
   dangKy as dangKyTaiKhoan, dangNhap as dangNhapTaiKhoan,
@@ -108,6 +108,16 @@ import { ManSoNganHang, DanhSachSoNganHang } from './components/SoNganHang';
 import { DaiTheoDoi72Gio, ManTheoDoi72Gio, chuNhac72Gio } from './components/TheoDoi72Gio';
 import { batDauTheoDoi } from './lib/theo-doi-72-gio';
 import { ManHoSoVuViec, ManRaDaThuDoan } from './components/HoSoVaRaDa';
+import {
+  KiemTraTruocKhiDi,
+  KHOA_LUU_NHAC,
+  NHAC_THAY_DOI_EVENT,
+  docNhacDaLuu,
+  luuNhac,
+  type NhacLuuCucBo,
+} from './components/KiemTraTruocKhiDi';
+import { HoSo72hXuat } from './components/HoSo72hXuat';
+import { DongGopMauAnDanh } from './components/DongGopMauAnDanh';
 import { ManGhepConChau } from './components/GhepConChau';
 import { ManConCaiGiup } from './components/ConCaiGiup';
 import { dongBoNhipBaoVe } from './lib/nhip-bao-ve';
@@ -236,7 +246,7 @@ function KhungTaiTre({ t, children }: { t: any; children: React.ReactNode }) {
 }
 import { EMERGENCY_NUMBERS } from './data/so-khan-cap';
 
-export type ViewState = 'intro' | 'home' | 'voice' | 'phone' | 'link' | 'qr' | 'learn' | 'profile' | 'settings' | 'history' | 'family' | 'search' | 'login' | 'add_family' | 'warning' | 'guardian' | 'account' | 'privacy' | 'notifications' | 'device_data' | 'hoi_nhanh' | 'mat_khau_gia_dinh' | 'quy_tac_gia_dinh' | 'ho_so_vu_viec' | 'ra_da_thu_doan' | 'cong_dong' | 'doi_phan_ung' | 'so_ngan_hang' | 'theo_doi_72h' | 'tro_ly' | 'ghep_con_chau' | 'con_cai_giup' | 'chia_khoa' | 'ngan_hang_mo_phong' | 'trung_tam_bao_ve' | 'cuu_giu' | 'thoat_an_toan' | 'ban_phim' | 'gop_y' | 'thu_ky' | 'phong_thu_bgk';
+export type ViewState = 'intro' | 'home' | 'voice' | 'phone' | 'link' | 'qr' | 'learn' | 'profile' | 'settings' | 'history' | 'family' | 'search' | 'login' | 'add_family' | 'warning' | 'guardian' | 'account' | 'privacy' | 'notifications' | 'device_data' | 'hoi_nhanh' | 'mat_khau_gia_dinh' | 'quy_tac_gia_dinh' | 'ho_so_vu_viec' | 'ho_so_72h_xuat' | 'kiem_tra_truoc_khi_di' | 'ra_da_thu_doan' | 'cong_dong' | 'doi_phan_ung' | 'so_ngan_hang' | 'theo_doi_72h' | 'tro_ly' | 'ghep_con_chau' | 'con_cai_giup' | 'chia_khoa' | 'ngan_hang_mo_phong' | 'trung_tam_bao_ve' | 'cuu_giu' | 'thoat_an_toan' | 'ban_phim' | 'gop_y' | 'thu_ky' | 'phong_thu_bgk';
 
 /**
  * MỘT NGƯỜI THÂN TRONG VÒNG TRÒN GIA ĐÌNH.
@@ -462,7 +472,7 @@ export default function App() {
    * Đọc phiên trực tiếp từ `docPhienTaiKhoan()`, không đợi state — `useState`
    * chỉ chạy hàm khởi tạo một lần, và lần đó phải đúng ngay.
    */
-  const [view, setView] = useState<ViewState>(() => {
+  const [view, setRawView] = useState<ViewState>(() => {
     try {
       // Luồng kiểm thử: mở `/?intro=1` để quay lại màn chọn vai trò mà không
       // phải xoá phiên đăng nhập hay dữ liệu đã lưu trên máy.
@@ -473,6 +483,77 @@ export default function App() {
     } catch { /* trình duyệt chặn localStorage ⇒ cứ hiện intro */ }
     return 'intro';
   });
+  const [hoSo72hQuayLai, setHoSo72hQuayLai] = useState<ViewState>('theo_doi_72h');
+  const [nhacTruocKhiDi, setNhacTruocKhiDi] = useState<NhacLuuCucBo | null>(() => docNhacDaLuu());
+  const [denGioNhacTruocKhiDi, setDenGioNhacTruocKhiDi] = useState(false);
+
+  useEffect(() => {
+    const dongBo = () => {
+      setNhacTruocKhiDi(docNhacDaLuu());
+    };
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === null || e.key === KHOA_LUU_NHAC) dongBo();
+    };
+    window.addEventListener(NHAC_THAY_DOI_EVENT, dongBo);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener(NHAC_THAY_DOI_EVENT, dongBo);
+      window.removeEventListener('storage', onStorage);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!nhacTruocKhiDi) return undefined;
+    let daKichHoat = false;
+    const kichHoat = () => {
+      if (daKichHoat) return;
+      daKichHoat = true;
+      const coThongBao = nhacTruocKhiDi.coThongBao;
+      setDenGioNhacTruocKhiDi(true);
+      luuNhac(null);
+      setNhacTruocKhiDi(null);
+      if (
+        coThongBao
+        && typeof window !== 'undefined'
+        && 'Notification' in window
+        && Notification.permission === 'granted'
+      ) {
+        try {
+          new Notification('Khoan Đã', {
+            body: t('Đến giờ tự nhắc: mọi việc có ổn không? Nếu thấy điều gì bất thường, hãy gọi người thân ngay.'),
+          });
+        } catch {
+          // Bỏ qua nếu môi trường chặn Notification constructor
+        }
+      }
+    };
+    const conLaiMs = nhacTruocKhiDi.fireAt - Date.now();
+    if (conLaiMs <= 0) {
+      kichHoat();
+      return undefined;
+    }
+    const tid = window.setTimeout(kichHoat, conLaiMs);
+    const khiQuayLai = () => {
+      if (document.visibilityState === 'visible' && nhacTruocKhiDi.fireAt <= Date.now()) {
+        kichHoat();
+      }
+    };
+    document.addEventListener('visibilitychange', khiQuayLai);
+    return () => {
+      window.clearTimeout(tid);
+      document.removeEventListener('visibilitychange', khiQuayLai);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [nhacTruocKhiDi]);
+  const setView = (next: ViewState | ((prev: ViewState) => ViewState)) => {
+    setRawView((cur) => {
+      const resolved = typeof next === 'function' ? next(cur) : next;
+      if (resolved === 'ho_so_72h_xuat' && cur !== 'ho_so_72h_xuat') {
+        setHoSo72hQuayLai(cur);
+      }
+      return resolved;
+    });
+  };
   const [analyzeResult, setAnalyzeResult] = useState<KetQuaPhanTich | null>(null);
   /** §6.11 — câu hỏi "tin này có cùng vụ với tin hôm trước không?" (xem `lib/vu-viec.ts`). */
   const [cauHoiVuViec, setCauHoiVuViec] = useState<CauHoiGopVuViec | null>(null);
@@ -1779,6 +1860,38 @@ export default function App() {
         </div>
       )}
 
+      {denGioNhacTruocKhiDi && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed top-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-md z-[85] rounded-[22px] bg-amber-50 border-2 border-amber-700 shadow-xl p-4 flex flex-col gap-3 text-[#1e1b4b]"
+        >
+          <p className="text-[15px] font-black leading-snug">
+            {`${tra(SHIELD_UI, 'NHAC_DEN_GIO_TIEU_DE', lang)}: ${t('Đến giờ tự nhắc: mọi việc có ổn không? Nếu thấy điều gì bất thường, hãy gọi người thân ngay.')}`}
+          </p>
+          <div className="flex flex-col sm:flex-row gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setDenGioNhacTruocKhiDi(false);
+                setView('family');
+              }}
+              className="flex-1 min-h-[52px] rounded-[16px] bg-[#1e1b4b] text-white font-black text-[15px] px-3 flex items-center justify-center gap-2"
+            >
+              <Phone size={18} aria-hidden="true" />
+              {t('Gọi người thân')}
+            </button>
+            <button
+              type="button"
+              onClick={() => setDenGioNhacTruocKhiDi(false)}
+              className="flex-1 min-h-[52px] rounded-[16px] bg-white border-2 border-slate-600 text-[#1e1b4b] font-bold text-[15px] px-3"
+            >
+              {tra(SHIELD_UI, 'NHAC_TOI_ON_XONG', lang)}
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* MOBILE & TABLET & NORMAL ELDER MODE */}
       {!((isDesktopScreen && userRole !== 'elder') || userRole === 'guardian' || isUltraZoomedOut) ? (
         <div className="flex w-full h-[100dvh] max-h-[100dvh] flex-col relative isolate overflow-hidden bg-[#f8f4ff] select-none touch-none overscroll-none
@@ -1921,6 +2034,16 @@ export default function App() {
             {view === 'so_ngan_hang' && <ManSoNganHang setView={setView} t={t} lang={lang} />}
             {view === 'theo_doi_72h' && <ManTheoDoi72Gio setView={setView} t={t} lang={lang} />}
             {view === 'ho_so_vu_viec' && <ManHoSoVuViec setView={setView} t={t} lang={lang} lichSu={historyItems} />}
+            {view === 'ho_so_72h_xuat' && (
+              <HoSo72hXuat
+                setView={setView}
+                onBack={() => setView(hoSo72hQuayLai)}
+                t={t}
+                lang={lang}
+                lichSu={historyItems}
+              />
+            )}
+            {view === 'kiem_tra_truoc_khi_di' && <KiemTraTruocKhiDi setView={setView} t={t} lang={lang} onCallFamily={() => setView('family')} />}
             {view === 'ra_da_thu_doan' && <ManRaDaThuDoan setView={setView} t={t} lang={lang} lichSu={historyItems} />}
             {view === 'cong_dong' && <KhungTaiTre t={t}><CongDongCanhGiac t={t} setView={setView} /></KhungTaiTre>}
             {view === 'gop_y' && <KhungTaiTre t={t}><GopY t={t} setView={setView} /></KhungTaiTre>}
@@ -6311,6 +6434,38 @@ function SettingsView({
         không phải lúc đang bị thúc. Trang chủ giữ cho đúng một việc — kiểm.
       */}
       <button
+        onClick={() => setView('kiem_tra_truoc_khi_di')}
+        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
+      >
+        <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-300 flex items-center justify-center text-amber-800 shrink-0">
+          <ShieldAlert size={24} />
+        </div>
+        <div className="flex-1 min-w-0">
+          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{t('Kiểm tra trước khi đi & Soi hợp đồng')}</h3>
+          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">
+            {t('Rà soát trước khi đi hội thảo, gặp người lạ, ra ngân hàng hoặc soi hợp đồng giấy')}
+          </p>
+        </div>
+        <ChevronRight size={20} className="text-slate-500 shrink-0" />
+      </button>
+
+      <button
+        onClick={() => setView('ho_so_72h_xuat')}
+        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
+      >
+        <div className="w-12 h-12 rounded-2xl bg-violet-50 border border-violet-300 flex items-center justify-center text-violet-900 shrink-0">
+          <FileText size={24} />
+        </div>
+        <div className="flex-1 min-w-0">
+          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{t('Xuất hồ sơ 72 giờ (bản in & JSON)')}</h3>
+          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">
+            {t('Tạo bản in và gói JSON tổng hợp 72 giờ trình báo ngân hàng, công an')}
+          </p>
+        </div>
+        <ChevronRight size={20} className="text-slate-500 shrink-0" />
+      </button>
+
+      <button
         onClick={() => setView('ho_so_vu_viec')}
         className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
       >
@@ -6603,6 +6758,11 @@ function SettingsView({
             {t("nhan_english")}
           </button>
         </div>
+      </div>
+
+      {/* Đóng góp mẫu ẩn danh — mặc định TẮT (§12) */}
+      <div className="w-full max-w-[360px] mb-6">
+        <DongGopMauAnDanh t={t} lang={lang} phanLoaiPhanHoi="dong_gop_mau" />
       </div>
 
       {/* 29/11/2026 — mở lại hướng dẫn + chế độ thử (components/HuongDan.tsx). */}
@@ -8539,6 +8699,78 @@ export function WarningView({
   ) : null;
 
   /**
+   * 20/12/2026 — NGƯỜI DÙNG BÁO: "có quá nhiều nút, người già sẽ hoảng, không ai đọc hết".
+   * Màn kết quả thường (Nghi ngờ / Chưa thấy) đang bày ~9 nút cùng lúc: soạn tin 156, số
+   * tổng đài ngân hàng, 113, 156, gọi con cháu, nhắn con cháu, "đã lỡ chuyển", về trang chủ…
+   * Nay chỉ còn MỘT việc nổi lên (gọi con cháu / thêm số), một lối "đã lỡ chuyển" (giữ ngoài
+   * theo quyết định 22/9/2026), và MỘT dòng "Xem thêm cách khác" gom phần còn lại. KHÔNG xoá nút nào.
+   * Màn khẩn cấp (manGapGap) giữ nguyên cách gấp riêng của nó.
+   */
+  const gomNutPhu = !manGapGap;
+
+  /** Hai số thật (113 · 156) — dạng nút phụ, dùng trong "Xem thêm cách khác". */
+  const luoiSoKhanCapPhu = (soCongAn || soBaoLuaDao) ? (
+    <div className="w-full grid grid-cols-2 gap-2">
+      {soCongAn && (
+        <a
+          href={`tel:${soCongAn.cleanPhone}`}
+          className="min-h-[56px] rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 px-3 py-3 flex items-center justify-center gap-2 active:scale-95 transition-all"
+        >
+          <ShieldCheck size={18} className="text-white shrink-0" />
+          <span className="text-[15px] font-bold text-white leading-tight text-center">{soCongAn.name}</span>
+        </a>
+      )}
+      {soBaoLuaDao && (
+        <a
+          href={`tel:${soBaoLuaDao.cleanPhone}`}
+          className="min-h-[56px] rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 px-3 py-3 flex items-center justify-center gap-2 active:scale-95 transition-all"
+        >
+          <PhoneOff size={18} className="text-white shrink-0" />
+          <span className="text-[15px] font-bold text-white leading-tight text-center">{soBaoLuaDao.name}</span>
+        </a>
+      )}
+    </div>
+  ) : null;
+
+  /** Soạn tin 156 + số tổng đài ngân hàng — trước đây nằm trong thẻ "Đừng gọi lại số vừa gọi". */
+  const nutXacMinhPhu = (
+    <>
+      <button
+        onClick={() => {
+          const noiDung = lang === 'en'
+            ? 'I received a call or message I suspect is a scam. Please advise.'
+            : 'Tôi vừa nhận được một cuộc gọi hoặc tin nhắn nghi là lừa đảo, xin được hướng dẫn.';
+          window.open(`sms:156?body=${encodeURIComponent(noiDung)}`, '_self');
+        }}
+        className="w-full min-h-[52px] px-4 bg-white/90 hover:bg-white active:scale-95 text-slate-900 font-extrabold rounded-2xl text-[16px] transition-all"
+      >
+        {t('Soạn tin báo cáo tới đầu số 156')}
+      </button>
+      <button
+        type="button"
+        aria-expanded={moSoNganHang}
+        onClick={() => setMoSoNganHang((x) => !x)}
+        className="w-full min-h-[52px] px-4 bg-black/25 hover:bg-black/35 text-white font-bold rounded-2xl text-[15px] border border-white/30 flex items-center justify-center gap-2 transition-all"
+      >
+        <Landmark size={18} className="shrink-0" />
+        {tra(SO_NGAN_HANG, moSoNganHang ? 'DONG_DANH_SACH' : 'MO_DANH_SACH', lang)}
+      </button>
+      {moSoNganHang && <DanhSachSoNganHang lang={lang} kieu="toi" />}
+    </>
+  );
+
+  /** Người kế tiếp trong đội — trước đây một nút riêng ở cuối màn. */
+  const nutNguoiGoiTiep = nguoiGoiTiep ? (
+    <button
+      onClick={() => { ghiNhanBamGoi(); window.open(`tel:${nguoiGoiTiep.dienThoai}`, '_self'); }}
+      className="w-full min-h-[52px] py-3 px-3 rounded-2xl font-bold text-[15px] bg-black/30 hover:bg-black/40 text-white border border-white/25 flex items-center justify-center gap-2 active:scale-98 transition-all"
+    >
+      <PhoneCall size={18} className="shrink-0" />
+      <span>{(tra(DOI_PHAN_UNG, 'GOI_TIEP', lang) ?? '').split('{ten}').join(nguoiGoiTiep.ten)}</span>
+    </button>
+  ) : null;
+
+  /**
    * 113 LÀ NÚT PHỤ KHI ĐÃ CÓ SỐ NGƯỜI THÂN — thêm 24/9/2026.
    * Người dùng: "khi thêm người thân rồi thì trong phần khẩn cấp hiện LUÔN CẢ phần
    * gọi cho con cái". Trước đó hai nút THAY NHAU: có số con thì 113 biến mất khỏi
@@ -9334,38 +9566,12 @@ export function WarningView({
             <p className="text-white font-black text-[20px] leading-snug">
               {t('Đừng gọi lại số vừa gọi cho bác.')}
             </p>
-            <p className="text-white/90 font-semibold text-[17px] leading-snug mt-1 mb-4">
+            <p className={`text-white/90 font-semibold text-[17px] leading-snug mt-1 ${gomNutPhu ? '' : 'mb-4'}`}>
               {t('Dùng số đã lưu trong máy, hoặc số sau thẻ ngân hàng.')}
             </p>
-            <button
-              onClick={() => {
-                const noiDung = lang === 'en'
-                  ? 'I received a call or message I suspect is a scam. Please advise.'
-                  : 'Tôi vừa nhận được một cuộc gọi hoặc tin nhắn nghi là lừa đảo, xin được hướng dẫn.';
-                window.open(`sms:156?body=${encodeURIComponent(noiDung)}`, '_self');
-              }}
-              className="w-full min-h-[52px] px-4 bg-white/90 hover:bg-white active:scale-95 text-slate-900 font-extrabold rounded-2xl text-[16px] transition-all"
-            >
-              {t('Soạn tin báo cáo tới đầu số 156')}
-            </button>
-
-            {/*
-              SỐ TỔNG ĐÀI NGÂN HÀNG — mở ngay tại chỗ, không rời màn cảnh báo.
-              Câu dặn phía trên bảo bác "bấm số đã lưu sẵn": đây là nơi số đó nằm.
-            */}
-            <button
-              type="button"
-              aria-expanded={moSoNganHang}
-              onClick={() => setMoSoNganHang((x) => !x)}
-              className="w-full mt-2 min-h-[52px] px-4 bg-black/25 hover:bg-black/35 text-white font-bold rounded-2xl text-[15px] border border-white/30 flex items-center justify-center gap-2 transition-all"
-            >
-              <Landmark size={18} className="shrink-0" />
-              {tra(SO_NGAN_HANG, moSoNganHang ? 'DONG_DANH_SACH' : 'MO_DANH_SACH', lang)}
-            </button>
-            {moSoNganHang && (
-              <div className="mt-3">
-                <DanhSachSoNganHang lang={lang} kieu="toi" />
-              </div>
+            {/* 20/12/2026 — ở màn thường, hai nút này đã gom vào "Xem thêm cách khác" cuối màn. */}
+            {!gomNutPhu && (
+              <div className="flex flex-col gap-2">{nutXacMinhPhu}</div>
             )}
           </div>
         )}
@@ -9500,6 +9706,14 @@ export function WarningView({
                 <FileText size={18} className="shrink-0" />
                 {tra(MAN_HO_SO, 'TIEU_DE', lang)}
               </button>
+              <button
+                type="button"
+                onClick={() => setView('ho_so_72h_xuat')}
+                className="w-full min-h-[52px] px-4 bg-black/25 hover:bg-black/35 text-white font-bold rounded-2xl text-[15px] border border-white/30 flex items-center justify-center gap-2 transition-all"
+              >
+                <FileText size={18} className="shrink-0" />
+                {t('Xuất hồ sơ 72 giờ (bản in & JSON)')}
+              </button>
             </div>
           </div>
         )}
@@ -9558,35 +9772,30 @@ export function WarningView({
           (sửa 22/9/2026: người đã lỡ chuyển tiền cần thấy nó ngay ở mọi mức).
         */}
         {(() => {
+          // Mọi thứ ngoài nút chính — gom lại, không xoá (20/12/2026).
+          const cachKhac = (
+            <>
+              {luoiSoKhanCapPhu}
+              {nutNhanTin}
+              {nutNguoiGoiTiep}
+              {canVerify && nutXacMinhPhu}
+            </>
+          );
           const khoiGoi = (
             <>
-              {!heroGap && !firstContact.phone && (soCongAn || soBaoLuaDao) && (
-                <div className="w-full grid grid-cols-2 gap-2">
-                  {soCongAn && (
-                    <a
-                      href={`tel:${soCongAn.cleanPhone}`}
-                      className="min-h-[72px] rounded-[22px] bg-white text-slate-900 border-2 border-white/60 shadow-md px-3 py-3 flex flex-col items-center justify-center gap-1 active:scale-95 transition-all"
-                    >
-                      <ShieldCheck size={22} className="text-slate-800 shrink-0" />
-                      <span className="text-[16px] font-black leading-tight text-center">{soCongAn.name}</span>
-                    </a>
-                  )}
-                  {soBaoLuaDao && (
-                    <a
-                      href={`tel:${soBaoLuaDao.cleanPhone}`}
-                      className="min-h-[72px] rounded-[22px] bg-white text-slate-900 border-2 border-white/60 shadow-md px-3 py-3 flex flex-col items-center justify-center gap-1 active:scale-95 transition-all"
-                    >
-                      <PhoneOff size={22} className="text-slate-800 shrink-0" />
-                      <span className="text-[16px] font-black leading-tight text-center">{soBaoLuaDao.name}</span>
-                    </a>
-                  )}
-                </div>
-              )}
-
               {/* Màn gấp: nút chính đã nằm ngay dưới nhãn (`nutHanhDongGap`), nút soạn
-                  tin nằm trong "Xem thêm". Màn thường giữ chỗ cũ. */}
+                  tin nằm trong "Xem thêm". Màn thường: MỘT nút chính + một dòng gấp. */}
               {!heroGap && nutGoiChinh}
-              {!heroGap && nutNhanTin}
+              {!heroGap && gomNutPhu && !laChuaThay && (
+                <details className="w-full rounded-2xl border border-white/25 bg-black/20 px-3 py-2 text-white/95">
+                  <summary className="cursor-pointer text-[16px] font-bold text-center min-h-[40px] flex items-center justify-center">
+                    {t('Xem thêm cách khác')}
+                  </summary>
+                  <div className="mt-2 flex flex-col gap-2.5">{cachKhac}</div>
+                </details>
+              )}
+              {!heroGap && gomNutPhu && laChuaThay && cachKhac}
+              {!heroGap && !gomNutPhu && nutNhanTin}
             </>
           );
           return laChuaThay && !heroGap ? (
@@ -9806,18 +10015,11 @@ export function WarningView({
             <span>{t('Thêm số con cháu')}</span>
           </button>
         )}
-        {nguoiGoiTiep && (
-          <button
-            onClick={() => { ghiNhanBamGoi(); window.open(`tel:${nguoiGoiTiep.dienThoai}`, '_self'); }}
-            className="w-full min-h-[52px] py-3 px-3 rounded-2xl font-bold text-[15px] bg-black/30 hover:bg-black/40 text-white border border-white/25 flex items-center justify-center gap-2 active:scale-98 transition-all"
-          >
-            <PhoneCall size={18} className="shrink-0" />
-            <span>{(tra(DOI_PHAN_UNG, 'GOI_TIEP', lang) ?? '').split('{ten}').join(nguoiGoiTiep.ten)}</span>
-          </button>
-        )}
+        {!gomNutPhu && nutNguoiGoiTiep}
 
-        {/* Hai số thật — lối phụ. Màn gấp chưa có số: 113 đã là nút chính, ở đây chỉ còn 156. */}
-        {(firstContact.phone || heroGap) && (soCongAn || soBaoLuaDao) && (
+        {/* Hai số thật — lối phụ. Màn gấp chưa có số: 113 đã là nút chính, ở đây chỉ còn 156.
+            Màn thường: đã gom vào "Xem thêm cách khác" (20/12/2026). */}
+        {!gomNutPhu && (firstContact.phone || heroGap) && (soCongAn || soBaoLuaDao) && (
           <div className="w-full grid grid-cols-2 gap-2">
             {soCongAn && firstContact.phone && (
               <a

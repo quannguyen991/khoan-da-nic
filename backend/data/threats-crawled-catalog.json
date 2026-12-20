@@ -1,0 +1,3246 @@
+{
+  "phienBan": "2026.12.12+2",
+  "crawledAt": "2026-12-12T14:42:17.225Z",
+  "ghiChu": "Tổng hợp trực tiếp từ các nguồn báo chí & cơ quan an toàn mạng công khai (mọi mô tả đã khử PII theo §6.9, giữ nguyên tên nguồn và URL gốc theo §11, không quy kết cá nhân theo §12).",
+  "sources": {
+    "viRss": [
+      {
+        "name": "VietnamNet Công nghệ",
+        "url": "https://vietnamnet.vn/cong-nghe.rss",
+        "status": 200,
+        "totalItems": 36,
+        "scamItems": 0
+      },
+      {
+        "name": "Sài Gòn Giải Phóng",
+        "url": "https://www.sggp.org.vn/rss/phapluat-114.rss",
+        "status": 200,
+        "totalItems": 50,
+        "scamItems": 0
+      },
+      {
+        "name": "VnExpress",
+        "url": "https://vnexpress.net/rss/phap-luat.rss",
+        "status": 200,
+        "totalItems": 60,
+        "scamItems": 4
+      },
+      {
+        "name": "VnExpress Kinh doanh",
+        "url": "https://vnexpress.net/rss/kinh-doanh.rss",
+        "status": 200,
+        "totalItems": 60,
+        "scamItems": 0
+      },
+      {
+        "name": "Báo Tin tức (TTXVN)",
+        "url": "https://baotintuc.vn/rss/phap-luat.rss",
+        "status": 200,
+        "totalItems": 50,
+        "scamItems": 5
+      },
+      {
+        "name": "Báo Tin tức Kinh tế",
+        "url": "https://baotintuc.vn/rss/kinh-te.rss",
+        "status": 200,
+        "totalItems": 50,
+        "scamItems": 0
+      },
+      {
+        "name": "Báo Tin tức Công nghệ",
+        "url": "https://baotintuc.vn/rss/cong-nghe.rss",
+        "status": 200,
+        "totalItems": 50,
+        "scamItems": 0
+      },
+      {
+        "name": "Báo Chính phủ",
+        "url": "https://baochinhphu.vn/phap-luat.rss",
+        "status": 200,
+        "totalItems": 50,
+        "scamItems": 1
+      },
+      {
+        "name": "VnExpress Công nghệ",
+        "url": "https://vnexpress.net/rss/khoa-hoc-cong-nghe.rss",
+        "status": 200,
+        "totalItems": 60,
+        "scamItems": 0
+      },
+      {
+        "name": "Tuổi Trẻ Nhịp sống số",
+        "url": "https://tuoitre.vn/rss/nhip-song-so.rss",
+        "status": 200,
+        "totalItems": 50,
+        "scamItems": 2
+      },
+      {
+        "name": "Tuổi Trẻ Kinh doanh",
+        "url": "https://tuoitre.vn/rss/kinh-doanh.rss",
+        "status": 200,
+        "totalItems": 50,
+        "scamItems": 1
+      },
+      {
+        "name": "Tuổi Trẻ",
+        "url": "https://tuoitre.vn/rss/phap-luat.rss",
+        "status": 200,
+        "totalItems": 50,
+        "scamItems": 0
+      },
+      {
+        "name": "Báo Chính phủ Kinh tế",
+        "url": "https://baochinhphu.vn/kinh-te.rss",
+        "status": 200,
+        "totalItems": 50,
+        "scamItems": 0
+      },
+      {
+        "name": "Người Lao Động (TT)",
+        "url": "https://tuoitre.vn/nld/rss/phap-luat.rss",
+        "status": 200,
+        "totalItems": 50,
+        "scamItems": 8
+      },
+      {
+        "name": "Thanh Niên Công nghệ",
+        "url": "https://thanhnien.vn/rss/cong-nghe.rss",
+        "status": 200,
+        "totalItems": 50,
+        "scamItems": 0
+      },
+      {
+        "name": "VietnamNet",
+        "url": "https://vietnamnet.vn/rss/phap-luat.rss",
+        "status": 200,
+        "totalItems": 1000,
+        "scamItems": 106
+      },
+      {
+        "name": "Thanh Niên Kinh tế",
+        "url": "https://thanhnien.vn/rss/kinh-te.rss",
+        "status": 200,
+        "totalItems": 50,
+        "scamItems": 2
+      },
+      {
+        "name": "Thanh Niên",
+        "url": "https://thanhnien.vn/rss/thoi-su.rss",
+        "status": 200,
+        "totalItems": 50,
+        "scamItems": 1
+      },
+      {
+        "name": "Dân Trí Công nghệ",
+        "url": "https://dantri.com.vn/rss/cong-nghe.rss",
+        "status": 200,
+        "totalItems": 100,
+        "scamItems": 2
+      },
+      {
+        "name": "Nhân Dân",
+        "url": "https://nhandan.vn/rss/phapluat-1287.rss",
+        "status": 200,
+        "totalItems": 50,
+        "scamItems": 3
+      },
+      {
+        "name": "Nhân Dân Kinh tế",
+        "url": "https://nhandan.vn/rss/kinhte-1185.rss",
+        "status": 200,
+        "totalItems": 50,
+        "scamItems": 0
+      },
+      {
+        "name": "Tiền Phong",
+        "url": "https://tienphong.vn/rss/phap-luat-12.rss",
+        "status": 200,
+        "totalItems": 50,
+        "scamItems": 10
+      },
+      {
+        "name": "Dân Trí Kinh doanh",
+        "url": "https://dantri.com.vn/rss/kinh-doanh.rss",
+        "status": 200,
+        "totalItems": 100,
+        "scamItems": 1
+      },
+      {
+        "name": "VietnamNet Kinh doanh",
+        "url": "https://vietnamnet.vn/kinh-doanh.rss",
+        "status": 200,
+        "totalItems": 1000,
+        "scamItems": 9
+      },
+      {
+        "name": "Dân Trí",
+        "url": "https://dantri.com.vn/rss/phap-luat.rss",
+        "status": 200,
+        "totalItems": 100,
+        "scamItems": 7
+      },
+      {
+        "name": "ChongLuaDao.vn",
+        "url": "https://chongluadao.vn/blog/feed/",
+        "status": 200,
+        "totalItems": 10,
+        "scamItems": 7
+      }
+    ],
+    "viHtml": [
+      {
+        "name": "TinNhiemMang.vn (NCSC)",
+        "url": "https://tinnhiemmang.vn/canh-bao-lua-dao",
+        "status": 200,
+        "scamItems": 5
+      },
+      {
+        "name": "TinNhiemMang.vn (Page 2)",
+        "url": "https://tinnhiemmang.vn/canh-bao-lua-dao?page=2",
+        "status": 200,
+        "scamItems": 5
+      },
+      {
+        "name": "TinNhiemMang.vn (Page 3)",
+        "url": "https://tinnhiemmang.vn/canh-bao-lua-dao?page=3",
+        "status": 200,
+        "scamItems": 5
+      },
+      {
+        "name": "TinNhiemMang.vn (Page 4)",
+        "url": "https://tinnhiemmang.vn/canh-bao-lua-dao?page=4",
+        "status": 200,
+        "scamItems": 5
+      },
+      {
+        "name": "TinNhiemMang.vn (Page 5)",
+        "url": "https://tinnhiemmang.vn/canh-bao-lua-dao?page=5",
+        "status": 200,
+        "scamItems": 5
+      },
+      {
+        "name": "TinNhiemMang.vn (Page 6)",
+        "url": "https://tinnhiemmang.vn/canh-bao-lua-dao?page=6",
+        "status": 200,
+        "scamItems": 5
+      },
+      {
+        "name": "TinNhiemMang.vn (Page 7)",
+        "url": "https://tinnhiemmang.vn/canh-bao-lua-dao?page=7",
+        "status": 200,
+        "scamItems": 5
+      },
+      {
+        "name": "TinNhiemMang.vn (Page 8)",
+        "url": "https://tinnhiemmang.vn/canh-bao-lua-dao?page=8",
+        "status": 200,
+        "scamItems": 5
+      },
+      {
+        "name": "TinNhiemMang.vn (Page 9)",
+        "url": "https://tinnhiemmang.vn/canh-bao-lua-dao?page=9",
+        "status": 200,
+        "scamItems": 5
+      },
+      {
+        "name": "TinNhiemMang.vn (Page 10)",
+        "url": "https://tinnhiemmang.vn/canh-bao-lua-dao?page=10",
+        "status": 200,
+        "scamItems": 5
+      },
+      {
+        "name": "Cổng TTĐT Bộ Công an",
+        "url": "https://bocongan.gov.vn/chuyen-muc/canh-bao-lua-dao",
+        "status": 200,
+        "scamItems": 1
+      }
+    ],
+    "enRss": [
+      {
+        "name": "US SEC Press Releases",
+        "url": "https://www.sec.gov/news/pressreleases.rss",
+        "status": 200,
+        "totalItems": 25,
+        "scamItems": 3
+      },
+      {
+        "name": "FTC Consumer Alerts",
+        "url": "https://consumer.ftc.gov/blog/rss",
+        "status": 200,
+        "totalItems": 10,
+        "scamItems": 6
+      },
+      {
+        "name": "NCSC UK",
+        "url": "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml",
+        "status": 200,
+        "totalItems": 20,
+        "scamItems": 1
+      },
+      {
+        "name": "Schneier on Security",
+        "url": "https://www.schneier.com/feed/atom/",
+        "status": 200,
+        "totalItems": 10,
+        "scamItems": 1
+      },
+      {
+        "name": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/feed/",
+        "status": 200,
+        "totalItems": 15,
+        "scamItems": 3
+      },
+      {
+        "name": "KnowBe4 Blog",
+        "url": "https://blog.knowbe4.com/rss.xml",
+        "status": 200,
+        "totalItems": 10,
+        "scamItems": 7
+      },
+      {
+        "name": "Malwarebytes Labs",
+        "url": "https://www.malwarebytes.com/blog/feed/index.xml",
+        "status": 200,
+        "totalItems": 20,
+        "scamItems": 2
+      },
+      {
+        "name": "Krebs on Security",
+        "url": "https://krebsonsecurity.com/feed/",
+        "status": 200,
+        "totalItems": 10,
+        "scamItems": 3
+      },
+      {
+        "name": "Troy Hunt",
+        "url": "https://www.troyhunt.com/rss/",
+        "status": 200,
+        "totalItems": 15,
+        "scamItems": 0
+      },
+      {
+        "name": "FTC Consumer Protection",
+        "url": "https://www.ftc.gov/feeds/press-release-consumer-protection.xml",
+        "status": 200,
+        "totalItems": 30,
+        "scamItems": 13
+      },
+      {
+        "name": "SANS ISC",
+        "url": "https://isc.sans.edu/rssfeed.xml",
+        "status": 200,
+        "totalItems": 10,
+        "scamItems": 1
+      },
+      {
+        "name": "GOV.UK Fraud Alerts",
+        "url": "https://www.gov.uk/search/news-and-communications.atom?keywords=fraud+scam",
+        "status": 200,
+        "totalItems": 20,
+        "scamItems": 9
+      },
+      {
+        "name": "FBI IC3",
+        "url": "https://www.ic3.gov/CSA/RSS",
+        "status": 200,
+        "totalItems": 5,
+        "scamItems": 1
+      },
+      {
+        "name": "FBI IC3 Public Alerts",
+        "url": "https://www.ic3.gov/PSA/RSS",
+        "status": 200,
+        "totalItems": 5,
+        "scamItems": 1
+      },
+      {
+        "name": "Dark Reading",
+        "url": "https://www.darkreading.com/rss.xml",
+        "status": 200,
+        "totalItems": 50,
+        "scamItems": 5
+      },
+      {
+        "name": "ACSC Australia",
+        "url": "https://www.cyber.gov.au/rss/advisories",
+        "status": 200,
+        "totalItems": 5,
+        "scamItems": 2
+      },
+      {
+        "name": "The Hacker News",
+        "url": "https://feeds.feedburner.com/TheHackersNews",
+        "status": 200,
+        "totalItems": 50,
+        "scamItems": 4
+      }
+    ],
+    "enHtml": [
+      {
+        "name": "FTC Consumer Alerts (HTML)",
+        "url": "https://consumer.ftc.gov/consumer-alerts",
+        "status": 200,
+        "scamItems": 12
+      },
+      {
+        "name": "FTC Consumer Alerts (Page 1)",
+        "url": "https://consumer.ftc.gov/consumer-alerts?page=1",
+        "status": 200,
+        "scamItems": 15
+      },
+      {
+        "name": "FTC Consumer Alerts (Page 2)",
+        "url": "https://consumer.ftc.gov/consumer-alerts?page=2",
+        "status": 200,
+        "scamItems": 16
+      }
+    ]
+  },
+  "stats": {
+    "totalAdvisories": 199,
+    "viCount": 130,
+    "enCount": 69,
+    "viEnrichedArticles": 130,
+    "enEnrichedArticles": 63
+  },
+  "advisories": [
+    {
+      "id": "crawl-vi-001",
+      "ngonNgu": "vi",
+      "maThuDoan": "tinh_cam",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-07-09",
+      "tieuDe": "CẢNH BÁO CÁC HÌNH THỨC LỪA ĐẢO THÔNG QUA ỨNG DỤNG WHATSAPP",
+      "tomTatThuDoan": "Whatsapp là ứng dụng trò chuyện trực tuyến phổ biến, được sử dụng rộng rãi bởi người dân ở bất kỳ độ tuổi nào. Chính vì vậy, đây cũng là nền tảng vô cùng thuận lợi cho các đối tượng thực hiện hành vi lừa đảo, chiếm đoạt tài sản.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER",
+        "MAN_COVER_STORY"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/canh-bao-cac-hinh-thuc-lua-dao-thong-qua-ung-dung-whatsapp",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-002",
+      "ngonNgu": "vi",
+      "maThuDoan": "gia_danh_cong_an",
+      "coQuanNguon": "Cổng TTĐT Bộ Công an",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-10",
+      "tieuDe": "[TEN]: Công an xã Kha Sơn kịp thời ngăn chặn vụ việc đối tượng giả danh Công an lừa đảo, chiếm đoạt tài sản",
+      "tomTatThuDoan": "Ngày 10/12/2026, qua công tác nắm tình hình địa bàn và nguồn tin do người dân cung cấp, Công an [DIA_CHI] đã kịp thời phát hiện, ngăn chặn 01 trường hợp người dân có nguy cơ bị lừa đảo chiếm đoạt tài sản thông qua không gian mạng, với số tiền lên tới 100 triệu đồng.",
+      "tinHieuLienQuan": [
+        "ID_AUTHORITY_IMPERSONATION",
+        "MAN_FEAR_THREAT"
+      ],
+      "sourceUrl": "https://bocongan.gov.vn/bai-viet/cong-an-xa-kha-son-kip-thoi-ngan-chan-vu-viec-doi-tuong-gia-danh-cong-an-lua-dao-chiem-doat-tai-san-1796959524",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-003",
+      "ngonNgu": "vi",
+      "maThuDoan": "dau_tu",
+      "coQuanNguon": "VnExpress",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-12",
+      "tieuDe": "Các bẫy lừa trong nhóm 'săn mã giảm giá' Shopee, TikTok Shop",
+      "tomTatThuDoan": "Nhiều hội nhóm săn mã giảm giá Shopee, săn sale 0 đồng TikTok Shop thu hút hàng nghìn người, song cảnh sát cho rằng kẻ gian sẽ lợi dụng tâm lý ham rẻ để \"giăng lưới\".",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://vnexpress.net/cac-bay-lua-trong-nhom-san-ma-giam-gia-shopee-tiktok-shop-5153901.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-004",
+      "ngonNgu": "vi",
+      "maThuDoan": "lua_coc_dat_cho",
+      "coQuanNguon": "Báo Tin tức (TTXVN)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-08",
+      "tieuDe": "Cảnh giác lừa đảo bán 'pháo hoa Công an', vé xe rẻ dịp Tết 2027",
+      "tomTatThuDoan": "Lợi dụng nhu cầu mua pháo hoa và vé xe, vé tàu tăng cao dịp Tết 2027, các đối tượng tung chiêu quảng cáo \"pháo hoa Bộ Công an\", hỗ trợ mua vé xe giá rẻ trên mạng xã hội để lừa đảo, chiếm đoạt tài sản.",
+      "tinHieuLienQuan": [
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://baotintuc.vn/canh-giac-lua-dao-ban-phao-hoa-cong-an-ve-xe-re-dip-tet-2027-post1409249.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-005",
+      "ngonNgu": "vi",
+      "maThuDoan": "dau_tu",
+      "coQuanNguon": "Báo Chính phủ",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-25",
+      "tieuDe": "Khởi tố 37 đối tượng giả danh chủ đầu tư dự án nhà ở [DIA_CHI]",
+      "tomTatThuDoan": "Ngày 25/11, Công an TPHCM cho biết, Phòng Cảnh sát hình sự đã triệt phá đường dây giả danh Công ty Cổ phần Đức Mạnh, chủ đầu tư dự án nhà ở xã hội [TEN] tại số [DIA_CHI], để lừa đảo chiếm đoạt tài sản.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://baochinhphu.vn/khoi-to-37-doi-tuong-gia-danh-chu-dau-tu-du-an-nha-o-xa-hoi-ly-thuong-kiet-tphcm-102261125150543025.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-006",
+      "ngonNgu": "vi",
+      "maThuDoan": "chiem_quyen_thiet_bi",
+      "coQuanNguon": "Tuổi Trẻ Nhịp sống số",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-11-24",
+      "tieuDe": "Phát hiện mã độc núp bóng AI, vô hiệu hóa hàng loạt phần mềm bảo mật",
+      "tomTatThuDoan": "Mã độc ngụy trang dưới dạng công cụ AI Ollama, âm thầm xâm nhập máy tính Windows và vô hiệu hóa chức năng bảo vệ của phần mềm diệt virus.",
+      "tinHieuLienQuan": [
+        "DEV_REMOTE_CONTROL_APP",
+        "DEV_INSTALL_APK_UNKNOWN"
+      ],
+      "sourceUrl": "https://tuoitre.vn/phat-hien-ma-doc-nup-bong-ai-vo-hieu-hoa-hang-loat-phan-mem-bao-mat-100261124180050267.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-007",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "Tuổi Trẻ Kinh doanh",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-11",
+      "tieuDe": "Vụ ‘cạo sửa dãy số 465718 thành 465018 để đổi trúng thưởng’: Cách nào phát hiện vé giả?",
+      "tomTatThuDoan": "Đổi thưởng dù chỉ vài trăm ngàn đồng cũng phải kiểm tra kỹ.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tuoitre.vn/vu-cao-sua-day-so-465718-thanh-465018-de-doi-trung-thuong-cach-nao-phat-hien-ve-gia-100261211140628365.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-008",
+      "ngonNgu": "vi",
+      "maThuDoan": "so_huu_ky_nghi",
+      "coQuanNguon": "Người Lao Động (TT)",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-06-30",
+      "tieuDe": "Khởi tố thêm 47 bị can trong đường dây lừa đảo bán \"kỳ nghỉ du lịch\", chiếm đoạt 188 tỉ đồng",
+      "tomTatThuDoan": "Công an TP Hà Nội đã khởi tố thêm 47 bị can trong các vụ án Lừa đảo chiếm đoạt tài sản dưới hình thức mua bán, chuyển nhượng kỳ nghỉ du lịch.",
+      "tinHieuLienQuan": [
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://tuoitre.vn/nld/khoi-to-them-47-bi-can-trong-duong-day-lua-dao-ban-ky-nghi-du-lich-chiem-doat-188-ti-dong-196260629210708011.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-009",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Xét xử Shark Thủy: Số tiền chiếm đoạt hàng nghìn tỷ đồng đang ở đâu?",
+      "tomTatThuDoan": "Để đảm bảo tính công minh của pháp luật, tránh việc bỏ lọt tội phạm, giảm thiểu thiệt hại cho 10.123 bị hại, trong đó có rất nhiều bị hại đang có mặt tại phiên tòa, chúng tôi đề nghị HĐXX trả hồ sơ vụ án để điều tra bổ...",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/xet-xu-shark-thuy-so-tien-chiem-doat-hang-nghin-ty-dong-dang-o-dau-2583448.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-010",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "Thanh Niên Kinh tế",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-11",
+      "tieuDe": "Nhanh chóng áp dụng không hoãn xuất cảnh với kiều bào bị mạo danh",
+      "tomTatThuDoan": "Giải đáp trực tiếp những vướng mắc về thuế để yên tâm xuất...",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://thanhnien.vn/nhanh-chong-ap-dung-khong-hoan-xuat-canh-voi-kieu-bao-bi-mao-danh-185261210201932872.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-011",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "Thanh Niên",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-12",
+      "tieuDe": "Tìm thêm bị hại trong vụ lừa đảo làm sổ đỏ ở Hải Phòng",
+      "tomTatThuDoan": "Cơ quan CSĐT Công an TP.Hải Phòng đang mở rộng điều tra vụ lừa đảo làm sổ đỏ xảy ra vào tháng 9.2026 tại P.Thiên Hương, liên quan đến bị can [TEN] (đã ẩn nơi cư trú).",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://thanhnien.vn/tim-them-bi-hai-trong-vu-lua-dao-lam-so-do-o-hai-phong-185261212101600553.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-012",
+      "ngonNgu": "vi",
+      "maThuDoan": "lua_coc_dat_cho",
+      "coQuanNguon": "Dân Trí Công nghệ",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-11",
+      "tieuDe": "Cách nhận biết fanpage giả mạo để tránh mất tiền khi đặt phòng trực tuyến",
+      "tomTatThuDoan": "Lập trang Facebook mạo danh khách sạn, resort nổi tiếng để lừa đảo",
+      "tinHieuLienQuan": [
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://dantri.com.vn/cong-nghe/cach-nhan-biet-fanpage-gia-mao-de-tranh-mat-tien-khi-dat-phong-truc-tuyen-20261211103631244.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-013",
+      "ngonNgu": "vi",
+      "maThuDoan": "so_huu_ky_nghi",
+      "coQuanNguon": "Nhân Dân",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-07",
+      "tieuDe": "Công an Hà Nội khởi tố 359 bị can lừa đảo liên quan mua bán kỳ nghỉ",
+      "tomTatThuDoan": "Trả lời câu hỏi của phóng viên về tiến độ điều tra vụ án lừa đảo chiếm đoạt tài sản thông qua hình thức mua bán kỳ nghỉ nhằm vào người cao tuổi, Đại tá [TEN] cho biết các đối tượng chủ yếu sử dụng 3 phương thức, thủ đoạn.",
+      "tinHieuLienQuan": [
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://nhandan.vn/cong-an-ha-noi-khoi-to-359-bi-can-lua-dao-lien-quan-mua-ban-ky-nghi-post1008300.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-014",
+      "ngonNgu": "vi",
+      "maThuDoan": "chiem_doat_danh_tinh",
+      "coQuanNguon": "Tiền Phong",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-12",
+      "tieuDe": "Hơn 100 người gửi đơn đến Công an Hà Nội tố giác bị mạo danh lập doanh nghiệp",
+      "tomTatThuDoan": "Đáng chú ý, các đối tượng xấu đã lợi dụng những thông tin cá nhân này để đăng ký thành lập doanh nghiệp, hộ kinh doanh hoặc tự ý thay đổi người đại diện theo pháp luật mà nạn nhân hoàn toàn không hề hay biết.",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://tienphong.vn/hon-100-nguoi-gui-don-den-cong-an-ha-noi-to-giac-bi-mao-danh-lap-doanh-nghiep-post1902427.tpo",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-015",
+      "ngonNgu": "vi",
+      "maThuDoan": "chiem_doat_danh_tinh",
+      "coQuanNguon": "Dân Trí Kinh doanh",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-09",
+      "tieuDe": "Bị mạo danh lập công ty, sang nhượng quán lâu năm vẫn nợ thuế: Gỡ thế nào?",
+      "tomTatThuDoan": "Tại chương trình livestream giải đáp những vướng mắc về thuế của người dân, kiều bào do Cục Thông tin và Truyền thông Chính phủ phối hợp với Cục Thuế (Bộ Tài chính) tổ chức chiều 9/12, nhiều trường hợp kiều bào bị mạo danh để thành lập doanh nghiệp tại Việt Nam đã được cơ quan thuế hướng dẫn cách giải quyết.",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://dantri.com.vn/kinh-doanh/bi-mao-danh-lap-cong-ty-sang-nhuong-quan-lau-nam-van-no-thue-go-the-nao-20261209191837818.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-016",
+      "ngonNgu": "vi",
+      "maThuDoan": "chiem_doat_danh_tinh",
+      "coQuanNguon": "VietnamNet Kinh doanh",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Người đã tố cáo bị mạo danh lập doanh nghiệp thì chưa nên tạm hoãn xuất cảnh",
+      "tomTatThuDoan": "Cần cơ chế xác minh nhanh, hỗ trợ từ xa và tạm hoãn áp dụng lệnh cấm xuất cảnh cho người dân bị mạo danh thành lập doanh nghiệp, khiến họ phát sinh nợ thuế ...",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/nguoi-da-to-cao-bi-mao-danh-lap-doanh-nghiep-thi-chua-nen-tam-hoan-xuat-canh-2583393.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-017",
+      "ngonNgu": "vi",
+      "maThuDoan": "chiem_doat_danh_tinh",
+      "coQuanNguon": "Dân Trí",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-12",
+      "tieuDe": "Bị tạm hoãn xuất cảnh, người phụ nữ tố bị mạo danh lập 3 công ty",
+      "tomTatThuDoan": "Theo trình báo, một số đối tượng chưa rõ danh tính đã sử dụng thông tin cá nhân của bà [TEN] để thành lập 3 công ty trên địa bàn Hà Nội, dẫn đến việc người phụ nữ này bị tạm hoãn xuất cảnh.",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://dantri.com.vn/phap-luat/bi-tam-hoan-xuat-canh-nguoi-phu-nu-to-bi-mao-danh-lap-3-cong-ty-20261212142610469.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-018",
+      "ngonNgu": "vi",
+      "maThuDoan": "vneid",
+      "coQuanNguon": "ChongLuaDao.vn",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2026-10-15",
+      "tieuDe": "Báo lừa đảo qua VNeID: 5 bước đơn giản ai cũng làm được",
+      "tomTatThuDoan": "Bị lừa chuyển tiền, nhận cuộc gọi giả danh công an hay tin nhắn chứa đường link lạ? Bạn có thể gửi phản ánh thẳng đến cơ quan Công an qua ứng dụng VNeID.",
+      "tinHieuLienQuan": [
+        "ID_AUTHORITY_IMPERSONATION",
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://chongluadao.vn/blog/2026/10/bao-lua-dao-qua-vneid-5-buoc-don-gian-ai-cung-lam-duoc/",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-019",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-07-09",
+      "tieuDe": "CANADA: CẢNH GIÁC VỚI CÁC THỦ ĐOẠN LỪA ĐẢO LIÊN QUAN ĐẾN TRUNG TÂM PHÒNG CHỐNG LỪA ĐẢO",
+      "tomTatThuDoan": "Cảnh sát tỉnh Ontario (Canada) đã đưa ra cảnh báo về các thủ đoạn lừa đảo có liên quan tới Trung tâm phòng chống lừa đảo Canada (CAFC) nhằm đánh cắp dữ liệu, chiếm đoạt tài sản.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tinnhiemmang.vn/canada-canh-giac-voi-cac-thu-doan-lua-dao-lien-quan-den-trung-tam-phong-chong-lua-dao",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-020",
+      "ngonNgu": "vi",
+      "maThuDoan": "tinh_cam",
+      "coQuanNguon": "VnExpress",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-12",
+      "tieuDe": "31 người Trung Quốc ở TP HCM dùng app giả gái, dụ đầu tư tiền ảo",
+      "tomTatThuDoan": "Dùng ứng dụng hẹn hò, phần mềm dịch thuật giả làm phụ nữ, 31 người Trung Quốc bị cáo buộc dụ đàn ông [TEN] mua hàng, đầu tư tiền ảo trên các website giả, chiếm đoạt hơn 14 tỷ đồng.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER",
+        "MAN_COVER_STORY",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://vnexpress.net/31-nguoi-trung-quoc-o-tp-hcm-dung-app-gia-gai-du-dau-tu-tien-ao-5153764.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-021",
+      "ngonNgu": "vi",
+      "maThuDoan": "so_huu_ky_nghi",
+      "coQuanNguon": "Báo Tin tức (TTXVN)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-07",
+      "tieuDe": "Công an Hà Nội thông tin thủ đoạn lừa đảo các hợp đồng kỳ nghỉ",
+      "tomTatThuDoan": "Tại họp báo Bộ Công an, chiều 7/12, đại diện Công an thành phố Hà Nội đã thông tin tiến độ điều tra, làm rõ các vụ án liên quan lừa đảo các hợp đồng kỳ nghỉ.",
+      "tinHieuLienQuan": [
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://baotintuc.vn/cong-an-ha-noi-thong-tin-thu-doan-lua-dao-cac-hop-dong-ky-nghi-post1409146.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-022",
+      "ngonNgu": "vi",
+      "maThuDoan": "chiem_quyen_thiet_bi",
+      "coQuanNguon": "Tuổi Trẻ Nhịp sống số",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-11-05",
+      "tieuDe": "Phát hiện mã độc mới tinh vi tấn công hệ điều hành Windows",
+      "tomTatThuDoan": "Nhóm hacker Lazarus tạo hồ sơ kỹ sư mạng giả bằng AI, dụ nạn nhân mở đường dẫn chứa mã độc và sử dụng công nghệ mã hóa tiên tiến để che giấu hoạt động gián điệp.",
+      "tinHieuLienQuan": [
+        "DEV_REMOTE_CONTROL_APP",
+        "DEV_INSTALL_APK_UNKNOWN",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://tuoitre.vn/phat-hien-ma-doc-moi-tinh-vi-tan-cong-he-dieu-hanh-windows-100261105151024494.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-023",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "Người Lao Động (TT)",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-06-27",
+      "tieuDe": "Đường dây lừa đảo xuyên quốc gia chiếm đoạt hơn 250 tỉ đồng",
+      "tomTatThuDoan": "Ngày 26-6, tin từ Công an tỉnh Ninh Bình cho biết Phòng Cảnh sát hình sự Công an tỉnh này vừa phối hợp với các đơn vị nghiệp vụ của Bộ Công an và Công an một số tỉnh, TP triệt phá đường dây lừa đảo chiếm đoạt tài sản trên không gian mạng hoạt động xuyên quốc gia, bắt giữ 12 đối tượng.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tuoitre.vn/nld/duong-day-lua-dao-xuyen-quoc-gia-chiem-doat-hon-250-ti-dong-196260626213247637.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-024",
+      "ngonNgu": "vi",
+      "maThuDoan": "dau_tu",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Nhóm người Trung Quốc lập ổ lừa đảo, giăng bẫy đàn ông [TEN] ở TPHCM",
+      "tomTatThuDoan": "Giả làm phụ nữ Nhật trên ứng dụng hẹn hò, nhóm người Trung Quốc dụ nạn nhân mua hàng trực tuyến, đầu tư tiền ảo trên các sàn giả mạo, chiếm đoạt 12 tỷ đồng.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/nhom-nguoi-trung-quoc-lap-o-lua-dao-giang-bay-dan-ong-nhat-o-tphcm-2583125.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-025",
+      "ngonNgu": "vi",
+      "maThuDoan": "chiem_doat_danh_tinh",
+      "coQuanNguon": "Tiền Phong",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-12",
+      "tieuDe": "Bắt kẻ lừa làm sổ đỏ để chiếm đoạt tiền người dân",
+      "tomTatThuDoan": "TPO - Mặc dù không có thẩm quyền, khả năng thực hiện nhưng [TEN] ([NAM_SINH], ở Hải Phòng) đưa ra thông tin gian dối về khả năng mua bán, chuyển đổi mục đích sử dụng và cấp sổ đỏ rồi lừa chiếm đoạt tiền của người dân.",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://tienphong.vn/bat-ke-lua-lam-so-do-de-chiem-doat-tien-nguoi-dan-post1902406.tpo",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-026",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet Kinh doanh",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Qua mặt chủ cơ sở kinh doanh, lừa tiền qua dịch vụ loa thanh toán",
+      "tomTatThuDoan": "Giả danh nhân viên kỹ thuật, giả tiếng loa thông báo nhận tiền,… là những chiêu thức mới các đối tượng lừa đảo nhắm đến các cơ sở kinh doanh, các tiểu thương.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/qua-mat-chu-co-so-kinh-doanh-lua-tien-qua-dich-vu-loa-thanh-toan-2581017.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-027",
+      "ngonNgu": "vi",
+      "maThuDoan": "chiem_doat_danh_tinh",
+      "coQuanNguon": "Dân Trí",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-11",
+      "tieuDe": "Công an Hải Phòng tìm bị hại trong vụ lừa đảo mua bán đất, làm sổ đỏ",
+      "tomTatThuDoan": "Cơ quan Cảnh sát điều tra Công an thành phố Hải Phòng (Văn phòng Cơ quan Cảnh sát điều tra) thông báo tìm người bị hại trong vụ án hình sự Lừa đảo chiếm đoạt tài sản, xảy ra vào tháng 9/2026 tại [DIA_CHI].",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://dantri.com.vn/phap-luat/cong-an-hai-phong-tim-bi-hai-trong-vu-lua-dao-mua-ban-dat-lam-so-do-20261211164239284.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-028",
+      "ngonNgu": "vi",
+      "maThuDoan": "lua_coc_dat_cho",
+      "coQuanNguon": "ChongLuaDao.vn",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2026-08-26",
+      "tieuDe": "Giả mạo khách sạn, công ty du lịch chiếm đoạt tiền cọc",
+      "tomTatThuDoan": "Trong mùa cao điểm du lịch năm nay, tình trạng lừa đảo qua hình thức đặt tour, phòng nghỉ và vé máy bay trực tuyến đang diễn biến hết sức phức tạp.",
+      "tinHieuLienQuan": [
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://chongluadao.vn/blog/2026/08/gia-mao-khach-san-cong-ty-du-lich-chiem-doat-tien-coc/",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-029",
+      "ngonNgu": "vi",
+      "maThuDoan": "viec_nhe_luong_cao",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-07-09",
+      "tieuDe": "SẬP BẪY LỪA ĐẢO BÌNH CHỌN CA SĨ, \"NGHE NHẠC ONLINE\", NGƯỜI PHỤ NỮ BỊ CHIẾM ĐOẠT HƠN 2,3 TỶ ĐỒNG",
+      "tomTatThuDoan": "Ngày 28/6, Phòng An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao Công an tỉnh Bình Phước đã tiếp nhận đơn trình báo về vụ việc bà [TEN]T (trú tại [DIA_CHI]) bị tội phạm công nghệ cao dụ dỗ giới thiệu việc làm rồi lừa đảo mất hơn 2,3 tỷ đồng.",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/sap-bay-lua-dao-binh-chon-ca-si-nghe-nhac-online-nguoi-phu-nu-bi-chiem-doat-hon-23-ty-dong",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-030",
+      "ngonNgu": "vi",
+      "maThuDoan": "dau_tu",
+      "coQuanNguon": "VnExpress",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-12",
+      "tieuDe": "Hàng nghìn người sập bẫy đầu tư 'Tập đoàn Trường Tiền', mất hơn 616 tỷ đồng",
+      "tomTatThuDoan": "TP HCM Tin tưởng \"Tập đoàn Trường Tiền\" có tiềm lực tài chính mạnh và nhiều dự án đầu tư sinh lãi cao, hàng nghìn người góp vốn hơn 1.700 tỷ đồng và bị chiếm đoạt hơn 616 tỷ.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://vnexpress.net/hang-nghin-nguoi-sap-bay-dau-tu-tap-doan-truong-tien-mat-hon-616-ty-dong-5153710.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-031",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "Báo Tin tức (TTXVN)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-03",
+      "tieuDe": "Khởi tố 6 bị can lừa đảo bằng thủ đoạn bán ốc sên giống",
+      "tomTatThuDoan": "Cơ quan Cảnh sát điều tra Công an thành phố Hà Nội cho biết ngày 2/12 đã khởi tố hai vụ án hình sự xảy ra tại xã Phượng Dực và xã Hồng Vân, khởi tố 6 bị can về tội “Lừa đảo chiếm đoạt tài sản” theo quy định tại Điều 174 - Bộ luật Hình sự.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://baotintuc.vn/khoi-to-6-bi-can-lua-dao-bang-thu-doan-ban-oc-sen-giong-post1408127.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-032",
+      "ngonNgu": "vi",
+      "maThuDoan": "gia_danh_ngan_hang",
+      "coQuanNguon": "Người Lao Động (TT)",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-06-27",
+      "tieuDe": "Dùng phần mềm tinh vi vượt qua bảo mật sinh trắc học mua bán trái phép 1.000 tài khoản ngân hàng",
+      "tomTatThuDoan": "Ngày 26-6, tin từ Công an tỉnh Thanh Hóa cho biết Cơ quan An ninh điều tra Công an tỉnh này vừa triệt phá chuyên án lớn về mua bán tài khoản ngân hàng, đồng thời ra quyết định khởi tố vụ án, khởi tố bị can, bắt tạm giam 8 đối tượng trong đường dây.",
+      "tinHieuLienQuan": [
+        "ID_BANK_IMPERSONATION",
+        "CRED_BANK_LOGIN"
+      ],
+      "sourceUrl": "https://tuoitre.vn/nld/dung-phan-mem-tinh-vi-vuot-qua-bao-mat-sinh-trac-hoc-mua-ban-trai-phep-1000-tai-khoan-ngan-hang-196260626211740829.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-033",
+      "ngonNgu": "vi",
+      "maThuDoan": "gia_danh_ngan_hang",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Bắt cựu nhân viên ngân hàng ở Tây Ninh nghi lừa đảo tiền đáo hạn",
+      "tomTatThuDoan": "Lợi dụng danh nghĩa nhân viên ngân hàng, [TEN] (29 tuổi, ở Tây Ninh) đưa ra thông tin gian dối về việc cần tiền đáo hạn khoản vay, sử dụng khế ước nhận nợ giả để vay tiền của nhiều người rồi chiếm đoạt.",
+      "tinHieuLienQuan": [
+        "ID_BANK_IMPERSONATION",
+        "CRED_BANK_LOGIN"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/bat-nhan-vien-ngan-hang-o-tay-ninh-nghi-lua-dao-dao-han-2583080.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-034",
+      "ngonNgu": "vi",
+      "maThuDoan": "dau_tu",
+      "coQuanNguon": "Tiền Phong",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-12",
+      "tieuDe": "Sập bẫy AI livestream, hơn 400 tỷ đồng ‘bốc hơi’",
+      "tomTatThuDoan": "TPO - Quảng bá ứng dụng AI livestream bán hàng tự động, hứa trả hoa hồng hấp dẫn, nhóm đối tượng đứng sau TATAO LIVE đã dụ dỗ người dân nộp tiền đầu tư rồi đánh sập hệ thống, chiếm đoạt hơn 400 tỷ đồng.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://tienphong.vn/sap-bay-ai-livestream-hon-400-ty-dong-boc-hoi-post1902243.tpo",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-035",
+      "ngonNgu": "vi",
+      "maThuDoan": "chiem_doat_danh_tinh",
+      "coQuanNguon": "VietnamNet Kinh doanh",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Bị mạo danh thông tin thành lập DN, hộ kinh doanh: Liên hệ cơ quan nào?",
+      "tomTatThuDoan": "Cơ quan thuế hướng dẫn người dân liên hệ cơ quan đăng ký kinh doanh để phản ánh, giải quyết khi bị mạo danh thông tin cá nhân đăng ký thành lập doanh nghiệp, hộ kinh doanh.",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/bi-mao-danh-thong-tin-thanh-lap-dn-ho-kinh-doanh-lien-he-co-quan-nao-2580752.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-036",
+      "ngonNgu": "vi",
+      "maThuDoan": "dau_tu",
+      "coQuanNguon": "Dân Trí",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-11",
+      "tieuDe": "Công an cảnh báo loạt kịch bản lừa đảo trong những hội nhóm săn mã giảm giá",
+      "tomTatThuDoan": "Theo Công an tỉnh Hưng Yên, cùng với sự phát triển của thương mại điện tử, các hội nhóm chia sẻ mã giảm giá, săn ưu đãi trên mạng xã hội ngày càng thu hút đông đảo người tham gia. Tuy nhiên, đây cũng là môi trường để các đối tượng lợi dụng lừa đảo, đánh cắp thông tin cá nhân và chiếm đoạt tài sản.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://dantri.com.vn/phap-luat/cong-an-canh-bao-loat-kich-ban-lua-dao-trong-nhung-hoi-nhom-san-ma-giam-gia-20261211111123956.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-037",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "ChongLuaDao.vn",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2026-08-18",
+      "tieuDe": "Cẩm nang phòng tránh lừa đảo mùa tựu trường 2026",
+      "tomTatThuDoan": "Tháng 8 đến mang theo niềm vui con đỗ đạt, nhưng cũng là thời điểm các gia đình tất bật với trăm khoản thủ tục. Nắm bắt tâm lý nóng ruột, bận rộn và dễ mất bình tĩnh của phụ huynh lẫn tân sinh viên, kẻ gian lại “vào mùa” săn mồi.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://chongluadao.vn/blog/2026/08/cam-nang-phong-tranh-lua-dao-mua-tuu-truong-2026/",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-038",
+      "ngonNgu": "vi",
+      "maThuDoan": "gia_danh_cong_an",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-07-09",
+      "tieuDe": "BỊ CHIẾM ĐOẠT 1,2 TỶ ĐỒNG VÌ TIN ĐỐI TƯỢNG MẠO DANH CÔNG AN HƯỚNG DẪN CÀI ĐẶT PHẦN MỀM DỊCH VỤ CÔNG",
+      "tomTatThuDoan": "Mới đây, lực lượng Công an quận Cầu Giấy đã tiếp nhận vụ việc chị T ([NAM_SINH]) bị lừa mất 1,2 tỷ đồng bởi các đối tượng lừa đảo mạo danh là cán bộ Công an phường Trung Hòa.",
+      "tinHieuLienQuan": [
+        "ID_AUTHORITY_IMPERSONATION",
+        "MAN_FEAR_THREAT"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/bi-chiem-doat-12-ty-dong-vi-tin-doi-tuong-mao-danh-cong-an-huong-dan-cai-dat-phan-mem-dich-vu-cong",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-039",
+      "ngonNgu": "vi",
+      "maThuDoan": "dau_tu",
+      "coQuanNguon": "Báo Tin tức (TTXVN)",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-03",
+      "tieuDe": "Đề nghị làm rõ 'đường đi' của số tiền lừa đảo gần 8.500 tỷ đồng",
+      "tomTatThuDoan": "Ngày 3/12, phiên tòa xét xử bị cáo [TEN] (tức shark Thủy, Chủ tịch Hội đồng quản trị, kiêm Tổng giám đốc Công ty cổ phần Tập đoàn giáo dục Egroup, Công ty Egame) cùng đồng phạm lừa đảo chiếm đoạt hơn 8.459 tỷ đồng của 10.123 nhà đầu tư tiếp tục với phần xét hỏi các bị hại.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://baotintuc.vn/de-nghi-lam-ro-duong-di-cua-so-tien-lua-dao-gan-8500-ty-dong-post1408136.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-040",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "Người Lao Động (TT)",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-06-25",
+      "tieuDe": "Giả cán bộ Bộ Công an, lừa \"chạy\" xóa nợ để chiếm đoạt 3 tỉ đồng",
+      "tomTatThuDoan": "Ngày 25-6, Văn phòng Cơ quan Cảnh sát điều tra Công an tỉnh Tây Ninh cho biết đã khởi tố vụ án, khởi tố bị can và bắt tạm giam [TEN] (đã ẩn nơi cư trú) và [TEN] (đã ẩn nơi cư trú) để điều tra về hành vi chiếm đoạt tài sản.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tuoitre.vn/nld/gia-can-bo-bo-cong-an-lua-chay-xoa-no-de-chiem-doat-3-ti-dong-19626062519471155.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-041",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Kinh doanh đa cấp trên hệ thống [LINK], chiếm đoạt hơn 13 tỷ đồng",
+      "tomTatThuDoan": "VKSND tỉnh Thái Nguyên vừa hoàn tất cáo trạng truy tố 6 bị can về tội Sử dụng mạng máy tính, mạng viễn thông, phương tiện điện tử thực hiện hành vi chiếm đoạt tài sản. Các bị can đã lập trình, vận hành website [LINK], chiếm đoạt hơn 13 tỷ đồng.",
+      "tinHieuLienQuan": [
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/truy-to-nhom-kinh-doanh-da-cap-tren-he-thong-spinnft-io-2582153.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-042",
+      "ngonNgu": "vi",
+      "maThuDoan": "tinh_cam",
+      "coQuanNguon": "Tiền Phong",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-10",
+      "tieuDe": "'Sập bẫy' tình online, người phụ nữ ở Đắk Lắk 5 lần chuyển tiền",
+      "tomTatThuDoan": "TPO - Mong muốn gặp người đàn ông quen qua mạng, một phụ nữ 65 tuổi ở Đắk Lắk đã chuyển hàng chục triệu đồng theo yêu cầu của các đối tượng.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER",
+        "MAN_COVER_STORY"
+      ],
+      "sourceUrl": "https://tienphong.vn/sap-bay-tinh-online-nguoi-phu-nu-o-dak-lak-5-lan-chuyen-tien-post1901977.tpo",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-043",
+      "ngonNgu": "vi",
+      "maThuDoan": "gia_danh_ngan_hang",
+      "coQuanNguon": "VietnamNet Kinh doanh",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Mã độc tấn công qua iPhone/iPad, chủ tài khoản ngân hàng cần làm gì?",
+      "tomTatThuDoan": "Không cung cấp thông tin xác thực, mã OTP cho bất kỳ ai.",
+      "tinHieuLienQuan": [
+        "ID_BANK_IMPERSONATION",
+        "CRED_BANK_LOGIN",
+        "CRED_OTP_SHARE"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/ma-doc-tan-cong-qua-iphone-chu-tai-khoan-ngan-hang-can-lam-gi-2575965.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-044",
+      "ngonNgu": "vi",
+      "maThuDoan": "tinh_cam",
+      "coQuanNguon": "Dân Trí",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-10",
+      "tieuDe": "Nhóm người Trung Quốc ở TPHCM dùng app giả gái, dụ đầu tư tiền ảo",
+      "tomTatThuDoan": "Chiều 10/12, TAND TPHCM tuyên phạt bị cáo [CA_NHAN] (đã ẩn thông tin cư trú) 14 năm tù về các tội Sử dụng mạng máy tính, mạng viễn thông, phương tiện điện tử thực hiện hành vi chiếm đoạt tài sản và Tàng trữ trái phép chất ma túy.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER",
+        "MAN_COVER_STORY"
+      ],
+      "sourceUrl": "https://dantri.com.vn/phap-luat/nhom-nguoi-trung-quoc-o-tphcm-dung-app-gia-gai-du-dau-tu-tien-ao-20261210192039046.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-045",
+      "ngonNgu": "vi",
+      "maThuDoan": "chiem_quyen_thiet_bi",
+      "coQuanNguon": "ChongLuaDao.vn",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2026-07-30",
+      "tieuDe": "Web lậu: cạm bẫy mã độc sau chữ “miễn phí”",
+      "tomTatThuDoan": "Xem phim mới, hóng trận bóng đêm, tải phần mềm bản quyền đắt tiền… nhiều người chọn giải pháp “miễn phí” trên các web lậu. Nhưng phía sau chữ miễn phí đó thường là mã độc, mất tài khoản và lộ dữ liệu cá nhân. Nóng nhất là sau đợt truy quét, hàng loạt web phim, game lậu vừa hoạt động trở lại.",
+      "tinHieuLienQuan": [
+        "DEV_REMOTE_CONTROL_APP",
+        "DEV_INSTALL_APK_UNKNOWN"
+      ],
+      "sourceUrl": "https://chongluadao.vn/blog/2026/07/web-lau-cam-bay-ma-doc-sau-chu-mien-phi/",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-046",
+      "ngonNgu": "vi",
+      "maThuDoan": "gia_danh_giao_hang",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-07-09",
+      "tieuDe": "CẢNH BÁO MẠO DANH NGÂN HÀNG, HƯỚNG DẪN NGƯỜI DÙNG XÁC THỰC SINH TRẮC HỌC",
+      "tomTatThuDoan": "Lợi dụng chính sách yêu cầu cập nhật sinh trắc học trên ứng dụng ngân hàng trực tuyến, các đối tượng lừa đảo thực hiện hành vi mạo danh cán bộ làm việc tại ngân hàng, chủ động liên hệ với nạn nhân nhằm thực hiện hành vi chiếm đoạt tài sản.",
+      "tinHieuLienQuan": [
+        "ID_DELIVERY_IMPERSONATION",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/canh-bao-mao-danh-ngan-hang-huong-dan-nguoi-dung-xac-thuc-sinh-trac-hoc",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-047",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "Người Lao Động (TT)",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-06-24",
+      "tieuDe": "Giả danh lãnh đạo cấp vụ lừa \"chạy án\" 9,4 tỉ đồng",
+      "tomTatThuDoan": "Ngày 23-6, Viện Kiểm sát Nhân dân (VKSND) tối cao cho biết Cơ quan điều tra VKSND tối cao đã khởi tố vụ án, khởi tố bị can và thi hành lệnh tạm giam đối với [TEN] ([NAM_SINH], quê Thanh Hóa, trú tại Vinhomes Westpoint, Hà Nội) để điều tra về tội \"Lừa đảo chiếm đoạt tài sản\".",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tuoitre.vn/nld/gia-danh-lanh-dao-cap-vu-lua-chay-an-94-ti-dong-196260624020237449.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-048",
+      "ngonNgu": "vi",
+      "maThuDoan": "gia_danh_ngan_hang",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Khám xét khẩn cấp nơi ở của đối tượng 25 tuổi lừa đảo 7,5 tỷ đồng ở Phú Thọ",
+      "tomTatThuDoan": "Lấy lý do vay tiền để đáo hạn ngân hàng, [TEN] (25 tuổi, ở Phú Thọ) đã nhiều lần lừa người họ hàng, chiếm đoạt tổng số tiền 7,5 tỷ đồng.",
+      "tinHieuLienQuan": [
+        "ID_BANK_IMPERSONATION",
+        "CRED_BANK_LOGIN"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/thua-lo-khi-choi-ngoai-hoi-thanh-nien-lua-dao-7-5-ty-dong-2581828.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-049",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "Tiền Phong",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-10",
+      "tieuDe": "Vẽ ‘dự án’ buôn cám, lợn giống trả lãi cao để chiếm đoạt hơn 5,3 tỷ đồng tại Phú Thọ",
+      "tomTatThuDoan": "TPO - Núp bóng nhân viên tiếp thị thức ăn chăn nuôi, [TEN] (trú tại Hải Phòng) đưa ra hàng loạt “mồi nhử” lợi nhuận khủng từ việc góp vốn mua cám, lợn giống và nhận vàng quy đổi tiền. Sau khi chiếm đoạt hơn 5,3 tỷ đồng của 8 bị hại, Lan bỏ trốn khỏi địa phương.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tienphong.vn/ve-du-an-buon-cam-lon-giong-tra-lai-cao-de-chiem-doat-hon-53-ty-dong-tai-phu-tho-post1901428.tpo",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-050",
+      "ngonNgu": "vi",
+      "maThuDoan": "chiem_doat_danh_tinh",
+      "coQuanNguon": "VietnamNet Kinh doanh",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Một email giả mạo có thể khiến doanh nghiệp mất tiền, đình trệ kinh doanh",
+      "tomTatThuDoan": "Quản trị rủi ro số và kết nối thị trường quốc tế: Giải pháp cho các doanh nghiệp nhỏ và...",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/mot-email-gia-mao-co-the-khien-doanh-nghiep-mat-tien-dinh-tre-kinh-doanh-2575954.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-051",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "Dân Trí",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-09",
+      "tieuDe": "Lừa đảo rồi biến mất 26 năm nhưng không thoát",
+      "tomTatThuDoan": "Ngày 9/12, đại diện Công an tỉnh Khánh Hòa xác nhận tổ công tác thuộc Phòng Cảnh sát hình sự đã bắt giữ [TEN] ([NAM_SINH]), người bị truy nã về tội Lừa đảo chiếm đoạt tài sản cách đây 26 năm.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://dantri.com.vn/phap-luat/lua-dao-roi-bien-mat-26-nam-nhung-khong-thoat-20261209165026628.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-052",
+      "ngonNgu": "vi",
+      "maThuDoan": "cuop_sim",
+      "coQuanNguon": "ChongLuaDao.vn",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2026-07-30",
+      "tieuDe": "Phone farm & SIM farm: Khi “đám đông ảo” và tin nhắn rác được sản xuất hàng loạt",
+      "tomTatThuDoan": "Thực ra, phần lớn những thứ đó không do người thật tạo ra, mà đến từ hai “cỗ máy” ít ai để ý: phone farm và SIM farm. Chúng biến việc tạo tương tác giả và rải tin nhắn rác thành dây chuyền sản xuất hàng loạt. Cùng Chống Lừa Đảo tìm hiểu cho dễ hiểu nhé.",
+      "tinHieuLienQuan": [
+        "DEV_SIM_SWAP_ESIM"
+      ],
+      "sourceUrl": "https://chongluadao.vn/blog/2026/07/phone-farm-sim-farm-khi-dam-dong-ao-va-tin-nhan-rac-duoc-san-xuat-hang-loat/",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-053",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-07-01",
+      "tieuDe": "MỸ: CẢNH BÁO HÌNH THỨC LỪA ĐẢO GIẢ MẠO CÔNG TY CUNG CẤP DỊCH VỤ TÍNH LƯƠNG HỘ",
+      "tomTatThuDoan": "Mới đây, nhà hàng Gotham Bar & Grill đã bị buộc phải đóng cửa tạm thời sau khi trải qua một vụ lừa đảo qua không gian mạng. Được biết, các đối tượng đã mạo danh Paychex (công ty cung cấp dịch vụ tính lương hộ) nhằm chiếm đoạt khoản tiền lương của các nhân viên trong nhà hàng.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tinnhiemmang.vn/my-canh-bao-hinh-thuc-lua-dao-gia-mao-cong-ty-cung-cap-dich-vu-tinh-luong-ho",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-054",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "Người Lao Động (TT)",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-06-23",
+      "tieuDe": "TPHCM: Chiêu trò của nữ \"thầy bói\" 9X kiếm 28,1 tỉ đồng trong hơn 1 năm",
+      "tomTatThuDoan": "Ngày 23-6, TAND TPHCM mở phiên xét xử sơ thẩm đối với [TEN] ([NAM_SINH]; quê [TEN]) về tội \"Lừa đảo chiếm đoạt tài sản\".",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tuoitre.vn/nld/tphcm-chieu-tro-cua-nu-thay-boi-9x-kiem-281-ti-dong-trong-hon-1-nam-196260623170550585.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-055",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Dùng 345 video YouTube lừa bán ốc sên giống, chiếm đoạt hơn 4,7 tỷ đồng",
+      "tomTatThuDoan": "Lợi dụng nhu cầu phát triển mô hình nuôi ốc sên, các đối tượng quảng cáo gian dối về nguồn gốc con giống, hiệu quả kinh tế và cam kết bao tiêu sản phẩm để lừa 82 người dân, chiếm đoạt hơn 4,7 tỷ đồng.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/dung-345-video-youtube-lua-ban-oc-sen-giong-chiem-doat-2581507.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-056",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "Tiền Phong",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-10",
+      "tieuDe": "Không xử lý 510 nhân viên của Shark Thủy do không biết mục đích lừa đảo",
+      "tomTatThuDoan": "TPO - Khi luật sư và bị hại nêu quan điểm vụ án có dấu hiệu bỏ lọt tội phạm, Viện kiểm sát đã giải thích rõ 510 nhân viên kinh doanh của Shark Thủy không bị xử lý hình sự vì họ chỉ làm công ăn lương, không biết rõ mục đích lừa đảo.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tienphong.vn/khong-xu-ly-510-nhan-vien-cua-shark-thuy-do-khong-biet-muc-dich-lua-dao-post1901678.tpo",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-057",
+      "ngonNgu": "vi",
+      "maThuDoan": "dau_tu",
+      "coQuanNguon": "VietnamNet Kinh doanh",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Tài khoản ngân hàng bất ngờ bị khoá, phong tỏa sau giao dịch tiền số, vì sao?",
+      "tomTatThuDoan": "Mặc dù việc cá nhân sử dụng tài khoản ngân hàng hợp pháp để mua bán tài sản mã hóa không bị pháp luật cấm và không mặc nhiên cấu thành hành vi rửa tiền, nhưng các giao dịch này bắt buộc phải tuân thủ nghiêm ngặt quy định về thanh toán, quản lý tài sản mã hóa và phòng, chống rửa...",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/tai-khoan-ngan-hang-bat-ngo-bi-khoa-phong-toa-sau-giao-dich-tien-so-vi-sao-2569998.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-058",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "Dân Trí",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-08",
+      "tieuDe": "Mượn iPhone của bạn rồi chiếm đoạt, 3 thanh thiếu niên bị khởi tố",
+      "tomTatThuDoan": "Công an xã Phú Mỹ (tỉnh Phú Thọ) mới đây tiếp nhận trình báo của anh [TEN] ([NAM_SINH], trú tại [DIA_CHI]) về việc bị một nhóm thanh thiếu niên mượn điện thoại rồi chiếm đoạt.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://dantri.com.vn/phap-luat/muon-iphone-cua-ban-roi-chiem-doat-3-thanh-thieu-nien-bi-khoi-to-20261208190747607.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-059",
+      "ngonNgu": "vi",
+      "maThuDoan": "chiem_quyen_thiet_bi",
+      "coQuanNguon": "ChongLuaDao.vn",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2026-07-22",
+      "tieuDe": "Khám phá phần mềm deepfake thời gian thực Trung Quốc đứng sau các vụ lừa đảo toàn cầu",
+      "tomTatThuDoan": "Sản phẩm của Haotian thuyết phục đến phát sợ, nhất là ở cách nó xử lý chuyển động của khuôn mặt và cơ thể.",
+      "tinHieuLienQuan": [
+        "DEV_REMOTE_CONTROL_APP",
+        "DEV_INSTALL_APK_UNKNOWN"
+      ],
+      "sourceUrl": "https://chongluadao.vn/blog/2026/07/kham-pha-phan-mem-deepfake-thoi-gian-thuc-trung-quoc-dung-sau-cac-vu-lua-dao-toan-cau/",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-060",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-07-01",
+      "tieuDe": "ÚC: CẢNH GIÁC TRƯỚC NHỮNG THỦ ĐOẠN LỪA ĐẢO LIÊN QUAN ĐẾN THUẾ",
+      "tomTatThuDoan": "Số lượng lớn thông tin và dữ liệu của người dân sẽ được lưu trữ trong quá trình đóng thuế, điều này vô tình tạo cơ hội thuận lợi cho các đối tượng thực hiện hành vi lừa đảo.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tinnhiemmang.vn/uc-canh-giac-truoc-nhung-thu-doan-lua-dao-lien-quan-den-thue",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-061",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "Người Lao Động (TT)",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-06-23",
+      "tieuDe": "Công an TPHCM tìm nạn nhân sập bẫy Quỹ Đầu cơ Đan Nhân",
+      "tomTatThuDoan": "Trước đó, Công an TPHCM đã khởi tố bị can [TEN] ([NAM_SINH], tên thường gọi là Đan Nhân) về tội \"Lừa đảo chiếm đoạt tài sản\". Cụ thể, Cường thành lập \"Quỹ đầu cơ Đan Nhân\" để thực hiện hành vi huy động vốn.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tuoitre.vn/nld/cong-an-tphcm-tim-nan-nhan-sap-bay-quy-dau-co-dan-nhan-196260623095839374.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-062",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Được giao giữ con dấu, nữ nhân viên chiếm đoạt hơn 1,8 tỷ đồng của công ty",
+      "tomTatThuDoan": "Lợi dụng nhiệm vụ quản lý con dấu, Vi Thị Thắm làm giả tài liệu để chiếm đoạt hơn 1,8 tỷ đồng của một công ty tại [TEN].",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/thai-nguyen-nu-nhan-vien-chiem-doat-hon-1-8-ty-dong-cua-cong-ty-2581151.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-063",
+      "ngonNgu": "vi",
+      "maThuDoan": "so_huu_ky_nghi",
+      "coQuanNguon": "Tiền Phong",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-09",
+      "tieuDe": "Vụ lừa đảo hợp đồng kỳ nghỉ 3.200 tỷ đồng: Quyền lợi của hơn 10.000 bị hại được giải quyết ra sao?",
+      "tomTatThuDoan": "TPO - Với hơn 10.000 người bị hại và số tiền bị chiếm đoạt lên tới hơn 3.200 tỷ đồng, vụ án lừa đảo thông qua hoạt động mua bán, chuyển nhượng hợp đồng sở hữu kỳ nghỉ du lịch tại 44 công ty đang đặt ra yêu cầu cấp thiết về việc xác định thiệt hại, thu hồi tài sản và bảo đảm quyền lợi cho các nạn nhân.",
+      "tinHieuLienQuan": [
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://tienphong.vn/vu-lua-dao-hop-dong-ky-nghi-3200-ty-dong-quyen-loi-cua-hon-10000-bi-hai-duoc-giai-quyet-ra-sao-post1901595.tpo",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-064",
+      "ngonNgu": "vi",
+      "maThuDoan": "chiem_doat_danh_tinh",
+      "coQuanNguon": "VietnamNet Kinh doanh",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Đề xuất giảm 70% mức phạt thuế, chưa tạm hoãn xuất cảnh người bị mạo danh lập DN",
+      "tomTatThuDoan": "Bộ Tài chính đề xuất loạt chính sách đặc thù như giảm tới 70% tiền phạt chậm nộp hồ sơ, chưa tạm hoãn xuất cảnh với cá nhân bị mạo danh thông tin thành lập doanh nghiệp trái phép.",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/de-xuat-giam-70-muc-phat-thue-chua-tam-hoan-xuat-canh-nguoi-bi-mao-danh-lap-dn-2569507.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-065",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "Dân Trí",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-07",
+      "tieuDe": "Công an Hà Nội khởi tố 359 người trong vụ án \"lừa đảo kỳ nghỉ\"",
+      "tomTatThuDoan": "Chiều 7/12, tại họp báo cuối năm Bộ Công an, đại diện Công an TP Hà Nội đã thông tin về quá trình điều tra vụ án \"lừa đảo kỳ nghỉ\".",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://dantri.com.vn/phap-luat/cong-an-ha-noi-khoi-to-359-nguoi-trong-vu-an-lua-dao-ky-nghi-20261207185554229.htm",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-066",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "ChongLuaDao.vn",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2026-07-13",
+      "tieuDe": "Cách người dùng tại Trung Quốc liên tục “vượt rào” các hạn chế địa lý của Anthropic",
+      "tomTatThuDoan": "Anh [TEN] hiện là chuyên gia điều tra tội phạm mạng tại tổ chức phi lợi nhuận Chồng Lừa Đảo (Việt Nam) cho biết các thị trường tương tự đã bùng nổ trên Telegram trong vài năm gần đây.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://chongluadao.vn/blog/2026/07/cach-nguoi-dung-tai-trung-quoc-lien-tuc-vuot-rao-cac-han-che-dia-ly-cua-anthropic/",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-067",
+      "ngonNgu": "vi",
+      "maThuDoan": "gia_danh_giao_hang",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-07-01",
+      "tieuDe": "CẢNH BÁO MẠO DANH GHTK THỰC HIỆN HÀNH VI LỪA ĐẢO TUYỂN DỤNG",
+      "tomTatThuDoan": "Gần đây, Công ty Giao hàng tiết kiệm (GHTK) đã ghi nhận một số phản ánh về việc các đối tượng mạo danh, đăng tải các thông tin tuyển dụng sai lệch trên Fanpage giả mạo, liên hệ ứng viên yêu cầu nộp phí, chuyển tiền vào các ứng dụng (App) để được tuyển dụng hoặc tham gia vào hội nhóm hỗ trợ tuyển dụng,…",
+      "tinHieuLienQuan": [
+        "ID_DELIVERY_IMPERSONATION",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/canh-bao-mao-danh-ghtk-thuc-hien-hanh-vi-lua-dao-tuyen-dung",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-068",
+      "ngonNgu": "vi",
+      "maThuDoan": "gia_danh_ngan_hang",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Thanh niên mở nhiều tài khoản ngân hàng, giúp tội phạm ở Campuchia lừa đảo",
+      "tomTatThuDoan": "Dù biết rõ việc sang Campuchia là để tham gia nhóm đối tượng thực hiện hành vi lừa đảo chiếm đoạt tài sản nhưng Hần vẫn nhận lời. Theo chỉ đạo của nhóm lừa đảo, anh ta mở nhiều tài khoản ngân hàng để nhận tiền của các nạn nhân.",
+      "tinHieuLienQuan": [
+        "ID_BANK_IMPERSONATION",
+        "CRED_BANK_LOGIN"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/thanh-nien-mo-nhieu-tai-khoan-giup-toi-pham-o-campuchia-lua-dao-2581007.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-069",
+      "ngonNgu": "vi",
+      "maThuDoan": "gia_danh_ngan_hang",
+      "coQuanNguon": "VietnamNet Kinh doanh",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Nguyên tắc 3 không để phòng tránh các thủ đoạn lừa đảo tài chính",
+      "tomTatThuDoan": "Không chỉ lợi dụng nhu cầu vay vốn, các đối tượng lừa đảo còn mạo danh nhân viên ngân hàng, tổ chức tài chính để tiếp cận và chiếm đoạt tài sản của người dân.",
+      "tinHieuLienQuan": [
+        "ID_BANK_IMPERSONATION",
+        "CRED_BANK_LOGIN"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/nguyen-tac-3-khong-de-phong-tranh-cac-thu-doan-lua-dao-tai-chinh-2569013.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-070",
+      "ngonNgu": "vi",
+      "maThuDoan": "dau_tu",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-07-01",
+      "tieuDe": "CẢNH BÁO CHIÊU THỨC MẠO DANH SHARK TANK VIỆT NAM ĐỂ LỪA ĐẢO CHIẾM ĐOẠT TÀI SẢN",
+      "tomTatThuDoan": "Công ty cổ phần TV HUB - nhà sản xuất của chương trình Shark Tank Việt Nam vừa cảnh báo về việc một số đối tượng có hành vi giả mạo TV HUB, chương trình Shark Tank, sử dụng hình ảnh các nhà đầu tư của chương trình để thực hiện hành vi lừa đảo chiếm đoạt tài sản của nhiều cá nhân.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/canh-bao-chieu-thuc-mao-danh-shark-tank-viet-nam-de-lua-dao-chiem-doat-tai-san",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-071",
+      "ngonNgu": "vi",
+      "maThuDoan": "dau_tu",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Shark Thủy lý giải việc chiếm đoạt hơn 8.000 tỷ đồng nhưng 'không còn đồng nào'",
+      "tomTatThuDoan": "Ngày 2/12, phiên tòa xét xử vụ lừa đảo chiếm đoạt hơn 8.459 tỷ đồng của 10.123 nhà đầu tư (do bị cáo [TEN], Chủ tịch HĐQT kiêm Tổng Giám đốc Công ty Egroup chủ mưu, cầm đầu) tiếp tục với phần thẩm vấn.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/shark-thuy-ly-giai-viec-khong-con-dong-nao-2580987.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-072",
+      "ngonNgu": "vi",
+      "maThuDoan": "vneid",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-07-01",
+      "tieuDe": "CẢNH BÁO LỪA ĐẢO GIẢ DANH CÔNG AN, BÁO LỖI VNeID CHIẾM ĐOẠT HÀNG TỶ ĐỒNG",
+      "tomTatThuDoan": "Theo ghi nhận, thời gian gần đây trên không gian mạng liên tiếp xuất hiện các nạn nhân sập bẫy chiêu trò lừa đảo giả danh công an, hướng dẫn hoặc báo lỗi tài khoản VNeID dẫn đến bị chiếm đoạt tài sản.",
+      "tinHieuLienQuan": [
+        "ID_AUTHORITY_IMPERSONATION",
+        "DEV_INSTALL_APK_UNKNOWN"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/canh-bao-lua-dao-gia-danh-cong-an-bao-loi-vneid-chiem-doat-hang-ty-dong",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-073",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Shark Thủy xin chuyển 1,9 tỷ cho em gái, chỉ để lại 100 triệu khắc phục tiền lừa đảo",
+      "tomTatThuDoan": "Shark Thủy bị cáo buộc phải chịu trách nhiệm chính trong vụ án với số tiền chiếm đoạt là hơn 8.459 tỷ đồng, đến nay mới khắc phục được hơn 2 tỷ đồng. Bị cáo xin chuyển 1,9 tỷ đồng sang cho em gái [TEN] để khắc phục hậu quả.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/shark-thuy-xin-chuyen-1-9-ty-dong-sang-khac-phuc-cho-em-gai-2580963.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-074",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-07-01",
+      "tieuDe": "MẠO DANH CÁN BỘ CỤC QUẢN LÝ XUẤT NHẬP CẢNH NHẰM CHIẾM ĐOẠT TÀI SẢN",
+      "tomTatThuDoan": "xác minh, chứng minh nguồn thu nhập và tài...",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tinnhiemmang.vn/mao-danh-can-bo-cuc-quan-ly-xuat-nhap-canh-nham-chiem-doat-tai-san",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-075",
+      "ngonNgu": "vi",
+      "maThuDoan": "dau_tu",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Nước mắt trong phiên tòa xét xử vụ Shark Thủy lừa đảo 10.123 nhà đầu tư",
+      "tomTatThuDoan": "Chiều 1/12, phiên tòa xét xử 29 bị cáo trong vụ án [TEN] ( Shark Thủy , Chủ tịch HĐQT, Tổng Giám đốc Công ty Egroup; Tổng Giám đốc Công ty Egame ) lừa đảo chiếm đoạt hơn 8.459 tỷ đồng của 10.123 nhà đầu tư tiếp tục với phần thẩm vấn.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/nuoc-mat-trong-phien-toa-xet-xu-shark-thuy-lua-10-123-nha-dau-tu-2580776.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-076",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-06-25",
+      "tieuDe": "INDIA POST: CẢNH BÁO LỪA ĐẢO THÔNG QUA CÁC LIÊN KẾT TRẢ LẠI HÀNG CHO BƯU ĐIỆN",
+      "tomTatThuDoan": "Kiện hàng của bạn đã không thể được vận chuyển thành công do địa chỉ không chính xác, yêu cầu cập nhật thông tin trong vòng 48 giờ, nếu không kiện hàng sẽ được trả lại cho người gửi.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tinnhiemmang.vn/india-post-canh-bao-lua-dao-thong-qua-cac-lien-ket-tra-lai-hang-cho-buu-dien",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-077",
+      "ngonNgu": "vi",
+      "maThuDoan": "gia_danh_ngan_hang",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Cựu cán bộ ngân hàng lừa tiền tỷ của khách để cá độ bóng đá, chơi vàng ảo",
+      "tomTatThuDoan": "Thua lỗ khi tham gia các sàn giao dịch vàng ảo và cá độ bóng đá, cựu Giám đốc khối khách hàng cá nhân tại Phòng giao dịch [TEN], Ngân hàng ACB đã dùng thủ đoạn vay tiền đáo hạn ngân hàng để lừa khách hàng, chiếm đoạt hàng tỷ đồng.",
+      "tinHieuLienQuan": [
+        "ID_BANK_IMPERSONATION",
+        "CRED_BANK_LOGIN"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/cuu-can-bo-ngan-hang-lua-tien-ty-cua-khach-de-ca-do-bong-da-choi-vang-ao-2580633.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-078",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-06-25",
+      "tieuDe": "MICROSOFT: CẢNH BÁO NGƯỜI DÙNG VỀ CHIÊU TRÒ LỪA ĐẢO EMAIL TINH VI MỚI",
+      "tomTatThuDoan": "Mới đây, Vsevolod Kokorin - một chuyên gia an ninh mạng đã lên tiếng cảnh báo về hình thức lừa đảo hết sức tinh vi liên quan tới hệ thống thư điện tử của Microsoft. Người này cho biết mình đã phát hiện một lỗ hổng khiến cho những Email đến từ các đối tượng lừa đảo trở nên khó phát hiện hơn.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tinnhiemmang.vn/microsoft-canh-bao-nguoi-dung-ve-chieu-tro-lua-dao-email-tinh-vi-moi",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-079",
+      "ngonNgu": "vi",
+      "maThuDoan": "so_huu_ky_nghi",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Bắt giám đốc 9X lừa đảo hợp đồng kỳ nghỉ",
+      "tomTatThuDoan": "Thông qua công ty Global Agri Tour, [TEN] đã lừa đảo nhiều khách hàng bằng chiêu thức ký kết hợp đồng kỳ nghỉ.",
+      "tinHieuLienQuan": [
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/bat-giam-doc-9x-lua-dao-hop-dong-ky-nghi-2580336.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-080",
+      "ngonNgu": "vi",
+      "maThuDoan": "chiem_doat_danh_tinh",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-06-25",
+      "tieuDe": "CẢNH BÁO VỀ TÌNH TRẠNG CÁ ĐỘ, LỪA ĐẢO TRONG MÙA EURO 2024",
+      "tomTatThuDoan": "Đây cũng là nguyên nhân làm các loại tội phạm và vi phạm pháp luật khác gia tăng, phức tạp như trộm cắp, cướp, cướp giật, lừa đảo chiếm đoạt tài sản, cố ý gây thương tích, cho vay lãi nặng trong giao dịch dân sự, mua bán người…",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/canh-bao-ve-tinh-trang-ca-do-lua-dao-trong-mua-euro-2024",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-081",
+      "ngonNgu": "vi",
+      "maThuDoan": "dau_tu",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Giám đốc chiếm đoạt hơn 37 tỷ đồng của nhà đầu tư rồi bỏ trốn",
+      "tomTatThuDoan": "Tổ chức hội nghị kêu gọi khách hàng góp vốn đầu tư vào các dự án nhà hàng, karaoke, bất động sản, kinh doanh dịch vụ tài chính...[TEN] chiếm đoạt hơn 37 tỷ đồng của các nhà đầu tư rồi bỏ trốn.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/chiem-doat-hon-37-ty-dong-giam-doc-bo-tron-khong-ro-tung-tich-2580269.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-082",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-06-25",
+      "tieuDe": "CẢNH GIÁC LỪA ĐẢO TUYỂN NHÂN VIÊN LẮP RÁP BÚT BI TẠI NHÀ",
+      "tomTatThuDoan": "Ngày 14/6, Cơ quan Cảnh sát điều tra (Công an quận Liên Chiểu) cho biết, đang tiến hành điều tra vụ án hình sự \"Lừa đảo chiếm đoạt tài sản\" xảy ra trên địa bàn.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tinnhiemmang.vn/canh-giac-lua-dao-tuyen-nhan-vien-lap-rap-but-bi-tai-nha",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-083",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Nam tài xế sập bẫy sau cuộc gọi lạ đặt xe đi Hà Nội lúc đêm muộn",
+      "tomTatThuDoan": "Ngày 27/11, Công an tỉnh Hưng Yên thông tin ban đầu về vụ cướp tài sản xảy ra tại phường Thái Bình vào tối 24/11. Hai đối tượng liên quan đã bị bắt giữ, cơ quan công an đang tiếp tục truy bắt đối tượng còn lại.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/nam-tai-xe-sap-bay-sau-cuoc-goi-la-dat-xe-di-ha-noi-luc-dem-muon-2579260.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-084",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-06-25",
+      "tieuDe": "CẢNH BÁO CHIÊU TRÒ LỪA ĐẢO VAY TIỀN BẰNG ICLOUD LÀM RÒ RỈ DỮ LIỆU CÁ NHÂN",
+      "tomTatThuDoan": "Theo Công an TP Hà Nội, để được vay tiền, người vay phải có iPhone hoặc iPad chính chủ và phải là các sản phẩm đời mới.",
+      "tinHieuLienQuan": [
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/canh-bao-chieu-tro-lua-dao-vay-tien-bang-icloud-lam-ro-ri-du-lieu-ca-nhan",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-085",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Thủ đoạn giăng bẫy người mua nhà ở xã hội, chiếm đoạt 150 tỷ đồng tại TPHCM",
+      "tomTatThuDoan": "Mời chào mua nhà ở xã hội với suất nội bộ, suất ngoại giao… cam kết bao đậu hồ sơ, nhóm của [TEN] (ở TPHCM) còn làm giả giấy tờ để lừa hơn 600 người, chiếm đoạt 150 tỷ đồng.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/tphcm-lua-dao-bao-dau-ho-so-nha-o-xa-hoi-chiem-doat-150-ty-2578603.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-086",
+      "ngonNgu": "vi",
+      "maThuDoan": "viec_nhe_luong_cao",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-06-25",
+      "tieuDe": "GIẢ MẠO NHÂN VIÊN RẠP CHIẾU PHIM TUYỂN CỘNG TÁC VIÊN ONLINE",
+      "tomTatThuDoan": "Ngày 17/6, Công an TPHCM cho biết, gần đây trên địa bàn Thành phố xuất hiện thủ đoạn lừa đảo chiếm đoạt tài sản dưới hình thức giả mạo nhân viên Lotte Cinema tuyển người làm nhiệm vụ kiếm tiền 'hoa hồng'.",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/gia-mao-nhan-vien-rap-chieu-phim-tuyen-cong-tac-vien-online",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-087",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Bắt 37 đối tượng lừa đảo mua nhà ở xã hội ở TPHCM, chiếm đoạt 150 tỷ đồng",
+      "tomTatThuDoan": "tại dự án. Khi người mua sập bẫy và đồng ý ký hợp đồng, nhóm của Quế yêu cầu nộp từ 150-900 triệu đồng cho mỗi căn hộ dưới danh...",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/bat-37-doi-tuong-lua-dao-mua-nha-o-xa-hoi-o-tphcm-2578450.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-088",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-06-17",
+      "tieuDe": "MỸ: THỊ TRẤN ARLINGTON THẤT THOÁT HÀNG NGHÌN ĐÔ-LA DO SẬP BẪY LỪA ĐẢO EMAIL",
+      "tomTatThuDoan": "Mới đây, quản lý của Arlington (Massachusetts, Hoa Kỳ) - ông [TEN] cho biết thị trấn đã phải chịu tổn thất về mặt tài chính sau khi mắc bẫy lừa đảo của một nhóm tin tặc mạo danh đơn vị cung cấp vật liệu xây dựng.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tinnhiemmang.vn/my-thi-tran-arlington-that-thoat-hang-nghin-do-la-do-sap-bay-lua-dao-email",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-089",
+      "ngonNgu": "vi",
+      "maThuDoan": "chiem_doat_danh_tinh",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Cựu cán bộ thuế chiếm đoạt tiền của 9 doanh nghiệp ở Cần Thơ",
+      "tomTatThuDoan": "Cựu cán bộ thuế [TEN] bị xác định lợi dụng việc kiểm tra thuế, gây sức ép buộc 9 doanh nghiệp đưa tiền, chiếm đoạt tổng cộng hơn 1,3 tỷ đồng.",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/cuu-can-bo-thue-chiem-doat-hon-1-3-ty-dong-cua-9-doanh-nghiep-2577956.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-090",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-06-17",
+      "tieuDe": "ẤN ĐỘ: CẢNH GIÁC VỚI HÌNH THỨC LỪA ĐẢO THÔNG QUA LỜI MỜI LÀM VIỆC ONLINE TẠI NHÀ",
+      "tomTatThuDoan": "Mới đây, chính quyền Ấn Độ đã cảnh báo về việc xuất hiện hình thức lừa đảo thông qua những tin nhắn mời gọi làm việc tại nhà, hứa hẹn người tham gia sẽ được trả mức lương vô cùng hấp dẫn.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tinnhiemmang.vn/an-do-canh-giac-voi-hinh-thuc-lua-dao-thong-qua-loi-moi-lam-viec-online-tai-nha",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-091",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Tổng giám đốc Công ty Thanh Niên chiếm đoạt gần 500 tỷ đồng của PVcombank",
+      "tomTatThuDoan": "Làm ăn thua lỗ nhưng Tổng giám đốc Công ty Thanh Niên vẫn chỉ đạo nhân viên nâng khống vốn điều lệ và cổ phần để thế chấp, vay và chiếm đoạt gần 500 tỷ đồng từ PVcombank.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/tong-giam-doc-cong-ty-thanh-nien-chiem-doat-500-ty-cua-pvcombank-2577900.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-092",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-06-17",
+      "tieuDe": "GIẢ DANH NHÂN VIÊN CỦA CÔNG TY XỔ SỐ LỪA BÁN SỐ LÔ SỐ ĐỀ, THU LỢI BẤT CHÍNH HƠN 5 TỶ ĐỒNG",
+      "tomTatThuDoan": "Ngày 12/6, Công an tỉnh Thanh Hóa cho biết, Công an huyện Yên Định vừa điều tra, bắt giữ nhóm đối tượng chuyên lừa đảo, chiếm đoạt tài sản dưới hình thức cho số lô, số đề.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tinnhiemmang.vn/gia-danh-nhan-vien-cua-cong-ty-xo-so-lua-ban-so-lo-so-de-thu-loi-bat-chinh-hon-5-ty-dong",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-093",
+      "ngonNgu": "vi",
+      "maThuDoan": "gia_danh_ngan_hang",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Lợi dụng danh nghĩa cán bộ tín dụng ngân hàng ở Cần Thơ, lừa đảo 2,9 tỷ đồng",
+      "tomTatThuDoan": "Lợi dụng danh nghĩa cán bộ tín dụng ngân hàng, [TEN] đưa ra thông tin gian dối về khách hàng cần vay tiền đáo hạn để tạo lòng tin, lừa đảo chiếm đoạt 2,9 tỷ đồng.",
+      "tinHieuLienQuan": [
+        "ID_BANK_IMPERSONATION",
+        "CRED_BANK_LOGIN"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/gia-danh-can-bo-tin-dung-ngan-hang-o-can-tho-lua-dao-2-9-ty-dong-2575592.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-094",
+      "ngonNgu": "vi",
+      "maThuDoan": "dau_tu",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-06-17",
+      "tieuDe": "CẢNH BÁO CHIÊU THỨC LỪA ĐẢO ĐẦU TƯ CHỨNG KHOÁN, TIỀN ẢO MỚI",
+      "tomTatThuDoan": "Hiện nay, tình trạng người dân bị các đối tượng tội phạm lừa đảo đầu tư chứng khoán quốc tế, tiền ảo, tiền kỹ thuật số nhằm chiếm đoạt tài sản với các chiêu thức, thủ đoạn hết sức tinh vi.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/canh-bao-chieu-thuc-lua-dao-dau-tu-chung-khoan-tien-ao-moi",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-095",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Nguyên trưởng ấp tiếp tay bán đất rừng phòng hộ ở Phú Quốc, lừa đảo 20 tỷ đồng",
+      "tomTatThuDoan": "Biết rõ nguồn gốc đất rừng phòng hộ, nguyên trưởng ấp vẫn ký xác nhận, lùi thời gian khai khẩn về những năm 1999-2001 để hợp thức hóa giấy tờ, giúp các đối tượng lừa đảo, chiếm đoạt gần 20 tỷ đồng.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/nguyen-truong-ap-tiep-tay-ban-dat-rung-phong-ho-lua-dao-20-ty-2575020.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-096",
+      "ngonNgu": "vi",
+      "maThuDoan": "dau_tu",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-06-17",
+      "tieuDe": "ĐẦU TƯ VÀO DỰ ÁN GIẢ MẠO \"VINPEARL\", NGƯỜI PHỤ NỮ BỊ CHIẾM ĐOẠT MẤT GẦN 1,4 TỶ ĐỒNG",
+      "tomTatThuDoan": "Theo lời kể của nạn nhân, bà N cho hay quen biết một đối tượng trên mạng xã hội Facebook. Người này thường xuyên trò chuyện tình cảm và tạo lòng tin với bà [TEN] Sau đó đối tượng dẫn dụ bà N cùng đầu tư vào dự án có tên \"Vinpearl\" (giả mạo dự án của tập đoàn Vingroup) và mở tài khoản theo đường link [LINK] .",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/dau-tu-vao-du-an-gia-mao-vinpearl-nguoi-phu-nu-bi-chiem-doat-mat-gan-14-ty-dong",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-097",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Bóc trần chiêu trò dụ vượt biên bằng giấc mơ định cư ở trời Tây",
+      "tomTatThuDoan": "Từ những lời hứa việc nhẹ, lương cao đến viễn cảnh định cư tại Mỹ, Canada, các đối tượng lợi dụng mạng xã hội để dụ dỗ đồng bào dân tộc thiểu số vượt biên trái phép.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/boc-tran-chieu-tro-du-vuot-bien-bang-giac-mo-dinh-cu-o-troi-tay-2574371.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-098",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-06-17",
+      "tieuDe": "CẢNH BÁO: LỪA ĐẢO \"TUYỂN DỤNG CÔNG CHỨC BỘ GIÁO DỤC VÀ ĐÀO TẠO NĂM 2024\"",
+      "tomTatThuDoan": "Những ngày vừa qua xuất hiện Trang thông tin, nhóm Zalo, Email mạo danh các đơn vị của Bộ Giáo dục và Đào tạo (Bộ GD&ĐT) để cung cấp thông tin, trong đó đăng tải nhiều hình ảnh, bài viết có nội dung phương thức, thủ đoạn lừa đảo chiếm đoạt tài sản.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tinnhiemmang.vn/canh-bao-lua-dao-tuyen-dung-cong-chuc-bo-giao-duc-va-dao-tao-nam-2024",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-099",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Sử dụng dịch vụ cung cấp gái gọi, 6 người đàn ông sập bẫy nhóm lừa đảo",
+      "tomTatThuDoan": "Các đối tượng lừa đảo ở Campuchia đã sử dụng Telegram để dụ người bị hại tham gia những nhóm quảng cáo dịch vụ cung cấp gái gọi và nhiều người đàn ông đã sập bẫy lừa đảo.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/su-dung-dich-vu-cung-cap-gai-goi-6-nguoi-dan-ong-sap-bay-lua-2573810.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-100",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-06-04",
+      "tieuDe": "CANADA: RAO BÁN HÀNG TRỰC TUYẾN, NGƯỜI PHỤ NỮ SUÝT RƠI VÀO BẪY LỪA ĐẢO TINH VI",
+      "tomTatThuDoan": "Hiện nay, trên không gian mạng ngày càng xuất hiện nhiều thủ đoạn lừa đảo tinh vi. Sandra Pond (trú tại thành phố Fredericton, Canada) đã trở thành nạn nhân của một vụ lừa đảo chiếm đoạt tài sản khi bà rao bán chiếc bàn của mình trên nền tảng mạng xã hội Facebook.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tinnhiemmang.vn/canada-rao-ban-hang-truc-tuyen-nguoi-phu-nu-suyt-roi-vao-bay-lua-dao-tinh-vi",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-101",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Bắt giữ nguyên quản lý cửa hàng Bách Hóa Xanh chiếm đoạt 1,4 tỷ đồng",
+      "tomTatThuDoan": "[TEN], nguyên quản lý cửa hàng Bách Hóa Xanh Long Sơn (An Giang), bị cáo buộc lợi dụng chức vụ, chiếm đoạt 17 loại hàng hóa trị giá hơn 1,4 tỷ đồng rồi bán ra ngoài lấy tiền tiêu xài.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/bat-nguyen-quan-ly-mot-cua-hang-bach-hoa-xanh-lay-bia-sua-di-ban-2573574.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-102",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-06-04",
+      "tieuDe": "MA - RỐC: CẢNH GIÁC NHÓM ĐỐI TƯỢNG LỢI DỤNG DỊCH VỤ LƯU TRỮ DỮ LIỆU ĐÁM MÂY NHẰM CHIẾM ĐOẠT TÀI SẢN",
+      "tomTatThuDoan": "Mới đây, Microsoft đã đưa ra cảnh báo về một nhóm tội phạm mạng vì hành vi đánh cắp thẻ quà tặng của các đại lý bán hàng thông qua dịch vụ lưu trữ dữ liệu đám mây. Nhóm đối tượng có trụ sở tại Ma-rốc, mang danh là Storm-0539 hoặc Atlas Lion và hoạt động dưới danh nghĩa là tổ chức phi lợi nhuận.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tinnhiemmang.vn/ma-roc-canh-giac-nhom-doi-tuong-loi-dung-dich-vu-luu-tru-du-lieu-dam-may-nham-chiem-doat-tai-san",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-103",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Tuyên án 36 bị cáo vụ 'cắt đá tìm ngọc' chiếm đoạt hơn 263 tỷ đồng",
+      "tomTatThuDoan": "Sáng 10/11, sau thời gian xét xử và nghị án, TAND TP Quảng Ninh tuyên án đối với 36 bị cáo trong vụ lừa đảo qua livestream “cắt đá tìm ngọc”, chiếm đoạt hơn 263,9 tỷ đồng của 32.167 bị hại.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/tuyen-an-36-bi-cao-vu-cat-da-tim-ngoc-lua-hon-263-ty-dong-2573348.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-104",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-06-04",
+      "tieuDe": "CẢNH BÁO WEBSITE GIẢ MẠO CHUYÊN TRANG HOA HỌC TRÒ ĐIỆN TỬ",
+      "tomTatThuDoan": "Hành vi giả mạo Chuyên trang Hoa Học Trò điện tử của những đối tượng quản trị trang web giả mạo trên đã gây phương hại lớn đến quyền, lợi ích hợp pháp của Báo Tiền Phong, vi phạm nghiêm trọng các quy định pháp luật về bản quyền, và có thể khiến bạn đọc nhầm lẫn khi tìm kiếm thông tin, truy cập Chuyên trang Hoa Học Trò...",
+      "tinHieuLienQuan": [
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/canh-bao-website-gia-mao-chuyen-trang-hoa-hoc-tro-dien-tu",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-105",
+      "ngonNgu": "vi",
+      "maThuDoan": "dau_tu",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Phát hiện 14 người nước ngoài nghi lừa đảo qua sàn chứng khoán ảo ở TPHCM",
+      "tomTatThuDoan": "Kiểm tra một căn nhà tại TPHCM, công an phát hiện 14 người nước ngoài cùng hàng trăm thiết bị điện tử, tài liệu nghi liên quan hoạt động lừa đảo chiếm đoạt tài sản qua sàn chứng khoán ảo.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/phat-hien-14-nguoi-nuoc-ngoai-nghi-lua-dao-qua-san-chung-khoan-ao-o-tphcm-2572850.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-106",
+      "ngonNgu": "vi",
+      "maThuDoan": "lay_lai_tien",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-06-04",
+      "tieuDe": "TIN TƯỞNG \"DỊCH VỤ LẤY LẠI TIỀN LỪA ĐẢO\", NGƯỜI PHỤ NỮ TIẾP TỤC BỊ LỪA 600 TRIỆU ĐỒNG",
+      "tomTatThuDoan": "hướng dẫn, người phụ nữ này thấy tài khoản của mình báo nhận được 1,5 triệu đồng.",
+      "tinHieuLienQuan": [
+        "ID_RECOVERY_SUPPORT_IMPERSONATION",
+        "FIN_RECOVERY_FEE"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/tin-tuong-dich-vu-lay-lai-tien-lua-dao-nguoi-phu-nu-tiep-tuc-bi-lua-600-trieu-dong",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-107",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Bắt tạm giam đối tượng lừa hơn 11 tỷ đồng bằng thủ đoạn khó ngờ",
+      "tomTatThuDoan": "[TEN] ở Vĩnh Long bị cơ quan công an bắt tạm giam để điều tra về hành vi lừa đảo chiếm đoạt hơn 11 tỷ đồng bằng thủ đoạn nhận tìm mua nhà ở nước ngoài cho một người phụ nữ.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/bat-tam-giam-doi-tuong-lua-hon-11-ty-dong-bang-thu-doan-kho-ngo-2572565.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-108",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-06-04",
+      "tieuDe": "QUẢNG NINH: NGƯỜI PHỤ NỮ MẤT TRẮNG HƠN 14,7 TỶ ĐỒNG VÌ THAM GIA TRÒ CHƠI CÁ CƯỢC TRÊN MẠNG",
+      "tomTatThuDoan": "Trước đó, vào ngày 28/5, bà [TEN]. (đã ẩn nơi cư trú) cho biết đã trình báo đến Công an tỉnh Quảng Ninh về việc bị lừa đảo số tiền hơn 14,7 tỷ đồng qua hình thức \"nạp tiền\" chung vào tài khoản của một người quen biết trên mạng xã hội Facebook.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tinnhiemmang.vn/quang-ninh-nguoi-phu-nu-mat-trang-hon-147-ty-dong-vi-tham-gia-tro-choi-ca-cuoc-tren-mang",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-109",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Đường dây lừa đảo xuyên quốc gia ẩn mình trong biệt thự",
+      "tomTatThuDoan": "Công an Đà Nẵng phát hiện nhóm người nước ngoài tổ chức lừa đảo qua mạng trong một căn biệt thự, sử dụng chiêu trò tạo quan hệ tình cảm để dụ nạn nhân nạp tiền nhận hoa hồng.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/duong-day-lua-dao-xuyen-quoc-gia-an-minh-trong-biet-thu-2571524.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-110",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-05-27",
+      "tieuDe": "ẤN ĐỘ: CẢNH BÁO HÌNH THỨC MẠO DANH CÔNG TY VẬN CHUYỂN FEDEX ĐỂ LỪA ĐẢO",
+      "tomTatThuDoan": "Một người phụ nữ (đã ẩn nơi cư trú) đã trở thành nạn nhân của một vụ lừa đảo liên quan tới dịch vụ vận chuyển FedEx. Chỉ trong vòng 2 ngày người này đã bị lừa mất hơn 10 triệu rupee (~3 tỷ VND).",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tinnhiemmang.vn/an-do-canh-bao-hinh-thuc-mao-danh-cong-ty-van-chuyen-fedex-de-lua-dao",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-111",
+      "ngonNgu": "vi",
+      "maThuDoan": "gia_danh_ngan_hang",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Thủ đoạn của nữ nhân viên ngân hàng chiếm đoạt hơn 31,7 tỷ đồng tiền tiết kiệm",
+      "tomTatThuDoan": "Công an tỉnh Đắk Lắk vừa khởi tố, bắt tạm giam nữ nhân viên một chi nhánh ngân hàng và đồng phạm vì chiếm đoạt hơn 31,7 tỷ đồng tiền tiết kiệm của 5 khách hàng.",
+      "tinHieuLienQuan": [
+        "ID_BANK_IMPERSONATION",
+        "CRED_BANK_LOGIN"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/nu-nhan-vien-ngan-hang-len-chuyen-so-tiet-kiem-cua-5-khach-cho-nguoi-dan-ong-2570763.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-112",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-05-27",
+      "tieuDe": "CẢNH BÁO CÁC HÌNH THỨC LỪA ĐẢO TRÊN NỀN TẢNG YOUTUBE",
+      "tomTatThuDoan": "Hệ thống tự động quảng cáo với những nội dung được tạo ra bởi AI đã trở thành yếu tố để những tên tội phạm mạng vượt qua được hàng rào bảo mật cũng như những chính sách mà YouTube đặt ra, khiến cho nền tảng này trở thành không gian hoạt động hoàn hảo của những tên lừa đảo.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tinnhiemmang.vn/canh-bao-cac-hinh-thuc-lua-dao-tren-nen-tang-youtube",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-113",
+      "ngonNgu": "vi",
+      "maThuDoan": "bat_coc_online",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Công an ập vào khách sạn, phát hiện cô gái 18 tuổi đang chuyển tiền cho kẻ lừa đảo",
+      "tomTatThuDoan": "Các đối tượng lừa đảo mạo danh cơ quan công an, đe dọa, thao túng tâm lý những người trẻ. Nhiều người rơi vào bẫy, tự gom tiền vàng, thậm chí tự cách ly tại khách sạn để \"phục vụ điều tra\".",
+      "tinHieuLienQuan": [
+        "ID_AUTHORITY_IMPERSONATION",
+        "MAN_ISOLATION",
+        "MAN_FEAR_THREAT",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/cong-an-ap-vao-khach-san-phat-hien-co-gai-18-tuoi-chuyen-tien-cho-ke-lua-dao-2570461.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-114",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-05-27",
+      "tieuDe": "CẢNH BÁO NGUY CƠ BỊ CHIẾM ĐOẠT THÔNG TIN CÁ NHÂN KHI SỬ DỤNG DỊCH VỤ LÀM HỘ CHIẾU NHANH TRÊN MẠNG XÃ HỘI",
+      "tomTatThuDoan": "Các đối tượng không sử dụng số điện thoại của công dân để ghi vào tờ khai cấp hộ chiếu mà ghi số điện thoại của đối tượng hoặc ghi sai địa chỉ thường trú nhằm khai sai nội dung đề nghị cấp hộ chiếu, cản trở việc cán bộ Quản lý xuất nhập cảnh liên hệ với công dân khi cần thông báo, yêu cầu bổ sung hồ sơ, do đó sẽ kéo...",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tinnhiemmang.vn/canh-bao-nguy-co-bi-chiem-doat-thong-tin-ca-nhan-khi-su-dung-dich-vu-lam-ho-chieu-nhanh-tren-mang-xa-hoi",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-115",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Phó Đức Nam khai ra ‘trùm cuối' đứng đầu chuỗi lừa đảo chiếm đoạt hơn 1.500 tỷ",
+      "tomTatThuDoan": "Bị cáo đâu có bị điên mà nói với công an về hoạt động của mình. Tin nhắn trên nhóm chat chung không nhắn về công việc, chỉ trao đổi ăn nhậu vui vẻ.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/pho-duc-nam-khai-ra-trum-cuoi-dung-dau-chuoi-lua-dao-chiem-doat-hon-1-500-ty-2570006.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-116",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-05-26",
+      "tieuDe": "CẢNH BÁO CHIÊU TRÒ LỪA ĐẢO XUẤT KHẨU LAO ĐỘNG ÚC, LÀM VIỆC NGÀNH NÔNG NGHIỆP",
+      "tomTatThuDoan": "Thời gian qua đã xuất hiện một số tổ chức, cá nhân mạo danh được Bộ Lao động – Thương binh và Xã hội (Bộ LĐTB&XH) và phía Australia lựa chọn để tuyển chọn, thu tiền của người lao động trái quy định của pháp luật, có nguy cơ mất an ninh, trật tự tại một số địa phương.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tinnhiemmang.vn/canh-bao-chieu-tro-lua-dao-xuat-khau-lao-dong-uc-lam-viec-nganh-nong-nghiep",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-117",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Nữ giám đốc ở Cà Mau bị điều tra vụ chiếm đoạt hơn 34,8 tỷ đồng",
+      "tomTatThuDoan": "Công an tỉnh Cà Mau bắt tạm giam [TEN], Giám đốc Công ty TNHH MTV Chế biến thủy hải sản xuất nhập khẩu Thiên Phú, để điều tra hành vi lừa đảo chiếm đoạt tài sản với số tiền liên quan hơn 34,8 tỷ đồng.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/bat-nu-giam-doc-cong-ty-thuy-san-o-ca-mau-lua-dao-gan-35-ty-dong-2569480.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-118",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-05-26",
+      "tieuDe": "HÀ NỘI: NGƯỜI PHỤ NỮ BỊ CHIẾM ĐOẠT GẦN 4 TỶ ĐỒNG SAU KHI SẬP BẪY \"ỨNG TIỀN THANH TOÁN HỘ\" ĐỂ NHẬN HOA HỒNG",
+      "tomTatThuDoan": "Ngày 18/5, Công an [DIA_CHI] cho biết, đang điều tra, xử lý vụ lừa đảo chiếm đoạt tài sản với thủ đoạn ứng tiền thanh toán hộ \"nhận hoa hồng\" để lừa đảo chiếm đoạt tài sản lên tới 4 tỷ đồng.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://tinnhiemmang.vn/ha-noi-nguoi-phu-nu-bi-chiem-doat-gan-4-ty-dong-sau-khi-sap-bay-ung-tien-thanh-toan-ho-de-nhan-hoa-hong",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-119",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Khởi tố giám đốc công ty luật liên quan vụ lừa đảo hơn 5,2 tỷ đồng",
+      "tomTatThuDoan": "Công an TP Bắc Ninh đã khởi tố, bắt tạm giam [TEN], Giám đốc Công ty luật TNHH An Tâm Phúc, để điều tra về hành vi lừa đảo chiếm đoạt tài sản với số tiền 5,25 tỷ đồng.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/khoi-to-giam-doc-cong-ty-luat-lien-quan-vu-lua-dao-5-25-ty-dong-2568817.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-120",
+      "ngonNgu": "vi",
+      "maThuDoan": "dau_tu",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-05-26",
+      "tieuDe": "TẠO LẬP CÁC GIAN HÀNG, MÃ GIẢM GIÁ ẢO TRÊN SÀN THƯƠNG MẠI ĐIỆN TỬ SHOPEE NHẰM CHIẾM ĐOẠT TÀI SẢN NGƯỜI TIÊU DÙNG",
+      "tomTatThuDoan": "Công an tỉnh Phú Thọ vừa bắt giữ nhóm đối tượng chuyên lừa đảo, chiếm đoạt tiền khuyến mãi của sàn thương mại điện tử (TMĐT) Shopee.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/tao-lap-cac-gian-hang-ma-giam-gia-ao-tren-san-thuong-mai-dien-tu-shopee-nham-chiem-doat-tai-san-nguoi-tieu-dung",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-121",
+      "ngonNgu": "vi",
+      "maThuDoan": "chiem_doat_danh_tinh",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Công an truy tìm [TEN] liên quan vụ lừa đảo",
+      "tomTatThuDoan": "Công an tỉnh Tuyên Quang đang truy tìm [TEN], người có liên quan vụ án Mua bán trái phép hóa đơn, Lừa đảo chiếm đoạt tài sản và Trốn thuế xảy ra tại Tuyên Quang cùng một số tỉnh, thành phố.",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/cong-an-tuyen-quang-truy-tim-huynh-van-tuan-lien-quan-vu-mua-ban-hoa-don-2567041.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-122",
+      "ngonNgu": "vi",
+      "maThuDoan": "tinh_cam",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-05-15",
+      "tieuDe": "MỸ: CẢNH BÁO HÀNG LOẠT CÁC TRƯỜNG HỢP LỪA ĐẢO CHIẾM ĐOẠT TÀI SẢN QUA CÁC APP HẸN HÒ",
+      "tomTatThuDoan": "Sau khi gặp gỡ và làm quen với các đối tượng thông qua ứng dụng hẹn hò trực tuyến, những đối tượng lừa đảo sẽ gửi cho họ đường link dẫn tới một trang web.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER",
+        "MAN_COVER_STORY",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/my-canh-bao-hang-loat-cac-truong-hop-lua-dao-chiem-doat-tai-san-qua-cac-app-hen-ho",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-123",
+      "ngonNgu": "vi",
+      "maThuDoan": "gia_danh_ngan_hang",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Bí ẩn tài khoản ngân hàng có hơn 2 tỷ đồng, công an phát thông báo tìm chủ",
+      "tomTatThuDoan": "Công an tỉnh Tuyên Quang đang tìm chủ tài khoản ngân hàng có hơn 2 tỷ đồng liên quan vụ đánh bạc. Nếu không có người nhận trước ngày 1/11, số tiền trên sẽ được nộp ngân sách.",
+      "tinHieuLienQuan": [
+        "ID_BANK_IMPERSONATION",
+        "CRED_BANK_LOGIN"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/bi-an-tai-khoan-ngan-hang-co-hon-2-ty-dong-cong-an-phat-thong-bao-tim-chu-2566720.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-124",
+      "ngonNgu": "vi",
+      "maThuDoan": "dau_tu",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-05-14",
+      "tieuDe": "ẤN ĐỘ: CẢNH BÁO LỪA ĐẢO ĐẦU TƯ CHỨNG KHOÁN TRỰC TUYẾN",
+      "tomTatThuDoan": "Hình thức của các đối tượng lừa đảo sẽ bắt đầu bằng việc chủ động liên hệ với đối tượng, giới thiệu qua về mô hình giao dịch chứng khoán trực tuyến đồng thời đưa ra những cơ hội kiếm tiền đầy tiềm năng.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/an-do-canh-bao-lua-dao-dau-tu-chung-khoan-truc-tuyen",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-125",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Nữ giám đốc hãng phim tư nhân ở Hà Nội bị cáo buộc lừa đảo, chiếm đoạt tiền tỷ",
+      "tomTatThuDoan": "Nữ giám đốc hãng phim tư nhân ở Hà Nội bị cáo buộc đưa thông tin gian dối về việc quen biết nhiều lãnh đạo ngành tư pháp để nhận tiền \"chạy án\" cho một phụ nữ, chiếm đoạt tiền tỷ.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/nu-giam-doc-hang-phim-tu-nhan-o-ha-noi-bi-cao-buoc-lua-dao-chiem-doat-tien-ty-2566574.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-126",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-05-14",
+      "tieuDe": "CẢNH BÁO CUỘC TẤN CÔNG MẠNG NHẰM VÀO HỘI ĐỒNG Y TẾ SCOTS ĐỂ ĐÁNH CẮP DỮ LIỆU, CÔNG BỐ TRÊN WEB ĐEN",
+      "tomTatThuDoan": "Theo thông tin trên, Cục An toàn thông tin (Bộ TT&TT) khuyến cáo người dân cẩn trọng trước các tệp tin hoặc đường dẫn được gửi từ những đối tượng lạ. Tuyệt đối không truy cập vào các trang web bất hợp pháp; không cung cấp thông tin cá nhân dưới mọi hình thức.",
+      "tinHieuLienQuan": [
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/canh-bao-cuoc-tan-cong-mang-nham-vao-hoi-dong-y-te-scots-de-danh-cap-du-lieu-cong-bo-tren-web-den",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-127",
+      "ngonNgu": "vi",
+      "maThuDoan": "canh_bao_thu_doan",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Báo mất trộm xe máy, lộ màn kịch chiếm đoạt 406 triệu đồng của nữ tiểu thương",
+      "tomTatThuDoan": "Người đàn ông ở Cần Thơ trình báo mất trộm xe máy nhưng qua xác minh, công an phát hiện vụ việc được dàn dựng nhằm chiếm đoạt 406 triệu đồng của một nữ tiểu thương.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://vietnamnet.vn/bao-mat-trom-xe-may-lo-man-kich-chiem-doat-406-trieu-dong-cua-nu-tieu-thuong-2565941.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-128",
+      "ngonNgu": "vi",
+      "maThuDoan": "viec_nhe_luong_cao",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-05-12",
+      "tieuDe": "CẢNH BÁO NHÓM ĐỐI TƯỢNG MẠO DANH PHÓNG VIÊN, CỘNG TÁC VIÊN BÁO CHÍ ĐỂ CHIẾM ĐOẠT TÀI SẢN",
+      "tomTatThuDoan": "Ngày 9/5, Công an tỉnh Thái Nguyên cho biết, Cơ quan Cảnh sát điều tra Công an tỉnh vừa khởi tố đối với 8 đối tượng về tội \"Cưỡng đoạt tài sản\", với thủ đoạn mượn danh, mạo danh cộng tác viên, phóng viên của một số báo, tạp chí để đe dọa người khác chiếm đoạt tài sản.",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/canh-bao-nhom-doi-tuong-mao-danh-phong-vien-cong-tac-vien-bao-chi-de-chiem-doat-tai-san",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-129",
+      "ngonNgu": "vi",
+      "maThuDoan": "dau_tu",
+      "coQuanNguon": "VietnamNet",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2025-10-17",
+      "tieuDe": "Shark Thủy chỉ đạo dùng hơn 8.459 tỷ đồng tiền lừa đảo vào việc gì?",
+      "tomTatThuDoan": "Như VietNamNet đã thông tin , VKSND Tối cao đã hoàn tất cáo trạng truy tố ông [TEN] (tức Shark Thủy, Chủ tịch HĐQT kiêm Tổng giám đốc Công ty CP Tập đoàn giáo dục Egroup và Công ty CP Đầu tư và phân phối Egame) cùng các đồng phạm về tội Lừa đảo chiếm đoạt tài sản, Đưa hối lộ và Nhận hối lộ.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://vietnamnet.vn/shark-thuy-chi-dao-dung-hon-8-459-ty-dong-tien-lua-dao-vao-viec-gi-2565348.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-vi-130",
+      "ngonNgu": "vi",
+      "maThuDoan": "gia_danh_cong_an",
+      "coQuanNguon": "TinNhiemMang.vn (NCSC)",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2024-05-11",
+      "tieuDe": "GIẢ DANH CÔNG AN GỌI ĐIỆN HÙ DỌA, LỪA ĐẢO CHIẾM ĐOẠT CỦA MỘT NGƯỜI PHỤ NỮ HƠN 15 TỶ ĐỒNG",
+      "tomTatThuDoan": "Công an [DIA_CHI] đang điều tra, xác minh vụ giả danh cán bộ Công an, lừa đảo chiếm đoạt tài sản với số tiền 15 tỷ đồng.",
+      "tinHieuLienQuan": [
+        "ID_AUTHORITY_IMPERSONATION",
+        "MAN_FEAR_THREAT"
+      ],
+      "sourceUrl": "https://tinnhiemmang.vn/gia-danh-cong-an-goi-dien-hu-doa-lua-dao-chiem-doat-cua-mot-nguoi-phu-nu-hon-15-ty-dong",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-001",
+      "ngonNgu": "en",
+      "maThuDoan": "task_job_scam",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-10",
+      "tieuDe": "Looking for seasonal work? Steer clear of job scams",
+      "tomTatThuDoan": "Scammers post job ads posing as companies you know, which likely are hiring for the holidays. When you click to apply, you can tell it’s a scam when you’re redirected to a site that has nothing to do with the company you thought you were applying to.",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/12/looking-seasonal-work-steer-clear-job-scams",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-002",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "US SEC Press Releases",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-04",
+      "tieuDe": "SEC Charges Freedom Holding Corp. and CEO Timur Turlov with Fraud",
+      "tomTatThuDoan": "The Securities and Exchange Commission today announced fraud charges against Freedom Holding Corp., a U.S. public company, and its CEO Timur Turlov for misleading investors about the company’s overseas brokerage business and financial condition and the extent to which it obtained securities of U.S.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-121-sec-charges-freedom-holding-corp-ceo-timur-turlov-fraud",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-003",
+      "ngonNgu": "en",
+      "maThuDoan": "account_takeover",
+      "coQuanNguon": "NCSC UK",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2026-12-08",
+      "tieuDe": "SIM swap fraud: how criminals use phone numbers to access your online accounts",
+      "tomTatThuDoan": "Learn how SIM swap fraud works, the warning signs to watch for, and why using passkeys can help protect you",
+      "tinHieuLienQuan": [
+        "DEV_SIM_SWAP_ESIM"
+      ],
+      "sourceUrl": "https://www.ncsc.gov.uk/blogs/sim-swap-fraud-how-criminals-use-phone-numbers-to-access-your-online-accounts",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-004",
+      "ngonNgu": "en",
+      "maThuDoan": "crypto_investment",
+      "coQuanNguon": "Schneier on Security",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-11",
+      "tieuDe": "Stealing Cryptocurrency Using Look-Alike Addresses",
+      "tomTatThuDoan": "One of the worst aspects of cryptocurrency is the inability to undo transaction mistakes. This means that if a scammer convinces you to transfer money to them, you have no recourse. You’ve lost the money.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://www.schneier.com/blog/archives/2026/12/stealing-cryptocurrency-using-look-alike-addresses.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-005",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "KnowBe4 Blog",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-11",
+      "tieuDe": "Alert: Phishing Pages Target Spanish Speakers With Android Malware",
+      "tomTatThuDoan": "DomainTools Investigations identified a website that poses as a Spanish-language Google Chrome update page and tricks visitors into installing a malicious Android...",
+      "tinHieuLienQuan": [
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://blog.knowbe4.com/alert-phishing-pages-target-spanish-speakers-with-android-malware",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-006",
+      "ngonNgu": "en",
+      "maThuDoan": "delivery_customs_fee",
+      "coQuanNguon": "Malwarebytes Labs",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-10",
+      "tieuDe": "New Mac malware hides your browser from you while hackers use it",
+      "tomTatThuDoan": "The delivery route is unconfirmed, but the malware comes in a 3.2 MB disk image containing [LINK] , which uses the TradingView logo as its icon. The researchers pointed to a similar fake TradingView installer described in August 2026, promoted through a YouTube ad.",
+      "tinHieuLienQuan": [
+        "ID_DELIVERY_IMPERSONATION",
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://www.malwarebytes.com/blog/threat-intel/2026/12/new-mac-malware-hides-your-browser-from-you-while-hackers-use-it",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-007",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Protection",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-10-29",
+      "tieuDe": "FTC Highlights Efforts to Combat Imposter Scams and Protect Consumers",
+      "tomTatThuDoan": "Imposter scams have been the top reported fraud category over the past several years with consumers reporting billions in...",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-highlights-efforts-combat-imposter-scams-protect-consumers",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-008",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "SANS ISC",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2026-12-11",
+      "tieuDe": "NemesiIIS Malware Upload, (Thu, Dec 10th)",
+      "tomTatThuDoan": "Just saw this malware upload hit our honeypot. For the prior update, including links to the new Microsoft emergency patch, see Thursday's earlier diary.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://isc.sans.edu/diary/rss/33602",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-009",
+      "ngonNgu": "en",
+      "maThuDoan": "crypto_investment",
+      "coQuanNguon": "GOV.UK Fraud Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-01",
+      "tieuDe": "Tech companies urged to step up action to protect Brits from online scams",
+      "tomTatThuDoan": "Follows £250 million government investment to tackle fraud and powers in the Online Safety Act to fine companies that fail to comply with their obligations.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://www.gov.uk/government/news/tech-companies-urged-to-step-up-action-to-protect-brits-from-online-scams",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-010",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FBI IC3",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-16",
+      "tieuDe": "Gootloader Malware Using SEO Poisoning and Compromised Websites to Gain Initial Access",
+      "tomTatThuDoan": "Gootloader Malware Using SEO Poisoning and Compromised Websites to Gain Initial Access",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://www.ic3.gov/CSA/2026/261116.pdf",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-011",
+      "ngonNgu": "en",
+      "maThuDoan": "crypto_investment",
+      "coQuanNguon": "FBI IC3 Public Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-12-01",
+      "tieuDe": "Investment Fraud Scheme Involving Cryptocurrency and Travel to Europe",
+      "tomTatThuDoan": "The FBI is warning the public about an emerging investment fraud scheme by criminal actors posing as venture capitalists looking to target technology startup businesses across the United States.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261201",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-012",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "Dark Reading",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-11-30",
+      "tieuDe": "Android Fraud Toolkit Puts 182 Banks in Crosshairs",
+      "tomTatThuDoan": "Godfather Tech's Android malware joins a growing number of mobile crimeware tools using AI to assess a victim's financial standing.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://www.darkreading.com/mobile-security/android-fraud-toolkit-182-banks-crosshairs",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-013",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "ACSC Australia",
+      "loaiNguon": "ncsc_cert",
+      "ngayCongBo": "2026-09-08",
+      "tieuDe": "Digital camouflage: crypters make malware undetectable",
+      "tomTatThuDoan": "This advisory explains how crypter services help cybercriminals make malware harder to detect, increasing the chances that malicious software can bypass security tools.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://www.cyber.gov.au/advisory/digital-camouflage-crypters-make-malware-undetectable",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-014",
+      "ngonNgu": "en",
+      "maThuDoan": "bank_impersonation",
+      "coQuanNguon": "The Hacker News",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-11",
+      "tieuDe": "Hackers Use Malicious Chrome Extension to Hijack Bank Transfers and Hide Payment Fraud",
+      "tomTatThuDoan": "Attackers are using a malicious Chrome extension to take over online banking sessions and quietly reroute victims' money, the Milan-based fraud-prevention company Cleafy said this week.",
+      "tinHieuLienQuan": [
+        "ID_BANK_IMPERSONATION",
+        "CRED_BANK_LOGIN"
+      ],
+      "sourceUrl": "https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-015",
+      "ngonNgu": "en",
+      "maThuDoan": "charity_scam",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-30",
+      "tieuDe": "How to avoid charity scams when donating this Giving Tuesday",
+      "tomTatThuDoan": "Tomorrow is Giving Tuesday, a great opportunity to donate money to causes you care about. While plenty of legitimate charities are counting on your support, scammers are also looking to steal from generous donors.",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/11/how-avoid-charity-scams-when-donating-giving-tuesday",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-016",
+      "ngonNgu": "en",
+      "maThuDoan": "crypto_investment",
+      "coQuanNguon": "US SEC Press Releases",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-20",
+      "tieuDe": "SEC Charges Indianapolis-Based Backward Hat Capital and Its Co-Founders With $560 Million Dollar Offering Fraud and Obtains Emergency Relief",
+      "tomTatThuDoan": "The promise of a low-risk, high rate of return on a purportedly complex investment should make all potential investors stop and think before investing their...",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-116-sec-charges-indianapolis-based-backward-hat-capital-its-co-founders-560-million-dollar-offering",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-017",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "KnowBe4 Blog",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-10",
+      "tieuDe": "New Extortion Group Launches SSO Vishing Attacks",
+      "tomTatThuDoan": "Researchers at ReversingLabs are tracking a new extortion group called “Inception” that’s using voice phishing (vishing) attacks to trick users into handing over single sign-on (SSO) credentials.",
+      "tinHieuLienQuan": [
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://blog.knowbe4.com/new-extortion-group-launches-sso-vishing-attacks",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-018",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Protection",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-10-22",
+      "tieuDe": "FTC Sues Perpetrators of Government Impersonation Scheme Over Deceptive Ads, Misleading Promises and Fake Reviews",
+      "tomTatThuDoan": "The Federal Trade Commission is taking action against GovAssist LLC, Entry LLC and Scott Zuckerman , for their alleged involvement in a government impersonation scheme that deceived consumers seeking passport services by purporting to be the federal government or affiliated with the federal government.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-sues-perpetrators-government-impersonation-scheme-over-deceptive-ads-misleading-promises-fake",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-019",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "GOV.UK Fraud Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-25",
+      "tieuDe": "Home Office and mobile networks dial up the fight against fraud",
+      "tomTatThuDoan": "Billions of scam calls and messages have been blocked as the government and Britain's biggest mobile networks team up to crack down on criminals.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://www.gov.uk/government/news/home-office-and-mobile-networks-dial-up-the-fight-against-fraud",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-020",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "Dark Reading",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-11-30",
+      "tieuDe": "'TrojanPony' Targets AI Coding Tools, Sends Malware Galloping Across 400+ Repos",
+      "tomTatThuDoan": "Attackers are threatening the software supply chain via poisoned coding-agent skills and plug-ins, and MopsStealer infections are still spreading.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://www.darkreading.com/application-security/trojanpony-ai-coding-tools-malware-400-repos",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-021",
+      "ngonNgu": "en",
+      "maThuDoan": "romance_scam",
+      "coQuanNguon": "The Hacker News",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-08",
+      "tieuDe": "WhatsApp Rolls Out On-Device Scam Detection With End-to-End Encryption Preserved",
+      "tomTatThuDoan": "Meta-owned WhatsApp has begun to roll out Scam Alert, an optional feature that warns users when they receive a message from someone that's likely a scam.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER",
+        "MAN_COVER_STORY"
+      ],
+      "sourceUrl": "https://thehackernews.com/2026/12/whatsapp-rolls-out-on-device-scam.html",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-022",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-24",
+      "tieuDe": "Buy from small businesses — not scammers — this Saturday",
+      "tomTatThuDoan": "Scammers target all kinds of small businesses to impersonate. The FTC has heard, for example, about websites impersonating the sites of local car dealerships , or scammers pretending to be farm equipment businesses to steal money from farmers.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/11/buy-small-businesses-not-scammers-saturday",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-023",
+      "ngonNgu": "en",
+      "maThuDoan": "crypto_investment",
+      "coQuanNguon": "US SEC Press Releases",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-10-29",
+      "tieuDe": "Two Entities Charged in $130 Million Fraud Scheme That Used False SEC Filings to Boost Investor Confidence",
+      "tomTatThuDoan": "The Securities and Exchange Commission today charged two foreign-operated, Colorado-incorporated entities, BG Wealth Sharing Ltd and DSJ Exchange Pty Ltd, for orchestrating a fraud scheme that used false SEC filings to boost confidence in their investment program and helped them raise more than $130 million from tens...",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://www.sec.gov/newsroom/press-releases/2026-110-two-entities-charged-130-million-fraud-scheme-used-false-sec-filings-boost-investor-confidence",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-024",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "KnowBe4 Blog",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-08",
+      "tieuDe": "Cybercriminals Weaponize NVIDIA Headlines for Phishing Campaign",
+      "tomTatThuDoan": "Over the past week, KnowBe4 Threat Labs has tracked a targeted phishing campaign exploiting the news around Nvidia’s unexpected leadership changes. Threat actors impersonated Nvidia’s Investor and Partnership team, sending fake meeting invitations to hook high-level targets and trigger automatic malware downloads.",
+      "tinHieuLienQuan": [
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://blog.knowbe4.com/weaponize-nvidia-headlines-phishing-campaign",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-025",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Protection",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-10-15",
+      "tieuDe": "FTC Sends More than $9.8 Million to Consumers Harmed by Walmart’s Failure to Stop Scammers that Used its Wire Transfer Services to Take Millions from Customers",
+      "tomTatThuDoan": "In June 2025, Walmart settled FTC charges that the company failed to implement effective anti-fraud policies and procedures, did not properly train its employees and failed to warn customers about potential fraud related to money transfers, according to the complaint.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-sends-more-98-million-consumers-harmed-walmarts-failure-stop-scammers-used-its-wire-transfer",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-026",
+      "ngonNgu": "en",
+      "maThuDoan": "crypto_investment",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-18",
+      "tieuDe": "Share your scam story: Global fraud networks and you",
+      "tomTatThuDoan": "That call about missing jury duty, a sweepstakes you won, an inheritance you’d have to pay to get, or a crypto investment “opportunity” might be more than a local scammer on the line. Because, first, these are all scams.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/11/share-your-scam-story-global-fraud-networks-and-you",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-027",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "KnowBe4 Blog",
+      "loaiNguon": "bao_chi",
+      "ngayCongBo": "2026-12-04",
+      "tieuDe": "Targeted by Design: 1Password Users Hit by Impersonation Phishing Right Before the Breach Went Public",
+      "tomTatThuDoan": "For a password manager user, that is an alarming message: someone appears to have added a new way into the vault holding all their credentials.",
+      "tinHieuLienQuan": [
+        "CRED_OTP_SHARE",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://blog.knowbe4.com/1password-impersonation-phishing-breach-disclosure",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-028",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Protection",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-10-12",
+      "tieuDe": "FTC Sues Operator of Sextortion Relief Scheme for Misleading Consumers into Believing it Would Identify Criminals and End Sextortion Attacks",
+      "tomTatThuDoan": "Sextortion is a rapidly growing threat to Americans, routinely carried out by foreign scammers who threaten to publish a nude or sexual image of the victim unless the victim pays the criminal.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-sues-operator-sextortion-relief-scheme-misleading-consumers-believing-it-would-identify",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-029",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-19",
+      "tieuDe": "How to avoid holiday shopping scams in your search results",
+      "tomTatThuDoan": "Slow down before you click the top search result. Scammers often use paid search ads, too, and their ads can appear right next to those from legit companies. Sometimes their ads appear right at the top of your search.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/11/how-avoid-holiday-shopping-scams-your-search-results",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-030",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Protection",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-10-06",
+      "tieuDe": "FTC Issues Redress Payments to Consumers Impacted by GOAT’s Deceptive Shipping, Refund Policies",
+      "tomTatThuDoan": "The Federal Trade Commission announced it is sending more than $100,000 in redress payments to consumers deceived by online marketplace GOAT.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-issues-redress-payments-consumers-impacted-goats-deceptive-shipping-refund-policies",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-031",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-18",
+      "tieuDe": "“Grandpa, I need your help!” How to spot and avoid grandkid scams",
+      "tomTatThuDoan": "Grandpa, I’m in trouble. I need money now — but don’t tell anyone.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/11/grandpa-i-need-your-help-how-spot-and-avoid-grandkid-scams",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-032",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Protection",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-10-05",
+      "tieuDe": "Premier Martial Arts Franchisor and its Former Franchise Sales Organization Settle FTC Charges that the Companies Made Deceptive Claims and Violated the Franchise Rule",
+      "tomTatThuDoan": "Franchisors are legally required to be upfront and honest about earnings potential and the associated risks before franchisees pour their hard-earned money into a franchise...",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://www.ftc.gov/news-events/news/press-releases/2026/10/premier-martial-arts-franchisor-its-former-franchise-sales-organization-settle-ftc-charges-companies",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-033",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-16",
+      "tieuDe": "Three new tactics scammers use to go after VA benefits",
+      "tomTatThuDoan": "If you spot a scam related to your VA benefits, report it to the VA by calling the VSAFE Fraud Hotline at 833-38V-SAFE (8-7233).",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/11/three-new-tactics-scammers-use-go-after-va-benefits",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-034",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-10",
+      "tieuDe": "How to spot fake FTC websites and FTC impersonators",
+      "tomTatThuDoan": "Last year, the Federal Trade Commission got more than 1 million reports about imposter scams, with reported losses of $3.5 billion. Many people report scammers pretending to be the FTC, including fake FTC websites. Learn more about how to spot an FTC imposter website and what the FTC is doing to take them down.",
+      "tinHieuLienQuan": [
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/11/how-spot-fake-ftc-websites-and-ftc-impersonators",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-035",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-10",
+      "tieuDe": "A Veterans Day reminder on how to spot scams on social media",
+      "tomTatThuDoan": "Some scammers use what they can see in your profile — like your military history, promotion photos, and tagged locations — to message you about real-sounding (but fake) veteran grant programs . They might say they work for the U.S.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/11/veterans-day-reminder-how-spot-scams-social-media",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-036",
+      "ngonNgu": "en",
+      "maThuDoan": "bec_invoice_scam",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-05",
+      "tieuDe": "Help veteran-owned small businesses avoid scams during National Veterans Small Business Week",
+      "tomTatThuDoan": "National Veterans Small Business Week (NVSBW) starts in just a few days. A great way to honor veteran small business owners is to help them spot and avoid scams. And if you’re a business owner (veteran or not), your best defense against scammers is an informed workforce.",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/11/help-veteran-owned-small-businesses-avoid-scams-during-national-veterans-small-business-week",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-037",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-11-02",
+      "tieuDe": "Tell the FTC about imposter ads online",
+      "tomTatThuDoan": "Scammers impersonate well-known businesses or government agencies in ads in your social media feed, your search results, and on your favorite shopping platforms. They hope you’ll think they’re the real thing and click on their imposter ad.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/11/tell-ftc-about-imposter-ads-online",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-038",
+      "ngonNgu": "en",
+      "maThuDoan": "charity_scam",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-10-26",
+      "tieuDe": "Spot scammers impersonating well-known charities and sweepstakes",
+      "tomTatThuDoan": "Scammers impersonate all kinds of organizations, including reputable charities. And these impersonators sometimes make you believe that you won a charity-sponsored sweepstakes because you’ve donated to that charity.",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST",
+        "MAN_URGENCY"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/10/spot-scammers-impersonating-well-known-charities-and-sweepstakes",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-039",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-10-22",
+      "tieuDe": "The FTC is not calling to deactivate your phone number",
+      "tomTatThuDoan": "Here’s the latest twist on FTC impersonators: someone claiming to be an FTC official (who’s really a scammer) calls to say a phone was registered under your name and number and is being used to commit scams in another country. The “FTC official” even reads off their badge ID (it’s a fake badge).",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/10/ftc-not-calling-deactivate-your-phone-number",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-040",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-10-13",
+      "tieuDe": "How to avoid deceptive sextortion assistance services and find real help",
+      "tomTatThuDoan": "Sextortion — when someone threatens to share your intimate images unless you pay — can be stressful and upsetting. And figuring out what to do can be overwhelming. While searching for help, you might find companies that offer quick fixes (for a price) but don’t deliver on their promises.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/10/how-avoid-deceptive-sextortion-assistance-services-and-find-real-help",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-041",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-10-06",
+      "tieuDe": "Did someone share an explicit image of your child online? Take these steps",
+      "tomTatThuDoan": "Did someone share an explicit image of your child online? Possessing or sharing explicit images of children can be a serious crime — and that includes AI-generated deepfakes.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/10/did-someone-share-explicit-image-your-child-online-take-these-steps",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-042",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-09-14",
+      "tieuDe": "Talking with parents and kids about deepfakes, online safety, and the Take It Down Act",
+      "tomTatThuDoan": "Kids face a lot of challenges online: from cyberbullying and scams to digitally altered deepfakes, like nudify apps that create fake nude photos and videos of real people.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/09/talking-parents-and-kids-about-deepfakes-online-safety-and-take-it-down-act",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-043",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-09-28",
+      "tieuDe": "What to know ahead of Open Enrollment to avoid health insurance scams",
+      "tomTatThuDoan": "Suspect a health insurance scam? Tell the FTC at [LINK] and your state attorney general . If the scam involves Medicare, report it at [LINK] or [STK].",
+      "tinHieuLienQuan": [
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/09/what-know-ahead-open-enrollment-avoid-health-insurance-scams",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-044",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-09-15",
+      "tieuDe": "Scammers are impersonating farm equipment businesses",
+      "tomTatThuDoan": "The FTC is hearing about a scam targeting some of the hardest working people out there: farmers. Scammers posing as farm equipment businesses are selling (fake) equipment to farmers, who end up empty-handed. Here’s how the scam works and how to avoid it.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/09/scammers-are-impersonating-farm-equipment-businesses",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-045",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-09-03",
+      "tieuDe": "This National Preparedness Month, plan ahead to avoid scams",
+      "tomTatThuDoan": "Scammers are always looking for ways to steal people’s money and personal information. After emergencies, they often pose as government officials, charities, or contractors. Use the FTC’s site, Dealing with Weather Emergencies , to help prepare for a weather emergency — while avoiding the scams that often follow.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/09/national-preparedness-month-plan-ahead-avoid-scams",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-046",
+      "ngonNgu": "en",
+      "maThuDoan": "qr_app_doc_chia_se_man_hinh",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-09-03",
+      "tieuDe": "See a QR code parked somewhere? Don’t scan it…yet!",
+      "tomTatThuDoan": "Ever tried to pay for parking and discovered you need to scan a QR code to pay? It seems like a convenient way to pay, but it turns out scammers like using QR codes, too. People have reported scammers covering up legit QR codes on parking meters with a QR code of their own.",
+      "tinHieuLienQuan": [
+        "CRED_BANK_LOGIN",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/09/see-qr-code-parked-somewhere-dont-scan-ityet",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-047",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-09-01",
+      "tieuDe": "Scammers are spoofing car dealership websites: What you need to know",
+      "tomTatThuDoan": "While the car-buying process can be stressful, whether you’re shopping online or in person, the thought of driving off the dealer’s lot with that sweet ride you’ve had your eyes on can be exhilarating. But imagine showing up at the dealership and finding out the dealer has no record of your order or your payment.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/09/scammers-are-spoofing-car-dealership-websites-what-you-need-know",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-048",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-08-26",
+      "tieuDe": "Did you spot a scam? Here’s what to do next",
+      "tomTatThuDoan": "Many people experience fraud but never report it, and scammers count on you staying silent. Your story — especially when you share it with friends, family, and the FTC — is a powerful tool in the fight against fraud. Here’s why your report matters.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/08/did-you-spot-scam-heres-what-do-next",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-049",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-08-27",
+      "tieuDe": "When donating, support those in need, not a scammer",
+      "tomTatThuDoan": "It seems like every day, a major weather emergency or natural disaster happens somewhere in the world. To help people affected by disasters like hurricanes , recent flooding in Nepal and Tibet, or recent earthquakes in Venezuela, Japan, and Colombia, you might want to donate money to help.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/08/when-donating-support-those-need-not-scammer",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-050",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-08-24",
+      "tieuDe": "How to spot a postcard scam targeting veterans",
+      "tomTatThuDoan": "Veterans across the country have reported getting postcards in the mail saying they (or their spouse) might qualify for extra monthly veterans benefits. But the “Veterans Savings Program” mentioned in the mailer doesn’t actually exist. It’s just a scammer phishing for personal or financial information.",
+      "tinHieuLienQuan": [
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/08/how-spot-postcard-scam-targeting-veterans",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-051",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-08-20",
+      "tieuDe": "That unexpected package you got could be a brushing scam",
+      "tomTatThuDoan": "Did you get a package you didn’t order? It could be a brushing scam where a scammer uses your name to leave a fake review for that package you didn’t order. It could also be a sign that someone has (or is looking to steal) your personal information.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/08/unexpected-package-you-got-could-be-brushing-scam",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-052",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-08-07",
+      "tieuDe": "Searching online: bill pay impersonators",
+      "tomTatThuDoan": "Planning to pay a bill online? Before you start searching for a company’s payment site, know that dishonest companies sometimes use paid search ads to trick you into paying them instead of the company or agency you’re looking for. Here’s how it happens.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/08/searching-online-bill-pay-impersonators",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-053",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-08-04",
+      "tieuDe": "Are ads on social media vetted or checked for scams? Here’s what to know",
+      "tomTatThuDoan": "Because ads on social media aren’t always thoroughly vetted by platforms, it’s a good idea to check out the company before you buy based on an ad or post. Look online for its name plus “scam” or “complaint.”",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/08/are-ads-social-media-vetted-or-checked-scams-heres-what-know",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-054",
+      "ngonNgu": "en",
+      "maThuDoan": "crypto_investment",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-08-04",
+      "tieuDe": "How to spot investment training scams on social media",
+      "tomTatThuDoan": "Spotted a scam? Report it at [LINK] .",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/08/how-spot-investment-training-scams-social-media",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-055",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-08-05",
+      "tieuDe": "How to talk to your teens about credit and identity theft",
+      "tomTatThuDoan": "Getting ready for college or back-to-school is a good time to talk with your teens about financial wellness. To help guide the conversation, the FTC has free tools on managing money, building credit, and protecting against identity theft. Creating good habits takes time, but here are some ideas to get you started.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/08/how-talk-your-teens-about-credit-and-identity-theft",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-056",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-08-03",
+      "tieuDe": "Have you lost money to a scam? Watch for scammers who say they can help",
+      "tomTatThuDoan": "They’re the worst of the absolute worst: scams that target people who have already lost money to a scam. If you or someone you know paid a scammer , here’s what to know to avoid scammers who pretend to be helpers.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/08/have-you-lost-money-scam-watch-scammers-who-say-they-can-help",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-057",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-07-30",
+      "tieuDe": "Talk to your friends and family to fight fraud",
+      "tomTatThuDoan": "One of the best ways to fight fraud is to talk about it. When you know scammers’ tactics, they’re easier to spot and avoid. The FTC has some facts about fraud to help you start the conversation.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/07/talk-your-friends-and-family-fight-fraud",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-058",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-07-27",
+      "tieuDe": "Veterans: Don’t pay to apply for VA benefits",
+      "tomTatThuDoan": "First, know how the scam works: You get an unexpected call, text, email, or message on social media from someone who says they’re reaching out about your veterans benefits. They might claim to work for the VA or say they’re “approved” by the VA.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/07/veterans-dont-pay-apply-va-benefits",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-059",
+      "ngonNgu": "en",
+      "maThuDoan": "crypto_investment",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-07-22",
+      "tieuDe": "A way to spot scams: how someone asks you to pay",
+      "tomTatThuDoan": "Let’s say someone contacts you unexpectedly and says you have to pay to fix a problem, get a prize, or something else. But then they say the only way to pay is by bank transfer , wire transfer , cryptocurrency , payment app , or gift card . Well, reports to the FTC show that’s a scam.",
+      "tinHieuLienQuan": [
+        "FIN_CRYPTO_TRANSFER"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/07/way-spot-scams-how-someone-asks-you-pay",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-060",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-07-20",
+      "tieuDe": "Looking for a substance use disorder clinic? Scroll past paid ads",
+      "tomTatThuDoan": "If you’re searching online for a substance use disorder clinic, the last thing you need is a scam. Unfortunately, some dishonest businesses have used paid search results to trick people into contacting their clinics instead of the ones people were searching for. Here’s how it happened in a recent FTC case:",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/07/looking-substance-use-disorder-clinic-scroll-past-paid-ads",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-061",
+      "ngonNgu": "en",
+      "maThuDoan": "bec_invoice_scam",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-07-20",
+      "tieuDe": "Veterans: Here’s help to protect your small business",
+      "tomTatThuDoan": "At [LINK] , you’ll find the FTC’s Scams and Your Small Business article, which explains the signs of scams that often target small businesses. Share this article to help your team spot scams related to fake invoices, tech support, and business and government impersonators.",
+      "tinHieuLienQuan": [
+        "FIN_TRANSFER_REQUEST",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/07/veterans-heres-help-protect-your-small-business",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-062",
+      "ngonNgu": "en",
+      "maThuDoan": "lua_coc_dat_cho",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-07-13",
+      "tieuDe": "How to spot fake rental listings during a military move",
+      "tomTatThuDoan": "Whether you’ve been planning a move for months or you’re dealing with last-minute orders, military moves can be both exciting and stressful. The last thing you need is a rental scam to raise that stress level, so here’s how to spot them.",
+      "tinHieuLienQuan": [
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/07/how-spot-fake-rental-listings-during-military-move",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-063",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-07-01",
+      "tieuDe": "Unclaimed life insurance money? It’s a scam",
+      "tomTatThuDoan": "We’ve written about this scam before, but like a bad sequel, it’s back. People are telling the FTC they’ve gotten letters in the mail from law firms about unclaimed life insurance money. Have you gotten one of these?",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/07/unclaimed-life-insurance-money-its-scam",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-064",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-07-02",
+      "tieuDe": "Can you spot debt relief scams that target the military?",
+      "tomTatThuDoan": "Scammers promise to solve your debt problems to trick you into paying them instead of your actual lender. If a caller offers to help you enroll in a special “military debt forgiveness” program, pause. That’s probably a scam. Learn how debt relief scammers might target the military and how to avoid the scam.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/07/can-you-spot-debt-relief-scams-target-military",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-065",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-07-01",
+      "tieuDe": "Talk about scams during Military Consumer Month 2026",
+      "tomTatThuDoan": "At the FTC, we know talking about scams helps people avoid them. Military Consumer Month is a great time to talk about ways scammers target the military community to steal their money, benefits, and personal information.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/07/talk-about-scams-during-military-consumer-month-2026",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-066",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-06-23",
+      "tieuDe": "Animal lovers: learn to spot and avoid this breed of pet scams",
+      "tomTatThuDoan": "Scammers have been taking advantage of how much people love animals. They’ll steal and manipulate pet images, videos, and even use AI-generated deepfakes to help them trick you into giving them your money or personal information. Fortunately, there are ways to help you detect and avoid these kinds of scams:",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/06/animal-lovers-learn-spot-and-avoid-breed-pet-scams",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-067",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-06-17",
+      "tieuDe": "How to avoid a travel scam this summer",
+      "tomTatThuDoan": "Scammers have driving vacations covered, too, sending texts about fake “ unpaid tolls ” and demanding immediate payment. If you’re not sure that text is real, reach out to the state’s toll agency using a phone number or website you know is right — not the info from the text.",
+      "tinHieuLienQuan": [
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/06/how-avoid-travel-scam-summer",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-068",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-06-15",
+      "tieuDe": "Help fight imposter scams this World Elder Abuse Awareness Day",
+      "tomTatThuDoan": "An issue that continues to impact the wellbeing of people of all ages — including older adults — is scams. In 2025, people reported losing about $16 billion to scams, compared to $12.8 billion the previous year.",
+      "tinHieuLienQuan": [],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/06/help-fight-imposter-scams-world-elder-abuse-awareness-day",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    },
+    {
+      "id": "crawl-en-069",
+      "ngonNgu": "en",
+      "maThuDoan": "scam_advisory",
+      "coQuanNguon": "FTC Consumer Alerts",
+      "loaiNguon": "co_quan_nha_nuoc",
+      "ngayCongBo": "2026-06-09",
+      "tieuDe": "Searching for health insurance? Keep scrolling to avoid government impersonators",
+      "tomTatThuDoan": "And if you see a search scam? Tell the FTC at [LINK] .",
+      "tinHieuLienQuan": [
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/06/searching-health-insurance-keep-scrolling-avoid-government-impersonators",
+      "crawledAt": "2026-12-12T14:42:17.225Z"
+    }
+  ]
+}

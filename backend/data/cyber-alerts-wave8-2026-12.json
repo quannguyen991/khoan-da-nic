@@ -1,0 +1,405 @@
+{
+  "version": "2026.12.19+8",
+  "crawledAt": "2026-12-19T15:11:04.645Z",
+  "sourceName": "Wave 8 Global Agency & VN Financial Scam Alerts (SEC, IC3, CCCS, Kaspersky, VN Press)",
+  "counts": {
+    "total": 36,
+    "vi": 23,
+    "en": 13,
+    "okFeeds": 10,
+    "totalFeeds": 11
+  },
+  "feedStats": [
+    {
+      "name": "US SEC Press Releases",
+      "status": 200,
+      "items": 25,
+      "added": 10
+    },
+    {
+      "name": "FBI IC3 CSA",
+      "status": 200,
+      "items": 5,
+      "added": 2
+    },
+    {
+      "name": "Canadian Centre for Cyber Security",
+      "status": 200,
+      "items": 50,
+      "added": 0
+    },
+    {
+      "name": "Kaspersky Daily Blog",
+      "status": 200,
+      "items": 10,
+      "added": 1
+    },
+    {
+      "name": "VnExpress Kinh doanh",
+      "status": 200,
+      "items": 60,
+      "added": 0
+    },
+    {
+      "name": "Tuổi Trẻ Kinh doanh",
+      "status": 200,
+      "items": 50,
+      "added": 0
+    },
+    {
+      "name": "Dân Trí Công nghệ",
+      "status": 200,
+      "items": 100,
+      "added": 5
+    },
+    {
+      "name": "VietnamNet Kinh doanh",
+      "status": 200,
+      "items": 908,
+      "added": 18
+    },
+    {
+      "name": "Thanh Niên Kinh tế",
+      "status": "error",
+      "error": "aborted"
+    },
+    {
+      "name": "Báo Tin tức Kinh tế",
+      "status": 200,
+      "items": 0,
+      "added": 0
+    },
+    {
+      "name": "Báo Chính phủ Kinh tế",
+      "status": 200,
+      "items": 50,
+      "added": 0
+    }
+  ],
+  "records": [
+    {
+      "id": "cw8-001",
+      "source": "US SEC Press Releases",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-134-sec-charges-investment-adviser-rtw-repeat-beneficial-ownership-reporting-violations-during-contested",
+      "ngayDang": "2026-12-16",
+      "lang": "en",
+      "title": "SEC Charges Investment Adviser RTW with Repeat Beneficial Ownership Reporting Violations During Contested Director Election",
+      "text": "The Securities and Exchange Commission today announced settled charges against RTW Investments LP, a registered investment adviser, for failing to disclose significant beneficial ownership positions in Masimo Corporation that it acquired for the purpose…"
+    },
+    {
+      "id": "cw8-002",
+      "source": "US SEC Press Releases",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
+      "ngayDang": "2026-12-08",
+      "lang": "en",
+      "title": "SEC Proposes Amendments to Broker-Dealer Financial Responsibility Requirements for Crypto Assets",
+      "text": "The Securities and Exchange Commission today proposed amendments to existing rules, as well as a new rule, to provide a comprehensive framework for the application of the broker-dealer financial responsibility requirements to tokenized securities and non…"
+    },
+    {
+      "id": "cw8-003",
+      "source": "US SEC Press Releases",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-125-sec-charges-26-individuals-8-foreign-us-based-entities-ongoing-cross-border-effort-protect-american",
+      "ngayDang": "2026-12-08",
+      "lang": "en",
+      "title": "SEC Charges 26 Individuals and 8 Foreign and U.S.-based Entities in Ongoing Cross-Border Effort to Protect American Investors and Markets",
+      "text": "The Securities and Exchange Commission today announced charges against 26 individuals and 8 entities as part of a series of enforcement actions combatting cross-border fraud and other misconduct affecting U.S. investors and markets and leading to…"
+    },
+    {
+      "id": "cw8-004",
+      "source": "US SEC Press Releases",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-124-sec-charges-recently-extradited-russian-national-40-million-fake-cd-investment-scheme",
+      "ngayDang": "2026-12-07",
+      "lang": "en",
+      "title": "SEC Charges Recently Extradited Russian National in $40 Million Fake CD Investment Scheme",
+      "text": "The Securities and Exchange Commission today charged Viacheslav Slabenko, a Russian national who was recently extradited to the United States, for his alleged role in a long-running fraudulent scheme that used websites offering fake certificates of…"
+    },
+    {
+      "id": "cw8-005",
+      "source": "US SEC Press Releases",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-123-sec-charges-co-founders-former-cfo-tennessee-based-whiskey-company-uncle-nearest-fraudulently",
+      "ngayDang": "2026-12-07",
+      "lang": "en",
+      "title": "SEC Charges Co-Founders, Former CFO, and Tennessee-Based Whiskey Company Uncle Nearest for Fraudulently Inflating Millions of Dollars of Revenue to Attract Private Investors",
+      "text": "The Securities and Exchange Commission today charged co-founders Fawn and Keith Weaver, former CFO Michael Senzaki, and Shelbyville, Tennessee-based whiskey company Uncle Nearest for fraudulently raising more than $136 million from investors, many of…"
+    },
+    {
+      "id": "cw8-006",
+      "source": "US SEC Press Releases",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-122-sec-charges-nasdaq-failure-comply-listing-rule-its-review-microcap-ipo-applications",
+      "ngayDang": "2026-12-04",
+      "lang": "en",
+      "title": "SEC Charges Nasdaq for Failure to Comply With Listing Rule in Its Review of Microcap IPO Applications",
+      "text": "The Securities and Exchange Commission today announced that The Nasdaq Stock Market LLC, a national securities exchange, will pay an $8 million civil penalty to settle the SEC’s charge that it failed to comply with a Nasdaq listing rule when reviewing…"
+    },
+    {
+      "id": "cw8-007",
+      "source": "US SEC Press Releases",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-121-sec-charges-freedom-holding-corp-ceo-timur-turlov-fraud",
+      "ngayDang": "2026-12-04",
+      "lang": "en",
+      "title": "SEC Charges Freedom Holding Corp. and CEO Timur Turlov with Fraud",
+      "text": "The Securities and Exchange Commission today announced fraud charges against Freedom Holding Corp., a U.S. public company, and its CEO Timur Turlov for misleading investors about the company’s overseas brokerage business and financial condition and the…"
+    },
+    {
+      "id": "cw8-008",
+      "source": "US SEC Press Releases",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations",
+      "ngayDang": "2026-12-01",
+      "lang": "en",
+      "title": "SEC Charges Morgan Stanley Entities with Security-Based Swap Reporting Violations",
+      "text": "The Securities and Exchange Commission today announced settled charges against registered security-based swap (SBS) dealers Morgan Stanley Capital Services LLC, Morgan Stanley & Co. International PLC, and Morgan Stanley Europe SE (collectively,…"
+    },
+    {
+      "id": "cw8-009",
+      "source": "US SEC Press Releases",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-116-sec-charges-indianapolis-based-backward-hat-capital-its-co-founders-560-million-dollar-offering",
+      "ngayDang": "2026-11-20",
+      "lang": "en",
+      "title": "SEC Charges Indianapolis-Based Backward Hat Capital and Its Co-Founders With $560 Million Dollar Offering Fraud and Obtains Emergency Relief",
+      "text": "The Securities and Exchange Commission today announced that it has obtained a temporary restraining order, asset freeze, expedited discovery, and other relief against Indianapolis-based Backward Hat Capital, its co-founders Phillip Williams and Devin…"
+    },
+    {
+      "id": "cw8-010",
+      "source": "US SEC Press Releases",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-115-sec-eight-entities-used-fake-crypto-asset-trading-platforms-steal-more-37-million-us-investors",
+      "ngayDang": "2026-11-19",
+      "lang": "en",
+      "title": "SEC: Eight Entities Used Fake Crypto Asset Trading Platforms to Steal More Than $37 Million From U.S. Investors",
+      "text": "The Securities and Exchange Commission today charged eight Colorado-based entities, likely operated by individuals located overseas, for defrauding U.S. investors out of more than $37 million. The defendants allegedly lured investors to believe they were…"
+    },
+    {
+      "id": "cw8-011",
+      "source": "FBI IC3 CSA",
+      "url": "https://www.ic3.gov/CSA/2026/261116.pdf",
+      "ngayDang": "2026-11-16",
+      "lang": "en",
+      "title": "Gootloader Malware Using SEO Poisoning and Compromised Websites to Gain Initial Access",
+      "text": "Gootloader Malware Using SEO Poisoning and Compromised Websites to Gain Initial Access"
+    },
+    {
+      "id": "cw8-012",
+      "source": "FBI IC3 CSA",
+      "url": "https://www.ic3.gov/CSA/2026/261112.pdf",
+      "ngayDang": "2026-11-12",
+      "lang": "en",
+      "title": "North Korean Hackers Use Secretly Recorded Webcam Library of 900+ Tech Workers in $400M \"FaceStealer\" Crypto Theft Scheme",
+      "text": "North Korean Hackers Use Secretly Recorded Webcam Library of 900+ Tech Workers in $400M \"FaceStealer\" Crypto Theft Scheme"
+    },
+    {
+      "id": "cw8-013",
+      "source": "Kaspersky Daily Blog",
+      "url": "https://www.kaspersky.com/blog/cyberattack-checklist-for-employees/58189/",
+      "ngayDang": "2026-11-27",
+      "lang": "en",
+      "title": "Cyberattack playbook: a checklist for employees | Kaspersky official blog",
+      "text": "What should you do if you click a phishing link or receive a suspicious request? A step-by-step checklist for employees, and a breakdown of real-world attacks."
+    },
+    {
+      "id": "cw8-014",
+      "source": "Dân Trí Công nghệ",
+      "url": "https://dantri.com.vn/cong-nghe/toi-pham-mang-dung-ai-de-cong-nghiep-hoa-hanh-vi-lua-dao-20261216170217124.htm",
+      "ngayDang": "2026-12-18",
+      "lang": "vi",
+      "title": "Tội phạm mạng dùng AI để \"công nghiệp hóa\" hành vi lừa đảo",
+      "text": "(Dân trí) - Không cần kỹ năng lập trình phức tạp, tội phạm mạng giờ đây có thể trả phí thuê bao hàng tháng để các tác nhân AI tự động phân tích email, mạo danh và giăng bẫy nạn nhân trên quy mô toàn cầu."
+    },
+    {
+      "id": "cw8-015",
+      "source": "Dân Trí Công nghệ",
+      "url": "https://dantri.com.vn/cong-nghe/lien-tuc-nhan-cuoc-goi-im-lang-tu-dau-so-024-028-20261216110438343.htm",
+      "ngayDang": "2026-12-16",
+      "lang": "vi",
+      "title": "Liên tục nhận cuộc gọi im lặng từ đầu số 024, 028",
+      "text": "(Dân trí) - Theo cảnh báo từ Cục An ninh mạng, các cuộc gọi im lặng từ những đầu số như 022, 024 hay 059 thực chất là hình thức thăm dò nhằm thu thập dữ liệu, từ đó kẻ gian có thể thực hiện hành vi lừa đảo."
+    },
+    {
+      "id": "cw8-016",
+      "source": "Dân Trí Công nghệ",
+      "url": "https://dantri.com.vn/cong-nghe/cach-nhan-biet-fanpage-gia-mao-de-tranh-mat-tien-khi-dat-phong-truc-tuyen-20261211103631244.htm",
+      "ngayDang": "2026-12-11",
+      "lang": "vi",
+      "title": "Cách nhận biết fanpage giả mạo để tránh mất tiền khi đặt phòng trực tuyến",
+      "text": "(Dân trí) - Nhiều trang fanpage giả mạo trên Facebook dù được gắn tích xanh, nhưng thực chất lại do kẻ xấu lập ra nhằm lừa đảo để chiếm đoạt tài sản."
+    },
+    {
+      "id": "cw8-017",
+      "source": "Dân Trí Công nghệ",
+      "url": "https://dantri.com.vn/cong-nghe/25000-nguoi-viet-se-duoc-tap-huan-ky-nang-chong-lua-dao-truc-tuyen-20261209104440322.htm",
+      "ngayDang": "2026-12-09",
+      "lang": "vi",
+      "title": "25.000 người Việt sẽ được tập huấn kỹ năng chống lừa đảo trực tuyến",
+      "text": "(Dân trí) - Khoảng 900 buổi tập huấn phòng chống lừa đảo trực tuyến dự kiến được triển khai tại Việt Nam, hướng tới 25.000 người dân thuộc nhiều nhóm độ tuổi."
+    },
+    {
+      "id": "cw8-018",
+      "source": "Dân Trí Công nghệ",
+      "url": "https://dantri.com.vn/cong-nghe/ai-tot-dau-ai-xau-tin-tac-tang-toc-doanh-nghiep-phong-thu-ra-sao-20261127144555800.htm",
+      "ngayDang": "2026-12-01",
+      "lang": "vi",
+      "title": "AI tốt đấu AI xấu: Tin tặc tăng tốc, doanh nghiệp phòng thủ ra sao?",
+      "text": "(Dân trí) - AI giúp tin tặc tự tìm lỗ hổng, tăng tốc tấn công và biến đổi mã độc. Chuyên gia Singapore phân tích cuộc đối đầu giữa AI tấn công và phòng thủ, cùng bài học cho doanh nghiệp."
+    },
+    {
+      "id": "cw8-019",
+      "source": "VietnamNet Kinh doanh",
+      "url": "https://vietnamnet.vn/cu-ong-bi-hoan-xuat-canh-khong-phai-vi-no-thue-14-000-dong-2567359.html",
+      "ngayDang": "2026-12-18",
+      "lang": "vi",
+      "title": "Thuế Hà Nội: Cụ ông bị hoãn xuất cảnh không phải vì nợ thuế 14.000 đồng",
+      "text": "Thuế TP Hà Nội khẳng định cụ ông ngoài 80 tuổi bị tạm hoãn xuất cảnh không phải vì khoản nợ thuế 14.000 đồng. Cơ quan thuế đã tạm thời gỡ bỏ biện pháp này sau khi công an tiếp nhận đơn trình báo bị mạo danh của công dân."
+    },
+    {
+      "id": "cw8-020",
+      "source": "VietnamNet Kinh doanh",
+      "url": "https://vietnamnet.vn/bi-mao-danh-dung-ten-doanh-nghiep-nguoi-nop-thue-oan-co-duoc-hoan-tien-2585669.html",
+      "ngayDang": "2026-12-16",
+      "lang": "vi",
+      "title": "Bị mạo danh đứng tên doanh nghiệp, người nộp thuế oan khi nào được hoàn tiền?",
+      "text": "Bị mạo danh đứng tên đại diện pháp luật của một doanh nghiệp nợ thuế, chị Nguyễn Ngọc Thảo Hiền phải nộp 368 triệu đồng để được xuất cảnh. Vấn đề đặt ra là khi cơ quan chức năng xác định có hành vi mạo danh, liệu chị có được hoàn trả khoản tiền này?"
+    },
+    {
+      "id": "cw8-021",
+      "source": "VietnamNet Kinh doanh",
+      "url": "https://vietnamnet.vn/bo-tai-chinh-lenh-go-vuong-tam-hoan-xuat-canh-vi-no-thue-2585505.html",
+      "ngayDang": "2026-12-15",
+      "lang": "vi",
+      "title": "Gỡ vướng tạm hoãn xuất cảnh vì nợ thuế, Bộ yêu cầu ưu tiên người có lịch gấp",
+      "text": "Ưu tiên xử lý hồ sơ của người bị mạo danh thông tin đăng ký kinh doanh, người có lịch xuất cảnh gấp; ngành Thuế sẽ mở rộng kênh cảnh báo, tra cứu nghĩa vụ thuế qua eTax Mobile, SMS và VNeID."
+    },
+    {
+      "id": "cw8-022",
+      "source": "VietnamNet Kinh doanh",
+      "url": "https://vietnamnet.vn/nguoi-chuyen-tien-va-nguoi-nhan-deu-la-nan-nhan-trong-vu-lua-dao-2585054.html",
+      "ngayDang": "2026-12-14",
+      "lang": "vi",
+      "title": "Người chuyển tiền là biên tập viên VTV và người nhận tiền đều là nạn nhân một vụ lừa đảo",
+      "text": "Đúng giọng nói của người thân, đúng tài khoản ngân hàng chính chủ, nữ nhà báo vẫn sập bẫy lừa đảo. Điều đáng nói, người trực tiếp gọi điện vay tiền không phải kẻ gian mà chính là người em gái đang bị các đối tượng thao túng."
+    },
+    {
+      "id": "cw8-023",
+      "source": "VietnamNet Kinh doanh",
+      "url": "https://vietnamnet.vn/chan-canh-bong-dung-no-thue-bang-de-xuat-khoa-danh-tinh-tren-vneid-2584789.html",
+      "ngayDang": "2026-12-13",
+      "lang": "vi",
+      "title": "Chặn cảnh ‘bỗng dưng nợ thuế’ bằng đề xuất khóa danh tính trên VNeID",
+      "text": "Để tránh cảnh người dân gánh nợ thuế oan, luật sư đề xuất cho phép “khóa” danh tính trên VNeID, đồng thời tạm dừng cưỡng chế thuế trong thời gian xác minh dấu hiệu mạo danh."
+    },
+    {
+      "id": "cw8-024",
+      "source": "VietnamNet Kinh doanh",
+      "url": "https://vietnamnet.vn/cubhcm-trien-khai-chuong-trinh-tro-luc-tai-chinh-cuoi-nam-tren-ung-dung-so-2584277.html",
+      "ngayDang": "2026-12-11",
+      "lang": "vi",
+      "title": "CUBHCM triển khai chương trình trợ lực tài chính cuối năm trên ứng dụng số",
+      "text": "Từ 5/12/2026 đến 11/1/2027, Ngân hàng Cathay United Bank - Chi nhánh TP.HCM (CUBHCM) triển khai chương trình “Trợ lực tài chính cuối năm” trên ứng dụng CUB Vietnam, hỗ trợ nhu cầu vốn, mở cơ hội quay số trúng thưởng cho khách hàng đủ điều kiện."
+    },
+    {
+      "id": "cw8-025",
+      "source": "VietnamNet Kinh doanh",
+      "url": "https://vietnamnet.vn/lpbank-trien-khai-giai-phap-tai-chinh-danh-cho-khach-hang-an-sinh-xa-hoi-2584150.html",
+      "ngayDang": "2026-12-11",
+      "lang": "vi",
+      "title": "LPBank triển khai giải pháp tài chính dành cho khách hàng an sinh xã hội",
+      "text": "Xu hướng nhận lương hưu và trợ cấp qua tài khoản ngân hàng ngày càng phổ biến. Nắm bắt nhu cầu đó, LPBank triển khai chương trình “Mở Tài khoản An Khang - Nhận ưu đãi vàng”, mang đến nhiều ưu đãi dành cho khách hàng an sinh xã hội."
+    },
+    {
+      "id": "cw8-026",
+      "source": "VietnamNet Kinh doanh",
+      "url": "https://vietnamnet.vn/nguoi-da-to-cao-bi-mao-danh-lap-doanh-nghiep-thi-chua-nen-tam-hoan-xuat-canh-2583393.html",
+      "ngayDang": "2026-12-09",
+      "lang": "vi",
+      "title": "Người đã tố cáo bị mạo danh lập doanh nghiệp thì chưa nên tạm hoãn xuất cảnh",
+      "text": "Cần cơ chế xác minh nhanh, hỗ trợ từ xa và tạm hoãn áp dụng lệnh cấm xuất cảnh cho người dân bị mạo danh thành lập doanh nghiệp, khiến họ phát sinh nợ thuế ..."
+    },
+    {
+      "id": "cw8-027",
+      "source": "VietnamNet Kinh doanh",
+      "url": "https://vietnamnet.vn/bi-mao-danh-lam-giam-doc-4-nam-chua-duoc-giai-quyet-triet-de-2580992.html",
+      "ngayDang": "2026-12-02",
+      "lang": "vi",
+      "title": "4 năm đi đòi công lý vì bỗng dưng làm giám đốc: Cần một đầu mối tiếp nhận xử lý",
+      "text": "Trong khoảng 8.000 người bị mạo danh thông tin cá nhân để thành lập doanh nghiệp, có trường hợp nhiều lần đến cơ quan thuế, Sở Tài chính, công an để trình báo nhưng sau 4 năm vẫn chưa được giải quyết dứt điểm."
+    },
+    {
+      "id": "cw8-028",
+      "source": "VietnamNet Kinh doanh",
+      "url": "https://vietnamnet.vn/qua-mat-chu-co-so-kinh-doanh-lua-tien-qua-dich-vu-loa-thanh-toan-2581017.html",
+      "ngayDang": "2026-12-02",
+      "lang": "vi",
+      "title": "Qua mặt chủ cơ sở kinh doanh, lừa tiền qua dịch vụ loa thanh toán",
+      "text": "Giả danh nhân viên kỹ thuật, giả tiếng loa thông báo nhận tiền,… là những chiêu thức mới các đối tượng lừa đảo nhắm đến các cơ sở kinh doanh, các tiểu thương."
+    },
+    {
+      "id": "cw8-029",
+      "source": "VietnamNet Kinh doanh",
+      "url": "https://vietnamnet.vn/bi-mao-danh-thong-tin-thanh-lap-dn-ho-kinh-doanh-lien-he-co-quan-nao-2580752.html",
+      "ngayDang": "2026-12-01",
+      "lang": "vi",
+      "title": "Bị mạo danh thông tin thành lập DN, hộ kinh doanh: Liên hệ cơ quan nào?",
+      "text": "Cơ quan thuế hướng dẫn người dân liên hệ cơ quan đăng ký kinh doanh để phản ánh, giải quyết khi bị mạo danh thông tin cá nhân đăng ký thành lập doanh nghiệp, hộ kinh doanh."
+    },
+    {
+      "id": "cw8-030",
+      "source": "VietnamNet Kinh doanh",
+      "url": "https://vietnamnet.vn/voi-mua-ao-99-000-dong-vi-shop-bao-cai-nham-gia-2579538.html",
+      "ngayDang": "2026-11-29",
+      "lang": "vi",
+      "title": "Vội mua áo 99.000 đồng vì shop báo ‘cài nhầm giá’, hôm sau mới biết sự thật",
+      "text": "Nhân viên bị cho là cài nhầm giá, chủ shop tuyên bố chấp nhận bán lỗ, đồng hồ giá vài triệu đồng được rao bán chỉ vài nghìn đồng... những màn giảm giá bất thường trên livestream khiến người tiêu dùng mất cảnh giác, có thể sập bẫy."
+    },
+    {
+      "id": "cw8-031",
+      "source": "VietnamNet Kinh doanh",
+      "url": "https://vietnamnet.vn/gia-giong-nguoi-than-chuyen-gia-bang-ai-lua-nguoi-tieu-dung-2579065.html",
+      "ngayDang": "2026-11-28",
+      "lang": "vi",
+      "title": "Giả giọng người thân, chuyên gia bằng AI: Bẫy ‘niềm tin’ lừa người tiêu dùng",
+      "text": "Từ video người nổi tiếng quảng cáo sản phẩm đến cuộc gọi giả giọng người thân nhờ chuyển tiền, công nghệ AI và deepfake đang bị lợi dụng để tạo ra những màn lừa đảo tinh vi, khiến người tiêu dùng khó phân biệt thật - giả."
+    },
+    {
+      "id": "cw8-032",
+      "source": "VietnamNet Kinh doanh",
+      "url": "https://vietnamnet.vn/bao-ve-thuong-hieu-dac-san-vung-cao-giu-sinh-ke-cho-dong-bao-2578706.html",
+      "ngayDang": "2026-12-01",
+      "lang": "vi",
+      "title": "Bảo vệ thương hiệu đặc sản vùng cao, giữ sinh kế cho đồng bào",
+      "text": "Trước nguy cơ đặc sản vùng cao bị mạo danh, làm giả, làm nhái, việc nâng cao nhận thức pháp luật về sở hữu trí tuệ có ý nghĩa quan trọng trong bảo vệ quyền lợi, nâng cao giá trị sản phẩm thương hiệu và thu nhập cho đồng bào dân tộc thiểu số."
+    },
+    {
+      "id": "cw8-033",
+      "source": "VietnamNet Kinh doanh",
+      "url": "https://vietnamnet.vn/ma-doc-tan-cong-qua-iphone-chu-tai-khoan-ngan-hang-can-lam-gi-2575965.html",
+      "ngayDang": "2026-11-22",
+      "lang": "vi",
+      "title": "Mã độc tấn công qua iPhone/iPad, chủ tài khoản ngân hàng cần làm gì?",
+      "text": "Mã độc Coruna, Darksword đánh cắp dữ liệu iPhone chỉ qua một lần truy cập website, hàng loạt ngân hàng lên tiếng cảnh báo người dùng."
+    },
+    {
+      "id": "cw8-034",
+      "source": "VietnamNet Kinh doanh",
+      "url": "https://vietnamnet.vn/mot-email-gia-mao-co-the-khien-doanh-nghiep-mat-tien-dinh-tre-kinh-doanh-2575954.html",
+      "ngayDang": "2026-11-17",
+      "lang": "vi",
+      "title": "Một email giả mạo có thể khiến doanh nghiệp mất tiền, đình trệ kinh doanh",
+      "text": "Chỉ một email giả mạo đối tác cũng có thể khiến doanh nghiệp chuyển tiền nhầm tài khoản. Sự cố làm gián đoạn hệ thống bán hàng không chỉ khiến đơn hàng đình trệ mà còn ảnh hưởng trực tiếp đến dòng tiền và tiến độ giao hàng."
+    },
+    {
+      "id": "cw8-035",
+      "source": "VietnamNet Kinh doanh",
+      "url": "https://vietnamnet.vn/nu-sinh-cho-thue-8-tai-khoan-dung-ten-giam-doc-2-doanh-nghiep-2574303.html",
+      "ngayDang": "2026-11-15",
+      "lang": "vi",
+      "title": "Nữ sinh mở 8 tài khoản, đứng tên giám đốc 2 công ty phục vụ đường dây đánh bạc",
+      "text": "Một sinh viên năm thứ ba tại Hà Nội đã mở tới 14 tài khoản ngân hàng, trong khi một nữ sinh khác mở 8 tài khoản và đứng tên giám đốc hai công ty được thành lập nhằm phục vụ hoạt động của đường dây đánh bạc trực tuyến."
+    },
+    {
+      "id": "cw8-036",
+      "source": "VietnamNet Kinh doanh",
+      "url": "https://vietnamnet.vn/mua-hang-nghin-quan-ao-gia-gucci-dior-cat-o-ninh-hiep-nguoi-dan-ong-hau-toa-2573510.html",
+      "ngayDang": "2026-11-11",
+      "lang": "vi",
+      "title": "Mua hàng nghìn quần áo giả Gucci, Dior cất ở Ninh Hiệp, người đàn ông hầu toà",
+      "text": "Mua 2.575 sản phẩm quần áo giả mạo các nhãn hiệu D&G, Gucci, Louis Vuitton, Dior, Nike và Adidas để bán kiếm lời, một người đàn ông bị lực lượng chức năng phát hiện, thu giữ toàn bộ hàng hóa và bị phạt 55 triệu đồng."
+    }
+  ]
+}

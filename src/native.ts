@@ -55,6 +55,7 @@ interface CauNoi {
     danhSach: Array<{
       goi: string; tenHienThi: string | null; installer: string | null;
       laCapNhat: boolean; thoiDiem: number;
+      quyenYeuCau?: string[]; docDuocQuyen?: boolean; coQuyenRuiRo?: boolean;
     }>;
   }>;
   trangThaiQuyenPopup(): Promise<{ daBat: boolean }>;
@@ -349,6 +350,9 @@ export interface AppVuaCai {
   installer: string | null;
   laCapNhat: boolean;
   thoiDiem: number;
+  quyenYeuCau?: string[];
+  docDuocQuyen?: boolean;
+  coQuyenRuiRo?: boolean;
 }
 
 /**
@@ -367,7 +371,17 @@ export async function appVuaCai(): Promise<AppVuaCai[] | null> {
   if (!c) return null;
   try {
     const r = await c.layAppMoi();
-    return Array.isArray(r?.danhSach) ? r.danhSach : [];
+    if (!Array.isArray(r?.danhSach)) return [];
+    return r.danhSach.map((m) => ({
+      goi: m.goi,
+      tenHienThi: m.tenHienThi,
+      installer: m.installer,
+      laCapNhat: m.laCapNhat,
+      thoiDiem: m.thoiDiem,
+      ...(Array.isArray(m.quyenYeuCau) ? { quyenYeuCau: m.quyenYeuCau } : {}),
+      ...(typeof m.docDuocQuyen === 'boolean' ? { docDuocQuyen: m.docDuocQuyen } : {}),
+      ...(typeof m.coQuyenRuiRo === 'boolean' ? { coQuyenRuiRo: m.coQuyenRuiRo } : {}),
+    }));
   } catch {
     /*
      * Bản APK cũ chưa có phương thức này ⇒ Capacitor ném "not implemented".
@@ -641,6 +655,8 @@ export interface NoiDungChiaSe {
   anh?: string;
   /** `dang-bi-goi` · `kiem-tin-nhan` · `goi-nguoi-than` */
   loiTat?: string;
+  /** Các mã enum cờ quyền rủi ro từ deep-link thông báo (`?riskFlags=...`), không chứa PII. */
+  riskFlags?: string[];
   /** §4.3 — `ANH_QUA_LON` · `KHONG_DOC_DUOC_ANH` · `KHONG_CHUP_DUOC`. Hỏng thì NÓI, không im. */
   maLoi?: string;
   /**

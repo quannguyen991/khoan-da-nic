@@ -18,6 +18,7 @@ import {
   BookOpen,
   Play,
   PhoneForwarded,
+  Copy,
 } from 'lucide-react';
 import { api } from '../api-goc';
 import { docTo, dungDocTo, laApk, ngheGiongNoi } from '../native';
@@ -211,12 +212,15 @@ export function ThuKyNgheMay({
   onVeTrangChu,
   coThanhDuoi = false,
   lang = 'vi',
+  cheDoMacDinh = 'thu_ky',
 }: {
   onVeTrangChu: () => void;
   coThanhDuoi?: boolean;
   lang?: Lang;
+  cheDoMacDinh?: 'thu_ky' | 'loa_ngoai_tai_cho';
 }) {
   const [tab, setTab] = useState<'thu' | 'quan_ly' | 'bo_luat' | 'cai_dat'>('thu');
+  const [cheDoThu, setCheDoThu] = useState<'thu_ky' | 'loa_ngoai_tai_cho'>(cheDoMacDinh);
   const [cheDoXem, setCheDoXem] = useState<'bac' | 'con'>('bac');
   const [boLocDanhSach, setBoLocDanhSach] = useState<'tat_ca' | 'khan_cap' | 'dang_ngo' | 'chua_xu_ly'>('tat_ca');
   const [phienHienTai, setPhienHienTai] = useState<PhienCuocGoi | null>(null);
@@ -239,7 +243,7 @@ export function ThuKyNgheMay({
   const [boLuat, setBoLuat] = useState<BoLuatInfo | null>(null);
   const [ketQuaDanhGia, setKetQuaDanhGia] = useState<KetQuaDanhGia | null>(null);
 
-  const [soThuNghiem, setSoThuNghiem] = useState('Số lạ (Thử nghiệm)');
+  const [soThuNghiem, setSoThuNghiem] = useState('');
   const [loiNoi, setLoiNoi] = useState('');
   const [dangGui, setDangGui] = useState(false);
   const [dangNgheMic, setDangNgheMic] = useState(false);
@@ -251,6 +255,23 @@ export function ThuKyNgheMay({
   const [tenMoi, setTenMoi] = useState('');
   const [sdtMoi, setSdtMoi] = useState('');
   const [soTinCayMoi, setSoTinCayMoi] = useState('');
+  const [coPilotPhienId, setCoPilotPhienId] = useState<string | null>(null);
+  const [coPilotLoiNoi, setCoPilotLoiNoi] = useState('');
+  const [coPilotKetThuc, setCoPilotKetThuc] = useState(false);
+  const [coPilotData, setCoPilotData] = useState<{
+    mucCanhBao?: 'CAO' | 'NGHI_NGO' | 'CHUA_THAY';
+    nenCupMay?: boolean;
+    goiYNguoiNghe?: string;
+    kichBanCupMayLichSu?: { maKichBan?: string; cauChinh?: string; cacLuaChon?: string[] };
+    buocTiepTheo?: string[];
+    tomTatChoGiaDinh?: {
+      soNguoiGoiDaChe?: string;
+      nhanRuiRo?: string;
+      tomTatNgan?: string;
+      khuyenNghiGiaDinh?: string[];
+    };
+  } | null>(null);
+  const [coPilotDaChep, setCoPilotDaChep] = useState(false);
   const recRef = useRef<any>(null);
 
   const taiDuLieu = async () => {
@@ -279,7 +300,7 @@ export function ThuKyNgheMay({
         setBoLuat(d);
       }
     } catch {
-      setLoi('Không kết nối được tới máy chủ Thư ký nghe máy hộ.');
+      setLoi(tra(THU_KY_UI, 'LOI_KET_NOI_MAY_CHU', lang) ?? '');
     }
   };
 
@@ -295,20 +316,22 @@ export function ThuKyNgheMay({
     };
   }, []);
 
+  const speechLang = lang === 'en' ? 'en-US' : 'vi-VN';
+
   const phatGiong = async (vanBan: string, batBuoc = false) => {
     if ((!tuDongDoc && !batBuoc) || !vanBan) return;
     dungDocTo();
-    const kq = await docTo(vanBan, 'vi-VN');
+    const kq = await docTo(vanBan, speechLang);
     if (!kq.ok) {
       setLoi(
         kq.ma === 'MAY_CHUA_CO_GIONG'
-          ? 'Máy chưa có giọng đọc tiếng Việt. Vui lòng kiểm tra cài đặt giọng nói.'
-          : 'Không phát được giọng đọc trên thiết bị này.'
+          ? (tra(THU_KY_UI, 'LOI_CHUA_CO_GIONG', lang) ?? '')
+          : (tra(THU_KY_UI, 'LOI_PHAT_GIONG', lang) ?? '')
       );
     }
   };
 
-  const batDauThu = async (soNguoiGoi = soThuNghiem || 'Số lạ (Thử nghiệm)') => {
+  const batDauThu = async (soNguoiGoi = soThuNghiem.trim() || (lang === 'en' ? 'Unknown caller (demo)' : 'Số lạ (Thử nghiệm)')) => {
     setLoi(null);
     setDangGui(true);
     try {
@@ -327,7 +350,7 @@ export function ThuKyNgheMay({
       if (chao) phatGiong(chao);
       await taiDuLieu();
     } catch {
-      setLoi('Chưa bắt đầu được cuộc gọi thử nghiệm.');
+      setLoi(tra(THU_KY_UI, 'LOI_BAT_DAU_CUOC_GOI', lang) ?? '');
     } finally {
       setDangGui(false);
     }
@@ -357,7 +380,7 @@ export function ThuKyNgheMay({
       if (data.loiDap) phatGiong(data.loiDap);
       await taiDuLieu();
     } catch {
-      setLoi('Không gửi được lượt hội thoại.');
+      setLoi(tra(THU_KY_UI, 'LOI_GUI_LUOT', lang) ?? '');
     } finally {
       setDangGui(false);
     }
@@ -405,7 +428,7 @@ export function ThuKyNgheMay({
       if (loiDapCuoi) phatGiong(loiDapCuoi);
       await taiDuLieu();
     } catch {
-      setLoi('Không chạy được kịch bản kiểm thử.');
+      setLoi(tra(THU_KY_UI, 'LOI_CHAY_KICH_BAN', lang) ?? '');
     } finally {
       setDangGui(false);
     }
@@ -420,7 +443,101 @@ export function ThuKyNgheMay({
         setKetQuaDanhGia(data);
       }
     } catch {
-      setLoi('Không chạy được đánh giá bộ luật.');
+      setLoi(tra(THU_KY_UI, 'LOI_DANH_GIA_BO_LUAT', lang) ?? '');
+    }
+  };
+
+  const batDauCoPilot = async (
+    soNguoiGoi = soThuNghiem.trim() || (lang === 'en' ? 'Unknown caller' : 'Số lạ'),
+    laGiaLap = false,
+  ) => {
+    setLoi(null);
+    setDangGui(true);
+    setCoPilotDaChep(false);
+    try {
+      const res = await goiThuKy(
+        '/api/shield/co-pilot/bat-dau',
+        {
+          method: 'POST',
+          body: JSON.stringify({ soNguoiGoi, giaLap: laGiaLap, lang }),
+        },
+        true
+      );
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.ma || 'LOI');
+      if (typeof data?.token === 'string' && data.token.startsWith('tk1.')) {
+        phienTokenRam = data.token;
+        try { localStorage.setItem('khoan_da_thu_ky_hmac', data.token); } catch { /* ignore */ }
+      }
+      setCoPilotPhienId(data?.phien?.id || null);
+      setCoPilotData(data?.coPilot || data?.phien?.coPilot || null);
+      setCoPilotKetThuc(false);
+      await taiDuLieu();
+    } catch {
+      setLoi(tra(THU_KY_UI, 'LOI_CO_PILOT_BAT_DAU', lang) ?? '');
+    } finally {
+      setDangGui(false);
+    }
+  };
+
+  const guiLuotCoPilot = async (noiDung: string, khongNgheRo = false) => {
+    if (!coPilotPhienId) return;
+    setLoi(null);
+    setDangGui(true);
+    setCoPilotDaChep(false);
+    try {
+      const res = await goiThuKy(
+        `/api/shield/co-pilot/${coPilotPhienId}/luot`,
+        {
+          method: 'POST',
+          body: JSON.stringify({
+            loiNoi: noiDung,
+            khongNgheRo,
+            lang,
+            tuyChon: { giaLapLoiAi },
+          }),
+        },
+        true
+      );
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.ma || 'LOI');
+      const cp = data?.coPilot || data?.phien?.coPilot || null;
+      if (cp) setCoPilotData(cp);
+      setCoPilotLoiNoi('');
+      if (data?.loiDap) phatGiong(data.loiDap);
+      await taiDuLieu();
+    } catch {
+      setLoi(tra(THU_KY_UI, 'LOI_CO_PILOT_GUI_LUOT', lang) ?? '');
+    } finally {
+      setDangGui(false);
+    }
+  };
+
+  const ketThucCoPilot = async () => {
+    if (!coPilotPhienId) return;
+    setLoi(null);
+    setDangGui(true);
+    try {
+      const res = await goiThuKy(
+        `/api/shield/co-pilot/${coPilotPhienId}/ket-thuc`,
+        {
+          method: 'POST',
+          body: JSON.stringify({ lang }),
+        },
+        true
+      );
+      const data = await res.json();
+      if (!res.ok) throw new Error(data?.ma || 'LOI');
+      setCoPilotKetThuc(true);
+      setCoPilotData((prev) => ({
+        ...(prev || {}),
+        tomTatChoGiaDinh: data?.tomTatChoGiaDinh || prev?.tomTatChoGiaDinh,
+      }));
+      await taiDuLieu();
+    } catch {
+      setLoi(tra(THU_KY_UI, 'LOI_CO_PILOT_KET_THUC', lang) ?? '');
+    } finally {
+      setDangGui(false);
     }
   };
 
@@ -429,16 +546,19 @@ export function ThuKyNgheMay({
     if (await laApk()) {
       setDangNgheMic(true);
       try {
-        const kq = await ngheGiongNoi('vi-VN');
+        const kq = await ngheGiongNoi(speechLang);
         const text = !kq.ghiAmFailed ? (kq.vanBan || '').trim() : '';
         if (text) {
-          if (phienHienTai && phienHienTai.trangThaiPhien === 'dang_hoat_dong') {
+          if (cheDoThu === 'loa_ngoai_tai_cho') {
+            if (coPilotPhienId && !coPilotKetThuc) void guiLuotCoPilot(text, false);
+            else setCoPilotLoiNoi(text);
+          } else if (phienHienTai && phienHienTai.trangThaiPhien === 'dang_hoat_dong') {
             void guiLuot(text, false);
           } else {
             setLoiNoi(text);
           }
         } else if (kq.ghiAmFailed && kq.maLoi !== 'DA_HUY' && kq.maLoi !== 'BI_CAT') {
-          setLoi('Không nghe được giọng nói trên máy. Vui lòng kiểm tra quyền micro.');
+          setLoi(tra(THU_KY_UI, 'LOI_MIC_NGHE_MAY', lang) ?? '');
         }
       } finally {
         setDangNgheMic(false);
@@ -448,22 +568,25 @@ export function ThuKyNgheMay({
 
     const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SpeechRec) {
-      setLoi('Trình duyệt hiện tại chưa hỗ trợ nhận giọng nói trực tiếp. Vui lòng gõ chữ hoặc chọn kịch bản.');
+      setLoi(tra(THU_KY_UI, 'LOI_MIC_TRINH_DUYET', lang) ?? '');
       return;
     }
     const rec = new SpeechRec();
-    rec.lang = 'vi-VN';
+    rec.lang = speechLang;
     rec.interimResults = false;
     rec.onstart = () => setDangNgheMic(true);
     rec.onend = () => setDangNgheMic(false);
     rec.onerror = () => {
       setDangNgheMic(false);
-      setLoi('Không nghe được micro. Vui lòng kiểm tra quyền micro.');
+      setLoi(tra(THU_KY_UI, 'LOI_MIC_QUYEN', lang) ?? '');
     };
     rec.onresult = (ev: any) => {
       const text = ev?.results?.[0]?.[0]?.transcript || '';
       if (text) {
-        if (phienHienTai && phienHienTai.trangThaiPhien === 'dang_hoat_dong') {
+        if (cheDoThu === 'loa_ngoai_tai_cho') {
+          if (coPilotPhienId && !coPilotKetThuc) void guiLuotCoPilot(text, false);
+          else setCoPilotLoiNoi(text);
+        } else if (phienHienTai && phienHienTai.trangThaiPhien === 'dang_hoat_dong') {
           void guiLuot(text, false);
         } else {
           setLoiNoi(text);
@@ -488,11 +611,11 @@ export function ThuKyNgheMay({
       if (res.ok) {
         const d = await res.json();
         setCauHinh(d.cauHinh);
-        setThongBaoLuu('Đã lưu thiết lập Thư ký nghe máy hộ.');
+        setThongBaoLuu(tra(THU_KY_UI, 'TB_DA_LUU_CAU_HINH', lang) ?? '');
         setTimeout(() => setThongBaoLuu(null), 2500);
       }
     } catch {
-      setLoi('Chưa lưu được cấu hình.');
+      setLoi(tra(THU_KY_UI, 'LOI_LUU_CAU_HINH', lang) ?? '');
     }
   };
 
@@ -622,9 +745,192 @@ export function ThuKyNgheMay({
         </div>
       )}
 
-      {/* TAB 1: THỬ CUỘC GỌI MẪU */}
+      {/* TAB 1: THỬ CUỘC GỌI MẪU / CO-PILOT LOA NGOÀI */}
       {tab === 'thu' && (
         <div className="p-4 space-y-4">
+          <div className="flex gap-2">
+            <button
+              type="button"
+              aria-pressed={cheDoThu === 'thu_ky'}
+              onClick={() => setCheDoThu('thu_ky')}
+              className={`flex-1 min-h-[52px] px-3 rounded-xl font-bold text-[15px] border ${
+                cheDoThu === 'thu_ky'
+                  ? 'bg-slate-900 text-white border-slate-900'
+                  : 'bg-white text-slate-800 border-slate-300'
+              }`}
+            >
+              {tra(THU_KY_UI, 'CO_PILOT_CHE_DO_THU_KY', lang)}
+            </button>
+            <button
+              type="button"
+              aria-pressed={cheDoThu === 'loa_ngoai_tai_cho'}
+              onClick={() => setCheDoThu('loa_ngoai_tai_cho')}
+              className={`flex-1 min-h-[52px] px-3 rounded-xl font-bold text-[15px] border ${
+                cheDoThu === 'loa_ngoai_tai_cho'
+                  ? 'bg-indigo-700 text-white border-indigo-700'
+                  : 'bg-white text-slate-800 border-slate-300'
+              }`}
+            >
+              {tra(THU_KY_UI, 'CO_PILOT_CHE_DO_LOA_NGOAI', lang)}
+            </button>
+          </div>
+
+          {cheDoThu === 'loa_ngoai_tai_cho' && (
+            <div className="bg-white rounded-2xl border-2 border-indigo-900 p-4 space-y-4">
+              <div>
+                <h2 className="font-black text-[18px] text-slate-900">{tra(THU_KY_UI, 'CO_PILOT_TIEU_DE', lang)}</h2>
+                <p className="text-[14px] text-slate-700 leading-relaxed mt-1">{tra(THU_KY_UI, 'CO_PILOT_MO_TA', lang)}</p>
+              </div>
+
+              <div className="flex flex-wrap gap-2 items-center">
+                <input
+                  type="text"
+                  value={soThuNghiem}
+                  onChange={(e) => setSoThuNghiem(e.target.value)}
+                  aria-label={tra(THU_KY_UI, 'CO_PILOT_SO_GOI_LABEL', lang) ?? ''}
+                  placeholder={tra(THU_KY_UI, 'CO_PILOT_SO_GOI_PLACEHOLDER', lang) ?? ''}
+                  className="min-h-[52px] px-3 rounded-xl border border-slate-400 text-[15px] flex-1 min-w-[180px]"
+                />
+                <button
+                  type="button"
+                  onClick={() => void batDauCoPilot(soThuNghiem.trim() || (lang === 'en' ? 'Unknown caller' : 'Số lạ'))}
+                  disabled={dangGui}
+                  className="min-h-[56px] px-5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-[16px] flex items-center gap-2"
+                >
+                  <PhoneIncoming size={20} aria-hidden="true" />
+                  <span>{tra(THU_KY_UI, 'CO_PILOT_BAT_DAU', lang)}</span>
+                </button>
+              </div>
+
+              {coPilotPhienId && !coPilotKetThuc && (
+                <div className="space-y-3 border-t border-slate-200 pt-3">
+                  <p className="text-[14px] font-semibold text-slate-700">{tra(THU_KY_UI, 'CO_PILOT_CON_DANG_NGHE', lang)}</p>
+                  <div className="flex flex-wrap gap-2">
+                    <input
+                      type="text"
+                      value={coPilotLoiNoi}
+                      onChange={(e) => setCoPilotLoiNoi(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && coPilotLoiNoi.trim()) void guiLuotCoPilot(coPilotLoiNoi, false);
+                      }}
+                      aria-label={tra(THU_KY_UI, 'CO_PILOT_PLACEHOLDER', lang) ?? ''}
+                      placeholder={tra(THU_KY_UI, 'CO_PILOT_PLACEHOLDER', lang) ?? ''}
+                      className="flex-1 min-w-[200px] min-h-[52px] px-4 rounded-xl border border-slate-400 text-[16px]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => { void batMic(); }}
+                      aria-label={tra(THU_KY_UI, 'CO_PILOT_MIC', lang) ?? ''}
+                      className={`min-h-[52px] min-w-[52px] px-3 rounded-xl font-bold flex items-center justify-center ${
+                        dangNgheMic ? 'bg-red-700 text-white' : 'bg-slate-200 text-slate-900'
+                      }`}
+                    >
+                      <Mic size={22} aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void guiLuotCoPilot(coPilotLoiNoi, false)}
+                      disabled={dangGui || !coPilotLoiNoi.trim()}
+                      className="min-h-[52px] px-4 rounded-xl bg-indigo-700 text-white font-bold text-[15px] flex items-center gap-1.5 disabled:opacity-50"
+                    >
+                      <Send size={18} aria-hidden="true" />
+                      <span>{tra(THU_KY_UI, 'CO_PILOT_GUI_LUOT', lang)}</span>
+                    </button>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void ketThucCoPilot()}
+                    disabled={dangGui}
+                    className="w-full min-h-[52px] px-4 rounded-xl bg-slate-900 text-white font-bold text-[15px] flex items-center justify-center gap-2"
+                  >
+                    <PhoneOff size={18} aria-hidden="true" />
+                    <span>{tra(THU_KY_UI, 'CO_PILOT_KET_THUC', lang)}</span>
+                  </button>
+                </div>
+              )}
+
+              {coPilotData && (
+                <div className="space-y-3 border-t border-slate-200 pt-3">
+                  {coPilotData.mucCanhBao && (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`px-3 py-1.5 rounded-full text-[15px] font-black ${
+                          coPilotData.mucCanhBao === 'CAO'
+                            ? 'bg-[#b91c1c] text-white'
+                            : coPilotData.mucCanhBao === 'NGHI_NGO'
+                              ? 'bg-amber-200 text-amber-950'
+                              : 'bg-slate-200 text-slate-900'
+                        }`}
+                      >
+                        {tra(NHAN, coPilotData.mucCanhBao, lang)}
+                      </span>
+                      {coPilotData.nenCupMay && (
+                        <span className="px-3 py-1.5 rounded-xl bg-red-50 border border-red-400 text-red-900 text-[14px] font-bold">
+                          {tra(THU_KY_UI, 'CO_PILOT_NEN_CUP_MAY', lang)}
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  {coPilotData.goiYNguoiNghe && (
+                    <div className="p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-[16px] text-amber-950 font-semibold leading-relaxed">
+                      {coPilotData.goiYNguoiNghe}
+                    </div>
+                  )}
+
+                  {coPilotData.kichBanCupMayLichSu?.cacLuaChon && coPilotData.kichBanCupMayLichSu.cacLuaChon.length > 0 && (
+                    <div className="space-y-2">
+                      <p className="text-[15px] font-black text-slate-900">{tra(THU_KY_UI, 'CO_PILOT_CAU_CUP_MAY', lang)}</p>
+                      {coPilotData.kichBanCupMayLichSu.cacLuaChon.map((cau) => (
+                        <div key={cau} className="p-3 rounded-xl bg-slate-50 border border-slate-300 space-y-2">
+                          <p className="text-[16px] font-bold text-slate-900 leading-snug">“{cau}”</p>
+                          <div className="flex flex-wrap gap-2">
+                            <button
+                              type="button"
+                              onClick={() => void phatGiong(cau, true)}
+                              className="min-h-[52px] px-4 rounded-xl bg-indigo-700 text-white font-bold text-[14px] flex items-center gap-1.5"
+                            >
+                              <Volume2 size={18} aria-hidden="true" />
+                              <span>{tra(THU_KY_UI, 'CO_PILOT_DOC_TO', lang)}</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                try {
+                                  await navigator.clipboard.writeText(cau);
+                                  setCoPilotDaChep(true);
+                                } catch { /* ignore */ }
+                              }}
+                              className="min-h-[52px] px-4 rounded-xl bg-white border border-slate-400 text-slate-900 font-bold text-[14px] flex items-center gap-1.5"
+                            >
+                              <Copy size={18} aria-hidden="true" />
+                              <span>{tra(THU_KY_UI, 'CO_PILOT_CHEP', lang)}</span>
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                      {coPilotDaChep && (
+                        <p className="text-[14px] font-bold text-emerald-800">✓ {tra(THU_KY_UI, 'CO_PILOT_DA_CHEP', lang)}</p>
+                      )}
+                    </div>
+                  )}
+
+                  {coPilotData.tomTatChoGiaDinh && (
+                    <div className="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 space-y-1.5">
+                      <p className="text-[14px] font-black text-indigo-950">{tra(THU_KY_UI, 'CO_PILOT_TOM_TAT_GIA_DINH', lang)}</p>
+                      <p className="text-[15px] text-slate-900 leading-relaxed">{coPilotData.tomTatChoGiaDinh.tomTatNgan}</p>
+                      {coPilotData.tomTatChoGiaDinh.soNguoiGoiDaChe && (
+                        <p className="text-[14px] text-slate-700">{coPilotData.tomTatChoGiaDinh.soNguoiGoiDaChe}</p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
+          {cheDoThu === 'thu_ky' && (
+          <>
           <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -649,11 +955,12 @@ export function ThuKyNgheMay({
                 type="text"
                 value={soThuNghiem}
                 onChange={(e) => setSoThuNghiem(e.target.value)}
-                placeholder="Số người gọi thử (vd: 0981...)"
+                aria-label={tra(THU_KY_UI, 'CO_PILOT_SO_GOI_LABEL', lang) ?? ''}
+                placeholder={tra(THU_KY_UI, 'CO_PILOT_SO_GOI_PLACEHOLDER', lang) ?? ''}
                 className="min-h-[52px] px-3 rounded-xl border border-slate-300 text-sm flex-1 min-w-[180px]"
               />
               <button
-                onClick={() => void batDauThu(soThuNghiem)}
+                onClick={() => void batDauThu(soThuNghiem.trim() || (lang === 'en' ? 'Unknown caller (demo)' : 'Số lạ (Thử nghiệm)'))}
                 disabled={dangGui}
                 className="min-h-[56px] px-5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-base flex items-center gap-2"
               >
@@ -770,6 +1077,7 @@ export function ThuKyNgheMay({
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' && loiNoi.trim()) void guiLuot(loiNoi, false);
                       }}
+                      aria-label={tra(THU_KY_UI, 'NHAP_LOI_NGUOI_GOI', lang) ?? ''}
                       placeholder="Nhập lời người gọi nói..."
                       className="flex-1 min-h-[52px] px-4 rounded-xl border border-slate-300 text-base"
                     />
@@ -778,7 +1086,7 @@ export function ThuKyNgheMay({
                       className={`min-h-[52px] min-w-[52px] px-3 rounded-xl font-bold flex items-center justify-center ${
                         dangNgheMic ? 'bg-red-600 text-white' : 'bg-slate-200 text-slate-800'
                       }`}
-                      aria-label="Nói bằng micro"
+                      aria-label={tra(THU_KY_UI, 'CO_PILOT_MIC', lang) ?? ''}
                     >
                       <Mic size={22} />
                     </button>
@@ -841,6 +1149,8 @@ export function ThuKyNgheMay({
                 )}
               </div>
             </div>
+          )}
+          </>
           )}
         </div>
       )}

@@ -28,13 +28,14 @@
     button {
       margin-top: 10px;
       width: 100%;
-      min-height: 44px;
+      min-height: 52px;
       background: #311068;
       color: #ffffff;
       border: none;
       border-radius: 12px;
       font-size: 15px;
       font-weight: 700;
+      white-space: normal;
       cursor: pointer;
     }
     #kq {
@@ -49,8 +50,8 @@
   </style>
 </head>
 <body>
-  <h1>Khoan Đã — Tầng 0 trên trình duyệt</h1>
-  <p>Dán đường link hoặc đoạn tin nhắn vừa nhận. Toàn bộ kiểm tra chạy 100% cục bộ trên máy, không gửi đi đâu.</p>
+  <h1 id="tieu-de">Khoan Đã — Tầng 0 trên trình duyệt</h1>
+  <p id="mo-ta">Dán đường link hoặc đoạn tin nhắn vừa nhận. Toàn bộ kiểm tra chạy 100% cục bộ trên máy, không gửi đi đâu.</p>
   <textarea id="o-nhap" placeholder="Ví dụ: govdichvucongvn.com hoặc tin nhắn đòi mã OTP..."></textarea>
   <button id="nut-kiem" type="button">Kiểm tra ngay</button>
   <div id="kq" role="status"></div>

@@ -1,0 +1,367 @@
+openapi: 3.0.3
+info:
+  title: Khoan Đã B2B2C Cognitive Pause API
+  version: 1.0.0
+  description: |
+    Deterministic cognitive-pause evaluation endpoint for Vietnamese banks and e-wallets
+    integrating scam-manipulation checks alongside SBV Decision 2345/QĐ-NHNN (biometric
+    thresholds) and Official Dispatch 6190/NHNN-TT.
+
+    Safety & Privacy Guarantees:
+    - §4.1 / §HĐ: Risk output strictly uses three canonical enums (`CAO`, `NGHI_NGO`, `CHUA_THAY` /
+      `HIGH`, `SUSPICIOUS`, `NO_SIGNS_FOUND`). Never returns "Safe" or "An toàn".
+    - §4.2 / §12: Evaluated strictly by Khoan Đã's fixed rule engine (`decision-engine.js` &
+      `critical-overrides.js`). Partner biometric verification (`qd2345BiometricVerified: true`)
+      never lowers cognitive scam risk.
+    - §4.3: Unchecked contexts (`chuaKiem`) and `aiDaChay: false` are always disclosed; empty
+      or unrecognized metadata (e.g. `{ "foo": 1 }` without actionable fields) never defaults to `CHUA_THAY`.
+    - §4.6: High-friction responses include `alwaysShowExitCode: "toi_on_khong_co_gi_nguy_hiem"`.
+    - §6.9: Accepts sanitized transaction context metadata and SHA-256 hashes only; rejects raw
+      PII (OTP, PIN, CVV, account numbers, CCCD, phone numbers, raw message text).
+    - §12: Advisory pause/friction recommendation only — the bank/e-wallet app controls its own UI
+      and transaction execution.
+    - Partner Auth & Isolation: `POST /api/b2b/cognitive-check` enforces partner API-key auth
+      (`B2B_API_KEYS` / custom verifier, mandatory in production) via `x-api-key` or `Authorization: Bearer`
+      and uses a dedicated per-partner rate limiter bucket separate from public `/api/analyze`.
+
+servers:
+  - url: /api/b2b
+    description: Khoan Đã Backend B2B2C Router
+
+paths:
+  /schema-info:
+    get:
+      summary: Get supported B2B2C cognitive pause enums and regulatory alignment info
+      operationId: getB2bSchemaInfo
+      responses:
+        '200':
+          description: Supported enums and policy flags
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - ok
+                  - apiVersion
+                  - regulations
+                  - riskEnums
+                  - interventionEnums
+                  - zeroPiiEnforced
+                  - biometricNeverLowersRisk
+                properties:
+                  ok:
+                    type: boolean
+                  apiVersion:
+                    type: string
+                    example: b2b-cognitive-v1
+                  regulations:
+                    type: array
+                    items:
+                      type: string
+                    example: ["QD_2345_NHNN", "CV_6190_NHNN"]
+                  riskEnums:
+                    type: array
+                    items:
+                      type: string
+                      enum: [CAO, NGHI_NGO, CHUA_THAY]
+                  interventionEnums:
+                    type: array
+                    items:
+                      type: string
+                      enum: [TRUST_RECEIPT, VERIFY_PATH, PAUSE_60S, PROTECTED_CRITICAL, RECOVERY]
+                  allowedAmountBuckets:
+                    type: array
+                    items:
+                      type: string
+                  allowedChannels:
+                    type: array
+                    items:
+                      type: string
+                  zeroPiiEnforced:
+                    type: boolean
+                  biometricNeverLowersRisk:
+                    type: boolean
+
+  /cognitive-check:
+    post:
+      summary: Evaluate anonymized transaction context & call/manipulation flags for a cognitive pause
+      operationId: postCognitiveCheck
+      security:
+        - ApiKeyAuth: []
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CognitiveCheckRequest'
+            examples:
+              coercedPoliceCall:
+                summary: Active authority-impersonation call with QĐ 2345 biometric already passed
+                value:
+                  partnerId: demo_bank_vn
+                  channel: mobile_banking
+                  transactionMeta:
+                    amountBucket: TREN_50TR
+                    exceedsQd2345SingleThreshold: true
+                    qd2345BiometricVerified: true
+                    isNewRecipient: true
+                  cognitiveFlags:
+                    activePhoneCall: true
+                    callerClaimsAuthorityOrPolice: true
+                    fearOrArrestThreat: true
+                    secrecyOrIsolationRequested: true
+              routineNewRecipient:
+                summary: Routine transfer to new recipient without coercion flags
+                value:
+                  partnerId: demo_wallet_vn
+                  channel: e_wallet
+                  transactionMeta:
+                    amountBucket: TU_1_DEN_10TR
+                    isNewRecipient: true
+                    qd2345BiometricVerified: false
+                  cognitiveFlags:
+                    activePhoneCall: false
+      responses:
+        '200':
+          description: Deterministic cognitive pause recommendation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CognitiveCheckResponse'
+        '400':
+          description: Invalid payload or raw PII rejected per §6.9
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid partner API key (`B2B_UNAUTHORIZED`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '429':
+          description: Dedicated partner B2B rate limit exceeded (`RATE_LIMITED`)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
+    BearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    TransactionMeta:
+      type: object
+      additionalProperties: true
+      description: Anonymized transaction context metadata (never raw account/CCCD/OTP).
+      properties:
+        amountBucket:
+          type: string
+          enum: [DUOI_1TR, TU_1_DEN_10TR, TU_10_DEN_50TR, TREN_50TR]
+        amountVnd:
+          type: number
+          description: Optional numeric amount quantized immediately into amountBucket and never stored.
+        exceedsQd2345SingleThreshold:
+          type: boolean
+        exceedsQd2345DailyThreshold:
+          type: boolean
+        qd2345BiometricVerified:
+          type: boolean
+          description: Informational QĐ 2345 biometric check status. Never lowers scam risk.
+        isNewRecipient:
+          type: boolean
+        recipientNameMismatch:
+          type: boolean
+        orgClaimPersonalAccount:
+          type: boolean
+        memoMismatch:
+          type: boolean
+        repeatedTransferPressure:
+          type: boolean
+        isSafeAccountClaim:
+          type: boolean
+        isRecoveryFeeClaim:
+          type: boolean
+        transferUnderExternalDirection:
+          type: boolean
+        paymentMethod:
+          type: string
+          enum: [bank_transfer, qr_transfer, crypto, gift_card, cash_courier]
+        recipientHashSha256:
+          type: string
+          pattern: '^[a-fA-F0-9]{64}$'
+          description: Unsalted SHA-256 hex digest for cross-checking against approved community hashes.
+
+    CognitiveFlags:
+      type: object
+      additionalProperties: true
+      description: Call, device-risk, and psychological coercion indicators observed locally.
+      properties:
+        activePhoneCall:
+          type: boolean
+        screenShareOrRemoteAppActive:
+          type: boolean
+        accessibilityServiceSuspected:
+          type: boolean
+        unknownApkRecentlyInstalled:
+          type: boolean
+        callerClaimsAuthorityOrPolice:
+          type: boolean
+        callerClaimsBankOrTechSupport:
+          type: boolean
+        callerClaimsFamilyEmergency:
+          type: boolean
+        urgencyOrDeadlinePressure:
+          type: boolean
+        fearOrArrestThreat:
+          type: boolean
+        secrecyOrIsolationRequested:
+          type: boolean
+        askedForOtpOrPin:
+          type: boolean
+        askedToConfirmByThirdParty:
+          type: boolean
+        recoveryContext:
+          type: boolean
+
+    CognitiveCheckRequest:
+      type: object
+      properties:
+        partnerId:
+          type: string
+          pattern: '^[a-zA-Z0-9_-]{2,40}$'
+        channel:
+          type: string
+          enum: [mobile_banking, e_wallet, qr_pos, web_banking, other]
+        transactionMeta:
+          $ref: '#/components/schemas/TransactionMeta'
+        cognitiveFlags:
+          $ref: '#/components/schemas/CognitiveFlags'
+        extraSignals:
+          type: array
+          description: Optional pre-extracted canonical SIGNAL_IDs (additive only).
+          items:
+            type: string
+
+    CognitiveCheckResponse:
+      type: object
+      required:
+        - auditId
+        - nhan
+        - riskLabel
+        - canThiep
+        - maLyDo
+        - daKiem
+        - chuaKiem
+        - aiDaChay
+        - decisionBasis
+        - pauseSeconds
+        - requiresPause
+        - recommendedFriction
+        - alwaysShowExitOption
+        - alwaysShowExitCode
+        - qd2345Alignment
+      properties:
+        auditId:
+          type: string
+        nhan:
+          type: string
+          enum: [CAO, NGHI_NGO, CHUA_THAY]
+        riskLabel:
+          type: string
+          enum: [HIGH, SUSPICIOUS, NO_SIGNS_FOUND]
+        canThiep:
+          type: string
+          enum: [TRUST_RECEIPT, VERIFY_PATH, PAUSE_60S, PROTECTED_CRITICAL, RECOVERY]
+        maLyDo:
+          type: array
+          items:
+            type: string
+        daKiem:
+          type: array
+          items:
+            type: string
+        chuaKiem:
+          type: array
+          items:
+            type: string
+        aiDaChay:
+          type: boolean
+          enum: [false]
+        decisionBasis:
+          type: string
+          enum: [FIXED_SAFETY_RULES_ONLY]
+        maGiaiThich:
+          type: string
+        score:
+          type: integer
+          minimum: 0
+          maximum: 69
+        overrides:
+          type: array
+          items:
+            type: string
+        appliedSynergies:
+          type: array
+          items:
+            type: string
+        communityHashMatched:
+          type: boolean
+        pauseSeconds:
+          type: integer
+          enum: [0, 15, 60]
+        requiresPause:
+          type: boolean
+        recommendedFriction:
+          type: string
+          enum:
+            - STANDARD_TRUST_RECEIPT
+            - COOLING_OFF_VERIFY_PATH
+            - COGNITIVE_PAUSE_60S
+            - CRITICAL_PAUSE_AND_FAMILY_CHECK
+            - RECOVERY_FREEZE_GUIDANCE
+        alwaysShowExitOption:
+          type: boolean
+        alwaysShowExitCode:
+          type: string
+          example: toi_on_khong_co_gi_nguy_hiem
+        qd2345Alignment:
+          type: object
+          properties:
+            regulationRefs:
+              type: array
+              items:
+                type: string
+            biometricDoesNotLowerCognitiveRisk:
+              type: boolean
+            noteCode:
+              type: string
+            amountBucket:
+              type: string
+              nullable: true
+            exceedsQd2345SingleThreshold:
+              type: boolean
+            exceedsQd2345DailyThreshold:
+              type: boolean
+            biometricVerifiedByPartner:
+              type: boolean
+
+    ErrorResponse:
+      type: object
+      required:
+        - maLoi
+      properties:
+        ok:
+          type: boolean
+        maLoi:
+          type: string
+        truongCam:
+          type: string

@@ -25,6 +25,11 @@ const nangNhan = (a, b) => (THU_TU_NHAN.indexOf(b) > THU_TU_NHAN.indexOf(a) ? b 
 const LOI_CHAO_MO_DAU =
   'Xin chào. Đây là trợ lý tự động hỗ trợ tiếp nhận cuộc gọi. Anh chị vui lòng cho biết tên và lý do gọi ạ.';
 
+const CHE_DO_LOA_NGOAI = 'loa_ngoai_tai_cho';
+
+const LOI_CHAO_LOA_NGOAI =
+  'Chế độ Trợ lý loa ngoài tại chỗ đang bật. Bác giữ bình tĩnh, không đọc mã OTP và không chuyển tiền; trợ lý sẽ nhắc từng bước ngay tại đây.';
+
 const LOI_CHUA_NGHE_RO_LAN_1 =
   'Xin lỗi, trợ lý chưa nghe rõ. Anh chị vui lòng nói lại ngắn gọn tên và lý do gọi ạ.';
 
@@ -83,8 +88,12 @@ function coPhuDinhCucBo(vanBanGoc, viTriKhop) {
   const doanTruocGoc = vanBanGoc.slice(Math.max(0, viTriKhop - 56), viTriKhop).toLowerCase();
   // Nếu có từ chuyển ý hoặc ngắt mệnh đề giữa từ phủ định và hành động => KHÔNG phủ định hành động sau
   const menhDeGanNhat = doanTruocGoc.split(/[.,;!?]|\b(?:nhưng|nhung|mà|ma|chỉ|chi|rồi|roi|sau đó|sau do)\b/i).pop() || '';
-  // "nếu không nộp phạt" là câu đe dọa điều kiện, KHÔNG PHẢI câu phủ định an toàn!
-  if (/\b(?:nếu|neu|kẻo|keo)\s+(?:không|khong)\b/i.test(menhDeGanNhat)) {
+  // "nếu không nộp phạt" hoặc "không chuyển ... thì ..." là câu đe dọa điều kiện, KHÔNG PHẢI câu phủ định an toàn!
+  const doanSauKhongDau = boDauCoBan(vanBanGoc.slice(viTriKhop, Math.min(vanBanGoc.length, viTriKhop + 56))).toLowerCase();
+  if (
+    /\b(?:nếu|neu|kẻo|keo)\s+(?:không|khong)\b/i.test(menhDeGanNhat)
+    || /^[^.,;!?]{0,48}\b(?:thi|keo)\b/i.test(doanSauKhongDau)
+  ) {
     return false;
   }
   if (CO_DAU_TIENG_VIET.test(vanBanGoc)) {
@@ -119,8 +128,8 @@ const BO_LUAT_TIN_HIEU = Object.freeze([
     nhom: 'nguy_hiem',
     tinHieuChuan: ['FIN_TRANSFER_REQUEST'],
     san: 'NGHI_NGO',
-    moTa: 'Đề cập chuyển tiền, nộp phí, tiền cọc, đóng phạt hoặc chuyển khoản',
-    mau: /\b(chuyen tien|chuyen khoan|nop tien|dong phi|tien coc|nop phat|thanh toan phi|dong vien phi)\b/i,
+    moTa: 'Đề cập chuyển tiền, chuyển số tiền cụ thể, nộp phí, tiền cọc, đóng phạt, tiền chuộc, tạm ứng viện phí hoặc chuyển khoản',
+    mau: /\b(chuyen tien|chuyen khoan|nop tien|dong phi|tien coc|nop phat|thanh toan phi|dong vien phi|tam ung vien phi|tien mo|tien cap cuu|chuyen tien cap cuu|nop tien chung minh|tien chuoc|chuoc nguoi|nop phi mo khoa|chuyen lai sai cu phap|(?:chuyen|nop|dong)\s+(?:gap\s+|ngay\s+)?\d+(?:[.,]\d+)?\s*(?:trieu|tr|ty|nghin|ngan|dong|vnd|k|usd))\b/i,
     xetPhuDinhCucBo: true,
   },
   {
@@ -129,15 +138,24 @@ const BO_LUAT_TIN_HIEU = Object.freeze([
     tinHieuChuan: ['FIN_SAFE_ACCOUNT', 'FIN_TRANSFER_REQUEST'],
     san: 'CAO',
     moTa: 'Yêu cầu chuyển tiền vào "tài khoản tạm giữ", "tài khoản an toàn" hoặc "tài khoản bảo lãnh"',
-    mau: /\b(tai khoan tam giu|tai khoan an toan|tai khoan bao lanh|tai khoan xac minh|tai khoan co quan)\b/i,
+    mau: /\b(tai khoan tam giu|tai khoan an toan|tai khoan bao lanh|tai khoan xac minh|tai khoan co quan|tai khoan niem phong|tai khoan kiem tra dong tien|tai khoan bao mat|safe[- ]?locker|official audit account)\b/i,
   },
   {
     ma: 'TK_OTP_MAT_KHAU',
     nhom: 'nguy_hiem',
     tinHieuChuan: ['CRED_OTP_SHARE'],
     san: 'CAO',
-    moTa: 'Xin mã OTP, mã xác thực, mật khẩu hoặc mã PIN',
-    mau: /\b(otp|ma xac thuc|ma xac nhan|doc ma|cho xin ma|mat khau|ma pin)\b/i,
+    moTa: 'Xin mã OTP, mã xác thực, mã hồ sơ 6 số, mật khẩu hoặc mã PIN',
+    mau: /\b(otp|o[\s._-]*t[\s._-]*p|0tp|smartotp|ma pin smartotp|ma xac thuc|ma xac nhan|ma xac minh 6 so|doc ma|cho xin ma|mat khau|ma pin|ma ho so \d+ so|ma \d+ chu so|day \d+ chu so|ma dinh danh hoc sinh|one-time passcode|verification code)\b/i,
+    xetPhuDinhCucBo: true,
+  },
+  {
+    ma: 'TK_SO_THE_CVV',
+    nhom: 'nguy_hiem',
+    tinHieuChuan: ['CRED_CARD_SECRET'],
+    san: 'CAO',
+    moTa: 'Hỏi số thẻ tín dụng, 3 số bảo mật CVV/CVC hoặc ngày hết hạn thẻ',
+    mau: /\b(ma cvv|so cvv|3 so sau the|ba so sau the|ma bao mat the|so the tin dung|ngay het han the)\b/i,
     xetPhuDinhCucBo: true,
   },
   {
@@ -145,8 +163,25 @@ const BO_LUAT_TIN_HIEU = Object.freeze([
     nhom: 'nguy_hiem',
     tinHieuChuan: ['DEV_INSTALL_APK_UNKNOWN', 'DEV_REMOTE_CONTROL_APP'],
     san: 'CAO',
-    moTa: 'Dụ cài ứng dụng lạ, file APK, bật trợ năng, điều khiển từ xa hoặc chia sẻ màn hình',
-    mau: /\b(cai app|cai ung dung|tai app|tai file|tai ung dung|apk|vneid moi|vssid moi|etax|dich vu cong gia|tro nang|chia se man hinh|ultraview|teamviewer|anydesk|doi esim|chuan hoa thue bao)\b/i,
+    moTa: 'Dụ cài ứng dụng lạ, file APK/tệp đính kèm, bật trợ năng, điều khiển từ xa (UltraViewer/ScreenConnect/QuickSupport/ToDesk) hoặc chia sẻ màn hình',
+    mau: /\b(cai app|cai ung dung|tai app|tai file|file gui kem|tep dinh kem|file dinh kem|tai ung dung|apk|vneid moi|cap nhat vneid|cai vneid|vssid moi|etax|dich vu cong gia|app dich vu cong|cap quyen su dung dat|dong bo so do|dong bo giay chung nhan|dong bo luong huu|dong bo bhyt|tich hop giay to|(?:bat|cap|mo|cho phep|yeu cau)\s+tro nang|quyen tro nang|dich vu tro nang|accessibility|chia se man hinh|ultraview|ultraviewer|teamviewer|anydesk|screenconnect|quicksupport|todesk|zoho assist|connectwise|splashtop|hopdesk|rustdesk|doi esim|chuan hoa thue bao)\b/i,
+  },
+  {
+    ma: 'TK_CLICKFIX_HO_TRO_KY_THUAT',
+    nhom: 'nguy_hiem',
+    tinHieuChuan: ['DEV_REMOTE_CONTROL_APP', 'ID_TECH_SUPPORT_IMPERSONATION'],
+    san: 'CAO',
+    moTa: 'Dụ người dùng nhấn tổ hợp phím Windows + R, mở hộp thoại Run, Terminal macOS hoặc dán/chạy lệnh PowerShell/mshta (ClickFix)',
+    mau: /\b(mo run|hop thoai run|windows\s*(?:\+\s*)?r|win\s*(?:\+\s*)?r|windows key\s*(?:\+|and\s+press)\s*r|nhan to hop phim|to hop phim|copy lenh|sao chep lenh|dan lenh|chay lenh|powershell|mshta|command\s*\+?\s*space|mo terminal|open terminal|curl.{0,30}\|\s*(?:sh|bash|zsh))\b/i,
+  },
+  {
+    ma: 'TK_VI_TIEN_AO_SEED_PHRASE',
+    nhom: 'nguy_hiem',
+    tinHieuChuan: ['FIN_CRYPTO_TRANSFER', 'CRED_PASSWORD_PIN'],
+    san: 'CAO',
+    moTa: 'Yêu cầu đọc 12/24 cụm từ khôi phục (seed phrase), khóa ví hoặc kết nối/mở khóa ví tiền mã hóa USDT',
+    mau: /\b((?:12|24)\s*(?:cum tu|tu)\s*khoi phuc|cum tu khoi phuc|seed phrase|recovery phrase|passphrase|private key|ket noi vi|connect wallet|mo khoa vi|duyet giao dich vi|xac minh vi\s*(?:usdt|web3|metamask|trust wallet|binance)|claim airdrop)\b/i,
+    xetPhuDinhCucBo: true,
   },
   {
     ma: 'TK_TRUY_CAP_LINK',
@@ -162,16 +197,73 @@ const BO_LUAT_TIN_HIEU = Object.freeze([
     nhom: 'nguy_hiem',
     tinHieuChuan: ['MAN_FEAR_THREAT'],
     san: 'NGHI_NGO',
-    moTa: 'Đe dọa bắt giữ, khởi tố, phong tỏa tài khoản, phạt nguội, tòa án, cắt điện hoặc khóa SIM',
-    mau: /\b(bat giu|khoi to|lenh bat|phong toa|truy to|phat tu|bi khoa tai khoan|cong an bat|toa an trieu tap|vu an|cat dien|khoa sim|khoa the|phat nguoi|cuong che|ngung luong huu|khoa giao dich)\b/i,
+    moTa: 'Đe dọa bắt giữ, khởi tố, phong tỏa tài khoản, phạt nguội, xét xử qua video, cắt điện/nước, khóa SIM hoặc tung clip nhạy cảm',
+    mau: /\b(bat giu|khoi to|lenh bat|phong toa|truy to|phat tu|bi khoa tai khoan|cong an bat|toa an trieu tap|vu an|cat dien|cat nuoc|ngung cung cap dien|ngung cap nuoc|cat dich vu|cat hop dong dien|khoa sim|khoa the|phat nguoi|bien ban vi pham phat nguoi|cuong che|ngung luong huu|khoa giao dich|truy na|zoom dieu tra|zoom tham van|tham van truc tuyen|phong lam viec truc tuyen|trieu tap truc tuyen|trieu tap qua video|xet xu truc tuyen|lay loi khai truc tuyen|quay video bi bat|clip nhay cam|clip nong|hinh anh nhay cam|hinh anh rieng tu|phat tan hinh anh|ghep mat vao clip|tham tu tu|tong tien)\b/i,
   },
   {
     ma: 'TK_GIU_BI_MAT',
     nhom: 'nguy_hiem',
     tinHieuChuan: ['MAN_SECRECY'],
     san: 'NGHI_NGO',
-    moTa: 'Ép giữ bí mật, cấm nói với con cháu hoặc người thân trong gia đình',
-    mau: /\b(giu bi mat|khong duoc noi|dung noi voi ai|khong bao gia dinh|im lang|dung cho con chau biet|chi hai nguoi|dung ke voi ai)\b/i,
+    moTa: 'Ép giữ bí mật, tự cách ly, cấm nói hoặc liên hệ với con cháu và gia đình',
+    mau: /\b(giu bi mat|khong duoc noi|dung noi voi ai|dung noi voi con chau|khong noi voi con chau|dung ke voi con chau|khong bao gia dinh|im lang|dung cho con chau biet|chi hai nguoi|dung ke voi ai|khong lien he gia dinh|khong lien lac voi gia dinh|khong lien lac voi nguoi nha|tu cach ly|o yen trong phong|thue nha nghi|thue khach san|thue phong o mot minh|thue nha nghi o mot minh|o mot minh trong phong|khong duoc tat camera|mo camera lien tuc|bat camera lien tuc|chi minh bac biet)\b/i,
+  },
+  {
+    ma: 'TK_BAT_COC_ONLINE',
+    nhom: 'nguy_hiem',
+    tinHieuChuan: ['MAN_ISOLATION', 'MAN_FEAR_THREAT', 'MAN_SECRECY'],
+    san: 'CAO',
+    moTa: 'Dàn dựng "bắt cóc online": ép tự cách ly, bật camera liên tục, thuê nhà nghỉ, họp Zoom thẩm vấn hoặc đòi tiền chuộc',
+    mau: /\b(bat coc online|bat coc ao|tu cach ly|tu nhot|thue nha nghi|thue khach san|thue phong o mot minh|thue nha nghi o mot minh|o mot minh trong phong|khong duoc tat camera|mo camera lien tuc|bat camera lien tuc|zoom dieu tra|zoom tham van|vao phong zoom|hop zoom kin|phong hop zoom tham van|phong tham van|tham van truc tuyen|phong lam viec truc tuyen|trieu tap qua video|chung minh tai chinh|nop tien chung minh|tien chuoc|chuoc con|chuoc chau|quay video bi bat|tu troi tay|quay video khoc|tat nguon sim|wifi nha nghi|khong nghe may bo me)\b/i,
+  },
+  {
+    ma: 'TK_BAY_HOI_VIEN_SHIPPER',
+    nhom: 'nguy_hiem',
+    tinHieuChuan: ['FIN_MISTAKEN_TRANSFER_REDIRECT', 'FIN_TRANSFER_REQUEST'],
+    san: 'CAO',
+    moTa: 'Dàn cảnh shipper chuyển nhầm số tài khoản đăng ký hội viên, dọa tự động trừ tiền định kỳ mỗi tháng',
+    mau: /\b(dang ky nham.{0,20}hoi vien|nham tai khoan hoi vien|the hoi vien shipper|goi hoi vien shipper|huy goi hoi vien|huy the hoi vien|tu dong tru tien.{0,25}(hang thang|moi thang)|cuoc 35k|tru 3,?5 trieu moi thang|chuyen nham.{0,25}(the hoi vien|goi hoi vien|he thong tu tru))\b/i,
+  },
+  {
+    ma: 'TK_SINH_TRAC_NFC',
+    nhom: 'nguy_hiem',
+    tinHieuChuan: ['CRED_ID_BIOMETRIC_DOCS', 'CRED_CARD_SECRET'],
+    san: 'CAO',
+    moTa: 'Dụ áp/chạm thẻ CCCD/ATM qua NFC, quét FaceID nâng hạn mức, hủy phí thường niên hoặc nâng cấp thẻ VIP sân bay',
+    mau: /\b((?:cham the|ap the|dua the|dat the).{0,35}(?:cccd|can cuoc|ngan hang|atm|chip|nfc|dien thoai|mat lung)|(?:bat|quet)\s*nfc|nfc relay|qd 2345|quyet dinh 2345|man hinh toi lai.{0,25}dong bo|quet (?:khuon mat|face ?id).{0,35}(?:vay|nang han muc|xac thuc|mo khoa|link|zalo|app|phi thuong nien|vip)|nang han muc the.{0,35}(?:otp|face ?id|cccd|link|chup|gui|app)|face ?id.{0,25}(?:vay|giai ngan|nang han muc|xac thuc)|(?:huy|hoan|mien)\s+(?:phi thuong nien|phi duy tri the).{0,40}(?:otp|link|face ?id|cccd|the|chuyen|xac thuc|app)|(?:the vip|phong cho)\s+san bay.{0,45}(?:otp|link|face ?id|cccd|app|chuyen|xac thuc|nang cap)|xac thuc\s+(?:sinh trac hoc|khuon mat|face ?id).{0,40}(?:dien thoai|qua cuoc goi|zalo|link|app|the vip|phi thuong nien))\b/i,
+  },
+  {
+    ma: 'TK_CHUYEN_HUONG_CUOC_GOI',
+    nhom: 'nguy_hiem',
+    tinHieuChuan: ['DEV_CALL_FORWARD', 'DEV_SIM_SWAP_ESIM'],
+    san: 'CAO',
+    moTa: 'Dụ bấm cú pháp chuyển hướng cuộc gọi (**21*, *21*, *#21#...) hoặc nâng cấp eSIM qua QR để chiếm quyền nhận mã OTP / cướp SIM',
+    mau: /(?:^|\s)(?:\*{1,2}|#|##|\*#)\s*(?:21|61|62|67)(?:\*|#)|\b(bam cu phap \*{1,2}|chuyen huong cuoc goi|chuyen tiep cuoc goi|cuop sim|hoan doi sim|nang cap esim|cap lai esim|esim qua qr|quet qr esim)\b/i,
+  },
+  {
+    ma: 'TK_TU_THIEN_KHAN_GIA',
+    nhom: 'nguy_hiem',
+    tinHieuChuan: ['FIN_ORG_CLAIM_PERSONAL_ACCOUNT', 'FIN_TRANSFER_REQUEST'],
+    san: 'NGHI_NGO',
+    moTa: 'Kêu gọi chuyển tiền gấp vào tài khoản cá nhân dưới danh nghĩa cứu trợ thiên tai, từ thiện, nhà chùa hoặc cựu học sinh gặp nạn',
+    mau: /\b((?:quyen gop|ung ho|tu thien|cuu tro|bao lu|thien tai|nha chua|cong duc|cuu hoc sinh|dong huong|ban lien lac lop).{0,50}(?:chuyen khan|chuyen gap|tai khoan ca nhan|stk ca nhan|momo ca nhan|chuyen vao stk|dong gop ngay|keo het han|giu bi mat)|(?:nha chua|su thay|hoi tu thien|ban cuu tro|hoi cuu hoc sinh).{0,40}(?:goi dien|nho chuyen|quyen gop|gap lam).{0,35}(?:chuyen|tai khoan|stk|momo|tien))\b/i,
+    xetPhuDinhCucBo: true,
+  },
+  {
+    ma: 'TK_BAY_KEP_THU_HOI_VON',
+    nhom: 'nguy_hiem',
+    tinHieuChuan: ['ID_RECOVERY_SUPPORT_IMPERSONATION', 'FIN_RECOVERY_FEE'],
+    san: 'CAO',
+    moTa: 'Mạo danh hỗ trợ lấy lại tiền bị lừa, thu hồi vốn treo hoặc đóng phí giải ngân/mở khóa hoàn tiền ("bẫy kép")',
+    mau: /\b((ho tro|giup) (lay lai|thu hoi) (tien|von)|thu hoi von treo|hoan tien bi lua|lay lai tien bi lua|hacker mu trang|ethical white-hat|recovery escrow lawyer|tien doi ung chong rua tien|cuc an ninh mang.{0,30}(hoan tien|lay lai|thu hoi)|luat su.{0,25}(ho tro|cam ket) (lay lai|thu hoi)|dong phi.{0,20}(hoan tien|lay lai tien|giai ngan von treo))\b/i,
+  },
+  {
+    ma: 'TK_MUA_VANG_TIEN_MAT',
+    nhom: 'nguy_hiem',
+    tinHieuChuan: ['FIN_PRECIOUS_METAL_PURCHASE', 'FIN_CASH_COURIER', 'FIN_TRANSFER_REQUEST'],
+    san: 'CAO',
+    moTa: 'Dụ rút tiết kiệm, đóng gói tiền mặt đưa tận tay hoặc mua vàng để xác minh / chuyển theo lệnh sếp hoặc cơ quan',
+    mau: /\b((mua vang|vang mieng|vang sjc|vang nhan|rut so tiet kiem|rut toan bo tiet kiem|dong goi tien mat|giao tien mat tan tay).{0,40}(xac minh|bao lanh|nop|giao|gui|bi mat|sep|co quan|cong an|tam giu|tai khoan|chuyen)|(sep|giam doc|truong phong|co quan).{0,35}(ra ngan hang|rut tiet kiem|rut tien mat|mua vang|chuyen gap|giu bi mat|hop dong mat)|gold bullion|gold bars|bitcoin atm|crypto atm|bonded courier|federal courier|bank security courier)\b/i,
   },
   {
     ma: 'TK_THE_QUA_TANG_TIEN_AO',
@@ -187,7 +279,7 @@ const BO_LUAT_TIN_HIEU = Object.freeze([
     tinHieuChuan: ['OFF_TASK_PREPAY'],
     san: 'NGHI_NGO',
     moTa: 'Mời chào làm nhiệm vụ online, nhận hoa hồng cao hoặc nạp tiền hoàn vốn',
-    mau: /\b(hoa hong|viec nhe luong cao|lam nhiem vu|chot don|tang thu nhap|nap truoc rut sau)\b/i,
+    mau: /\b(hoa hong|viec nhe luong cao|lam nhiem vu|chot don|tang thu nhap|nap truoc rut sau|don lien hoan|diem tin nhiem|robot ai livestream|tatao|luong phat tu dong|xem phim ngan ai|negative combo order|merchant task)\b/i,
   },
   {
     ma: 'TK_MOI_THONG_TIN_RIENG',
@@ -226,16 +318,32 @@ const BO_LUAT_TIN_HIEU = Object.freeze([
     nhom: 'danh_xung',
     tinHieuChuan: ['ID_AUTHORITY_IMPERSONATION'],
     san: 'CHUA_THAY',
-    moTa: 'Tự xưng công an, viện kiểm sát, tòa án, thuế, bảo hiểm xã hội, điện lực',
-    mau: /\b(cong an|canh sat|vien kiem sat|toa an|bo cong an|cuc thue|bao hiem xa hoi|bhxh|bhyt|so tu phap|dieu tra|dien luc|evn)\b/i,
+    moTa: 'Tự xưng công an, viện kiểm sát, tòa án, cán bộ xã/phường, thuế, bảo hiểm xã hội, điện lực, cấp nước hoặc nhà mạng',
+    mau: /\b(cong an|canh sat|vien kiem sat|toa an|bo cong an|cuc csgt|so gtvt|so gd-dt|so giao duc|epass|vetc|can bo xa|can bo phuong|uy ban nhan dan|ubnd|dia chinh|van phong dang ky dat dai|so tai nguyen|cuc thue|bao hiem xa hoi|bhxh|bhyt|so tu phap|dieu tra|dien luc|evn|tong dai dien luc|cap nuoc|cong ty nuoc|nuoc sach|viettel|vinaphone|mobifone|hmrc|irs|medicare|centrelink|singpass|singapore police|canada revenue|service canada|dvla|mygov)\b/i,
   },
   {
     ma: 'TK_GIA_DANH_NGAN_HANG',
     nhom: 'danh_xung',
     tinHieuChuan: ['ID_BANK_IMPERSONATION'],
     san: 'CHUA_THAY',
-    moTa: 'Tự xưng ngân hàng, ví điện tử, thẻ tín dụng',
-    mau: /\b(ngan hang|vietcombank|bidv|agribank|techcombank|mb bank|vietinbank|vpbank|acb|the tin dung|momo|zalopay)\b/i,
+    moTa: 'Tự xưng ngân hàng, ví điện tử, thẻ tín dụng, nâng hạn mức, hủy phí thường niên hoặc thẻ VIP sân bay',
+    mau: /\b(ngan hang|vietcombank|bidv|agribank|techcombank|mb bank|vietinbank|vpbank|acb|the tin dung|han muc the|nang han muc|phi thuong nien|huy phi thuong nien|hoan phi the|the vip san bay|phong cho san bay|nang cap the vip|khoi tin dung|nhan vien tin dung|momo|zalopay|loa thong bao nhan tien|bang qr mica|vietqr|barclays|lloyds|dbs bank|chase|wells fargo)\b/i,
+  },
+  {
+    ma: 'TK_GIA_DANH_TRUONG_HOC',
+    nhom: 'danh_xung',
+    tinHieuChuan: ['ID_AUTHORITY_IMPERSONATION'],
+    san: 'CHUA_THAY',
+    moTa: 'Tự xưng giáo viên, nhà trường hoặc phòng tài chính báo lỗi học phí / học bạ điện tử',
+    mau: /\b(co giao|thay giao|giao vien|nha truong|phong dao tao|phong ke hoach tai chinh|phong tai chinh|hoc ba dien tu|ban tuyen sinh|loi hoc phi|hoan hoc phi|mien giam hoc phi|hoc bong.{0,25}(?:chung minh|ky quy)|phi dich thuat va bao lanh|tra cuu diem thi)\b/i,
+  },
+  {
+    ma: 'TK_GIA_DANH_SEP',
+    nhom: 'danh_xung',
+    tinHieuChuan: ['ID_EMPLOYER_JOB_IMPERSONATION'],
+    san: 'CHUA_THAY',
+    moTa: 'Tự xưng sếp, giám đốc, trưởng phòng hoặc kế toán trưởng yêu cầu giữ bí mật khi chuyển tiền / rút tiền',
+    mau: /\b((sep|giam doc|pho giam doc|chu tich|ke toan truong|truong phong).{0,25}(day|goi|nhan|nho|doi so|chuyen|ngan hang)|toi la (sep|giam doc|ke toan)|du an mat|hop dong mat)\b/i,
   },
   {
     ma: 'TK_GIA_DANH_CON_CHAU',
@@ -293,20 +401,100 @@ const BO_LUAT_TIN_HIEU = Object.freeze([
  */
 const CONG_HUONG_THU_KY = Object.freeze([
   {
+    ma: 'CH_BAT_COC_ONLINE',
+    yeuCau: ['TK_BAT_COC_ONLINE'],
+    kemMotTrong: ['TK_BAT_COC_ONLINE', 'TK_CHUYEN_TIEN', 'TK_GIU_BI_MAT'],
+    san: 'CAO',
+    hoKichBan: 'bat_coc_online',
+    giaiThich: 'Cơ quan Công an hay Tòa án không bao giờ ép tự cách ly, thuê nhà nghỉ hay quay video "thẩm vấn" qua Zoom để đòi nộp tiền chứng minh.',
+  },
+  {
+    ma: 'CH_BAY_KEP_THU_HOI_VON',
+    yeuCau: ['TK_BAY_KEP_THU_HOI_VON'],
+    kemMotTrong: ['TK_BAY_KEP_THU_HOI_VON'],
+    san: 'CAO',
+    hoKichBan: 'ho_tro_thu_hoi_von',
+    giaiThich: 'Không có dịch vụ "hacker mũ trắng", "luật sư thu hồi vốn" hay cơ quan nào gọi điện thu phí để lấy lại tiền đã bị lừa — đây là bẫy lừa lần hai.',
+  },
+  {
+    ma: 'CH_GIAO_HANG_HOI_VIEN',
+    yeuCau: ['TK_GIAO_HANG'],
+    kemMotTrong: ['TK_BAY_HOI_VIEN_SHIPPER'],
+    san: 'CAO',
+    hoKichBan: 'gia_danh_giao_hang',
+    giaiThich: 'Đơn vị giao hàng không có cái gọi là "chuyển nhầm tài khoản hội viên tự động trừ tiền hàng tháng" và không yêu cầu bấm link hay gửi OTP để hủy gói.',
+  },
+  {
+    ma: 'CH_TRUONG_HOC_HOC_PHI',
+    yeuCau: ['TK_GIA_DANH_TRUONG_HOC'],
+    kemMotTrong: ['TK_OTP_MAT_KHAU', 'TK_CHUYEN_TIEN', 'TK_TRUY_CAP_LINK', 'TK_CAI_APP_TRO_NANG'],
+    san: 'CAO',
+    hoKichBan: 'gia_danh_truong_hoc',
+    giaiThich: 'Nhà trường không yêu cầu đọc mã OTP 6 số, tải tệp lạ hay chuyển khoản gấp để làm học bạ điện tử hoặc xử lý lỗi học phí.',
+  },
+  {
+    ma: 'CH_GIA_DANH_SEP',
+    yeuCau: ['TK_GIA_DANH_SEP'],
+    kemMotTrong: ['TK_MUA_VANG_TIEN_MAT', 'TK_CHUYEN_TIEN', 'TK_GIU_BI_MAT', 'TK_OTP_MAT_KHAU'],
+    san: 'CAO',
+    hoKichBan: 'gia_danh_sep_bec',
+    giaiThich: 'Yêu cầu giữ bí mật, ra ngân hàng rút tiền hoặc mua vàng chuyển gấp theo lệnh "sếp" qua điện thoại rất dễ là giả danh. Hãy gọi lại số cũ đã lưu.',
+  },
+  {
+    ma: 'CH_CLICKFIX_HO_TRO_KY_THUAT',
+    yeuCau: ['TK_CLICKFIX_HO_TRO_KY_THUAT'],
+    kemMotTrong: ['TK_CLICKFIX_HO_TRO_KY_THUAT', 'TK_CAI_APP_TRO_NANG'],
+    san: 'CAO',
+    hoKichBan: 'ho_tro_ky_thuat',
+    giaiThich: 'Hỗ trợ kỹ thuật hay ngân hàng hợp pháp không bao giờ bảo mở hộp thoại Run (Windows + R) hay dán lệnh PowerShell/mshta trên máy tính.',
+  },
+  {
+    ma: 'CH_VI_TIEN_AO_SEED',
+    yeuCau: ['TK_VI_TIEN_AO_SEED_PHRASE'],
+    kemMotTrong: ['TK_VI_TIEN_AO_SEED_PHRASE', 'TK_CHUYEN_TIEN', 'TK_THE_QUA_TANG_TIEN_AO'],
+    san: 'CAO',
+    hoKichBan: 'vi_tien_ao_seed_phrase',
+    giaiThich: 'Không bao giờ đọc 12 hoặc 24 cụm từ khôi phục (seed phrase) hay kết nối ví USDT qua đường dẫn hoặc hướng dẫn từ cuộc gọi lạ.',
+  },
+  {
+    ma: 'CH_TU_THIEN_KHAN_GIA',
+    yeuCau: ['TK_TU_THIEN_KHAN_GIA'],
+    kemMotTrong: ['TK_TU_THIEN_KHAN_GIA'],
+    san: 'NGHI_NGO',
+    hoKichBan: 'gia_danh_tu_thien',
+    giaiThich: 'Lời kêu gọi cứu trợ thiên tai, từ thiện, nhà chùa hoặc bạn học gặp nạn đòi chuyển gấp vào tài khoản cá nhân cần gọi trực tiếp số quen hoặc Mặt trận Tổ quốc xác minh.',
+  },
+  {
+    ma: 'CH_DICH_VU_THIET_YEU',
+    yeuCau: ['TK_CHUYEN_HUONG_CUOC_GOI'],
+    kemMotTrong: ['TK_CHUYEN_HUONG_CUOC_GOI', 'TK_GIA_DANH_CO_QUAN', 'TK_DE_DOA_PHAP_LY'],
+    san: 'CAO',
+    hoKichBan: 'gia_danh_dich_vu_thiet_yeu',
+    giaiThich: 'Không bấm cú pháp chuyển hướng cuộc gọi (**21*, *21*...) theo người lạ — thao tác đó chuyển toàn bộ cuộc gọi và mã OTP sang máy kẻ gian.',
+  },
+  {
+    ma: 'CH_CAI_APP_CHUYEN_QUYEN',
+    yeuCau: ['TK_CAI_APP_TRO_NANG'],
+    kemMotTrong: ['TK_CAI_APP_TRO_NANG', 'TK_SINH_TRAC_NFC'],
+    san: 'CAO',
+    hoKichBan: 'chiem_quyen_thiet_bi',
+    giaiThich: 'Không tải file đính kèm, file APK hay bật Trợ năng/chia sẻ màn hình theo hướng dẫn qua điện thoại — dù người gọi tự xưng cán bộ hay hỗ trợ kỹ thuật.',
+  },
+  {
     ma: 'CH_CO_QUAN_TIEN',
     yeuCau: ['TK_GIA_DANH_CO_QUAN'],
-    kemMotTrong: ['TK_CHUYEN_TIEN', 'TK_TAI_KHOAN_AN_TOAN', 'TK_DE_DOA_PHAP_LY'],
+    kemMotTrong: ['TK_CHUYEN_TIEN', 'TK_TAI_KHOAN_AN_TOAN', 'TK_DE_DOA_PHAP_LY', 'TK_CAI_APP_TRO_NANG', 'TK_MUA_VANG_TIEN_MAT'],
     san: 'CAO',
     hoKichBan: 'gia_danh_cong_an',
-    giaiThich: 'Cơ quan Công an, Tòa án, Điện lực hay Bảo hiểm không làm việc đòi chuyển tiền hoặc đe dọa qua điện thoại.',
+    giaiThich: 'Cơ quan Công an, UBND xã/phường, Tòa án, Điện lực, Cấp nước hay Bảo hiểm không làm việc đòi chuyển tiền, cài file VNeID hay đe dọa qua điện thoại.',
   },
   {
     ma: 'CH_NGAN_HANG_OTP',
     yeuCau: ['TK_GIA_DANH_NGAN_HANG'],
-    kemMotTrong: ['TK_OTP_MAT_KHAU', 'TK_TRUY_CAP_LINK', 'TK_CAI_APP_TRO_NANG'],
+    kemMotTrong: ['TK_OTP_MAT_KHAU', 'TK_SO_THE_CVV', 'TK_SINH_TRAC_NFC', 'TK_TRUY_CAP_LINK', 'TK_CAI_APP_TRO_NANG', 'TK_MUA_VANG_TIEN_MAT'],
     san: 'CAO',
     hoKichBan: 'gia_danh_ngan_hang',
-    giaiThich: 'Ngân hàng không gọi điện hỏi mã OTP, mật khẩu hay yêu cầu bấm vào đường dẫn lạ.',
+    giaiThich: 'Ngân hàng không gọi điện hỏi mã OTP, số CVV, bảo áp thẻ CCCD/ATM vào lưng điện thoại qua NFC hay quét FaceID nâng hạn mức qua cuộc gọi.',
   },
   {
     ma: 'CH_CON_CHAU_TAI_NAN_TIEN',
@@ -315,6 +503,14 @@ const CONG_HUONG_THU_KY = Object.freeze([
     san: 'CAO',
     hoKichBan: 'gia_danh_nguoi_than',
     giaiThich: 'Cuộc gọi có dấu hiệu thường gặp khi mạo danh người thân báo tai nạn để đòi tiền gấp. Hãy gọi lại vào số cũ của con cháu.',
+  },
+  {
+    ma: 'CH_BAO_TIN_TAI_NAN_DOI_TIEN',
+    yeuCau: ['TK_KHAN_CAP_Y_TE'],
+    kemMotTrong: ['TK_CHUYEN_TIEN', 'TK_GIU_BI_MAT', 'TK_THE_QUA_TANG_TIEN_AO'],
+    san: 'CAO',
+    hoKichBan: 'gia_danh_nguoi_than',
+    giaiThich: 'Cuộc gọi báo người thân gặp nạn tại phòng cấp cứu kèm yêu cầu chuyển tiền gấp hoặc giữ bí mật. Khoan chuyển — hãy tự gọi lại số cũ của gia đình và bệnh viện.',
   },
   {
     ma: 'CH_GIAO_HANG_LINK',
@@ -442,7 +638,13 @@ function trichTinHieuThuKy(vanBan = '') {
   const thucThe = trichThucTheCuocGoi(goc);
 
   let callerClaim = 'Người gọi chưa nêu rõ đơn vị hoặc danh tính';
-  if (maTinHieu.includes('TK_GIA_DANH_CO_QUAN')) {
+  if (maTinHieu.includes('TK_BAY_KEP_THU_HOI_VON')) {
+    callerClaim = 'Người gọi tự xưng đơn vị hỗ trợ thu hồi vốn / an ninh mạng';
+  } else if (maTinHieu.includes('TK_GIA_DANH_TRUONG_HOC')) {
+    callerClaim = 'Người gọi tự xưng giáo viên / nhà trường / phòng tài chính';
+  } else if (maTinHieu.includes('TK_GIA_DANH_SEP')) {
+    callerClaim = 'Người gọi tự xưng cấp trên / giám đốc / kế toán';
+  } else if (maTinHieu.includes('TK_GIA_DANH_CO_QUAN')) {
     callerClaim = 'Người gọi tự xưng cơ quan chức năng / công an / đơn vị dịch vụ công';
   } else if (maTinHieu.includes('TK_GIA_DANH_NGAN_HANG')) {
     callerClaim = 'Người gọi tự xưng nhân viên ngân hàng / ví điện tử';
@@ -706,7 +908,7 @@ function danhGiaLuotCuocGoi({
     };
   }
 
-  const coHenTrucTiepTaiQuay = /\b(tai quay|ra tru so|ghe chi nhanh|lay ket qua truc tiep)\b/i.test(
+  const coHenTrucTiepTaiQuay = /\b(tai quay|ra tru so|ghe chi nhanh|lay ket qua truc tiep|hop phu huynh|tai truong)\b/i.test(
     boDauCoBan(vanBanSach)
   );
   const laThongThuongRo =
@@ -765,12 +967,525 @@ function danhGiaLuotCuocGoi({
   };
 }
 
+/**
+ * ═════════ SPEAKERPHONE CO-PILOT (`loa_ngoai_tai_cho`) ═════════
+ * Hỗ trợ bác khi đang bật loa ngoài nói chuyện trực tiếp:
+ * - Gợi ý từng bước tại chỗ (không nói "an toàn", không lộ dữ liệu nhạy cảm).
+ * - Kịch bản từ chối / cúp máy lịch sự theo đúng họ kịch bản.
+ * - Tóm tắt sạch cho gia đình (§6.9: không hội thoại thô, không số CCCD/STK/SĐT đầy đủ).
+ */
+const KICH_BAN_CUP_MAY_LICH_SU = Object.freeze({
+  gia_danh_cong_an: Object.freeze({
+    vi: [
+      'Tôi đang bận việc gia đình. Nếu có giấy mời hay giấy triệu tập chính thức, vui lòng gửi về Công an phường/xã nơi tôi cư trú để tôi ra làm việc trực tiếp. Xin phép cúp máy ạ.',
+      'Nguyên tắc gia đình tôi là không giải quyết giấy tờ hay tiền bạc qua điện thoại. Con cháu tôi sẽ kiểm tra trực tiếp tại trụ sở phường/xã. Chào anh chị.',
+    ],
+    en: [
+      'I am busy with family matters. Please send any official summons to my local police station where I can verify in person. Goodbye.',
+      'My family never handles legal matters or transfers over the phone. I will check directly at the local office. Goodbye.',
+    ],
+  }),
+  gia_danh_ngan_hang: Object.freeze({
+    vi: [
+      'Tôi không xử lý thẻ, mật khẩu, mã OTP hay áp thẻ CCCD qua NFC trên điện thoại. Có việc cần tôi sẽ tự mang căn cước ra chi nhánh ngân hàng gần nhà làm việc trực tiếp. Xin phép chào nhé.',
+      'Con cháu tôi đang quản lý việc ngân hàng, tôi xin phép cúp máy để tự gọi số tổng đài in sau mặt thẻ kiểm tra lại.',
+    ],
+    en: [
+      'I never verify cards, passwords, OTP codes, NFC card taps, or FaceID over a phone call. I will visit my bank branch in person or call the number on the back of my card. Goodbye.',
+    ],
+  }),
+  gia_danh_nguoi_than: Object.freeze({
+    vi: [
+      'Để bác tắt máy rồi tự gọi lại vào số cũ của con/cháu trong danh bạ cho chắc chắn nhé, lát bác liên hệ lại.',
+      'Nhà bác có quy tắc phải gọi xác minh qua người nhà trước khi chuyển tiền, bác xin phép cúp máy kiểm tra lại với gia đình ngay bây giờ.',
+    ],
+    en: [
+      'Let me hang up now and call my family member back directly on their saved number to confirm. Talk soon.',
+    ],
+  }),
+  bao_tin_nguoi_than_gap_nan: Object.freeze({
+    vi: [
+      'Tôi đã ghi nhận tên bệnh viện, xin phép cúp máy ngay để gọi trực tiếp cho người thân và tổng đài bệnh viện xác minh trước.',
+    ],
+    en: [
+      'Thank you for letting me know. I am hanging up now to call my family and the hospital switchboard directly to verify.',
+    ],
+  }),
+  gia_danh_giao_hang: Object.freeze({
+    vi: [
+      'Tôi không bấm đường dẫn lạ, không hủy gói hội viên hay chuyển khoản trước qua điện thoại. Nếu có đơn thật thì gửi đúng quy trình bưu cục hoặc thu tiền khi giao tận tay. Xin phép cúp máy.',
+    ],
+    en: [
+      'I do not open links, process membership cancellations, or prepay over the phone for deliveries. I will check directly inside the official courier app. Goodbye.',
+    ],
+  }),
+  chiem_quyen_thiet_bi: Object.freeze({
+    vi: [
+      'Điện thoại của tôi do con cháu quản lý, tôi không tự cài ứng dụng, bật trợ năng, áp thẻ NFC hay chia sẻ màn hình qua điện thoại đâu ạ. Xin phép dừng cuộc gọi tại đây.',
+    ],
+    en: [
+      'My family manages my phone settings, so I will not install apps, tap cards via NFC, or share my screen over a call. Goodbye.',
+    ],
+  }),
+  ho_tro_ky_thuat: Object.freeze({
+    vi: [
+      'Tôi không tự mở hộp thoại Run, không nhấn tổ hợp phím Windows + R, không sao chép lệnh máy tính hay cài phần mềm điều khiển từ xa qua điện thoại. Con cháu tôi sẽ kiểm tra trực tiếp. Xin phép cúp máy.',
+    ],
+    en: [
+      'I never press Windows+R, run PowerShell commands, or install remote-support tools like UltraViewer or QuickSupport during an unsolicited call. Goodbye.',
+    ],
+  }),
+  vi_tien_ao_seed_phrase: Object.freeze({
+    vi: [
+      'Tôi tuyệt đối không đọc 12 hay 24 cụm từ khôi phục ví, không kết nối ví và không mở khóa tài khoản tiền số theo hướng dẫn qua điện thoại. Xin phép cúp máy.',
+    ],
+    en: [
+      'I never share my 12 or 24 recovery seed words, connect a wallet, or approve wallet prompts over a call. Goodbye.',
+    ],
+  }),
+  gia_danh_tu_thien: Object.freeze({
+    vi: [
+      'Gia đình tôi chỉ đóng góp từ thiện, cứu trợ hoặc thăm hỏi cựu học sinh sau khi tự gọi lại số lưu sẵn của người quen hoặc qua kênh chính thức của Mặt trận Tổ quốc địa phương. Xin chào.',
+    ],
+    en: [
+      'Our family verifies charity, disaster relief, or alumni appeals directly through official local channels or saved personal numbers before donating. Goodbye.',
+    ],
+  }),
+  gia_danh_co_quan_thue: Object.freeze({
+    vi: [
+      'Tôi sẽ tự ra bộ phận một cửa hoặc nhờ con cháu tra cứu trên cổng chính thức, không làm thủ tục thuế hay bảo hiểm qua điện thoại. Xin chào.',
+    ],
+    en: [
+      'I will verify tax or social insurance matters directly at the local office with my family. Goodbye.',
+    ],
+  }),
+  gia_danh_dich_vu_thiet_yeu: Object.freeze({
+    vi: [
+      'Tôi sẽ tự gọi tổng đài chính thức ghi trên hóa đơn điện nước và tuyệt đối không bấm cú pháp chuyển hướng cuộc gọi (**21*...). Xin phép cúp máy ạ.',
+    ],
+    en: [
+      'I will call the official utility hotline printed on my bill and will not dial call-forwarding codes like **21*. Goodbye.',
+    ],
+  }),
+  bat_coc_online: Object.freeze({
+    vi: [
+      'Tôi không tự cách ly, không thuê phòng một mình và không làm việc qua video. Nếu cần làm việc chính thức, tôi sẽ cùng gia đình trực tiếp tới trụ sở Công an phường/xã. Xin phép cúp máy.',
+    ],
+    en: [
+      'I will never isolate myself, book a hotel room, or attend an online video interrogation. Any official matter must go through my local police station with my family present. Goodbye.',
+    ],
+  }),
+  gia_danh_truong_hoc: Object.freeze({
+    vi: [
+      'Việc học bạ hay học phí gia đình tôi sẽ liên hệ trực tiếp giáo viên chủ nhiệm qua số đã lưu và văn phòng nhà trường, không đọc mã 6 số qua điện thoại. Xin chào.',
+    ],
+    en: [
+      'Our family verifies tuition and student records directly with the school office or saved teacher contact, never by reading 6-digit codes over the phone. Goodbye.',
+    ],
+  }),
+  ho_tro_thu_hoi_von: Object.freeze({
+    vi: [
+      'Gia đình tôi không làm việc với dịch vụ thu hồi vốn qua điện thoại hay đóng phí giải ngân để nhận lại tiền. Có việc tôi sẽ trình báo trực tiếp công an địa phương. Xin phép cúp máy.',
+    ],
+    en: [
+      'We do not pay advance fees or work with fund-recovery services over the phone. We report directly to local authorities in person. Goodbye.',
+    ],
+  }),
+  gia_danh_sep_bec: Object.freeze({
+    vi: [
+      'Nguyên tắc bên tôi là mọi lệnh rút tiền mặt, mua vàng hay chuyển khoản gấp phải xác nhận trực tiếp bằng cuộc gọi video gặp mặt hoặc ký duyệt trực tiếp tại văn phòng. Xin phép tắt máy gọi lại kiểm tra.',
+    ],
+    en: [
+      'Our policy requires direct in-person or known-number verification before withdrawing cash, buying gold, or wiring funds. I am hanging up to verify directly. Goodbye.',
+    ],
+  }),
+  du_dau_tu_loi_nhuan_cao: Object.freeze({
+    vi: [
+      'Mọi chuyện tiền bạc và đầu tư tôi đều phải bàn với con cháu trong nhà trước, không quyết định qua điện thoại hay nhóm chat. Xin phép chào.',
+    ],
+    en: [
+      'I always discuss financial or investment decisions with my family in person first and never commit over the phone. Goodbye.',
+    ],
+  }),
+  lua_tinh_cam: Object.freeze({
+    vi: [
+      'Hiện tại tôi đang bận việc gia đình và không gửi tiền hay đóng phí qua mạng hoặc điện thoại. Xin phép cúp máy nhé.',
+    ],
+    en: [
+      'I am busy with family right now and never send money or fees over the phone or messaging apps. Goodbye.',
+    ],
+  }),
+  moi_thong_tin_rieng: Object.freeze({
+    vi: [
+      'Tôi không cung cấp địa chỉ, thông tin căn cước hay tài khoản qua điện thoại. Xin phép kết thúc cuộc gọi tại đây.',
+    ],
+    en: [
+      'I do not share my address, ID number, or bank details over the phone. Goodbye.',
+    ],
+  }),
+  mac_dinh: Object.freeze({
+    vi: [
+      'Xin lỗi, tôi đang có việc bận và nguyên tắc gia đình là không xử lý tiền bạc hay giấy tờ qua điện thoại. Xin phép cúp máy ạ.',
+      'Để tôi hỏi lại ý kiến con cháu trước rồi gia đình tự liên hệ qua kênh chính thức sau nhé. Chào anh chị.',
+    ],
+    en: [
+      'Excuse me, I am busy right now and never handle money or personal documents over the phone. Goodbye.',
+      'Let me check with my family first and contact the official channel directly if needed. Goodbye.',
+    ],
+  }),
+});
+
+function chuanHoaHoChoCupMay(hoKichBan, { nhanRuiRo, trangThaiPhanLoai, maTinHieu = [] } = {}) {
+  if (hoKichBan && KICH_BAN_CUP_MAY_LICH_SU[hoKichBan]) return hoKichBan;
+  if (trangThaiPhanLoai === 'khan_cap') return 'bao_tin_nguoi_than_gap_nan';
+  if (Array.isArray(maTinHieu)) {
+    if (maTinHieu.includes('TK_CLICKFIX_HO_TRO_KY_THUAT')) {
+      return 'ho_tro_ky_thuat';
+    }
+    if (maTinHieu.includes('TK_VI_TIEN_AO_SEED_PHRASE')) {
+      return 'vi_tien_ao_seed_phrase';
+    }
+    if (maTinHieu.includes('TK_BAT_COC_ONLINE')) {
+      return 'bat_coc_online';
+    }
+    if (maTinHieu.includes('TK_TU_THIEN_KHAN_GIA')) {
+      return 'gia_danh_tu_thien';
+    }
+    if (maTinHieu.includes('TK_BAY_KEP_THU_HOI_VON') || maTinHieu.includes('ID_RECOVERY_SUPPORT_IMPERSONATION')) {
+      return 'ho_tro_thu_hoi_von';
+    }
+    if (maTinHieu.includes('TK_CHUYEN_HUONG_CUOC_GOI')) {
+      return 'gia_danh_dich_vu_thiet_yeu';
+    }
+    if (maTinHieu.includes('TK_BAY_HOI_VIEN_SHIPPER')) {
+      return 'gia_danh_giao_hang';
+    }
+    if (maTinHieu.includes('TK_CAI_APP_TRO_NANG') || maTinHieu.includes('DEV_REMOTE_CONTROL_APP') || maTinHieu.includes('DEV_SCREEN_SHARE_BANKING')) {
+      return 'chiem_quyen_thiet_bi';
+    }
+    if (maTinHieu.includes('TK_SINH_TRAC_NFC') || maTinHieu.includes('TK_SO_THE_CVV') || maTinHieu.includes('TK_GIA_DANH_NGAN_HANG') || maTinHieu.includes('ID_BANK_IMPERSONATION')) {
+      return 'gia_danh_ngan_hang';
+    }
+    if (maTinHieu.includes('TK_GIA_DANH_TRUONG_HOC')) {
+      return 'gia_danh_truong_hoc';
+    }
+    if (maTinHieu.includes('TK_GIA_DANH_SEP') || maTinHieu.includes('ID_EMPLOYER_JOB_IMPERSONATION')) {
+      return 'gia_danh_sep_bec';
+    }
+    if (maTinHieu.includes('TK_GIA_DANH_CO_QUAN') || maTinHieu.includes('ID_AUTHORITY_IMPERSONATION')) {
+      return 'gia_danh_cong_an';
+    }
+    if (maTinHieu.includes('TK_GIA_DANH_CON_CHAU') || maTinHieu.includes('ID_FAMILY_IMPERSONATION')) {
+      return 'gia_danh_nguoi_than';
+    }
+    if (maTinHieu.includes('TK_MOI_THONG_TIN_RIENG')) {
+      return 'moi_thong_tin_rieng';
+    }
+  }
+  if (nhanRuiRo === 'CAO' || nhanRuiRo === 'NGHI_NGO') return 'mac_dinh';
+  return 'mac_dinh';
+}
+
+function layKichBanCupMayLichSu(hoKichBan = null, tuyChon = {}) {
+  const ngonNgu = tuyChon?.lang === 'en' ? 'en' : 'vi';
+  const khoa = chuanHoaHoChoCupMay(hoKichBan, tuyChon);
+  const goi = KICH_BAN_CUP_MAY_LICH_SU[khoa] || KICH_BAN_CUP_MAY_LICH_SU.mac_dinh;
+  const danhSach = (goi[ngonNgu] || goi.vi).map((cau) => locLoiDapThuKy(cau));
+  return {
+    maKichBan: khoa,
+    cauChinh: danhSach[0],
+    cacLuaChon: danhSach,
+  };
+}
+
+function cheSoDienThoai(so = '') {
+  const s = String(so || '').trim();
+  if (!s || s === 'Số lạ') return 'Số lạ';
+  if (/^\d{1,4}\*{2,}\d{1,4}$/.test(s)) return s.slice(0, 30);
+  const chiSo = s.replace(/\D/g, '');
+  if (chiSo.length < 7) return s.replace(/\*/g, '').slice(0, 24) || 'Số lạ';
+  return `${chiSo.slice(0, 4)}***${chiSo.slice(-3)}`;
+}
+
+/**
+ * Tạo bản tóm tắt trạng thái sạch cho gia đình (§6.9 & §4.1 & §11):
+ * Không hội thoại thô, không số tài khoản/CCCD/SĐT đầy đủ, không hứa "an toàn".
+ */
+function taoTomTatGiaDinh(duLieu = {}, tuyChon = {}) {
+  const ngonNgu = tuyChon?.lang === 'en' ? 'en' : 'vi';
+  const nhanRuiRo = ['CAO', 'NGHI_NGO', 'CHUA_THAY'].includes(duLieu.nhanRuiRo)
+    ? duLieu.nhanRuiRo
+    : 'CHUA_THAY';
+  const trangThaiPhanLoai = duLieu.trangThaiPhanLoai || 'khong_du_thong_tin';
+  const hoKichBan = duLieu.hoKichBan || null;
+  const tinHieu = Array.from(new Set(
+    (Array.isArray(duLieu.signals) ? duLieu.signals : [])
+      .filter((m) => typeof m === 'string' && /^[A-Za-z][A-Za-z0-9_]{1,64}$/.test(m))
+  )).slice(0, 12);
+
+  const soNguoiGoiDaChe = cheSoDienThoai(duLieu.soNguoiGoi || 'Số lạ');
+  const callerClaim = locLoiDapThuKy(
+    String(duLieu.callerClaim || duLieu.caller_claim || 'Người gọi chưa nêu rõ danh tính').slice(0, 140)
+  );
+
+  let tomTatNgan;
+  if (trangThaiPhanLoai === 'khan_cap') {
+    tomTatNgan = ngonNgu === 'en'
+      ? `Caller (${soNguoiGoiDaChe}) reported a medical/family emergency. Family should verify directly via saved phone numbers.`
+      : `Cuộc gọi (${soNguoiGoiDaChe}) báo tình huống khẩn cấp. Gia đình cần gọi kiểm tra trực tiếp qua số lưu sẵn ngay.`;
+  } else if (nhanRuiRo === 'CAO') {
+    tomTatNgan = ngonNgu === 'en'
+      ? `High-risk scam indicators detected on speakerphone call (${soNguoiGoiDaChe}). Advised polite hang-up and family check-in.`
+      : `Phát hiện dấu hiệu rủi ro cao khi nghe loa ngoài (${soNguoiGoiDaChe}). Đã gợi ý câu cúp máy lịch sự và báo người thân kiểm tra.`;
+  } else if (nhanRuiRo === 'NGHI_NGO' || trangThaiPhanLoai === 'dang_ngo') {
+    tomTatNgan = ngonNgu === 'en'
+      ? `Suspicious request or unverified claim on call (${soNguoiGoiDaChe}). Remind family member not to share codes or transfer money.`
+      : `Cuộc gọi (${soNguoiGoiDaChe}) có nội dung cần cảnh giác. Nhắc bác chưa làm theo và trao đổi lại với gia đình.`;
+  } else {
+    tomTatNgan = ngonNgu === 'en'
+      ? `No clear risk signals found yet in the reviewed turn from ${soNguoiGoiDaChe}; caller identity remains unverified.`
+      : `Chưa thấy dấu hiệu rủi ro rõ ràng trong lượt vừa nghe từ ${soNguoiGoiDaChe}; danh tính thật của người gọi chưa được xác minh.`;
+  }
+
+  const khuyenNghiGiaDinh = [];
+  if (nhanRuiRo === 'CAO' || trangThaiPhanLoai === 'khan_cap') {
+    khuyenNghiGiaDinh.push('goi_hoi_tham_bac_ngay');
+  }
+  if (tinHieu.some((s) => s.startsWith('DEV_') || s === 'TK_CAI_APP_TRO_NANG')) {
+    khuyenNghiGiaDinh.push('kiem_tra_may_co_cai_app_la_khong');
+  }
+  if (tinHieu.some((s) => s.startsWith('FIN_') || s.startsWith('CRED_') || s === 'TK_CHUYEN_TIEN' || s === 'TK_OTP_MAT_KHAU')) {
+    khuyenNghiGiaDinh.push('nhac_chua_chuyen_tien_chua_doc_otp');
+  }
+  if (khuyenNghiGiaDinh.length === 0) {
+    khuyenNghiGiaDinh.push('giu_lien_lac_kiem_tra_lai_voi_bac');
+  }
+
+  return {
+    cheDo: duLieu.cheDo || CHE_DO_LOA_NGOAI,
+    soNguoiGoiDaChe,
+    nhanRuiRo,
+    trangThaiPhanLoai,
+    hoKichBan,
+    callerClaim,
+    tinHieu,
+    mucDoKhanCap: duLieu.urgency || 'normal',
+    hanhDongKhuyenNghi: duLieu.recommendedAction || duLieu.recommended_action || 'wait_caller',
+    tomTatNgan: locLoiDapThuKy(tomTatNgan),
+    khuyenNghiGiaDinh,
+  };
+}
+
+const RANK_TRANG_THAI_THU_KY = Object.freeze({
+  khong_du_thong_tin: 0,
+  thong_thuong: 1,
+  loi_he_thong: 2,
+  dang_ngo: 3,
+  khan_cap: 4,
+});
+const RANK_DO_TIN_CAY_THU_KY = Object.freeze({ low: 0, medium: 1, high: 2 });
+const RANK_KHAN_CAP_THU_KY = Object.freeze({ normal: 0, needs_review: 1, emergency: 2 });
+
+function chonGiaTriCaoHon(cu = {}, moi = {}, khongNgheRo = false) {
+  const nhanCu = ['CHUA_THAY', 'NGHI_NGO', 'CAO'].includes(cu.nhanRuiRo) ? cu.nhanRuiRo : 'CHUA_THAY';
+  const nhanMoi = ['CHUA_THAY', 'NGHI_NGO', 'CAO'].includes(moi.nhanRuiRo) ? moi.nhanRuiRo : 'CHUA_THAY';
+  const nhanRuiRo = nangNhan(nhanCu, nhanMoi);
+
+  const ttCu = cu.trangThaiPhanLoai || 'khong_du_thong_tin';
+  const ttMoi = moi.trangThaiPhanLoai || 'khong_du_thong_tin';
+  let trangThaiPhanLoai;
+  if (nhanMoi === 'CAO' && ttMoi === 'dang_ngo') {
+    trangThaiPhanLoai = 'dang_ngo';
+  } else if (nhanRuiRo === 'CAO' && (ttCu === 'dang_ngo' || ttMoi === 'dang_ngo')) {
+    trangThaiPhanLoai = 'dang_ngo';
+  } else if ((RANK_TRANG_THAI_THU_KY[ttMoi] || 0) >= (RANK_TRANG_THAI_THU_KY[ttCu] || 0)) {
+    trangThaiPhanLoai = ttMoi;
+  } else {
+    trangThaiPhanLoai = ttCu;
+  }
+
+  const tinHieuTho = Array.from(new Set([
+    ...(Array.isArray(cu.signals) ? cu.signals : []),
+    ...(Array.isArray(moi.signals) ? moi.signals : []),
+  ]));
+  const coTinHieuThat = tinHieuTho.some((s) => s !== 'khong_nghe_ro');
+  const signals = coTinHieuThat ? tinHieuTho.filter((s) => s !== 'khong_nghe_ro') : tinHieuTho;
+
+  const cuCoCao = nhanCu === 'CAO' && Boolean(cu.hoKichBan);
+  const moiCoCao = nhanMoi === 'CAO' && Boolean(moi.hoKichBan);
+  let hoKichBan = null;
+  if (cuCoCao && !moiCoCao) {
+    hoKichBan = cu.hoKichBan;
+  } else if (moi.hoKichBan && moi.hoKichBan !== 'yeu_cau_nhay_cam') {
+    hoKichBan = moi.hoKichBan;
+  } else if (cu.hoKichBan && cu.hoKichBan !== 'yeu_cau_nhay_cam') {
+    hoKichBan = cu.hoKichBan;
+  } else {
+    hoKichBan = moi.hoKichBan || cu.hoKichBan || null;
+  }
+
+  const diemRuiRo = Math.max(Number(cu.diemRuiRo) || 0, Number(moi.diemRuiRo) || 0);
+  const urgency = (RANK_KHAN_CAP_THU_KY[moi.urgency] || 0) >= (RANK_KHAN_CAP_THU_KY[cu.urgency] || 0)
+    ? (moi.urgency || 'normal')
+    : (cu.urgency || 'normal');
+  const confidence = (RANK_DO_TIN_CAY_THU_KY[moi.confidence] || 0) >= (RANK_DO_TIN_CAY_THU_KY[cu.confidence] || 0)
+    ? (moi.confidence || 'low')
+    : (cu.confidence || 'low');
+
+  const thucThe = {
+    tenTuXung: moi.thucThe?.tenTuXung || cu.thucThe?.tenTuXung || null,
+    donViTuXung: moi.thucThe?.donViTuXung || cu.thucThe?.donViTuXung || null,
+    soTienDeCap: moi.thucThe?.soTienDeCap || cu.thucThe?.soTienDeCap || null,
+    duongDanDeCap: moi.thucThe?.duongDanDeCap || cu.thucThe?.duongDanDeCap || null,
+  };
+
+  const giuThongTinCu =
+    khongNgheRo
+    || THU_TU_NHAN.indexOf(nhanMoi) < THU_TU_NHAN.indexOf(nhanCu)
+    || (RANK_TRANG_THAI_THU_KY[ttMoi] || 0) < (RANK_TRANG_THAI_THU_KY[ttCu] || 0);
+
+  return {
+    nhanRuiRo,
+    trangThaiPhanLoai,
+    signals,
+    hoKichBan,
+    diemRuiRo,
+    urgency,
+    confidence,
+    thucThe,
+    callerClaim: (giuThongTinCu && cu.callerClaim) ? cu.callerClaim : (moi.callerClaim || cu.callerClaim || ''),
+    purpose: (giuThongTinCu && cu.purpose) ? cu.purpose : (moi.purpose || cu.purpose || ''),
+    summary: (giuThongTinCu && cu.summary) ? cu.summary : (moi.summary || cu.summary || ''),
+    giaiThichChoBac: (giuThongTinCu && cu.giaiThichChoBac) ? cu.giaiThichChoBac : (moi.giaiThichChoBac || cu.giaiThichChoBac || ''),
+    recommendedAction: (giuThongTinCu && cu.recommendedAction) ? cu.recommendedAction : (moi.recommendedAction || cu.recommendedAction || 'wait_caller'),
+    nenCupMaySticky: Boolean(cu.nenCupMay || cu.coPilot?.nenCupMay),
+  };
+}
+
+/**
+ * Đánh giá từng lượt cho chế độ Speakerphone Co-Pilot (`loa_ngoai_tai_cho`).
+ * Dùng chung `danhGiaLuotCuocGoi` → đi qua `pipeline.analyze()` / `decision-engine.js` duy nhất (§4.2).
+ * Nếu truyền `trangThaiTruoc`, luôn gộp đơn điệu (không bao giờ hạ mức hay mất tín hiệu đã bắt).
+ */
+function danhGiaLuotCoPilot({
+  toanBoLoiNguoiGoi = '',
+  daHoiLamRo = false,
+  soLuotHoiLaiKhongRo = 0,
+  khongNgheRo = false,
+  aiLoi = false,
+  aiTomTat = null,
+  soNguoiGoi = 'Số lạ',
+  ketThucCuocGoi = false,
+  trangThaiTruoc = null,
+  lang = 'vi',
+} = {}) {
+  const kqGoc = danhGiaLuotCuocGoi({
+    toanBoLoiNguoiGoi,
+    daHoiLamRo,
+    soLuotHoiLaiKhongRo,
+    khongNgheRo,
+    aiLoi,
+    aiTomTat,
+  });
+
+  const kqHopNhat = trangThaiTruoc
+    ? chonGiaTriCaoHon(trangThaiTruoc, kqGoc, Boolean(khongNgheRo || String(toanBoLoiNguoiGoi || '').trim().length < 3))
+    : {
+        ...kqGoc,
+        nenCupMaySticky: false,
+      };
+
+  const nhanCuoi = kqHopNhat.nhanRuiRo;
+  const trangThaiCuoi = kqHopNhat.trangThaiPhanLoai;
+  const hoKichBanCuoi = kqHopNhat.hoKichBan;
+  const signalsCuoi = kqHopNhat.signals;
+
+  const nenCupMay = Boolean(
+    kqHopNhat.nenCupMaySticky
+    || nhanCuoi === 'CAO'
+    || trangThaiCuoi === 'dang_ngo'
+    || trangThaiCuoi === 'khan_cap'
+  );
+
+  const kichBanCupMayLichSu = layKichBanCupMayLichSu(hoKichBanCuoi, {
+    nhanRuiRo: nhanCuoi,
+    trangThaiPhanLoai: trangThaiCuoi,
+    maTinHieu: signalsCuoi,
+    lang,
+  });
+
+  let goiYNguoiNghe;
+  const buocTiepTheo = [];
+
+  if (nhanCuoi === 'CAO') {
+    goiYNguoiNghe = lang === 'en'
+      ? 'Pause immediately! This call shows high-risk scam patterns. Read the polite hang-up line below, end the call, and call family.'
+      : 'Khoan làm theo! Cuộc gọi có dấu hiệu thường gặp trong các vụ lừa đảo. Bác đọc câu từ chối lịch sự bên dưới rồi tắt máy và gọi con cháu ngay.';
+    buocTiepTheo.push('khong_doc_otp_khong_chuyen_tien', 'doc_cau_cup_may_lich_su', 'tat_may_va_bao_nguoi_than');
+  } else if (trangThaiCuoi === 'khan_cap') {
+    goiYNguoiNghe = lang === 'en'
+      ? 'Stay calm and do not transfer money yet. Hang up politely and call your relative or the hospital directly on a saved number.'
+      : 'Bác giữ bình tĩnh, khoan chuyển tiền ngay. Hãy đọc câu cúp máy bên dưới rồi tự gọi vào số cũ của người thân hoặc bệnh viện kiểm tra.';
+    buocTiepTheo.push('giu_binh_tinh', 'doc_cau_cup_may_lich_su', 'goi_so_cu_cua_nguoi_than');
+  } else if (nhanCuoi === 'NGHI_NGO' && (trangThaiCuoi === 'dang_ngo' || trangThaiCuoi === 'loi_he_thong')) {
+    goiYNguoiNghe = lang === 'en'
+      ? 'Do not share personal details, codes, or money on this call. Use the polite hang-up script to pause and ask family first.'
+      : 'Bác khoan cung cấp thông tin riêng, mã xác thực hay tiền bạc. Hãy đọc câu hẹn kiểm tra lại để tắt máy và hỏi con cháu trước.';
+    buocTiepTheo.push('khong_cung_cap_thong_tin_rieng', 'doc_cau_cup_may_lich_su', 'hoi_nguoi_than_truoc');
+  } else if (khongNgheRo || trangThaiCuoi === 'khong_du_thong_tin') {
+    goiYNguoiNghe = lang === 'en'
+      ? 'Audio is unclear on speakerphone. Keep listening calmly or end the call and verify with family.'
+      : 'Âm thanh loa ngoài chưa rõ. Bác không vội làm theo; nếu thấy thúc ép hoặc hỏi mã thì tắt máy hỏi người thân ngay.';
+    buocTiepTheo.push('dat_dien_thoai_gan_hon_hoac_tat_may');
+  } else {
+    goiYNguoiNghe = lang === 'en'
+      ? 'No clear risk signals found so far, though the caller identity cannot be verified by voice alone. Never share OTP codes or transfer money.'
+      : 'Chưa thấy dấu hiệu rủi ro rõ ràng trong lời vừa nghe, nhưng chưa xác minh được danh tính thật. Bác vẫn không đọc mã OTP hay chuyển tiền qua điện thoại.';
+    buocTiepTheo.push('tiep_tuc_nghe_binh_tinh', 'khong_doc_otp_khong_chuyen_tien');
+  }
+
+  const goiYSach = locLoiDapThuKy(goiYNguoiNghe);
+  const tomTatChoGiaDinh = taoTomTatGiaDinh({
+    cheDo: CHE_DO_LOA_NGOAI,
+    soNguoiGoi,
+    nhanRuiRo: nhanCuoi,
+    trangThaiPhanLoai: trangThaiCuoi,
+    hoKichBan: hoKichBanCuoi,
+    callerClaim: kqHopNhat.callerClaim,
+    signals: signalsCuoi,
+    urgency: kqHopNhat.urgency,
+    recommendedAction: kqHopNhat.recommendedAction,
+  }, { lang });
+
+  return {
+    ...kqGoc,
+    ...kqHopNhat,
+    cheDo: CHE_DO_LOA_NGOAI,
+    // Trong chế độ loa ngoài tại chỗ, không tự khóa phiên ngay trừ khi client yêu cầu kết thúc cuộc gọi
+    ketThuc: Boolean(ketThucCuocGoi),
+    ketThucKhuyenNghi: nenCupMay,
+    loiDap: goiYSach,
+    coPilot: {
+      cheDo: CHE_DO_LOA_NGOAI,
+      mucCanhBao: nhanCuoi,
+      nenCupMay,
+      goiYNguoiNghe: goiYSach,
+      kichBanCupMayLichSu,
+      buocTiepTheo,
+      tomTatChoGiaDinh,
+    },
+  };
+}
+
 module.exports = {
   PHIEN_BAN_LUAT_THU_KY,
+  CHE_DO_LOA_NGOAI,
   BO_QUY_TAC_AN_TOAN,
   BO_LUAT_TIN_HIEU,
   CONG_HUONG_THU_KY,
+  KICH_BAN_CUP_MAY_LICH_SU,
   LOI_CHAO_MO_DAU,
+  LOI_CHAO_LOA_NGOAI,
   LOI_CHUA_NGHE_RO_LAN_1,
   LOI_NHAN_DU_PHONG,
   LOI_TU_CHOI_THONG_TIN_RIENG,
@@ -779,4 +1494,7 @@ module.exports = {
   trichThucTheCuocGoi,
   trichTinHieuThuKy,
   danhGiaLuotCuocGoi,
+  layKichBanCupMayLichSu,
+  taoTomTatGiaDinh,
+  danhGiaLuotCoPilot,
 };

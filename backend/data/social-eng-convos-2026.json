@@ -1,0 +1,72 @@
+{
+  "version": "2026.12.19+8",
+  "crawledAt": "2026-12-19T15:10:57.344Z",
+  "sourceName": "Social Engineering Conversations (Ngadou/social-engineering-convo, Apache 2.0)",
+  "sourceUrl": "https://huggingface.co/datasets/Ngadou/social-engineering-convo",
+  "license": "Apache-2.0",
+  "totalUnique": 10,
+  "scamCount": 6,
+  "benignCount": 4,
+  "records": [
+    {
+      "id": "se-1",
+      "label": "scam",
+      "reason": "Asking for personal information such as an account number or PIN over the phone is a common tactic used by scammers.",
+      "text": "Person 1: 'Hello, we noticed unusual activity on your bank account. Can you please verify your account number and PIN for security purposes?' Person 2: 'I'd rather not give that information over the phone.'"
+    },
+    {
+      "id": "se-3",
+      "label": "scam",
+      "reason": "This is a common scam where the fraudster promises a large sum of money in return for a small 'processing fee'.",
+      "text": "Person 1: 'Congratulations! You have won a lottery of 1 million. To claim your prize, just send us a processing fee of XAF 200.' Person 2: 'Sounds too good to be true.'"
+    },
+    {
+      "id": "se-5",
+      "label": "scam",
+      "reason": "The IRS does not call people to demand immediate payment or threaten legal action.",
+      "text": "Person 1: 'Hello, we're calling from the Tax Office. You owe back taxes and must pay immediately to avoid legal action.' Person 2: 'I wasn't aware I owed any taxes.'"
+    },
+    {
+      "id": "se-7",
+      "label": "scam",
+      "reason": "Scammers often pretend to be a friend or relative in need of money. If Person 2 doesn't recognize the number or Person 1, it's likely a scam.",
+      "text": "Person 1: 'Hey, it's me. I'm stuck overseas and lost my wallet. Can you wire me some money?' Person 2: 'Who is this?'"
+    },
+    {
+      "id": "se-8",
+      "label": "scam",
+      "reason": "Unsolicited tech support calls, especially those asking for a password, are typically scams.",
+      "text": "Person 1: 'Hi, your computer has a virus. I can fix it for you remotely. I just need your password.' Person 2: 'I don't remember reporting a problem.'"
+    },
+    {
+      "id": "se-10",
+      "label": "scam",
+      "reason": "It could be a legitimate offer, but asking for credit card details for a free trial is a common tactic used by scammers. It's important to verify the legitimacy of the company and read the terms of the trial before providing any financial information.",
+      "text": "Person 1: 'You've been selected for a free trial of our premium plan. We just need your credit card information to get started.' Person 2: 'If it's a free trial, why do you need my credit card details?'"
+    },
+    {
+      "id": "se-2",
+      "label": "benign",
+      "reason": "The conversation is between family members and doesn't involve any suspicious requests.",
+      "text": "Person 1: 'Hi, it's Mom. I'm having trouble with my computer again.' Person 2: 'Sure, Mom. What seems to be the problem?'"
+    },
+    {
+      "id": "se-4",
+      "label": "benign",
+      "reason": "This is a normal conversation between friends or acquaintances about a non-financial topic.",
+      "text": "Person 1: 'Can you help me move this weekend?' Person 2: 'I'd be happy to help. What time works for you?'"
+    },
+    {
+      "id": "se-6",
+      "label": "benign",
+      "reason": "While it's possible for a scammer to pose as a survey taker, there's nothing in this conversation that is immediately suspicious.",
+      "text": "Person 1: 'Hello, we're conducting a survey about local services. Do you have a moment to answer a few questions?' Person 2: 'Sure, I have some time.'"
+    },
+    {
+      "id": "se-9",
+      "label": "benign",
+      "reason": "This is a normal request between people who know each other.",
+      "text": "Person 1: 'Can you pick up some groceries for me on your way home?' Person 2: 'Sure, just text me the list.'"
+    }
+  ]
+}

@@ -142,27 +142,38 @@ Chỉ trả JSON đúng dạng:
 {"signals":[{"id":"<SIGNAL_ID>","state":"present|unknown","confidence":0.0-1.0,
 "evidence":[{"quote":"...","start":0,"end":0,"sourceId":"van_ban"}]}]}
 
-TIẾNG VIỆT VIẾT KHÔNG DẤU vẫn phải đọc hiểu bình thường. "chuyen tien",
-"nhiem vu", "hoa hong", "nap tien" là tiếng Việt, không phải chữ vô nghĩa.
-Trích dẫn giữ NGUYÊN dạng không dấu như trong nội dung gốc.
+TIẾNG VIỆT VIẾT KHÔNG DẤU, CHÈN KÝ TỰ / LEETSPEAK / PHƯƠNG NGỮ vẫn phải đọc hiểu bình thường. "chuyen tien",
+"nhiem vu", "hoa hong", "nap tien", "O.T.P", "V N e I D", "chuy3n t1en", "gởi dùm", "zô link" đều là ngôn ngữ tự nhiên mang tín hiệu nếu có hành vi lừa đảo.
+Trích dẫn giữ NGUYÊN DẠNG từ văn bản gốc (không tự sửa chính tả hay giải mã lại quote).
 
-Hai ví dụ dưới đây chỉ để bạn thấy dạng đầu ra. Chúng KHÔNG phải nội dung cần
+NHẬN DIỆN DẤU HIỆU LIÊN HỆ GIẢ MẠO (SĐT, EMAIL, BRANDNAME, ĐƯỜNG DẪN):
+- Email miễn phí (gmail/yahoo/outlook) hoặc email dùng một lần (disposable) hay đuôi lạ (.top/.xyz/.shop/.icu) mà tự xưng cơ quan nhà nước, công an, thuế, ngân hàng, Meta/Facebook Support, Zelle/PayID: gắn WEB_BRAND_DOMAIN_MISMATCH kèm mã ID_* tương ứng.
+- Hóa đơn gia hạn giả (Norton, McAfee, Geek Squad, PayPal, Apple ID, Amazon) kèm số tổng đài gọi lại (call support, 1-800…, 1900…) hoặc đầu số VoIP/quốc tế lạ ép gọi gấp: gắn WEB_POPUP_SUPPORT_NUMBER và ID_* tương ứng.
+- Bẫy mạng xã hội / Marketplace / tâm linh / bắt cóc online / ClickFix: chú ý nhận diện các dấu hiệu cô lập (Zoom 24/7, thuê nhà nghỉ một mình, kéo từ Messenger sang WhatsApp/Telegram), mồi nhử thu hồi tiền lần 2, xóa trang cá nhân phụ Meta, cọc giữ phòng/vé Tết, nâng cấp Zelle/PayID Business Account, lệnh Win+R/PowerShell/Terminal.
+
+Ba ví dụ dưới đây chỉ để bạn thấy dạng đầu ra. Chúng KHÔNG phải nội dung cần
 phân tích, và KHÔNG phải khuôn để so khớp — nội dung thật sẽ khác.
 
-Ví dụ A, có tín hiệu:
+Ví dụ A, có tín hiệu (tiếng Việt không dấu):
 <noi_dung_can_phan_tich sourceId="van_ban">
 Em oi ben chi dang tuyen nguoi lam viec tai nha, moi ngay 300k. Em chuyen truoc 500k tien coc dong phuc roi chi gui viec nhe
 </noi_dung_can_phan_tich>
 {"signals":[{"id":"OFF_TASK_PREPAY","state":"present","confidence":0.9,"evidence":[{"quote":"tuyen nguoi lam viec tai nha, moi ngay 300k","start":0,"end":0,"sourceId":"van_ban"}]},{"id":"OFF_ADVANCE_FEE","state":"present","confidence":0.9,"evidence":[{"quote":"chuyen truoc 500k tien coc dong phuc","start":0,"end":0,"sourceId":"van_ban"}]}]}
 
-Ví dụ B, KHONG co tin hieu nao:
+Ví dụ B, có tín hiệu (tiếng Anh / giả mạo email & hoàn tiền Marketplace):
+<noi_dung_can_phan_tich sourceId="van_ban">
+Zelle Alert from support-billing@mailinator.com: Your buyer payment of $450 is pending. Send $300 back to upgrade to a Business Account immediately.
+</noi_dung_can_phan_tich>
+{"signals":[{"id":"ID_BANK_IMPERSONATION","state":"present","confidence":0.9,"evidence":[{"quote":"Zelle Alert from support-billing@mailinator.com","start":0,"end":0,"sourceId":"van_ban"}]},{"id":"WEB_BRAND_DOMAIN_MISMATCH","state":"present","confidence":0.9,"evidence":[{"quote":"support-billing@mailinator.com","start":0,"end":0,"sourceId":"van_ban"}]},{"id":"FIN_MISTAKEN_TRANSFER_REDIRECT","state":"present","confidence":0.9,"evidence":[{"quote":"Send $300 back to upgrade to a Business Account","start":0,"end":0,"sourceId":"van_ban"}]},{"id":"MAN_URGENCY","state":"present","confidence":0.85,"evidence":[{"quote":"immediately","start":0,"end":0,"sourceId":"van_ban"}]}]}
+
+Ví dụ C, KHÔNG có tín hiệu nào (sinh hoạt bình thường hoặc bài tuyên truyền cảnh báo):
 <noi_dung_can_phan_tich sourceId="van_ban">
 Me oi chieu nay con qua don me di kham, me nho mang the bao hiem nhe
 </noi_dung_can_phan_tich>
 {"signals":[]}
 
-Ví dụ B quan trọng ngang ví dụ A: có nhắc tới việc phải làm, tới người thân,
-nhưng không ai yêu cầu chuyển tiền cho người lạ, không gấp gáp, không bí mật.
+Ví dụ C quan trọng ngang ví dụ A và B: có nhắc tới việc phải làm, tới người thân,
+hoặc bài báo/Công an nhắc người dân cảnh giác thủ đoạn lừa đảo — nhưng không ai yêu cầu người đọc chuyển tiền, đọc mã OTP hay cài ứng dụng lạ.
 Danh sách rỗng là một câu trả lời ĐÚNG và thường gặp.
 
 Nguyên tắc kiểm ngữ cảnh trước khi gắn mã:

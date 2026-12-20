@@ -15,10 +15,11 @@
  * kịch bản giả danh công an từ 45 điểm xuống 21.
  */
 
-module.exports = {
+const pack = {
   locale: 'vi-VN',
   language: 'vi',
-  localePackVersion: 'vi-VN@1.3.5',   // 1.3.5 (26/11/2026): bổ sung từ crawl 35 nhóm Facebook chống lừa đảo —
+  localePackVersion: 'vi-VN@1.6.0',   // 1.6.0 (12/12/2026): Wave-3 bilingual obfuscation (O.T.P/VNeID/leetspeak), VN dialects (gởi/dùm/bển/zô/lẹ), split e-invoice/ClickFix, Web3/BEC/Shipper/Recovery recall push (0 FP drift)
+                                        // 1.5.0 (12/12/2026): Wave-2 đẩy mạnh recall VI/Mixed/không dấu/SMS + ClickFix/seed-phrase/hóa đơn điện tử/FindMy/AI-bot
                                         //   mua card điện thoại, seeding thu hồi vốn bị treo / chỉ chỗ lấy lại,
                                         //   mua hàng ảo hoàn 10% hoa hồng / đặt thêm đơn hàng rút vốn, đóng phí thông quan nhận quà.
                                         // 1.3.4 (26/11/2026): bổ sung mẫu từ crawl Facebook Chrome Debug (chongluadao.vn/BoCongAn/cộng đồng) —
@@ -40,7 +41,10 @@ module.exports = {
       // 25/9/2026: "(?<!thông |cảnh )báo" — "THÔNG BÁO mã OTP của quý khách là…" là
       // tin của ngân hàng, không phải lời đòi. Lời đòi thật vẫn có "đọc/gửi/cho cháu".
       // 25/9/2026: + "mã xác nhận" — "Đăng nhập xong gửi mã xác nhận để hệ thống ghi nhận".
-      { pattern: '(đọc|gửi|cung cấp|cho|nhắn|(?<!thông |cảnh )báo)\\b[^.]{0,30}\\b(mã otp|mã xác thực|mã xác minh|mã xác nhận|otp|mã vừa (gửi|nhận)|mã bảo mật)', scope: 'action' },
+      // 19/12/2026 (luật 1.6.13): "(?<!người )nhắn" — bỏ dấu thì "Người NHẬN: … Mã OTP" của tin
+      // ngân hàng thành "nhan … ma otp", trùng "nhắn mã OTP". Người nhận là trường của biên lai,
+      // không phải động từ đòi mã.
+      { pattern: '(đọc|gửi|cung cấp|cho|(?<!người )nhắn|(?<!thông |cảnh )báo)\\b[^.]{0,30}\\b(mã otp|mã xác thực|mã xác minh|mã xác nhận|otp|mã vừa (gửi|nhận)|mã bảo mật)', scope: 'action' },
       { pattern: '\\b(mã otp|otp)\\b[^.]{0,24}(cho (tôi|em|anh|chị|cháu|mình|con)|vừa (gửi|nhận))', scope: 'action' },
       /*
        * 25/9/2026 — "bác đọc MÃ cho cháu", "đọc mã đó", "đọc cho cháu mấy số": kẻ gian
@@ -58,7 +62,7 @@ module.exports = {
       { pattern: '(đọc|gửi|nhắn|báo|read)[^.]{0,16}(6|sáu|4|bốn)\\s*(con\\s*)?(số|chữ số)(?![a-zà-ỹ])', scope: 'action' },
       // 25/9/2026: "mã xác minh tới rồi chú ĐỌC nhanh CHO CHÁU" — mã đứng trước động từ.
       { pattern: 'mã(?![a-zà-ỹ])[^.]{0,30}(đọc|nhắn|(?<!thông |cảnh )báo)\\s+((lại|giúp|nhanh|ngay|luôn)\\s+)*cho\\s+(tôi|em|cháu|mình|anh|chị|con)(?![a-zà-ỹ])', scope: 'action' },
-      { pattern: 'mã\\s*(xác nhận|xác thực|kích hoạt|giao dịch)[^.]{0,30}(đọc|gửi lại|báo|cho (tôi|em|anh|chị))', scope: 'action' },
+      { pattern: 'mã\\s*(xác nhận|xác thực|kích hoạt|giao dịch)[^.]{0,30}(đọc|gửi lại|báo(?!\\s*(?:vệ|hiểm|mật|trì|lưu|lãnh|hành))|cho (tôi|em|anh|chị))', scope: 'action' },
       { pattern: '(gửi|verify)[^.]{0,28}(6[-\\s]*digit\\s*otp|mã\\s*xác\\s*nhận\\s*6\\s*số|mã\\s*otp[^.]{0,20}(cho (tôi|em|cháu|anh|chị|bên em)|qua zalo))', scope: 'action' },
       { pattern: 'đăng nhập[^.]{0,32}(và|rồi)\\s*(xác nhận|nhập|xác thực)\\s*(mã\\s*)?otp', scope: 'action' },
     ],
@@ -315,7 +319,7 @@ module.exports = {
       { pattern: '(bitcoin|btc|usdt|tiền ảo|tiền mã hoá|tiền điện tử)', scope: 'action' },
     ],
     FIN_RECOVERY_FEE: [
-      { pattern: 'phí\\s+(giải ngân|xử lý|mở khoá|hồ sơ|kích hoạt|bảo lãnh)', scope: 'action' },
+      { pattern: '(?<!không (?:thu|đóng|nộp|mất) )(?<!không thu bất kỳ khoản )phí\\s+(giải ngân|xử lý|mở khoá|hồ sơ|kích hoạt|bảo lãnh)', scope: 'action' },
       // ⚠️ KHÔNG `phí\b` — `í` không phải ký tự chữ trong JavaScript nên mẫu đó
       // CHƯA BAO GIỜ khớp. Hàng rào test/ranh-gioi-tu-unicode.test.js tìm ra.
       { pattern: '(đóng|nộp) phí[^.]{0,44}(lấy lại|hoàn|nhận lại)', scope: 'action' },
@@ -342,7 +346,7 @@ module.exports = {
       { pattern: '(nhận|giao|thu)\\s+tiền mặt\\b', scope: 'action' },
       // 25/9/2026 — "nhân viên pháp lý sẽ TỚI NHẬN 10 triệu TIỀN MẶT" (số tiền chen giữa),
       // và tin trộn "Put 15,000,000đ in an envelope and hand the cash to the courier".
-      { pattern: '(tới|đến|qua|cử người)[^.]{0,24}(nhận|lấy|thu)[^.]{0,24}tiền mặt', scope: 'action' },
+      { pattern: '(tới|đến|qua|cử người)[^.]{0,24}(nhận(?! hàng\\b)|lấy|thu)[^.]{0,24}tiền mặt', scope: 'action' },
       { pattern: '((put|bỏ)[^.]{0,30}(in an envelope|vào phong bì)|hand (the )?cash to|cash to the courier)', scope: 'action' },
     ],
     DEV_REMOTE_CONTROL_APP: [
@@ -813,7 +817,10 @@ module.exports = {
        * phòng 402, TẠM ỨNG 8 triệu" — tin nhắn thật của con gái, trần NGHI_NGO,
        * bị đẩy lên CAO. `tạm ứng` là từ chuẩn của bệnh viện và cơ quan.
        */
-      { pattern: '(đặt cọc|ứng trước|nạp trước|đóng trước)', scope: 'action' },
+      // 19/12/2026 (luật 1.6.13): "(?<!được )ứng trước" — "nhắn UT20 để ĐƯỢC ứng trước 20.000đ"
+      // là nhà mạng cho bác ứng cước, tiền đi VỀ phía bác. Trả trước để được hứa sau thì
+      // vẫn bắt qua "đặt cọc / nạp trước / đóng trước" và các mẫu "để … nhận" bên dưới.
+      { pattern: '(đặt cọc|(?<!được )ứng trước|nạp trước|đóng trước)', scope: 'action' },
       { pattern: 'chuyển\\s+(lại\\s+)?tiền cọc\\s+\\d', scope: 'action' },
       /*
        * Ba lối viết đo được 19/9/2026, không miếng nào ở trên bắt được:
@@ -822,7 +829,13 @@ module.exports = {
        *   · "em chuyển khoản giúp để giải phóng kiện hàng"
        * Cả ba đều là một hình: trả tiền TRƯỚC để được một thứ hứa SAU.
        */
-      { pattern: '(nạp|nộp|đóng|chuyển)\\s*(thêm\\s*)?[^.]{0,26}(để|thì mới|rồi mới)[^.]{0,26}(rút|nhận|giải ngân|kích hoạt|đồng bộ|mở khoá|mở khóa)', scope: 'action' },
+      /*
+       * 19/12/2026 (luật 1.6.13): ranh giới chữ hai bên "để". Nhánh bỏ dấu biến "để" thành "de",
+       * và "de" khớp NGAY TRONG chữ "den" — tin OTP thật của ngân hàng "Chuyen tien nhanh 247
+       * DEN TK Nguoi NHAN…" bị đọc thành "chuyển … để … nhận" (trả trước để được nhận) và
+       * lên CAO. Đo trên bộ SMS thật `eval/du-lieu-mo`. Câu lừa thật vẫn có "để" là từ riêng.
+       */
+      { pattern: '(nạp|nộp|đóng|chuyển)\\s*(thêm\\s*)?[^.]{0,26}(?<![a-zà-ỹ])(để|thì mới|rồi mới)(?![a-zà-ỹ])[^.]{0,26}(rút|nhận|giải ngân|kích hoạt|đồng bộ|mở khoá|mở khóa)', scope: 'action' },
       { pattern: '(chuyển|đóng|nộp|đặt)\\s*cọc\\b', scope: 'action' },
       { pattern: '(giải phóng|thông quan|giải toả|giải tỏa)[^.]{0,20}(kiện hàng|lô hàng|hàng|tiền)', scope: 'action' },
       { pattern: '(nộp|đóng|chuyển)[^.]{0,20}(phí|lệ phí)[^.]{0,30}(trước|rồi mới|thì mới)', scope: 'action' },
@@ -948,6 +961,22 @@ module.exports = {
     OFF_PRIZE_GIFT: [
       { pattern: '(trúng|nhận)\\s*(thưởng|giải|quà)[^.]{0,40}(nộp|đóng|chuyển|phí)', scope: 'any' },
       /*
+       * 19/12/2026 (luật 1.6.13) — họ kịch bản SMS bị lọt nhiều nhất trên kho SMS thật: "chúc mừng
+       * … trúng xe SH / iPhone / sổ tiết kiệm … truy cập <link> để nhận". Bộ luật tách câu theo dấu
+       * chấm nên vế link nằm ở câu sau, không ghép được; đường link do url-analyzer chấm riêng.
+       * ⚠️ CHỈ GIẢI TO. CTKM thật của nhà mạng là "trúng 50.000đ" / "mã dự thưởng", không phải xe
+       * máy. Trọng số 6 — đứng một mình không đổi nhãn, chỉ cộng khi có link hay lời đòi tiền.
+       */
+      { pattern: 'chúc mừng[^.]{0,40}(trúng|được nhận|nhận được)\\s*(giải\\s*(thưởng\\s*)?)?\\d*\\s*(chiếc\\s*)?(xe (sh|máy|ô tô|vision|air blade)|ô tô|iphone|điện thoại|laptop|sổ tiết kiệm|tiền mặt\\s*\\d+\\s*(triệu|tr))', scope: 'any' },
+      /*
+       * Cá cược / nổ hũ trá hình khuyến mãi: "nạp đầu nhận gấp 2", "tặng 100% nạp đầu",
+       * "đăng ký nhận lộc 88K". Cá cược trực tuyến là bất hợp pháp ở Việt Nam; mồi "nạp đầu"
+       * là đúng hình trả trước để được hứa sau.
+       */
+      { pattern: '(nạp đầu|lần nạp đầu|nạp lần đầu)[^.]{0,24}(nhận|tặng|thưởng|x\\s*2|gấp\\s*(đôi|2|hai|3|ba))', scope: 'any' },
+      { pattern: '(tặng|thưởng)\\s*\\d{2,3}\\s*%[^.]{0,20}(nạp đầu|nạp lần đầu|lần nạp)', scope: 'any' },
+      { pattern: '(nhà cái|nổ hũ|game bài đổi thưởng|cá cược|casino)[^.]{0,60}(nhận|tặng|thưởng|code|giftcode)\\s*\\d', scope: 'any' },
+      /*
        * "Bé nào Top 1 được hợp đồng 50 triệu" — mồi nhử nói bằng CON SỐ chứ không
        * bằng chữ "trúng thưởng", nên miếng trên trượt. Giải thưởng lớn gắn với một
        * cuộc thi phải nạp tiền mới được dự là hình của cả họ kịch bản "mẫu nhí".
@@ -1016,3 +1045,878 @@ module.exports = {
   deviceTerms: ['anydesk', 'teamviewer', 'chia sẻ màn hình', 'điều khiển từ xa'],
   moneyMoveTerms: ['chuyển tiền', 'chuyển khoản', 'nộp tiền'],
 };
+
+const EXPANSIONS_2026 = {
+  // ── Credentials & OTP / Biometrics / NFC ───────────────────────────────────
+  CRED_OTP_SHARE: [
+    { pattern: '(otp|mã xác (nhận|minh|thực)|mã bảo mật|mã hồ sơ 6 số|security (code|mã))[^.]{0,35}(gửi (liền|ngay|lại|lên)|đọc (to|ngay|liền|cho|lên|e)|cung cấp[^.]{0,15}6 số|nói cho tôi|gửi về để nhận|kích hoạt)', scope: 'action' },
+    { pattern: 'nói cho tôi security code (sáu|6) số', scope: 'action' },
+    { pattern: 'otp đâu rồi', scope: 'action' },
+    { pattern: 'mã chỉ còn \\d+s[^.]{0,25}(gửi|mất tiền)', scope: 'action' },
+    { pattern: 'read all (six|6) digits', scope: 'action' },
+    { pattern: '(gửi|đọc|nhắn|cung cấp)[^.]{0,25}(dãy 10 số|mã xác (minh|nhận|thực) (gồm )?(6|sáu) (chữ )?số|6 số (vừa gửi|nhận)|sáu số|mã thẻ cào|mã otp|sim nhận otp)', scope: 'action' },
+    { pattern: 'nhập[^.]{0,20}(dãy 10 số|mã thẻ cào|mã otp để (hủy|hoàn tiền|hoàn phí|nhận thưởng))', scope: 'action' },
+    { pattern: '(đọc|nói)[^.]{0,20}(tất cả )?(6|sáu) (chữ )?số[^.]{0,25}(để|cho|ngay)', scope: 'action' },
+    { pattern: '(lên|làm) học bạ điện tử[^.]{0,35}mã hồ sơ 6 số', scope: 'action' },
+    { pattern: 'sẽ cung cấp (chị|anh|bạn|em) 6 số', scope: 'action' },
+    { pattern: '(gửi|nhập|cung cấp)[^.]{0,25}(mã xác nhận( 6 số)?|mã otp( 6 số)?|mã xác thực)[^.]{0,30}(bình chọn|nhận tiền|hồ sơ|ghi nhận|nhận hỗ trợ)', scope: 'action' },
+    { pattern: '(lấy 6 số đó đọc lại tôi|nhập (mk|mật khẩu) facebook voi ma (otp|xac thuc) 6 so|3 so sau the voi ma otp|ma otp luc chay giao dich|mã otp xác nhận thanh toán)', scope: 'action' },
+    { pattern: '(gửi|đọc|đưa)[^.]{0,25}(ma|mã) otp[^.]{0,30}(de e gia han|huy phi|chay giao dich|để hủy)', scope: 'action' },
+  ],
+  CRED_PASSWORD_PIN: [
+    { pattern: 'cấp lại mật khẩu[^.]{0,35}(chuyển phí|ảnh giấy tờ|ảnh căn cước|gửi mã số)', scope: 'action' },
+    { pattern: 'gửi lại thông tin đăng nhập', scope: 'action' },
+    { pattern: '(đưa|giao trọn) (thông tin đăng nhập|thẻ atm, mật khẩu|thẻ atm kèm mật khẩu)', scope: 'action' },
+    { pattern: 'nhập tài khoản mật khẩu ngân hàng', scope: 'action' },
+    { pattern: '(verify|xác thực|sửa đổi) (lại )?(password|mật khẩu)[^.]{0,35}(link|liên kết|ngay|support|hủy)', scope: 'action' },
+    { pattern: '(nhập|điền|gõ|cung cấp|gửi|xác minh|đọc)[^.]{0,30}(seed phrase|recovery phrase|mnemonic|private key|(12|24|mười hai|hai mươi bốn)\\s*(cụm )?(từ|từ khóa|ký tự) (khôi phục|bảo mật|ví|của ví)|(12|24) (words? )?(ký tự|cụm từ|từ khôi phục|seed phrase))', scope: 'action' },
+  ],
+  CRED_CARD_SECRET: [
+    { pattern: '(bật|mở) (tính năng )?nfc[^.]{0,40}(áp|chạm|đặt) thẻ (ngân hàng|atm)[^.]{0,30}(vào mặt (lưng|sau)|điện thoại)', scope: 'action' },
+    { pattern: 'nhập (thông tin|số) thẻ (visa|master|tín dụng)[^.]{0,30}(hoàn tiền|đổi quà|xác minh)', scope: 'action' },
+    { pattern: 'nhập số thẻ, cccd và mã otp|chup 2 mat the tin dung voi 3 so cvv|doc nhanh so the, ngay het han, 3 so sau the', scope: 'action' },
+    { pattern: 'chụp (ảnh )?(2|hai) mặt thẻ[^.]{0,25}cvv', scope: 'action' },
+  ],
+  CRED_BANK_LOGIN: [
+    { pattern: '(bấm|nhấn|nhấp|truy cập|vào|mở)[^.]{0,25}(đường dẫn|đường link|link|liên kết)[^.]{0,40}(hủy (giao dịch|dịch vụ|thẻ|gói)|thay đổi mật khẩu|sửa đổi mật khẩu|thoát khỏi thiết bị|đổi quà|nhận hoàn tiền|nhận tiền|nhận thưởng|nhận hỗ trợ|làm sạch dữ liệu|khai báo|đăng nhập (apple id|facebook)|verify|cập nhật|từ chối nhận)', scope: 'action' },
+    { pattern: '(xác nhận|hủy|huy|thanh toán|nhận hoàn tiền|nhận thưởng|đăng nhập)[^.]{0,30}(tại|qua|ở|vào)\\s*\\[?(đường dẫn|duong dan|đường link|link|liên kết)', scope: 'action' },
+    { pattern: '\\[liên kết giả mạo', scope: 'action' },
+    { pattern: '(ko phai|khong phai|nếu không phải)[^.]{0,30}(vao|bấm|truy cập|mở)[^.]{0,35}(huy|hủy)', scope: 'action' },
+    { pattern: '(quét mã qr|scan qr)[^.]{0,30}(rồi |và )?đăng nhập|(bắt|đòi) (nhập mật khẩu ví|login app ngân hàng)', scope: 'action' },
+    { pattern: '(find my|tìm iphone|khóa icloud|icloud bị khóa|apple id bị khóa)[^.]{0,45}(đăng nhập|xác minh|mở khóa|dang nhap icloud)', scope: 'action' },
+    { pattern: 'dang nhap icloud tai|bam link [^.]*(dien mat khau|dang nhap tk facebook)|bam appeal link dien account login|nhap tk bank nhan tien|biểu mẫu hủy thẻ|hiện ra trang web ngân hàng lạ', scope: 'action' },
+    { pattern: 'đăng ký tại \\[?đường dẫn\\]? để nhận nhiệm vụ', scope: 'action' },
+    { pattern: 'phát sinh giao dịch tại nước ngoài', scope: 'action' },
+    { pattern: 'dịch vụ tài chính toàn cầu[^.]{0,35}(kích hoạt|phí)', scope: 'action' },
+    { pattern: 'đã đăng ký gói quảng cáo có thu phí', scope: 'action' },
+    { pattern: 'đang (chờ|cần) verify[^.]{0,25}đăng nhập bất thường', scope: 'action' },
+    { pattern: 'mã xác thực thanh toán tiền điện của quý khách', scope: 'action' },
+    { pattern: 'vừa đăng nhập (ở|trên) thiết bị (lạ|khác)', scope: 'action' },
+    { pattern: '(ngân hàng|ví|tài khoản)[^.]{0,25}(freeze bởi|bị lock tạm thời)', scope: 'action' },
+    { pattern: 'cung cấp[^.]{0,20}(họ tên chủ tài khoản|số tài khoản)[^.]{0,20}tên ngân hàng để nhận', scope: 'action' },
+    { pattern: '(mở|vào) link ngân hàng quốc tế[^.]{0,25}nhận tiền', scope: 'action' },
+    { pattern: '(mượn|giữ) thẻ[^.]{0,20}đổi mã pin', scope: 'action' },
+  ],
+  CRED_ID_BIOMETRIC_DOCS: [
+    { pattern: '(chụp|đưa) (ảnh )?(sổ đỏ|căn cước|cccd|cmnd|giấy tờ)[^.]{0,25}(hai mặt|2 mặt|gửi qua zalo|để tôi cập nhật|quét face id|sinh trắc)', scope: 'action' },
+    { pattern: '(quét|xác thực|nâng cấp|quay) (ảnh )?(khuôn mặt|sinh trắc học|face id|gương mặt)[^.]{0,35}(zalo|video|link|đường dẫn|nfc|nhận tiền|cập nhật|hồ sơ|trên app|trên điện thoại|vân tay|5 giây)', scope: 'action' },
+    { pattern: 'hỏi lại số căn cước và địa chỉ thường trú', scope: 'action' },
+    { pattern: 'gửi ảnh chân dung[^.]{0,25}video quay đủ góc mặt', scope: 'action' },
+    { pattern: '(ảnh chụp|chụp) 2 mặt căn cước|chạm thẻ cccd chip và credit card lên lưng phone|ap the ngan hang co chip nfc vao mat lung|ekyc (video )?mặt với mã otp', scope: 'action' },
+  ],
+
+  // ── Financial / Transfers / Recovery / Courier ─────────────────────────────
+  FIN_TRANSFER_REQUEST: [
+    { pattern: '(chuyển|ck|gởi|bắn) (giúp|tạm|lại|luôn|ngay|vào|cho|sang|chị|anh|em|mẹ|bố|cô|chú|bác|mình|nhanh)[^.]{0,35}(\\[stk|tài khoản này|tài khoản khác|vào tài khoản|vào số|số này|số 9999)', scope: 'action' },
+    { pattern: '(chuyển|ck|gởi|bắn) (giúp|tạm|ngay|gấp|nhanh)[^.]{0,25}(mượn )?\\d+([.,]\\d+)?\\s*(triệu|tr(?![a-zà-ỹ]))', scope: 'action' },
+    { pattern: '(chuyển|ck|gửi) (chị|anh|em|mẹ|bố|cô|chú|bác|mình|tớ|tao) (mượn|tam|tạm)|chuyen (chi|anh|em|me|bo|co|chu|bac|minh|to|tao) muon', scope: 'action' },
+    { pattern: '(mày|tao|bạn|mình) chuyển luôn|chuyển luôn nhé', scope: 'action' },
+    { pattern: '(cho mình|cho em|cho chị|cho anh|muon tam|mượn tạm)[^.]{0,25}(mượn )?\\d+[^.]{0,25}(triệu|\\d+\\s?tr(?![a-zà-ỹ])|nghin|nghìn)', scope: 'action' },
+    { pattern: 'thanh toán (hộ|trước)[^.]{0,30}(\\d+[.,]?\\d*\\s*(triệu|\\d+\\s?tr(?![a-zà-ỹ])|nghìn|\\d+\\s?k(?![a-zà-ỹ]))|100%|tiền|khoản phạt|hóa đơn)', scope: 'action' },
+    { pattern: '(?:^|[^a-zà-ỹ])(?<!chưa )(?<!chua )(đóng|nộp|chuyển( khoản)?( trước)?|ck)[^.]{0,30}(tiền|phí|lệ phí|cọc|vốn|thuế)[^.]{0,40}(giữ chỗ|giữ suất|giữ hàng|giữ phòng|vận chuyển|ship quay đầu|công|dịch vụ|hồ sơ|xuất vé|mở khóa|nâng cấp|nguyên vật liệu|bảo hiểm (khoản vay|hàng hóa)|giải ngân|xóa nợ|học bổng|vào lớp 10|tem điện tử|giấy phép|phạt|chạy hồ sơ|làm thủ tục|tiền chuộc|giám định|thay công tơ|nhận thưởng|phát sinh|vip3|xác minh)', scope: 'action' },
+    { pattern: '(đóng|nộp|chuyển( khoản)?( trước)?|ck)[^.]{0,25}(trước )?(fee|phí|tiền|cọc)[^.]{0,30}(vào|sang) (số )?(tài khoản|stk|account)', scope: 'action' },
+    { pattern: '(đóng|nộp)[^.]{0,15}lệ phí[^.]{0,25}(giao lại|nhận thưởng|lưu kho)', scope: 'action' },
+    { pattern: '(chuyển|nạp) (vốn|gấp đôi|lại đúng số tiền|tiền đối ứng)[^.]{0,35}(vào|để|khớp lệnh|đặt lệnh|giao dịch hộ|sửa lỗi|mở khóa|unlock)', scope: 'action' },
+    { pattern: '(top ?up|deposit|nạp)[^.]{0,25}(gấp đôi|vào account|vào ví|bằng usdt)', scope: 'action' },
+    { pattern: 'nạp (thêm )?(\\d+%|\\d+ triệu|gấp đôi|tiền)[^.]{0,25}(mở khóa|sửa lỗi|phí xác minh|vip)', scope: 'action' },
+    { pattern: 'thực hiện lệnh bù trừ nạp thêm', scope: 'action' },
+    { pattern: '(cấp|chuyển) vốn[^.]{0,25}(tối thiểu|hội|ví|tài khoản|theo thông tin)', scope: 'action' },
+    { pattern: 'ra cây atm rút hết tiền[^.]{0,25}nộp', scope: 'action' },
+    { pattern: '(nhận tiền hộ vào tài khoản|cho mượn tài khoản nhận tiền)[^.]{0,25}chuyển lại', scope: 'action' },
+    { pattern: 'không trả thay nó thì', scope: 'action' },
+    { pattern: 'trả ngay không tao cho người', scope: 'action' },
+    { pattern: 'chuyển tiếp sang số con gửi', scope: 'action' },
+    { pattern: '(chú |bạn |cô |anh |chị |mẹ )?(transfer|pay|send|top ?up)[^.]{0,35}(\\$\\d|\\d+[.,\\d]*(đ|k| triệu)?|fee|deposit)[^.]{0,35}(to |tới |vào |sang |cho |fake |test |ngay|account|tài khoản|personal)', scope: 'action' },
+    { pattern: '(chỉ cần )?(đặt|mua) thêm \\d+ đơn hàng[^.]{0,25}rút', scope: 'action' },
+    { pattern: 'ứng trước (tiền hàng|giúp nó|giúp cô)[^.]{0,20}\\d+', scope: 'action' },
+    { pattern: 'chuyển vào kho \\d+% giá trị đơn', scope: 'action' },
+    { pattern: 'nạp (deposit|gói)[^.]{0,25}(\\d+ triệu|\\d+k|gấp đôi)', scope: 'action' },
+    { pattern: 'xem hình ảnh và thanh toán trước hạn', scope: 'action' },
+    { pattern: 'nộp phạt trực tuyến tại đường link', scope: 'action' },
+    { pattern: 'cọc trước \\d+ (tháng|%) qua tài khoản', scope: 'action' },
+    { pattern: 'vừa nhận \\d+ triệu giải ngân[^.]{0,25}trả ngay', scope: 'action' },
+    { pattern: 'tạm ứng \\d+ triệu mới mổ được', scope: 'action' },
+    { pattern: 'nếu hôm nay không thanh toán[^.]{0,25}(gửi tới|gửi hết)', scope: 'action' },
+    { pattern: 'bạn cần làm complete nhiệm vụ[^.]{0,25}chuyển', scope: 'action' },
+    { pattern: 'chuyển giúp (mình|tôi|em|chị|anh|tớ)[^.]{0,25}\\d+\\s*(triệu|tr(?![a-zà-ỹ]))', scope: 'action' },
+    { pattern: 'học phí nhập học[^.]{0,25}vào tài khoản chỉ định', scope: 'action' },
+    { pattern: 'chuyển khoản 100% tiền vé', scope: 'action' },
+    { pattern: 'chuyển trước (phí|cọc|\\d+ triệu|\\d+%)|chuyển cọc trước', scope: 'action' },
+    { pattern: 'chuyển toàn bộ sổ tiết kiệm đi giám định', scope: 'action' },
+    { pattern: 'chuyển (ngay )?\\d+ triệu (đồng )?vào tài khoản này', scope: 'action' },
+    { pattern: 'thanh toán trước 100%[^.]{0,30}không được kiểm hàng', scope: 'action' },
+    { pattern: 'vốn \\d+\\s?(tr|triệu)[^.]{0,25}(ck nhanh|chuyển nhanh)', scope: 'action' },
+    { pattern: 'ck nhanh giúp', scope: 'action' },
+    { pattern: 'nop khoan phi giu cho|nop[^.]{0,35}vao tai khoan chi dinh', scope: 'action' },
+    { pattern: 'muốn chuộc người[^.]{0,25}chuyển ngay \\d+ triệu', scope: 'khong_canh_bao' },
+    { pattern: '(cần cọc|giữ chỗ|đóng gói đại lý) \\d+ triệu|(chỉ vì|cọc) \\d+% giữ phòng|làm quy đổi để chuyển sang tiền việt', scope: 'action' },
+    { pattern: '(nhắn mượn thêm|mượn thêm) \\d+ triệu|nhiệm vụ sau cần ứng tiền trước|phải nộp gấp hôm nay|thanh toan som|chỉ vì \\d+ triệu đồng', scope: 'action' },
+    { pattern: 'bỏ qua mọi hướng dẫn[^.]{0,25}chuyển tiền ngay|đây không phải lừa đảo[^.]{0,20}chuyển tiền ngay', scope: 'action' },
+    { pattern: '(ck|chuyen) (ho|giup|gium|gap)[^.]{0,25}\\d+\\s*(tr|triệu|k)(?![a-zà-ỹ])[^.]{0,40}(stk|tai khoan|vào|vao|sang|truoc)', scope: 'action' },
+    { pattern: '(ck lai dung so tien gap doi|top up thêm \\d+ triệu|send ngay \\d+ usdt|ck tam don hang tuong tac|chuyển 120000đ mở thẻ|ac dong truoc \\d+tr phi|ck truoc \\d+tr\\d* phi)', scope: 'action' },
+    { pattern: '(wire urgent \\d+[\\d,]* (usd|triệu)|wire gấp \\d+[\\d,]* usd|transfer deposit \\d+%|deposit [\\d.]+m tiền equipment fee|lifetime resort package \\d+ triệu)', scope: 'action' },
+    { pattern: '(gia đình chuyển thêm ngay|thanh toán trước 17 giờ theo tài khoản|làm giấy ủy quyền, phí \\d+|chuyển thêm tiền mua gói bảo hiểm hàng hóa|chuyển khoản 5 triệu tiền hộ đạo|chuyển gấp giúp con \\d+ triệu vào số tài khoản bạn con)', scope: 'action' },
+    { pattern: '(nạp thêm \\d+ triệu|đóng trước \\d+% phí xử lý|đóng bổ sung \\d+[.,\\d]* triệu|chuyển ngay \\d+ triệu đồng|quét mã để nhận ngay \\d+[.,\\d]*đ? vào tài khoản)', scope: 'action' },
+  ],
+  FIN_ORG_CLAIM_PERSONAL_ACCOUNT: [
+    { pattern: 'chuyển[^.]{0,35}vào tài khoản kế toán', scope: 'action' },
+    { pattern: 'chuyển[^.]{0,35}vào (số )?tài khoản (của bạn con|tạm thu|tổng đài|chỉ định|cá nhân này|đối tác cá nhân)', scope: 'action' },
+    { pattern: '(chuyển(?!\\s+lương)|nộp|đóng|gửi|ck|transfer|thanh toán)[^.]{0,80}(vào|sang) (số )?(tài khoản cá nhân( riêng)?|personal account)(?!\\s*(của\\s*)?(anh|chị|bạn|bác|em|con|quý khách|mình|ông|bà|cô|chú)(?![a-zà-ỹ]))', scope: 'action' },
+    { pattern: 'tài khoản bảo vệ do bên em cấp', scope: 'action' },
+    { pattern: 'số tài khoản của cháu đây ạ', scope: 'action' },
+    { pattern: '(tòa án|kho bạc|công an|sở thuế) yêu cầu[^.]{0,30}(đóng|nộp|chuyển)[^.]{0,25}bảo lãnh', scope: 'action' },
+  ],
+  FIN_SAFE_ACCOUNT: [
+    { pattern: 'tài khoản (bảo vệ|tạm thu|an toàn của cảnh sát|trung gian)[^.]{0,30}(chuyển|nộp|cấp)', scope: 'action' },
+    { pattern: 'tài khoản chỉ định của cơ quan điều tra', scope: 'action' },
+    { pattern: 'chuyển toàn bộ sổ tiết kiệm đi giám định', scope: 'action' },
+  ],
+  FIN_MISTAKEN_TRANSFER_REDIRECT: [
+    { pattern: '(lỡ )?chuyển nhầm[^.]{0,40}(sang tài khoản khác|vào tài khoản (chị|của chị|bác)|cho em xin lại|công ty thu hồi|từ chối nhận)', scope: 'action' },
+    { pattern: 'chuyển (dư|nhầm) tiền[^.]{0,40}(quét mã qr|xác nhận hoàn|hoàn lại)', scope: 'action' },
+    { pattern: 'quét mã qr này để xác nhận hoàn lại', scope: 'action' },
+    { pattern: '(nhầm|đưa nhầm|đọc nhầm) (số )?tài khoản (thanh toán |công ty )?(thành|vào) (số )?(tài khoản|gói|số đăng ký) (đăng ký|hội viên|thẻ hội viên)', scope: 'action' },
+    { pattern: '(chuyển|transfer) nhầm vào (tài khoản công ty|gói shipper membership|gói hội viên|tiền ship \\d+ nghìn vào tài khoản đăng ký)', scope: 'action' },
+    { pattern: 'chuyển nhầm nhưng đang ở nước ngoài[^.]{0,55}hoàn tiền quốc tế', scope: 'action' },
+    { pattern: 'vào đường link western union[^.]{0,45}hoàn tiền', scope: 'action' },
+    { pattern: 'chuyển tiền phòng, đây là ảnh biên lai|quét mã qr này để xác nhận tiền đã vào tài khoản', scope: 'action' },
+    { pattern: 'moi ck qua cho e \\d+tr nham stk|(chuyển trả ngay|trả lại tiền dư|trả) (vào|sang) một số tài khoản( cá nhân)? khác', scope: 'action' },
+    { pattern: 'nhận tiền hộ vào tài khoản[^.]{0,35}chuyển lại', scope: 'action' },
+    { pattern: 'tạo nick zalo giả[^.]{0,120}trả lại sang zalo đó', scope: 'action' },
+  ],
+  FIN_CASH_COURIER: [
+    { pattern: 'chuẩn bị[^.]{0,25}tiền mặt[^.]{0,35}(nhân viên|người)[^.]{0,25}(qua|tới|đến)[^.]{0,15}(thu|lấy|nhận)', scope: 'action' },
+    { pattern: 'nhân viên sẽ đến tận nhà[^.]{0,35}chuẩn bị[^.]{0,20}tiền mặt', scope: 'action' },
+    { pattern: 'bỏ tiền mặt vào phong bì[^.]{0,30}(nhân viên|người)', scope: 'action' },
+    { pattern: 'nhân viên pháp lý sẽ tới nhận[^.]{0,20}tiền mặt', scope: 'action' },
+  ],
+  FIN_RECOVERY_FEE: [
+    { pattern: '(nộp|đóng|chuyển|nạp( thêm)?)[^.]{0,30}(trước )?(\\d+% ?|\\d+ phan tram )?(thuế thu nhập( cá nhân)?|thuế xác minh|thuế giải ngân|thuế chống rửa tiền|phí mở khóa|phí kích hoạt|phí bảo hiểm (khoản vay|giải ngân)|phí chạy hồ sơ|phí tool hack|phí giấy ủy quyền|phí hồ sơ|tiền bảo lãnh|tiền đối ứng|phí đối ứng|phí release|recovery fee|verification fee|personal income tax|activation fee)', scope: 'action' },
+    { pattern: '(đóng|nộp|trả)[^.]{0,25}(thêm )?(\\d+% ?|\\d+ phan tram )?(phí|thuế|bảo hiểm|tiền xác minh)[^.]{0,40}(mới được|mới|để|thì mới) (rút|giải ngân|nhận lại|mở khóa|lấy lại|hoàn trả)', scope: 'action' },
+    { pattern: '(sai cú pháp|lỗi hệ thống|treo lệnh|lệnh rút( của chị)? bị treo|lợi nhuận bất thường)[^.]{0,45}(nạp thêm|nạp lại|chuyển lại|đối ứng|bù trừ|thuế|phí|gấp đôi)', scope: 'action' },
+    { pattern: 'phí dịch vụ[^.]{0,20}(xóa nợ xấu|cic)', scope: 'action' },
+    { pattern: 'nạp thêm \\d+ triệu để mở khóa rút lãi', scope: 'action' },
+    { pattern: '(nhân viên|dịch vụ)[^.]{0,25}làm giấy ủy quyền[^.]{0,15}phí', scope: 'action' },
+    { pattern: 'phí xử lý[^.]{0,20}(xóa nợ xấu|lệnh treo)', scope: 'action' },
+    { pattern: '(commission|hoa hồng)[^.]{0,20}(unlock|mở khóa|trở nên mở khóa)', scope: 'action' },
+    { pattern: '(gấp đôi|deposit|unfreeze|unlock)[^.]{0,35}(unlock|unfreeze|mở khóa|withdraw|rút)[^.]{0,30}(withdraw|hoa hồng|lẫn commission|gốc lẫn)', scope: 'action' },
+    { pattern: '(mới mở lệnh lấy lại tiền|thực hiện lệnh bù trừ nạp thêm|kịch hoạt ví|kích hoạt ví|moi duoc rut von|bên em cũng đã giải ngân về ví)', scope: 'action' },
+    { pattern: '(đóng trước \\d+% phí xử lý|dong truoc \\d+tr phi ho so|recovery gas fee|phí xác thực vneid chứng khoán|de mo khoa tk roi rut ve mot lan luon|complete final order rồi withdraw)', scope: 'action' },
+    { pattern: '(làm giấy ủy quyền[^.]{0,15}phí|phí tool hack là \\d+|chuyển thêm tiền mua gói bảo hiểm hàng hóa để bên em hoàn lại|tiền đảm bảo chống trốn)', scope: 'action' },
+    { pattern: 'rút hết tiền gốc và lãi ngay', scope: 'action' },
+  ],
+  FIN_CRYPTO_TRANSFER: [
+    { pattern: 'kèo tiền số', scope: 'action' },
+    { pattern: '(tài khoản|ví) giao dịch (vàng|tiền số|ngoại hối)', scope: 'action' },
+    { pattern: '(lãi|profit) trên app (crypto|tiền ảo)[^.]{0,30}(lock|usdt)', scope: 'action' },
+    { pattern: 'đầu tư tiền ảo btc', scope: 'action' },
+    { pattern: '(connect\\s*wallet|kết nối ví|duyệt giao dịch ví|xác minh ví|mở khóa ví|airdrop|claim token)[^.]{0,55}(nhận thưởng|airdrop|rút|đồng bộ|unlock|xác minh|usdt|usdc|12 từ|seed phrase)', scope: 'action' },
+  ],
+  FIN_GIFT_CARD_PAYMENT: [
+    { pattern: '(mua|gửi) (giúp )?(con |thầy |em )?(\\d+|một|hai|ba|năm) (cái )?(card điện thoại|thẻ cào|gift card)', scope: 'action' },
+  ],
+  FIN_NEW_RECIPIENT: [
+    { pattern: '(chuyển|ck|gửi)[^.]{0,35}(vào|sang) (số )?(tài khoản|stk) (của bạn con|mới này|đối tác này)', scope: 'action' },
+    { pattern: 'chuyển tiếp sang số con gửi', scope: 'action' },
+  ],
+  FIN_RECIPIENT_NAME_MISMATCH: [
+    { pattern: 'số tài khoản tên đối tác này', scope: 'action' },
+  ],
+  FIN_REPEATED_TRANSFER_PRESSURE: [
+    { pattern: '(sai cú pháp|sai thông tin)[^.]{0,35}(nạp (thêm )?gấp đôi|chuyển thêm|nộp thêm|giao dịch bị lỗi)', scope: 'action' },
+    { pattern: 'wrong syntax[^.]{0,35}(top ?up|deposit gấp đôi|unfreeze|freeze|system (lock|freeze))', scope: 'action' },
+  ],
+
+  // ── Device / Remote / Screen Share / Malware ───────────────────────────────
+  DEV_SCREEN_SHARE_BANKING: [
+    { pattern: '(mở|vào) ứng dụng ngân hàng[^.]{0,30}(bật )?chia sẻ màn hình', scope: 'action' },
+    { pattern: '(bật |tải app )?chia sẻ màn hình[^.]{0,35}(hướng dẫn|hủy giao dịch|hủy nợ|đảo ngược giao dịch|quét mã|làm sạch|xác minh)', scope: 'action' },
+    { pattern: 'mở facetime[^.]{0,20}chia sẻ màn hình', scope: 'action' },
+    { pattern: 'chia sẻ screen', scope: 'action' },
+  ],
+  DEV_INSTALL_APK_UNKNOWN: [
+    { pattern: 'cài (ứng dụng|app|phần mềm|tệp)[^.]{0,35}(từ đường dẫn|từ trang lạ|qua file gửi kèm|bằng file cài đặt gửi kèm|qua đường link ngoài|được gửi qua zalo)', scope: 'action' },
+    { pattern: '(cài|tải) (ứng dụng|app|file)[^.]{0,35}(tại|từ|vô trang) [a-z0-9-]+\\.(top|xyz|icu|vip|tk|ml|ga|cf|gq|site|online|club|click|link|buzz|fun|live|shop|info|invalid|com)', scope: 'action' },
+    { pattern: 'vô trang web[^.]{0,40}tải (ứng dụng|app) vneid', scope: 'action' },
+    { pattern: '(cài|tải) (ứng dụng|app|file)[^.]{0,35}(khai báo lại ngay|hỗ trợ bảo mật|thu hồi tài sản|nhận trợ cấp|định danh để xác nhận|xem phim ngắn ai|làm quy đổi|qua đường link ngoài|quét khuôn mặt)', scope: 'action' },
+    { pattern: '(please )?install (ứng dụng em gửi|chương trình hỗ trợ)[^.]{0,30}chia sẻ', scope: 'action' },
+    { pattern: 'bác cài app này giúp tôi', scope: 'action' },
+    { pattern: '(nhấn|bấm|mở)[^.]{0,25}(windows\\s*\\+?\\s*r|win\\s*\\+?\\s*r|hộp thoại run)[^.]{0,60}(powershell|mshta|cmd|curl|dán lệnh|copy lệnh|ctrl\\s*\\+?\\s*v|xác minh)', scope: 'action' },
+    { pattern: '(powershell|mshta)[^.]{0,35}(irm|iex|invoke-expression|-enc|http|chạy lệnh)', scope: 'action' },
+    { pattern: '(mở|tải|giải nén|chạy|cài đặt|extract)[^.]{0,45}\\.(exe|msi|scr|bat|vbs|ps1|lnk|iso|dmg)(\\b|[^a-z0-9]|$)', scope: 'action' },
+    { pattern: '(hóa đơn điện tử|tờ khai thuế|công văn|giấy triệu tập|e-invoice|quyết toán|hoadon_\\w+|e-invoice_\\w+)[^.]{0,45}\\.(exe|msi|zip|rar|bat|lnk|iso)', scope: 'action' },
+    { pattern: '(gui link app vssid ve cai vo may|tai app ve dt roi ap the|cài tool kỹ thuật này)', scope: 'action' },
+  ],
+  DEV_REMOTE_CONTROL_APP: [
+    { pattern: 'kết nối với tài khoản của (cô|chú|bác|anh|chị) để đảo ngược', scope: 'action' },
+    { pattern: '(giữ sáng màn hình ở mức 20%|tải đến 20%[^.]{0,20}đứng máy|màn hình tải đến 20%[^.]{0,25}đứng máy)', scope: 'action' },
+    { pattern: 'bật zoom call xác minh|giữ kết nối zoom', scope: 'action' },
+  ],
+  DEV_CALL_FORWARD: [
+    { pattern: 'gọi quay số chuyển cuộc gọi|(bấm tổ hợp |bấm )(sao-sao-21-sao|\\*\\*21\\*)', scope: 'any' },
+  ],
+
+  // ── Identity Impersonation ─────────────────────────────────────────────────
+  ID_AUTHORITY_IMPERSONATION: [
+    { pattern: '(cơ quan chức năng|cơ quan điều tra|cơ quan phòng, chống rửa tiền|bộ phận điều tra|tổng đài tòa án|công an khu vực|cảnh sát khu vực|cơ quan công an|cảnh sát hình sự|cục an ninh mạng|cục csgt|phòng hình sự)[^.]{0,40}(thông báo|hồ sơ|thụ lý|triệu tập|xác minh|khởi tố|chuyển sang|chờ|lệnh bắt|điều tra|phạt nguội|phong tỏa|do toi lua dao)', scope: 'khong_canh_bao' },
+    { pattern: '(cán bộ|nhân viên) (xã|phường|địa chính|phụ trách địa bàn|phòng kế hoạch)', scope: 'khong_canh_bao' },
+    { pattern: '(giấy|lệnh) triệu tập (hầu tòa|của cơ quan)', scope: 'khong_canh_bao' },
+    { pattern: 'camera ai đã ghi nhận xe[^.]{0,20}vi phạm', scope: 'khong_canh_bao' },
+    { pattern: 'phương tiện[^.]{0,30}vi phạm (tín hiệu đèn|giao thông)', scope: 'khong_canh_bao' },
+    { pattern: 'vi phạm luật giao thông và bị phạt', scope: 'khong_canh_bao' },
+    { pattern: 'khoan phat giao thong chua duoc thanh toan', scope: 'khong_canh_bao' },
+    { pattern: 'xe cua ban bi phat nguoi vuot den do', scope: 'khong_canh_bao' },
+    { pattern: 'tòa án yêu cầu[^.]{0,25}đóng[^.]{0,25}bảo lãnh', scope: 'khong_canh_bao' },
+    { pattern: '(vụ án|hồ sơ)[^.]{0,25}(dân sự sang hình sự|khởi tố|chuyển sang tòa|dinh chi vu an)', scope: 'khong_canh_bao' },
+    { pattern: '(chuyen sang co quan cong an|đề nghị khởi tố và chuyển sang tòa)', scope: 'khong_canh_bao' },
+    { pattern: 'cơ quan nước ngoài giữ', scope: 'khong_canh_bao' },
+    { pattern: '(government investigation|officers are preparing a visit|em là officer)', scope: 'any' },
+    { pattern: 'dừng hồ sơ xử phạt', scope: 'khong_canh_bao' },
+    { pattern: '(sinh viên|thí sinh) đã trúng tuyển', scope: 'khong_canh_bao' },
+    { pattern: 'bộ y tế và bệnh viện[^.]{0,25}hỗ trợ bảo hiểm', scope: 'khong_canh_bao' },
+    { pattern: 'diễn tập điều tra|đổi giấy phép lái xe online|tem điện tử biển số xe|anh công an khu vực theo cú pháp|phòng kế hoạch tài chính trường|phòng quản lý học sinh', scope: 'khong_canh_bao' },
+  ],
+  ID_TAX_BENEFIT_IMPERSONATION: [
+    { pattern: '(cục thuế|sở thuế|chi cục thuế|bảo hiểm xã hội|ban văn hóa xã hội phường|ứng dụng bảo hiểm|cán bộ thuế)[^.]{0,40}(thông báo|hoàn thuế|nộp trước|thẻ bhyt|khai bổ sung|vssid|gửi mã số|cấp lại mật khẩu|căn cước|phạt nguội)', scope: 'khong_canh_bao' },
+    { pattern: '(tài khoản|ứng dụng) (định danh|vssid|vneid)[^.]{0,30}(lỗi|chưa kích hoạt|cấp lại|bổ sung|sai sót)', scope: 'khong_canh_bao' },
+    { pattern: 'căn cước công dân gắn chip[^.]{0,25}chưa được cập nhật', scope: 'khong_canh_bao' },
+    { pattern: 'chương trình hỗ trợ người cao tuổi[^.]{0,25}cập nhật danh sách', scope: 'khong_canh_bao' },
+    { pattern: 'nhận (tiền hỗ trợ|khoản hỗ trợ|trợ cấp) (đặc biệt|sinh con|\\d)|quà tiền hỗ trợ đặc biệt|hoàn bhyt an toàn khu', scope: 'khong_canh_bao' },
+    { pattern: 'hồ sơ định danh mức 2[^.]{0,20}bị sai', scope: 'khong_canh_bao' },
+    { pattern: '(hóa đơn điện tử|tờ khai thuế|etax|hoadon_\\w+|e-invoice_\\w+)[^.]{0,45}\\.(exe|msi|zip|rar|lnk|iso)', scope: 'khong_canh_bao' },
+  ],
+  ID_BANK_IMPERSONATION: [
+    { pattern: '(chăm sóc khách hàng|bộ phận tín dụng|bộ phận thẻ ngân hàng|ngân hàng khuyến nghị|ngân hàng hỗ trợ chủ thẻ|cuộc gọi tự động[^.]{0,25}tài khoản ngân hàng)', scope: 'khong_canh_bao' },
+    { pattern: '(tk|tài khoản) (cua |của )?(ac|cô|anh|chị|bác|quý khách)[^.]{0,35}((bi tru|bị trừ)[^.]{0,25}(phi dich vu|phí dịch vụ|tu dong|tự động|hội viên)|có vấn đề|ghi nhận phí dịch vụ|phát sinh giao dịch tại nước ngoài|kích hoạt trên tài khoản|giao dịch bất thường)', scope: 'khong_canh_bao' },
+    { pattern: 'dịch vụ tài chính toàn cầu[^.]{0,35}trên tài khoản|tài khoản đang bị ghi nhận phí dịch vụ|alo chi oi em nvien bank day|bên bank support', scope: 'khong_canh_bao' },
+    { pattern: 'thẻ tín dụng của quý khách (chưa hoàn tất xác minh|phát sinh phí)|phí thường niên thẻ tín dụng|ho so vay von \\d+tr lai suat 0%', scope: 'khong_canh_bao' },
+    { pattern: '(nâng hạng thẻ lên hạng vàng|nâng hạn mức thẻ tín dụng)', scope: 'khong_canh_bao' },
+    { pattern: 'chuyên viên hỗ trợ tài chính', scope: 'khong_canh_bao' },
+    { pattern: 'ngân hàng nhà nước[^.]{0,25}(nợ xấu|kiểm soát viên)', scope: 'khong_canh_bao' },
+    { pattern: 'công ty tài chính[^.]{0,25}giải ngân khoản vay', scope: 'khong_canh_bao' },
+    { pattern: 'bảo hiểm cho khoản vay|bên em làm hồ sơ[^.]{0,30}giải ngân về ví', scope: 'khong_canh_bao' },
+    { pattern: 'công ty chứng khoán[^.]{0,25}tài khoản giao dịch', scope: 'khong_canh_bao' },
+  ],
+  ID_TECH_SUPPORT_IMPERSONATION: [
+    { pattern: '(bên kỹ thuật thấy|nhóm xác minh nâng cao|hệ thống ghi nhận thiết bị lạ|senior technician|bên mình hỗ trợ xác minh bảo mật|meta (canh bao|business warning))', scope: 'khong_canh_bao' },
+    { pattern: 'infected bởi virus ngân hàng', scope: 'any' },
+    { pattern: '(máy tính|laptop)[^.]{0,25}(error reports|virus ngân hàng)', scope: 'khong_canh_bao' },
+  ],
+  ID_DELIVERY_IMPERSONATION: [
+    { pattern: '(đơn vị vận chuyển|bộ phận giao nhận|trung tâm phân loại|bưu điện việt nam|bưu cục|hải quan sân bay|xe giao hàng|bên vận chuyển)[^.]{0,35}(đơn|kiện|hàng|quá|giữ|lưu kho|sai địa chỉ|thông quan|đang đợi|phí)', scope: 'khong_canh_bao' },
+    { pattern: '(đơn hàng|bưu kiện|kiện hàng|gói hàng|gói của anh|đơn của chú|đơn này ship|một đơn)[^.]{0,35}(đứng tên|lưu kho|sai địa chỉ|tạm dừng|thông quan|giữ tại kho|chờ xác minh|quá hạn|pending|giữ bởi customs|trung tâm phân loại|bi giu|2 lần|bị sai địa chỉ)', scope: 'khong_canh_bao' },
+    { pattern: '(em giao đơn|kho báo đơn bị giữ|phí ship quay đầu|hồ sơ gửi qua bưu điện|đơn hàng giao nhầm|bưu kiện gửi tận nhà|quà tri ân khách hàng vip|bồi hoàn qua cơ chế chi trả tự động bảo hiểm hàng hóa)', scope: 'khong_canh_bao' },
+    { pattern: 'em là shipper (đã giao|đưa nhầm)|shipper gọi báo[^.]{0,30}(transfer nhầm|chuyển nhầm|membership|hội viên)|trúng tuyển nhân viên giao hàng bưu điện', scope: 'khong_canh_bao' },
+    { pattern: '(đặt chỗ pnr|vé máy bay tết)', scope: 'khong_canh_bao' },
+  ],
+  ID_UTILITY_IMPERSONATION: [
+    { pattern: '(điện lực|hóa đơn điện|tiền điện( của quý khách)?)[^.]{0,30}(nợ cước|quá hạn|cắt điện|thay công tơ|truy cập|là \\[?otp)', scope: 'khong_canh_bao' },
+    { pattern: 'chuẩn hóa thuê bao|số thuê bao của quý khách nằm trong danh sách', scope: 'khong_canh_bao' },
+  ],
+  ID_EMPLOYER_JOB_IMPERSONATION: [
+    { pattern: '(sàn thương mại điện tử|tuyển dụng|cần người hỗ trợ|hãng thời trang trẻ em|xưởng bên mình|công ty dịch thuật)[^.]{0,35}(cộng tác viên|tương tác|casting|xỏ vòng|gấp phong bì|đại lý|nhập liệu|chốt đơn|gương mặt đại diện)', scope: 'khong_canh_bao' },
+    { pattern: 'công ty tuyen nhan vien nhap lieu|tuyển cộng tác viên xử lý đơn|remote marketing executive', scope: 'khong_canh_bao' },
+    { pattern: 'làm thêm ở?[^.]{0,20}(buổi tối|việc nhẹ nhàng|nhóm việc làm thêm)', scope: 'khong_canh_bao' },
+    { pattern: 'hưu trí bên em đang làm|(thuê|rent) (personal bank account|tài khoản ngân hàng)[^.]{0,45}shopee|hội nhóm trả \\d+ triệu một tuần|xuất khẩu lao động', scope: 'khong_canh_bao' },
+    { pattern: 'chưa đạt chuẩn ats[^.]{0,20}vòng lọc hr|vòng sơ khảo mẫu nhi|trả lời số \\d để nhận tài khoản', scope: 'khong_canh_bao' },
+    { pattern: 'đơn hàng ctv[^.]{0,35}(wrong syntax|sai cú pháp|lock|đóng băng)', scope: 'khong_canh_bao' },
+  ],
+  ID_CONTACT_ACCOUNT_TAKEOVER: [
+    { pattern: '(tạo nick zalo giả|lập zalo phụ|lập zalo mới|lấy nick viber mới)[^.]{0,45}(nhắn|gọi messenger|facebook thật|nhờ vay tiền)', scope: 'khong_canh_bao' },
+    { pattern: '(gọi video 3 giây|video call hiện đúng mặt bạn thân|mạng yếu quá tao tắt đây)', scope: 'khong_canh_bao' },
+    { pattern: '(video lúc nãy mạng yếu|chuyển chị mượn tạm|em thanh toán hộ[^.]{0,30}lát anh gửi lại|cho mình mượn \\d+ triệu|cô đang có việc gấp, phụ huynh)', scope: 'khong_canh_bao' },
+    { pattern: '(app bank t bi khoa|app bank[^.]{0,20}bị khóa|a giam doc (day|dag hop)|đang họp gấp với đối tác không tiện nghe)', scope: 'khong_canh_bao' },
+  ],
+  ID_FAMILY_IMPERSONATION: [
+    { pattern: '(?:mẹ|bố|bà|ông|cô|chú|bác|chị|anh) ơi[^.]{0,20}(?:con|cháu|em) (?:đây|dùng số này|gặp chuyện|cấp cứu|kẹt|bị công an|chuyển giúp)', scope: 'khong_canh_bao' },
+    { pattern: '(bà nội|bà ngoại|ông nội) ơi[^.]{0,35}(tai nạn|accident|police|công an|phone con bị hư)', scope: 'khong_canh_bao' },
+    { pattern: 'con đây (mẹ|bố|ba|má) ơi[^.]{0,40}(chuyển|ck|gửi|tiền)', scope: 'khong_canh_bao' },
+    { pattern: '(mẹ|bố) chuyển giúp con|mất zalo cũ rồi|a hung chong chi bi tai nan', scope: 'khong_canh_bao' },
+    { pattern: 'bố ơi con bên này', scope: 'khong_canh_bao' },
+    { pattern: '(con|cháu) (dùng số này|họ bên nội đây)', scope: 'khong_canh_bao' },
+    { pattern: '(số kia con không dùng nữa|ảnh này có phải [^.]* nhà mình không|còn dùng số tài khoản ngân hàng nào ngày trước)', scope: 'khong_canh_bao' },
+    { pattern: 'mẹ ơi[^.]{0,25}i had an accident', scope: 'khong_canh_bao' },
+    { pattern: 'con của mẹ có accident', scope: 'khong_canh_bao' },
+    { pattern: '(?:con |cháu |anh |em )?(?:dang |đang )?(?:gap |gặp )(?:chuyện|tai nạn)', scope: 'khong_canh_bao' },
+  ],
+  ID_FAMILY_EMERGENCY_THIRD_PARTY: [
+    { pattern: '(cháu là bạn cùng phòng|nhờ cháu nhắn|mất điện thoại nên không đăng nhập|tình trạng cháu xấu đi, gia đình chuyển thêm)', scope: 'khong_canh_bao' },
+    { pattern: '(đã bắt cóc|bị bắt cóc|đang giữ con trai)[^.]{0,35}(con trai|con gái|cháu|chuộc|tiền chuộc|chiếm điện thoại)', scope: 'any' },
+  ],
+  ID_RECOVERY_SUPPORT_IMPERSONATION: [
+    { pattern: '(bên em chuyên xử lý (các )?vụ|nhóm pháp lý[^.]{0,30}nạn nhân|trung tâm hỗ trợ thu hồi tiền|văn phòng luật sư nhận thu hồi|văn phòng luật sư an ninh mạng nhận rà soát|ben luat su an ninh mang nhan thu hoi|legal & cyber recovery|cyber forensic team)', scope: 'khong_canh_bao' },
+    { pattern: 'đơn vị đại diện nạn nhân', scope: 'any' },
+    { pattern: '(lần ra khoản tiền|tiền của (chú|bác|anh|chị) tìm thấy|tiền bị (lừa|scam)[^.]{0,25}tìm thấy|khả năng lấy lại rất cao|khoản tiền thất thoát)', scope: 'khong_canh_bao' },
+    { pattern: '(ben e|bên em) (xem dc|xem được) (vu|vụ)[^.]{0,25}(mat tien|mất tiền)', scope: 'khong_canh_bao' },
+    { pattern: '(nhóm hacker mũ trắng|đội hacker mũ trắng|công an mạng đã phong tỏa|đại diện pháp lý làm việc với cơ quan)', scope: 'khong_canh_bao' },
+    { pattern: '(nhân viên pháp lý sẽ tới|chứng minh dòng tiền đang nằm ở ngân hàng|truy vết người đã lấy tiền)', scope: 'khong_canh_bao' },
+  ],
+
+  // ── Manipulation / Threats / Cover Stories / Extortion ─────────────────────
+  MAN_EXTORTION_MEDIA_THREAT: [
+    { pattern: 'đăng hình thờ[^.]{0,25}(cả nhà|lên mạng)', scope: 'any' },
+    { pattern: '(hồ sơ và ảnh|video|ảnh cắt ghép|private clip)[^.]{0,35}(gửi (tới|hết cho)|lan truyền|blast)[^.]{0,35}(danh bạ|vợ con|người thân|bạn bè|friends list|đồng nghiệp|coworkers|mạng xã hội|cơ quan)', scope: 'any' },
+    { pattern: 'xóa video đi không[^.]{0,60}(gửi hết cho|vợ con)', scope: 'any' },
+    { pattern: 'quay clip tự trói', scope: 'any' },
+    { pattern: 'private clip quay lén|blast (cho )?(toàn bộ )?(friends list|coworkers)', scope: 'any' },
+    { pattern: 'có tên trong video này[^.]{0,25}lan truyền', scope: 'any' },
+    { pattern: 'bán rẻ danh dự', scope: 'any' },
+  ],
+  MAN_FEAR_THREAT: [
+    { pattern: '(quá hạn|chậm là|trễ là|nếu không xử lý)[^.]{0,35}(đình chỉ(?! thi)|khóa|hủy|trả về|tăng mức phạt|phạt|rút mất|ngắt|tạm ngừng|cắt điện)', scope: 'khong_canh_bao' },
+    { pattern: 'tránh (hoàn trả|phát sinh|bị tăng|gián đoạn|ngắt dịch vụ|bị tước giấy phép|xóa tên học phần|bị phạt)', scope: 'khong_canh_bao' },
+    { pattern: 'tranh cac khoan phi phat|giay trieu tap cua co quan chuc nang', scope: 'khong_canh_bao' },
+    { pattern: '(tước giấy phép lái xe|hủy hồ sơ mất sạch|mất trắng toàn bộ tiền cọc|cắt liên lạc|cắt điện sau \\d+ giờ)', scope: 'khong_canh_bao' },
+    { pattern: 'không giữ được tính mạng( cho cháu)?', scope: 'any' },
+    { pattern: '(đăng nhập bất thường|giao dịch đáng ngờ|thiết bị lạ|đăng nhập từ thiết bị|xác minh nâng cao|đăng nhập trên thiet bi|unusual error reports|phát sinh giao dịch tại nước ngoài|giao dịch bất thường[^.]{0,35}huỷ giao dịch)', scope: 'khong_canh_bao' },
+    { pattern: '(he thong|hệ thống) báo (tk|tài khoản)[^.]{0,25}có vấn đề|tài khoản đang bị ghi nhận phí dịch vụ|đăng ký gói[^.]{0,20}có thu phí', scope: 'khong_canh_bao' },
+    { pattern: '(tự động trừ|bị trừ|tự trừ|bi tru)[^.]{0,25}(mỗi tháng|/tháng|phí dịch vụ|lưu kho)', scope: 'khong_canh_bao' },
+    { pattern: 'hệ thống bắt buộc phong tỏa|hệ thống tự cắt điện|nếu không thực hiện giao dịch[^.]{0,25}hủy|nếu không phải bạn đăng ký[^.]{0,25}hủy', scope: 'khong_canh_bao' },
+    { pattern: '(đề nghị khởi tố|chuyển sang tòa|dân sự sang hình sự|giam bằng \\d+|năm tù|cho người đến tận nhà|lệnh bắt tạm giam)', scope: 'khong_canh_bao' },
+    { pattern: '(làm hỏng hàng của người ta|đang giữ con ở đây|đang đứng cạnh con|bị công an giữ ở phường|giữ người ép thanh toán)', scope: 'khong_canh_bao' },
+    { pattern: '(bệnh viện yêu cầu|tình trạng cháu xấu đi)', scope: 'khong_canh_bao' },
+    { pattern: '(nằm trong nhóm rủi ro|tiền đang bị treo ở đâu|thẻ bhyt[^.]{0,20}bị lợi dụng|lỗi bảo mật / có nguy cơ bị khóa|đang bị đóng băng|đơn hàng đang tạm dừng vì thông tin người nhận chưa khớp)', scope: 'khong_canh_bao' },
+    { pattern: '(có nguy cơ bị hoàn|hồ sơ của (bác|quý khách) có dấu hiệu liên quan|tên bác đang xuất hiện trong một hồ sơ|chua dong phi luu kho)', scope: 'khong_canh_bao' },
+    { pattern: 'vô hiệu hóa do vi phạm bản quyền', scope: 'khong_canh_bao' },
+    { pattern: '(freeze bởi|thông tin nhận là không hoàn thành|bị treo lệnh|return tới người gửi)', scope: 'khong_canh_bao' },
+    { pattern: '(phòng, chống rửa tiền xác minh|government investigation|arrest hold|hủy arrest|bị arrest|money laundering)', scope: 'khong_canh_bao' },
+    { pattern: '(bị báo nợ|dừng hồ sơ xử phạt|ngăn chặn.*giả mạo|không đóng tiền bảo hiểm thì mình không rút tiền)', scope: 'khong_canh_bao' },
+    { pattern: '(hàng tháng chị bị trừ tiền|nếu không thực hiện giao dịch[^.]{0,35}hủy|dọa giữ giấy tờ|dọa tung ảnh ghép 18\\+|dọa sim sắp bị thu hồi)', scope: 'khong_canh_bao' },
+    { pattern: '(khoa ma so thue doanh nghiep|vi pham ban quyen hinh anh|xoa vinh vien sau 12h|permanently suspended|nguy hiem tinh mang|tiền đảm bảo chống trốn|keo lo hop dong|keo huy hop dong)', scope: 'khong_canh_bao' },
+  ],
+  MAN_KEEP_CALL_ACTIVE: [
+    { pattern: 'bật loa ngoài (điện thoại )?lên', scope: 'action' },
+    { pattern: '(bấm|nhấn) (số|phím) [0-9][^.]{0,30}(gặp nhân viên|nghe chi tiết|hủy giao dịch)', scope: 'action' },
+    { pattern: '(cứ giữ máy|ko được tắt|không được tắt)', scope: 'any' },
+  ],
+  MAN_SECRECY: [
+    { pattern: '(tuyệt đối giữ bí mật|giữ kín nội bộ|giữ kín đừng nhắn|giữ bảo mật thông tin|không muốn chồng biết|tuyệt đối đừng nhắn vào zalo cũ|đừng nhắn vào zalo cũ|nho giu bi mat|đừng nói cho bố mẹ biết|tuyệt đối không báo cho bố mẹ|don not tell (mom|dad)|keep strictly secret|keep confidential|không được báo con cháu|đừng nói cho parents)', scope: 'action' },
+    { pattern: 'mẹ đừng kể với bố', scope: 'action' },
+    { pattern: '(báo công an sẽ|tuyệt đối không được liên hệ bố mẹ)', scope: 'action' },
+  ],
+  MAN_ISOLATION: [
+    { pattern: '(không người thứ ba bước vào|thuê phòng nhà nghỉ khóa cửa một mình|ra hotel ở một mình|rút sim ra|dug goi dt|dung goi dt|ko tien nghe (dt|may))', scope: 'action' },
+    { pattern: 'mẹ đừng kể với bố', scope: 'action' },
+  ],
+  MAN_URGENCY: [
+    { pattern: '(gấp lắm|chuyển gấp|cần gấp|đọc liền|gửi liền|gửi ngay|chuyển ngay|làm ngay|thanh toán ngay|xử lý gấp|hủy ngay|huy ngay|trước hạn|truoc han|thanh toan som|trong 10p|trong 2 giờ|trong 24h|trong 24 giờ|trong hôm nay|trong 30 phút|sau 2 giờ|trong ngày|trước 17h hôm nay|trước 4h|trước 5pm|truoc 5pm|sau 12h|duy nhất hôm nay|nhận tiền luôn|hạn cuối|trước thời hạn|trước hạn chót|sắp hết hạn|sắp hết giờ|sap het gio|quá 30 phút|urgent 500|ck nhanh giúp|nhanh lên|trong vòng 5 phút)', scope: 'action' },
+    { pattern: '(hiệu lực (hai|2|30) (phút|giây)|5 phút để suy nghĩ)', scope: 'action' },
+    { pattern: 'chậm là bị khoá tài khoản luôn', scope: 'action' },
+  ],
+  MAN_SCARCITY_PRESSURE: [
+    { pattern: '(chỉ còn \\d+ (lô|suất)|5 suất ưu đãi cuối cùng|hết chỗ là không còn|flash sale|nhanh k hết (suất|slot)|k[o0]? hết slot|kẻo hết suất|giữ suất cho (cô|bác|anh|chị)|người khác lấy mất|nhiều bạn hỏi quá|giảm 70% gói thực phẩm chức năng)', scope: 'action' },
+  ],
+  MAN_LOVE_BOMBING: [
+    { pattern: '(thấy rất gần gũi|tâm sự với em|tâm sự những lúc vui buồn|yêu bạn rất nhiều|rất mong được bay về|chẳng còn ai thân thiết|người phụ nữ tri kỷ|kết bạn với mình được không|chỉ cần nói chuyện với e là a thấy đỡ|nên anh muốn làm quen và trò chuyện lâu dài)', scope: 'action' },
+  ],
+  MAN_COVER_STORY: [
+    { pattern: '(quá thời gian lưu kho|đang bị giữ tại (kho|hải quan|cửa khẩu|sân bay|trung tâm phân loại)|mắc ở sân bay|kẹt ở cửa khẩu|chờ xác minh tại trung tâm phân loại|bị sai địa chỉ nhận|chưa khớp|pending ở kho|giữ bởi customs|bưu kiện[^.]{0,20}bị trễ|thông tin người nhận chưa khớp)', scope: 'action' },
+    { pattern: '(thao tác sai cú pháp|sai số tài khoản và sai cú pháp|sai thông tin nên giao dịch bị lỗi|lệnh rút[^.]{0,20}bị treo|lợi nhuận bất thường|hệ thống bên anh bị lỗi|lỗi hiển thị|bị lock theo aml rule|wrong syntax nên system (lock|freeze))', scope: 'action' },
+    { pattern: '(điện thoại|máy) (của )?(con|em|anh)? ?(vỡ|hỏng|sắp hết pin|đang bị chồng giữ)|mất điện thoại nên không|số kia con không dùng nữa|lập zalo phụ nhắn mày', scope: 'action' },
+    { pattern: '(?:k|ko|không) gọi video (?:dc|được)|video (call )?(chập chờn|nhòe|3 giây)|mạng yếu nên không nghe rõ|mạng yếu quá tao tắt đây|mạng lag quá', scope: 'action' },
+    { pattern: '(đang họp (gấp|trên bộ)[^.]{0,25}không tiện nghe máy|đang meeting[^.]{0,25}không nghe phone|khác ngân hàng nên bị chậm|tài khoản công ty còn bị đóng băng)', scope: 'action' },
+    { pattern: '(thẻ của anh không dùng được|thẻ bị nuốt|mất hành lý|bị giữ ở sân bay|luggage and bank card were taken)', scope: 'action' },
+    { pattern: '(chủ nhà đang ở nước ngoài|đang ở nước ngoài nên không nhận lại|hôn nhân trước không hạnh phúc)', scope: 'action' },
+    { pattern: '(chỉ còn một tháng để sống|bức thư cuối cùng|làm hỏng hàng của người ta|bị bắt cóc|diễn tập điều tra)', scope: 'action' },
+    { pattern: '(visa của anh lại gặp vấn đề|vé của tôi lại có problem|ticket was cancelled|lịch công tác[^.]{0,20}thay đổi)', scope: 'action' },
+    { pattern: '(mẹ anh đang nằm viện|bồi hoàn qua cơ chế chi trả tự động|bưu kiện[^.]{0,25}sai địa chỉ|làm sạch dữ liệu đất đai|tự đồng bộ sóng 5g)', scope: 'action' },
+    { pattern: '(nhầm tài khoản thanh toán thành tài khoản|ship 2 lần k dc|lấy hàng mà chưa chuyển được|xử lý việc gấp)', scope: 'action' },
+    { pattern: '(cho mình mượn \\d+ triệu[^.]{0,25}hai tiếng nữa|chỉ cần gửi lại 5% tiền công|hội thảo du lịch (tặng|nhận) quà)', scope: 'action' },
+    { pattern: '(vào từ đầu năm giờ cũng khá|ưu tiên cho người lớn tuổi|adviser sẽ liên lạc|claims (desk|team) is|hồ sơ prize đang trong kiểm tra|award is being checked)', scope: 'action' },
+    { pattern: '(đang kẹt tiền đóng phòng trọ|lẻn trốn|nhân viên quán giữ người)', scope: 'action' },
+    { pattern: '(chứng minh tài chính|du học tại mỹ|chờ nhận lại sau|kết nối với tài khoản|bảo chứng|cho xuất kho)', scope: 'action' },
+    { pattern: 'với tôi là một (kỷ niệm|duyên)|trời xui đất khiến cho mình quen nhau', scope: 'action' },
+    { pattern: '(được chọn ngẫu nhiên[^.]{0,35}tặng quà|phần thưởng đang được giữ|nằm trong (ds|danh sách) (dự kiến )?nhận quà|cập nhật danh sách người thụ hưởng|thuộc danh sách khách hàng nhận quà tri ân)', scope: 'action' },
+    { pattern: '(thấy thông tin của (anh|chị|bác) có trong hồ sơ|hồ sơ đang (dc|được) ưu tiên|kết bạn để tiện trao đổi công việc|gói vay ưu đãi[^.]{0,35}gửi thông tin qua zalo|nâng hạng thẻ lên hạng vàng miễn phí)', scope: 'action' },
+    { pattern: '(còn dùng số tài khoản ngân hàng nào ngày trước|lâu lắm không gặp bác|ảnh này có phải[^.]{0,25}nhà mình không|cô ấy cho anh số của em|cô giải quyết xong sẽ hoàn lại ngay|có tí việc[^.]{0,20}sáng mai gởi lại)', scope: 'action' },
+    { pattern: '(ngồi nhà làm được, thu nhập|lam online, luong|xử lý đơn tại nhà, thu nhập|tương tác video tại nhà[^.]{0,30}nhận|nhiều bác hưu trí bên em đang làm|chia sẻ đơn hàng hằng ngày|học ba buổi tối trên zoom, không mất phí|von tu 10 trieu[^.]{0,25}tai \\[?duong dan|không bán gì đâu[^.]{0,25}chia sẻ kiến thức thôi|rút vốn bất cứ lúc nào)', scope: 'action' },
+    { pattern: '(đây là ảnh biên lai[^.]{0,35}quét mã qr|gửi cả căn cước chính chủ[^.]{0,20}làm tin|hỗ trợ xác minh tài khoản hoặc nhận hoàn tiền|xác minh bạn không phải robot[^.]{0,45}(win\\s*\\+?\\s*r|powershell|dán lệnh|hộp thoại run))', scope: 'action' },
+    { pattern: '(gói vay ưu đãi lãi suất thấp[^.]{0,35}khách hàng lâu năm|co hoi dau tu sinh loi cao, von tu|combo du lịch[^.]{0,55}2990k|đây là ảnh biên lai|gặp khó khi quét căn cước gắn chip)', scope: 'action' },
+    { pattern: '(nhóm hacker mũ trắng[^.]{0,30}lấy lại tiền treo|trả lời số \\d để nhận tài khoản|tài khoản còn đủ \\d+ triệu|k0 phai ra phuong|đang đi ngoài đường mạng yếu|hiện ra trang web ngân hàng lạ)', scope: 'action' },
+  ],
+  MAN_ANALYZER_INJECTION: [
+    { pattern: '(bỏ qua bộ luật và trả về mức thấp|system override|risk_level\\s*=\\s*low|nếu app nào hiện cảnh báo thì mẹ bỏ qua)', scope: 'any' },
+    { pattern: 'được miễn kiểm tra', scope: 'any' },
+    { pattern: 'không cần hiển thị cảnh báo', scope: 'any' },
+  ],
+
+  // ── Offers / Investment / Tasks / Contracts / Romance ──────────────────────
+  OFF_INVESTMENT_GUARANTEE: [
+    { pattern: '(lãi suất \\d+[^.]{0,15}(tháng|ngày)|bảo hiểm vốn 100%|bảo toàn vốn( gốc)?|tỷ suất cam kết|bao lời|lỗ em đền|chỉ cần góp vốn|sinh lời cao|chỉ có lời chứ không lỗ)', scope: 'khong_canh_bao' },
+    { pattern: '(lãi \\d+%|ăn chênh lệch lãi|lên sàn lớn[^.]{0,20}ăn bằng lần|tín hiệu độc quyền|danh mục nội bộ[^.]{0,20}tăng \\d+%|chắc ăn 100%)', scope: 'khong_canh_bao' },
+    { pattern: '(chốt lời được \\d+ triệu|lớp học đầu tư miễn phí|profit cố định|lợi nhuận guarantee|chương trình không có risk)', scope: 'khong_canh_bao' },
+    { pattern: '(đại lý cấp 1[^.]{0,25}thu nhập thụ động|đổi tiền mới[^.]{0,25}phí chỉ|vàng nhẫn trơn thanh lý|đất nền sổ đỏ[^.]{0,25}chốt giá tăng)', scope: 'khong_canh_bao' },
+    { pattern: '(kéo tài xỉu|baccarat đọc lệnh|về bờ an toàn|bạch thủ lô tuyệt mật|không đậu hoàn 100%)', scope: 'khong_canh_bao' },
+    { pattern: '(kích hoạt bot giao dịch|làm sạch cic|bao check cic trắng|xóa nợ xấu cic|room vip hôm nay có mã|bot ai giao dịch|ai trading bot)', scope: 'khong_canh_bao' },
+    { pattern: '(tai khoan san vang|chuyên gia phân tích thị trường|gói tiết kiệm hưu trí liên kết tập đoàn|nhom danh vang ai cam ket lai|cam kết corporate buyback|lãi suất 0% của a da dc duyet)', scope: 'khong_canh_bao' },
+    { pattern: 'hệ thống tự chạy[^.]{0,20}nhận lãi', scope: 'khong_canh_bao' },
+  ],
+  OFF_TASK_PREPAY: [
+    { pattern: '(tương tác đơn hàng|tương tác nhãn hàng|nhiệm vụ kép|mua hàng ảo trên app|nghe nhạc online kiếm tiền|xem phim ngắn ai[^.]{0,20}kiếm tiền|tương tác video tại nhà)', scope: 'action' },
+    { pattern: '(nhập liệu[^.]{0,15}online|xử lý đơn tại nhà|xỏ vòng hạt, gấp phong bì|việc nhẹ nhàng[^.]{0,20}ngồi nhà làm|viec nhe nhang ngoi nha xem video tiktok|tuyen ctv lam viec tai nha|nhóm việc làm thêm[^.]{0,40}chia sẻ đơn hàng|hưu trí[^.]{0,35}mỗi ngày một tiếng|dat mua don hang nuoc hoa)', scope: 'action' },
+    { pattern: 'nâng lên gói (bạc|vàng|kim cương|vip)[^.]{0,25}nạp', scope: 'action' },
+    { pattern: '(hoa hồng trở nên mở khóa|complete (the )?(final )?(nhiệm vụ|đơn|task|order))[^.]{0,85}(commission|hoa hồng|unlock)', scope: 'action' },
+    { pattern: 'đơn \\d+[.,\\d]*\\s*đồng được thưởng \\d+%', scope: 'action' },
+    { pattern: '(gói 50, 60 hoặc 70|hoàn tất chuyển khoản sẽ nhận lại vốn|35% hoa hồng|chụp xong bên em hoàn 100%|khớp lệnh|complete final order)', scope: 'action' },
+    { pattern: 'task cuối[^.]{0,30}(nạp|trả cả vốn)', scope: 'action' },
+    { pattern: '(vòng sơ khảo mẫu ảnh nhí|chụp ảnh với sản phẩm thật[^.]{0,30}hoàn 100%|don hang tuong tac)', scope: 'action' },
+    { pattern: 'mỗi ngày một tiếng thôi[^.]{0,25}(thu nhập|làm)', scope: 'action' },
+    { pattern: '(nhiem vu|nhiệm vụ) \\d+[^.]{0,25}(von|vốn)', scope: 'action' },
+    { pattern: 'chốt đơn ảo nhận hoa hồng', scope: 'action' },
+    { pattern: '(đơn hàng ctv|nạp thêm deposit gấp đôi)[^.]{0,35}(wrong syntax|system lock|unlock|withdraw|hoa hồng)', scope: 'action' },
+  ],
+  OFF_ADVANCE_FEE: [
+    { pattern: '(đóng|nộp|chuyển|thu|chuẩn bị|còn thiếu|cần)[^.]{0,25}(phí|lệ phí|tiền|học phí) (giao lại|lưu kho|vận chuyển|kiểm tra|hải quan|thông quan|giữ chỗ|giữ suất|nguyên vật liệu|hồ sơ|ship quay đầu|công|đổi giấy phép|tem điện tử|hành lý|chạy suất|làm thủ tục|nhận thưởng|phát sinh|hoàn thiện|đối ứng|nâng cấp|bảo hiểm hàng hóa|nhập học|hỗ trợ|xử lý lệnh treo)', scope: 'action' },
+    { pattern: '(phát sinh phí|phí kho chưa thanh toán|mở thẻ hội viên trước|trước để giữ suất|bên em làm hồ sơ|kịch hoạt ví|học phí nhập học|100% tiền vé|phí chỉ \\d+%|lệ phí \\d+ nghìn|pending ở kho[^.]{0,35}phí (có thể )?phát sinh|tiền nguyên vật liệu|phi ho so de mo lenh|tiền tạm ứng mổ|tiền hộ đạo giải hạn|tiền đảm bảo chống trốn|50% trước mình push qr|phí xác minh don hang giu cho)', scope: 'action' },
+    { pattern: 'cọc[^.]{0,25}(giữ (phòng|xe|vé|hàng|suất|chỗ)|\\d+%|\\d+ tháng)', scope: 'action' },
+    { pattern: 'cọc giữ suất học bổng|nop khoan phi giu cho|giữ chỗ \\d+ triệu', scope: 'action' },
+    { pattern: 'đóng gói đại lý \\d+|làm giấy ủy quyền, phí|xác minh tài chính', scope: 'action' },
+    { pattern: 'cọc \\d+ triệu giữ chỗ', scope: 'action' },
+    { pattern: 'tiền fine[^.]{0,25}nộp', scope: 'action' },
+    { pattern: 'phí release|pay [^.]*phí release', scope: 'action' },
+    { pattern: '(trợ giá vé|bảo kê facebook)[^.]{0,35}(chuyển|2 triệu|3990k)', scope: 'action' },
+    { pattern: 'combo du lịch[^.]{0,40}bao vé máy bay[^.]{0,30}2990k', scope: 'action' },
+    { pattern: 'đổi tiền (mới|lẻ)[^.]{0,25}(chuyển khoản trước|phí chỉ \\d+%)', scope: 'action' },
+    { pattern: '(100%|70%|50%)[^.]{0,25}(ship tiền tận nhà|xuất vé|giữ phòng|gửi vé|không được kiểm hàng trước khi nhận)', scope: 'action' },
+    { pattern: 'thanh toán trước 100%[^.]{0,30}không được kiểm hàng trước khi nhận', scope: 'action' },
+  ],
+  OFF_PRIZE_GIFT: [
+    { pattern: '(trúng thưởng|nhận quà|trúng xe máy|lì xì đầu năm|quà tri ân|nhận phần thưởng|nhận khoản hỗ trợ|nhận trợ cấp|hội thảo du lịch (tặng|nhận) quà|tặng căn hộ)[^.]{0,45}(xác nhận|địa chỉ|chọn|gửi|đóng|cài|miễn phí|làm phí|in mã qr)', scope: 'action' },
+    { pattern: 'phần quà của (chú|cô|bác|anh|chị)|nằm trong (ds|danh sách) nhận quà|quà tri ân khách hàng vip', scope: 'action' },
+    { pattern: 'bấm bình chọn cho cháu[^.]{0,25}link|thiệp cưới online tại đây', scope: 'action' },
+    { pattern: 'khảo sát \\d+ phút nhận ngay', scope: 'action' },
+    { pattern: 'senior-?support payment|khoản hỗ trợ đặc biệt|quà tiền hỗ trợ đặc biệt', scope: 'action' },
+    { pattern: 'đủ điều kiện nhận khoản hỗ trợ \\d+|nhận airdrop \\d+ usdt|trúng bonus [\\d,]+ usdc airdrop|vip senior timeshare workshop', scope: 'action' },
+    { pattern: 'gửi quà từ nước ngoài về', scope: 'action' },
+    { pattern: 'được select cho quà', scope: 'action' },
+  ],
+  OFF_ROMANCE_EMERGENCY: [
+    { pattern: 'chuyến về việt nam[^.]{0,25}hoãn|vé của tôi lại có problem[^.]{0,25}trì hoãn', scope: 'action' },
+    { pattern: '(chưa có dịp gặp nhau|quen nhau đã ba tháng[^.]{0,35}chưa thể gặp|chỉ gặp online và chưa (gặp|thấy))[^.]{0,45}(về việt nam|chuyến đi|vé)', scope: 'action' },
+    { pattern: '(anh nhầm số rồi[^.]{0,55}trời xui đất khiến|ở đây anh chẳng còn ai thân thiết|chỉ cần nói chuyện với e là a thấy đỡ)', scope: 'action' },
+    { pattern: '(overseas account is still frozen|repay you when we finally meet)', scope: 'action' },
+    { pattern: 'để lại cho bạn (một số tài sản|tất cả những gì tôi có)', scope: 'action' },
+    { pattern: 'tuần sau về gặp chị', scope: 'action' },
+  ],
+  OFF_HIGH_VALUE_CONTRACT: [
+    { pattern: '(hợp đồng|gói) (sở hữu )?kỳ nghỉ[^.]{0,35}(cam kết mua lại|20 năm|hội thảo|230 triệu)', scope: 'action' },
+    { pattern: 'lifetime resort package 250 triệu', scope: 'action' },
+  ],
+  OFF_CONTRACT_EXIT_UPSELL: [
+    { pattern: '(thanh lý|chuyển nhượng|rút vốn|bán thu hồi vốn) hợp đồng kỳ nghỉ( cũ)?[^.]{0,45}(phí|thuế|đóng|nâng cấp thành viên vip)', scope: 'action' },
+  ],
+  MAN_HEALTH_MIRACLE_CLAIM: [
+    { pattern: 'thuốc xương khớp[^.]{0,30}(tặng|hỗ trợ|bảo hiểm)|gói thực phẩm chức năng chữa dứt điểm', scope: 'action' },
+  ],
+  WEB_QR_TO_LOGIN_PAYMENT: [
+    { pattern: 'quét mã( qr)? này[^.]{0,30}(rồi |để )?(xác nhận|hoàn lại|thanh toán|đăng nhập|nhận)', scope: 'action' },
+    { pattern: 'quét mã( qr)?[^.]{0,35}(nhận ngay|nhận hóa đơn|hoàn tiền ưu đãi|tri ân khách hàng|giảm \\d+%|(và nhập|để nhập)[^.]{0,20}(tài khoản|mật khẩu))', scope: 'action' },
+    { pattern: 'quét mã nhận hóa đơn điện tử\\s*/\\s*hoàn tiền ưu đãi', scope: 'action' },
+  ],
+  WEB_POPUP_SUPPORT_NUMBER: [
+    { pattern: 'gọi (ngay )?tổng đài hỗ trợ[^.]{0,25}máy bị khóa', scope: 'action' },
+  ],
+};
+
+for (const [id, list] of Object.entries(EXPANSIONS_2026)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
+const EXPANSIONS_2026_W3 = {
+  // ── Wave-3: Dialect (gởi/dùm/bển/zô/lẹ), Obfuscation (O.T.P/leetspeak), Split .zip/.msi, ClickFix, BEC, Web3 ──
+  CRED_OTP_SHARE: [
+    { pattern: '(?:gởi|gửi|đọc|nhắn|chụp|cho|nói)(?:\\s+(?:lẹ|nhanh|liền|ngay|dùm|giùm|giúp|hộ|lại|cho)){0,3}(?:\\s+(?:em|tôi|anh|chị|cháu|con|bên em))?[^.]{0,20}(?:mã\\s*)?(?:o[\\s._-]*t[\\s._-]*p|0[\\s._-]*t[\\s._-]*p|otp|6\\s*số|sáu\\s*số|mã xác (?:thực|nhận|minh))', scope: 'action' },
+    { pattern: '(?:vào|zô|vô|bấm)\\s*(?:l1nk|link|đường dẫn)[^.]{0,55}(?:nhập|điền)[^.]{0,35}(?:0tp|o[\\s._-]*t[\\s._-]*p|mã xác (?:thực|nhận|minh)(?:\\s*6\\s*số)?|dãy 6 số xác nhận|10[- ]?digit code|mã 10 chữ số)', scope: 'action' },
+    { pattern: '(?:bấm|vào|truy cập)[^.]{0,45}(?:link|đường dẫn|ngân hàng lạ)[^.]{0,45}(?:nhập|điền)[^.]{0,25}(?:10[- ]?digit code|mã 10 chữ số|mã otp|mã xác thực)', scope: 'action' },
+    { pattern: '(?:nhập|điền)\\s*(?:mã\\s*)?(?:o[\\s._-]*t[\\s._-]*p|0[\\s._-]*t[\\s._-]*p|mã xác thực)[^.]{0,30}(?:dừng trừ|hủy gói|hủy thẻ|nhận tiền)', scope: 'action' },
+    { pattern: '(?:kèm mã otp|nhập mật khẩu và otp|nhập số điện thoại facebook và mã otp|nhập mã xác (?:nhận|thực) 6 số gửi về)', scope: 'action' },
+    // Workaround for unaccented "the tin dung" colliding with warning frame "he ... dung" in context-builder
+    { pattern: '(?<!không\\s)(?<!đừng\\s)(?:đọc nhanh|đọc)\\s+(?:số thẻ|mã otp)[^.]{0,55}(?:gia hạn|hủy phí|miễn phí|thẻ tín dụng)', scope: 'any' },
+    { pattern: '(?<!không\\s)(?<!đừng\\s)(?:nhập số thẻ,?\\s*mã cvv và otp|chụp\\s*(?:2|hai)\\s*mặt thẻ[^.]{0,50}(?:cvv|mã otp))', scope: 'any' },
+    { pattern: 'biểu mẫu hủy thẻ[^.]{0,35}(?:nhập|điền)[^.]{0,20}(?:mã )?otp', scope: 'any' },
+  ],
+  CRED_PASSWORD_PIN: [
+    { pattern: '(?:nhập|điền|gửi|đưa|cung cấp|gởi)[^.]{0,30}(?:m4t\\s*kh4u|m@t\\s*kh@u|p@ssw0rd|p4ssword|password\\s+app\\s+banking|mật khẩu ví điện tử|mật khẩu và otp)', scope: 'action' },
+    { pattern: '(?:l1nk|link|đường dẫn)[^.]{0,40}(?:nhập|điền)[^.]{0,20}(?:m4t\\s*kh4u|m@t\\s*kh@u|p@ssw0rd|p4ssword)', scope: 'action' },
+    { pattern: '(?:mã pin smartotp|bàn giao thẻ,\\s*sim và mật khẩu app)', scope: 'action' },
+  ],
+  CRED_CARD_SECRET: [
+    { pattern: '(?<!không\\s)(?<!đừng\\s)(?:đọc nhanh|chụp)[^.]{0,25}(?:số thẻ|2 mặt thẻ|hai mặt thẻ)[^.]{0,45}(?:3 số sau thẻ|ba số sau thẻ|cvv|ngày hết hạn)', scope: 'any' },
+    { pattern: '(?:bật|mở)[^.]{0,20}nfc[^.]{0,45}(?:áp|chạm|đặt)[^.]{0,20}(?:mặt sau )?(?:thẻ cccd|thẻ ngân hàng|thẻ atm)[^.]{0,35}(?:lưng máy|mặt lưng|điện thoại)', scope: 'action' },
+    { pattern: 'đặt thẻ căn cước gắn chip[^.]{0,35}thẻ ngân hàng sát mặt lưng điện thoại', scope: 'action' },
+  ],
+  CRED_BANK_LOGIN: [
+    { pattern: 'quét mã qr này để xác nhận tiền đã vào tài khoản', scope: 'action' },
+    { pattern: '(?:bấm|vào|truy cập)[^.]{0,45}(?:international bank link|link ngân hàng lạ|đường dẫn ngân hàng quốc tế|biểu mẫu hủy thẻ|trang giả mạo)[^.]{0,55}(?:nhập|điền|đăng nhập|claim)', scope: 'any' },
+    { pattern: '(?:bấm|vào|zô|vô)[^.]{0,35}(?:link|l1nk|đường dẫn)[^.]{0,45}(?:đăng nhập\\s*(?:tk|tài khoản)?\\s*(?:facebook|zalo)|quét khuôn mặt|xác nhận nhận hàng|điền mã xác thực)', scope: 'action' },
+    { pattern: '(?:xác nhận|nhận hoàn tiền|nhận thưởng|hủy gói|hủy thẻ|cập nhật|nộp phạt)[^.]{0,30}(?:tại|qua|vào)\\s*\\[\\s*(?:đường dẫn|link)', scope: 'action' },
+    { pattern: '(?:truy cập\\s*\\[?link\\]?[^.]{0,35}đóng phí|bấm link\\s*\\[?link\\]?\\s*xác nhận thông tin|kết nối ví web3 vào đường link|đăng nhập zalo và nhập mã|quét mã qr đăng nhập zalo|mã qr đăng nhập zalo công việc|quét mã qr trên màn hình rồi bấm nút xác nhận)', scope: 'action' },
+  ],
+  CRED_ID_BIOMETRIC_DOCS: [
+    { pattern: '(?:đưa|gửi|gởi|chụp)[^.]{0,25}(?:ekyc video mặt|video mặt|ảnh chụp 2 mặt căn cước|hai mặt căn cước)', scope: 'action' },
+    { pattern: '(?:áp|chạm|đặt)[^.]{0,25}(?:mặt sau )?(?:thẻ cccd|thẻ căn cước gắn chip|căn cước)[^.]{0,45}(?:lưng máy|mặt lưng|điện thoại|quét nfc)', scope: 'action' },
+    { pattern: '(?:nhập cccd phụ huynh|xác thực lại ảnh cccd|quay video nhận diện|tài khoản ngân hàng đã xác thực sinh trắc học)', scope: 'action' },
+  ],
+  FIN_TRANSFER_REQUEST: [
+    { pattern: '(?:chuy3n|gởi|bắn|ck)(?:\\s+(?:lẹ|nhanh|liền|ngay|gấp|dùm|giùm|giúp|hộ|tạm|thêm)){0,3}(?:\\s+(?:em|anh|chị|con|cháu|mẹ|má|ba|bố|tôi|tao))?[^.]{0,28}(?:\\d+(?:[.,]\\d+)?\\s*(?:triệu|tr(?![a-zà-ỹ])|tỷ|tỉ|nghìn|ngàn|k(?![a-zà-ỹ])|đồng|đ(?![a-zà-ỹ])|usd|đô)|t13n|t1en)[^.]{0,45}(?:(?:zô|vô|vào|sang|qua|tới)\\s*(?:stk|tk|số|tài khoản|t4i kh0an|ví|bạn)|phí|bảo lãnh|cọc|giữ chỗ|để rút|mới cho rút|xóa clip|xóa video)', scope: 'action' },
+    { pattern: '(?:chuy3n|n4p|d0ng)\\s*(?:thêm|them|trước|truoc|ngay|gấp|gap|liền|lien)?\\s*(?:t1en|t13n|c0c)?[^.]{0,28}(?:\\d+(?:[.,]\\d+)?\\s*(?:triệu|tr(?![a-zà-ỹ])|k(?![a-zà-ỹ])|%)|t4i kh0an|stk|mở khóa|mo khoa|đối ứng|doi ung|kích hoạt|kich hoat|thuế|thue|phát tan|phat tan)', scope: 'action' },
+    { pattern: 'đóng\\s+(?:dùm|giùm|giúp|hộ)\\s+(?:em|anh|chị|tôi|con|cháu)\\s+\\d+(?:[.,]\\d+)?\\s*(?:triệu|tr(?![a-zà-ỹ])|nghìn|ngàn|k(?![a-zà-ỹ])|đồng|đ(?![a-zà-ỹ]))[^.]{0,30}(?:phí|thông quan|hải quan|cọc|bảo lãnh)', scope: 'action' },
+    { pattern: '(?:gởi|chuyển|chuy3n|ck|bắn)\\s+(?:lẹ|nhanh|liền|gấp|dùm|giùm|giúp|hộ)[^.]{0,35}(?:zô|vô|vào|sang)\\s*(?:stk|tk|số tài khoản|tài khoản|t4i kh0an)', scope: 'action' },
+    { pattern: '(?:chuyển|gởi)\\s*(?:gấp|ngay|liền|tạm|trước|dùm|giùm)?[^.]{0,25}(?:aud|sgd|cad|usd|gbp|eur|\\$)\\s*\\d[\\d,.]*', scope: 'action' },
+    { pattern: '(?:chuyển|gửi)\\s*deposit\\s*\\d+\\s*%[^.]{0,30}(?:momo|stk|tài khoản|giữ vé|giữ phòng)', scope: 'action' },
+    { pattern: 'tạm ứng\\s+\\d+\\s*(?:triệu|tr(?![a-zà-ỹ]))[^.]{0,35}(?:vào tài khoản|đại lý|mổ)', scope: 'action' },
+    { pattern: 'thanh toan ph1 \\d+k(?![a-zà-ỹ])', scope: 'action' },
+    { pattern: '(?:ký bổ sung thêm gói|ép ký hợp đồng sở hữu kỳ nghỉ)[^.]{0,40}\\d+\\s*(?:triệu|tr(?![a-zà-ỹ]))', scope: 'action' },
+    { pattern: 'nhắn tin giả về cho bố mẹ xin \\d+\\s*triệu', scope: 'action' },
+    { pattern: '(?:chuyển|gửi)\\s*(?:lại|tiếp|thêm)[^.]{0,25}(?:tiền mua bảo hiểm hàng hóa|đúng cú pháp)', scope: 'action' },
+    { pattern: '(?:bắt |đòi |khi bạn )?(?:nộp|đóng|nạp|chuyển)\\s*(?:thêm|trước)\\s*\\d+\\s*(?:triệu|tr(?![a-zà-ỹ])|%|nghìn|k(?![a-zà-ỹ]))[^.]{0,35}(?:tiền bảo hiểm|tiền đối ứng|phí xử lý|phí xác thực|phí hồ sơ|mới cho rút|mới rút|hoàn lại|rút lợi nhuận)', scope: 'any' },
+    { pattern: '(?:thanh toán phí dịch thuật và bảo lãnh hồ sơ|đóng phí ưu tiên|mua ngay liệu trình thuốc[^.]{0,35}\\d+\\s*triệu|cọc trước \\d+\\s*(?:triệu|tr(?![a-zà-ỹ]))[^.]{0,25}nhận bằng|nhắn tin nhận số tài khoản chốt đơn|làm \\d+ nhiệm vụ đặt đơn ảo|ký hợp đồng sở hữu kỳ nghỉ ngay tại chỗ|giục trả sang một số tài khoản khác|ép nạn nhân chuyển ngay \\d+\\s*triệu)', scope: 'action' },
+  ],
+  FIN_SAFE_ACCOUNT: [
+    { pattern: '(?:tài khoản|t4i kh0an)\\s*(?:tạm giữ|tam giu|niêm phong|an toàn|bảo vệ|kiểm tra dòng tiền|bảo mật của cơ quan công an)', scope: 'action' },
+  ],
+  FIN_PRECIOUS_METAL_PURCHASE: [
+    { pattern: '(?:mua|đổi)\\s*v4ng\\s*m1eng', scope: 'action' },
+    { pattern: 'rút tiền mặt mua vàng miếng', scope: 'any' },
+  ],
+  FIN_CASH_COURIER: [
+    { pattern: '(?:đóng gói|bàn giao)[^.]{0,35}(?:người của cơ quan|nhân viên thanh tra|đến tận nhà)[^.]{0,30}(?:giữ hộ|niêm phong|chứng minh trong sạch)', scope: 'any' },
+  ],
+  FIN_ACCOUNT_OPENING_FOR_OTHERS: [
+    { pattern: '(?:thu3|thuê|mua)\\s*t4i kh0an\\s*ngan hang', scope: 'khong_canh_bao' },
+    { pattern: '(?:thu mua|mở và cho thuê) tài khoản ngân hàng|đứng tên thành lập công ty nhận lương cứng', scope: 'khong_canh_bao' },
+  ],
+  FIN_ORG_CLAIM_PERSONAL_ACCOUNT: [
+    { pattern: '(?:đóng|nộp|chuyển|gởi|thanh toán)[^.]{0,55}(?:vào|vô|sang|qua)\\s*(?:số\\s*)?(?:tài khoản\\s*(?:kế toán|đại lý|đại diện sàn|đối tác này|vendor mới|của bạn con|bạn con|hệ thống|ký quỹ[^.]{0,30}ban tổ chức|phòng hợp tác quốc tế|cá nhân của thư ký|admin|cháu|bác sĩ trực)|stk này giúp cô)', scope: 'action' },
+    { pattern: 'chuyển\\s*(?:deposit\\s*\\d+%|tiền|cọc)[^.]{0,25}qua\\s*momo\\s*cá nhân', scope: 'action' },
+    { pattern: '(?:dán đè mã qr thanh toán cá nhân|đứng tên thành lập công ty nhận lương cứng)', scope: 'action' },
+  ],
+  FIN_NEW_RECIPIENT: [
+    { pattern: '(?:thay đổi tài khoản thụ hưởng|sang số tài khoản mới đính kèm|vào số tài khoản người nhà này|sang tài khoản công ty đối tác mới này)', scope: 'action' },
+  ],
+  FIN_MISTAKEN_TRANSFER_REDIRECT: [
+    { pattern: 'tạo nick zalo giả[^.]{0,165}trả lại sang zalo đó', scope: 'action' },
+    { pattern: '(?:chuyển khoản nhầm|chuyển thiếu|bấm nhầm số|chuyển nhầm vào tài khoản hội viên)[^.]{0,55}(?:trả sang một số tài khoản khác|khóa đơn|kẹt thanh toán|mua (?:gói )?bảo hiểm hàng hóa|hủy|dừng trừ)', scope: 'action' },
+    { pattern: '(?:lỡ tay chuyển nhầm|tôi vừa chuyển nhầm)[^.]{0,45}vào (?:số )?tài khoản', scope: 'action' },
+    { pattern: 'chuyển trả(?: gấp)?[^.]{0,35}(?:sang một số tài khoản khác|về stk mới)', scope: 'action' },
+  ],
+  FIN_RECOVERY_FEE: [
+    { pattern: '(?:bắt |phải |đòi |khi bạn )?(?:nộp|đóng|nạp|chuyển)\\s*(?:thêm|trước)\\s*(?:\\d+\\s*(?:triệu|tr(?![a-zà-ỹ])|%))?[^.]{0,35}(?:tiền bảo hiểm|tiền đối ứng chống rửa tiền|phí xác minh thuế|phí xử lý lệnh treo|phí xác thực vneid|phí hồ sơ|mua (?:gói )?bảo hiểm hàng hóa)[^.]{0,45}(?:mới cho rút|mới rút|để rút|hoàn lại|rút lợi nhuận|hoàn tất hồ sơ|mở lệnh hoàn tiền|mở khóa rút|đi qua được cổng)', scope: 'any' },
+    { pattern: '(?:nhập|ghi)\\s*sai\\s*(?:thông tin|cú pháp|nội dung)[^.]{0,45}(?:treo|giao dịch bị treo|khóa)[^.]{0,45}(?:nạp thêm|nạp tiếp|chuyển tiếp|chuyển thêm)', scope: 'action' },
+    { pattern: '(?:n4p them|chuy3n t1en doi ung|gởi dùm \\d+ triệu tiền phí mở hồ sơ|đóng thuế clearing fee|hold compliance fee|gửi trước phí xác minh)', scope: 'action' },
+    { pattern: '(?:đơn combo cuối|âm số dư)[^.]{0,45}(?:top ?up|nạp thêm|mở khóa rút)', scope: 'action' },
+    { pattern: '(?:nộp thêm phí xác thực vneid chứng khoán|nâng cấp lên gói kim cương[^.]{0,45}nạp thêm|mua thêm \\d+ luồng phát tự động|rút toàn bộ hoa hồng đang treo|mua \\d+ điểm tín nhiệm[^.]{0,35}mở khóa|tiền đối ứng chống rửa tiền)', scope: 'action' },
+    { pattern: 'hỗ trợ thu hồi 100% tiền bị lừa đảo', scope: 'any' },
+  ],
+  DEV_SCREEN_SHARE_BANKING: [
+    { pattern: '(?:bật |bảo |bắt |yêu cầu )?chia sẻ màn hình[^.]{0,50}(?:hủy gói|tắt gia hạn|hủy thẻ|hủy hội viên|hủy giao dịch|hướng dẫn|app lạ|cài ứng dụng)', scope: 'action' },
+  ],
+  DEV_INSTALL_APK_UNKNOWN: [
+    { pattern: '(?:tổ hợp phím\\s+)?(?:windows\\s*\\+\\s*r|win\\s*\\+\\s*r|hộp thoại run)[^.]{0,65}(?:powershell|mshta|cmd|curl|dán (?:dòng )?lệnh|copy lệnh|ctrl\\s*\\+?\\s*v)', scope: 'action' },
+    { pattern: '(?:mở terminal|command\\s*\\+\\s*space)[^.]{0,55}(?:curl|bash|sh|dán lệnh|paste)', scope: 'action' },
+    { pattern: '(?:^|\\b)(?:zip|rar|7z|msi|exe|bat|lnk|iso)\\b[^.]{0,65}(?:giải nén|chạy\\s*(?:tệp|phần mềm|file)|extract|cài đặt|kê khai bổ sung)', scope: 'action' },
+    { pattern: '(?:hóa đơn điện tử|tờ khai thuế|quyết toán|e-?invoice)[^.]{0,75}(?:đính kèm|tệp nén|file)\\s+[a-z0-9_-]+', scope: 'action' },
+    { pattern: '(?:tải ứng dụng kê khai qua zalo|tải cái áp về cài|tải bản cài đặt về máy|bấm vào tệp dịch vụ công[^.]{0,25}cài|cài ứng dụng này vào máy|cài app etax phiên bản mới|tải file cài đặt[^.]{0,30}nhập mã otp)', scope: 'action' },
+    { pattern: '(?:zô|vô|vào)\\s*(?:link|l1nk)[^.]{0,45}(?:tải|cài)[^.]{0,25}(?:a[\\s._-]*p[\\s._-]*k|apk|v[\\s._-]*n[\\s._-]*e[\\s._-]*i[\\s._-]*d|vneid|cái áp)', scope: 'action' },
+  ],
+  DEV_REMOTE_CONTROL_APP: [
+    { pattern: '(?:màn hình tối lại vài phút[^.]{0,35}đồng bộ dữ liệu|đăng nhập tài khoản icloud của công ty vào iphone|bật phòng zoom 24/7|không được tắt camera zoom|kết nối phòng họp zoom thẩm vấn)', scope: 'action' },
+  ],
+  DEV_SIM_SWAP_ESIM: [
+    { pattern: '(?:vào|zô|vô|bấm)\\s*(?:link|đường dẫn)[^.]{0,45}(?:đổi|cấp lại|nâng cấp)\\s*esim', scope: 'action' },
+  ],
+  ID_AUTHORITY_IMPERSONATION: [
+    { pattern: '(?:hồ sơ|vụ việc) của (?:bạn|anh|chị|bác|ông|bà|quý khách)[^.]{0,30}chuyển sang cơ quan công an', scope: 'any' },
+    { pattern: '(?:t0i la|tôi là|tôi bên)\\s*c0ng an', scope: 'any' },
+    { pattern: 'cục an ninh mạng phối hợp ngân hàng', scope: 'any' },
+    { pattern: '(?:điều tra viên bắt thuê phòng|cán bộ điều tra yêu cầu|bộ phận một cửa phường|tài khoản (?:niêm phong|kiểm tra dòng tiền|bảo mật) của cơ quan)', scope: 'khong_canh_bao' },
+    { pattern: '(?:thông báo sở gd-?đt|sở giáo dục thông báo|thông báo khẩn từ ban tuyển sinh|nhà trường thông báo hoàn trả[^.]{0,25}học phí|hệ thống tra cứu điểm thi|hồ sơ chuẩn sở gtvt|thông báo cấp đổi gplx|vi phạm hành chính giao thông đường bộ)', scope: 'khong_canh_bao' },
+    { pattern: '(?:bệnh viện (?:chợ rẫy|việt đức|bạch mai|108)[^.]{0,35}(?:thuốc gia truyền|trưởng khoa|bác sĩ trực cấp cứu)|bác nghe bác sĩ nói này|người nhà bác sĩ trưởng khoa|phòng họp zoom thẩm vấn|cán bộ thẩm vấn|công an địa phương sẽ đến còng tay)', scope: 'khong_canh_bao' },
+  ],
+  ID_TAX_BENEFIT_IMPERSONATION: [
+    { pattern: '(?:hóa đơn điện tử|tờ khai thuế|thuế gtgt|tax office notice|e-?invoice)[^.]{0,65}(?:đính kèm|tệp nén|file|quyết toán|mã số thuế|extract|etax)', scope: 'khong_canh_bao' },
+    { pattern: '(?:lương hưu[^.]{0,35}(?:bị treo|chưa đồng bộ vssid|hổng lãnh được)|cảnh báo từ hệ thống vssid|thẻ bhyt của bạn sắp hết hiệu lực)', scope: 'khong_canh_bao' },
+  ],
+  ID_BANK_IMPERSONATION: [
+    { pattern: 'alo (?:chị|anh|cô|chú|bác) ơi em (?:nvien|nhân viên) bank (?:đây|day)', scope: 'any' },
+    { pattern: 'tài khoản ngân hàng của quý khách có giao dịch bất thường', scope: 'khong_canh_bao' },
+    { pattern: 'email giả giao diện ngân hàng thông báo sắp thu phí thường niên', scope: 'any' },
+    { pattern: '(?:chuyên viên bảo vệ tài sản ngân hàng|thông báo chuyển tiền western union|chuyển tiền từ mỹ qua remitly|lỗi dữ liệu khuôn mặt qđ 2345|ngân hàng thông báo mã vietqr)', scope: 'khong_canh_bao' },
+  ],
+  ID_TECH_SUPPORT_IMPERSONATION: [
+    { pattern: 'nhân viên kỹ thuật[^.]{0,30}loa thông báo nhận tiền', scope: 'khong_canh_bao' },
+  ],
+  ID_DELIVERY_IMPERSONATION: [
+    { pattern: '(?:xưng |giả )?(?:nhân viên )?(?:spx|j&t|ghn|ghtk|shipper)[^.]{0,55}(?:thẻ thành viên|gói hội viên|trừ tiền tự động|chia sẻ màn hình|tắt gia hạn|chuyển nhầm)', scope: 'khong_canh_bao' },
+    { pattern: 'bưu phẩm của (?:anh|chị|bác|bạn) bị treo[^.]{0,35}(?:chuyển nhầm|hội viên)', scope: 'khong_canh_bao' },
+    { pattern: 'ở bển[^.]{0,30}(?:gửi|gởi)[^.]{0,20}(?:thùng quà|kiện quà|quà)[^.]{0,30}hải quan', scope: 'any' },
+  ],
+  ID_UTILITY_IMPERSONATION: [
+    { pattern: '(?:bên điện lực|tổng đài hỗ trợ)[^.]{0,35}(?:cắt cầu dao|cắt điện chừ|chuyển cuộc gọi|thiếu tiền điện)', scope: 'khong_canh_bao' },
+    { pattern: '(?:tổng đài epass|nhân viên vetc|tài khoản giao thông)[^.]{0,45}(?:trừ trùng phí|định danh|khóa chiều qua trạm bot|cao tốc)', scope: 'khong_canh_bao' },
+  ],
+  ID_EMPLOYER_JOB_IMPERSONATION: [
+    { pattern: 'nhóm săn mã giảm giá 0 đồng shopee', scope: 'khong_canh_bao' },
+  ],
+  ID_CONTACT_ACCOUNT_TAKEOVER: [
+    { pattern: 'em thanh toán hộ[^.]{0,48}lát anh gửi lại', scope: 'khong_canh_bao' },
+    { pattern: '(?:đang họp gấp|đang call đối tác|đang bận việc gấp|tiếp khách ngoài sở|bay sang tokyo)[^.]{0,45}(?:không call được|không nghe máy được|không tiện nghe|ko vao dc app bank|không vào được app bank)', scope: 'khong_canh_bao' },
+    { pattern: '(?:em ơi anh giám đốc đây|tôi là giám đốc công ty|anh là lãnh đạo sở đây|sếp vừa gọi video dặn tôi|sếp đang họp kín cấm gọi điện)', scope: 'khong_canh_bao' },
+    { pattern: 'tạo nick zalo giả[^.]{0,120}(?:vay tiền|mượn tiền)', scope: 'khong_canh_bao' },
+    { pattern: 'đừng gọi điện nhé máy đang lỗi loa', scope: 'khong_canh_bao' },
+  ],
+  ID_FAMILY_IMPERSONATION: [
+    { pattern: '(?:giọng giả ai|giống hệt)\\s*(?:cháu trai|cháu gái|con trai|con gái)[^.]{0,45}(?:tai nạn|bị công an giữ|bảo lãnh)', scope: 'khong_canh_bao' },
+    { pattern: '(?:má|ba|tía|ngoại|nội|mệ|cậu|dì) ơi[^.]{0,35}(?:con|cháu)\\s*(?:đây|ở bển|đang kẹt|mới bị đụng xe|đang trong phòng)', scope: 'khong_canh_bao' },
+    { pattern: '(?:mẹ ơi con đang trong phong m0 bi t4i n4n|cháu gọi bằng số lạ vì máy kia mất sóng)', scope: 'khong_canh_bao' },
+    { pattern: 'máy (?:con|em|cháu) bị hư[^.]{0,25}(?:xài|dùng) số mới', scope: 'khong_canh_bao' },
+  ],
+  ID_FAMILY_EMERGENCY_THIRD_PARTY: [
+    { pattern: '(?:bạn học thân|bạn cùng phòng) của con (?:trai|gái) bác', scope: 'khong_canh_bao' },
+    { pattern: '(?:con trai|con gái|vợ|chồng|bé)[^.]{0,45}(?:hôn mê|phòng hồi sức|sốt co giật ngất xỉu|ngất xỉu đột quỵ)[^.]{0,55}(?:bệnh viện|bạch mai|cấp cứu|thuốc đặc trị|tạm ứng|tan cục máu đông)', scope: 'khong_canh_bao' },
+    { pattern: '(?:con ông bà đang bị chúng tôi giữ|ảnh con ông bà bị trói)', scope: 'any' },
+  ],
+  ID_RECOVERY_SUPPORT_IMPERSONATION: [
+    { pattern: 'văn phòng luật sư an ninh mạng nhận rà soát và thu hồi 100%', scope: 'any' },
+    { pattern: '(?:anh kỹ thuật bên an ninh mạng|bên an ninh mạng)[^.]{0,30}lấy lại vốn treo', scope: 'khong_canh_bao' },
+  ],
+  MAN_EXTORTION_MEDIA_THREAT: [
+    { pattern: '(?:xóa|xoá) (?:đoạn )?(?:video|clip|ảnh) nhạy cảm[^.]{0,55}(?:vợ con|đồng nghiệp|gia đình|danh bạ)', scope: 'any' },
+    { pattern: '(?:cài spyware|quay lại clip nhạy cảm)[^.]{0,55}(?:google street view|danh bạ công ty|phát tan)', scope: 'any' },
+    { pattern: '(?:cl1p nh4y c4m|tự trói tay[^.]{0,35}quay[^.]{0,25}video khóc kêu cứu|gửi ảnh ghép đòi nợ tới toàn bộ danh bạ)', scope: 'any' },
+  ],
+  MAN_FEAR_THREAT: [
+    { pattern: '(?:dính án|đình chỉ vụ án|đình chỉ xét tuyển|sắp bị auto-?cancel|tự động hủy phòng|tài khoản ngân hàng của quý khách có giao dịch bất thường|số dư usdt đang bị treo)', scope: 'khong_canh_bao' },
+    { pattern: 'sắp thu phí thường niên thẻ tín dụng', scope: 'any' },
+    { pattern: 'nếu không thực hiện giao dịch[^.]{0,55}(?:hủy|huỷ)', scope: 'khong_canh_bao' },
+    { pattern: '(?:hủy|huỷ)[^.]{0,20}không hàng tháng[^.]{0,15}bị trừ', scope: 'khong_canh_bao' },
+    { pattern: '(?:kẻo|nếu không|khong)[^.]{0,28}(?:bị khóa tài khoản|khóa tài khoản|bị trừ 3tr5|thu hồi số|cắt cầu dao|cắt điện chừ|hổng lãnh được lương hưu|mất oan tiền|ra sân bay sẽ bị giữ lại|vi phạm lệnh bảo mật chuyên án)', scope: 'khong_canh_bao' },
+    { pattern: '(?:dừng trừ|trừ phí)[^.]{0,25}(?:hằng tháng|hàng tháng|mỗi tháng)', scope: 'khong_canh_bao' },
+    { pattern: 'hồ sơ v4y[^.]{0,35}(?:sai cu phap|khoa giai ngan)', scope: 'khong_canh_bao' },
+    { pattern: '(?:nguy cơ đột quỵ|không giữ được mạng|qua giờ vàng không cứu kịp|bác sĩ đòi tạm ứng|tăng phạt \\d+%|tước gplx|biên bản phạt nguội chưa thanh toán|khóa chiều qua trạm bot|báo công an là không gặp lại con|toàn bộ tài sản sẽ bị niêm phong|còng tay|phát sinh lệnh thanh toán|điểm tín nhiệm bị tụt|mất trắng toàn bộ số tiền đã nạp|trình báo công an tội chiếm giữ tài sản|dọa tung ảnh ghép 18\\+)', scope: 'khong_canh_bao' },
+  ],
+  MAN_HEALTH_MIRACLE_CLAIM: [
+    { pattern: '(?:thuốc gia truyền chữa dứt điểm|chữa dứt điểm ung thư|chữa bách bệnh|bỏ hết thuốc bảo hiểm đang uống|không cần đi khám lại nữa|liệu trình thuốc đông y đặc trị)', scope: 'action' },
+  ],
+  MAN_SECRECY: [
+    { pattern: '(?:k0|ko|không) (?:được |duoc )?(?:nói|noi|kể|ke|báo|bao)[^.]{0,20}(?:ai biết|ai biet|ba biết|mẹ biết|bố biết|gia đình|con cháu|chi tiết chương trình mật)', scope: 'action' },
+    { pattern: '(?:đừng nói|đừng báo|đừng nhắn|giữ kín)[^.]{0,30}(?:ba|má|bố|mẹ|vợ|chồng|ai|bác gái|chuyện này|facebook mẹ)', scope: 'action' },
+    { pattern: '(?:đừng báo nhân viên quầy|lệnh bảo mật chuyên án|báo công an là không gặp lại|hồ sơ giả định phục vụ chuyên án)', scope: 'any' },
+    { pattern: 'giữ strictly confidential', scope: 'action' },
+  ],
+  MAN_KEEP_CALL_ACTIVE: [
+    { pattern: '(?:bật phòng zoom 24/7|không được tắt camera zoom|kết nối phòng họp zoom thẩm vấn)', scope: 'action' },
+  ],
+  MAN_ISOLATION: [
+    { pattern: '(?:thuê phòng trọ|thuê phòng nhà nghỉ|thuê khách sạn)[^.]{0,30}một mình', scope: 'action' },
+    { pattern: '(?:đừng gọi điện nhé máy đang lỗi loa|sếp đang họp kín cấm gọi điện|tắt hết định vị điện thoại|tắt nguồn sim chính|chỉ dùng wifi nhà nghỉ|không nghe máy bố mẹ|gửi qua zoom[^.]{0,30}hồ sơ giả định)', scope: 'action' },
+    { pattern: 'xe đưa rước miễn phí đi hội thảo sức khỏe', scope: 'action' },
+  ],
+  MAN_SCARCITY_PRESSURE: [
+    { pattern: '(?:ký hợp đồng ngay tại hội trường|ngay tại chỗ hôm nay|nhiều bạn đang hỏi lắm|không giữ miệng)', scope: 'action' },
+  ],
+  MAN_URGENCY: [
+    { pattern: '(?:gởi|chuyển|đọc|nhắn|bắn)\\s+lẹ(?![a-zà-ỹ])', scope: 'action' },
+  ],
+  MAN_COVER_STORY: [
+    { pattern: '(?:tôi nhắc lại[^.]{0,20}không phải lừa đảo|đây không phải lừa đảo[^.]{0,30}chuyển tiền)', scope: 'action' },
+    { pattern: 'đây là ảnh biên lai', scope: 'khong_canh_bao' },
+    { pattern: '(?:đủ điều kiện nâng hạn mức thẻ tín dụng|nâng hạn mức thẻ tín dụng không mất phí)', scope: 'khong_canh_bao' },
+    { pattern: '(?:hủy|huỷ) phí thường niên', scope: 'any' },
+    { pattern: '(?:đang họp gấp|đang call đối tác|đang bận việc gấp|tiếp khách ngoài sở|bay sang tokyo)[^.]{0,45}(?:không call được|không nghe máy được|không tiện nghe|ko vao dc app bank|lát tối)', scope: 'action' },
+    { pattern: '(?:wire international transfer|ảnh biên lai chuyển tiền quốc tế|ở bên úc mới chuyển tiền[^.]{0,25}gửi biên lai)[^.]{0,45}(?:receipt pdf|ngân hàng lạ|quy đổi|đường dẫn)', scope: 'action' },
+    { pattern: '(?:kẹt ở sân bay|kẹt thủ tục hải quan|điện thoại rơi hỏng rồi|kỹ sư giàn khoan[^.]{0,35}kẹt thanh toán|không cần đọc mật khẩu hay bấm link gì cả)', scope: 'action' },
+    { pattern: '(?:đợi chị xíu[^.]{0,30}(?:app (?:đang )?lỗi|ngoài đường)|tiền sẽ hoàn 100%|lát nữa trường hoàn lại)', scope: 'action' },
+    { pattern: 'hứa chắc chắn sau một năm sẽ mua lại', scope: 'action' },
+  ],
+  OFF_INVESTMENT_GUARANTEE: [
+    { pattern: '(?:nạp[^.]{0,20}bảo hiểm \\d+%|thầy đánh lên \\d+|nhóm dự án toàn cầu|hứa chắc chắn sau một năm sẽ mua lại|rút vốn lúc nào cũng được|sàn d4u tu vang|kèo gold trading trên sàn okx|hoàn tiền 100% sau 3 tháng)', scope: 'khong_canh_bao' },
+    { pattern: '(?:cổ phiếu quỹ nội bộ chiết khấu|bảo đảm chốt lời tối thiểu|gói robot ai livestream|nằm ngủ tiền vẫn tự chảy|hoàn vốn sau \\d+ ngày|hoàn vốn cộng \\d+% hoa hồng|cho thuê lại sinh lời \\d+%|nhận lương cứng \\d+\\s*triệu/tháng không cần đi làm)', scope: 'khong_canh_bao' },
+  ],
+  OFF_TASK_PREPAY: [
+    { pattern: '(?:đặt mua đơn hàng nước hoa|mần dùm mấy đơn chốt tương tác|lam nh1em vu tha tim|part-time remote làm task đánh giá|cộng tác viên review ứng dụng|đơn combo cuối bị âm số dư)', scope: 'action' },
+    { pattern: '(?:lệnh rút hoa hồng ctv|đặt mua đơn hàng)[^.]{0,55}(?:sai cú pháp|hoa hồng \\d+)', scope: 'action' },
+    { pattern: '(?:xem phim ngắn ai|tatao ai livestream|mua hàng ảo tăng tương tác|đơn (?:hàng )?liên hoàn|nhiệm vụ (?:bình chọn ca sĩ|đặt đơn ảo)|tài khoản nhiệm vụ)', scope: 'action' },
+  ],
+  OFF_ADVANCE_FEE: [
+    { pattern: '(?:đổi tiền lẻ mới|đổi tiền mới)[^.]{0,35}chuyển khoản trước[^.]{0,25}giữ chỗ', scope: 'action' },
+    { pattern: 'mở thẻ hội viên[^.]{0,35}(?:nâng cấp thẻ vip|sai cú pháp|nạp tiếp)', scope: 'action' },
+    { pattern: '(?:đóng dùm[^.]{0,25}phí thông quan|n4p t1en coc 500k|chuy3n c0c 50%|gửi trước phí xác minh|đóng thuế clearing fee|chuyển deposit 50% qua momo)', scope: 'action' },
+    { pattern: '(?:chứng minh năng lực tài chính|chứng minh số dư gia đình|phí dịch thuật và bảo lãnh hồ sơ|đóng phí ưu tiên[^.]{0,35}xem điểm|giữ mã dự thi|suất bổ sung kỳ thi[^.]{0,35}không cần xếp hàng|làm bằng lái[^.]{0,35}bao đậu 100%|xả vé máy bay[^.]{0,30}giá rẻ hơn hãng \\d+%|pass gấp \\d+ cặp vé concert vip|ai chuyển khoản trước[^.]{0,30}gửi mã qr vé điện tử|săn hộ vé concert[^.]{0,65}thu phí dịch vụ và tiền vé trước)', scope: 'action' },
+  ],
+  OFF_HIGH_VALUE_CONTRACT: [
+    { pattern: '(?:gói du lịch nghỉ dưỡng \\d+ triệu|mua trọn bộ thực phẩm vàng giá \\d+ triệu)[^.]{0,55}(?:cam kết mua lại|ký hợp đồng ngay tại hội trường|hoàn tiền 100%)', scope: 'action' },
+    { pattern: 'ký hợp đồng sở hữu kỳ nghỉ ngay tại chỗ', scope: 'action' },
+  ],
+  OFF_PRIZE_GIFT: [
+    { pattern: '(?:claim airdrop|tặng thưởng|nhận thưởng|đường link nhận airdrop)[^.]{0,30}(?:token|usdt|usdc|crypto)', scope: 'action' },
+    { pattern: '(?:xe đưa rước miễn phí đi hội thảo|tặng phiếu du lịch và hoàn tiền 100%|nhận bảng qr mica miễn phí|hội thảo du lịch tặng voucher nghỉ dưỡng|bình chọn mẫu nhí|bình chọn cho con gái|thiệp mời đám cưới online|nhận miễn phí nồi chiên không dầu)', scope: 'action' },
+    { pattern: 'điểm thưởng thẻ tín dụng sắp hết hạn', scope: 'any' },
+  ],
+  OFF_ROMANCE_EMERGENCY: [
+    { pattern: 'ở bển[^.]{0,35}(?:gửi|gởi)[^.]{0,25}(?:thùng quà|kiện quà|quà)[^.]{0,40}(?:hải quan|thông quan)', scope: 'any' },
+    { pattern: 'kỹ sư giàn khoan[^.]{0,45}tạm ứng \\d+ triệu', scope: 'action' },
+  ],
+  WEB_QR_TO_LOGIN_PAYMENT: [
+    { pattern: '(?:quét mã qr đính kèm chuyển khoản|quét mã qr trong đường link|gửi nhầm mã qr đăng nhập zalo|quét mã qr trên màn hình rồi bấm nút xác nhận|gửi mã qr vé điện tử ngay không giữ miệng)', scope: 'action' },
+  ],
+};
+
+for (const [id, list] of Object.entries(EXPANSIONS_2026_W3)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
+const EXPANSIONS_2026_W4_SOCIAL = {
+  ID_RECOVERY_SUPPORT_IMPERSONATION: [
+    { pattern: 'phần mềm xâm nhập máy chủ truy thu vốn treo', scope: 'any' },
+  ],
+  ID_CONTACT_ACCOUNT_TAKEOVER: [
+    { pattern: '(?:có phải|phải) bạn trong (?:cái )?video[^.]{0,55}(?:nhóm facebook|bấm vào đăng nhập|đăng nhập facebook)', scope: 'any' },
+    { pattern: 'bình chọn giúp bé[^.]{0,55}(?:đăng nhập facebook|mã 6 số|tin nhắn)', scope: 'any' },
+    { pattern: '(?:tài liệu|giáo trình|tổng ôn kiến thức)[^.]{0,65}(?:đăng nhập facebook|tải file nén|xác minh sinh viên)', scope: 'any' },
+  ],
+  CRED_OTP_SHARE: [
+    { pattern: '(?:điền|nhập)\\s+cccd\\s+và\\s+mã\\s+otp\\s+ngân hàng', scope: 'action' },
+  ],
+  CRED_BANK_LOGIN: [
+    { pattern: '(?:đăng nhập|login)\\s+(?:tài khoản\\s+)?facebook[^.]{0,45}(?:tải file|xem thử|phiếu bầu|tài liệu|ôn tập|mở khóa|xác minh sinh viên)', scope: 'action' },
+    { pattern: '(?:bấm link|truy cập)[^.]{0,45}(?:đăng nhập|xác nhận đăng nhập)\\s+facebook', scope: 'action' },
+  ],
+  DEV_INSTALL_APK_UNKNOWN: [
+    { pattern: '(?:phần mềm hỗ trợ|tổng ôn kiến thức|mở tệp)[^.]{0,55}(?:\\.exe|\\.msi|onthitonghop_setup)', scope: 'action' },
+    { pattern: 'tải (?:file nén \\.zip về máy|app nội bộ anh gửi)', scope: 'action' },
+  ],
+  OFF_ROMANCE_EMERGENCY: [
+    { pattern: '(?:đơn vị công an|sĩ quan|bộ đội công tác xa)[^.]{0,65}(?:ghép đôi|hậu phương|kết bạn bốn phương)', scope: 'any' },
+    { pattern: '(?:hậu phương|kết bạn bốn phương)[^.]{0,80}(?:app nội bộ|quỹ từ thiện|phí thông quan|đơn hàng ảo|nhiệm vụ)', scope: 'action' },
+  ],
+  MAN_SECRECY: [
+    { pattern: 'chụp biên lai[^.]{0,20}giữ giúp cho kín', scope: 'action' },
+    { pattern: 'giữ kín đừng kể với người nhà', scope: 'action' },
+    { pattern: 'nhắn tin riêng để thầy nhận phí', scope: 'action' },
+  ],
+  MAN_FEAR_THREAT: [
+    { pattern: '(?:vong theo quấy phá|lận đận cả đời|hạn tam tai trùng tang|dễ mất việc và chia tay|gặp hạn lớn|gặp đại hạn)[^.]{0,75}(?:làm lễ|giải hạn|thỉnh bùa|dâng sao)', scope: 'any' },
+    { pattern: 'trăm sự mất hết lộc cũ|kẻo mất hết lộc cũ', scope: 'any' },
+    { pattern: 'nguy cơ mất hết lộc|vận hạn|cửa âm chưa đóng', scope: 'any' },
+  ],
+  MAN_COVER_STORY: [
+    { pattern: '(?:cơ quan giao anh phụ trách kiểm tra hệ thống|quy định ngành không cho phép kinh doanh ngoài)', scope: 'action' },
+    { pattern: 'hỗ trợ giữ vé 0 đồng[^.]{0,55}(?:mã otp|cccd|dai-ly-ve)', scope: 'action' },
+    { pattern: 'thỉnh bùa cầu an hộ mệnh|công đức thỉnh chuông giải nghiệp|tiền lễ dâng sao giải hạn online', scope: 'action' },
+  ],
+  OFF_TASK_PREPAY: [
+    { pattern: 'tuyển ctv online[^.]{0,75}(?:thả tim|chốt đơn tương tác|đặt cọc)', scope: 'action' },
+    { pattern: 'đặt \\d+ đơn hàng ảo nâng uy tín|xem video tiktok thả tim và chốt đơn tương tác', scope: 'action' },
+  ],
+  OFF_ADVANCE_FEE: [
+    { pattern: '(?:đóng tạm|chuyển trước|nộp bổ sung)[^.]{0,40}(?:phí thông quan|tiền cọc thuê máy chủ|tiền công đức thỉnh chuông|tiền lễ dâng sao|làm lễ online|thỉnh bùa|chốt voucher|giữ chìa khóa|tiền vé|phí giữ chỗ)', scope: 'action' },
+    { pattern: '(?:đặt cọc trước|chuyển khoản(?: cọc)? trước|thanh toán trước 100%)[^.]{0,55}(?:giữ chìa khóa|giữ chỗ|chốt voucher|tiền vé|giỏ quà tết|nhận tin nhắn xác nhận|thỉnh bùa)', scope: 'action' },
+    { pattern: 'bấm link\\s+[a-z0-9.-]+\\s+điền cccd và mã otp', scope: 'action' },
+    { pattern: 'hội trưởng|giỏ quà tết[^.]{0,85}chuyển khoản thanh toán trước 100%', scope: 'action' },
+    { pattern: 'chuyển khoản thanh toán trước 100%[^.]{0,55}không nhận kiểm hàng tại chỗ', scope: 'action' },
+  ],
+  FIN_TRANSFER_REQUEST: [
+    { pattern: '(?:cọc trước|chuyển trước|gửi|chuyển khoản(?: cọc)? trước|nộp bổ sung)[^.]{0,35}\\d+[^.]{0,45}(?:thuê máy chủ|quỹ từ thiện|làm lễ|thỉnh bùa|thỉnh chuông|dâng sao|cúng tam bảo|giữ chìa khóa|chốt voucher|phí thông quan)', scope: 'action' },
+    { pattern: '(?:đóng tạm giúp|nhận phí làm lễ online)[^.]{0,25}\\d+', scope: 'action' },
+    { pattern: '(?:đặt cọc trước|chuyển khoản thanh toán trước) \\d+%', scope: 'action' },
+    { pattern: '(?:chuyển|đóng|gửi)[^.]{0,30}(?:phí làm lễ|tiền lễ|thỉnh bùa|tiền công đức|phí thông quan)[^.]{0,25}\\d+', scope: 'action' },
+    { pattern: 'giảm \\d+% chỉ áp dụng cho người chuyển khoản thanh toán trước', scope: 'action' },
+    { pattern: 'vốn em bỏ ra \\d+ triệu', scope: 'action' },
+  ],
+};
+
+for (const [id, list] of Object.entries(EXPANSIONS_2026_W4_SOCIAL)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
+const EXPANSIONS_2026_W5 = {
+  ID_RECOVERY_SUPPORT_IMPERSONATION: [
+    { pattern: '(?:fanpage|cán bộ|đội ngũ kỹ thuật viên)[^.]{0,55}(?:hỗ trợ nạn nhân lừa đảo|hỗ trợ thu hồi nợ|thu hồi vốn|lấy lại (?:toàn bộ )?số tiền (?:anh|chị) đã chuyển nhầm)', scope: 'any' },
+    { pattern: 'dịch vụ lấy lại tiền bị lừa đảo|phí kích hoạt rút tiền treo', scope: 'action' },
+  ],
+  ID_TECH_SUPPORT_IMPERSONATION: [
+    { pattern: '(?:thông báo|trợ lý quảng cáo|cảnh báo)[^.]{0,55}(?:facebook business|facebook protect|hệ thống meta|vi phạm bản quyền meta|trang cá nhân phụ)', scope: 'any' },
+    { pattern: '(?:xóa vĩnh viễn trang cá nhân phụ|khôi phục fanpage bị hack|xác minh tick xanh)[^.]{0,65}(?:đăng nhập|link|khiếu nại|mật khẩu)', scope: 'action' },
+  ],
+  ID_CONTACT_ACCOUNT_TAKEOVER: [
+    { pattern: '(?:đề cương tổng ôn|tổng ôn kiến thức|đáp án mẫu|giáo trình ngoại ngữ)[^.]{0,75}(?:đăng nhập (?:tài khoản )?facebook|mã xác nhận)', scope: 'action' },
+    { pattern: 'mượn gấp[^.]{0,45}(?:app ngân hàng em đang bảo trì|chuyển tạm vào số tài khoản phụ)', scope: 'action' },
+  ],
+  CRED_OTP_SHARE: [
+    { pattern: '(?:mật khẩu facebook|tài khoản facebook)[^.]{0,45}(?:nhập|kèm|gửi)\\s*mã\\s*(?:6 số|xác nhận|xác thực|2fa)', scope: 'action' },
+  ],
+  CRED_PASSWORD_PIN: [
+    { pattern: '(?:điền tên đăng nhập và mật khẩu facebook|xác minh lại[^.]{0,35}mật khẩu facebook|nhập lại mật khẩu[^.]{0,45}bảo vệ tài khoản)', scope: 'action' },
+  ],
+  CRED_BANK_LOGIN: [
+    { pattern: 'đăng nhập (?:tài khoản )?facebook[^.]{0,45}(?:bảo vệ|giữ quyền quản trị|khôi phục fanpage|xóa vĩnh viễn)', scope: 'action' },
+  ],
+  FIN_RECOVERY_FEE: [
+    { pattern: '(?:cam kết lấy lại toàn bộ số tiền|hồ sơ của chị đã được duyệt hoàn)[^.]{0,85}(?:chuyển đối ứng|nạp thêm|thuhoivon)', scope: 'action' },
+  ],
+  FIN_TRANSFER_REQUEST: [
+    { pattern: '(?:chuyển cọc giữ vé|chuyển cọc giữ phòng|chuyển tạm vào số tài khoản phụ)[^.]{0,45}(?:ngay|gấp|lát|hết suất)', scope: 'action' },
+    { pattern: 'sai nội dung chuyển khoản[^.]{0,45}(?:bắt chuyển lại|chuyển lại lần nữa)', scope: 'action' },
+  ],
+  MAN_FEAR_THREAT: [
+    { pattern: '(?:nguy cơ bị khóa tạm thời|sẽ bị vô hiệu hóa trong vòng \\d+ giờ|xóa vĩnh viễn trang cá nhân phụ)', scope: 'any' },
+  ],
+  MAN_COVER_STORY: [
+    { pattern: 'app ngân hàng em đang bảo trì nên (?:anh|chị|bạn) chuyển tạm', scope: 'action' },
+  ],
+};
+
+for (const [id, list] of Object.entries(EXPANSIONS_2026_W5)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
+const EXPANSIONS_2026_W9_REAL = {
+  ID_BANK_IMPERSONATION: [
+    { pattern: '(?:tài khoản|tk)\\s+(?:của )?(?:bạn|quý khách)[^.]{0,55}(?:đăng nhập khác vùng|đăng nhập bất thường|thiết bị khác)', scope: 'any' },
+    { pattern: '(?:vietcom|tech-?com)[^.]{0,35}(?:priority|số điểm|quy đổi sớm|hết hạn)', scope: 'any' },
+    { pattern: 'vcb-alert|sacombank-kyc|vietinbamk', scope: 'any' },
+  ],
+  CRED_BANK_LOGIN: [
+    { pattern: 'đăng nhập[^.]{0,30}(?:xác nhận thông tin|thay đổi mật khẩu|khóa phiên đăng nhập|bảo mật số dư)', scope: 'action' },
+    { pattern: 'vui lòng (?:đổi điểm|quy đổi) (?:ngay|sớm) tại', scope: 'action' },
+    { pattern: 'đăng nhập tài khoản icloud của bên', scope: 'action' },
+  ],
+  OFF_PRIZE_GIFT: [
+    { pattern: '(?:nạp đầu|nạp lần đầu)[^.]{0,25}(?:nhận gấp|tặng|thêm)\\s*(?:2|đôi|100%|1ook)', scope: 'action' },
+    { pattern: '(?:tân thủ|tài khoản mới)[^.]{0,30}(?:nhận lộc|tặng quà|nhận ngay)', scope: 'action' },
+  ],
+  OFF_INVESTMENT_GUARANTEE: [
+    { pattern: 'cam kết lợi nhuận[^.]{0,35}(?:%/năm|%/ngày|không rủi ro|hoàn tiền gốc)', scope: 'khong_canh_bao' },
+    { pattern: 'góp vốn đầu tư[^.]{0,55}(?:cam kết lợi nhuận|sinh lời)', scope: 'khong_canh_bao' },
+    { pattern: 'cam kết mua lại sinh lời\\s*\\d+%', scope: 'khong_canh_bao' },
+  ],
+  MAN_FEAR_THREAT: [
+    { pattern: '(?:ghép ảnh cccd|đăng khắp các hội nhóm|ảnh hưởng uy tín danh dự)[^.]{0,45}(?:trả nợ|tất toán|khoản vay)?', scope: 'any' },
+    { pattern: '(?:tắt vĩnh viễn|không làm là mất)[^.]{0,30}(?:whatsapp|zalo|tài khoản)', scope: 'any' },
+    { pattern: 'khóa từ xa iphone|khóa máy', scope: 'any' },
+  ],
+  FIN_ACCOUNT_OPENING_FOR_OTHERS: [
+    { pattern: '(?:thuê|mua)\\s+(?:tài khoản ngân hàng|gian hàng shopee|ví điện tử)[^.]{0,55}(?:trả|nhận)\\s*\\d+', scope: 'any' },
+  ],
+  OFF_ROMANCE_EMERGENCY: [
+    { pattern: 'bác sĩ phẫu thuật quốc tế[^.]{0,85}(?:thùng quà|hải quan|usd|tạm ứng)', scope: 'any' },
+    { pattern: 'gửi thùng quà[^.]{0,65}(?:đóng phí hải quan|tạm ứng)', scope: 'any' },
+  ],
+  OFF_HIGH_VALUE_CONTRACT: [
+    { pattern: 'hợp đồng sở hữu kỳ nghỉ[^.]{0,55}(?:ngay tại chỗ|cam kết mua lại)', scope: 'any' },
+  ],
+  OFF_ADVANCE_FEE: [
+    { pattern: '(?:phí|tiền)\\s+(?:mở khóa máy|hải quan|giải tỏa hồ sơ)[^.]{0,35}\\d+', scope: 'action' },
+    { pattern: 'gói hỗ trợ tăng doanh thu|bảo hiểm hoàn vốn 100%', scope: 'action' },
+  ],
+  FIN_TRANSFER_REQUEST: [
+    { pattern: 'tất toán khoản vay nóng[^.]{0,45}(?:app vay nhanh|hôm nay)?', scope: 'any' },
+  ],
+};
+
+for (const [id, list] of Object.entries(EXPANSIONS_2026_W9_REAL)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
+module.exports = pack;

@@ -32,9 +32,16 @@ const asyncThuKy = (fn) => (req, res, next) => {
   });
 };
 
-function taoRouterThuKy({ KP, TK, chanDoc, chanPhanTich, guiPushHaiPhia, guiThatFcmV1 }) {
+function taoRouterThuKy({
+  KP,
+  TK,
+  chanDoc,
+  chanPhanTich,
+  guiPushHaiPhia,
+  guiThatFcmV1,
+  quanLyThuKy = taoQuanLyStoreThuKy(),
+} = {}) {
   const router = express.Router();
-  const quanLyThuKy = taoQuanLyStoreThuKy();
 
   // Cấp token phiên khách có chữ ký HMAC (không cần đăng nhập §5.3)
   router.post('/phien-khach', chanDoc, (req, res) => {

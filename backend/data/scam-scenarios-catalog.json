@@ -1,0 +1,2705 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "3.0",
+  "totalScenarios": 37,
+  "sanitized": true,
+  "containsRealCases": false,
+  "signalRegistryCount": 64,
+  "families": [
+    {
+      "id": "authority_impersonation",
+      "description": "Giả danh cơ quan nhà nước, công an, thuế, BHXH, CSGT, điện lực hoặc nhà trường",
+      "count": 7
+    },
+    {
+      "id": "technical_apk_nfc_qr",
+      "description": "Tấn công kỹ thuật: tệp APK độc hại, NFC Relay, Quishing QR, Fake BTS SMS, Deepfake & BEC",
+      "count": 7
+    },
+    {
+      "id": "grooming_multi_day",
+      "description": "Nuôi dưỡng lòng tin nhiều ngày (tình cảm, hội nhóm hưu trí, kịch bản mổ lợn)",
+      "count": 3
+    },
+    {
+      "id": "offline_seminar_contract",
+      "description": "Hội thảo trực tiếp tặng quà miễn phí, bán thực phẩm chức năng hoặc hợp đồng kỳ nghỉ",
+      "count": 2
+    },
+    {
+      "id": "financial_investment_task",
+      "description": "Đầu tư sàn giả, CTV nhiệm vụ ảo, cho thuê tài khoản, tín dụng đen & thẻ tín dụng",
+      "count": 8
+    },
+    {
+      "id": "recovery_double_trap",
+      "description": "Bẫy kép giả danh cơ quan/luật sư hỗ trợ lấy lại tiền đã mất",
+      "count": 1
+    },
+    {
+      "id": "extortion_sextortion",
+      "description": "Tống tiền bằng hình ảnh/video nhạy cảm hoặc cắt ghép AI",
+      "count": 2
+    },
+    {
+      "id": "consumer_commerce_deposit",
+      "description": "Lừa tiền cọc thuê trọ, vé concert, du lịch, tài khoản game & hóa đơn giả",
+      "count": 7
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "SCAM-01",
+      "scenarioFamily": "authority_impersonation",
+      "ho": "gia_danh_dich_vu_thiet_yeu",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "DEV_INSTALL_APK_UNKNOWN",
+        "DEV_ACCESSIBILITY_PERMISSION",
+        "MAN_URGENCY"
+      ],
+      "title": "Giả danh Bảo hiểm xã hội / BHYT đồng bộ lương hưu qua link lạ",
+      "targetGroup": "Người già / Cao tuổi",
+      "targetAudienceDetail": "Người cao tuổi đang hưởng lương hưu, trợ cấp BHXH, BHYT",
+      "attackVector": "Giả danh cơ quan nhà nước & Dịch vụ công",
+      "channels": [
+        "Cuộc gọi điện thoại",
+        "Zalo",
+        "SMS"
+      ],
+      "context": "Gọi điện mạo danh cán bộ BHXH quận/huyện thông báo lỗi hồ sơ lương hưu/BHYT trên VNeID/VssID, dụ thao tác online tại nhà.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Tiếp cận & Đánh vào quyền lợi sát sườn",
+          "description": "Kẻ gian gọi điện: 'Chào bác, cháu là cán bộ BHXH quận/huyện. Hiện hệ thống đang chuyển đổi nhận lương hưu qua tài khoản và tích hợp BHYT lên VNeID. Hồ sơ của bác bị thiếu, nếu không cập nhật trong tuần này tháng sau sẽ tạm dừng lương hưu và khóa thẻ BHYT.'"
+        },
+        {
+          "step": 2,
+          "phase": "Thao túng qua Zalo",
+          "description": "Lợi dụng việc người già ngại đi lại chờ đợi ở cơ quan công quyền, kẻ gian hướng dẫn kết bạn Zalo để 'làm giúp tại nhà'."
+        },
+        {
+          "step": 3,
+          "phase": "Gửi link/QR giả & Đánh cắp thông tin",
+          "description": "Gửi đường link website giả giao diện BHXH Việt Nam, yêu cầu nhập số CCCD, số thẻ BHYT, số tài khoản ngân hàng nhận lương hưu, mật khẩu và mã OTP (hoặc quét khuôn mặt) để 'xác thực chi trả'."
+        },
+        {
+          "step": 4,
+          "phase": "Chiếm đoạt",
+          "description": "Dùng thông tin vừa thu thập để chiếm đoạt toàn bộ tiền lương hưu và tiền tiết kiệm dưỡng già trong tài khoản ngân hàng."
+        }
+      ],
+      "technicalTricks": [
+        "Giả mạo trang web cổng thông tin BHXH Việt Nam (Phishing)",
+        "Khai thác dữ liệu cá nhân người cao tuổi bị rò rỉ để đọc đúng tên, địa chỉ"
+      ],
+      "psychologicalTricks": [
+        "Đánh trúng nỗi sợ lớn nhất của người về hưu là bị cắt lương hưu và mất quyền lợi BHYT khi tuổi cao sức yếu",
+        "Lợi dụng tâm lý ngại đi lại và hạn chế kỹ năng công nghệ của người lớn tuổi"
+      ],
+      "redFlags": [
+        "Dọa cắt lương hưu/BHYT nếu không làm thủ tục qua điện thoại",
+        "Yêu cầu cung cấp mật khẩu ngân hàng, mã OTP hoặc bấm link lạ qua Zalo"
+      ],
+      "prevention": [
+        "Cơ quan BHXH không bao giờ gọi điện yêu cầu cung cấp mã OTP, mật khẩu ngân hàng hay chuyển tiền",
+        "Cúp máy và hỏi ngay con cháu hoặc ra trực tiếp UBND phường/xã, cơ quan BHXH địa phương để kiểm tra"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Cuộc gọi + Zalo",
+          "label": "Giả cán bộ BHXH hoàn tiền BHYT xã an toàn khu",
+          "text": "Bà con thuộc diện được cấp thẻ BHYT an toàn khu miễn phí 100% và được hoàn trả tiền đã đóng năm 2026. Hiện hồ sơ định danh điện tử bị lỗi / chưa kích hoạt mã trên VssID, cần kết bạn Zalo tải file .apk này về cài đặt và bật quyền trợ năng (Accessibility) để hệ thống đồng bộ nhận tiền hoàn ngay trong ngày."
+        }
+      ],
+      "officialSources": [
+        "https://ngaymoionline.com.vn/chieu-lua-moi-nham-vao-luong-huu-tro-cap-bao-hiem-xa-hoi-cua-nguoi-cao-tuoi-62704.html"
+      ]
+    },
+    {
+      "id": "SCAM-02",
+      "scenarioFamily": "offline_seminar_contract",
+      "ho": "hoi_thao_thuoc",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "OFF_PRIZE_GIFT",
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "title": "Hội thảo tặng quà miễn phí & Bán thuốc gia truyền / thực phẩm chức năng giả danh bác sĩ",
+      "targetGroup": "Người già / Cao tuổi",
+      "targetAudienceDetail": "Người cao tuổi mắc bệnh mạn tính (xương khớp, tiểu đường, huyết áp, tim mạch, mất ngủ), đặc biệt ở nông thôn hoặc khu dân cư nhiều người hưu trí",
+      "attackVector": "Lừa đảo tình cảm, Tiêu dùng & Đời sống",
+      "channels": [
+        "Quảng cáo Facebook/YouTube",
+        "Zalo",
+        "Cuộc gọi điện thoại",
+        "Hội thảo trực tiếp tại địa phương"
+      ],
+      "context": "Cắt ghép hình ảnh bác sĩ tuyến trung ương, đài truyền hình (VTV) hoặc tổ chức hội thảo khám bệnh tặng quà miễn phí để bán thực phẩm chức năng trôi nổi giá cắt cổ.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Mồi nhử miễn phí / Giả danh chuyên gia",
+          "description": "Chạy video AI/cắt ghép bác sĩ nổi tiếng quảng cáo bài thuốc gia truyền 'chữa dứt điểm 100% tiểu đường, xương khớp' hoặc phát giấy mời hội thảo tặng dầu ăn, bột giặt, hộp thuốc mẫu miễn phí."
+        },
+        {
+          "step": 2,
+          "phase": "Kết bạn Zalo & Chăm sóc tận tình",
+          "description": "Khi người già để lại số điện thoại, kẻ gian kết bạn Zalo tự xưng 'Thạc sĩ/Bác sĩ bệnh viện Bạch Mai/108', hàng ngày nhắn tin hỏi thăm bệnh tình như người nhà, đồng thời dọa biến chứng tai biến, liệt giường nếu không trị kịp."
+        },
+        {
+          "step": 3,
+          "phase": "Mồi quà tặng & Ép mua liệu trình khủng",
+          "description": "Tung chiêu 'hồ sơ được quỹ y tế tài trợ 50-70% duy nhất hôm nay', dụ mua các gói thực phẩm chức năng/thuốc trôi nổi với giá 5-30 triệu đồng/đợt, dặn giấu con cháu kẻo bị ngăn cản."
+        },
+        {
+          "step": 4,
+          "phase": "Cắt liên lạc",
+          "description": "Sau khi thu tiền qua COD hoặc chuyển khoản nhiều đợt, người bệnh uống không khỏi gọi lại thì thuê bao bị chặn."
+        }
+      ],
+      "technicalTricks": [
+        "Cắt ghép video AI/Deepfake hình ảnh bác sĩ thật và logo đài truyền hình (VTV)",
+        "Chạy quảng cáo nhắm mục tiêu độ tuổi cao trên YouTube/Facebook",
+        "Sử dụng 'chim mồi' giả làm bệnh nhân đã khỏi bệnh tại hội thảo hoặc trong nhóm chat"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào nỗi lo bệnh tật mạn tính, khao khát khỏi bệnh dứt điểm và tâm lý thích đồ miễn phí",
+        "Lợi dụng sự thiếu thốn người lắng nghe, tâm sự của người cao tuổi và tâm lý ngại làm phiền con cháu"
+      ],
+      "redFlags": [
+        "Cam kết 'chữa khỏi dứt điểm 100%' các bệnh mạn tính",
+        "Tự xưng bác sĩ bệnh viện lớn nhưng chỉ bán thuốc qua Zalo/COD, không hóa đơn bệnh viện, dặn giấu gia đình",
+        "Tặng quà miễn phí kèm điều kiện mua hàng giá cao giảm giá sốc trong ngày"
+      ],
+      "prevention": [
+        "Tuyệt đối không mua thuốc, thực phẩm chức năng qua quảng cáo mạng, điện thoại hay hội thảo lạ",
+        "Con cháu cần thường xuyên hỏi thăm, dặn dò cha mẹ chỉ khám bệnh và mua thuốc tại cơ sở y tế, nhà thuốc uy tín theo đơn bác sĩ"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Cuộc gọi điện thoại",
+          "label": "Giả nhân viên trung tâm dinh dưỡng tặng quà & trúng thưởng",
+          "text": "Chào bác, cháu gọi từ Trung tâm dinh dưỡng/Bệnh viện... Bác nằm trong danh sách tri ân người cao tuổi được tặng sữa, yến sào miễn phí. Nay bác trúng thưởng thêm bộ nồi/đồ gia dụng trị giá 15 triệu, bác đóng trước 2 triệu tiền phí xuất kho để nhận quà, nhận xong công ty hoàn lại tiền phí cho bác."
+        },
+        {
+          "channel": "Cuộc gọi + Giấy tờ giả logo Bộ Y tế",
+          "label": "Bác sĩ xương khớp tặng bảo hiểm 500tr & chung cư 1,5 tỷ",
+          "text": "Bác được Bộ Y tế và Bệnh viện Đại học Y hỗ trợ bảo hiểm 500 triệu (hoặc: tặng căn hộ chung cư ở Gia Lâm giá 1,5 tỷ đồng) từ việc mua liệu trình thuốc xương khớp; bác đóng trước phí làm thủ tục giấy tờ nhé."
+        }
+      ],
+      "officialSources": [
+        "https://cadn.com.vn/lat-tay-chieu-tro-tang-qua-de-moc-tui-nguoi-cao-tuoi-post361421.html",
+        "https://vietnamnet.vn/bay-thuc-pham-chuc-nang-rinh-rap-nguoi-cao-tuoi-o-nong-thon-2194939.html",
+        "Cổng TTĐT tỉnh Khánh Hòa (khanhhoa.gov.vn)",
+        "Cổng TTĐT tỉnh Ninh Bình (ninhbinh.gov.vn)",
+        "Báo Thanh Niên (thanhnien.vn)"
+      ]
+    },
+    {
+      "id": "SCAM-03",
+      "scenarioFamily": "grooming_multi_day",
+      "ho": "lua_tinh_cam",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "OFF_ROMANCE_EMERGENCY",
+        "ID_DELIVERY_IMPERSONATION",
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "title": "Kết bạn 'Tây' / Việt kiều giàu có hứa gửi quà quốc tế để lừa đóng phí hải quan",
+      "targetGroup": "Người già / Cao tuổi",
+      "targetAudienceDetail": "Người già, phụ nữ trung niên/cao tuổi cô đơn, người nghỉ hưu ít tiếp xúc thông tin cảnh báo công nghệ",
+      "attackVector": "Lừa đảo tình cảm, Tiêu dùng & Đời sống",
+      "channels": [
+        "Facebook",
+        "Messenger",
+        "Zalo"
+      ],
+      "context": "Tài khoản mang tên nước ngoài (quân nhân, bác sĩ, doanh nhân, Việt kiều) kết bạn làm quen, tán tỉnh rồi hứa gửi thùng quà giá trị lớn về Việt Nam.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Tiếp cận & Tán tỉnh",
+          "description": "Tài khoản ảnh đại diện lịch lãm chủ động kết bạn, dùng công cụ dịch nhắn tin hỏi thăm ân cần mỗi ngày, chia sẻ hoàn cảnh góa vợ/cô đơn và muốn về Việt Nam sinh sống cùng nạn nhân."
+        },
+        {
+          "step": 2,
+          "phase": "Hứa gửi quà giá trị lớn",
+          "description": "Báo muốn gửi trước thùng quà gồm trang sức, đồng hồ, iPhone và vài trăm nghìn USD tiền mặt về làm kỷ niệm/làm vốn, gửi kèm ảnh hóa đơn vận chuyển giả."
+        },
+        {
+          "step": 3,
+          "phase": "Giả danh Hải quan / Sân bay đòi tiền",
+          "description": "Vài ngày sau, kẻ nói tiếng Việt gọi điện/nhắn Zalo tự xưng 'nhân viên Hải quan sân bay Nội Bài/Tân Sơn Nhất', báo gói hàng bị giữ vì chứa ngoại tệ trái phép, yêu cầu chuyển khoản phí thông quan, tiền phạt, phí chống rửa tiền vào tài khoản cá nhân."
+        },
+        {
+          "step": 4,
+          "phase": "Thúc ép đến cạn kiệt",
+          "description": "Nạn nhân chuyển tiền hết lần này đến lần khác (từ vài triệu lên hàng trăm triệu đồng) vì tin sắp nhận thùng quà hàng tỷ đồng cho đến khi hết tiền."
+        }
+      ],
+      "technicalTricks": [
+        "Phối hợp kịch bản xuyên biên giới giữa vai 'người gửi quà ngoại quốc' và 'cán bộ hải quan Việt Nam'",
+        "Làm giả vận đơn hàng không quốc tế và hình ảnh thùng quà"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào sự cô đơn của người lớn tuổi và tâm lý sính ngoại, tin vào 'người nước ngoài giàu có'",
+        "Kích thích lòng tham và kỳ vọng nhận được món quà đổi đời"
+      ],
+      "redFlags": [
+        "Người lạ trên mạng chưa từng gặp mặt nhưng bày tỏ tình cảm nhanh chóng và đòi gửi quà tiền tỷ",
+        "'Nhân viên hải quan' yêu cầu chuyển tiền nộp phạt vào tài khoản ngân hàng cá nhân"
+      ],
+      "prevention": [
+        "Cơ quan Hải quan không bao giờ yêu cầu người dân chuyển tiền vào tài khoản cá nhân để nhận quà",
+        "Con cháu cần thường xuyên quan tâm, nhắc nhở cha mẹ, ông bà không nhận quà từ người lạ trên Facebook/Zalo"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Facebook Messenger / Zalo",
+          "label": "Giả ca sĩ / người nước ngoài gửi quà kẹt hải quan",
+          "text": "Anh rất cô đơn và muốn gửi trước về Việt Nam cho em một thùng quà gồm trang sức, đồng hồ và tiền USD làm vốn sống chung. Tuy nhiên hàng đang bị Hải quan sân bay giữ lại vì có ngoại tệ, em chuyển tạm tiền phí thông quan vào tài khoản này để họ giao quà đến tận nhà cho em."
+        },
+        {
+          "channel": "Facebook Messenger",
+          "label": "Tin nhắn Google Dịch gửi quà iPad đòi 1.500 USD phí hải quan",
+          "text": "Tôi gửi món quà (đồng hồ, thực phẩm chức năng, iPad) này về Việt Nam tặng ông, nhưng ông phải đóng 1.500 USD tiền phí cho bên vận chuyển/hải quan trước mới nhận được hàng, không chấp nhận trả tiền khi nhận."
+        }
+      ],
+      "officialSources": [
+        "Cục Cảnh sát Quản lý hành chính về TTXH (canhsatquanlyhanhchinh.gov.vn)",
+        "Báo Quân đội nhân dân (qdnd.vn)"
+      ]
+    },
+    {
+      "id": "SCAM-04",
+      "scenarioFamily": "grooming_multi_day",
+      "ho": "du_dau_tu_loi_nhuan_cao",
+      "canonicalLabel": "NGHI_NGO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "OFF_INVESTMENT_GUARANTEE"
+      ],
+      "title": "Mời chào 'Đầu tư hưu trí / Quỹ phúc lợi tuổi già' lãi suất cao qua Zalo, Facebook",
+      "targetGroup": "Người già / Cao tuổi",
+      "targetAudienceDetail": "Người già, người sắp hoặc mới nghỉ hưu có khoản tiền tích lũy (tiền hưu, sổ tiết kiệm)",
+      "attackVector": "Lừa đảo tài chính, Đầu tư & Việc làm ảo",
+      "channels": [
+        "Nhóm chat Zalo",
+        "Hội nhóm Facebook người cao tuổi"
+      ],
+      "context": "Lập các câu lạc bộ dưỡng sinh, quỹ phúc lợi an sinh giả mạo trên Zalo/Facebook để thu hút người già rồi mời góp vốn đầu tư lãi suất cao.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Tiếp cận bằng mác an sinh / cộng đồng",
+          "description": "Tạo nhóm Zalo mang tên 'Câu lạc bộ Hưu trí An Khang', 'Quỹ Phúc lợi Người cao tuổi', chia sẻ thông tin sức khỏe, thơ ca để thu hút người già vào nhóm."
+        },
+        {
+          "step": 2,
+          "phase": "Giới thiệu gói đầu tư an toàn",
+          "description": "'Trưởng nhóm' giới thiệu gói 'tiết kiệm hưu trí liên kết tập đoàn lớn', cam kết lãi suất gấp 3-4 lần ngân hàng (15-20%/tháng), rút vốn bất cứ lúc nào, có 'bảo hiểm vốn'."
+        },
+        {
+          "step": 3,
+          "phase": "Trả lãi đều đặn giai đoạn đầu",
+          "description": "Nạn nhân góp thử 5-10 triệu đồng và nhận tiền lãi đúng hẹn hàng tuần; các 'chân gỗ' trong nhóm liên tục chụp ảnh khoe nhận lãi."
+        },
+        {
+          "step": 4,
+          "phase": "Gom mẻ lớn & Đánh sập",
+          "description": "Khi người cao tuổi dồn toàn bộ sổ tiết kiệm, tiền dưỡng già (vài trăm triệu đồng) vào gói VIP, kẻ gian khóa nhóm Zalo, chặn liên lạc và biến mất."
+        }
+      ],
+      "technicalTricks": [
+        "Vận hành mô hình Ponzi (lấy tiền người sau trả lãi người trước ở giai đoạn đầu)",
+        "Dùng nhóm Zalo kín với nhiều tài khoản ảo đóng vai người nghỉ hưu"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào mong muốn có thêm thu nhập ổn định tuổi già để không phụ thuộc con cái",
+        "Tạo hiệu ứng đám đông khi thấy nhiều người cùng lứa tuổi khoe nhận lãi"
+      ],
+      "redFlags": [
+        "Cam kết lãi suất cao bất thường, 'không rủi ro', 'bảo hiểm vốn 100%'",
+        "Mời gọi chuyển tiền vào tài khoản cá nhân hoặc app lạ qua nhóm chat"
+      ],
+      "prevention": [
+        "Người cao tuổi chỉ nên gửi tiết kiệm tại các ngân hàng thương mại chính thống",
+        "Trước bất kỳ quyết định đầu tư hay rút sổ tiết kiệm nào, cần trao đổi trực tiếp với con cháu trong gia đình"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Nhóm Zalo hưu trí",
+          "label": "Mời góp vốn quỹ hưu trí lãi 15-20%/tháng",
+          "text": "Chào mừng cô/chú gia nhập Câu lạc bộ Hưu trí An Khang. Gói tiết kiệm hưu trí liên kết tập đoàn cam kết lãi suất 15–20%/tháng, có bảo hiểm vốn 100% và rút vốn bất cứ lúc nào."
+        }
+      ],
+      "officialSources": [
+        "CafeF (cafef.vn)",
+        "Báo Quân đội nhân dân (qdnd.vn)",
+        "Cổng TTĐT tỉnh Quảng Ngãi (quangngai.gov.vn)"
+      ]
+    },
+    {
+      "id": "SCAM-05",
+      "scenarioFamily": "authority_impersonation",
+      "ho": "gia_danh_co_quan_thue",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "ID_TAX_BENEFIT_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY",
+        "WEB_BRAND_DOMAIN_MISMATCH"
+      ],
+      "title": "Giả danh Cơ quan Thuế hướng dẫn kê khai, hoàn thuế qua ứng dụng eTax Mobile giả mạo",
+      "targetGroup": "Trung niên / Phụ huynh / Văn phòng",
+      "targetAudienceDetail": "Nhân viên văn phòng, người làm công ăn lương, chủ hộ kinh doanh, kế toán doanh nghiệp",
+      "attackVector": "Giả danh cơ quan nhà nước & Dịch vụ công",
+      "channels": [
+        "Cuộc gọi điện thoại",
+        "Zalo",
+        "Website/App giả mạo"
+      ],
+      "context": "Gọi điện vào mùa quyết toán thuế, thông báo được hoàn thuế hoặc lỗi đồng bộ mã số thuế với CCCD, dụ tải app eTax Mobile giả chứa mã độc.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Tiếp cận",
+          "description": "Tự xưng cán bộ Chi cục Thuế địa phương, đọc đúng tên công ty/hộ kinh doanh hoặc mã số thuế cá nhân của nạn nhân."
+        },
+        {
+          "step": 2,
+          "phase": "Tạo động lực tài chính hoặc áp lực",
+          "description": "Thông báo nạn nhân thuộc diện được hoàn thuế TNCN, giảm thuế GTGT hoặc chưa đồng bộ mã số thuế với CCCD, cần làm gấp trước kỳ quyết toán để tránh bị phạt hành chính."
+        },
+        {
+          "step": 3,
+          "phase": "Dẫn dụ cài app giả",
+          "description": "Gửi link website giả Tổng cục Thuế qua Zalo, yêu cầu tải app 'eTax Mobile' phiên bản mới (thực chất là file .apk chứa mã độc) để kê khai và nhận tiền hoàn thuế."
+        },
+        {
+          "step": 4,
+          "phase": "Khai thác dữ liệu & Chiếm đoạt",
+          "description": "Khi nạn nhân cài app, cấp quyền truy cập và nhập thông tin tài khoản ngân hàng kèm sinh trắc học để 'nhận hoàn thuế', mã độc chiếm quyền điều khiển điện thoại và rút sạch tiền."
+        }
+      ],
+      "technicalTricks": [
+        "Tạo giao diện app và website giống hệt Tổng cục Thuế",
+        "Phát tán mã độc Android (.apk) đánh cắp thông tin ngân hàng và quyền điều khiển từ xa"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào tâm lý mong muốn được hoàn thuế/giảm thuế",
+        "Tạo tâm lý e ngại bị cơ quan thuế xử phạt, truy thu do chậm kê khai"
+      ],
+      "redFlags": [
+        "Cán bộ thuế gọi điện hướng dẫn cài app qua đường link lạ gửi qua Zalo",
+        "Yêu cầu nhập thông tin tài khoản ngân hàng hoặc quét khuôn mặt qua app không rõ nguồn gốc"
+      ],
+      "prevention": [
+        "Chỉ tải ứng dụng eTax Mobile từ CH Play hoặc App Store",
+        "Cơ quan Thuế không gọi điện hướng dẫn cài phần mềm qua link ngoài; tra cứu trực tiếp trên cổng [LINK] hoặc liên hệ Chi cục Thuế"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "SMS / Zalo",
+          "label": "SMS giả mạo Tổng cục Thuế",
+          "text": "[Tong Cuc Thue] Thong bao ma so thue cua ban con no dong hoac can hoan thue thu nhap ca nhan. De tranh bi phat cham nop hoac tam hoan xuat canh, de nghi truy cap ngay [LINK] de hoan tat thu tuc."
+        }
+      ],
+      "officialSources": [
+        "https://bocongan.gov.vn/bai-viet/cong-an-ha-noi-canh-bao-nguoi-dan-ve-thu-doan-mao-danh-nhan-vien-thue-ke-khai-thue-dien-tu-d22-t42488"
+      ]
+    },
+    {
+      "id": "SCAM-06",
+      "scenarioFamily": "authority_impersonation",
+      "ho": "gia_danh_dich_vu_thiet_yeu",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "ID_UTILITY_IMPERSONATION",
+        "MAN_URGENCY",
+        "DEV_INSTALL_APK_UNKNOWN",
+        "CRED_ID_BIOMETRIC_DOCS"
+      ],
+      "title": "Giả danh nhân viên Điện lực (EVN) dọa cắt điện, thu phí thay công tơ hoặc dụ cài app giả",
+      "targetGroup": "Trung niên / Phụ huynh / Văn phòng",
+      "targetAudienceDetail": "Người phụ trách đóng tiền điện nước gia đình (trung niên, nội trợ, người cao tuổi ở nhà)",
+      "attackVector": "Giả danh cơ quan nhà nước & Dịch vụ công",
+      "channels": [
+        "Cuộc gọi điện thoại",
+        "Zalo",
+        "Tiếp cận trực tiếp tại nhà"
+      ],
+      "context": "Mạo danh nhân viên Điện lực thông báo nợ tiền điện sắp bị cắt điện trong 2 giờ hoặc thay công tơ điện tử thu phí.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Tạo tình huống khẩn cấp",
+          "description": "Kẻ gian gọi điện: 'Alo, tôi là nhân viên Điện lực. Hộ gia đình anh/chị đang nợ tiền điện tháng này (hoặc có lịch thay công tơ bắt buộc). Trong 2 giờ nữa nếu không xác nhận/thanh toán, hệ thống sẽ tự động cắt điện toàn bộ nhà.'"
+        },
+        {
+          "step": 2,
+          "phase": "Dẫn dụ chuyển tiền hoặc cài app",
+          "description": "Gửi số tài khoản cá nhân để nạn nhân chuyển tiền điện/phí thay công tơ, hoặc gửi link qua Zalo yêu cầu tải app 'CSKH EVN' giả (file .apk) để 'cập nhật hợp đồng mua bán điện'."
+        },
+        {
+          "step": 3,
+          "phase": "Chiếm đoạt",
+          "description": "Nạn nhân sợ bị cắt điện giữa trời nóng/ảnh hưởng sinh hoạt nên vội chuyển tiền vào tài khoản cá nhân hoặc cài app giả làm mất sạch tiền trong tài khoản ngân hàng."
+        }
+      ],
+      "technicalTricks": [
+        "Giả mạo danh nghĩa tập đoàn nhà nước (EVN) và tổng đài tự động",
+        "Phát tán phần mềm giả lập app CSKH EVN chứa mã độc (.apk)"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào nỗi lo bị cắt điện đột ngột ảnh hưởng sinh hoạt gia đình",
+        "Tạo áp lực thời hạn đếm ngược ngắn (2 giờ) khiến nạn nhân không kịp kiểm chứng"
+      ],
+      "redFlags": [
+        "Yêu cầu chuyển tiền điện hoặc phí thay công tơ vào tài khoản mang tên cá nhân",
+        "Gửi link tải app ngoài kho ứng dụng chính thống; hối thúc thanh toán trong vài giờ"
+      ],
+      "prevention": [
+        "Ngành điện lực không thu tiền qua tài khoản cá nhân và không thu phí thay công tơ định kỳ",
+        "Gọi ngay tổng đài CSKH EVN chính thức (tra cứu trên hóa đơn điện hoặc trang [LINK]) để xác minh"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Cuộc gọi điện thoại",
+          "label": "Giả nhân viên Điện lực dọa cắt điện & yêu cầu quét khuôn mặt",
+          "text": "Gia đình ông [TEN] chưa thanh toán phí tiền điện, sắp bị cắt điện trong 2 giờ nữa. Ông cài ngay ứng dụng chăm sóc khách hàng EVNSPC qua đường link cháu gửi và thực hiện xác thực khuôn mặt để đồng bộ thanh toán."
+        }
+      ],
+      "officialSources": [
+        "https://www.evn.com.vn/d/vi-VN/news/Canh-bao-thu-doan-gia-danh-nhan-vien-dien-luc-thu-phi-thay-cong-to-dien-tu-tai-Thanh-pho-Ho-Chi-Minh-60-3569-508934"
+      ]
+    },
+    {
+      "id": "SCAM-07",
+      "scenarioFamily": "financial_investment_task",
+      "ho": "gia_danh_tuyen_dung",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "ID_EMPLOYER_JOB_IMPERSONATION",
+        "OFF_TASK_PREPAY",
+        "FIN_REPEATED_TRANSFER_PRESSURE",
+        "FIN_TRANSFER_REQUEST",
+        "MAN_URGENCY"
+      ],
+      "title": "Tuyển 'Mẫu nhí' quảng cáo thời trang trên Fanpage/Group giả — Bẫy làm nhiệm vụ giữ suất",
+      "targetGroup": "Trung niên / Phụ huynh / Văn phòng",
+      "targetAudienceDetail": "Phụ huynh trẻ có con nhỏ (3-10 tuổi), thường sinh hoạt trong các hội nhóm mẹ và bé (Webtretho, Facebook Groups)",
+      "attackVector": "Lừa đảo tài chính, Đầu tư & Việc làm ảo",
+      "channels": [
+        "Quảng cáo Facebook",
+        "Hội nhóm mẹ và bé",
+        "Messenger",
+        "Zalo",
+        "Telegram"
+      ],
+      "context": "Lập Fanpage giả mạo thương hiệu thời trang trẻ em lớn (Canifa, Zara Kids, Rabity, Uniqlo...) tuyển mẫu nhí cát-xê cao rồi dẫn dụ vào nhóm Telegram làm nhiệm vụ chuyển tiền.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Giăng bẫy tuyển dụng đánh vào tâm lý cha mẹ",
+          "description": "Chạy quảng cáo: 'Tuyển gấp 20 mẫu nhí chụp lookbook, cát-xê 2-5 triệu/buổi, nhãn hàng tài trợ toàn bộ trang phục'. Phụ huynh gửi ảnh con và được khen bé có tố chất, đã qua vòng sơ loại."
+        },
+        {
+          "step": 2,
+          "phase": "Chuyển kênh & Tạo niềm tin",
+          "description": "Điều hướng phụ huynh sang nhóm Telegram/Zalo với 'nhà tài trợ' để nhận lịch chụp và làm thử thách tương tác tăng nhận diện thương hiệu."
+        },
+        {
+          "step": 3,
+          "phase": "Thả mồi câu hoa hồng",
+          "description": "Yêu cầu chuyển khoản mua đơn hàng nhỏ (200.000 - 500.000đ) để 'trải nghiệm sản phẩm/khảo sát tương tác', hoàn tiền gốc + 10-20% hoa hồng rất nhanh ở 1-2 lần đầu."
+        },
+        {
+          "step": 4,
+          "phase": "Đánh sập & Chiếm đoạt",
+          "description": "Đến nhiệm vụ giá trị cao (10 triệu, 50 triệu, hàng trăm triệu đồng) để 'chốt suất độc quyền/ký hợp đồng đại sứ nhí', hệ thống báo sai cú pháp/lỗi hệ thống, ép nạp thêm tiền mở khóa rồi chặn liên lạc."
+        }
+      ],
+      "technicalTricks": [
+        "Giả mạo Fanpage nhãn hàng uy tín, chạy quảng cáo nhắm đúng phụ huynh",
+        "Dùng nhiều tài khoản ảo ('chân gỗ') trong nhóm Telegram khoe đã nhận tiền và con đã đi chụp thật"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào niềm tự hào của cha mẹ về con cái và kỳ vọng con được nổi tiếng",
+        "Kích thích lòng tham khi thấy kiếm hoa hồng quá dễ, kết hợp tâm lý tiếc tiền đã nạp"
+      ],
+      "redFlags": [
+        "Fanpage mới lập, không có tích xanh chính chủ nhưng đăng tuyển mẫu nhí cát-xê cao",
+        "Yêu cầu chuyển sang Telegram và đóng tiền/mua đơn hàng để 'giữ suất' cho con"
+      ],
+      "prevention": [
+        "Không có nhãn hàng uy tín nào yêu cầu phụ huynh chuyển tiền làm nhiệm vụ để con được làm mẫu ảnh",
+        "Luôn kiểm tra thông tin tuyển dụng trên website/fanpage chính thức có tích xanh của thương hiệu"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Messenger / Telegram",
+          "label": "Mời tuyển mẫu nhí làm nhiệm vụ giữ suất",
+          "text": "Chào chị, bé nhà mình ngoại hình rất sáng, đã trúng tuyển vòng sơ khảo Mẫu ảnh nhí đại diện thương hiệu [Canifa/Yody...], thù lao 3–5 triệu/buổi. Chị vào nhóm Telegram này làm vài nhiệm vụ tương tác đơn hàng online để tăng điểm uy tín và hoàn tất hồ sơ casting cho bé nhé."
+        },
+        {
+          "channel": "Telegram",
+          "label": "Thông báo sai cú pháp đóng băng vốn",
+          "text": "Cảnh báo: Đơn hàng số #... của chị đã thao tác SAI CÚ PHÁP khiến hệ thống bị đóng băng! Chị vui lòng nạp thêm [số tiền gấp đôi] vào tài khoản chỉ định để sửa lỗi hệ thống và rút toàn bộ gốc + lãi trong 5 phút."
+        }
+      ],
+      "officialSources": [
+        "https://hoahoctro.tienphong.vn/chieu-tro-lua-dao-tinh-vi-tuyen-nguoi-mau-nhi-nhung-lai-yeu-cau-thuc-hien-thu-thach-chuyen-tien-post1494512.tpo",
+        "Báo Nhân Dân (nhandan.vn)",
+        "Báo Quân đội nhân dân (qdnd.vn)",
+        "Luật Việt Nam (luatvietnam.vn)"
+      ]
+    },
+    {
+      "id": "SCAM-08",
+      "scenarioFamily": "financial_investment_task",
+      "ho": "du_dau_tu_loi_nhuan_cao",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "OFF_INVESTMENT_GUARANTEE",
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "title": "Đầu tư chứng khoán quốc tế, tiền ảo (Crypto) sàn giả mạo & Ép xác thực VNeID chứng khoán",
+      "targetGroup": "Trung niên / Phụ huynh / Văn phòng",
+      "targetAudienceDetail": "Trung niên, nhân viên văn phòng, nhà đầu tư cá nhân có tiền nhàn rỗi hoặc đang sử dụng tài khoản chứng khoán",
+      "attackVector": "Lừa đảo tài chính, Đầu tư & Việc làm ảo",
+      "channels": [
+        "Nhóm kín Telegram/Zalo",
+        "Quảng cáo Facebook",
+        "Cuộc gọi tự xưng công ty chứng khoán"
+      ],
+      "context": "Dụ vào nhóm 'chuyên gia đọc lệnh bao lỗ' trên sàn Crypto/chứng khoán quốc tế giả, hoặc mạo danh nhân viên chứng khoán dọa khóa tài khoản vì chưa liên kết VNeID.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Dẫn dụ vào nhóm 'chuyên gia'",
+          "description": "Mời vào nhóm Zalo/Telegram có hàng trăm thành viên (đa số là nick ảo tung hô lãi khủng). 'Thầy/Chuyên gia' hướng dẫn tải app sàn giao dịch giả mạo, cam kết 'đọc lệnh bao lỗ, lãi 3-5%/ngày'."
+        },
+        {
+          "step": 2,
+          "phase": "Cho thắng nhỏ để nuôi lòng tin",
+          "description": "Nạn nhân nạp thử 2-5 triệu đồng, đánh theo lệnh và rút được cả gốc lẫn lãi về tài khoản ngân hàng ngay lập tức."
+        },
+        {
+          "step": 3,
+          "phase": "Kích nạp lớn & Đóng băng tài khoản",
+          "description": "Khi nạn nhân nạp hàng trăm triệu đến hàng tỷ đồng vào 'gói VIP', hệ thống báo lãi lớn nhưng khóa rút tiền, viện cớ 'nghi vấn rửa tiền/sai cú pháp/đóng thuế thu nhập 20%/nâng cấp VIP' để ép nạp thêm rồi đánh sập sàn."
+        },
+        {
+          "step": 4,
+          "phase": "Biến thể mới: Ép xác thực VNeID chứng khoán",
+          "description": "Kẻ gian giả nhân viên công ty chứng khoán gọi điện dọa khóa tài khoản vì chưa chuẩn hóa VNeID, gửi link web giả lấy mật khẩu giao dịch và OTP để chiếm quyền tài khoản chứng khoán thật."
+        }
+      ],
+      "technicalTricks": [
+        "Can thiệp trực tiếp vào số dư và biểu đồ giá trên app sàn giả (tạo lãi ảo)",
+        "Dùng đội ngũ nick ảo (seeding) tạo hiệu ứng đám đông",
+        "Lợi dụng tin tức chính sách pháp luật (chuẩn hóa dữ liệu VNeID) để gây sức ép"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào lòng tham lợi nhuận cao nhanh chóng và hiệu ứng FOMO",
+        "Khai thác tâm lý 'đâm lao phải theo lao' (Sunk Cost Fallacy) khi đóng thêm phí mong rút vốn gốc"
+      ],
+      "redFlags": [
+        "Cam kết lợi nhuận chắc chắn, 'bao lỗ'; giao dịch qua app tải từ link ngoài kho ứng dụng",
+        "Yêu cầu chuyển tiền đầu tư vào tài khoản cá nhân hoặc nộp thêm thuế/phí mới cho rút vốn"
+      ],
+      "prevention": [
+        "Chỉ giao dịch tại các công ty chứng khoán được Ủy ban Chứng khoán Nhà nước cấp phép",
+        "Không tham gia các sàn Forex, tiền ảo không được pháp luật Việt Nam bảo hộ; gọi hotline chính thức công ty chứng khoán khi có thông báo khóa tài khoản"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Facebook Messenger",
+          "label": "Rủ mua nước hoa/đồng hồ TikTok qua TK Công ty giả hưởng 8-10%",
+          "text": "Anh chỉ cần tham gia mua hàng trên trang này sẽ được hưởng hoa hồng 8–10%/sản phẩm."
+        }
+      ],
+      "officialSources": [
+        "https://fireant.vn/bai-viet/canh-bao-thu-doan-lua-dao-moi-nham-vao-nha-dau-tu-chung-khoan/42709684",
+        "https://tapchikinhtetaichinh.vn/dau-hieu-nhan-biet-va-cach-phong-tranh-lua-dao-dau-tu-chung-khoan-ao-tien-ao-da-cap-59363.html"
+      ]
+    },
+    {
+      "id": "SCAM-09",
+      "scenarioFamily": "grooming_multi_day",
+      "ho": "lua_tinh_cam",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "OFF_ROMANCE_EMERGENCY",
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "MAN_URGENCY"
+      ],
+      "title": "Lừa đảo tình cảm (Romance Scam / Pig Butchering) dụ đầu tư tài chính, tiền ảo",
+      "targetGroup": "Trung niên / Phụ huynh / Văn phòng",
+      "targetAudienceDetail": "Người độc thân, ly hôn ở độ tuổi trung niên hoặc người trẻ có thu nhập, tiền tiết kiệm nhưng thiếu kết nối xã hội",
+      "attackVector": "Lừa đảo tình cảm, Tiêu dùng & Đời sống",
+      "channels": [
+        "Zalo",
+        "Telegram",
+        "Facebook",
+        "Ứng dụng hẹn hò"
+      ],
+      "context": "Nhắn tin 'nhầm số' hoặc làm quen trên mạng, kiên trì xây dựng hình tượng hoàn hảo và nuôi dưỡng tình cảm suốt nhiều tuần ('mổ lợn') rồi rủ đầu tư sàn giả.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Xây dựng hình tượng hoàn hảo & Làm quen",
+          "description": "Dùng ảnh người thành đạt, sang chảnh; bắt đầu bằng tin nhắn 'nhầm số' hoặc khen ngợi rồi kiên trì hỏi han, tâm sự ngọt ngào suốt nhiều tuần để tạo gắn kết tình cảm sâu sắc."
+        },
+        {
+          "step": 2,
+          "phase": "Khoe khéo thu nhập thụ động",
+          "description": "Vô tình nhắc đến việc kiếm thêm thu nhập ổn định nhờ 'người thân/chuyên gia' chỉ điểm trên sàn tiền ảo/ngoại hối, gửi ảnh chụp lãi hàng chục triệu mỗi ngày."
+        },
+        {
+          "step": 3,
+          "phase": "'Nuôi' nạn nhân bằng lãi thật",
+          "description": "Hướng dẫn tạo tài khoản trên sàn giả, nạp thử vài triệu đồng; lệnh đầu tiên thắng lớn và rút được cả gốc lẫn lãi về ngân hàng ngay lập tức."
+        },
+        {
+          "step": 4,
+          "phase": "'Mổ lợn'",
+          "description": "Khi nạn nhân dồn toàn bộ tiền tiết kiệm, thậm chí vay mượn hàng trăm triệu đến hàng tỷ đồng nạp vào sàn, hệ thống khóa tài khoản lấy cớ 'nghi ngờ rửa tiền/đóng thuế 20%' rồi đánh sập web."
+        }
+      ],
+      "technicalTricks": [
+        "Dựng sàn giao dịch giả có biểu đồ giá chạy giống thật nhưng do kẻ gian điều khiển kết quả thắng/thua",
+        "Áp dụng kịch bản thao túng tâm lý bài bản (love bombing)"
+      ],
+      "psychologicalTricks": [
+        "Kết hợp nhu cầu tình cảm (cô đơn, muốn được quan tâm) với lòng tham tài chính",
+        "Làm nạn nhân mất hoàn toàn lý trí vì tin tưởng tuyệt đối vào 'người yêu/tri kỷ tương lai'"
+      ],
+      "redFlags": [
+        "Người lạ làm quen quá nhanh, sớm bày tỏ tình cảm sâu đậm nhưng luôn né tránh gặp mặt trực tiếp",
+        "Liên tục hướng dẫn tải app đầu tư lạ không có trên App Store/CH Play hoặc web tên miền lạ"
+      ],
+      "prevention": [
+        "Cảnh giác với mọi lời mời gọi đầu tư tài chính, tiền ảo cam kết lợi nhuận cao từ người quen qua mạng chưa từng gặp mặt",
+        "Tuyệt đối không nạp tiền vào các sàn giao dịch do người quen qua mạng giới thiệu"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Zalo / Telegram",
+          "label": "Tâm sự vỏ bọc chuyên gia cô đơn",
+          "text": "Anh quê nghèo, bố mẹ mất sớm nên cố gắng sang nước ngoài làm kỹ sư IT/chuyên gia tài chính. Hôn nhân trước không hạnh phúc nên giờ sống một mình, chỉ mong tìm người phụ nữ tri kỷ cùng xây dựng tương lai."
+        },
+        {
+          "channel": "Telegram / Sàn giả",
+          "label": "Dụ chơi thử và đòi phí mở khóa 5-10%",
+          "text": "Em cứ đặt lệnh thử trên tài khoản anh xem lợi nhuận thế nào... Tài khoản của em giờ lãi 19 tỷ rồi nhưng bị đóng băng do lợi nhuận bất thường, em nộp thêm 5–10% phí xác minh/thuế TNCN là rút hết về được ngay."
+        },
+        {
+          "channel": "Cuộc gọi nhầm số",
+          "label": "Mở đầu 'gọi nhầm nhà thuốc' dẫn sang Zalo/FB sàn vàng VIP3",
+          "text": "- 'A lô, nhà thuốc đó phải không? Làm ơn mang thuốc đến cho mẹ tôi tại địa chỉ...'\n- 'Anh nhầm số rồi anh ơi.'\n- 'Ôi xin lỗi chị! Biết đâu là trời xui đất khiến cho mình quen nhau, mình kết bạn Zalo tâm sự những lúc vui buồn chị nhé.'"
+        },
+        {
+          "channel": "Telegram / Messenger (Đường dây Campuchia)",
+          "label": "Dụ đầu tư BTC [SAN_AO] 'chỉ có lời không lỗ'",
+          "text": "Em à, mình cùng đầu tư tiền ảo BTC trên sàn [SAN_AO] để cố gắng cho tương lai nhé, đặt tiền chỉ có lời chứ không lỗ."
+        }
+      ],
+      "officialSources": [
+        "Kenh14 (kenh14.vn)",
+        "CafeF (cafef.vn)",
+        "Cộng đồng Reddit r/TroChuyenLinhTinh & r/vozforums"
+      ]
+    },
+    {
+      "id": "SCAM-10",
+      "scenarioFamily": "authority_impersonation",
+      "ho": "gia_danh_cong_an",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "ID_AUTHORITY_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_SECRECY",
+        "MAN_ISOLATION",
+        "FIN_SAFE_ACCOUNT",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "title": "Lừa đảo 'Bắt cóc online' (giả danh Công an đe dọa sinh viên tự cách ly tống tiền gia đình)",
+      "targetGroup": "Người trẻ / Học sinh - Sinh viên",
+      "targetAudienceDetail": "Học sinh, sinh viên sống xa nhà (và phụ huynh ở quê)",
+      "attackVector": "Giả danh cơ quan nhà nước & Dịch vụ công",
+      "channels": [
+        "Cuộc gọi điện thoại",
+        "Video Call Zalo/Telegram"
+      ],
+      "context": "Giả danh Công an, Viện kiểm sát cáo buộc sinh viên liên quan đường dây rửa tiền/ma túy, ép tự nhốt mình trong nhà nghỉ và quay clip giả bị bắt giữ để tống tiền cha mẹ.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Đe dọa & Cáo buộc",
+          "description": "Gọi cho sinh viên, tự xưng cán bộ Cục Cảnh sát điều tra, thông báo nạn nhân có tài khoản ngân hàng/SIM liên quan đường dây rửa tiền hoặc ma túy hàng chục tỷ đồng."
+        },
+        {
+          "step": 2,
+          "phase": "Gửi lệnh bắt giả & Cô lập thông tin",
+          "description": "Gửi ảnh 'Lệnh bắt tạm giam', 'Quyết định khởi tố' giả có đầy đủ họ tên, ảnh thẻ qua Telegram/Zalo, quát nạt: 'Đây là vụ án tuyệt mật, nếu nói với bố mẹ hay bạn bè gia đình sẽ bị liên lụy và em bị bắt ngay.'"
+        },
+        {
+          "step": 3,
+          "phase": "Ép tự cách ly & Dựng hiện trường",
+          "description": "Ép nạn nhân rút SIM/bật chế độ máy bay (chỉ dùng Wi-Fi), thuê nhà nghỉ một mình, tự trói hoặc khóc lóc quay clip gửi cho kẻ gian với lý do 'phối hợp diễn tập điều tra'."
+        },
+        {
+          "step": 4,
+          "phase": "Tống tiền gia đình",
+          "description": "Gửi video/ảnh đó cho bố mẹ nạn nhân kèm lời đe dọa: 'Con ông bà đang bị chúng tôi giữ/bán sang Campuchia, muốn chuộc mạng chuyển ngay 500-800 triệu đồng, báo công an là chặt ngón tay.'"
+        }
+      ],
+      "technicalTricks": [
+        "Dựng phòng làm việc giả, mặc sắc phục công an giả gọi video call",
+        "Làm giả văn bản tố tụng có dấu đỏ; cắt đứt sóng di động khiến gia đình gọi không được càng tin con bị bắt cóc thật"
+      ],
+      "psychologicalTricks": [
+        "Khai thác sự thiếu kinh nghiệm sống và nỗi sợ pháp luật để cô lập hoàn toàn sinh viên",
+        "Đánh vào tâm lý hoảng loạn tột độ, thương con của phụ huynh để ép chuyển tiền gấp"
+      ],
+      "redFlags": [
+        "Yêu cầu giữ bí mật tuyệt đối với gia đình; ép rời khỏi nơi ở, tắt SIM và vào nhà nghỉ",
+        "Gửi lệnh bắt tạm giam hoặc làm việc tố tụng qua mạng xã hội"
+      ],
+      "prevention": [
+        "Công an, Viện kiểm sát không bao giờ làm việc, tống đạt lệnh bắt hay yêu cầu tự cách ly qua điện thoại/Zalo",
+        "Sinh viên gặp cuộc gọi đe dọa phải báo ngay cho cha mẹ, nhà trường hoặc công an phường; phụ huynh nhận tin bắt cóc cần bình tĩnh kiểm tra qua bạn bè/nhà trường và báo công an ngay"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Video Call Zalo / Zoom",
+          "label": "Giả phòng hỏi cung đe dọa sinh viên tự cô lập",
+          "text": "Những kẻ bị bắt đã khai em liên quan đến đường dây ma túy giao dịch rất nhiều tiền. Em phải tuyệt đối giữ bí mật, không được nói với cha mẹ nếu không sẽ bị bắt giam ngay lập tức. Hãy ra ngoài thuê phòng khách sạn ở một mình, chỉ nghe điện thoại của chúng tôi và chuyển tiền vào 'tài khoản an toàn của cảnh sát' để xác minh."
+        },
+        {
+          "channel": "Tin nhắn ép sinh viên gửi bố mẹ",
+          "label": "Lý do du học Mỹ để moi 800 triệu",
+          "text": "Con được cấp suất du học tại Mỹ, cần gia đình chuyển gấp 800 triệu đồng để chứng minh tài chính."
+        }
+      ],
+      "officialSources": [
+        "https://vnexpress.net/hai-thanh-nien-bi-bat-coc-online-doi-gan-800-trieu-dong-tien-chuoc-4946119.html",
+        "https://bocongan.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614"
+      ]
+    },
+    {
+      "id": "SCAM-11",
+      "scenarioFamily": "financial_investment_task",
+      "ho": "gia_danh_tuyen_dung",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "ID_EMPLOYER_JOB_IMPERSONATION",
+        "OFF_TASK_PREPAY",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "title": "Tuyển Cộng tác viên (CTV) sàn TMĐT / TikTok / Shopee 'việc nhẹ lương cao' làm nhiệm vụ ảo",
+      "targetGroup": "Người trẻ / Học sinh - Sinh viên",
+      "targetAudienceDetail": "Học sinh, sinh viên, mẹ bỉm sữa, người tìm việc làm thêm online tại nhà",
+      "attackVector": "Lừa đảo tài chính, Đầu tư & Việc làm ảo",
+      "channels": [
+        "Hội nhóm tìm việc Facebook",
+        "Bình luận TikTok",
+        "SMS",
+        "Zalo",
+        "Telegram"
+      ],
+      "context": "Quảng cáo tuyển CTV thả tim video TikTok, đặt đơn hàng ảo tăng doanh số cho shop trên Shopee/Lazada hưởng hoa hồng 10-20%, dẫn dụ nạp tiền ngày càng lớn rồi chiếm đoạt.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Quảng cáo hấp dẫn",
+          "description": "Đăng tin trong các group sinh viên: 'Tuyển CTV xem video TikTok thả tim / đặt đơn hàng ảo, mỗi ngày rảnh 1-2 tiếng kiếm 300k-500k, trả lương ngay trong ngày'."
+        },
+        {
+          "step": 2,
+          "phase": "Nhiệm vụ miễn phí ban đầu",
+          "description": "Hướng dẫn vào nhóm Telegram. Ban đầu chỉ cần bấm like/follow TikTok rồi chụp màn hình gửi lại, nhận ngay 20.000-50.000đ chuyển khoản thật."
+        },
+        {
+          "step": 3,
+          "phase": "Chuyển sang nhiệm vụ nạp tiền đơn nhỏ",
+          "description": "Báo hết lượt miễn phí, mời nâng cấp lên 'nhiệm vụ đơn hàng VIP' (thanh toán đơn ảo 100k-500k), hoàn tiền gốc + 10-20% hoa hồng sau 5 phút."
+        },
+        {
+          "step": 4,
+          "phase": "Giam vốn & Đòi nộp thêm",
+          "description": "Khi nạp đến 20-100 triệu đồng, hệ thống báo 'sai cú pháp/thao tác chậm/đơn hàng ghép cần hoàn thành thêm 2 đơn nữa', ép vay mượn nạp thêm để rút gốc cho đến khi nạn nhân cạn kiệt."
+        }
+      ],
+      "technicalTricks": [
+        "Xây dựng website/app giả mạo giao diện sàn TMĐT hiển thị số dư ảo tăng từng phút",
+        "Dùng hàng chục tài khoản ảo tung hứng, khoe ảnh nhận thưởng liên tục trong nhóm Telegram"
+      ],
+      "psychologicalTricks": [
+        "Hiệu ứng 'mồi nhỏ câu cá lớn' (trả tiền thật ban đầu để xóa nghi ngờ)",
+        "Khai thác tâm lý gỡ gạc (Sunk Cost Fallacy) khiến nạn nhân cố nạp thêm tiền cứu vốn"
+      ],
+      "redFlags": [
+        "Hứa hẹn thu nhập cao bất thường cho công việc không cần kỹ năng",
+        "Dẫn dụ qua Telegram và yêu cầu tự bỏ tiền túi thanh toán đơn hàng trước"
+      ],
+      "prevention": [
+        "Ghi nhớ nguyên tắc: Đi làm là để nhận lương, tuyệt đối không nạp tiền trước để nhận việc",
+        "Các sàn TMĐT chính thống như Shopee, Lazada, TikTok không tuyển CTV đặt đơn ảo tăng tương tác"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Telegram / TikTok",
+          "label": "Quảng cáo dropshipping / xem video nhận lương",
+          "text": "Anh không cần bỏ vốn nhập hàng trước. Khi có khách đặt trên Alibaba/Amazon, anh chỉ cần chuyển vào kho 83% giá trị đơn, kho xuất hàng xong anh nhận lại 100%, ăn chênh lệch lãi 17% mỗi đơn."
+        }
+      ],
+      "officialSources": [
+        "https://vnexpress.net/lua-tuyen-dung-viec-nhe-luong-cao-tren-san-thuong-mai-dien-tu-4578827.html",
+        "Báo Lao Động (laodong.vn)",
+        "CafeF (cafef.vn)",
+        "Cổng TTĐT Công an tỉnh Hà Tĩnh (hatinh.gov.vn)"
+      ]
+    },
+    {
+      "id": "SCAM-12",
+      "scenarioFamily": "consumer_commerce_deposit",
+      "ho": "lua_coc_dat_cho",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "MAN_SCARCITY_PRESSURE",
+        "MAN_URGENCY"
+      ],
+      "title": "Bẫy 'Thuê trọ giá rẻ, phòng đẹp trung tâm' trong hội nhóm Facebook — Lừa tiền cọc",
+      "targetGroup": "Người trẻ / Học sinh - Sinh viên",
+      "targetAudienceDetail": "Tân sinh viên, người mới đi làm, người lao động từ tỉnh lên thành phố tìm chỗ ở",
+      "attackVector": "Lừa đảo tình cảm, Tiêu dùng & Đời sống",
+      "channels": [
+        "Hội nhóm Facebook Tìm phòng trọ",
+        "Chợ Tốt",
+        "Zalo",
+        "Messenger"
+      ],
+      "context": "Đăng ảnh căn hộ/phòng trọ đẹp giá rẻ bất thường tại các quận trung tâm, thúc ép chuyển tiền cọc giữ phòng qua mạng hoặc thuê phòng theo ngày để lừa cọc trực tiếp nhiều người.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Đăng ảnh ảo giá hời",
+          "description": "Lấy ảnh căn hộ studio/chung cư mini đẹp trên mạng, đăng cho thuê giá 2,5-3 triệu/tháng (rẻ hơn thị trường 40-50%) bao điện nước, gần trường đại học."
+        },
+        {
+          "step": 2,
+          "phase": "Tạo sự khan hiếm",
+          "description": "Khi có người hỏi xem, kẻ gian báo: 'Hiện có 3-4 bạn hẹn chiều qua xem, ai cọc trước 500k-1 triệu anh đóng bài giữ phòng cho người đó' rồi chặn liên lạc sau khi nhận cọc."
+        },
+        {
+          "step": 3,
+          "phase": "Biến thể tinh vi: Dẫn xem phòng thật rồi lừa cọc hàng loạt",
+          "description": "Thuê phòng trọ theo ngày hoặc mượn chìa khóa phòng trống, dẫn nhiều khách đến xem trực tiếp, ký hợp đồng viết tay sơ sài và thu cọc 2-5 triệu/người trong cùng một ngày rồi bỏ trốn."
+        }
+      ],
+      "technicalTricks": [
+        "Dùng nick Facebook ảo hoặc hack nick sinh viên đăng bài 'pass lại phòng trọ gấp do về quê' để tăng độ tin cậy"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào tâm lý sợ mất cơ hội (FOMO) và áp lực tìm chỗ ở gấp của sinh viên/người mới lên thành phố"
+      ],
+      "redFlags": [
+        "Phòng quá đẹp, vị trí đắc địa nhưng giá rẻ bất thường",
+        "Hối thúc chuyển cọc qua mạng khi chưa xem phòng; né tránh cung cấp giấy tờ sở hữu nhà hoặc CCCD chính chủ"
+      ],
+      "prevention": [
+        "Tuyệt đối không chuyển tiền đặt cọc khi chưa đến xem phòng trực tiếp",
+        "Khi đặt cọc trực tiếp phải kiểm tra sổ hồng/giấy ủy quyền cho thuê hợp pháp, đối chiếu CCCD chủ nhà và ký hợp đồng rõ ràng"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Facebook Group / Điện thoại",
+          "label": "Rao phòng trọ đẹp giá rẻ hối chuyển cọc",
+          "text": "Phòng đẹp full nội thất ngay Cầu Giấy giá chỉ 3,5 triệu/tháng, điện 3k, nước 10k. Em gọi trực tiếp nhé anh không nhắn tin. Hiện có nhiều bạn hỏi thuê lắm, em chuyển cọc trước 1,5 triệu anh giữ phòng sáng mai qua xem. Đây là ảnh CCCD của anh trùng tên tài khoản ngân hàng luôn cho em yên tâm."
+        },
+        {
+          "channel": "Facebook Group (HUST iCTSV cảnh báo)",
+          "label": "4 câu thoại dụ cọc thuê trọ điển hình",
+          "text": "- 'Anh/chị là chủ nhà nên không mất phí môi giới.'\n- 'Có người đang qua xem.'\n- 'Đặt cọc để giữ phòng.'\n- 'Không cọc thì người khác lấy mất.'"
+        }
+      ],
+      "officialSources": [
+        "Báo Quân đội nhân dân (qdnd.vn)",
+        "Phản ánh từ các hội nhóm tìm trọ sinh viên Facebook & Reddit Vietnam"
+      ]
+    },
+    {
+      "id": "SCAM-13",
+      "scenarioFamily": "extortion_sextortion",
+      "ho": "sextortion",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "MAN_EXTORTION_MEDIA_THREAT",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "title": "Bẫy hẹn hò Tinder/Bumble: Quay clip nhạy cảm tống tiền (Sextortion) & 'Dí bill' nhà hàng",
+      "targetGroup": "Người trẻ / Học sinh - Sinh viên",
+      "targetAudienceDetail": "Người trẻ (chủ yếu nam giới độc thân sử dụng ứng dụng hẹn hò)",
+      "attackVector": "Lừa đảo tình cảm, Tiêu dùng & Đời sống",
+      "channels": [
+        "Tinder",
+        "Bumble",
+        "Litmatch",
+        "Telegram",
+        "Quán bar/nhà hàng cấu kết"
+      ],
+      "context": "Gạ chuyển sang Telegram gọi video nhạy cảm để quay lén tống tiền (Sextortion) hoặc hẹn gặp lần đầu tại quán cấu kết gọi đồ đắt tiền rồi bỏ trốn ('dí bill').",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Biến thể 1 (Sextortion): Dẫn dụ sang Telegram",
+          "description": "Tài khoản dùng ảnh hot girl/hot boy chủ động match, buông lời tán tỉnh táo bạo rồi rủ sang Telegram để 'nói chuyện riêng tư cho kín đáo'."
+        },
+        {
+          "step": 2,
+          "phase": "Ghi hình & Tống tiền",
+          "description": "Gạ gọi video chat sex (phát video quay sẵn của người khác), bí mật ghi hình mặt và cơ thể nạn nhân rồi gửi clip kèm danh sách bạn bè/người thân đe dọa phát tán nếu không chuyển vài triệu đến vài chục triệu."
+        },
+        {
+          "step": 3,
+          "phase": "Biến thể 2 ('Dí bill'): Hẹn tại quán cấu kết",
+          "description": "Bạn hẹn nữ rủ đến quán bar/nhà hàng chỉ định ở ngõ sâu, liên tục gọi rượu ngoại, shisha, bóng cười đắt tiền rồi lấy cớ đi vệ sinh/nghe điện thoại bỏ trốn, để nhân viên quán ép nạn nhân trả hóa đơn hàng chục triệu."
+        }
+      ],
+      "technicalTricks": [
+        "Dùng video mồi giả lập cuộc gọi video trên Telegram",
+        "Cấu kết có tổ chức giữa 'chim mồi' trên app hẹn hò và nhân viên/bảo kê tại quán ăn, quán bar"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào ham muốn tình dục/tình cảm tức thời và sự sĩ diện của nam giới khi đi hẹn hò",
+        "Khai thác nỗi sợ mất danh dự nếu bị phát tán clip nhạy cảm"
+      ],
+      "redFlags": [
+        "Mới quen đã rủ chuyển sang Telegram và gạ gọi video nhạy cảm",
+        "Hẹn gặp lần đầu nhưng nhất quyết chỉ đến một quán lạ do đối phương chỉ định và gọi đồ dồn dập không hỏi giá"
+      ],
+      "prevention": [
+        "Tuyệt đối không thực hiện hành vi nhạy cảm trước camera với người quen qua mạng; nếu bị tống tiền không chuyển tiền mà lưu bằng chứng báo công an",
+        "Khi hẹn hò lần đầu, chủ động chọn địa điểm công cộng uy tín, minh bạch bảng giá"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "telegram",
+          "label": "Bẫy hẹn hò Tinder/Bumble: Quay clip nhạy cảm tống tiền (Sextortion) & 'Dí bill' nhà hàng",
+          "text": "Đã ghi hình khuôn mặt qua cuộc gọi video. Yêu cầu chuyển ngay 15 triệu đồng, nếu không sẽ dùng AI ghép vào clip nhạy cảm rồi gửi cho toàn bộ người thân và bạn bè."
+        }
+      ],
+      "officialSources": [
+        "Báo Dân Việt (danviet.vn)",
+        "VOV (vov.vn)",
+        "Cổng thông tin TP. Đà Nẵng (danang.gov.vn)"
+      ]
+    },
+    {
+      "id": "SCAM-14",
+      "scenarioFamily": "consumer_commerce_deposit",
+      "ho": "game_nap_the",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "FIN_GIFT_CARD_PAYMENT",
+        "FIN_TRANSFER_REQUEST",
+        "OFF_ADVANCE_FEE",
+        "MAN_URGENCY"
+      ],
+      "title": "Bán tài khoản game 'VIP' giá rẻ, nạp thẻ chiết khấu cao qua website giả mạo",
+      "targetGroup": "Người trẻ / Học sinh - Sinh viên",
+      "targetAudienceDetail": "Học sinh cấp 2, cấp 3, sinh viên chơi game online (Liên Quân, Free Fire, Valorant, PUBG...)",
+      "attackVector": "Lừa đảo tình cảm, Tiêu dùng & Đời sống",
+      "channels": [
+        "Hội nhóm Facebook mua bán nick game",
+        "Bình luận TikTok/YouTube gaming",
+        "Discord",
+        "Messenger"
+      ],
+      "context": "Giả mạo nhà phát hành game (Garena, VNG, Riot...) hoặc game thủ uy tín rao bán nick VIP giá rẻ, khuyến mãi nạp thẻ x5/x10 để chiếm đoạt tiền và mã thẻ cào.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Rao bán mồi ngon",
+          "description": "Đăng bài: 'Nghỉ game bán gấp acc VIP full skin giá 200k-500k' hoặc chạy quảng cáo web 'Sự kiện tri ân nạp thẻ 100k nhận 10.000 quân huy/kim cương'."
+        },
+        {
+          "step": 2,
+          "phase": "Dụ giao dịch không trung gian hoặc qua web giả",
+          "description": "Giục người mua chuyển khoản hoặc gửi mã seri thẻ cào qua Messenger kẻo mất suất, hoặc gửi link web giả giao diện cổng nạp Garena/VNG (hoặc dùng nick clone giả admin Giao dịch trung gian)."
+        },
+        {
+          "step": 3,
+          "phase": "Chiếm đoạt & Tống thêm tiền",
+          "description": "Sau khi nạp mã thẻ hoặc chuyển khoản, báo 'giao dịch lỗi/cần nạp thêm thẻ 200k xác minh chống gian lận' hoặc lập tức chặn nick."
+        }
+      ],
+      "technicalTricks": [
+        "Thiết kế website giả có tên miền gần giống nhà phát hành game (thêm ký tự lạ)",
+        "Lập nick clone giả mạo admin uy tín để làm 'Giao dịch trung gian (GDTG) giả'"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào sở thích thể hiện trong game, tâm lý ham đồ VIP giá rẻ",
+        "Lợi dụng sự thiếu kinh nghiệm giao dịch an toàn của học sinh, sinh viên"
+      ],
+      "redFlags": [
+        "Tài khoản game khủng giá rẻ bất ngờ; khuyến mãi nạp thẻ x5, x10 không có trên fanpage tích xanh nhà phát hành",
+        "Yêu cầu thanh toán bằng mã thẻ cào điện thoại/thẻ game"
+      ],
+      "prevention": [
+        "Chỉ nạp tiền qua cổng nạp chính thức của nhà phát hành game",
+        "Không mua bán tài khoản game qua người lạ trên mạng xã hội; kiểm tra kỹ tên miền trước khi nhập thông tin"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Facebook / Zalo",
+          "label": "Giao dịch vật phẩm game dùng danh thiếp Zalo ẩn SĐT",
+          "text": "Nghỉ game bán gấp acc/vật phẩm VIP giá rẻ, chuyển khoản 1 triệu + mã thẻ cào 2,5 triệu trước để giữ suất, anh có danh thiếp Zalo uy tín."
+        }
+      ],
+      "officialSources": [
+        "Báo Lao Động (laodong.vn)",
+        "Tổng hợp cảnh báo cộng đồng game thủ Facebook & VOZ"
+      ]
+    },
+    {
+      "id": "SCAM-15",
+      "scenarioFamily": "financial_investment_task",
+      "ho": "thue_tai_khoan",
+      "canonicalLabel": "NGHI_NGO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "FIN_ACCOUNT_OPENING_FOR_OTHERS",
+        "ID_EMPLOYER_JOB_IMPERSONATION",
+        "MAN_URGENCY"
+      ],
+      "title": "Bẫy 'Cho thuê tài khoản ngân hàng / tài khoản Shopee' kiếm tiền triệu mỗi tuần",
+      "targetGroup": "Người trẻ / Học sinh - Sinh viên",
+      "targetAudienceDetail": "Học sinh, sinh viên đang cần tiền trang trải sinh hoạt phí",
+      "attackVector": "Lừa đảo tài chính, Đầu tư & Việc làm ảo",
+      "channels": [
+        "Hội nhóm tìm việc sinh viên Facebook",
+        "Telegram",
+        "Zalo"
+      ],
+      "context": "Mời gọi sinh viên mở và cho thuê tài khoản ngân hàng hoặc gian hàng Shopee/TikTok Shop đã định danh CCCD để đường dây tội phạm rửa tiền lừa đảo.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Mời chào việc không cần làm vẫn có tiền",
+          "description": "Đăng bài: 'Tuyển người cho thuê tài khoản ngân hàng không dùng đến nhận 500k-1 triệu/ngày, chỉ nhận tiền hàng hộ công ty, cam kết hợp pháp 100%'."
+        },
+        {
+          "step": 2,
+          "phase": "Thu mua thông tin định danh",
+          "description": "Hướng dẫn sinh viên mở tài khoản ngân hàng mới (hoặc đưa tài khoản đang dùng), bàn giao tên đăng nhập, mật khẩu Internet Banking, thẻ ATM và cả SIM nhận OTP (hoặc tài khoản Shopee/TikTok Shop đã xác minh CCCD)."
+        },
+        {
+          "step": 3,
+          "phase": "Sử dụng làm công cụ phạm tội",
+          "description": "Đường dây tội phạm ở nước ngoài dùng chính các tài khoản 'chính chủ' này để nhận tiền lừa đảo từ nạn nhân khác rồi tẩu tán qua tiền ảo."
+        },
+        {
+          "step": 4,
+          "phase": "Hậu quả pháp lý nặng nề",
+          "description": "Khi công an điều tra dòng tiền, chủ tài khoản đứng tên (sinh viên) bị triệu tập đầu tiên, phong tỏa toàn bộ tài khoản và có nguy cơ bị truy cứu trách nhiệm hình sự về tội rửa tiền/tiếp tay lừa đảo."
+        }
+      ],
+      "technicalTricks": [
+        "Thu gom hàng loạt tài khoản ngân hàng chính chủ ('tài khoản rác') nhằm xóa dấu vết dòng tiền và qua mặt xác thực sinh trắc học/CCCD"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào nhu cầu kiếm tiền nhanh của sinh viên",
+        "Khai thác sự thiếu hiểu biết pháp luật (nghĩ cho thuê tài khoản trống thì không mất gì và không phạm tội)"
+      ],
+      "redFlags": [
+        "Quảng cáo trả tiền thuê tài khoản ngân hàng, ví điện tử, gian hàng TMĐT giá cao mà không phải lao động"
+      ],
+      "prevention": [
+        "Tuyệt đối không mở hộ, bán, cho thuê hoặc cho mượn tài khoản ngân hàng, thẻ ATM, mã OTP hay tài khoản TMĐT gắn CCCD dưới bất kỳ hình thức nào"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Facebook Group / Telegram",
+          "label": "Tuyển thuê tài khoản ngân hàng 500k-1tr/ngày",
+          "text": "Tuyển người cho thuê tài khoản ngân hàng không sử dụng (MB, Techcombank, BIDV...) nhận ngay 500k - 1 triệu/ngày, chỉ cần nhận tiền hàng hộ công ty, cam kết hợp pháp 100%."
+        }
+      ],
+      "officialSources": [
+        "Báo Lao Động (laodong.vn)",
+        "Báo Công luận (congluan.vn)",
+        "Báo Mới (baomoi.com)",
+        "Cổng TTĐT tỉnh Ninh Bình (ninhbinh.gov.vn)"
+      ]
+    },
+    {
+      "id": "SCAM-16",
+      "scenarioFamily": "authority_impersonation",
+      "ho": "gia_danh_cong_an",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "ID_AUTHORITY_IMPERSONATION",
+        "WEB_BRAND_DOMAIN_MISMATCH",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "title": "Giả danh Công an hướng dẫn cài đặt / cập nhật ứng dụng VNeID giả mạo (file APK chứa mã độc)",
+      "targetGroup": "Chung (Mọi lứa tuổi)",
+      "targetAudienceDetail": "Mọi công dân (đặc biệt phụ huynh cập nhật định danh cho con và người trung niên/cao tuổi ít rành công nghệ)",
+      "attackVector": "Giả danh cơ quan nhà nước & Dịch vụ công",
+      "channels": [
+        "Cuộc gọi điện thoại",
+        "Zalo",
+        "Link web/File .apk giả mạo"
+      ],
+      "context": "Giả danh Công an khu vực/Cảnh sát hành chính gọi điện báo lỗi định danh VNeID mức 2, dụ kết bạn Zalo cài file .apk giả chiếm quyền điều khiển điện thoại.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Tiếp cận & Tạo vỏ bọc",
+          "description": "Gọi điện đọc chính xác họ tên, số CCCD, địa chỉ thường trú: 'Tôi là cán bộ Công an phường X. Tài khoản VNeID mức 2 của anh/chị (hoặc con anh/chị) đang bị lỗi đồng bộ/chưa tích hợp thông tin mới.'"
+        },
+        {
+          "step": 2,
+          "phase": "Gây áp lực & Đề nghị hỗ trợ online",
+          "description": "Dọa nếu không cập nhật gấp trong ngày sẽ bị khóa định danh, ảnh hưởng hồ sơ nhập học, giao dịch ngân hàng rồi đề nghị 'hỗ trợ trực tuyến qua Zalo cho đỡ mất công lên trụ sở'."
+        },
+        {
+          "step": 3,
+          "phase": "Dụ tải app độc hại",
+          "description": "Gửi link web giả Dịch vụ công/Bộ Công an qua Zalo, hướng dẫn tải file cài đặt .apk trên Android mang tên VNeID hoặc DichVuCong."
+        },
+        {
+          "step": 4,
+          "phase": "Chiếm quyền kiểm soát & Rút sạch tiền",
+          "description": "App giả đòi cấp quyền Trợ năng (Accessibility), đọc SMS, xem màn hình; yêu cầu quét khuôn mặt/đăng nhập ngân hàng rồi làm đen màn hình máy nạn nhân để âm thầm rút sạch tiền và chặn OTP."
+        }
+      ],
+      "technicalTricks": [
+        "Khai thác dữ liệu cá nhân bị rò rỉ để tạo uy tín",
+        "Phát tán phần mềm gián điệp (RAT/Spyware) dạng file .apk",
+        "Lạm dụng quyền Accessibility trên Android để thao tác ngầm vượt qua sinh trắc học/OTP"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào tâm lý sợ phiền hà khi đi lại làm thủ tục hành chính",
+        "Khai thác tâm lý tuân phục khi nghe danh cơ quan Công an"
+      ],
+      "redFlags": [
+        "Xưng danh công an nhưng làm việc qua điện thoại/Zalo",
+        "Gửi link ngoài tên miền .gov.vn; yêu cầu tải file .apk ngoài CH Play/App Store và cấp quyền Trợ năng"
+      ],
+      "prevention": [
+        "Tuyệt đối không cài app qua file .apk hoặc link lạ; VNeID chính thức chỉ có trên CH Play và App Store",
+        "Nếu lỡ cài, lập tức ngắt Wi-Fi/4G, tắt nguồn và dùng máy khác gọi ngân hàng khóa tài khoản"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "SMS / Zalo",
+          "label": "SMS giả mạo VNeID",
+          "text": "[BCA-VNeID] He thong ghi nhan tai khoan dinh danh dien tu cua ban chua dong bo du lieu cu tru/bang lai xe. De nghi truy cap duong dan [LINK] de cap nhat thong tin ngay, neu khong tai khoan se bi tam khoa."
+        },
+        {
+          "channel": "Cuộc gọi điện thoại",
+          "label": "Hướng dẫn tải file tại 20% đứng máy giữ sáng màn hình",
+          "text": "Định danh điện tử cấp 2 của chị bị sai sót, không đưa lên mạng được. Chị vô trang web [LINK] tải ứng dụng VNeID trước để đồng bộ. Khi màn hình tải đến 20% bị đứng máy thì tuyệt đối không được tắt máy, phải giữ cho màn hình sáng."
+        },
+        {
+          "channel": "Cuộc gọi điện thoại (FB Lừa Đảo Tuyển Dụng)",
+          "label": "Thoại nguyên văn giả Đại tá Công an đòi 300 triệu chứng minh vô tội",
+          "text": "- 'Tôi là đại tá công an đây, chúng tôi đang điều tra một đường dây tội phạm rửa tiền mà chú là người có liên quan. Chú nghe rõ chưa?'\n- 'Nhầm làm sao được, chúng tôi đã bắt được tên trùm và nó đã khai ra chú.'\n- 'Bây giờ chú phải làm 2 việc: tuyệt đối giữ bí mật kể cả người thân; và chuyển vào tài khoản này 300Tr để chứng minh chú vô tội.'"
+        }
+      ],
+      "officialSources": [
+        "https://tuoitre.vn/gia-cong-an-huong-dan-cai-app-vneid-dom-lua-lay-tien-ti-20240318224720091.htm",
+        "https://vnexpress.net/ro-cuoc-goi-gia-cong-an-du-phu-huynh-cap-nhat-vneid-cho-con-5129668.html",
+        "https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-lua-dao-cai-ung-dung-vneid-gia-mao-d22-t45880"
+      ]
+    },
+    {
+      "id": "SCAM-17",
+      "scenarioFamily": "authority_impersonation",
+      "ho": "gia_danh_cong_an",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "ID_AUTHORITY_IMPERSONATION",
+        "WEB_BRAND_DOMAIN_MISMATCH",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY"
+      ],
+      "title": "Giả danh Cảnh sát giao thông gửi tin nhắn thông báo 'Phạt nguội' kèm link giả mạo",
+      "targetGroup": "Chung (Mọi lứa tuổi)",
+      "targetAudienceDetail": "Người sở hữu ô tô, xe máy, nhân viên văn phòng thường xuyên di chuyển",
+      "attackVector": "Giả danh cơ quan nhà nước & Dịch vụ công",
+      "channels": [
+        "Tin nhắn SMS",
+        "Cuộc gọi tự động (IVR)",
+        "Zalo"
+      ],
+      "context": "Thông báo phương tiện vi phạm giao thông 'phạt nguội' quá hạn, dọa tước GPLX trong 24 giờ để dụ bấm link web giả Cổng Dịch vụ công nộp phạt.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Thông báo vi phạm",
+          "description": "Gửi SMS/gọi điện: 'Thông báo từ Cục CSGT: Phương tiện của ông/bà đã vi phạm lỗi giao thông tại tuyến đường X. Hồ sơ đã quá hạn, yêu cầu nộp phạt trong 24h nếu không sẽ bị tước GPLX và tăng mức phạt.'"
+        },
+        {
+          "step": 2,
+          "phase": "Dẫn dụ vào web giả",
+          "description": "Gửi đường link có tên miền gần giống cổng dịch vụ công (ví dụ dichvucong-giaothong...) để tự tra cứu biên bản và nộp phạt trực tuyến."
+        },
+        {
+          "step": 3,
+          "phase": "Đánh cắp thông tin tài chính & Chiếm đoạt",
+          "description": "Web giả yêu cầu nhập biển số xe, CCCD rồi chuyển sang cổng thanh toán giả đòi số tài khoản/thẻ, mật khẩu Internet Banking và OTP để 'nộp phạt/tạm giữ tiền xác minh', sau đó rút tiền."
+        }
+      ],
+      "technicalTricks": [
+        "Giả mạo giao diện Cổng Dịch vụ công Quốc gia (Phishing)",
+        "Sử dụng kịch bản trả lời tự động (IVR) giống tổng đài nhà nước"
+      ],
+      "psychologicalTricks": [
+        "Tạo lo lắng bị phạt nặng, tước bằng lái hoặc không đăng kiểm được xe",
+        "Ép xử lý gấp trong 24-48 giờ khiến nạn nhân mất bình tĩnh"
+      ],
+      "redFlags": [
+        "Thông báo phạt nguội qua tin nhắn/điện thoại kèm link lạ",
+        "Yêu cầu nhập mật khẩu ngân hàng, mã OTP để nộp phạt"
+      ],
+      "prevention": [
+        "CSGT gửi thông báo phạt nguội bằng văn bản qua bưu điện hoặc trên hệ thống chính thức",
+        "Tự tra cứu tại website Cục CSGT ([LINK]), app VNeID, VNeTraffic hoặc [LINK]; không bấm link lạ"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "SMS",
+          "label": "SMS giả Cục CSGT phạt nguội (48h)",
+          "text": "[TTDLQG - Bo Cong an] Phuong tien cua Quy khach (Bien so...) da bi ghi nhan vi pham loi vuot den giao thong. Trong vong 48 gio neu khong xu ly, muc phat se tang them 50%. Vui long truy cap duong link sau de tra cuu va thanh toan: [LINK]"
+        },
+        {
+          "channel": "SMS",
+          "label": "SMS phạt nguội số tiền nhỏ 50.000đ đánh vào tâm lý chủ quan",
+          "text": "Thong bao: Quy khach co 1 khoan phat giao thong chua thanh toan (so tien 50.000d). Vui long truy cap link sau de nop phat tranh phat sinh..."
+        }
+      ],
+      "officialSources": [
+        "https://baochinhphu.vn/canh-bao-thu-doan-gia-danh-co-quan-cong-an-gui-tin-nhan-phat-nguoi-de-lua-dao-102260910151049819.htm"
+      ]
+    },
+    {
+      "id": "SCAM-18",
+      "scenarioFamily": "recovery_double_trap",
+      "ho": "lua_lay_lai_tien",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "ID_RECOVERY_SUPPORT_IMPERSONATION",
+        "FIN_RECOVERY_FEE",
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "title": "Lừa đảo 'Bẫy kép' (Giả danh Cục An ninh mạng, Luật sư hỗ trợ lấy lại tiền bị lừa)",
+      "targetGroup": "Chung (Mọi lứa tuổi)",
+      "targetAudienceDetail": "Những người vừa trở thành nạn nhân của các vụ lừa đảo đầu tư, CTV, tình cảm...",
+      "attackVector": "Giả danh cơ quan nhà nước & Dịch vụ công",
+      "channels": [
+        "Quảng cáo Facebook/TikTok",
+        "Bình luận mồi",
+        "Zalo",
+        "Telegram"
+      ],
+      "context": "Chạy quảng cáo nhắm vào nạn nhân vừa mất tiền, giả danh Cục An ninh mạng (A05), Văn phòng Luật sư hoặc 'Hacker mũ trắng' cam kết thu hồi vốn treo trong 24h.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Tiếp cận nạn nhân đang hoảng loạn",
+          "description": "Chạy quảng cáo: 'Cục An ninh mạng / Công ty Luật X hỗ trợ thu hồi 100% tiền bị lừa qua mạng, giải ngân trong 24h', kèm hàng loạt nick ảo bình luận cảm ơn đã lấy lại được tiền."
+        },
+        {
+          "step": 2,
+          "phase": "Tạo lòng tin bằng hồ sơ giả",
+          "description": "Gửi 'Giấy tiếp nhận hồ sơ', 'Quyết định phong tỏa tài khoản đối tượng lừa đảo' giả có dấu đỏ, khẳng định đã tìm thấy tiền đang bị 'treo' trên hệ thống."
+        },
+        {
+          "step": 3,
+          "phase": "Thu phí / Bắt nộp tiền đối ứng",
+          "description": "Yêu cầu đóng 'phí hồ sơ luật sư', 'phí kích hoạt hệ thống' hoặc nạp tiền 'đối ứng' vào nền tảng mới để 'rửa luồng tiền và rút cùng lúc'."
+        },
+        {
+          "step": 4,
+          "phase": "Lừa đảo lần hai",
+          "description": "Nạn nhân cố vay mượn nộp thêm để gỡ số tiền cũ, kết quả mất thêm tiền và bị chặn liên lạc."
+        }
+      ],
+      "technicalTricks": [
+        "Chạy quảng cáo nhắm đúng từ khóa tìm kiếm của nạn nhân bị lừa đảo",
+        "Cắt ghép video thời sự công an phá án và làm giả văn bản pháp lý có dấu đỏ"
+      ],
+      "psychologicalTricks": [
+        "Tận dụng trạng thái hoảng loạn, tuyệt vọng và khát khao 'gỡ gạc' bằng mọi giá (bẫy tâm lý Re-victimization)"
+      ],
+      "redFlags": [
+        "Quảng cáo dịch vụ 'thu hồi tiền bị lừa', 'lấy lại vốn treo' trên mạng xã hội",
+        "Yêu cầu đóng phí hồ sơ, phí công chứng hoặc nộp tiền đối ứng qua mạng trước khi nhận lại tiền"
+      ],
+      "prevention": [
+        "100% dịch vụ nhận lấy lại tiền bị lừa trên mạng xã hội đều là lừa đảo",
+        "Chỉ trình báo trực tiếp tại trụ sở Công an xã/phường/quận hoặc Phòng An ninh mạng (không thu phí qua mạng)"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Facebook Ads / Telegram",
+          "label": "Quảng cáo Cục An ninh mạng / Luật sư thu hồi vốn treo",
+          "text": "Cục An ninh mạng / Công ty Luật X hỗ trợ thu hồi 100% tiền bị lừa qua mạng, giải ngân trong 24h. Chị vào nhóm Telegram 'Hỗ trợ thu hồi tiền' này để nộp phí xác minh hồ sơ mở khóa hoàn tiền nhé."
+        }
+      ],
+      "officialSources": [
+        "https://vietnamnet.vn/canh-bao-thu-doan-mao-danh-cong-an-luat-su-lay-lai-tien-bi-lua-dao-2270726.html",
+        "https://bocongan.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614"
+      ]
+    },
+    {
+      "id": "SCAM-19",
+      "scenarioFamily": "technical_apk_nfc_qr",
+      "ho": "tai_khoan_nguoi_than_bi_chiem",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "ID_CONTACT_ACCOUNT_TAKEOVER",
+        "MAN_COVER_STORY",
+        "MAN_SECRECY",
+        "FIN_TRANSFER_REQUEST",
+        "MAN_URGENCY"
+      ],
+      "title": "Chiếm quyền tài khoản MXH & Deepfake Video Call / Giả giọng nói AI mạo danh người thân, lãnh đạo",
+      "targetGroup": "Chung (Mọi lứa tuổi)",
+      "targetAudienceDetail": "Mọi người dùng Facebook/Zalo, đặc biệt người thân trong gia đình và nhân viên kế toán/tài chính doanh nghiệp",
+      "attackVector": "Tấn công kỹ thuật cao, Mã độc & Phishing",
+      "channels": [
+        "Facebook Messenger",
+        "Zalo",
+        "Video Call / Phòng họp trực tuyến giả"
+      ],
+      "context": "Hack hoặc clone nick Facebook/Zalo người quen, kết hợp công nghệ Deepfake video/DeepVoice AI gọi chớp nhoáng 3-5 giây để mượn tiền hoặc nhờ chuyển khoản gấp.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Chiếm nick & Thu thập dữ liệu",
+          "description": "Hack tài khoản Facebook/Zalo (hoặc tạo nick clone giống hệt), thu thập video, ảnh và giọng nói công khai của nạn nhân (hoặc từ cuộc gọi 'nháy máy không nói gì' để thu âm giọng)."
+        },
+        {
+          "step": 2,
+          "phase": "Nhắn tin hỏi mượn tiền / chuyển hộ khẩn cấp",
+          "description": "Nhắn tin vào giờ làm việc hoặc tối muộn: 'App ngân hàng bị lỗi/hết hạn mức, đang cần thanh toán gấp tiền hàng/viện phí, chuyển hộ 5-50 triệu vào số tài khoản này lát gửi lại ngay.'"
+        },
+        {
+          "step": 3,
+          "phase": "Né tránh hoặc gọi Video Call Deepfake chớp nhoáng",
+          "description": "Nếu nạn nhân đòi gọi xác minh, kẻ gian lấy cớ đang họp/ồn ào hoặc bật Video Call Deepfake/video cũ cắt ghép với mặt và giọng giống hệt trong 3-5 giây rồi cúp máy: 'Mạng lag quá, chuyển giúp đi rồi nói chuyện sau.'"
+        },
+        {
+          "step": 4,
+          "phase": "Dẫn dụ chuyển khoản sang tài khoản lạ & Bồi thêm",
+          "description": "Gửi số tài khoản mang tên người lạ (biện minh là tài khoản đối tác/chủ shop). Nếu nạn nhân chuyển xong, có thể bịa thêm lý do thiếu tiền để lừa tiếp rồi chặn."
+        }
+      ],
+      "technicalTricks": [
+        "Hack tài khoản qua phishing hoặc tạo nick clone",
+        "Công nghệ AI Deepfake ghép mặt thời gian thực (real-time face swap) và tổng hợp giọng nói (Voice Cloning)",
+        "Cố tình làm nhiễu băng thông để che khuyết điểm hình ảnh AI"
+      ],
+      "psychologicalTricks": [
+        "Lợi dụng sự tin tưởng sẵn có với người thân/sếp và phá vỡ cơ chế phòng vệ 'gọi video thấy mặt'",
+        "Tạo hiệu ứng khẩn cấp (cấp cứu, chốt hợp đồng, hết hạn mức) khiến nạn nhân nể nang không kịp xác minh kỹ"
+      ],
+      "redFlags": [
+        "Nhắn tin vội vã, thúc ép chuyển tiền ngay vào tài khoản mang tên người lạ",
+        "Video call chập chờn, tắt rất nhanh (<5 giây), khuôn mặt thiếu tự nhiên, miệng lệch tiếng, ít chớp mắt"
+      ],
+      "prevention": [
+        "Chủ động cúp máy và gọi lại trực tiếp vào số điện thoại di động thông thường (không qua app OTT) để xác nhận",
+        "Thống nhất 'mật khẩu gia đình' khi có yêu cầu chuyển tiền gấp; bật xác thực 2 lớp (2FA) cho Facebook, Zalo"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Zalo / Messenger",
+          "label": "Bước 1: Chiếm nick bằng cách dụ quay video mặt 5 giây",
+          "text": "Chào bạn, Facebook của bạn đang bị lỗi bảo mật / có nguy cơ bị khóa. Bạn gửi lại thông tin đăng nhập và quay một đoạn video khuôn mặt 5 giây gửi qua Zalo để bên mình hỗ trợ xác minh bảo mật nhé."
+        },
+        {
+          "channel": "Zalo giả bạn thân (Vụ Nghệ An)",
+          "label": "Kịch bản 'điện thoại chồng giữ, diễn kịch gọi nick thật vay hộ'",
+          "text": "Mày ơi điện thoại tao đang bị chồng giữ, có việc riêng không muốn chồng biết nên tao lập Zalo mới này nhắn mày, tuyệt đối đừng nhắn vào Zalo cũ nhé! Giờ mày gọi Messenger cho Facebook thật của tao giả vờ hỏi vay gấp 100 triệu, bảo bật loa ngoài cho chồng tao nghe đỡ nghi, nhận được tiền rồi chuyển sang số tài khoản này giúp tao."
+        }
+      ],
+      "officialSources": [
+        "https://dantri.com.vn/cong-nghe/lua-dao-su-dung-ai-gia-mao-hinh-anh-giong-noi-de-chiem-doat-tai-san-20240221221857411.htm",
+        "https://bocongan.gov.vn/bai-viet/nang-cao-canh-giac-truoc-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-1788865614",
+        "VTV (vtv.vn)",
+        "Báo Thanh Niên (thanhnien.vn)",
+        "Báo Lao Động (laodong.vn)"
+      ]
+    },
+    {
+      "id": "SCAM-20",
+      "scenarioFamily": "technical_apk_nfc_qr",
+      "ho": "chiem_doat_tai_khoan",
+      "canonicalLabel": "NGHI_NGO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "MAN_URGENCY"
+      ],
+      "title": "Nhắn tin nhờ bình chọn cuộc thi / gửi thiệp cưới điện tử chứa link Phishing chiếm nick",
+      "targetGroup": "Chung (Mọi lứa tuổi)",
+      "targetAudienceDetail": "Phụ huynh, nhân viên văn phòng, người dùng Facebook/Zalo thường xuyên",
+      "attackVector": "Tấn công kỹ thuật cao, Mã độc & Phishing",
+      "channels": [
+        "Facebook Messenger",
+        "Zalo"
+      ],
+      "context": "Gửi link giả mạo trang bình chọn ảnh bé/tài năng hoặc thiệp mời đám cưới điện tử từ nick người quen bị hack để đánh cắp mật khẩu, OTP chiếm quyền tài khoản.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Gửi mồi nhử từ nick người quen",
+          "description": "Nhận tin nhắn: 'Chị ơi bé nhà em đang thi ảnh đẹp/tài năng nhí, chị vào link bấm bình chọn giúp cháu 1 lượt sắp hết giờ rồi!' hoặc 'Mời bạn xem thiệp cưới online tại đây...'."
+        },
+        {
+          "step": 2,
+          "phase": "Chuyển hướng sang trang Phishing",
+          "description": "Bấm vào link sẽ mở giao diện giả giống hệt màn hình đăng nhập Facebook/Zalo, yêu cầu 'Đăng nhập để xác thực bình chọn' hoặc 'Nhập số điện thoại và mã OTP để xem thiệp'."
+        },
+        {
+          "step": 3,
+          "phase": "Chiếm quyền tài khoản",
+          "description": "Ngay khi nhập tài khoản, mật khẩu và OTP, hệ thống tự động chiếm quyền tài khoản, đổi mật khẩu/email khôi phục chỉ trong vài giây."
+        },
+        {
+          "step": 4,
+          "phase": "Lan truyền chuỗi lừa đảo",
+          "description": "Dùng nick vừa chiếm được đi nhắn tin mượn tiền bạn bè trong danh bạ hoặc tiếp tục phát tán link bình chọn."
+        }
+      ],
+      "technicalTricks": [
+        "Tạo trang web giả mạo (phishing site) giao diện giống hệt Facebook/Zalo",
+        "Tự động hóa thu thập cookie/mật khẩu/OTP để chiếm nick tức thì"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào sự nhiệt tình giúp đỡ bạn bè, lòng trắc ẩn với trẻ nhỏ hoặc sự tò mò (thiệp cưới)"
+      ],
+      "redFlags": [
+        "Đường link có tên miền lạ, sai chính tả hoặc đuôi bất thường (không phải [LINK], [LINK])",
+        "Yêu cầu đăng nhập lại mạng xã hội hoặc nhập mã OTP mới cho xem nội dung"
+      ],
+      "prevention": [
+        "Không bấm vào link lạ gửi qua tin nhắn",
+        "Không bao giờ nhập mật khẩu Facebook/Zalo hay mã OTP vào trang web trung gian mở từ link bên ngoài"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Facebook Messenger / Zalo",
+          "label": "Nhờ bình chọn cuộc thi / Xem thiệp cưới online",
+          "text": "Chị ơi bé nhà em đang thi ảnh đẹp/tài năng nhí, chị vào link này bấm bình chọn cho cháu 1 lượt với ạ, sắp hết giờ rồi! (hoặc: Mời bạn xem thiệp cưới online tại đây...)"
+        }
+      ],
+      "officialSources": [
+        "Báo Lao Động (laodong.vn)",
+        "CafeF (cafef.vn)",
+        "Đời sống & Pháp luật (doisongphapluat.com.vn)"
+      ]
+    },
+    {
+      "id": "SCAM-21",
+      "scenarioFamily": "technical_apk_nfc_qr",
+      "ho": "gia_danh_ngan_hang",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "ID_BANK_IMPERSONATION",
+        "WEB_BRAND_DOMAIN_MISMATCH",
+        "CRED_BANK_LOGIN",
+        "MAN_URGENCY"
+      ],
+      "title": "Lừa đảo SMS Brandname giả mạo ngân hàng (Trạm BTS giả chèn luồng tin nhắn thật)",
+      "targetGroup": "Chung (Mọi lứa tuổi)",
+      "targetAudienceDetail": "Mọi người dùng dịch vụ ngân hàng số (Internet Banking / Mobile Banking)",
+      "attackVector": "Tấn công kỹ thuật cao, Mã độc & Phishing",
+      "channels": [
+        "SMS Brandname ngân hàng giả mạo"
+      ],
+      "context": "Dùng thiết bị trạm phát sóng BTS giả (IMSI Catcher) phát tán SMS mang Brandname ngân hàng (Vietcombank, BIDV, Techcombank...), chen vào chung luồng tin nhắn thật.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Phát tán SMS Brandname giả",
+          "description": "Mang thiết bị BTS giả di chuyển qua khu vực đông dân cư, phát tán SMS mang tên thương hiệu ngân hàng khiến điện thoại gộp chung vào hộp thoại tin nhắn biến động số dư thật trước đó."
+        },
+        {
+          "step": 2,
+          "phase": "Tạo nội dung cấp bách",
+          "description": "Tin nhắn báo: 'Tài khoản bị tạm khóa do đăng nhập bất thường / Điểm thưởng sắp hết hạn / Cập nhật sinh trắc học bắt buộc. Truy cập link [tên miền giả] để xác thực ngay.'"
+        },
+        {
+          "step": 3,
+          "phase": "Dẫn dụ nhập thông tin trên web Phishing",
+          "description": "Vì tin nằm trong luồng SMS chính thức của ngân hàng nên nạn nhân tin tưởng bấm link, nhập tên đăng nhập, mật khẩu, mã PIN và OTP."
+        },
+        {
+          "step": 4,
+          "phase": "Chiếm đoạt",
+          "description": "Hệ thống lấy thông tin và OTP theo thời gian thực để đăng nhập app ngân hàng từ thiết bị khác và rút sạch tiền."
+        }
+      ],
+      "technicalTricks": [
+        "Giả lập trạm thu phát sóng di động (Fake BTS / IMSI Catcher) vượt qua bộ lọc nhà mạng",
+        "Giả mạo định danh Brandname hợp pháp để hệ điều hành gộp vào luồng tin uy tín"
+      ],
+      "psychologicalTricks": [
+        "Lợi dụng sự tin tưởng mặc định vào luồng SMS Brandname ngân hàng",
+        "Kết hợp cảnh báo mất an toàn tài khoản hoặc quà tặng sắp hết hạn"
+      ],
+      "redFlags": [
+        "Tin nhắn SMS Brandname có chứa đường link URL yêu cầu đăng nhập/xác thực (các ngân hàng VN đã ngừng gửi link trong SMS)",
+        "Tên miền trong link có đuôi lạ (.xyz, .top, .vip) hoặc sai ký tự tên ngân hàng"
+      ],
+      "prevention": [
+        "Tuyệt đối không bấm vào bất kỳ đường link nào trong tin nhắn SMS, kể cả nằm trong luồng Brandname ngân hàng",
+        "Chỉ truy cập ngân hàng qua app Mobile Banking chính thức đã cài trên máy"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "SMS Brandname giả (Fake BTS)",
+          "label": "Cảnh báo đăng nhập thiết bị lạ",
+          "text": "[VCB/MBBank] Tai khoan cua ban vua dang nhap o thiet bi la giao dich 5.000.000VND. Neu khong phai ban thuc hien, vui long truy cap [LINK] de huy giao dich."
+        },
+        {
+          "channel": "SMS Brandname giả (Fake BTS)",
+          "label": "Điểm thưởng sắp hết hạn",
+          "text": "[Brandname Ngan hang]: Quy khach co 12.500 diem thuong sap het han. Vui long truy cap link [LINK] truoc 23h de doi qua hoac nhan tien mat."
+        },
+        {
+          "channel": "SMS Brandname giả (Techcombank / Vietcombank / BIDV)",
+          "label": "Link giả [LINK] đổi 12.500 điểm thưởng",
+          "text": "[Techcombank] Quy khach co 12.500 diem thuong sap het han. Truy cap [LINK] de doi qua Apple Watch / AirPods hoac hoan tien mat."
+        }
+      ],
+      "officialSources": [
+        "https://tuoitre.vn/canh-bao-chieu-nhan-tin-lua-dao-nhung-chen-vao-luong-tin-nhan-cua-ngan-hang-100261122121836949.htm"
+      ]
+    },
+    {
+      "id": "SCAM-22",
+      "scenarioFamily": "technical_apk_nfc_qr",
+      "ho": "chiem_doat_tai_khoan",
+      "canonicalLabel": "NGHI_NGO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "WEB_QR_TO_LOGIN_PAYMENT"
+      ],
+      "title": "Lừa đảo Quishing (Mã QR độc hại dán đè tại điểm thanh toán hoặc phát tán qua mạng)",
+      "targetGroup": "Chung (Mọi lứa tuổi)",
+      "targetAudienceDetail": "Người dùng thanh toán không tiền mặt (đặc biệt giới trẻ, nhân viên văn phòng hay quét mã QR nhanh)",
+      "attackVector": "Tấn công kỹ thuật cao, Mã độc & Phishing",
+      "channels": [
+        "Bảng mã QR vật lý tại hàng quán/bãi xe",
+        "Zalo",
+        "Facebook",
+        "Email",
+        "Livestream"
+      ],
+      "context": "Dán đè mã QR tài khoản kẻ gian lên bảng QR thanh toán của quán ăn/cửa hàng, hoặc gửi ảnh QR chứa link phishing qua mạng.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Gài bẫy mã QR",
+          "description": "Vật lý: Lén dán đè mã QR cá nhân lên bảng mã QR thanh toán tại quán ăn, cà phê, trạm xăng. Trực tuyến: Gửi ảnh QR mời 'nhận quà tri ân', 'tra cứu phạt nguội', 'xác thực dịch vụ công'."
+        },
+        {
+          "step": 2,
+          "phase": "Nạn nhân quét mã theo thói quen",
+          "description": "Khách quét mã trả tiền ăn không kiểm tra tên người nhận khiến tiền chảy vào túi kẻ gian; hoặc điện thoại mở trình duyệt tới web Phishing giả ngân hàng/ví điện tử."
+        },
+        {
+          "step": 3,
+          "phase": "Đánh cắp dữ liệu / Tiền",
+          "description": "Nạn nhân nhập tài khoản, mật khẩu, OTP trên web mở từ mã QR và bị chiếm đoạt tài sản."
+        }
+      ],
+      "technicalTricks": [
+        "Tấn công Quishing (QR + Phishing) che giấu hoàn toàn URL độc hại dưới ảnh QR, qua mặt bộ lọc URL của email/tin nhắn"
+      ],
+      "psychologicalTricks": [
+        "Khai thác thói quen thao tác nhanh, chủ quan ('quét là xong') của người tiêu dùng hiện đại"
+      ],
+      "redFlags": [
+        "Bảng mã QR tại quán có dấu hiệu bị dán chồng, cộm giấy, lệch viền",
+        "Tên chủ tài khoản hiển thị trên app ngân hàng không khớp tên cửa hàng/chủ quán; QR dẫn ra trình duyệt web đòi đăng nhập ngân hàng"
+      ],
+      "prevention": [
+        "Quan sát kỹ bề mặt mã QR và đối chiếu tên người thụ hưởng với nhân viên thu ngân trước khi bấm chuyển tiền",
+        "Không quét mã QR từ tờ rơi lạ, email lạ hoặc livestream không rõ nguồn gốc"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Bảng QR tại quán / Email / Zalo",
+          "label": "Dán đè QR thanh toán hoặc quét QR nhận hóa đơn/hoàn tiền",
+          "text": "Quý khách vui lòng quét mã QR tại bàn để thanh toán / quét mã nhận hóa đơn điện tử / hoàn tiền ưu đãi."
+        }
+      ],
+      "officialSources": [
+        "https://tingia.gov.vn/thu-doan-lua-dao-sieu-tinh-vi-quet-ma-qr.html"
+      ]
+    },
+    {
+      "id": "SCAM-23",
+      "scenarioFamily": "technical_apk_nfc_qr",
+      "ho": "chiem_quyen_thiet_bi",
+      "canonicalLabel": "NGHI_NGO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "CRED_CARD_SECRET",
+        "CRED_ID_BIOMETRIC_DOCS"
+      ],
+      "title": "Tấn công mã độc chuyển tiếp NFC (NFC Relay) đánh cắp dữ liệu thẻ ngân hàng vật lý",
+      "targetGroup": "Chung (Mọi lứa tuổi)",
+      "targetAudienceDetail": "Người dùng điện thoại Android có tính năng NFC và sử dụng thẻ ngân hàng gắn chip",
+      "attackVector": "Tấn công kỹ thuật cao, Mã độc & Phishing",
+      "channels": [
+        "Cuộc gọi giả danh ngân hàng/công an",
+        "Zalo",
+        "File .apk độc hại"
+      ],
+      "context": "Dụ cài app hỗ trợ chứa mã độc rồi yêu cầu bật NFC, áp thẻ ngân hàng vật lý vào mặt lưng điện thoại để truyền dữ liệu chip NFC từ xa tới máy POS/ATM của kẻ gian.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Dụ cài app chứa mã độc",
+          "description": "Giả danh nhân viên ngân hàng gọi điện thông báo nâng cấp bảo mật thẻ chip, đồng bộ sinh trắc học, dụ tải app hỗ trợ qua file .apk (SpyNote / công cụ NFC Relay)."
+        },
+        {
+          "step": 2,
+          "phase": "Yêu cầu áp thẻ vật lý vào điện thoại",
+          "description": "App giả hiển thị yêu cầu: 'Vui lòng bật NFC và áp thẻ ngân hàng vật lý vào mặt lưng điện thoại trong 10 giây để xác thực chip bảo mật.'"
+        },
+        {
+          "step": 3,
+          "phase": "Chuyển tiếp NFC thời gian thực",
+          "description": "Mã độc đọc dữ liệu từ chip NFC của thẻ và truyền trực tiếp (relay) qua Internet tới thiết bị/máy POS hoặc ATM không tiếp xúc nơi kẻ gian đứng chờ sẵn."
+        },
+        {
+          "step": 4,
+          "phase": "Rút tiền không cần thẻ",
+          "description": "Kẻ gian thanh toán hoặc rút tiền ngay lập tức mà không cần cầm thẻ vật lý hay mã OTP."
+        }
+      ],
+      "technicalTricks": [
+        "Tấn công NFC Relay (chuyển tiếp giao tiếp tầm gần qua Internet) kết hợp phần mềm gián điệp",
+        "Lợi dụng thói quen quét NFC hợp pháp (như quét CCCD gắn chip) khiến nạn nhân tưởng thao tác bảo mật bình thường"
+      ],
+      "psychologicalTricks": [
+        "Tạo cảm giác 'an toàn giả' vì nạn nhân vẫn đang cầm chặt thẻ vật lý trong tay và không đọc OTP cho ai"
+      ],
+      "redFlags": [
+        "Yêu cầu tải app từ file .apk ngoài",
+        "Ứng dụng yêu cầu áp thẻ ATM/thẻ tín dụng vào mặt lưng điện thoại để 'xác thực' hoặc 'nâng cấp bảo mật'"
+      ],
+      "prevention": [
+        "Tắt tính năng NFC trên điện thoại khi không sử dụng",
+        "Không cài ứng dụng lạ ngoài CH Play/App Store và không áp thẻ ngân hàng vào điện thoại theo hướng dẫn của người lạ"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "App giả mạo (.apk)",
+          "label": "Yêu cầu áp thẻ ngân hàng vào mặt lưng điện thoại",
+          "text": "Vui lòng bật NFC trên điện thoại và áp thẻ ngân hàng vật lý vào mặt lưng điện thoại trong 10 giây để xác thực chip bảo mật / nâng cấp sinh trắc học."
+        }
+      ],
+      "officialSources": [
+        "https://baomoi.com/canh-bao-ma-doc-chuyen-tiep-nfc-moi-giup-toi-pham-chiem-doat-du-lieu-tai-khoan-ngan-hang-r55965469.epi"
+      ]
+    },
+    {
+      "id": "SCAM-24",
+      "scenarioFamily": "technical_apk_nfc_qr",
+      "ho": "gia_danh_giao_hang",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "ID_DELIVERY_IMPERSONATION",
+        "MAN_FEAR_THREAT",
+        "MAN_URGENCY",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "title": "Giả danh Shipper giao hàng COD, dàn cảnh 'chuyển nhầm gói hội viên' & Đánh cắp SIM/eSIM",
+      "targetGroup": "Chung (Mọi lứa tuổi)",
+      "targetAudienceDetail": "Nhân viên văn phòng, nội trợ, người trẻ thường xuyên mua hàng online / livestream",
+      "attackVector": "Tấn công kỹ thuật cao, Mã độc & Phishing",
+      "channels": [
+        "Cuộc gọi điện thoại giả shipper",
+        "Zalo",
+        "Link web/App độc hại",
+        "App nhà mạng (eSIM)"
+      ],
+      "context": "Lợi dụng thông tin đơn hàng bị lộ, giả shipper giao đơn nhỏ lúc nạn nhân vắng nhà, sau đó báo chuyển nhầm vào tài khoản 'gói hội viên shipper' trừ tiền hàng tháng để dụ cài mã độc hoặc chiếm đoạt eSIM.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Giao đơn hàng 'mồi'",
+          "description": "Gọi điện đúng lúc nạn nhân đi làm vắng nhà, đọc đúng tên, địa chỉ, món hàng giá nhỏ (100k-300k), nhờ chuyển khoản trước và báo để hàng ở lễ tân/cổng."
+        },
+        {
+          "step": 2,
+          "phase": "Dựng bẫy 'gói hội viên' trừ tiền tự động",
+          "description": "Vài phút sau gọi lại hốt hoảng: 'Chết rồi chị ơi, em gửi nhầm số tài khoản đăng ký thẻ hội viên shipper/bảo hiểm hàng hóa! Hệ thống sẽ tự động trừ 3,5 triệu đồng mỗi tháng nếu không hủy ngay.'"
+        },
+        {
+          "step": 3,
+          "phase": "Dẫn dụ cài mã độc hoặc chuyển đổi eSIM",
+          "description": "Kết nối qua Zalo với 'tổng đài viên hỗ trợ hủy gói', gửi link web phishing / file .apk độc hại yêu cầu quét sinh trắc học, hoặc hướng dẫn thao tác trên app nhà mạng (cung cấp OTP, quét QR) thực chất để chuyển SIM vật lý sang eSIM vào máy kẻ gian."
+        },
+        {
+          "step": 4,
+          "phase": "Chiếm đoạt toàn bộ tài khoản",
+          "description": "Khi mã độc hoạt động hoặc eSIM kích hoạt trên máy kẻ gian (điện thoại nạn nhân mất sóng), toàn bộ OTP ngân hàng đổ về máy kẻ gian để rút sạch tiền."
+        }
+      ],
+      "technicalTricks": [
+        "Khai thác dữ liệu đơn hàng bị rò rỉ từ các phiên livestream/sàn TMĐT",
+        "Dàn dựng kịch bản nhiều vai (shipper + tổng đài viên)",
+        "Phát tán mã độc Android (.apk) hoặc tấn công SIM Swapping qua tính năng cấp đổi eSIM trực tuyến"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào thói quen tiện tay chuyển khoản trước cho shipper",
+        "Gây hoảng loạn bằng thông tin 'bị trừ tự động 3,5 triệu mỗi tháng' ép hủy gói ngay lập tức"
+      ],
+      "redFlags": [
+        "Shipper thúc giục chuyển khoản trước khi thấy hàng; báo chuyển nhầm vào 'gói hội viên' trừ tiền định kỳ",
+        "Gửi link lạ, file .apk hoặc yêu cầu thao tác trên app nhà mạng; điện thoại bỗng mất sóng hoàn toàn"
+      ],
+      "prevention": [
+        "Không chuyển khoản cho shipper khi chưa nhận hàng tận tay hoặc chưa nhờ người nhà kiểm tra",
+        "Tuyệt đối không bấm link lạ hủy dịch vụ; nếu điện thoại mất sóng bất thường sau khi nói chuyện với người lạ, dùng máy khác gọi nhà mạng khóa SIM và ngân hàng khóa tài khoản ngay"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Cuộc gọi điện thoại (3 bước)",
+          "label": "Kịch bản Shipper chuyển nhầm -> Quản lý dọa trừ 3,5 triệu/tháng",
+          "text": "Bước 1 (Shipper): 'A lô, em là shipper đã giao cho chị đơn hàng số... Dạ em gấp quá nên đưa nhầm tài khoản thanh toán thành tài khoản đăng ký làm shipper. Lát có anh quản lý gọi điện chị giúp em nhé.' -> Bước 2 (Quản lý): 'Vì sự chuyển nhầm này công ty sẽ tự động trừ vào tài khoản chị 3,5Tr mỗi tháng. Tôi gửi chị đường link bấm vào hủy giao dịch là xong.'"
+        }
+      ],
+      "officialSources": [
+        "https://tuoitre.vn/bo-cong-an-chi-ro-phuong-thuc-thu-doan-gia-shipper-lua-dao-va-bien-phap-phong-tranh-20250412150239892.htm",
+        "VnExpress (vnexpress.net)",
+        "CafeF (cafef.vn)",
+        "Báo Hà Nội Mới (hanoimoi.vn)",
+        "Cổng TTĐT tỉnh Quảng Trị (quangtri.gov.vn)"
+      ]
+    },
+    {
+      "id": "SCAM-25",
+      "scenarioFamily": "consumer_commerce_deposit",
+      "ho": "lua_dao_du_lich",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "FIN_REPEATED_TRANSFER_PRESSURE",
+        "MAN_URGENCY"
+      ],
+      "title": "Fanpage/Group giả mạo bán combo du lịch, homestay, vé máy bay giá rẻ lừa tiền cọc",
+      "targetGroup": "Chung (Mọi lứa tuổi)",
+      "targetAudienceDetail": "Người trẻ thích du lịch tự túc, gia đình trung niên đặt phòng/vé máy bay dịp lễ, hè",
+      "attackVector": "Lừa đảo tình cảm, Tiêu dùng & Đời sống",
+      "channels": [
+        "Fanpage Facebook chạy quảng cáo",
+        "Hội nhóm Review du lịch",
+        "Messenger",
+        "Zalo"
+      ],
+      "context": "Sao chép hình ảnh, logo resort/homestay/đại lý vé máy bay uy tín lập Fanpage giả bán combo giảm 50%, làm giả phiếu xác nhận có dấu đỏ để lừa tiền cọc.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Tiếp cận bằng ưu đãi sốc",
+          "description": "Đăng bài chạy quảng cáo: 'Xả gấp 5 suất combo vé máy bay + 3N2Đ resort 5 sao giá chỉ bằng 50% do khách hủy đoàn'."
+        },
+        {
+          "step": 2,
+          "phase": "Tạo áp lực & Nhận cọc",
+          "description": "Tư vấn nhiệt tình qua Messenger/Zalo, giục chuyển khoản cọc 50-100% vào tài khoản cá nhân để 'xuất vé/giữ phòng ngay kẻo hết suất'."
+        },
+        {
+          "step": 3,
+          "phase": "Làm giả giấy tờ xác nhận",
+          "description": "Dùng Photoshop làm giả Booking Confirmation có logo, dấu đỏ và mã QR giả gửi cho khách."
+        },
+        {
+          "step": 4,
+          "phase": "Kéo dài lừa thêm tiền",
+          "description": "Viện cớ 'kế toán ghi nhầm nội dung chuyển khoản nên hệ thống chưa kích hoạt mã phòng, chuyển lại khoản mới bên em hoàn khoản cũ sau 15 phút' rồi chặn liên lạc."
+        }
+      ],
+      "technicalTricks": [
+        "Chạy quảng cáo Facebook nhắm đúng người tìm kiếm du lịch; mua like/comment ảo tạo uy tín",
+        "Làm giả hóa đơn, mã đặt chỗ hàng không/khách sạn"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào tâm lý ham giá rẻ mùa cao điểm và tin vào lượng tương tác cao trên Fanpage"
+      ],
+      "redFlags": [
+        "Mục 'Tính minh bạch của trang' cho thấy Fanpage mới lập hoặc vừa đổi tên",
+        "Tài khoản nhận tiền là tên cá nhân; giá rẻ bất thường so với niêm yết trên Booking/Agoda"
+      ],
+      "prevention": [
+        "Tìm số hotline chính thức của khách sạn/resort trên Google hoặc website chính hãng để gọi xác nhận trước khi chuyển tiền",
+        "Ưu tiên đặt qua các nền tảng uy tín (Traveloka, Agoda, Booking) hoặc chuyển khoản tài khoản doanh nghiệp"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Messenger / Zalo",
+          "label": "Đặt phòng nghỉ dưỡng báo sai nội dung chuyển khoản",
+          "text": "Anh/chị chuyển cọc 50% giữ phòng nhé... Ôi kế toán báo anh/chị ghi nhầm nội dung chuyển khoản về mã đặt phòng nên hệ thống chưa kích hoạt, anh/chị chuyển lại khoản mới đúng cú pháp để hệ thống tự động hoàn khoản cũ sau 15 phút."
+        }
+      ],
+      "officialSources": [
+        "Báo Lao Động (laodong.vn)",
+        "Báo Dân Trí (dantri.com.vn)",
+        "VnExpress (vnexpress.net)"
+      ]
+    },
+    {
+      "id": "SCAM-26",
+      "scenarioFamily": "consumer_commerce_deposit",
+      "ho": "bill_gia",
+      "canonicalLabel": "NGHI_NGO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "CRED_BANK_LOGIN",
+        "FIN_TRANSFER_REQUEST",
+        "MAN_COVER_STORY"
+      ],
+      "title": "Lừa đảo trong hội nhóm 'Thanh lý / Pass đồ' & Chiêu trò 'Bill chuyển khoản giả'",
+      "targetGroup": "Chung (Mọi lứa tuổi)",
+      "targetAudienceDetail": "Sinh viên, người mua sắm đồ cũ, chủ shop online nhỏ lẻ, tiểu thương",
+      "attackVector": "Lừa đảo tình cảm, Tiêu dùng & Đời sống",
+      "channels": [
+        "Hội nhóm Facebook Pass đồ/Thanh lý",
+        "Facebook Marketplace",
+        "Messenger",
+        "Zalo",
+        "Giao dịch trực tiếp"
+      ],
+      "context": "Lừa đảo hai chiều: giả người bán đồ thanh lý giá rẻ lừa cọc rồi gửi mã vận đơn giả; hoặc giả người mua gửi ảnh bill chuyển khoản giả/dùng loa giả tiếng 'ting ting' để lấy hàng.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Trường hợp A (Người bán giả)",
+          "description": "Đăng bán iPhone, laptop, máy ảnh giá chỉ 30-40% thị trường với lý do 'cần tiền gấp về quê', đòi cọc 200k-500k tránh bom hàng, gửi mã vận đơn giả rồi block."
+        },
+        {
+          "step": 2,
+          "phase": "Trường hợp B (Người mua dùng bill giả)",
+          "description": "Đặt mua hàng giá trị cao, dùng app/web tạo bill chuyển khoản giả (giống hệt Vietcombank, Techcombank, MB...) gửi qua Zalo/Messenger và giục: 'Ngân hàng đang nghẽn mạng tiền qua chậm, giao hàng cho shipper giúp em đang vội'."
+        }
+      ],
+      "technicalTricks": [
+        "Sử dụng phần mềm/web tạo hóa đơn chuyển khoản giả tinh vi",
+        "Dùng thiết bị phát âm thanh giả lập tiếng 'ting ting' báo tiền về tài khoản tại cửa hàng"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào tâm lý sợ mất món hời (người mua) và sự cả tin, vội vàng lúc đông khách/nôn nóng bán hàng (người bán)"
+      ],
+      "redFlags": [
+        "Nick Facebook mới tạo, ít thông tin thật; hối thúc chuyển cọc hoặc giao hàng dù tiền chưa nổi",
+        "Ảnh chụp bill chuyển khoản có dấu hiệu mờ, lệch font chữ hoặc thiếu thông tin chi tiết"
+      ],
+      "prevention": [
+        "Chỉ giao dịch trực tiếp hoặc COD được đồng kiểm hàng đối với đồ thanh lý",
+        "Người bán chỉ giao hàng khi thấy biến động số dư thực tế cộng tiền trên app ngân hàng của mình"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Messenger / Zalo (Bán đồ thanh lý)",
+          "label": "Du học sinh châu Âu gửi bill quốc tế giả kèm link 10 số",
+          "text": "Mình là du học sinh ở châu Âu muốn mua đồ của bạn. Mình đã chuyển khoản quốc tế rồi (kèm ảnh biên lai), bạn truy cập vào link ngân hàng quốc tế này và nhập dãy 10 số để nhận tiền và hưởng thêm ưu đãi nhé."
+        }
+      ],
+      "officialSources": [
+        "Báo Mới (baomoi.com)",
+        "Kenh14 (kenh14.vn)",
+        "GenK (genk.vn)",
+        "Cộng đồng Reddit r/vozforums"
+      ]
+    },
+    {
+      "id": "SCAM-27",
+      "scenarioFamily": "financial_investment_task",
+      "ho": "chuyen_nham_ep_vay",
+      "canonicalLabel": "NGHI_NGO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "FIN_MISTAKEN_TRANSFER_REDIRECT",
+        "FIN_TRANSFER_REQUEST",
+        "MAN_URGENCY",
+        "CRED_BANK_LOGIN"
+      ],
+      "title": "Bẫy 'Chuyển nhầm tiền vào tài khoản' thực chất là tiền giải ngân vay tín dụng đen",
+      "targetGroup": "Chung (Mọi lứa tuổi)",
+      "targetAudienceDetail": "Người bị lộ thông tin CCCD và số tài khoản ngân hàng",
+      "attackVector": "Lừa đảo tài chính, Đầu tư & Việc làm ảo",
+      "channels": [
+        "Cuộc gọi điện thoại",
+        "Zalo",
+        "SMS chứa link giả"
+      ],
+      "context": "Kẻ gian dùng CCCD bị lộ của nạn nhân vay tín dụng đen giải ngân thẳng vào tài khoản nạn nhân, sau đó gọi đòi trả tiền 'chuyển nhầm' sang tài khoản thứ ba.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Giải ngân khoản vay mạo danh",
+          "description": "Kẻ gian sử dụng thông tin CCCD bị rò rỉ của nạn nhân đăng ký vay tín dụng đen online, cho giải ngân thẳng vào tài khoản ngân hàng thật của nạn nhân."
+        },
+        {
+          "step": 2,
+          "phase": "Gọi điện báo chuyển nhầm & Ép trả sang TK thứ ba",
+          "description": "Gọi điện hối thúc: 'Tôi vừa chuyển nhầm tiền hàng/viện phí vào tài khoản anh/chị, xin chuyển trả gấp vào số tài khoản này (tài khoản thứ ba)' hoặc gửi link ngân hàng giả 'từ chối nhận tiền' để lấy OTP."
+        },
+        {
+          "step": 3,
+          "phase": "Mất tiền & Gánh nợ tín dụng đen",
+          "description": "Nạn nhân chuyển trả tiền sang tài khoản thứ ba xong thì bị các app/tổ chức tín dụng đen gọi điện đòi nợ gốc + lãi cắt cổ và khủng bố tinh thần."
+        }
+      ],
+      "technicalTricks": [
+        "Khai thác dữ liệu CCCD bị rò rỉ để qua mặt khâu xét duyệt vay tín dụng đen online",
+        "Gửi link phishing giả giao diện ngân hàng với mác 'xác nhận hoàn trả tiền chuyển nhầm'"
+      ],
+      "psychologicalTricks": [
+        "Lợi dụng sự thật thà của người dân khi bỗng dưng nhận được tiền lạ và lời van xin gấp gáp 'tiền viện phí/tiền hàng'"
+      ],
+      "redFlags": [
+        "Tài khoản bỗng nhận được tiền từ công ty tài chính/app lạ nhưng người gọi đòi hoàn trả lại yêu cầu chuyển sang tài khoản cá nhân thứ ba",
+        "Gửi đường link yêu cầu đăng nhập ngân hàng để 'từ chối nhận tiền'"
+      ],
+      "prevention": [
+        "Tuyệt đối không tự ý chuyển trả tiền lạ vào bất kỳ tài khoản nào theo yêu cầu qua điện thoại",
+        "Đến trực tiếp chi nhánh ngân hàng hoặc báo công an để xác minh nguồn tiền và thực hiện thủ tục trả lại đúng tài khoản đã gửi (nếu thực sự chuyển nhầm)"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Cuộc gọi điện thoại",
+          "label": "Đòi chuyển trả tiền 'nhầm' sang tài khoản thứ ba",
+          "text": "Chị ơi em lỡ chuyển nhầm tiền viện phí/tiền hàng vào tài khoản chị, chị chuyển trả gấp giúp em vào số tài khoản [tài khoản thứ ba] này với (hoặc bấm vào link ngân hàng này để xác nhận từ chối nhận tiền)."
+        }
+      ],
+      "officialSources": [
+        "Nhóm Facebook Chống lừa đảo qua mạng",
+        "Nhóm Facebook Cảnh Báo Lừa Đảo Qua Mạng Internet"
+      ]
+    },
+    {
+      "id": "SCAM-28",
+      "scenarioFamily": "authority_impersonation",
+      "ho": "gia_thay_co",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "ID_AUTHORITY_IMPERSONATION",
+        "CRED_OTP_SHARE",
+        "MAN_COVER_STORY"
+      ],
+      "title": "Giả danh 'Cô giáo quản lý học sinh' / Phòng Tài chính & Công an dụ lấy OTP 6 số (Học bạ điện tử / Lỗi học phí)",
+      "targetGroup": "Trung niên / Phụ huynh / Văn phòng",
+      "targetAudienceDetail": "Phụ huynh học sinh các cấp và sinh viên đóng học phí đầu kỳ",
+      "attackVector": "Giả danh cơ quan nhà nước & Dịch vụ công",
+      "channels": [
+        "Cuộc gọi điện thoại",
+        "Zalo",
+        "Bình luận trên nhóm Facebook sinh viên"
+      ],
+      "context": "Đánh tráo khái niệm mã OTP 6 số thành 'mã hồ sơ 6 số' làm học bạ điện tử, hoặc mạo danh cán bộ Phòng Kế hoạch - Tài chính bình luận xử lý lỗi học phí.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Gọi điện giả danh cô giáo quản lý học sinh",
+          "description": "Gọi đúng tên phụ huynh, tên con và tên trường: 'Mai chị mang giấy khai sinh và mã hồ sơ 6 số lên trường làm học bạ điện tử.'"
+        },
+        {
+          "step": 2,
+          "phase": "Tạo vòng xác minh chéo với 'Công an khu vực' giả",
+          "description": "Khi phụ huynh hỏi mã hồ sơ 6 số là gì, kẻ gian cho số điện thoại 'anh công an khu vực' để nhắn tin xin cấp 6 số (thực chất là dụ lấy mã OTP ngân hàng/VNeID)."
+        },
+        {
+          "step": 3,
+          "phase": "Biến thể sinh viên: Xử lý lỗi học phí trên Facebook",
+          "description": "Khi hệ thống đóng học phí trường gặp lỗi, nick ảo bình luận trong group sinh viên tự xưng cán bộ Phòng Tài chính, dụ nhắn riêng cung cấp thông tin cá nhân, OTP hoặc chuyển khoản xử lý lỗi."
+        }
+      ],
+      "technicalTricks": [
+        "Đánh tráo thuật ngữ bảo mật ('mã OTP 6 số' thành 'mã hồ sơ 6 số')",
+        "Dàn dựng liên hoàn 2 vai (giáo viên + công an khu vực)"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào sự quan tâm, lo lắng của phụ huynh về hồ sơ học tập của con và sự tin tưởng với danh nghĩa nhà trường"
+      ],
+      "redFlags": [
+        "Yêu cầu cung cấp 'mã 6 số' qua tin nhắn/điện thoại ngoài giờ hoặc vào ngày nghỉ lễ",
+        "Tài khoản lạ bình luận trong nhóm Facebook tự xưng cán bộ tài chính trường yêu cầu nhắn riêng chuyển tiền"
+      ],
+      "prevention": [
+        "Liên hệ trực tiếp giáo viên chủ nhiệm qua số điện thoại đã lưu hoặc kênh liên lạc chính thức của nhà trường",
+        "Tuyệt đối không đọc bất kỳ mã 6 số (OTP) nào cho người lạ"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Cuộc gọi điện thoại",
+          "label": "Hội thoại nguyên văn giả Cô giáo & Công an khu vực lấy OTP 6 số",
+          "text": "- 'Alo, số điện thoại này có phải phụ huynh em [TEN] trường... không? Mai chị mang giấy khai sinh và mã hồ sơ 6 số lên trường làm học bạ điện tử.'\n- 'Dạ hồ sơ 6 số là gì Cô?'\n- 'Chị không biết thì hỏi anh công an khu vực theo số [SDT], nhắn theo cú pháp: tên bé Hồ sơ 6 số. Công an sẽ cung cấp chị 6 số ah.'"
+        },
+        {
+          "channel": "Email / Tin nhắn giả Trường ĐH",
+          "label": "Thông báo đóng học phí nhập học giả mạo",
+          "text": "Thông báo: Sinh viên [TEN] đã trúng tuyển chương trình đào tạo/học bổng năm học mới. Đề nghị tân sinh viên hoàn tất thủ tục và chuyển khoản học phí nhập học [số tiền] vào tài khoản chỉ định trước 17h hôm nay."
+        }
+      ],
+      "officialSources": [
+        "Nhóm Facebook Cảnh Báo Lừa Đảo Không Gian Mạng",
+        "Cảnh báo từ các trường Đại học trên Facebook"
+      ]
+    },
+    {
+      "id": "SCAM-29",
+      "scenarioFamily": "financial_investment_task",
+      "ho": "du_hoc_viec_lam",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "ID_AUTHORITY_IMPERSONATION",
+        "MAN_SECRECY",
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "MAN_URGENCY"
+      ],
+      "title": "Bẫy Email 'Trúng học bổng du học' giả mạo Bộ GD&ĐT / Trường Đại học tống tiền cọc & bắt cóc online",
+      "targetGroup": "Người trẻ / Học sinh - Sinh viên",
+      "targetAudienceDetail": "Sinh viên đại học năm 1-2 có thành tích khá giỏi, mong muốn đi trao đổi/du học",
+      "attackVector": "Lừa đảo tài chính, Đầu tư & Việc làm ảo",
+      "channels": [
+        "Email giả mạo",
+        "Cuộc gọi điện thoại",
+        "Zoom/Zalo"
+      ],
+      "context": "Gửi email có logo Bộ GD&ĐT giả mạo (`[EMAIL]`) đọc đúng tên, email trường, ngành học của sinh viên báo trúng học bổng quốc tế, đòi cọc 100 triệu đồng hoặc dẫn dụ sang kịch bản bắt cóc online.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Gửi thư trúng tuyển học bổng cá nhân hóa",
+          "description": "Gửi email có logo Bộ GD&ĐT ghi chính xác họ tên, ngành học, danh sách 15 sinh viên nhận học bổng trải nghiệm quốc tế (ví dụ ĐH Swinburne Úc), kèm số hotline xác nhận giả."
+        },
+        {
+          "step": 2,
+          "phase": "Đòi tiền cọc giữ suất & Yêu cầu giữ bí mật",
+          "description": "Thông báo sinh viên phải giữ bảo mật thông tin và nộp khoản phí 'cọc học bổng miễn phí' (tới 100 triệu đồng) trước hạn chót."
+        },
+        {
+          "step": 3,
+          "phase": "Cô lập tâm lý (kết hợp bắt cóc online)",
+          "description": "Thao túng tâm lý ép sinh viên ra thuê khách sạn ở một mình, nhắn tin về gia đình đòi chuyển tiền gấp để không bị mất suất hoặc giả bị giam giữ."
+        }
+      ],
+      "technicalTricks": [
+        "Sử dụng dữ liệu sinh viên bị rò rỉ (tên, ngành học, email trường) để tạo thư mời có độ tin cậy tuyệt đối",
+        "Giả mạo tên miền email giống cơ quan giáo dục (`@icd-edu.vn`)"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào niềm tự hào khi trúng học bổng quốc tế và áp lực hạn chót gấp gáp"
+      ],
+      "redFlags": [
+        "Email thông báo học bổng miễn phí nhưng lại yêu cầu đóng tiền cọc cá nhân hàng trăm triệu đồng",
+        "Yêu cầu giữ bí mật với gia đình hoặc liên hệ qua số hotline di động cá nhân"
+      ],
+      "prevention": [
+        "Học bổng chính thống không bao giờ yêu cầu sinh viên nộp tiền cọc cá nhân",
+        "Kiểm tra trực tiếp với Phòng Đào tạo / Phòng Hợp tác Quốc tế qua số điện thoại niêm yết trên website chính thức của trường"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Email giả mạo Bộ GD&ĐT",
+          "label": "Thư báo trúng học bổng Úc đòi cọc 100 triệu",
+          "text": "Từ: [EMAIL] — Chúc mừng sinh viên [TEN] nằm trong danh sách 15 sinh viên xuất sắc nhận Học bổng trải nghiệm học tập quốc tế tại Đại học Công nghệ Swinburne (Úc). Sinh viên vui lòng giữ bảo mật thông tin và liên hệ số hotline trong thư để nộp khoản phí cọc giữ suất học bổng 100 triệu đồng trước hạn chót."
+        }
+      ],
+      "officialSources": [
+        "https://tuoitre.vn/tuong-duoc-hoc-bong-du-hoc-sinh-vien-o-tp-hcm-bi-bat-coc-online-2-ngay-troi-20251202095343163.htm"
+      ]
+    },
+    {
+      "id": "SCAM-30",
+      "scenarioFamily": "consumer_commerce_deposit",
+      "ho": "lua_coc_dat_cho",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "OFF_PRIZE_GIFT",
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "FIN_ACCOUNT_OPENING_FOR_OTHERS"
+      ],
+      "title": "Trang Facebook tích xanh giả mạo 'Nhà ở xã hội' / Khuyến mãi Ví điện tử (MoMo) lừa cọc & dụ vay app",
+      "targetGroup": "Chung (Mọi lứa tuổi)",
+      "targetAudienceDetail": "Học sinh, sinh viên ham khuyến mãi ví điện tử; người lao động thu nhập trung bình tìm mua nhà ở xã hội",
+      "attackVector": "Lừa đảo tình cảm, Tiêu dùng & Đời sống",
+      "channels": [
+        "Quảng cáo Facebook có tích xanh giả",
+        "Messenger",
+        "Zalo"
+      ],
+      "context": "Lập Fanpage có tích xanh (mua/hack) dùng video thật của người nổi tiếng quảng cáo Nhà ở xã hội hoặc chương trình 'Hè chill quà khủng MoMo' để lừa đóng cọc 5% hoặc dụ học sinh vay tiền trên app MoMo chuyển cho chúng.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Quảng cáo mồi nhử bằng Fanpage tích xanh",
+          "description": "Chạy quảng cáo Fanpage tích xanh với nội dung: 'Hè chill quà khủng MoMo nhận tiền ngay' hoặc 'Đăng ký mua Nhà ở xã hội ưu đãi' kèm clip thật của người nổi tiếng."
+        },
+        {
+          "step": 2,
+          "phase": "Chuyển kênh sang Zalo / Hướng dẫn thao tác",
+          "description": "Với nhà ở xã hội: kéo sang Zalo 'xét duyệt hồ sơ', yêu cầu đóng tiền giữ chỗ rồi đóng đủ 5% giá trị căn hộ. Với MoMo: dụ mở ví chuyển tiền trước rồi hướng dẫn kích hoạt khoản vay 20 triệu trên app MoMo chuyển cho kẻ gian."
+        },
+        {
+          "step": 3,
+          "phase": "Chiếm đoạt & Để lại khoản nợ",
+          "description": "Học sinh/nạn nhân phát hiện bị lừa chặn liên lạc nhưng app MoMo vẫn ghi nhận khoản vay 20 triệu đứng tên nạn nhân phải thanh toán."
+        }
+      ],
+      "technicalTricks": [
+        "Sử dụng Fanpage đã mua/hack có dấu tích xanh để tạo uy tín tuyệt đối",
+        "Cắt ghép video người nổi tiếng thật nói về chính sách nhà ở xã hội"
+      ],
+      "psychologicalTricks": [
+        "Tin tưởng tuyệt đối vào dấu tích xanh Facebook và hình ảnh người nổi tiếng",
+        "Ham nhận thưởng nhanh (với học sinh) hoặc khao khát mua nhà giá rẻ (với người lao động)"
+      ],
+      "redFlags": [
+        "Fanpage tích xanh nhưng mục Tính minh bạch cho thấy mới đổi tên hoặc quản trị viên ở nước ngoài",
+        "Yêu cầu chuyển tiền giữ chỗ vào tài khoản cá nhân qua Zalo hoặc hướng dẫn vay tiền trên ví điện tử để nhận quà"
+      ],
+      "prevention": [
+        "Không tin tuyệt đối vào dấu tích xanh Facebook; kiểm tra lịch sử đổi tên của Fanpage",
+        "Tuyệt đối không mở khoản vay trên ví điện tử theo hướng dẫn của người lạ; giao dịch nhà ở xã hội chỉ thực hiện tại sàn/chủ đầu tư được Sở Xây dựng công bố"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "facebook",
+          "label": "Trang Facebook tích xanh giả mạo 'Nhà ở xã hội' / Khuyến mãi Ví điện tử (MoMo) lừa cọc & dụ vay app",
+          "text": "Chúc mừng bạn nhận ưu đãi quà khủng ví điện tử: hãy mở ví chuyển tiền xác nhận hoặc kích hoạt khoản vay 20 triệu đồng trên ứng dụng chuyển vào tài khoản chỉ định (hoặc đặt cọc 5% giữ suất nhà ở xã hội qua Zalo)."
+        }
+      ],
+      "officialSources": [
+        "Nhóm Facebook Hỗ Trợ Người Bị Lừa Online",
+        "Nhóm Facebook Phòng chống Lừa đảo Công nghệ cao"
+      ]
+    },
+    {
+      "id": "SCAM-31",
+      "scenarioFamily": "financial_investment_task",
+      "ho": "gia_danh_ngan_hang",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "ID_BANK_IMPERSONATION",
+        "CRED_CARD_SECRET",
+        "CRED_OTP_SHARE"
+      ],
+      "title": "Giả danh Nhân viên Ngân hàng lừa 'Rút tiền thẻ tín dụng miễn phí / Nâng hạn mức / Quét Face ID vay trộm'",
+      "targetGroup": "Trung niên / Phụ huynh / Văn phòng",
+      "targetAudienceDetail": "Chủ thẻ tín dụng ngân hàng (VPBank, MB, Techcombank, BVBank, Agribank...) và nhân viên văn phòng",
+      "attackVector": "Lừa đảo tài chính, Đầu tư & Việc làm ảo",
+      "channels": [
+        "Cuộc gọi điện thoại",
+        "Zalo",
+        "Email giả mạo (MBBank)",
+        "Tiếp cận trực tiếp"
+      ],
+      "context": "Mua dữ liệu chủ thẻ tín dụng để mời 'rút tiền mặt miễn phí', 'nâng hạn mức', 'hủy phí thường niên', 'nhận tiền treo' hoặc mượn điện thoại quét Face ID mở khoản vay trộm.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Tiếp cận bằng ưu đãi thẻ / cảnh báo phí",
+          "description": "Gọi điện xưng nhân viên ngân hàng mời rút tiền mặt thẻ tín dụng 0% phí, nâng hạn mức thẻ, báo có 'tiền treo' (Agribank) hoặc gửi email giả (MBBank) báo phát sinh phí thường niên."
+        },
+        {
+          "step": 2,
+          "phase": "Thu thập thông tin thẻ, CCCD, Face ID",
+          "description": "Dụ chụp 2 mặt thẻ tín dụng + mã CVV/CVC, ảnh CCCD, quét Face ID (cảnh báo BVBank) hoặc bấm link ngân hàng giả nhập OTP."
+        },
+        {
+          "step": 3,
+          "phase": "Quẹt sạch hạn mức hoặc mở khoản vay trộm",
+          "description": "Dùng OTP vừa lấy để thanh toán đơn hàng thẻ game/MacBook trên sàn TMĐT (hoặc chuyển lại 75% ăn chặn 25% để nạn nhân chậm kiểm tra sao kê), hoặc dùng Face ID mở khoản vay tín dụng."
+        }
+      ],
+      "technicalTricks": [
+        "Mua sẵn dữ liệu khách hàng dùng thẻ tín dụng của từng ngân hàng cụ thể",
+        "Code trang web giả mạo giao diện ngân hàng và gửi Email/SMS phishing"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào nhu cầu tiền mặt không mất phí cao của chủ thẻ tín dụng hoặc nỗi lo bị trừ phí thường niên"
+      ],
+      "redFlags": [
+        "Yêu cầu chụp ảnh 2 mặt thẻ tín dụng, đọc mã CVV/CVC hoặc mã OTP qua điện thoại/Zalo",
+        "Gửi link lạ để 'nâng hạn mức', 'hủy phí thẻ' hoặc yêu cầu quét Face ID qua app/thiết bị lạ"
+      ],
+      "prevention": [
+        "Tuyệt đối không cung cấp ảnh thẻ, mã CVV/CVC và OTP cho bất kỳ ai",
+        "Mọi thao tác nâng hạn mức, hủy thẻ, kiểm tra phí chỉ thực hiện trên app Mobile Banking chính thức hoặc tại quầy"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Cuộc gọi điện thoại",
+          "label": "Mời rút tiền mặt thẻ tín dụng miễn phí",
+          "text": "Chào anh/chị, ngân hàng đang có chính sách hỗ trợ chủ thẻ tín dụng rút tiền mặt trực tiếp từ hạn mức hoàn toàn không mất phí. Anh/chị chỉ cần chụp ảnh 2 mặt thẻ kèm mã số bí mật (CVV/CVC) và đọc mã OTP gửi về máy để hệ thống giải ngân."
+        },
+        {
+          "channel": "Cuộc gọi + Zalo",
+          "label": "Mời nâng hạn mức / hoàn phí thường niên thẻ tín dụng",
+          "text": "Chúc mừng quý khách đủ điều kiện nâng hạn mức thẻ tín dụng lên 100 triệu đồng (hoặc: hoàn phí thường niên 1,2 triệu). Vui lòng kết bạn Zalo với chuyên viên và truy cập đường link ngân hàng để nhập số thẻ, CCCD và mã OTP xác nhận."
+        }
+      ],
+      "officialSources": [
+        "https://vnexpress.net/hon-7-000-nguoi-mat-tien-trong-the-tin-dung-vi-sap-bay-rut-tien-mien-phi-4636231.html",
+        "https://tuoitre.vn/phunuonline/gan-700-nguoi-mat-hang-chuc-ti-dong-vi-bay-nang-han-muc-the-tin-dung-1101489063.htm",
+        "Cảnh báo chính thức MBBank, BVBank, Agribank trên Facebook"
+      ]
+    },
+    {
+      "id": "SCAM-32",
+      "scenarioFamily": "consumer_commerce_deposit",
+      "ho": "ve_su_kien",
+      "canonicalLabel": "NGHI_NGO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "MAN_SCARCITY_PRESSURE",
+        "MAN_URGENCY"
+      ],
+      "title": "Lừa đảo bán vé Live Concert / Fan Meeting ảo trên Threads, Facebook & 'Admin trung gian giữ tiền' giả",
+      "targetGroup": "Người trẻ / Học sinh - Sinh viên",
+      "targetAudienceDetail": "Gen Z, sinh viên, người hâm mộ âm nhạc săn vé concert cháy vé (Hiếu Thứ 2, Taylor Swift, BTS, BIGBANG, Fan Meeting...)",
+      "attackVector": "Lừa đảo tình cảm, Tiêu dùng & Đời sống",
+      "channels": [
+        "Threads",
+        "Facebook Groups",
+        "Zalo",
+        "TikTok"
+      ],
+      "context": "Đăng bán vé concert cháy vé trên Threads/FB, dẫn sang Zalo thu cọc 50-100%, lập nick 'admin trung gian giữ tiền' giả hoặc 'người tốt đồng cảm' lừa kép bằng mã QR vé giả.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Chào vé cháy hàng trên Threads / Facebook",
+          "description": "Lập tài khoản ảo ('[TEN_TAI_KHOAN_AO]', '[TEN]'...) đăng bán vé VIP/đứng giá gốc hoặc nhượng lại vì 'đồng hương/kẹt tiền phòng trọ'."
+        },
+        {
+          "step": 2,
+          "phase": "Dẫn sang Zalo & Ép chuyển khoản trước",
+          "description": "Gửi sơ đồ ghế, ảnh vé giả, giục chuyển 50-100% vào TK rác hoặc dùng 'admin trung gian giữ tiền' cùng phe; sau khi nhận tiền thì câu giờ ('đợi chị xíu, app lỗi') rồi block."
+        },
+        {
+          "step": 3,
+          "phase": "Biến thể lừa kép bằng QR vé giả",
+          "description": "Nhắm vào người vừa đăng bài than bị lừa vé, đóng vai người đồng cảm pass vé rẻ bằng mã QR giả để lừa tiếp lần 2."
+        }
+      ],
+      "technicalTricks": [
+        "Sử dụng tài khoản ngân hàng rác, nick 'admin trung gian giữ tiền' giả và mã QR vé điện tử giả/bán trùng nhiều người"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào tâm lý FOMO khi concert cháy vé, sự tin tưởng 'đồng hương' hoặc tâm lý hụt hẫng muốn mua bù sau khi vừa bị lừa"
+      ],
+      "redFlags": [
+        "Yêu cầu chuyển khoản 100% hoặc cọc qua Threads/Zalo cho tài khoản cá nhân",
+        "Tài khoản tự nhận là 'CTV FC hỗ trợ trợ giá' hoặc 'admin trung gian' lạ nhắn tin riêng"
+      ],
+      "prevention": [
+        "Chỉ mua vé qua nền tảng chính thức của Ban Tổ chức; không chuyển tiền trước cho vé QR qua mạng",
+        "Khi bị lừa, lưu bill CK/STK và tố giác trực tuyến ngay qua app VNeID (mục Kiến nghị, phản ánh về ANTT)"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Threads / Zalo",
+          "label": "Chào vé concert & Thoại câu giờ sau khi nhận tiền",
+          "text": "Mình còn dư cặp vé VIP Live Concert, nhiều bạn hỏi quá nên bạn nào chuyển khoản trước 100% mình giữ vé và gửi mã QR ngay nhé... (Sau khi nhận tiền): 'Đợi chị xíu' -> 'Em gửi vé liền' -> 'Bên app lỗi' -> 'Chị đang ngoài đường' -> Block."
+        },
+        {
+          "channel": "Facebook Messenger",
+          "label": "Lừa kép người vừa bị lừa vé",
+          "text": "Thấy bạn vừa đăng bài bị lừa vé tội quá, mình cũng đi xem nhưng đang kẹt tiền đóng phòng trọ gấp nên pass lại vé giá rẻ hơn. Bạn chuyển cọc trước rồi mình gửi mã QR vé qua cho bạn."
+        }
+      ],
+      "officialSources": [
+        "https://bocongan.gov.vn/bai-viet/lot-mat-na-dai-ly-ban-ve-concert-ao-tren-threads-lua-dao-hang-ty-dong-cua-hon-200-nan-nhan-1791275364",
+        "https://dantri.com.vn/phap-luat/bi-lua-tien-trieu-khi-mua-ve-ca-nhac-qua-mang-o-tphcm-20241028111529269.htm",
+        "Cảnh báo Công an TP Hà Nội & FC Sơn.K trên Facebook"
+      ]
+    },
+    {
+      "id": "SCAM-33",
+      "scenarioFamily": "technical_apk_nfc_qr",
+      "ho": "gia_danh_sep",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "MAN_COVER_STORY",
+        "MAN_SECRECY",
+        "MAN_URGENCY",
+        "FIN_TRANSFER_REQUEST",
+        "FIN_ORG_CLAIM_PERSONAL_ACCOUNT"
+      ],
+      "title": "Giả danh Giám đốc / Lãnh đạo nhắn Zalo lừa Kế toán chuyển tiền tỷ (BEC)",
+      "targetGroup": "Trung niên / Phụ huynh / Văn phòng",
+      "targetAudienceDetail": "Kế toán, thủ quỹ, nhân viên tài chính tại các doanh nghiệp, cơ quan nhà nước",
+      "attackVector": "Tấn công kỹ thuật cao, Mã độc & Phishing",
+      "channels": [
+        "Zalo",
+        "Email doanh nghiệp",
+        "Telegram"
+      ],
+      "context": "Chiếm quyền hoặc tạo Zalo trùng tên, ảnh đại diện của Giám đốc/Chủ tịch, nhắn kế toán chuyển gấp hàng trăm triệu đến hàng tỷ đồng tiền cọc hợp đồng/quà biếu và yêu cầu giữ kín.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Giả mạo lãnh đạo cấp cao",
+          "description": "Dùng Zalo bị hack hoặc tạo nick trùng tên/ảnh đại diện Giám đốc, Chủ tịch nhắn cho kế toán vào giờ cao điểm."
+        },
+        {
+          "step": 2,
+          "phase": "Tạo tình huống khẩn cấp & tế nhị",
+          "description": "Báo 'đang họp gấp không nghe máy được', yêu cầu chuyển ngay 500 triệu – 2 tỷ vào tài khoản đối tác/cá nhân để đặt cọc hợp đồng hoặc làm quà ngoại giao, dặn giữ kín nội bộ."
+        },
+        {
+          "step": 3,
+          "phase": "Chiếm đoạt",
+          "description": "Kế toán nể sợ cấp trên, bỏ qua quy trình duyệt chi nên chuyển khoản ngay và mất trắng."
+        }
+      ],
+      "technicalTricks": [
+        "Chiếm quyền tài khoản Zalo hoặc giả mạo hồ sơ lãnh đạo (Business Email/Chat Compromise)"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào tâm lý e nể cấp trên, áp lực thời gian và tính tế nhị ('quà biếu, việc riêng') khiến kế toán bỏ qua xác minh"
+      ],
+      "redFlags": [
+        "Sếp nhắn Zalo chỉ đạo chuyển số tiền lớn vào tài khoản lạ nhưng từ chối nghe điện thoại ('đang họp')",
+        "Yêu cầu giữ kín không báo qua nhóm chung và hứa ký chứng từ bù sau"
+      ],
+      "prevention": [
+        "Tuyệt đối không chuyển tiền công ty chỉ qua tin nhắn Zalo/Email",
+        "Bắt buộc gọi điện thoại trực tiếp qua số di động đã lưu của lãnh đạo và tuân thủ đầy đủ quy trình duyệt chi nội bộ"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Zalo giả danh Giám đốc",
+          "label": "Chỉ đạo kế toán chuyển gấp tiền cọc / quà ngoại giao",
+          "text": "Em ơi, anh đang họp gấp với đối tác (không tiện nghe máy). Em kiểm tra quỹ chuyển gấp giúp anh [500 triệu – 2 tỷ] vào số tài khoản đối tác/cá nhân này để kịp ký hợp đồng / chi quà ngoại giao nhé. Việc này giữ kín nội bộ giúp anh, họp xong anh ký ủy nhiệm chi bù sau."
+        }
+      ],
+      "officialSources": [
+        "https://congan.phutho.gov.vn/article/Canh-bao-thu-doan-chiem-quyen-Zalo-gia-danh-lanh-34420-34",
+        "VnExpress & Dân Trí"
+      ]
+    },
+    {
+      "id": "SCAM-34",
+      "scenarioFamily": "offline_seminar_contract",
+      "ho": "hoi_thao_thuoc",
+      "canonicalLabel": "NGHI_NGO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "OFF_PRIZE_GIFT",
+        "OFF_HIGH_VALUE_CONTRACT",
+        "OFF_INVESTMENT_GUARANTEE"
+      ],
+      "title": "Bẫy 'Hợp đồng sở hữu kỳ nghỉ 20 năm' hội thảo tặng quà miễn phí nhắm vào Người cao tuổi",
+      "targetGroup": "Người già / Cao tuổi",
+      "targetAudienceDetail": "Người cao tuổi cô đơn, có tiền bán nhà hoặc tiền tiết kiệm muốn để dành tài sản/giúp con cháu",
+      "attackVector": "Lừa đảo tài chính, Đầu tư & Việc làm ảo",
+      "channels": [
+        "Cuộc gọi điện thoại",
+        "Xe ôm đón tận nhà dự hội thảo trực tiếp"
+      ],
+      "context": "Gọi điện mời người già đi hội thảo du lịch tặng quà miễn phí có xe đưa đón tận nhà, tư vấn dồn dập 6 tiếng bán 'hợp đồng sở hữu kỳ nghỉ 20 năm' giá hàng trăm triệu kèm lời hứa mua lại giá cao.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Mời hội thảo tặng quà có xe đón tận nhà",
+          "description": "Gọi điện đọc đúng địa chỉ, cho xe ôm đến đón người già đi dự hội thảo du lịch nhận quà miễn phí."
+        },
+        {
+          "step": 2,
+          "phase": "Bao vây tâm lý suốt 6 tiếng",
+          "description": "Nhân viên trẻ vây quanh trò chuyện ân cần, đánh vào mong muốn có thêm tiền giúp con cháu mua nhà, thuyết phục ký 'hợp đồng sở hữu kỳ nghỉ 20 năm' (230 triệu/hợp đồng)."
+        },
+        {
+          "step": 3,
+          "phase": "Cam kết mua lại ảo & Chiếm đoạt",
+          "description": "Hứa hẹn bằng miệng sẽ mua lại hợp đồng với giá cao hơn sau 1-2 tháng, nhưng thực chất hợp đồng chỉ là giấy phép nghỉ dưỡng mập mờ không thể thu hồi vốn."
+        }
+      ],
+      "technicalTricks": [
+        "Tổ chức hội thảo khép kín, tách biệt người cao tuổi khỏi con cháu trong nhiều giờ liên tục"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào khoảng trống cô đơn của người già và tình thương muốn kiếm thêm tiền cho con cháu"
+      ],
+      "redFlags": [
+        "Hội thảo tặng quà du lịch miễn phí có xe đón tận nhà",
+        "Cam kết mua lại hợp đồng sinh lời cao chỉ sau 1-2 tháng bằng lời nói"
+      ],
+      "prevention": [
+        "Người cao tuổi không tự ý ký kết bất kỳ hợp đồng tài chính/du lịch giá trị lớn nào tại hội thảo khi chưa có mặt con cháu kiểm tra pháp lý"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Tư vấn trực tiếp tại hội thảo",
+          "label": "Chào bán hợp đồng kỳ nghỉ 20 năm cam kết mua lại",
+          "text": "Bác ơi bên cháu có xe ôm đón tận nhà đi dự hội thảo du lịch nhận quà miễn phí. Bác ký gói hợp đồng kỳ nghỉ 20 năm giá 230 triệu này vừa có tài sản cho con cháu, vừa được bên cháu cam kết mua lại giá cao hơn chỉ sau 1–2 tháng."
+        }
+      ],
+      "officialSources": [
+        "https://vnexpress.net/khoang-trong-khien-nguoi-gia-de-sap-bay-lua-dao-5090033.html"
+      ]
+    },
+    {
+      "id": "SCAM-35",
+      "scenarioFamily": "financial_investment_task",
+      "ho": "xuat_khau_lao_dong",
+      "canonicalLabel": "NGHI_NGO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "ID_EMPLOYER_JOB_IMPERSONATION",
+        "OFF_ADVANCE_FEE",
+        "FIN_TRANSFER_REQUEST",
+        "MAN_FEAR_THREAT"
+      ],
+      "title": "Lừa đảo Xuất khẩu lao động (XKLĐ) 'treo đầu dê bán thịt chó' & Tuyển dụng thu phí / Công ty ma",
+      "targetGroup": "Người trẻ / Học sinh - Sinh viên",
+      "targetAudienceDetail": "Thanh niên, người lao động phổ thông đi XKLĐ Đài Loan/Nhật Bản và sinh viên tìm việc làm",
+      "attackVector": "Lừa đảo tài chính, Đầu tư & Việc làm ảo",
+      "channels": [
+        "Hội nhóm Facebook XKLĐ / Tuyển dụng",
+        "Telegram",
+        "Zalo",
+        "LinkedIn"
+      ],
+      "context": "Thu tiền cọc học tiếng không xếp lịch, nâng khống phí XKLĐ sát ngày bay, đưa sang nước ngoài làm sai ngành nghề ('đơn nhựa thành đúc cao su/sơn'), hoặc giả danh công ty lớn (FAQTrans, Hoa Sen) thu phí phỏng vấn/mua tài liệu.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Quảng cáo đơn hàng XKLĐ / việc làm lương cao",
+          "description": "Chào đơn hàng XKLĐ Đài Loan/Nhật Bản hấp dẫn hoặc giả danh phòng nhân sự công ty lớn tuyển CTV dịch thuật/nhân viên."
+        },
+        {
+          "step": 2,
+          "phase": "Thu cọc & Phát sinh phí bất ngờ",
+          "description": "Thu 2 triệu cọc học tiếng nhưng không xếp lịch, hoặc sát ngày ký visa XKLĐ Nhật báo thiếu 17,5 triệu + 1.000 USD dọa mất trắng tiền cũ; hoặc bắt ứng viên đóng phí mua tài liệu/sửa CV chuẩn ATS/cọc laptop."
+        },
+        {
+          "step": 3,
+          "phase": "Sai cam kết / Chiếm đoạt",
+          "description": "Sang nước ngoài bị ép làm công việc độc hại khác hẳn hợp đồng, về nước bị trừ 50 triệu; hoặc nhóm tuyển dụng Telegram xóa nhóm bỏ trốn."
+        }
+      ],
+      "technicalTricks": [
+        "Mạo danh website/Fanpage doanh nghiệp uy tín (FAQTrans, Tập đoàn Hoa Sen) hoặc HR giả trên LinkedIn"
+      ],
+      "psychologicalTricks": [
+        "Đánh vào hoàn cảnh khó khăn, khát khao đổi đời đi XKLĐ hoặc tâm lý muốn có việc làm nhanh của sinh viên"
+      ],
+      "redFlags": [
+        "Sát ngày bay đột ngột tăng phí hàng chục triệu đồng; hợp đồng học tiếng/XKLĐ mập mờ",
+        "Tuyển dụng yêu cầu đóng phí xếp hàng phỏng vấn, mua tài liệu dịch, sửa CV hay đặt cọc thiết bị"
+      ],
+      "prevention": [
+        "Kiểm tra giấy phép hoạt động dịch vụ đưa người lao động đi làm việc ở nước ngoài trên cổng thông tin Bộ LĐ-TB&XH (Dolab)",
+        "Không nộp tiền cọc ứng tuyển/tài liệu cho các nhóm tuyển dụng qua Telegram/Zalo"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "facebook",
+          "label": "Lừa đảo Xuất khẩu lao động (XKLĐ) 'treo đầu dê bán thịt chó' & Tuyển dụng thu phí / Công ty ma",
+          "text": "Tuyển đơn hàng xuất khẩu lao động và cộng tác viên thu nhập cao: đóng trước 2 triệu tiền cọc học tiếng hoặc nộp thêm 17,5 triệu đồng sát ngày bay để giữ hồ sơ, nếu không sẽ mất toàn bộ tiền đã đóng."
+        }
+      ],
+      "officialSources": [
+        "Nhóm FB Bốc Phốt Cảnh Báo Lừa Đảo XKLD & Du Học Nghề",
+        "Cảnh báo chính thức FAQTrans & Tập đoàn Hoa Sen trên Facebook"
+      ]
+    },
+    {
+      "id": "SCAM-36",
+      "scenarioFamily": "consumer_commerce_deposit",
+      "ho": "mua_ban_online",
+      "canonicalLabel": "NGHI_NGO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "FIN_MISTAKEN_TRANSFER_REDIRECT",
+        "FIN_TRANSFER_REQUEST",
+        "MAN_URGENCY"
+      ],
+      "title": "Lừa đảo ngược chủ shop qua 'Shipper giả chuyển thừa tiền hàng' & Shop đổi tên [TEN] giao giẻ lau / tráo hàng",
+      "targetGroup": "Chung (Mọi lứa tuổi)",
+      "targetAudienceDetail": "Chủ shop bán hàng online và người mua hàng qua quảng cáo Fanpage Facebook",
+      "attackVector": "Lừa đảo tình cảm, Tiêu dùng & Đời sống",
+      "channels": [
+        "Facebook Fanpage",
+        "Giao nhận hàng (Shipper / J&T)",
+        "Zalo"
+      ],
+      "context": "Lừa đảo chủ shop bằng cách nhờ shipper chuyển dư tiền hàng để shop hoàn tiền thừa vào tài khoản kẻ gian rồi dùng địa chỉ ma hoàn đơn bắt shop trả tiền lại cho shipper; hoặc shop lừa đảo đổi tên [TEN] liên tục giao giẻ lau/sắt giả bạc 925.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Chiêu 1 (Lừa chủ shop): Shipper chuyển thừa tiền",
+          "description": "Khách đặt hàng cố tình chuyển qua shipper số tiền lớn hơn giá trị đơn, nhờ shop chuyển trả tiền thừa vào tài khoản riêng của khách."
+        },
+        {
+          "step": 2,
+          "phase": "Dùng địa chỉ ma hoàn hàng đòi tiền",
+          "description": "Khách chặn liên lạc, địa chỉ nhận là địa chỉ ma khiến shipper quay lại shop trả hàng và đòi shop hoàn lại toàn bộ số tiền ban đầu."
+        },
+        {
+          "step": 3,
+          "phase": "Chiêu 2 (Shop lừa khách): Giao giẻ lau / đổi tên [TEN]",
+          "description": "Shop rao bạc 925/thời trang đẹp nhưng giao sắt đen xì hoặc giẻ lau, chặn khách rồi đổi tên [TEN] (ví dụ [TEN_SHOP_A] -> [TEN_SHOP_B])."
+        }
+      ],
+      "technicalTricks": [
+        "Khai thác kẽ hở thanh toán trung gian giữa shop – shipper – khách mua",
+        "Đổi tên [TEN] liên tục để xóa dấu vết phốt"
+      ],
+      "psychologicalTricks": [
+        "Lợi dụng sự cả tin và nhiệt tình hỗ trợ khách hàng của chủ shop"
+      ],
+      "redFlags": [
+        "Khách lạ nhờ chuyển trả tiền thừa qua tài khoản khác tài khoản người gửi",
+        "Fanpage có lịch sử đổi tên liên tục nhiều lần, tắt bình luận"
+      ],
+      "prevention": [
+        "Chủ shop tuyệt đối không chuyển trả tiền thừa cho khách qua shipper khi chưa giao hàng thành công",
+        "Người mua kiểm tra mục 'Tính minh bạch của trang' và yêu cầu được đồng kiểm trước khi thanh toán"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "facebook",
+          "label": "Lừa đảo ngược chủ shop qua 'Shipper giả chuyển thừa tiền hàng' & Shop đổi tên [TEN] giao giẻ lau / tráo hàng",
+          "text": "Khách đặt đơn hàng đã chuyển dư tiền qua shipper, nhờ chủ shop chuyển trả ngay số tiền thừa vào tài khoản cá nhân riêng của khách trước khi giao hàng hoàn tất."
+        }
+      ],
+      "officialSources": [
+        "Nhóm FB Hội chung tay BÓC PHỐT các shop lừa đảo",
+        "Nhóm FB Bóc phốt, cảnh báo lừa đảo"
+      ]
+    },
+    {
+      "id": "SCAM-37",
+      "scenarioFamily": "extortion_sextortion",
+      "ho": "sextortion",
+      "canonicalLabel": "CAO",
+      "maxLabel": "CAO",
+      "expectedSignals": [
+        "MAN_EXTORTION_MEDIA_THREAT",
+        "MAN_URGENCY",
+        "FIN_TRANSFER_REQUEST"
+      ],
+      "title": "Tống tiền cắt ghép ảnh/video 18+ ('Thám tử tư' Telegram) & Bẫy mở thẻ VIP nhóm dịch vụ nhạy cảm",
+      "targetGroup": "Chung (Mọi lứa tuổi)",
+      "targetAudienceDetail": "Nam giới sử dụng Facebook/Telegram (kể cả cán bộ, nhân viên văn phòng có ảnh công khai)",
+      "attackVector": "Lừa đảo tình cảm, Tiêu dùng & Đời sống",
+      "channels": [
+        "Telegram",
+        "Facebook"
+      ],
+      "context": "Lấy ảnh chân dung công khai trên Facebook ghép vào video đồi trụy rồi tự xưng 'thám tử tư' đe dọa tống tiền trong 5 phút; hoặc dụ vào nhóm Telegram ('Hội bàn đào kiểm định') đóng tiền mở thẻ VIP dịch vụ gái gọi rồi giam tiền đòi nộp thêm.",
+      "steps": [
+        {
+          "step": 1,
+          "phase": "Nhánh 1 ('Thám tử tư' ghép ảnh 18+): Thu thập ảnh công khai",
+          "description": "Lấy ảnh chân dung nạn nhân trên Facebook, dùng AI/phần mềm ghép vào clip nhạy cảm."
+        },
+        {
+          "step": 2,
+          "phase": "Đe dọa dồn dập trong 5 phút",
+          "description": "Nhắn Telegram/FB dọa gửi cho vợ con, đồng nghiệp, cho đúng 5 phút để chuyển 1–10 triệu đồng xóa clip."
+        },
+        {
+          "step": 3,
+          "phase": "Nhánh 2 (Thẻ VIP nhóm nhạy cảm): Mồi 120k -> Lỗi giao dịch",
+          "description": "Dụ đóng 120.000đ mở thẻ hội viên, sau đó nâng cấp thẻ VIP và báo 'nhập sai thông tin bị treo', ép nộp thêm tiền xác minh để hoàn trả cho đến khi mất hàng chục triệu đến hàng tỷ đồng."
+        }
+      ],
+      "technicalTricks": [
+        "Sử dụng AI deepfake ghép mặt vào video đồi trụy có sẵn từ ảnh công khai trên mạng xã hội",
+        "Tận dụng tính năng ẩn danh và xóa tin nhắn hai chiều của Telegram"
+      ],
+      "psychologicalTricks": [
+        "Tấn công tinh thần dồn dập (giới hạn 5 phút) khiến nạn nhân hoảng loạn sợ mất danh dự với gia đình, cơ quan",
+        "Khai thác tâm lý ngại trình báo công an vì liên quan đến dịch vụ nhạy cảm"
+      ],
+      "redFlags": [
+        "Tài khoản lạ gửi ảnh/video nhạy cảm cắt ghép đe dọa trong vài phút nếu không chuyển tiền",
+        "Nhóm Telegram mời đóng phí mở thẻ hội viên/VIP dịch vụ nhạy cảm và báo 'sai cú pháp phải nạp thêm'"
+      ],
+      "prevention": [
+        "Giới hạn quyền xem ảnh chân dung cá nhân trên Facebook; tuyệt đối không chuyển tiền khi bị tống tiền bằng ảnh ghép mà lưu bằng chứng báo công an",
+        "Không tham gia các nhóm dịch vụ nhạy cảm trên Telegram"
+      ],
+      "sampleUtterances": [
+        {
+          "channel": "Telegram ('Thám tử tư')",
+          "label": "Tống tiền video đồi trụy cắt ghép trong 5 phút",
+          "text": "Bây giờ ông muốn giải quyết êm đẹp để tôi xóa video đi không, hay là để tôi gửi hết cho vợ con, người thân, bạn bè, đồng nghiệp, để biết ông bệnh hoạn như thế nào?... Cho ông 5 phút để suy nghĩ, chỉ vì 10 triệu đồng mà ông bán rẻ danh dự của mình."
+        },
+        {
+          "channel": "Telegram ('Hội bàn đào kiểm định')",
+          "label": "Dụ đóng 120k mở thẻ rồi báo lỗi nạp thêm",
+          "text": "Anh chuyển 120.000đ mở thẻ hội viên trước, rồi chuyển thêm để nâng cấp thẻ VIP nhé... Anh nhập sai thông tin nên giao dịch bị lỗi, anh phải nộp thêm tiền xác minh thì mới được hoàn trả lại toàn bộ khoản đã chuyển."
+        }
+      ],
+      "officialSources": [
+        "https://vnexpress.net/thu-doan-cat-ghep-tao-anh-giuong-chieu-de-nhan-tin-tong-tien-4854834.html",
+        "https://vnexpress.net/vang-bi-hai-trong-phien-toa-lua-tien-dich-vu-gai-goi-tren-telegram-5143396.html",
+        "https://vnexpress.net/nhieu-thanh-nien-bi-tong-tien-khi-chat-sex-4920331.html",
+        "Cộng đồng cảnh báo lừa đảo trên Facebook"
+      ]
+    }
+  ]
+}

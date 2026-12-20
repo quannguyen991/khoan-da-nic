@@ -1,0 +1,169 @@
+{
+  "phienBan": "2026.12.19",
+  "moTa": "Các tóm tắt do trợ lý đối chiếu với nguồn công khai, không phải nội dung tin nhắn nguyên văn; chưa được con người duyệt để công bố trong ứng dụng.",
+  "phuongPhap": "Chọn bài cơ quan nhà nước, đọc nội dung, viết lại ngắn, bỏ thông tin nhận dạng và không lưu đường dẫn lừa đảo. Nhãn vụ việc phản ánh thông tin được nguồn thuật lại.",
+  "trangThai": "cho_con_nguoi_duyet",
+  "soLuong": 16,
+  "records": [
+    {
+      "id": "gia_bhxh_huu_tri",
+      "tieuDe": "Giả cán bộ BHXH hỗ trợ lương hưu",
+      "tomTat": "Người gọi tự nhận là cán bộ BHXH, kết bạn Zalo và hướng dẫn thủ tục chế độ; sau đó dẫn người hưởng chế độ thao tác trên ứng dụng và tài khoản ngân hàng. Bài viết ghi nhận một người bị mất tiền.",
+      "loai": "vu_viec",
+      "nguon": "Cổng thông tin Bộ Công an",
+      "url": "https://bocongan.gov.vn/bai-viet/bac-ninh-canh-bao-thu-doan-lua-dao-moi-nham-vao-nguoi-huong-che-do-huu-tri-bao-hiem-xa-hoi-1759801015",
+      "ngonNgu": "vi",
+      "tinNhanNguyenVan": false
+    },
+    {
+      "id": "shipper_goi_dich_vu",
+      "tieuDe": "Giả shipper báo đăng ký nhầm gói dịch vụ",
+      "tomTat": "Nhóm giả nhân viên giao hàng thông báo người mua đã đăng ký nhầm gói dịch vụ thu phí, sau đó dẫn dắt xử lý để chiếm đoạt tiền. Công an Lạng Sơn đã khởi tố các bị can.",
+      "loai": "vu_viec",
+      "nguon": "Cổng thông tin Bộ Công an",
+      "url": "https://www.bocongan.gov.vn/bai-viet/cong-an-tinh-lang-son-khoi-to-7-doi-tuong-trong-duong-day-gia-danh-shipper-lua-dao-qua-don-hang-truc-tuyen-1788867848",
+      "ngonNgu": "vi",
+      "tinNhanNguyenVan": false
+    },
+    {
+      "id": "zalo_nguoi_quen",
+      "tieuDe": "Mạo danh Zalo người quen dựng chuyện vay tiền",
+      "tomTat": "Tài khoản giả người thân yêu cầu người nhận liên hệ người thân để hỏi vay tiền, rồi tiếp tục dựng lý do giao dịch lỗi hoặc cần xác nhận để dẫn dụ chuyển khoản.",
+      "loai": "vu_viec",
+      "nguon": "Cổng thông tin Bộ Công an",
+      "url": "https://bocongan.gov.vn/bai-viet/phu-tho-canh-giac-thu-doan-dung-kich-ban-mao-danh-zalo-nguoi-quen-de-lua-dao-1788481818",
+      "ngonNgu": "vi",
+      "tinNhanNguyenVan": false
+    },
+    {
+      "id": "gia_cong_an_dat_coc",
+      "tieuDe": "Giả công an đặt hàng rồi dụ chuyển cọc",
+      "tomTat": "Người giả cán bộ liên hệ đặt hàng số lượng lớn; người khác đóng vai nhà cung cấp và dẫn doanh nghiệp chuyển tiền đặt cọc.",
+      "loai": "canh_bao",
+      "nguon": "Báo Chính phủ",
+      "url": "https://baochinhphu.vn/canh-bao-thu-doan-gia-danh-can-bo-cong-an-dat-mua-hang-de-lua-tien-coc-102260803142034012.htm",
+      "ngonNgu": "vi",
+      "tinNhanNguyenVan": false
+    },
+    {
+      "id": "dien_otp_gia",
+      "tieuDe": "Tin nhắn OTP giả danh điện lực",
+      "tomTat": "Tin nhắn mang tên người gửi giống đơn vị chăm sóc khách hàng điện lực, chứa mã OTP giả và đường dẫn có chữ giống thương hiệu nhưng tên miền khác.",
+      "loai": "canh_bao",
+      "nguon": "Báo Chính phủ",
+      "url": "https://baochinhphu.vn/xuat-hien-thu-doan-lua-dao-moi-bang-tin-nhan-otp-gia-mao-102260622172928956.htm",
+      "ngonNgu": "vi",
+      "tinNhanNguyenVan": false
+    },
+    {
+      "id": "mua_hang_hoan_tien",
+      "tieuDe": "Giả chăm sóc khách hàng để xử lý đơn mua trực tuyến",
+      "tomTat": "Kẻ gian mạo danh bộ phận chăm sóc khách hàng hoặc vận chuyển, rồi gửi liên kết hoặc mã QR và hướng dẫn thao tác để chiếm đoạt tài sản.",
+      "loai": "canh_bao",
+      "nguon": "Cổng thông tin Bộ Công an",
+      "url": "https://bocongan.gov.vn/bai-viet/xuat-hien-thu-doan-lua-dao-moi-khi-mua-hang-online-1790562304",
+      "ngonNgu": "vi",
+      "tinNhanNguyenVan": false
+    },
+    {
+      "id": "qua_qr",
+      "tieuDe": "Quà tặng kèm mã QR không rõ nguồn gốc",
+      "tomTat": "Kẻ gian gửi quà hoặc thiệp kèm mã QR; dấu hiệu đáng ngờ bao gồm yêu cầu thông tin tài khoản, mã OTP hoặc chuyển tiền trước.",
+      "loai": "canh_bao",
+      "nguon": "Cổng thông tin Bộ Công an",
+      "url": "https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-tang-qua-trung-thu-du-quet-ma-qr-de-chiem-doat-tai-san-1789980256",
+      "ngonNgu": "vi",
+      "tinNhanNguyenVan": false
+    },
+    {
+      "id": "truong_hoc_phi",
+      "tieuDe": "Giả giáo viên yêu cầu đóng tiền học",
+      "tomTat": "Tin nhắn tự xưng giáo viên hoặc nhà trường yêu cầu đóng học phí, mua tài liệu hay đồng phục; cần xác minh qua kênh nhà trường trước khi chuyển tiền.",
+      "loai": "canh_bao",
+      "nguon": "Cổng thông tin Bộ Công an",
+      "url": "https://www.bocongan.gov.vn/bai-viet/cong-an-thanh-pho-quang-ninh-canh-bao-thu-doan-gia-danh-nha-truong-giao-vien-lua-dao-dau-nam-hoc-moi-1788766248",
+      "ngonNgu": "vi",
+      "tinNhanNguyenVan": false
+    },
+    {
+      "id": "qua_le_vneid",
+      "tieuDe": "Lợi dụng thông tin tặng quà để lấy OTP",
+      "tomTat": "Tin nhắn hoặc trang giả mạo viện cớ nhận hỗ trợ, yêu cầu cài ứng dụng, khai tài khoản hoặc cung cấp mã OTP.",
+      "loai": "canh_bao",
+      "nguon": "Báo Chính phủ",
+      "url": "https://baochinhphu.vn/canh-bao-lua-dao-lien-quan-chinh-sach-tang-qua-100000-dong-quoc-khanh-2-9-102250829131335644.htm",
+      "ngonNgu": "vi",
+      "tinNhanNguyenVan": false
+    },
+    {
+      "id": "phong_tro_coc",
+      "tieuDe": "Giả quảng cáo phòng trọ để lấy tiền cọc",
+      "tomTat": "Người đăng tin vin vào lý do nhiều người hỏi thuê hoặc chủ đi vắng để yêu cầu đặt cọc trước khi xem phòng.",
+      "loai": "canh_bao",
+      "nguon": "Cổng thông tin Bộ Công an",
+      "url": "https://www.bocongan.gov.vn/bai-viet/catp-hai-phong-canh-bao-cac-thu-doan-lua-dao-bua-vay-hoc-sinh-tan-sinh-vien-mua-tuu-truong-1787629964",
+      "ngonNgu": "vi",
+      "tinNhanNguyenVan": false
+    },
+    {
+      "id": "viec_lam_phi",
+      "tieuDe": "Tuyển việc rồi yêu cầu phí và tiền làm nhiệm vụ",
+      "tomTat": "Người tuyển dụng đưa ra cơ hội việc làm, sau đó yêu cầu đóng phí hoặc chuyển tiền làm nhiệm vụ rồi chiếm đoạt.",
+      "loai": "canh_bao",
+      "nguon": "Cổng thông tin Bộ Công an",
+      "url": "https://bocongan.gov.vn/bai-viet/tp-can-tho-canh-giac-voi-cac-chieu-tro-lua-dao-mua-tuu-truong-1785748998",
+      "ngonNgu": "vi",
+      "tinNhanNguyenVan": false
+    },
+    {
+      "id": "khach_san_fanpage",
+      "tieuDe": "Giả fanpage khách sạn để nhận tiền cọc",
+      "tomTat": "Trang giả sao chép thông tin cơ sở lưu trú, nhận tiền đặt cọc và có thể yêu cầu chuyển thêm vì lý do sai nội dung chuyển khoản hoặc xác nhận hoàn tiền.",
+      "loai": "canh_bao",
+      "nguon": "Cổng thông tin Bộ Công an",
+      "url": "https://bocongan.gov.vn/bai-viet/canh-giac-thu-doan-lua-dao-mao-danh-fanpage-khach-san-nha-hang-dat-coc-truc-tuyen-dip-le-hoi-thanh-tuyen-2026-1790041513",
+      "ngonNgu": "vi",
+      "tinNhanNguyenVan": false
+    },
+    {
+      "id": "cong_an_dieu_tra",
+      "tieuDe": "Giả công an đe dọa chuyển tiền phục vụ điều tra",
+      "tomTat": "Người tự xưng cán bộ công an gọi điện, gửi hình ảnh và đe dọa người dân chuyển tiền đặt cọc để tránh bị truy tố; người nhận đã liên hệ công an xác minh.",
+      "loai": "vu_viec",
+      "nguon": "Cổng thông tin Bộ Công an",
+      "url": "https://bocongan.gov.vn/bai-viet/ha-tinh-cong-an-xa-kip-thoi-ngan-chan-vu-lua-dao-qua-dien-thoai-gia-danh-cong-an-1760427684",
+      "ngonNgu": "vi",
+      "tinNhanNguyenVan": false
+    },
+    {
+      "id": "dien_cat_dien",
+      "tieuDe": "Giả nhân viên điện lực dọa cắt điện",
+      "tomTat": "Người giả nhân viên điện lực gọi điện và nhắn tin yêu cầu nộp tiền, dọa cắt điện; người nhận đã đến công an xã để xác minh.",
+      "loai": "vu_viec",
+      "nguon": "Cổng thông tin Bộ Công an",
+      "url": "https://www.bocongan.gov.vn/bai-viet/cong-an-tinh-quang-ngai-kip-thoi-ngan-chan-nguoi-dan-truoc-cac-thu-doan-lua-dao-tren-khong-gian-mang-1787386825",
+      "ngonNgu": "vi",
+      "tinNhanNguyenVan": false
+    },
+    {
+      "id": "lao_dong_nuoc_ngoai",
+      "tieuDe": "Hứa đưa đi lao động nước ngoài và nhận tiền trước",
+      "tomTat": "Người chào mời hứa làm thủ tục và cam kết thời gian xuất cảnh, yêu cầu người có nhu cầu giao tiền trước; công an thông báo đã khởi tố vụ việc.",
+      "loai": "vu_viec",
+      "nguon": "Cổng thông tin Bộ Công an",
+      "url": "https://www.bocongan.gov.vn/bai-viet/khoi-to-doi-tuong-lua-dao-264-trieu-dong-bang-thu-doan-dua-nguoi-di-lao-dong-tai-han-quoc-1789089726",
+      "ngonNgu": "vi",
+      "tinNhanNguyenVan": false
+    },
+    {
+      "id": "bhxh_vssid",
+      "tieuDe": "Giả cán bộ hướng dẫn tích hợp quyền lợi BHXH",
+      "tomTat": "Người tự xưng cán bộ BHXH hoặc chính quyền kết bạn qua Zalo, thông báo liên kết quyền lợi bảo hiểm với ứng dụng; cơ quan BHXH cảnh báo không cài tệp lạ hoặc cấp quyền điều khiển.",
+      "loai": "canh_bao",
+      "nguon": "Báo Chính phủ",
+      "url": "https://cms.baochinhphu.vn/canh-bao-nhung-thu-doan-lua-dao-moi-lien-quan-den-bhxh-bhyt-102261012160951962.htm",
+      "ngonNgu": "vi",
+      "tinNhanNguyenVan": false
+    }
+  ]
+}

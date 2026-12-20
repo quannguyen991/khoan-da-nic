@@ -39,6 +39,7 @@ const { timCum, timMoiCum } = require('./chuan-hoa');
 const { laTinHieu } = require('../analysis/signal-registry');
 const { boDau } = require('../analysis/context-builder');
 const { laPhuDinh } = require('../analysis/direct-precheck');
+const { napTriThucLienHe } = require('../analysis/contact-indicator-analyzer');
 
 /** Ba mức, xếp theo độ cảnh giác tăng dần. Dùng để lấy MAX, không bao giờ MIN. */
 const THU_TU_NHAN = Object.freeze(['CHUA_THAY', 'NGHI_NGO', 'CAO']);
@@ -49,8 +50,12 @@ const nangNhan = (a, b) => (THU_TU_NHAN.indexOf(b) > THU_TU_NHAN.indexOf(a) ? b 
  * đầu số dịch vụ KHÔNG khớp mẫu này — đó chính là điều LUẬT R9 dựa vào.
  */
 const RE_SO_DI_DONG = /^(?:\+?84|0)(3[2-9]|5[2689]|7[06-9]|8[1-9]|9[0-46-9])\d{7}$/;
+const RE_VOIP_QUOC_TE_RUI_RO = /^\+(?:00|870|881|882|883|224|231|234|247|252|371|375|855|856|95|63)\d{6,}$/;
+const RE_EMAIL_T0 = /\b[a-z0-9._%+-]{1,64}@([a-z0-9.-]+\.[a-z]{2,18})\b/gi;
+const RE_EMAIL_TLD_CAO = /\.(?:top|xyz|icu|tk|ml|ga|cf|gq|click|cfd|sbs)$/i;
 
 const laSoDiDong = (nguoiGui = '') => RE_SO_DI_DONG.test(String(nguoiGui).replace(/[\s.-]/g, ''));
+const laSoVoipQuocTeRuiRo = (nguoiGui = '') => RE_VOIP_QUOC_TE_RUI_RO.test(String(nguoiGui).replace(/[\s.-]/g, ''));
 
 /** Người gửi là brandname chữ (VIETCOMBANK, VNPT) — không phải số. */
 const laBrandname = (nguoiGui = '') => /[a-zA-Z]/.test(String(nguoiGui)) && !/^\+?\d/.test(String(nguoiGui).trim());
@@ -74,11 +79,12 @@ const LUAT = Object.freeze([
      */
     khop({ ban, tang1, luat }) {
       const cum = timCum(ban, luat.maoDanh);
-      if (!cum) return null;
+      const coSmsTruTienLa = /\b(?:tk|stk)\b[^.]{0,36}\b(?:bi tru|tru phi|tam khoa|bi khoa|co van de)\b|\b(?:ko|k0)\s*phai\b[^.]{0,36}\b(?:huy|xac nhan|bam link|vao link)\b/.test(ban.khongDau);
+      if (!cum && !coSmsTruTienLa) return null;
       const ngoai = tang1.urls.filter((u) => !u.trongAllowlist);
       if (ngoai.length === 0) return null;
       return {
-        bangChung: { cum, tenMien: ngoai.map((u) => u.reg) },
+        bangChung: { cum: cum || 'sms_tru_tien_rut_gon', tenMien: ngoai.map((u) => u.reg) },
         tinHieu: ['ID_AUTHORITY_IMPERSONATION',
           ...(ngoai.some((u) => u.lechThuongHieu) ? ['WEB_BRAND_DOMAIN_MISMATCH'] : [])],
       };
@@ -98,14 +104,23 @@ const LUAT = Object.freeze([
      * này còn đi thẳng lên `PROTECTED_CRITICAL` chứ không chỉ là nhãn CAO.
      */
     khop({ ban, tang1, luat }) {
-      const apk = tang1.urls.filter((u) => u.laApk && !u.laKhoChinhThuc);
+      const laFileChayNguyHiem = (u) => (u.laApk || /\.(?:apk|msi|exe|bat|vbs|ps1|lnk|iso|scr)(?:[?#]|$)/i.test(String(u.url || ''))) && !u.laKhoChinhThuc;
+      const apk = tang1.urls.filter(laFileChayNguyHiem);
       const moiCai = timCum(ban, luat.caiApp);
       const coLinkNgoaiKho = tang1.urls.some((u) => !u.laKhoChinhThuc);
-      if (apk.length === 0 && !(moiCai && coLinkNgoaiKho)) return null;
+      const laTinCanhBao = /\b(?:canh giac|canh bao|tuyet doi khong|khong lam theo|khuyen cao)\b/.test(ban.khongDau);
+      const coClickFixLenh = !laTinCanhBao
+        && (
+          (/\b(?:powershell|mshta|wscript|certutil|rundll32)\b/.test(ban.khongDau)
+            && /\b(?:win\s*\+?\s*r|windows(?:\s+key)?\s*(?:\+|and\s+press)?\s*r|hop thoai run|run box|to hop phim|copy lenh|dan lenh|not a robot|khong phai robot|paste command|run command|as administrator|activation script)\b/.test(ban.khongDau))
+          || (/\b(?:open terminal|launch terminal|open spotlight|command\s*\+?\s*space)\b/.test(ban.khongDau)
+            && /\b(?:curl|bash|setup command|sh)\b/.test(ban.khongDau))
+        );
+      if (apk.length === 0 && !(moiCai && coLinkNgoaiKho) && !coClickFixLenh) return null;
       return {
         bangChung: {
           apk: apk.map((u) => u.url),
-          cum: moiCai || null,
+          cum: moiCai || (coClickFixLenh ? 'clickfix_command' : null),
         },
         tinHieu: ['DEV_INSTALL_APK_UNKNOWN', 'WEB_NONOFFICIAL_APP_SOURCE'],
       };
@@ -137,16 +152,38 @@ const LUAT = Object.freeze([
      * Hai đường vào: lệch thương hiệu (tên hãng trong hostname mà eTLD+1 không
      * phải của hãng) và nhái theo khoảng cách chỉnh sửa ≤ 2.
      */
-    khop({ tang1 }) {
+    khop({ ban, tang1 }) {
       const nhai = tang1.urls.filter((u) => u.lechThuongHieu || u.nhaiGan);
-      if (nhai.length === 0) return null;
-      return {
-        bangChung: {
-          tenMien: nhai.map((u) => u.reg),
-          giong: nhai.map((u) => u.nhaiGan?.giong || u.lechThuongHieu).filter(Boolean),
-        },
-        tinHieu: ['WEB_BRAND_DOMAIN_MISMATCH'],
-      };
+      if (nhai.length > 0) {
+        return {
+          bangChung: {
+            tenMien: nhai.map((u) => u.reg),
+            giong: nhai.map((u) => u.nhaiGan?.giong || u.lechThuongHieu).filter(Boolean),
+          },
+          tinHieu: ['WEB_BRAND_DOMAIN_MISMATCH'],
+        };
+      }
+      const goc = String(ban?.goc || '');
+      if (goc.includes('@')) {
+        const kb = napTriThucLienHe();
+        RE_EMAIL_T0.lastIndex = 0;
+        let m;
+        const hitEmailDomains = [];
+        while ((m = RE_EMAIL_T0.exec(goc)) !== null) {
+          const dom = m[1].toLowerCase();
+          if (/\.(?:gov|edu)(?:\.[a-z]{2})?$/i.test(dom)) continue;
+          if (kb.disposableSet.has(dom) || RE_EMAIL_TLD_CAO.test(dom)) {
+            hitEmailDomains.push(dom);
+          }
+        }
+        if (hitEmailDomains.length > 0) {
+          return {
+            bangChung: { tenMien: [...new Set(hitEmailDomains)], giong: 'disposable_or_risky_email' },
+            tinHieu: ['WEB_BRAND_DOMAIN_MISMATCH'],
+          };
+        }
+      }
+      return null;
     },
   },
 
@@ -232,10 +269,13 @@ const LUAT = Object.freeze([
         || tang1.soTien.length > 0
         || tang1.urls.length > 0
         || Boolean(timCum(ban, luat.maXacThucDoiTuong))
-        || Boolean(timCum(ban, luat.caiApp));
+        || Boolean(timCum(ban, luat.caiApp))
+        || Boolean(timCum(ban, luat.hoDieuKhienApp))
+        || Boolean(timCum(ban, luat.hoMaQr));
+      const coCachLy = /tự cách ly|cấm liên hệ|không liên hệ người nhà|không được liên hệ gia đình|ngắt liên lạc|khách sạn một mình|nhà nghỉ ở một mình|phòng riêng đóng cửa|không được tắt camera|zoom điều tra|video thẩm vấn|isolate yourself|stay isolated/.test(ban.thap);
       return {
         bangChung: { cum },
-        tinHieu: ['MAN_SECRECY'],
+        tinHieu: coCachLy ? ['MAN_SECRECY', 'MAN_ISOLATION'] : ['MAN_SECRECY'],
         san: coHanhDong ? 'CAO' : 'NGHI_NGO',
       };
     },
@@ -342,11 +382,21 @@ const LUAT = Object.freeze([
            */
           if (laPhuDinh(ban.khongDau, iYc)) continue;
           if (Math.abs(iYc - iDt) <= 40) {
-            const laThe = /thẻ|cvv|card/.test(dt);
-            const laMatKhau = /mật khẩu|pin|password/.test(dt);
+            const dtThap = boDau(dt);
+            const laSinhTrac = /khuon mat|faceid|sinh trac|cccd|can cuoc|ho chieu|chan dung|biometric|nfc/.test(dtThap);
+            const laThe = /so the|ma the|the tin dung|bao mat the|ba so sau the|3 so sau the|het han the|cvv|card/.test(dtThap);
+            const laMatKhau = /mat khau|\bpin\b|password|passcode|seed phrase|recovery phrase|mnemonic|private key|tu khoi phuc|ky tu khoi phuc|khoa rieng tu|bao mat vi|khoa vi/.test(dtThap);
             return {
               bangChung: { yeuCau: yc, doiTuong: dt },
-              tinHieu: [laThe ? 'CRED_CARD_SECRET' : laMatKhau ? 'CRED_PASSWORD_PIN' : 'CRED_OTP_SHARE'],
+              tinHieu: [
+                laSinhTrac
+                  ? 'CRED_ID_BIOMETRIC_DOCS'
+                  : laThe
+                    ? 'CRED_CARD_SECRET'
+                    : laMatKhau
+                      ? 'CRED_PASSWORD_PIN'
+                      : 'CRED_OTP_SHARE',
+              ],
             };
           }
         }
@@ -368,7 +418,7 @@ const LUAT = Object.freeze([
      * cho chị" và đôi khi đúng là nhân viên thật gọi từ máy riêng.
      */
     khop({ ban, luat, tin }) {
-      if (!laSoDiDong(tin.nguoiGui)) return null;
+      if (!laSoDiDong(tin.nguoiGui) && !laSoVoipQuocTeRuiRo(tin.nguoiGui)) return null;
       const cum = timCum(ban, luat.xungDanhToChuc) || timCum(ban, luat.maoDanh);
       if (!cum) return null;
       return { bangChung: { nguoiGui: che(tin.nguoiGui), cum }, tinHieu: [] };
@@ -575,11 +625,17 @@ const LUAT = Object.freeze([
     khop({ ban, luat }) {
       const app = timCum(ban, luat.hoDieuKhienApp);
       const cum = timCum(ban, luat.hoDieuKhienCum);
-      if (!app && !cum) return null;
+      const coUssdChuyenCuocGoi = /\*{1,2}(?:21|61|62|67)\*\d|#21#/.test(String(ban.goc || ban.thap || ''));
+      const coChamNfcCccd = /(?:^|[^a-z0-9])(?:cham(?: mat sau)? the|ap(?: mat sau)? the|quet nfc)\b[^.]{0,42}(?:mat sau|lung may|cccd|can cuoc|atm|ngan hang)/.test(ban.khongDau);
+      if (!app && !cum && !coUssdChuyenCuocGoi && !coChamNfcCccd) return null;
+      const tinHieu = [];
+      if (app) tinHieu.push('DEV_REMOTE_CONTROL_APP');
+      if (coUssdChuyenCuocGoi) tinHieu.push('DEV_CALL_FORWARD');
+      if (coChamNfcCccd) tinHieu.push('CRED_ID_BIOMETRIC_DOCS');
       return {
-        bangChung: { app: app || null, cum: cum || null },
-        tinHieu: app ? ['DEV_REMOTE_CONTROL_APP'] : [],
-        san: app ? 'CAO' : 'NGHI_NGO',
+        bangChung: { app: app || null, cum: cum || (coUssdChuyenCuocGoi ? 'ussd_call_forward' : coChamNfcCccd ? 'nfc_tap' : null) },
+        tinHieu,
+        san: (app || coUssdChuyenCuocGoi || coChamNfcCccd) ? 'CAO' : 'NGHI_NGO',
       };
     },
   },
@@ -630,8 +686,10 @@ const LUAT = Object.freeze([
     khop({ ban, tang1, luat }) {
       const cum = timCum(ban, luat.hoDoaNat);
       if (!cum) return null;
-      const coTien = tang1.soTien.length > 0 || tang1.soTaiKhoan.length > 0;
-      const laHinhAnh = /hình ảnh|clip|ảnh nhạy cảm|video riêng|photos/i.test(cum);
+      const coTien = tang1.soTien.length > 0
+        || tang1.soTaiKhoan.length > 0
+        || /tien chuoc|nop tien chung minh|chung minh tai chinh trong sach|chung minh vo toi/.test(ban.khongDau);
+      const laHinhAnh = /hình ảnh|clip|ảnh nhạy cảm|video riêng|photos|ảnh ghép|deepfake|ghép mặt|bêu tên|lộ ảnh/i.test(cum);
       return {
         bangChung: { cum },
         tinHieu: coTien
