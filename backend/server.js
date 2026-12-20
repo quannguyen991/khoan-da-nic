@@ -2036,7 +2036,7 @@ app.get('/api/suc-khoe', async (req, res) => {
      * CHỮ ĐEM ĐỌC đi sang Google. Chỉ báo có/không; `false` ⇒ máy thiếu giọng
      * Việt thì màn hình nói thật là chưa đọc được.
      */
-    giongDocMayChu: Boolean(process.env.GEMINI_API_KEY),
+    giongDocMayChu: require('./src/go-bang-am-thanh').layKhoaGeminiList(process.env).length > 0,
   });
 });
 

@@ -102,6 +102,28 @@ test('goBangAmThanh báo AI_NOT_CONFIGURED khi thiếu khoá và gỡ băng đú
   );
   assert.equal(rong.ok, false);
   assert.equal(rong.maLoi, 'KHONG_CO_TIENG_NOI');
+
+  // Xoay vòng qua GOOGLE_AI_STUDIO_KEY_1..N khi key trước gặp 429
+  const goiThuTu = [];
+  const xoay = await goBangAmThanh(
+    { base64: 'UklGRg==', mimeType: 'audio/wav' },
+    {
+      env: { GOOGLE_AI_STUDIO_KEY_1: 'k1', GOOGLE_AI_STUDIO_KEY_2: 'k2' },
+      goi: async (_url, opts) => {
+        goiThuTu.push(opts.headers['x-goog-api-key']);
+        if (opts.headers['x-goog-api-key'] === 'k1') {
+          return { ok: false, status: 429, json: async () => ({}) };
+        }
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ candidates: [{ content: { parts: [{ text: 'Đọc mã OTP cho cháu.' }] } }] }),
+        };
+      },
+    },
+  );
+  assert.equal(xoay.ok, true);
+  assert.deepEqual(goiThuTu, ['k1', 'k2']);
 });
 
 test('POST /api/analyze xử lý amThanh đúng §4.3 và §6.8', async () => {

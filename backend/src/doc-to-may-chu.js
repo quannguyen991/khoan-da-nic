@@ -22,6 +22,8 @@
  * sang Google, nên `/api/suc-khoe` báo `giongDocMayChu` để nói thật điều đó.
  */
 
+const { layKhoaGeminiList } = require('./go-bang-am-thanh');
+
 const GOC = 'https://generativelanguage.googleapis.com/v1beta';
 const TOI_DA_KY_TU = 700;
 const HAN_MS = 25_000;
@@ -70,11 +72,11 @@ function bocWav(pcm, tanSo = 24_000) {
  * đặt `TTS_MODEL` thì dùng đúng tên đó.
  */
 let modelDaTim = null;
-function timModel(env, goi) {
+function timModel(env, goi, key) {
   if (env.TTS_MODEL) return Promise.resolve(env.TTS_MODEL);
   if (!modelDaTim) {
     modelDaTim = (async () => {
-      const r = await goi(`${GOC}/models?pageSize=1000`, { headers: { 'x-goog-api-key': env.GEMINI_API_KEY } });
+      const r = await goi(`${GOC}/models?pageSize=1000`, { headers: { 'x-goog-api-key': key } });
       if (!r.ok) throw new Error(`models ${r.status}`);
       const j = await r.json();
       const ten = (j.models || [])
@@ -99,22 +101,23 @@ const dem = new Map();
  * `goi` tiêm được để test không ra mạng.
  */
 async function docToMayChu({ chu, ngonNgu }, { env = process.env, goi = fetch } = {}) {
-  if (!env.GEMINI_API_KEY) throw new LoiDocTo('MAY_CHU_CHUA_CO_GIONG', 503);
+  const keys = layKhoaGeminiList(env);
+  if (keys.length === 0) throw new LoiDocTo('MAY_CHU_CHUA_CO_GIONG', 503);
 
   const khoa = `${ngonNgu}|${chu}`;
   if (dem.has(khoa)) return dem.get(khoa);
 
-  const model = await timModel(env, goi);
+  const model = await timModel(env, goi, keys[0]);
   const giong = env.TTS_GIONG || 'Kore';
 
-  const gui = async (coMaNgonNgu) => {
+  const gui = async (key, coMaNgonNgu) => {
     const ctl = new AbortController();
     const hen = setTimeout(() => ctl.abort(), HAN_MS);
     try {
       return await goi(`${GOC}/models/${encodeURIComponent(model)}:generateContent`, {
         method: 'POST',
         signal: ctl.signal,
-        headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+        headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
         body: JSON.stringify({
           contents: [{ parts: [{ text: chu }] }],
           generationConfig: {
@@ -132,15 +135,20 @@ async function docToMayChu({ chu, ngonNgu }, { env = process.env, goi = fetch } 
     }
   };
 
-  let r;
-  try {
-    r = await gui(true);
-    // Bản API cũ không biết `languageCode` và trả 400 — thử lại một lần không có nó.
-    if (r.status === 400) r = await gui(false);
-  } catch {
-    throw new LoiDocTo('MAY_CHU_DOC_HONG', 502);
+  let r = null;
+  for (const key of keys) {
+    try {
+      r = await gui(key, true);
+      // Bản API cũ không biết `languageCode` và trả 400 — thử lại một lần không có nó.
+      if (r.status === 400) r = await gui(key, false);
+    } catch {
+      r = null;
+      continue;
+    }
+    if (r.ok) break;
+    if (!(r.status === 429 || r.status === 401 || r.status === 403 || r.status >= 500)) break;
   }
-  if (!r.ok) throw new LoiDocTo('MAY_CHU_DOC_HONG', 502);
+  if (!r || !r.ok) throw new LoiDocTo('MAY_CHU_DOC_HONG', 502);
 
   const j = await r.json().catch(() => null);
   const phan = j?.candidates?.[0]?.content?.parts?.find((p) => p?.inlineData?.data);

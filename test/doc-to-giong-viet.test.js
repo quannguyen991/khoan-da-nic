@@ -108,9 +108,14 @@ test('§6.9 — mô-đun không ghi log chữ đem đọc', () => {
 });
 
 test('HTTP: thiếu khoá thì 503 kèm mã; chữ rỗng thì 400; /api/suc-khoe báo giongDocMayChu', async () => {
-  const cu = process.env.GEMINI_API_KEY;
-  delete process.env.GEMINI_API_KEY;
   const { app } = require('../backend/server');
+  const cu = {};
+  for (const k of Object.keys(process.env)) {
+    if (/^(?:GEMINI_API_KEYS?|GOOGLE_AI_STUDIO_KEY_\d+|GEMINI_API_KEY_\d+)$/.test(k)) {
+      cu[k] = process.env[k];
+      delete process.env[k];
+    }
+  }
   const sv = app.listen(0);
   await new Promise((r) => sv.once('listening', r));
   const goc = `http://127.0.0.1:${sv.address().port}`;
@@ -125,7 +130,7 @@ test('HTTP: thiếu khoá thì 503 kèm mã; chữ rỗng thì 400; /api/suc-kho
     assert.strictEqual(sk.giongDocMayChu, false);
   } finally {
     sv.close();
-    if (cu !== undefined) process.env.GEMINI_API_KEY = cu;
+    Object.assign(process.env, cu);
   }
 });
 

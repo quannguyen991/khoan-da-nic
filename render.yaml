@@ -272,8 +272,20 @@ services:
         sync: false
       - key: LLM_DU_PHONG_MODEL
         value: qwen2.5:7b
-      # ── Dự phòng 2: Gemini. Để trống thì bỏ qua. ──
+      # ── Dự phòng 2: Gemini (hỗ trợ 1 hoặc nhiều key: GEMINI_API_KEY, GEMINI_API_KEYS, GOOGLE_AI_STUDIO_KEY_1..N). Để trống thì bỏ qua. ──
       - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEYS
+        sync: false
+      - key: GOOGLE_AI_STUDIO_KEY_1
+        sync: false
+      - key: GOOGLE_AI_STUDIO_KEY_2
+        sync: false
+      - key: GOOGLE_AI_STUDIO_KEY_3
+        sync: false
+      - key: GOOGLE_AI_STUDIO_KEY_4
+        sync: false
+      - key: GOOGLE_AI_STUDIO_KEY_5
         sync: false
       # Cho phép bản APK / tên miền khác gọi vào. Để trống nếu chỉ chạy web.
       - key: KHOAN_DA_ORIGIN_THEM

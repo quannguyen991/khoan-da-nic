@@ -441,10 +441,16 @@ function layCacDuong(env = process.env) {
    * hết hạn mức thì khoá kia còn chạy. Mỗi khoá là một đường riêng để `ghiHong`
    * (khoá = base::model) không ngắt cả năm khoá vì một khoá. Thứ tự: khoá chính trước.
    */
+  const tuChuoi = (s) => (typeof s === 'string' ? s.split(/[\s,;]+/).map((x) => x.trim()).filter(Boolean) : []);
+  const dong = Object.keys(env)
+    .filter((t) => /^(?:GOOGLE_AI_STUDIO_KEY|GEMINI_API_KEY)_\d+$/.test(t))
+    .sort((a, b) => Number(a.match(/\d+$/)?.[0] || 0) - Number(b.match(/\d+$/)?.[0] || 0))
+    .flatMap((t) => tuChuoi(env[t]));
   const khoaGemini = [...new Set([
-    env.GEMINI_API_KEY,
-    ...Object.keys(env).filter((t) => /^GOOGLE_AI_STUDIO_KEY_\d+$/.test(t)).sort().map((t) => env[t]),
-  ].filter(Boolean))];
+    ...tuChuoi(env.GEMINI_API_KEY),
+    ...tuChuoi(env.GEMINI_API_KEYS),
+    ...dong,
+  ])];
   khoaGemini.forEach((key, i) => {
     if (ds.some((d) => d.noiChay === 'gemini' && d.key === key)) return;
     ds.push(duongGemini(env, key, i));
