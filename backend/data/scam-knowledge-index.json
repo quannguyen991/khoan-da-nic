@@ -1,21 +1,21 @@
 {
   "schemaVersion": "1.0.0",
-  "indexVersion": "2026.12.19+1",
+  "indexVersion": "2026.12.19+9",
   "sanitized": true,
   "zeroPiiVerified": true,
   "policyNote": "Metadata index of structured scam knowledge catalogs, multilingual evaluation suites, audio test manifests, and voice Co-Pilot scenarios. Contains zero personal data, raw phone numbers, emails, or account numbers.",
   "signalRegistryCount": 64,
   "summary": {
-    "dataCatalogCount": 14,
+    "dataCatalogCount": 28,
     "evalSuiteCount": 7,
-    "totalEvalJsonlFiles": 37,
-    "totalEvalRows": 5428,
-    "totalScamRows": 3606,
-    "totalBenignControlRows": 1822,
+    "totalEvalJsonlFiles": 49,
+    "totalEvalRows": 9964,
+    "totalScamRows": 6408,
+    "totalBenignControlRows": 3556,
     "evalRowsByLanguage": {
-      "vi": 3331,
-      "en": 1947,
-      "mixed": 150
+      "vi": 3479,
+      "en": 5585,
+      "mixed": 900
     },
     "voiceCopilotScenarioCount": 150,
     "voiceCopilotMultiTurnCount": 45,
@@ -37,8 +37,8 @@
         "vi",
         "en"
       ],
-      "sizeBytes": 6100,
-      "sha256Prefix": "sha256:b2d1-abe7-2ef9",
+      "sizeBytes": 6938,
+      "sha256Prefix": "sha256:d0e9-224c-eaaf",
       "summary": "Human-reviewed official Vietnamese government and police scam advisories surfaced in-app."
     },
     {
@@ -231,6 +231,180 @@
       "sizeBytes": 53034,
       "sha256Prefix": "sha256:f0fb-8ae2-01b0",
       "summary": "Phishing domains extracted from explicit URLs in real VN scam SMS and the Smishing dataset; allowlist, shorteners, shared hosts, ccSLDs and any domain seen in benign SMS removed. Consumed by /api/analyze (mien-lua-da-biet.js) and the 3-side Bloom snapshot 2026.12.19+1."
+    },
+    {
+      "id": "dfpi-real-crypto-cases-2026",
+      "path": "backend/data/dfpi-real-crypto-cases-2026.json",
+      "role": "real_victim_crypto_scam_narratives",
+      "version": "2026.12.19+7",
+      "languages": [
+        "en"
+      ],
+      "summary": "Real victim complaint narratives reported to California DFPI (many starting on Facebook/WhatsApp/Nextdoor/dating apps), PII-scrubbed.",
+      "sizeBytes": 748848,
+      "sha256Prefix": "sha256:8993-06e7-972d",
+      "recordCount": 643
+    },
+    {
+      "id": "recovery-scam-domains-2026",
+      "path": "backend/data/recovery-scam-domains-2026.json",
+      "role": "recovery_scam_domain_intel",
+      "version": "2026.12.19+7",
+      "languages": [
+        "en"
+      ],
+      "summary": "Public 2026 crypto recovery scam domains flagged by regulators including FCA clones (CC BY 4.0).",
+      "sizeBytes": 9253,
+      "sha256Prefix": "sha256:ef47-b80f-dd89",
+      "recordCount": 36
+    },
+    {
+      "id": "scam-dialogues-en-2026",
+      "path": "backend/data/scam-dialogues-en-2026.json",
+      "role": "multiturn_scam_call_dialogues",
+      "version": "2026.12.19+7",
+      "languages": [
+        "en"
+      ],
+      "summary": "Multi-turn scam and benign phone dialogues across SSN, refund, tech support, reward, delivery, insurance, telemarketing (Apache 2.0).",
+      "sizeBytes": 1677847,
+      "sha256Prefix": "sha256:8113-21bc-45aa",
+      "recordCount": 1284
+    },
+    {
+      "id": "phishing-benign-emails-2026",
+      "path": "backend/data/phishing-benign-emails-2026.json",
+      "role": "phishing_and_benign_email_corpus",
+      "version": "2026.12.19+7",
+      "languages": [
+        "en"
+      ],
+      "summary": "Balanced phishing and benign email corpus from darkknight25 (MIT) and zefang-liu (LGPL-3.0), PII-scrubbed.",
+      "sizeBytes": 929348,
+      "sha256Prefix": "sha256:f41a-d943-93de",
+      "recordCount": 1200
+    },
+    {
+      "id": "social-fb-press-wave7-2026-12",
+      "path": "backend/data/social-fb-press-wave7-2026-12.json",
+      "role": "wave7_social_and_cyber_press_advisories",
+      "version": "2026.12.19+7",
+      "languages": [
+        "vi",
+        "en"
+      ],
+      "summary": "Fresh Dec 2026 Vietnamese and global scam warnings from 18/18 live feeds (VTV, VnExpress, Tuổi Trẻ, Thanh Niên, SGGP, ChongLuaDao, KnowBe4, ESET, Unit 42, Malwarebytes, Proofpoint, FTC, GOV.UK, NCSC UK).",
+      "sizeBytes": 80104,
+      "sha256Prefix": "sha256:4f92-da1f-5775",
+      "recordCount": 127
+    },
+    {
+      "id": "sms-otp-spam-2026",
+      "path": "backend/data/sms-otp-spam-2026.json",
+      "role": "sms_otp_spam_and_valid_benchmark",
+      "version": "2026.12.19+8",
+      "languages": [
+        "en"
+      ],
+      "summary": "9,992 unique valid OTP & OTP-spam SMS samples (alusci/sms-otp-spam-dataset, MIT, PII-scrubbed).",
+      "sizeBytes": 1420178,
+      "sha256Prefix": "sha256:9547-290f-b8dd",
+      "recordCount": 9992
+    },
+    {
+      "id": "scam-calls-8class-2026",
+      "path": "backend/data/scam-calls-8class-2026.json",
+      "role": "multiclass_scam_call_transcripts",
+      "version": "2026.12.19+8",
+      "languages": [
+        "mixed",
+        "en"
+      ],
+      "summary": "3,000 balanced multi-turn scam & benign phone call transcripts across 8 fraud classes (Malikawan512/scam-calls-8class).",
+      "sizeBytes": 2623542,
+      "sha256Prefix": "sha256:c2dd-f68d-e5e4",
+      "recordCount": 3000
+    },
+    {
+      "id": "social-eng-convos-2026",
+      "path": "backend/data/social-eng-convos-2026.json",
+      "role": "social_engineering_conversations",
+      "version": "2026.12.19+8",
+      "languages": [
+        "en"
+      ],
+      "summary": "Social engineering scam & benign conversation examples (Ngadou/social-engineering-convo, Apache 2.0).",
+      "sizeBytes": 3951,
+      "sha256Prefix": "sha256:01ec-f2a6-458d",
+      "recordCount": 10
+    },
+    {
+      "id": "aura-phishing-emails-2026",
+      "path": "backend/data/aura-phishing-emails-2026.json",
+      "role": "phishing_and_419_email_corpus",
+      "version": "2026.12.19+8",
+      "languages": [
+        "en"
+      ],
+      "summary": "1,200 real Nazario phishing & Nigerian 419 advance-fee fraud emails (kudzaiprichard/aura-phishing-email-corpus, CC BY 4.0).",
+      "sizeBytes": 1254818,
+      "sha256Prefix": "sha256:a5c0-6dd3-67b7",
+      "recordCount": 1200
+    },
+    {
+      "id": "scam-domains-wave8-2026",
+      "path": "backend/data/scam-domains-wave8-2026.json",
+      "role": "fresh_scam_fake_store_domain_feeds",
+      "version": "2026.12.19+8",
+      "languages": [
+        "en",
+        "vi"
+      ],
+      "summary": "24,000 additional unique phishing/scam/fake-store domains from Discord-AntiScam, Dogino, HaGeZi Fake, and RomainMarcoux (deduped vs phishing-domains-crawled).",
+      "sizeBytes": 608767,
+      "sha256Prefix": "sha256:6158-833a-66a0",
+      "recordCount": 24000
+    },
+    {
+      "id": "cyber-alerts-wave8-2026-12",
+      "path": "backend/data/cyber-alerts-wave8-2026-12.json",
+      "role": "global_agency_and_vn_financial_alerts",
+      "version": "2026.12.19+8",
+      "languages": [
+        "vi",
+        "en"
+      ],
+      "summary": "Fresh alerts from US SEC, FBI IC3 CSA, Canadian CCCS, Kaspersky, and Vietnamese financial/tech press.",
+      "sizeBytes": 24539,
+      "sha256Prefix": "sha256:47ba-00da-0486",
+      "recordCount": 36
+    },
+    {
+      "id": "jobkavach-scams-2026",
+      "path": "backend/data/jobkavach-scams-2026.json",
+      "role": "job_scam_and_legit_benchmark",
+      "version": "2026.12.19+9",
+      "languages": [
+        "mixed",
+        "en"
+      ],
+      "summary": "6,080 unique job scam & benign recruitment messages with red-flag metadata (srujansrutha/jobkavach-india-job-scams, CC BY 4.0).",
+      "sizeBytes": 4092825,
+      "sha256Prefix": "sha256:bc8e-3b39-50e7",
+      "recordCount": 6080
+    },
+    {
+      "id": "real-sms-vn-domains-2026",
+      "path": "backend/data/real-sms-vn-domains-2026.json",
+      "role": "extracted_vn_sms_phishing_domains",
+      "version": "2026.12.19+9",
+      "languages": [
+        "vi"
+      ],
+      "summary": "360 real phishing domains extracted from Vietnamese SMS scam messages and synced into the 3-way Bloom filter (2026.12.19+9).",
+      "sizeBytes": 9897,
+      "sha256Prefix": "sha256:040e-ceae-ba50",
+      "recordCount": 360
     }
   ],
   "evalSuites": [
@@ -380,14 +554,14 @@
       "path": "eval/thu-doan-2026",
       "purpose": "tactics_and_adversarial_suite",
       "description": "2025-2026 emerging scam tactics plus bilingual adversarial obfuscation, leetspeak, VN dialects, elder grooming, and counterfactual benign controls.",
-      "fileCount": 9,
-      "rowCount": 716,
-      "scamCount": 620,
-      "benignControlCount": 96,
-      "distinctFamilyCount": 86,
+      "fileCount": 10,
+      "rowCount": 836,
+      "scamCount": 710,
+      "benignControlCount": 126,
+      "distinctFamilyCount": 195,
       "languages": {
-        "vi": 476,
-        "en": 162,
+        "vi": 544,
+        "en": 214,
         "mixed": 78
       },
       "files": [
@@ -490,6 +664,17 @@
             "en": 52
           },
           "sha256Prefix": "sha256:3698-34dc-cd3a"
+        },
+        {
+          "path": "eval/thu-doan-2026/scam-wave7-fb-global-2026.jsonl",
+          "rowCount": 120,
+          "scamCount": 90,
+          "benignControlCount": 30,
+          "languages": {
+            "vi": 68,
+            "en": 52
+          },
+          "sha256Prefix": "sha256:0844-01b0-c72a"
         }
       ]
     },
@@ -560,14 +745,14 @@
       "path": "eval/bao-chi",
       "purpose": "press_and_advisory_suite",
       "description": "Press and agency advisory-derived real-world scam utterances across VN and international sources.",
-      "fileCount": 8,
-      "rowCount": 801,
-      "scamCount": 721,
+      "fileCount": 10,
+      "rowCount": 957,
+      "scamCount": 877,
       "benignControlCount": 80,
-      "distinctFamilyCount": 71,
+      "distinctFamilyCount": 74,
       "languages": {
-        "vi": 503,
-        "en": 298
+        "vi": 583,
+        "en": 374
       },
       "files": [
         {
@@ -650,6 +835,28 @@
             "vi": 83
           },
           "sha256Prefix": "sha256:39b8-0ce4-5aea"
+        },
+        {
+          "path": "eval/bao-chi/bao-chi-wave7-2026-12.jsonl",
+          "rowCount": 120,
+          "scamCount": 120,
+          "benignControlCount": 0,
+          "languages": {
+            "vi": 57,
+            "en": 63
+          },
+          "sha256Prefix": "sha256:e4d7-b408-e191"
+        },
+        {
+          "path": "eval/bao-chi/bao-chi-wave8-2026-12.jsonl",
+          "rowCount": 36,
+          "scamCount": 36,
+          "benignControlCount": 0,
+          "languages": {
+            "en": 13,
+            "vi": 23
+          },
+          "sha256Prefix": "sha256:7279-897c-72da"
         }
       ]
     },
@@ -710,14 +917,15 @@
       "path": "eval/du-lieu-mo",
       "purpose": "open_real_sms_benchmark",
       "description": "Public open-source real-world Vietnamese & English SMS scam/smishing and benign ham benchmark (nguon=du_lieu_mo, never nguon=that).",
-      "fileCount": 2,
-      "rowCount": 2596,
-      "scamCount": 1296,
-      "benignControlCount": 1300,
-      "distinctFamilyCount": 21,
+      "fileCount": 11,
+      "rowCount": 6856,
+      "scamCount": 3852,
+      "benignControlCount": 3004,
+      "distinctFamilyCount": 64,
       "languages": {
         "vi": 1396,
-        "en": 1200
+        "en": 4710,
+        "mixed": 750
       },
       "files": [
         {
@@ -739,6 +947,97 @@
             "en": 1200
           },
           "sha256Prefix": "sha256:aac9-ccd1-8914"
+        },
+        {
+          "path": "eval/du-lieu-mo/dfpi-real-cases-2026.jsonl",
+          "rowCount": 350,
+          "scamCount": 350,
+          "benignControlCount": 0,
+          "languages": {
+            "en": 350
+          },
+          "sha256Prefix": "sha256:2777-5c9b-36ff"
+        },
+        {
+          "path": "eval/du-lieu-mo/scam-dialogues-en-2026.jsonl",
+          "rowCount": 500,
+          "scamCount": 250,
+          "benignControlCount": 250,
+          "languages": {
+            "en": 500
+          },
+          "sha256Prefix": "sha256:929a-c857-1e2d"
+        },
+        {
+          "path": "eval/du-lieu-mo/phishing-benign-emails-2026.jsonl",
+          "rowCount": 800,
+          "scamCount": 400,
+          "benignControlCount": 400,
+          "languages": {
+            "en": 800
+          },
+          "sha256Prefix": "sha256:6847-11b4-347e"
+        },
+        {
+          "path": "eval/du-lieu-mo/job-scams-en-2026.jsonl",
+          "rowCount": 500,
+          "scamCount": 250,
+          "benignControlCount": 250,
+          "languages": {
+            "en": 500
+          },
+          "sha256Prefix": "sha256:b114-96d5-3693"
+        },
+        {
+          "path": "eval/du-lieu-mo/sms-otp-spam-2026.jsonl",
+          "rowCount": 600,
+          "scamCount": 300,
+          "benignControlCount": 300,
+          "languages": {
+            "en": 600
+          },
+          "sha256Prefix": "sha256:3fa4-e65e-f11c"
+        },
+        {
+          "path": "eval/du-lieu-mo/scam-calls-8class-2026.jsonl",
+          "rowCount": 500,
+          "scamCount": 250,
+          "benignControlCount": 250,
+          "languages": {
+            "mixed": 500
+          },
+          "sha256Prefix": "sha256:9097-9a04-8e59"
+        },
+        {
+          "path": "eval/du-lieu-mo/social-eng-convos-2026.jsonl",
+          "rowCount": 10,
+          "scamCount": 6,
+          "benignControlCount": 4,
+          "languages": {
+            "en": 10
+          },
+          "sha256Prefix": "sha256:3742-043c-f974"
+        },
+        {
+          "path": "eval/du-lieu-mo/aura-phishing-emails-2026.jsonl",
+          "rowCount": 500,
+          "scamCount": 500,
+          "benignControlCount": 0,
+          "languages": {
+            "en": 500
+          },
+          "sha256Prefix": "sha256:7e9a-424b-1bd8"
+        },
+        {
+          "path": "eval/du-lieu-mo/jobkavach-scams-2026.jsonl",
+          "rowCount": 500,
+          "scamCount": 250,
+          "benignControlCount": 250,
+          "languages": {
+            "mixed": 250,
+            "en": 250
+          },
+          "sha256Prefix": "sha256:1101-6e58-5d03"
         }
       ]
     }

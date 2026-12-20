@@ -227,7 +227,7 @@ function scrubRealMessage(rawText) {
 
   // Chạy anonymizer sẵn có của repo (giữ URL để phân tích phishing tên miền)
   const scrubbed = scrubPii(s, { preserveUrls: true, stripUnverifiedHotlines: false });
-  s = scrubbed.text || s;
+  s = scrubbed.scrubbedText || s;
 
   // Khử bổ sung SĐT VN/US/UK, số tài khoản, CCCD và email cá nhân còn sót
   s = s

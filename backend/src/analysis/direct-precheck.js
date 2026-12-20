@@ -57,7 +57,7 @@ const { laTinHieu } = require('./signal-registry');
 // 30/10/2026: + "yêu cầu / đòi / hỏi" — "Công an không yêu cầu CHUYỂN tiền" là lời dặn của cơ quan; trước đây
 // chỉ một từ đứng ngay trước chỗ khớp mới tính là phủ định nên "không yêu cầu chuyển" lọt thành
 // FIN_TRANSFER_REQUEST. Chỉ bỏ ĐÚNG cụm bị phủ định: lệnh sau dấu phẩy là một chỗ khớp khác và vẫn nổ.
-const PHU_DINH = /(khong|dung|chang|never|do not|cannot)\s*(can|phai|nen|duoc|bao gio)?\s*(yeu cau|doi hoi|doi|hoi)?\s*$/;
+const PHU_DINH = /(khong|dung|chang|never|do not|cannot)\s*(can|phai|nen|duoc|bao gio|or|call or ask you to)?\s*(yeu cau|doi hoi|doi|hoi|thu|bam vao|tai|chia se|gui|cung cap|install|share|send|pay|demand)?\s*$/;
 
 /**
  * "chớ" vẫn được bắt — nhưng CHỈ trên bản CÒN DẤU, nơi nó khác "cho".
@@ -68,38 +68,22 @@ const PHU_DINH_CO_DAU = /\b(chớ|đừng|chẳng|khỏi)\s*(cần|phải|nên|�
 const KHONG_PHAI_PHU_DINH = /[,;]|\bse\b|\bthi\b/;
 
 function laPhuDinh(text, viTri) {
-  const tho = text.slice(Math.max(0, viTri - 16), viTri);
+  const tho = text.slice(Math.max(0, viTri - 36), viTri);
   const truoc = boDau(tho);
 
-  /*
-   * ⚠️ `boDau` GIỮ NGUYÊN SỐ KÝ TỰ (đã kiểm), nên hai chuỗi cùng chỉ số — dùng
-   * chung một `KHONG_PHAI_PHU_DINH` là hợp lệ.
-   *
-   * Thử bản còn dấu trước: nó phân biệt được "chớ" với "cho". Nếu `text` đã là
-   * bản bỏ dấu thì nhánh này đơn giản là không khớp, và đó là hướng an toàn.
-   */
   const mDau = PHU_DINH_CO_DAU.exec(tho);
   if (mDau && !KHONG_PHAI_PHU_DINH.test(truoc.slice(mDau.index))) return true;
 
+  const cuaSo = boDau(text.slice(Math.max(0, viTri - 75), viTri));
+  if (/(?:khong bao gio|tuyet doi khong|will never|never share|never demand)[^.;:!?]{0,55}\b(?:thu|tai|bam|chia se|cung cap|install|share|pay|demand|wire|send|or)\b[^.;:!?]{0,30}$/.test(cuaSo)) {
+    if (!/\bneu\b[^,;.]{0,30}\b(?:khong|chua|ko)\b/.test(cuaSo)) return true;
+  }
+
   const m = PHU_DINH.exec(truoc);
   if (!m) return false;
-  /*
-   * ⚠️ "NẾU KHÔNG …" LÀ LỜI DOẠ, KHÔNG PHẢI PHỦ ĐỊNH — 24/9/2026.
-   * "sẽ cắt điện trong 2 giờ NẾU KHÔNG chuyển khoản 1.850.000đ vào tài khoản cá
-   * nhân" từng mất FIN_TRANSFER_REQUEST và ra "Chưa thấy dấu hiệu". Câu điều kiện
-   * "nếu không / không thì / kẻo" đang ĐÒI việc đó, không phải cấm nó. Cùng hướng
-   * sai an toàn đã ghi ở trên: thà bỏ sót một phủ định thật còn hơn vứt tín hiệu.
-   */
   if (/\bneu\s+(khong|chua|ko)\s*$/.test(truoc.slice(0, m.index + m[0].length))) return false;
-  /*
-   * 30/10/2026 — "NẾU HÔM NAY CHỊ KHÔNG chuyển 38 triệu vào tài khoản này thì hồ sơ chuyển sang công an":
-   * có chữ chen giữa "nếu" và "không" nên mẫu trên (đòi hai từ liền nhau) trượt, và cả lời doạ đòi nợ
-   * giả ra CHUA_THAY không một tín hiệu. Nhìn rộng hơn 16 ký tự, nhưng vẫn chặn ở dấu câu.
-   */
   const rong = boDau(text.slice(Math.max(0, viTri - 48), viTri));
   if (/\bneu\b[^,;.]{0,30}\b(khong|chua|ko)\s*(yeu cau|doi hoi|doi|hoi)?\s*$/.test(rong)) return false;
-  // Chỉ xét đoạn GIỮA từ phủ định và cụm. Dấu phẩy đứng TRƯỚC từ phủ định là
-  // chuyện khác: "Bác cứ bình tĩnh, không cần gấp đâu." vẫn là phủ định thật.
   return !KHONG_PHAI_PHU_DINH.test(truoc.slice(m.index));
 }
 
@@ -261,8 +245,8 @@ function biTatVoDieuKien(pack, signalId, doan) {
 
 /** C.4 — hai cơ chế tắt CÓ ĐIỀU KIỆN. Khác hẳn danh sách trên. */
 function biTatCoDieuKien(pack, signalId, opts) {
-  if (opts.verifiedChannel && pack.verifiedChannelSuppressed?.includes(signalId)) return true;
-  if (opts.verifiedRelationship && pack.verifiedRelationshipSuppressed?.includes(signalId)) return true;
+  if (opts?.verifiedChannel && pack.verifiedChannelSuppressed?.includes(signalId)) return true;
+  if (opts?.verifiedRelationship && pack.verifiedRelationshipSuppressed?.includes(signalId)) return true;
   return false;
 }
 
@@ -273,6 +257,13 @@ function biTatCoDieuKien(pack, signalId, opts) {
  */
 function directPrecheck(ctx, opts = {}) {
   const ra = new Map();
+  const toanVanFolded = (ctx.segments || []).map((s) => s.folded || '').join(' ');
+  const coLenhDoiOtpToanVan = /\b(?:doc to|doc ma|gui em|gui lai|gui ma|nhap ma|chup gui|cho chau|cho em|gui cho|read me|send me|give me|tell me)\b/.test(toanVanFolded)
+    || /https?:\/\//i.test(ctx.raw || toanVanFolded);
+  const coCanhBaoOtpToanVan = /(?:se mat tien|mat tien va thong tin|khong cung cap ma otp|khong chia se cho bat ky ai|chi nhap vao ung dung|se mat tai khoan|khuyen cao|canh bao:)\b/.test(toanVanFolded);
+  const coLenhTuVanToanVan = /\b(?:inbox ngay|chuyen ngay|chuyen truoc|gui ngay|tai ngay|cai ngay|cai app ngay|bam link|lien he zalo|click here|call now|install now|send now|pay now)\b/.test(toanVanFolded)
+    || /https?:\/\//i.test(ctx.raw || toanVanFolded);
+  const coKhuyenCaoToanVan = /(?:khuyen cao|tuyet doi khong (?:bam|tai|cai|cung cap|chuyen|chia se)|khong bao gio thu phi|canh giac voi cac fanpage|scam alert:|community safety reminder:|official tax agencies will never)\b/.test(toanVanFolded);
 
   for (const tenPack of ctx.activePacks) {
     const pack = layPack(tenPack);
@@ -308,6 +299,10 @@ function directPrecheck(ctx, opts = {}) {
         let batDuoc = null;
         for (const doan of doanList) {
           if (biTatVoDieuKien(pack, signalId, doan)) continue;
+          // Hàng rào ngữ pháp cho SMS cảnh báo OTP ngân hàng/Zalo thật (không có lệnh đòi mã hay URL ở BẤT KỲ đoạn nào)
+          if (signalId === 'CRED_OTP_SHARE' && coCanhBaoOtpToanVan && !coLenhDoiOtpToanVan) continue;
+          // Hàng rào ngữ pháp cho câu cảnh báo/tuyên truyền chính thức (phủ cả trường hợp tách câu tại ".apk", không tắt nếu bất kỳ đoạn nào có lệnh hành động hay URL)
+          if (/^(DEV_INSTALL_APK_UNKNOWN|DEV_REMOTE_CONTROL_APP|FIN_RECOVERY_FEE|ID_RECOVERY_SUPPORT_IMPERSONATION|FIN_GIFT_CARD_PAYMENT|FIN_CRYPTO_TRANSFER)$/.test(signalId) && coKhuyenCaoToanVan && !coLenhTuVanToanVan) continue;
 
           // Khớp trên bản chuẩn hoá trước; nếu trượt thì thử các biến thể OCR.
           const ungVien = [

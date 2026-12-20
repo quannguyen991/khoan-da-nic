@@ -366,6 +366,8 @@ function phanTichUrl(text = '') {
         'dpd', 'dpdcourier', 'courier', 'insurance', 'release', 'vin', 'vincheck', 'vehiclehistory',
         'unlock', 'campus', 'notes', 'recovery', 'reclaim', 'refund-portal', 'ticket', 'vebay',
         'phongve', 'homestay', 'datcoc', 'thuhoivon', 'congly', 'khieu-nai', 'tailieu', 'onthi',
+        'vietcom', 'vietcompriority', 'techcom', 'sacombank', 'vietinbamk', 'whastxpp', 'dropb0x',
+        'dropbox', 'priority', 'kyc', 'account', 'healthcare', 'charity', 'reward',
       ]);
       const hostNorm = host
         .replace(/1/g, 'l')
@@ -396,7 +398,7 @@ function phanTichUrl(text = '') {
       } else if (!laChinhThucGov && !laMienChinhThuc2026 && laTldRuiRo && (tokens.some((tk) => TOKEN_NHAI_RUI_RO.has(tk)) || normTokens.some((tk) => TOKEN_NHAI_RUI_RO.has(tk)))) {
         them('WEB_BRAND_DOMAIN_MISMATCH', host);
         daBatNhai = true;
-      } else if (!laChinhThucGov && !laMienChinhThuc2026 && /(^|[.-])(govdichvucong|dichvucong|bvgov|zcagov|vneid|vssid|phatnguoi|thuedientu|tongcucthue|vietpost|vnpost|findmy|appleid|etoken|huygoi|nanghanmuc|kiemtien|hoadondientu|walletconnect|wallet-connect|connect-wallet|airdropclaim|airdrop-claim|claim-airdrop|web3-airdrop|dapp-connect|connect-dapp|mint-nft|cloudflarecheck|humancaptcha|la-chargepay|chargepay|parkpay|nhan-tien|binhchon|meta-khieunai|meta-support|booking-confirm|airbnb-guest|find-iphone|claim-web3|web3-claim|claim-tokens|singpost|auspost|canadapost|linkt-au|mygov-ato|singpass|dart-charge|human-verify|vt-esim|interac-claim|metamask|trustwallet|pancakeswap|huy-hoivien|giao-hang-vn|ezpass-toll|secure-bank|member-card|card-cancel|remit-release|sync-vault|wallet-login|subprofile|fanpage-recover|copyright-appeal|zelle-business|payid-upgrade|dpdcourier|courier-insurance|seller-release|vincheck|vehicle-report|notes-unlock|recovery-center|thuhoivon|tailieu-onthi|khieu-nai)/.test(hostNorm)) {
+      } else if (!laChinhThucGov && !laMienChinhThuc2026 && /(^|[.-])(govdichvucong|dichvucong|bvgov|zcagov|vneid|vssid|phatnguoi|thuedientu|tongcucthue|vietpost|vnpost|findmy|appleid|etoken|huygoi|nanghanmuc|kiemtien|hoadondientu|walletconnect|wallet-connect|connect-wallet|airdropclaim|airdrop-claim|claim-airdrop|web3-airdrop|dapp-connect|connect-dapp|mint-nft|cloudflarecheck|humancaptcha|la-chargepay|chargepay|parkpay|nhan-tien|binhchon|meta-khieunai|meta-support|booking-confirm|airbnb-guest|find-iphone|claim-web3|web3-claim|claim-tokens|singpost|auspost|canadapost|linkt-au|mygov-ato|singpass|dart-charge|human-verify|vt-esim|interac-claim|metamask|trustwallet|pancakeswap|huy-hoivien|giao-hang-vn|ezpass-toll|secure-bank|member-card|card-cancel|remit-release|sync-vault|wallet-login|subprofile|fanpage-recover|copyright-appeal|zelle-business|payid-upgrade|dpdcourier|courier-insurance|seller-release|vincheck|vehicle-report|notes-unlock|recovery-center|thuhoivon|tailieu-onthi|khieu-nai|i-sacombank|vietinbamk|vietcompriority|vietcom-|tech-com-|whastxpp|dropb0x|secure-login-verify|irs-gov-refund|healthcare-login)/.test(hostNorm)) {
         them('WEB_BRAND_DOMAIN_MISMATCH', host);
         daBatNhai = true;
       } else if (!laChinhThucGov && !laMienChinhThuc2026 && hostNorm !== host && /(paypal|apple|microsoft|amazon|facebook|google|vietcombank|techcombank|mbbank|binance|coinbase|metamask|ezpass|bank|toll|ledger|trezor)/.test(hostNorm)) {

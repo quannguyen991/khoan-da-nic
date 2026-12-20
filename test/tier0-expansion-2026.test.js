@@ -26,15 +26,22 @@ test.beforeEach(() => {
   extRules.datLaiBoLocHash();
 });
 
-test('bo-luat-mac-dinh.json đã nâng cấp lên 2026.12.18+5 và giữ đủ danh sách không rỗng', () => {
-  assert.equal(MAC_DINH.phienBan, '2026.12.18+5');
+test('bo-luat-mac-dinh.json đã nâng cấp lên 2026.12.19+9 và giữ đủ danh sách không rỗng', () => {
+  assert.equal(MAC_DINH.phienBan, '2026.12.19+9');
   assert.ok(MAC_DINH.maoDanh.cum.includes('cán bộ xã'));
   assert.ok(MAC_DINH.maoDanh.cum.includes('e-zpass'));
   assert.ok(MAC_DINH.maoDanh.cum.includes('hmrc'));
+  assert.ok(MAC_DINH.maoDanh.cum.includes('vietcom priority'));
+  assert.ok(MAC_DINH.maoDanh.cum.includes('mailbox warning'));
   assert.ok(MAC_DINH.duoiMienRuiRo.duoi.includes('pro'));
   assert.ok(MAC_DINH.rutGon.tenMien.includes('qrco.de'));
   assert.ok(MAC_DINH.cum.doiMaXacThuc.veDoiTuong.includes('seed phrase'));
+  assert.ok(MAC_DINH.cum.caiApp.includes('invoice.exe'));
+  assert.ok(MAC_DINH.cum.biMat.includes('protected safe account'));
   assert.ok(MAC_DINH.hoKichBan.dieuKhienTuXa.app.includes('screenconnect'));
+  assert.ok(MAC_DINH.hoKichBan.doaNat.cum.includes('ghép ảnh cccd'));
+  assert.ok(MAC_DINH.hoKichBan.vieciNheLuongCao.cum.includes('thuê tài khoản ngân hàng'));
+  assert.ok(MAC_DINH.hoKichBan.dauTu.cum.includes('hợp đồng sở hữu kỳ nghỉ'));
 });
 
 test('Tầng 0 bắt chính xác các thủ đoạn lừa đảo 2025–2026 VN + EN', () => {

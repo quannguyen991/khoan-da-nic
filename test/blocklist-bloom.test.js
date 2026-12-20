@@ -149,9 +149,9 @@ test('đồng bộ 3 bên (Node blocklist-bloom / Extension tang0-rules / Androi
   assert.equal(extSnap.bloomBase64, nodeSnap.bloomBase64);
   assert.equal(extSnap.soLuong, nodeSnap.soLuong);
   assert.deepEqual([...extSnap.prefixes], [...nodeSnap.prefixes]);
-  assert.equal(nodeSnap.phienBan, '2026.12.19+1');
-  // 2026.12.19+1: không còn cắt 7.500 — đủ 9.702 miền crawl + 1.500 subdomain nền tảng + miền SMS thật.
-  assert.ok(nodeSnap.soLuong >= 11000, `cần >= 11000 prefix đồng bộ (thực tế ${nodeSnap.soLuong})`);
+  assert.equal(nodeSnap.phienBan, '2026.12.19+9');
+  // 2026.12.19+9: siêu tập của 2026.12.19+1 (9.702 miền crawl + 1.500 subdomain nền tảng + 288 miền SMS thật + 36 FCA recovery + 23 typosquat VN W9).
+  assert.ok(nodeSnap.soLuong >= 11500, `cần >= 11500 prefix đồng bộ (thực tế ${nodeSnap.soLuong})`);
 
   // Đối chiếu hằng số trong BoLocTenMien.java khớp bit-for-bit với Node & Extension
   const javaVer = boLoc.match(/PHIEN_BAN_HASH_MAC_DINH\s*=\s*"([^"]+)"/)?.[1];
@@ -167,7 +167,7 @@ test('đồng bộ 3 bên (Node blocklist-bloom / Extension tang0-rules / Androi
   assert.equal(javaK, nodeSnap.bloomK);
   assert.equal(javaB64, nodeSnap.bloomBase64);
   assert.equal(javaCount, nodeSnap.soLuong);
-  assert.ok(javaPrefixes.length >= 11000, `cần >= 11000 prefix trong Java (thực tế ${javaPrefixes.length})`);
+  assert.ok(javaPrefixes.length >= 11500, `cần >= 11500 prefix trong Java (thực tế ${javaPrefixes.length})`);
   assert.deepEqual(javaPrefixes, [...nodeSnap.prefixes]);
 
   // Kiểm chứng đủ 42 hash gốc/2026 VN + mẫu 7,500 tên miền crawl từ phishing-domains-crawled.json
@@ -204,6 +204,11 @@ test('đồng bộ 3 bên (Node blocklist-bloom / Extension tang0-rules / Androi
   for (const d of crawledSample) {
     assert.equal(matcher.kiemTra(d).khop, true, `Node matcher bỏ sót crawled domain ${d}`);
     assert.equal(extRules.kiemTraTenMienHash(d).khop, true, `Extension bỏ sót crawled domain ${d}`);
+  }
+
+  for (const w9Domain of ['i-sacombank.com', 'vietinbamk.com', 'whastxpp.vip', 'vietcompriority.com', 'recoverxonline.top', 'titanfundrecovery.com']) {
+    assert.equal(matcher.kiemTra(w9Domain).khop, true, `Node matcher bỏ sót Wave 9 domain ${w9Domain}`);
+    assert.equal(extRules.kiemTraTenMienHash(w9Domain).khop, true, `Extension bỏ sót Wave 9 domain ${w9Domain}`);
   }
 
   for (const clean of ['vietcombank.com.vn', 'dichvucong.gov.vn', 'csgt.vn', 'wikipedia.org']) {

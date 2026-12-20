@@ -27,7 +27,15 @@ const path = require('node:path');
 const bloom = require('../backend/src/detect/blocklist-bloom');
 
 const GOC = path.join(__dirname, '..');
-const PHIEN_BAN = '2026.12.19+1';
+const PHIEN_BAN = '2026.12.19+9';
+const VN_SMS_TYPOSQUATS_W9 = Object.freeze([
+  'vietinbamk.com', 'whastxpp.vip', 'vietcompriority.com', 'vietcompriority-diem.com',
+  'dichvuconggov-vn.com', 'dichvucongvn.com', 'dichvucongvngov.com', 'dichvucong-vn.com',
+  'gov-dichvucong.com', 'govvn-dichvucong.com', 'vndichvucong-gov.com', 'vndichvuconggov.com',
+  'thuedjentuu.vn', 'v-c-b-priority.com', 'vcb-doi-thuong.com', 'vcbankpriority.com',
+  'priority-vcb.com', 'diamond-vp-bank.com', 'vn-priority-tech.com', 'vp-diamond-vn-diem.com',
+  'vietcomi.com', 'vnptdiem.com', 'vaynhanhuytin.com',
+]);
 const TEP_NODE = path.join(GOC, 'backend', 'src', 'detect', 'blocklist-bloom.js');
 const TEP_EXT = path.join(GOC, 'extension', 'tang0-rules.js');
 const TEP_JAVA = path.join(GOC, 'android', 'app', 'src', 'main', 'java', 'vn', 'khoanda', 'app', 'BoLocTenMien.java');
@@ -38,16 +46,28 @@ function docJson(p) { return JSON.parse(fs.readFileSync(p, 'utf8')); }
 function dungGoi() {
   const crawl = docJson(path.join(GOC, 'backend', 'data', 'phishing-domains-crawled.json'));
   const sms = docJson(path.join(GOC, 'backend', 'data', 'phishing-domains-sms-that.json'));
+  const recovery = docJson(path.join(GOC, 'backend', 'data', 'recovery-scam-domains-2026.json'));
   const domains = [
     ...(crawl.domains || []),
     ...(crawl.subdomainsOnSharedHosts || []),
     ...(sms.domains || []),
+    ...(recovery.domains || []),
+    ...VN_SMS_TYPOSQUATS_W9,
   ];
   const goi = bloom.taoBoLocNhoGon(domains, {
     phienBan: PHIEN_BAN,
     extraPrefixes: [...bloom.BO_LOC_HASH_MAC_DINH.prefixes],
   });
-  return { goi, nguon: { crawl: crawl.domains.length, nenTang: crawl.subdomainsOnSharedHosts.length, sms: sms.domains.length } };
+  return {
+    goi,
+    nguon: {
+      crawl: crawl.domains.length,
+      nenTang: crawl.subdomainsOnSharedHosts.length,
+      sms: sms.domains.length,
+      recovery: (recovery.domains || []).length,
+      vnTyposquatW9: VN_SMS_TYPOSQUATS_W9.length,
+    },
+  };
 }
 
 function dongPrefixJs(prefixes, thut) {
@@ -131,7 +151,7 @@ function chay({ ghi = true } = {}) {
   if (mat.length) throw new Error(`snapshot mới làm MẤT ${mat.length} prefix cũ — dừng`);
   console.log(`[bloom] ${cu.phienBan} (${cu.soLuong}) → ${goi.phienBan} (${goi.soLuong}); `
     + `bits=${goi.bloomBits} k=${goi.bloomK} base64=${goi.bloomBase64.length} ký tự; `
-    + `nguồn crawl=${nguon.crawl} nền tảng=${nguon.nenTang} sms thật=${nguon.sms}`);
+    + `nguồn crawl=${nguon.crawl} nền tảng=${nguon.nenTang} sms thật=${nguon.sms} recovery=${nguon.recovery} typosquatW9=${nguon.vnTyposquatW9}`);
   if (!ghi) return goi;
   fs.writeFileSync(TEP_NODE, thayKhoiJs(fs.readFileSync(TEP_NODE, 'utf8'), goi, ''), 'utf8');
   fs.writeFileSync(TEP_EXT, thayKhoiJs(fs.readFileSync(TEP_EXT, 'utf8'), goi, '  '), 'utf8');

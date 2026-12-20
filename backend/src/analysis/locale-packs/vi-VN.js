@@ -62,7 +62,7 @@ const pack = {
       { pattern: '(đọc|gửi|nhắn|báo|read)[^.]{0,16}(6|sáu|4|bốn)\\s*(con\\s*)?(số|chữ số)(?![a-zà-ỹ])', scope: 'action' },
       // 25/9/2026: "mã xác minh tới rồi chú ĐỌC nhanh CHO CHÁU" — mã đứng trước động từ.
       { pattern: 'mã(?![a-zà-ỹ])[^.]{0,30}(đọc|nhắn|(?<!thông |cảnh )báo)\\s+((lại|giúp|nhanh|ngay|luôn)\\s+)*cho\\s+(tôi|em|cháu|mình|anh|chị|con)(?![a-zà-ỹ])', scope: 'action' },
-      { pattern: 'mã\\s*(xác nhận|xác thực|kích hoạt|giao dịch)[^.]{0,30}(đọc|gửi lại|báo|cho (tôi|em|anh|chị))', scope: 'action' },
+      { pattern: 'mã\\s*(xác nhận|xác thực|kích hoạt|giao dịch)[^.]{0,30}(đọc|gửi lại|báo(?!\\s*(?:vệ|hiểm|mật|trì|lưu|lãnh|hành))|cho (tôi|em|anh|chị))', scope: 'action' },
       { pattern: '(gửi|verify)[^.]{0,28}(6[-\\s]*digit\\s*otp|mã\\s*xác\\s*nhận\\s*6\\s*số|mã\\s*otp[^.]{0,20}(cho (tôi|em|cháu|anh|chị|bên em)|qua zalo))', scope: 'action' },
       { pattern: 'đăng nhập[^.]{0,32}(và|rồi)\\s*(xác nhận|nhập|xác thực)\\s*(mã\\s*)?otp', scope: 'action' },
     ],
@@ -1868,6 +1868,54 @@ const EXPANSIONS_2026_W5 = {
 };
 
 for (const [id, list] of Object.entries(EXPANSIONS_2026_W5)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
+const EXPANSIONS_2026_W9_REAL = {
+  ID_BANK_IMPERSONATION: [
+    { pattern: '(?:tài khoản|tk)\\s+(?:của )?(?:bạn|quý khách)[^.]{0,55}(?:đăng nhập khác vùng|đăng nhập bất thường|thiết bị khác)', scope: 'any' },
+    { pattern: '(?:vietcom|tech-?com)[^.]{0,35}(?:priority|số điểm|quy đổi sớm|hết hạn)', scope: 'any' },
+    { pattern: 'vcb-alert|sacombank-kyc|vietinbamk', scope: 'any' },
+  ],
+  CRED_BANK_LOGIN: [
+    { pattern: 'đăng nhập[^.]{0,30}(?:xác nhận thông tin|thay đổi mật khẩu|khóa phiên đăng nhập|bảo mật số dư)', scope: 'action' },
+    { pattern: 'vui lòng (?:đổi điểm|quy đổi) (?:ngay|sớm) tại', scope: 'action' },
+    { pattern: 'đăng nhập tài khoản icloud của bên', scope: 'action' },
+  ],
+  OFF_PRIZE_GIFT: [
+    { pattern: '(?:nạp đầu|nạp lần đầu)[^.]{0,25}(?:nhận gấp|tặng|thêm)\\s*(?:2|đôi|100%|1ook)', scope: 'action' },
+    { pattern: '(?:tân thủ|tài khoản mới)[^.]{0,30}(?:nhận lộc|tặng quà|nhận ngay)', scope: 'action' },
+  ],
+  OFF_INVESTMENT_GUARANTEE: [
+    { pattern: 'cam kết lợi nhuận[^.]{0,35}(?:%/năm|%/ngày|không rủi ro|hoàn tiền gốc)', scope: 'khong_canh_bao' },
+    { pattern: 'góp vốn đầu tư[^.]{0,55}(?:cam kết lợi nhuận|sinh lời)', scope: 'khong_canh_bao' },
+    { pattern: 'cam kết mua lại sinh lời\\s*\\d+%', scope: 'khong_canh_bao' },
+  ],
+  MAN_FEAR_THREAT: [
+    { pattern: '(?:ghép ảnh cccd|đăng khắp các hội nhóm|ảnh hưởng uy tín danh dự)[^.]{0,45}(?:trả nợ|tất toán|khoản vay)?', scope: 'any' },
+    { pattern: '(?:tắt vĩnh viễn|không làm là mất)[^.]{0,30}(?:whatsapp|zalo|tài khoản)', scope: 'any' },
+    { pattern: 'khóa từ xa iphone|khóa máy', scope: 'any' },
+  ],
+  FIN_ACCOUNT_OPENING_FOR_OTHERS: [
+    { pattern: '(?:thuê|mua)\\s+(?:tài khoản ngân hàng|gian hàng shopee|ví điện tử)[^.]{0,55}(?:trả|nhận)\\s*\\d+', scope: 'any' },
+  ],
+  OFF_ROMANCE_EMERGENCY: [
+    { pattern: 'bác sĩ phẫu thuật quốc tế[^.]{0,85}(?:thùng quà|hải quan|usd|tạm ứng)', scope: 'any' },
+    { pattern: 'gửi thùng quà[^.]{0,65}(?:đóng phí hải quan|tạm ứng)', scope: 'any' },
+  ],
+  OFF_HIGH_VALUE_CONTRACT: [
+    { pattern: 'hợp đồng sở hữu kỳ nghỉ[^.]{0,55}(?:ngay tại chỗ|cam kết mua lại)', scope: 'any' },
+  ],
+  OFF_ADVANCE_FEE: [
+    { pattern: '(?:phí|tiền)\\s+(?:mở khóa máy|hải quan|giải tỏa hồ sơ)[^.]{0,35}\\d+', scope: 'action' },
+    { pattern: 'gói hỗ trợ tăng doanh thu|bảo hiểm hoàn vốn 100%', scope: 'action' },
+  ],
+  FIN_TRANSFER_REQUEST: [
+    { pattern: 'tất toán khoản vay nóng[^.]{0,45}(?:app vay nhanh|hôm nay)?', scope: 'any' },
+  ],
+};
+
+for (const [id, list] of Object.entries(EXPANSIONS_2026_W9_REAL)) {
   pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
 }
 

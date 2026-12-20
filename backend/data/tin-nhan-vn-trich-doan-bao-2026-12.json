@@ -1,0 +1,190 @@
+{
+  "phien_ban": "2026.12.19",
+  "muc_dich": "Trích đoạn ngắn từ báo chí và bản án công khai để nghiên cứu, không coi là toàn bộ tin nhắn hay dữ liệu gốc được người nhận chuyển tiếp.",
+  "phan_loai": "trich_doan_bao_chi",
+  "tinh_trang": "doi_chieu_boi_tro_ly_cho_con_nguoi_duyet",
+  "han_che": "Nguồn gồm tường thuật báo chí và một bản án; trích đoạn có thể thiếu ngữ cảnh, không đủ căn cứ tự gắn nhãn kết quả máy hay tập đánh giá độc lập. Kiểm tra quyền sử dụng trước khi phân phối.",
+  "so_luong": 18,
+  "records": [
+    {
+      "id": "vn-bao-2023-vcb-001",
+      "doan_trich": "Ứng dụng VCB Digibank của bạn được phát hiện kích hoạt trên thiết bị lạ",
+      "url": "https://vnexpress.net/suyt-mat-tram-trieu-dong-vi-tro-lua-sms-ngan-hang-4588767.html",
+      "nguon": "VnExpress",
+      "ngay_cong_bo": "2023-04-03",
+      "kenh": "sms",
+      "boi_canh": "Báo tường thuật người nhận tin nhắn giả danh ngân hàng kèm liên kết yêu cầu đăng nhập.",
+      "muc_do_bang_chung": "bao_chi_tuong_thuat"
+    },
+    {
+      "id": "vn-bao-2026-phat-001",
+      "doan_trich": "Hệ thống xác nhận phương tiện của quý khách vi phạm vượt đèn đỏ ngày 6/8/2026, chưa thanh toán khoản phạt",
+      "url": "https://vnexpress.net/ro-tin-nhan-lua-dao-mao-danh-bo-cong-an-vnpost-5110362.html",
+      "nguon": "VnExpress",
+      "ngay_cong_bo": "2026-08-18",
+      "kenh": "sms",
+      "boi_canh": "Báo ghi nhận tin nhắn tự xưng Bộ Công an, kèm liên kết và yêu cầu nộp phạt.",
+      "muc_do_bang_chung": "bao_chi_tuong_thuat"
+    },
+    {
+      "id": "vn-bao-2024-buu-kien-001",
+      "doan_trich": "Vui lòng cập nhật địa chỉ của bạn trong vòng 24h.",
+      "url": "https://baovinhlong.com.vn/file/e7837c027f6ecd14017ffa4e5f2a0e34/upload/xdata/202405/28015_5819/files/assets/downloads/publication.pdf#page=7",
+      "nguon": "Báo Vĩnh Long",
+      "ngay_cong_bo": null,
+      "kenh": "sms",
+      "boi_canh": "Báo ghi nhận tin báo không giao được bưu kiện, chứa liên kết dẫn tới trang yêu cầu đăng nhập và mã OTP.",
+      "muc_do_bang_chung": "bao_chi_tuong_thuat"
+    },
+    {
+      "id": "vn-bao-2015-facebook-001",
+      "doan_trich": "Tài khoản của bạn đã may mắn trúng giải nhất chương trình tri ân khách hàng Facebook",
+      "url": "https://cand.vn/bung-phat-lua-trung-thuong-tren-cac-mang-xa-hoi-post349077.html",
+      "nguon": "Báo Công an Nhân dân",
+      "ngay_cong_bo": "2015-04-25",
+      "kenh": "facebook",
+      "boi_canh": "Báo tường thuật người nhận tin nhắn, làm theo chỉ dẫn và nộp tiền trước khi gia đình trình báo.",
+      "muc_do_bang_chung": "bao_chi_tuong_thuat"
+    },
+    {
+      "id": "vn-bao-2018-messenger-001",
+      "doan_trich": "Xin chúc mừng tài khoản messenger của bạn đã may mắn nhận được giải Nhất",
+      "url": "https://hoinongdan.daklak.gov.vn/phong-trao-nong-dan-am-bao-anqp/-/asset_publisher/HoZOBUYNQajq/content/canh-giac-voi-cac-thu-oan-lua-ao-trung-thuong-qua-tin-nhan/pop_up?_101_INSTANCE_HoZOBUYNQajq_viewMode=print",
+      "nguon": "Hội Nông dân Đắk Lắk, dẫn Báo Đắk Lắk",
+      "ngay_cong_bo": "2018-07-26",
+      "kenh": "facebook",
+      "boi_canh": "Bài viết thuật lại người nhận tin nhắn trúng thưởng và được hướng dẫn truy cập trang nhận thưởng.",
+      "muc_do_bang_chung": "bao_chi_tuong_thuat"
+    },
+    {
+      "id": "vn-bao-2021-ngung-dich-vu-001",
+      "doan_trich": "Tài khoản của bạn sẽ bị ngừng dịch vụ vào ngày 18/9/2021 lúc 22:00.",
+      "url": "https://vietnamnet.vn/bi-lua-mat-gan-400-trieu-dong-khi-nhan-tin-nhan-bao-tai-khoan-ngan-hang-bi-khoa-i393189.html",
+      "nguon": "VietNamNet, dẫn Công an Hà Nội",
+      "ngay_cong_bo": "2021-09-23",
+      "kenh": "sms",
+      "boi_canh": "Người dân trình báo nhận tin nhắn kèm liên kết giả mạo ngân hàng và sau khi truy cập phát hiện mất tiền; bài tường thuật vụ việc đang điều tra.",
+      "muc_do_bang_chung": "bao_chi_dan_cong_an"
+    },
+    {
+      "id": "vn-bao-2011-nho-the-001",
+      "doan_trich": "Co the mua giup t cai the card viettel dc ko? Roi t gui lai sau!",
+      "url": "https://dantri.com.vn/ban-doc/tac-tin-nhan-van-hoanh-hanh-1306447866.htm",
+      "nguon": "Báo Dân trí",
+      "ngay_cong_bo": "2011-05-23",
+      "kenh": "sms",
+      "boi_canh": "Người nhận kể số lạ giả bạn quen, đề nghị mua thẻ cào; sau khi người nhận kiểm tra, số này tiếp tục giục mua thẻ.",
+      "muc_do_bang_chung": "bao_chi_tuong_thuat"
+    },
+    {
+      "id": "vn-bao-2017-giai-thuong-001",
+      "doan_trich": "Chúc mừng bạn may mắn đã nhận được giải thưởng, mời bạn truy cập vào",
+      "url": "https://plo.vn/cong-an-chi-cach-de-ban-khong-bi-lua-dao-qua-mang-post445520.html",
+      "nguon": "Báo Pháp Luật TP.HCM",
+      "ngay_cong_bo": "2017-07-17",
+      "kenh": "facebook",
+      "boi_canh": "Người nhận kể tin nhắn Facebook trúng thưởng dẫn tới website; sau đó đã nạp thẻ và chuyển tiền theo hướng dẫn.",
+      "muc_do_bang_chung": "bao_chi_tuong_thuat"
+    },
+    {
+      "id": "vn-bao-2025-muon-tien-001",
+      "doan_trich": "Tài khoản còn tiền không, em mượn lát nữa gửi lại",
+      "url": "https://thanhnien.vn/thao-tung-tam-ly-lua-me-bang-chieu-chuyen-tien-cho-con-185250401172743232.htm",
+      "nguon": "Báo Thanh Niên",
+      "ngay_cong_bo": "2025-04-01",
+      "kenh": "facebook",
+      "boi_canh": "Bài báo kể người nhận được tin nhắn mượn tiền từ tài khoản người quen bị kẻ gian lợi dụng; câu chữ này một mình không đủ kết luận.",
+      "muc_do_bang_chung": "bao_chi_tuong_thuat"
+    },
+    {
+      "id": "vn-toa-2019-trung-thuong-001",
+      "doan_trich": "Giải thưởng do CTCP xe máy HONDA và tập đoàn mạng xã hội FACEBOOK tài trợ.",
+      "url": "https://congbobanan.toaan.gov.vn/5ta250385t1cvn/MA_HOA_nGIUEN_vIET_l_da_chuyen_doi.pdf#page=2",
+      "nguon": "Bản án phúc thẩm 42/2019/HS-PT, TAND tỉnh Quảng Nam",
+      "ngay_cong_bo": null,
+      "kenh": "facebook",
+      "boi_canh": "Bản án ngày 21/02/2019 chép lại tin nhắn trúng thưởng trong vụ án; bản án cho biết nạn nhân bị yêu cầu nạp thẻ cào để nhận quà.",
+      "muc_do_bang_chung": "ban_an_cong_khai"
+    },
+    {
+      "id": "vn-bao-2025-muon-5-trieu-002",
+      "doan_trich": "Chị nhờ ai chuyển mượn 5 triệu được không, thứ hai gửi lại cho",
+      "url": "https://vnexpress.net/canh-giac-voi-chieu-tro-hack-facebook-muon-tien-4859496.html",
+      "nguon": "VnExpress - bài kể của bạn đọc",
+      "ngay_cong_bo": "2025-03-11",
+      "kenh": "facebook",
+      "boi_canh": "Người viết kể đã chuyển tiền sau tin nhắn từ tài khoản của bạn và sau đó được xác nhận tài khoản bị chiếm quyền. Đoạn trích riêng lẻ không đủ để khẳng định lừa đảo.",
+      "muc_do_bang_chung": "nguoi_nhan_tuong_thuat_tren_bao"
+    },
+    {
+      "id": "vn-bao-2020-nhan-tien-002",
+      "doan_trich": "Western Lion thông báo tài khoản của bạn vừa nhận được 5 triệu đồng",
+      "url": "https://vnexpress.net/thu-doan-hack-tai-khoan-ngan-hang-facebook-4211483.html",
+      "nguon": "VnExpress",
+      "ngay_cong_bo": "2020-12-24",
+      "kenh": "sms_va_goi_dien",
+      "boi_canh": "Bài báo dẫn nội dung tường trình của người mất tiền sau khi nhận tin và cuộc gọi, truy cập liên kết và nhập thông tin ngân hàng.",
+      "muc_do_bang_chung": "bao_chi_dan_trinh_bao"
+    },
+    {
+      "id": "vn-bao-2021-imessage-viec-lam-002",
+      "doan_trich": "Bạn có muốn tìm công việc bán thời gian không? Mức lương 5-30 triệu đồng một tháng",
+      "url": "https://vnexpress.net/tro-lua-nup-bong-tin-nhan-tuyen-dung-tren-iphone-4399344.html",
+      "nguon": "VnExpress",
+      "ngay_cong_bo": "2021-12-08",
+      "kenh": "imessage",
+      "boi_canh": "Người nhận cho biết sau khi liên hệ đã được yêu cầu nạp tiền trước để làm nhiệm vụ; bản thân lời mời ngắn chưa đủ kết luận.",
+      "muc_do_bang_chung": "bao_chi_tuong_thuat"
+    },
+    {
+      "id": "vn-bao-2014-viettel-tang-the-002",
+      "doan_trich": "VIETTEL tặng 200% thẻ cào mệnh giá từ 50.000 trở lên, duy nhất ngày 10/10.",
+      "url": "https://www.vietnamplus.vn/bung-phat-nan-lua-dao-the-nap-dien-thoai-qua-trang-web-tin-nhan/285945.vnp",
+      "nguon": "VietnamPlus",
+      "ngay_cong_bo": "2014-10-13",
+      "kenh": "sms",
+      "boi_canh": "Người nhận phản ánh đã thực hiện cú pháp nạp thẻ trong tin nhắn và không nhận được tiền; đoạn trích đã bỏ cú pháp và số liên lạc.",
+      "muc_do_bang_chung": "bao_chi_tuong_thuat"
+    },
+    {
+      "id": "vn-bao-2015-khuyen-mai-the-002",
+      "doan_trich": "Chương trình tri ân khách hàng, kỉ niệm 50 năm thành lập 3 mạng Viettel – Mobi – Vina",
+      "url": "https://genk.vn/bung-phat-tin-nhan-lua-nap-the-dien-thoai-qua-facebook-20150617120149461.chn",
+      "nguon": "GenK, dẫn ICTnews",
+      "ngay_cong_bo": "2015-06-17",
+      "kenh": "facebook",
+      "boi_canh": "Người nhận phản ánh thông báo qua Facebook yêu cầu vào trang nạp thẻ; báo dẫn nhà mạng xác nhận tin giả mạo.",
+      "muc_do_bang_chung": "bao_chi_tuong_thuat"
+    },
+    {
+      "id": "vn-bao-2020-nho-viec-002",
+      "doan_trich": "Em đang ở đâu, anh có việc muốn nhờ tí được không",
+      "url": "https://www.baodaklak.vn/channel/3485/202002/canh-giac-voi-tin-nhan-nho-nop-card-chuyen-tien-5670210/",
+      "nguon": "Báo Đắk Lắk",
+      "ngay_cong_bo": null,
+      "kenh": "sms",
+      "boi_canh": "Người nhận kể tin từ số hiển thị của người quen tiếp đó nhờ nạp thẻ; khi gọi lại, người quen xác nhận không nhắn. Câu mở đầu đơn lẻ không đủ kết luận.",
+      "muc_do_bang_chung": "bao_chi_tuong_thuat"
+    },
+    {
+      "id": "vn-bao-2022-tuyen-tiktok-002",
+      "doan_trich": "Tiktok cần tuyển nhân viên làm việc tại nhà. Công việc là xử lý đơn đặt hàng từ ứng dụng của Tiktok.",
+      "url": "https://baohatinh.vn/ha-tinh-coi-chung-sap-bay-lua-tuyen-dung-viec-lam-qua-mang-xa-hoi-post244158.html",
+      "nguon": "Báo Hà Tĩnh",
+      "ngay_cong_bo": null,
+      "kenh": "sms",
+      "boi_canh": "Người nhận kể đã đặt cọc theo hướng dẫn và mất tiền; trích đoạn không chứa tài khoản liên hệ, không đủ kết luận nếu đứng riêng.",
+      "muc_do_bang_chung": "bao_chi_tuong_thuat"
+    },
+    {
+      "id": "vn-bao-2011-mobifone-khuyen-mai-002",
+      "doan_trich": "Mobifone xin thông báo! Bạn vừa nhận được 200.000 khuyến mãi vào tài khoản trả trước",
+      "url": "https://vnexpress.net/canh-bao-tin-nhan-lua-dao-mao-danh-tong-dai-900-2714450.html",
+      "nguon": "VnExpress",
+      "ngay_cong_bo": "2011-08-22",
+      "kenh": "sms",
+      "boi_canh": "Người nhận phản ánh làm theo tin nhắn sẽ gửi bình chọn mất phí; đại diện nhà mạng xác nhận nội dung khuyến mãi giả.",
+      "muc_do_bang_chung": "bao_chi_dan_nha_mang"
+    }
+  ]
+}

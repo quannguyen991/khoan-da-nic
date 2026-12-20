@@ -8699,6 +8699,78 @@ export function WarningView({
   ) : null;
 
   /**
+   * 20/12/2026 — NGƯỜI DÙNG BÁO: "có quá nhiều nút, người già sẽ hoảng, không ai đọc hết".
+   * Màn kết quả thường (Nghi ngờ / Chưa thấy) đang bày ~9 nút cùng lúc: soạn tin 156, số
+   * tổng đài ngân hàng, 113, 156, gọi con cháu, nhắn con cháu, "đã lỡ chuyển", về trang chủ…
+   * Nay chỉ còn MỘT việc nổi lên (gọi con cháu / thêm số), một lối "đã lỡ chuyển" (giữ ngoài
+   * theo quyết định 22/9/2026), và MỘT dòng "Xem thêm cách khác" gom phần còn lại. KHÔNG xoá nút nào.
+   * Màn khẩn cấp (manGapGap) giữ nguyên cách gấp riêng của nó.
+   */
+  const gomNutPhu = !manGapGap;
+
+  /** Hai số thật (113 · 156) — dạng nút phụ, dùng trong "Xem thêm cách khác". */
+  const luoiSoKhanCapPhu = (soCongAn || soBaoLuaDao) ? (
+    <div className="w-full grid grid-cols-2 gap-2">
+      {soCongAn && (
+        <a
+          href={`tel:${soCongAn.cleanPhone}`}
+          className="min-h-[56px] rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 px-3 py-3 flex items-center justify-center gap-2 active:scale-95 transition-all"
+        >
+          <ShieldCheck size={18} className="text-white shrink-0" />
+          <span className="text-[15px] font-bold text-white leading-tight text-center">{soCongAn.name}</span>
+        </a>
+      )}
+      {soBaoLuaDao && (
+        <a
+          href={`tel:${soBaoLuaDao.cleanPhone}`}
+          className="min-h-[56px] rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 px-3 py-3 flex items-center justify-center gap-2 active:scale-95 transition-all"
+        >
+          <PhoneOff size={18} className="text-white shrink-0" />
+          <span className="text-[15px] font-bold text-white leading-tight text-center">{soBaoLuaDao.name}</span>
+        </a>
+      )}
+    </div>
+  ) : null;
+
+  /** Soạn tin 156 + số tổng đài ngân hàng — trước đây nằm trong thẻ "Đừng gọi lại số vừa gọi". */
+  const nutXacMinhPhu = (
+    <>
+      <button
+        onClick={() => {
+          const noiDung = lang === 'en'
+            ? 'I received a call or message I suspect is a scam. Please advise.'
+            : 'Tôi vừa nhận được một cuộc gọi hoặc tin nhắn nghi là lừa đảo, xin được hướng dẫn.';
+          window.open(`sms:156?body=${encodeURIComponent(noiDung)}`, '_self');
+        }}
+        className="w-full min-h-[52px] px-4 bg-white/90 hover:bg-white active:scale-95 text-slate-900 font-extrabold rounded-2xl text-[16px] transition-all"
+      >
+        {t('Soạn tin báo cáo tới đầu số 156')}
+      </button>
+      <button
+        type="button"
+        aria-expanded={moSoNganHang}
+        onClick={() => setMoSoNganHang((x) => !x)}
+        className="w-full min-h-[52px] px-4 bg-black/25 hover:bg-black/35 text-white font-bold rounded-2xl text-[15px] border border-white/30 flex items-center justify-center gap-2 transition-all"
+      >
+        <Landmark size={18} className="shrink-0" />
+        {tra(SO_NGAN_HANG, moSoNganHang ? 'DONG_DANH_SACH' : 'MO_DANH_SACH', lang)}
+      </button>
+      {moSoNganHang && <DanhSachSoNganHang lang={lang} kieu="toi" />}
+    </>
+  );
+
+  /** Người kế tiếp trong đội — trước đây một nút riêng ở cuối màn. */
+  const nutNguoiGoiTiep = nguoiGoiTiep ? (
+    <button
+      onClick={() => { ghiNhanBamGoi(); window.open(`tel:${nguoiGoiTiep.dienThoai}`, '_self'); }}
+      className="w-full min-h-[52px] py-3 px-3 rounded-2xl font-bold text-[15px] bg-black/30 hover:bg-black/40 text-white border border-white/25 flex items-center justify-center gap-2 active:scale-98 transition-all"
+    >
+      <PhoneCall size={18} className="shrink-0" />
+      <span>{(tra(DOI_PHAN_UNG, 'GOI_TIEP', lang) ?? '').split('{ten}').join(nguoiGoiTiep.ten)}</span>
+    </button>
+  ) : null;
+
+  /**
    * 113 LÀ NÚT PHỤ KHI ĐÃ CÓ SỐ NGƯỜI THÂN — thêm 24/9/2026.
    * Người dùng: "khi thêm người thân rồi thì trong phần khẩn cấp hiện LUÔN CẢ phần
    * gọi cho con cái". Trước đó hai nút THAY NHAU: có số con thì 113 biến mất khỏi
@@ -9494,38 +9566,12 @@ export function WarningView({
             <p className="text-white font-black text-[20px] leading-snug">
               {t('Đừng gọi lại số vừa gọi cho bác.')}
             </p>
-            <p className="text-white/90 font-semibold text-[17px] leading-snug mt-1 mb-4">
+            <p className={`text-white/90 font-semibold text-[17px] leading-snug mt-1 ${gomNutPhu ? '' : 'mb-4'}`}>
               {t('Dùng số đã lưu trong máy, hoặc số sau thẻ ngân hàng.')}
             </p>
-            <button
-              onClick={() => {
-                const noiDung = lang === 'en'
-                  ? 'I received a call or message I suspect is a scam. Please advise.'
-                  : 'Tôi vừa nhận được một cuộc gọi hoặc tin nhắn nghi là lừa đảo, xin được hướng dẫn.';
-                window.open(`sms:156?body=${encodeURIComponent(noiDung)}`, '_self');
-              }}
-              className="w-full min-h-[52px] px-4 bg-white/90 hover:bg-white active:scale-95 text-slate-900 font-extrabold rounded-2xl text-[16px] transition-all"
-            >
-              {t('Soạn tin báo cáo tới đầu số 156')}
-            </button>
-
-            {/*
-              SỐ TỔNG ĐÀI NGÂN HÀNG — mở ngay tại chỗ, không rời màn cảnh báo.
-              Câu dặn phía trên bảo bác "bấm số đã lưu sẵn": đây là nơi số đó nằm.
-            */}
-            <button
-              type="button"
-              aria-expanded={moSoNganHang}
-              onClick={() => setMoSoNganHang((x) => !x)}
-              className="w-full mt-2 min-h-[52px] px-4 bg-black/25 hover:bg-black/35 text-white font-bold rounded-2xl text-[15px] border border-white/30 flex items-center justify-center gap-2 transition-all"
-            >
-              <Landmark size={18} className="shrink-0" />
-              {tra(SO_NGAN_HANG, moSoNganHang ? 'DONG_DANH_SACH' : 'MO_DANH_SACH', lang)}
-            </button>
-            {moSoNganHang && (
-              <div className="mt-3">
-                <DanhSachSoNganHang lang={lang} kieu="toi" />
-              </div>
+            {/* 20/12/2026 — ở màn thường, hai nút này đã gom vào "Xem thêm cách khác" cuối màn. */}
+            {!gomNutPhu && (
+              <div className="flex flex-col gap-2">{nutXacMinhPhu}</div>
             )}
           </div>
         )}
@@ -9726,35 +9772,30 @@ export function WarningView({
           (sửa 22/9/2026: người đã lỡ chuyển tiền cần thấy nó ngay ở mọi mức).
         */}
         {(() => {
+          // Mọi thứ ngoài nút chính — gom lại, không xoá (20/12/2026).
+          const cachKhac = (
+            <>
+              {luoiSoKhanCapPhu}
+              {nutNhanTin}
+              {nutNguoiGoiTiep}
+              {canVerify && nutXacMinhPhu}
+            </>
+          );
           const khoiGoi = (
             <>
-              {!heroGap && !firstContact.phone && (soCongAn || soBaoLuaDao) && (
-                <div className="w-full grid grid-cols-2 gap-2">
-                  {soCongAn && (
-                    <a
-                      href={`tel:${soCongAn.cleanPhone}`}
-                      className="min-h-[72px] rounded-[22px] bg-white text-slate-900 border-2 border-white/60 shadow-md px-3 py-3 flex flex-col items-center justify-center gap-1 active:scale-95 transition-all"
-                    >
-                      <ShieldCheck size={22} className="text-slate-800 shrink-0" />
-                      <span className="text-[16px] font-black leading-tight text-center">{soCongAn.name}</span>
-                    </a>
-                  )}
-                  {soBaoLuaDao && (
-                    <a
-                      href={`tel:${soBaoLuaDao.cleanPhone}`}
-                      className="min-h-[72px] rounded-[22px] bg-white text-slate-900 border-2 border-white/60 shadow-md px-3 py-3 flex flex-col items-center justify-center gap-1 active:scale-95 transition-all"
-                    >
-                      <PhoneOff size={22} className="text-slate-800 shrink-0" />
-                      <span className="text-[16px] font-black leading-tight text-center">{soBaoLuaDao.name}</span>
-                    </a>
-                  )}
-                </div>
-              )}
-
               {/* Màn gấp: nút chính đã nằm ngay dưới nhãn (`nutHanhDongGap`), nút soạn
-                  tin nằm trong "Xem thêm". Màn thường giữ chỗ cũ. */}
+                  tin nằm trong "Xem thêm". Màn thường: MỘT nút chính + một dòng gấp. */}
               {!heroGap && nutGoiChinh}
-              {!heroGap && nutNhanTin}
+              {!heroGap && gomNutPhu && !laChuaThay && (
+                <details className="w-full rounded-2xl border border-white/25 bg-black/20 px-3 py-2 text-white/95">
+                  <summary className="cursor-pointer text-[16px] font-bold text-center min-h-[40px] flex items-center justify-center">
+                    {t('Xem thêm cách khác')}
+                  </summary>
+                  <div className="mt-2 flex flex-col gap-2.5">{cachKhac}</div>
+                </details>
+              )}
+              {!heroGap && gomNutPhu && laChuaThay && cachKhac}
+              {!heroGap && !gomNutPhu && nutNhanTin}
             </>
           );
           return laChuaThay && !heroGap ? (
@@ -9974,18 +10015,11 @@ export function WarningView({
             <span>{t('Thêm số con cháu')}</span>
           </button>
         )}
-        {nguoiGoiTiep && (
-          <button
-            onClick={() => { ghiNhanBamGoi(); window.open(`tel:${nguoiGoiTiep.dienThoai}`, '_self'); }}
-            className="w-full min-h-[52px] py-3 px-3 rounded-2xl font-bold text-[15px] bg-black/30 hover:bg-black/40 text-white border border-white/25 flex items-center justify-center gap-2 active:scale-98 transition-all"
-          >
-            <PhoneCall size={18} className="shrink-0" />
-            <span>{(tra(DOI_PHAN_UNG, 'GOI_TIEP', lang) ?? '').split('{ten}').join(nguoiGoiTiep.ten)}</span>
-          </button>
-        )}
+        {!gomNutPhu && nutNguoiGoiTiep}
 
-        {/* Hai số thật — lối phụ. Màn gấp chưa có số: 113 đã là nút chính, ở đây chỉ còn 156. */}
-        {(firstContact.phone || heroGap) && (soCongAn || soBaoLuaDao) && (
+        {/* Hai số thật — lối phụ. Màn gấp chưa có số: 113 đã là nút chính, ở đây chỉ còn 156.
+            Màn thường: đã gom vào "Xem thêm cách khác" (20/12/2026). */}
+        {!gomNutPhu && (firstContact.phone || heroGap) && (soCongAn || soBaoLuaDao) && (
           <div className="w-full grid grid-cols-2 gap-2">
             {soCongAn && firstContact.phone && (
               <a

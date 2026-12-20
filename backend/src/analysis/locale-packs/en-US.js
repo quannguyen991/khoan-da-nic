@@ -1090,4 +1090,52 @@ for (const [id, list] of Object.entries(EXPANSIONS_2026_W5)) {
   pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
 }
 
+const EXPANSIONS_2026_W9_REAL = {
+  ID_TECH_SUPPORT_IMPERSONATION: [
+    { pattern: '\\b(?:it-service help desk|mailbox warning|mailbox alert|auto email upgrade)\\b', scope: 'any' },
+    { pattern: '\\b(?:cloud storage is full|dropb0x|outgoing mails have been placed on hold)\\b', scope: 'any' },
+  ],
+  ID_BANK_IMPERSONATION: [
+    { pattern: '\\b(?:paypal secure|check your recent payment by logging in|bank security department)\\b', scope: 'any' },
+    { pattern: '\\baccount has been temporarily restricted for verification\\b', scope: 'any' },
+  ],
+  CRED_BANK_LOGIN: [
+    { pattern: '\\b(?:verify now at|confirm details:|submit details at|validate e-mail|perform account verification)\\b', scope: 'action' },
+    { pattern: '\\bclick here to validate\\b[^!?;]{0,35}\\b(?:e-?mail|account|password)\\b', scope: 'action' },
+  ],
+  CRED_PASSWORD_PIN: [
+    { pattern: '\\bpassword will expire in \\d+ days\\b', scope: 'action' },
+  ],
+  DEV_INSTALL_APK_UNKNOWN: [
+    { pattern: '\\[attachment:\\s*[a-z0-9_.-]+\\.(?:exe|scr|bat|msi|apk)\\]', scope: 'action' },
+    { pattern: '\\bdownload (?:invoice|patch|document|receipt)\\.(?:exe|msi|apk|zip)\\b', scope: 'action' },
+    { pattern: '\\bupdate address via:\\s*\\[attachment:\\s*[a-z0-9_.-]+\\.zip\\]', scope: 'action' },
+  ],
+  FIN_SAFE_ACCOUNT: [
+    { pattern: '\\btransfer\\b[^!?;]{0,45}\\b(?:protected safe|safe) account\\b', scope: 'any' },
+    { pattern: '\\b(?:protected safe account|safe account immediately)\\b', scope: 'any' },
+  ],
+  MAN_SECRECY: [
+    { pattern: '\\bdo(?:n\'t| not) tell (?:the |your )?(?:branch|bank|teller|family|anyone)\\b', scope: 'any' },
+  ],
+  OFF_ADVANCE_FEE: [
+    { pattern: '\\b(?:auto history check|vin ?check)[^!?;]{0,95}\\b(?:\\$\\d+|report fee|reimburse)\\b', scope: 'any' },
+    { pattern: '\\b(?:next-of-kin|late president|unclaimed funds|dormant account|million united states dollars)\\b[^!?;]{0,85}\\b(?:transfer|assist|percentage|account)\\b', scope: 'action' },
+  ],
+  OFF_PRIZE_GIFT: [
+    { pattern: '\\bfree entry in \\d+ a wkly comp to win\\b', scope: 'action' },
+    { pattern: '\\b(?:tax refund processing error|your refund is delayed)\\b', scope: 'action' },
+  ],
+  MAN_FEAR_THREAT: [
+    { pattern: '\\b(?:account will be locked in \\d+ hours|avoid system failure|prevent account suspension)\\b', scope: 'any' },
+  ],
+  MAN_URGENCY: [
+    { pattern: '\\b(?:urgent:\\s*account verification|urgent:\\s*overdue|security patch required)\\b', scope: 'any' },
+  ],
+};
+
+for (const [id, list] of Object.entries(EXPANSIONS_2026_W9_REAL)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
 module.exports = pack;

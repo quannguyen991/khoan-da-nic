@@ -339,6 +339,12 @@ function laRanhGioi(s, i) {
    */
   if (c === '.' && /\p{Lu}/u.test(s[i - 1] || '') && !/[\p{L}\p{N}]/u.test(s[i - 2] || '')
     && s[i + 1] === ' ' && /\p{Ll}/u.test(s[i + 2] || '')) return false;
+  // Đuôi tệp (.apk, .exe, ...) hoặc TLD tên miền (.xyz, .top, .com, ...) KHÔNG phải hết câu.
+  const sauCham = s.slice(i + 1, i + 10);
+  if (c === '.' && /^(?:apk|exe|msi|scr|bat|zip|rar)(?![a-z0-9])/i.test(sauCham)
+    && /[\p{L}\p{N}\s_-]/u.test(s[i - 1] || '')) return false;
+  if (c === '.' && /^(?:xyz|top|vip|shop|click|online|site|website|cc|icu|buzz|info|com|net|org|vn|me|io|uk|gov|edu)(?![a-z0-9])/i.test(sauCham)
+    && /[\p{L}\p{N}-]/u.test(s[i - 1] || '')) return false;
   return true;
 }
 

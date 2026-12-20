@@ -15,7 +15,12 @@ module.exports = {
                                //   FIN_ACCOUNT_OPENING_FOR_OTHERS, CRED_ID_BIOMETRIC_DOCS,
                                //   DEV_SIM_SWAP_ESIM (người dùng duyệt)
                                // 1.2.0 (24/9/2026): 64 — thêm MAN_HEALTH_MIRACLE_CLAIM
-  RULE_VERSION: '1.6.13',      // cap nhóm + 26 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+  RULE_VERSION: '1.6.14',      // cap nhóm + 26 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+                               // 1.6.14 (19/12/2026): Wave 9 — sửa "báo" khớp nhầm "bảo vệ" (CRED_OTP_SHARE),
+                               //   hàng rào cảnh báo chéo đoạn (chỉ tắt khi không có lệnh đòi/URL ở mọi đoạn),
+                               //   không cắt câu ở đuôi tệp (.apk/.exe/...) và TLD (.xyz/.top/...),
+                               //   mở rộng EXPANSIONS_2026_W9_REAL (vi-VN có dấu chuẩn + en-US, url-analyzer),
+                               //   đồng bộ Tầng 0 (bo-luat-mac-dinh.json) & Bloom 3 bên lên 2026.12.19+9 (11.590 prefix).
                                // 1.6.13 (19/12/2026): ranh giới từ cho "để" và "(?<!người )nhắn", "(?<!được )ứng trước" —
                                //   tin OTP giao dịch thật của ngân hàng ("…den TK Nguoi nhan…") không còn lên CAO.
                                // 1.6.12 (26/11/2026): mở rộng từ crawl 35 nhóm Facebook chống lừa đảo (vi-VN@1.3.5) —

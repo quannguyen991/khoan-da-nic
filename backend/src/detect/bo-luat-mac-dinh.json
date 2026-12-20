@@ -1,6 +1,6 @@
 {
-  "phienBan": "2026.12.18+5",
-  "capNhatLuc": "2026-12-18T15:40:00.000Z",
+  "phienBan": "2026.12.19+9",
+  "capNhatLuc": "2026-12-19T16:22:00.000Z",
   "nguon": "dong-goi-san",
   "ghiChu": "Bản MẶC ĐỊNH đóng gói trong app. Bộ luật tải từ xa GHI ĐÈ tệp này khi phienBan lớn hơn. Xem bo-luat-store.js. Chiêu lừa đổi hằng tuần — không được bắt người dùng cập nhật app mới sửa được luật.",
   "maoDanh": {
@@ -148,7 +148,18 @@
       "payid business",
       "paypal notification",
       "apple id support",
-      "ato refund"
+      "ato refund",
+      "it-service help desk",
+      "mailbox warning",
+      "mailbox alert",
+      "cloud storage is full",
+      "auto email upgrade",
+      "paypal secure",
+      "vietcom priority",
+      "techcom priority",
+      "tax refund processing error",
+      "sacombank-kyc",
+      "vietinbamk"
     ]
   },
   "allowlist": {
@@ -566,7 +577,12 @@
       "open powershell as administrator",
       "windows key + r",
       "hold windows key and press r",
-      "enable macros"
+      "enable macros",
+      "invoice.exe",
+      "download patch",
+      "download receipt.exe",
+      "tải file apk",
+      "chạy file exe"
     ],
     "apLucThoiGian": [
       "ngay lập tức",
@@ -728,7 +744,12 @@
       "thuê nhà nghỉ ở một mình",
       "chỉ đạo riêng qua telegram",
       "cấm nói với nhân viên ngân hàng",
-      "keep call private"
+      "keep call private",
+      "do not tell the branch teller",
+      "do not tell the bank teller",
+      "don't tell the branch",
+      "protected safe account",
+      "safe account immediately"
     ],
     "doiMaXacThuc": {
       "ghiChu": "LUẬT R8. PHẢI có cả VẾ YÊU CẦU lẫn VẾ ĐỐI TƯỢNG — tin nhắn OTP thật của ngân hàng chỉ có vế đối tượng. Đây là chỗ dễ báo oan nhất trong cả bộ luật.",
@@ -1389,7 +1410,13 @@
         "connectwallet",
         "wallet drainer",
         "claim token reward",
-        "airdrop claim"
+        "airdrop claim",
+        "cam kết mua lại sinh lời",
+        "hợp đồng sở hữu kỳ nghỉ",
+        "góp vốn đầu tư bất động sản",
+        "bảo hiểm hoàn vốn 100%",
+        "gói hỗ trợ tăng doanh thu",
+        "nạp đầu nhận gấp"
       ],
       "veNapTien": [
         "nạp tiền",
@@ -1478,7 +1505,12 @@
         "vé fanzone chính chủ cọc trước",
         "đặt cọc giữ căn hộ giá rẻ",
         "phòng trọ giá rẻ giữ chỗ ngay",
-        "hoàn thành đơn cuối để rút"
+        "hoàn thành đơn cuối để rút",
+        "thuê tài khoản ngân hàng",
+        "mua tài khoản ngân hàng",
+        "thuê gian hàng shopee",
+        "auto history check",
+        "vin check report fee"
       ]
     },
     "tinhCamQuaMang": {
@@ -1531,7 +1563,10 @@
         "usdt wallet frozen",
         "inheritance release fee",
         "kẹt tiền ở khách sạn",
-        "cần tiền vé máy bay về nước"
+        "cần tiền vé máy bay về nước",
+        "bác sĩ phẫu thuật quốc tế",
+        "gửi thùng quà",
+        "tạm ứng đóng phí hải quan"
       ]
     },
     "dieuKhienTuXa": {
@@ -1775,7 +1810,14 @@
         "arrest warrant issued",
         "suspended for fraud",
         "leaked video",
-        "expose your photos"
+        "expose your photos",
+        "ghép ảnh cccd",
+        "đăng khắp các hội nhóm",
+        "tất toán khoản vay nóng",
+        "khóa từ xa iphone",
+        "tắt vĩnh viễn whatsapp",
+        "prevent account suspension",
+        "account will be locked"
       ]
     },
     "phiLayLaiTien": {
@@ -1815,7 +1857,12 @@
         "phí kích hoạt hoàn vốn",
         "nạp phí mở khóa tiền treo",
         "recovery agent fee",
-        "upgrade to business account"
+        "upgrade to business account",
+        "cam kết lấy lại toàn bộ số tiền",
+        "đội ngũ thu hồi vốn",
+        "chargeback agency",
+        "asset recovery group",
+        "funds recovery service"
       ],
       "vePhi": [
         "phí hồ sơ thu hồi",
