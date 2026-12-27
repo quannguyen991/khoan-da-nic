@@ -198,6 +198,17 @@ function kiemBangLuat(cau, lichSu, lang, kiemLuat) {
   return { vanBan, cauKhoan: bang[kq.loai] || bang.KHAC, cauCanKiem: bang.CAN_KIEM };
 }
 
+/**
+ * ══ BỘ LUẬT ĐÃ THẤY DẤU HIỆU THÌ KHÔNG BẮT BÁC CHỜ AI — 23/12/2026 ══
+ * Thử trên app thật lúc AI hết hạn mức: bác kể "nó kêu má đọc cái mã sáu số…" rồi nhìn "Cháu
+ * đang nghĩ…" hơn 40 giây, trong khi bộ luật biết ngay từ đầu. Người đang nghe máy với kẻ
+ * gian không có 40 giây.
+ *
+ * Quá hạn này thì nói câu "khoan" + đưa nút kiểm, y như khi AI hỏng. ⚠️ CHỈ áp dụng khi bộ
+ * luật CÓ dấu hiệu. Không có thì vẫn chờ AI đủ giờ: cắt sớm ở đó là mất phần AI có thể thấy.
+ */
+const CHO_AI_KHI_LUAT_DA_THAY_MS = 5_000;
+
 /** Đã có "khoan" / "đừng" ở đầu lời đáp thì không nhắc lần hai. */
 const daNhacDung = (loiDap) => /(khoan|đừng|hold off|do not|don't)/i.test(loiDap.slice(0, 80));
 
@@ -227,6 +238,7 @@ function docJson(tho) {
  */
 async function traLoiTroLy({
   loiNoi, lichSu = [], lang = 'vi', goiChatFn = goiChat, kiemLuat = null,
+  choToiDaMs = CHO_AI_KHI_LUAT_DA_THAY_MS,
 } = {}) {
   const cau = String(loiNoi || '').slice(0, GIOI_HAN_LOI_NOI).trim();
   if (!cau) {
@@ -258,12 +270,20 @@ async function traLoiTroLy({
     : { loiDap: duPhong('AI_HONG', lang), canKiem: null, aiDaChay: false, biCat: null });
 
   let tho = null;
+  let dongHo = null;
   try {
-    const kq = await goiChatFn(messages, {});
+    const luotAi = Promise.resolve(goiChatFn(messages, {}));
+    const kq = luat
+      ? await Promise.race([luotAi, new Promise((_, tuChoi) => {
+        dongHo = setTimeout(() => tuChoi(new Error('CHO_LAU')), choToiDaMs);
+      })])
+      : await luotAi;
     tho = kq && typeof kq === 'object' ? kq.noiDung : kq;
   } catch {
     // §6.7 — nhà cung cấp hỏng giống hệt mã hỏng. Cả hai đều rơi về đây.
     return khiAiHong();
+  } finally {
+    clearTimeout(dongHo);
   }
 
   const doc = docJson(tho);
@@ -290,4 +310,4 @@ async function traLoiTroLy({
   return { loiDap: coKhoan, canKiem, aiDaChay: true, biCat: maCam || null };
 }
 
-module.exports = { traLoiTroLy, catCauCam, CHI_THI, GIOI_HAN_LOI_NOI };
+module.exports = { traLoiTroLy, CHO_AI_KHI_LUAT_DA_THAY_MS, catCauCam, CHI_THI, GIOI_HAN_LOI_NOI };

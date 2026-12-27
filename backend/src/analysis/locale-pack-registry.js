@@ -17,6 +17,49 @@ const PACKS = {
   'vi-VN': require('./locale-packs/vi-VN'),
 };
 
+/**
+ * GÓI NHÁP ASEAN — khung cho người bản ngữ làm tiếp. ⚠️ TÁCH KHỎI `PACKS`: engine, eval và từ vựng động
+ * chỉ biết `PACKS`, nên gói nháp không thể chạm vào kết quả của tin tiếng Việt hay tiếng Anh.
+ * Muốn đưa một gói vào `PACKS`: người bản ngữ duyệt, có bộ mẫu riêng, đo recall và báo oan.
+ */
+const PACKS_NHAP = {
+  'th-TH': require('./locale-packs/nhap/th-TH'),
+  'ms-MY': require('./locale-packs/nhap/ms-MY'),
+  'fil-PH': require('./locale-packs/nhap/fil-PH'),
+};
+const HO_SO = require('./locale-packs/quoc-gia');
+
+const layPackNhap = (ten) => PACKS_NHAP[ten] || null;
+const danhSachPackNhap = () => Object.keys(PACKS_NHAP);
+const hoSoQuocGia = (ten) => HO_SO[ten] || PACKS_NHAP[ten]?.hoSo || null;
+
+/** Lược đồ chung cho MỌI gói. Trả danh sách lỗi; rỗng = đúng khuôn. `maTinHieu`: các mã đã có trong sổ tín hiệu. */
+function kiemPack(p, maTinHieu, hoSo = p?.hoSo) {
+  const loi = []; const can = (dung, ma) => { if (!dung) loi.push(ma); };
+  can(/^[a-z]{2,3}-[A-Z]{2}$/.test(p?.locale || ''), 'locale');
+  can(p?.locale?.startsWith(`${p?.language}-`), 'language');
+  can(p?.localePackVersion?.startsWith(`${p?.locale}@`), 'localePackVersion');
+  can(['draft', 'beta', undefined].includes(p?.trangThai), 'trangThai');
+  can(Array.isArray(p?.supportedCountryProfiles) && p.supportedCountryProfiles.length > 0, 'supportedCountryProfiles');
+  for (const k of ['institutionTerms', 'paymentTerms', 'credentialTerms', 'deviceTerms', 'moneyMoveTerms']) can(p?.[k] != null, k);
+  for (const k of ['riskScore', 'weight', 'weights', 'threshold', 'critical', 'overrides']) can(!(k in (p || {})), `cam:${k}`);
+  for (const [id, ds] of Object.entries(p?.directPatterns || {})) {
+    can(maTinHieu.has(id), `tinHieuLa:${id}`);
+    for (const m of ds) { try { new RegExp(m.pattern, 'iu'); } catch { try { new RegExp(m.pattern, 'i'); } catch { loi.push(`mauHong:${id}`); } } }
+  }
+  can(hoSo && Array.isArray(hoSo.duongThanhToan) && hoSo.duongThanhToan.length > 0 && Array.isArray(hoSo.ungDungNhanTin) && hoSo.ungDungNhanTin.length > 0, 'hoSo');
+  const d = hoSo?.duongDayNong;
+  can(d === null || (/^\d{3,12}$/.test(d?.so || '') && /^https:\/\//.test(d?.nguon || '') && d?.ten), 'duongDayNong');
+  return loi;
+}
+
+/** Chỉ để người làm gói xem mẫu của mình khớp gì. Trả MÃ TÍN HIỆU, không trả mức. */
+function thuPackNhap(ten, chu) {
+  const p = layPackNhap(ten); if (!p) return [];
+  const s = String(chu).normalize('NFC').toLowerCase();
+  return Object.entries(p.directPatterns).filter(([, ds]) => ds.some((m) => new RegExp(m.pattern, 'iu').test(s))).map(([id]) => id);
+}
+
 const MAP_NGON_NGU = { en: 'en-US', vi: 'vi-VN' };
 
 /** { 'vi-VN': { TIN_HIEU: [{pattern, scope, ...}] } } — chỉ đặt qua `datTuVungDong`. */
@@ -57,4 +100,7 @@ const packTheoNgonNgu = (lang) => hop(MAP_NGON_NGU[lang]) || hop('en-US');
 
 const danhSachPack = () => Object.keys(PACKS);
 
-module.exports = { layPack, packTheoNgonNgu, danhSachPack, PACKS, datTuVungDong, soMucDong };
+module.exports = {
+  PACKS_NHAP, layPackNhap, danhSachPackNhap, hoSoQuocGia, kiemPack, thuPackNhap,
+  layPack, packTheoNgonNgu, danhSachPack, PACKS, datTuVungDong, soMucDong,
+};

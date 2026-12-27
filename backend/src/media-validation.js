@@ -18,8 +18,21 @@ const CHU_KY = [
   { loai: 'image/png', byte: [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A] },
   { loai: 'image/gif', byte: [0x47, 0x49, 0x46, 0x38] },
   { loai: 'image/webp', byte: [0x52, 0x49, 0x46, 0x46], oViTri12: [0x57, 0x45, 0x42, 0x50] },
-  { loai: 'image/heic', oViTri4: [0x66, 0x74, 0x79, 0x70] },
 ];
+
+// `ftyp` chỉ xác định họ container ISO BMFF; MP4/video cũng có chữ ký này.
+// Chỉ nhận HEIC khi major brand hoặc compatible brand thực sự khai HEIC.
+const HEIC_BRANDS = new Set(['heic', 'heix', 'hevc', 'hevx', 'heim', 'heis', 'hevm', 'hevs']);
+function laHeic(buf) {
+  if (!Buffer.isBuffer(buf) || buf.length < 16 || buf.toString('ascii', 4, 8) !== 'ftyp') return false;
+  const boxSize = buf.readUInt32BE(0);
+  if (boxSize < 16 || boxSize > buf.length) return false;
+  if (HEIC_BRANDS.has(buf.toString('ascii', 8, 12))) return true;
+  for (let i = 16; i + 4 <= boxSize; i += 4) {
+    if (HEIC_BRANDS.has(buf.toString('ascii', i, i + 4))) return true;
+  }
+  return false;
+}
 
 /** Định dạng NGUY HIỂM — nhận ra để từ chối có tên, không im lặng. */
 const CHU_KY_NGUY_HIEM = [
@@ -62,7 +75,7 @@ function nhanDangTuBang(buf, bang) {
 }
 
 function nhanDangLoai(buf) {
-  return nhanDangTuBang(buf, CHU_KY);
+  return nhanDangTuBang(buf, CHU_KY) || (laHeic(buf) ? 'image/heic' : null);
 }
 
 function nhanDangLoaiAmThanh(buf) {

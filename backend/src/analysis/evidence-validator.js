@@ -78,6 +78,12 @@ function trichKhopCumMo(quote, ctx) {
   const gocFold = boDau(gocNorm);
   const tuFold = tu.map((t) => boDau(t));
 
+  // Phủ định trong một câu khác không chứng minh phủ định của câu trích.
+  // Câu có phủ định chỉ được chấp nhận qua trichDon/trích từng mảnh ở trên;
+  // không dùng khớp mờ vì có thể ghép hoặc bỏ từ làm đảo nghĩa.
+  const phuDinh = /^(?:khong|chua|dung|chang|chong|not|never|no)$/;
+  if (tuFold.some((t) => phuDinh.test(t))) return false;
+
   // Kiểm chuỗi 3 từ liên tiếp có thật trong bản gốc (chống bịa/dịch)
   let coCum3 = false;
   for (let i = 0; i <= tu.length - 3; i += 1) {

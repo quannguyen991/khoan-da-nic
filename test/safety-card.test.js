@@ -103,14 +103,17 @@ test('Sự thật kiến trúc khớp code, không phải số chép tay', () =>
   // mâu thuẫn đã ghi lại trong `test/signal-registry.test.js`, đừng xoá tín
   // hiệu để khớp lại con số.
   // 64 từ 24/9/2026: thêm 5 tín hiệu (registry 1.2.0) — xem test/signal-registry.test.js.
-  assert.strictEqual(k.soTinHieu, 64);
+  // 67 từ 23/12/2026: thêm 3 tín hiệu chỉ luật bật (registry 1.3.0).
+  // 73 từ 23/12/2026: thêm 6 tín hiệu mồi (registry 1.4.0), 38 tổ hợp (rule 2.1.0).
+  assert.strictEqual(k.soTinHieu, 73);
   assert.strictEqual(k.soCriticalOverride, 10);
   // 10 tổ hợp gốc Phụ lục B.2 + 3 tổ hợp thêm 15/8/2026 (rule 1.1.0)
   // + credential+manipulation (rule 1.2.0, xem B.5)
   // + 4 tổ hợp nhắm mẫu hình tiếng Việt còn trượt (rule 1.3.0, xem B.6)
   // + 4 tổ hợp ngày 24/9/2026 (rule 1.4.0, xem B.7)
-  // + 4 tổ hợp ngày 25/9/2026 (rule 1.6.0, xem B.8).
-  assert.strictEqual(k.soToHopCongHuong, 26);
+  // + 4 tổ hợp ngày 25/9/2026 (rule 1.6.0, xem B.8)
+  // + authority+cutoff ngày 23/12/2026 (rule 1.8.0, "bắt cóc online").
+  assert.strictEqual(k.soToHopCongHuong, 38);
   assert.strictEqual(k.thangDiem, '0–69');
   assert.strictEqual(k.nguong, '20/45');
   assert.strictEqual(k.aiQuyetDinhMuc, false);

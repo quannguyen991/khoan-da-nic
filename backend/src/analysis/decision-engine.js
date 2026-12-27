@@ -30,7 +30,7 @@ const coMotTrong = (tap, ids) => ids.some((id) => tap.has(id));
  */
 const FIN_CHUYEN_MANH = [
   'FIN_TRANSFER_REQUEST', 'FIN_CRYPTO_TRANSFER', 'FIN_CASH_COURIER',
-  'FIN_PRECIOUS_METAL_PURCHASE', 'FIN_SAFE_ACCOUNT', 'FIN_GIFT_CARD_PAYMENT',
+  'FIN_PRECIOUS_METAL_PURCHASE', 'FIN_SAFE_ACCOUNT', 'FIN_GIFT_CARD_PAYMENT', 'FIN_PROXY_PURCHASE',
 ];
 
 /**
@@ -125,6 +125,70 @@ const SYNERGIES = Object.freeze([
   {
     id: 'offer+transfer', bonus: 14,
     khop: (s) => coTienTo(s, 'OFF_') && coMotTrong(s, FIN_CHUYEN_MANH),
+  },
+  {
+    /*
+     * 23/12/2026 — BÁC KỂ có người lạ đòi mã / mật khẩu / giấy tờ. Không cần thêm lời doạ:
+     * không có việc thật nào cần người lạ gọi tới xin những thứ đó.
+     */
+    id: 'strangerdemand+credential', bonus: 10,
+    khop: (s) => co(s, 'MAN_STRANGER_DEMAND') && coTienTo(s, 'CRED_'),
+  },
+  {
+    // Người lạ đòi chuyển tiền: 14 + 15 + 8 = 37, vẫn "Nghi ngờ"; thêm sức ép mới lên cao.
+    id: 'strangerdemand+transfer', bonus: 8,
+    khop: (s) => co(s, 'MAN_STRANGER_DEMAND') && coMotTrong(s, FIN_CHUYEN_MANH),
+  },
+  /*
+   * 23/12/2026 (rule 2.0.0) — MỒI GẶP LỜI ĐÒI. Mồi một mình là "Nghi ngờ" (20 điểm). Nhưng "con đổi số
+   * mới" + "chuyển cho con 5 triệu", hay "vay không thế chấp" + "nộp phí trước", là đủ hai nửa của một vụ.
+   */
+  {
+    id: 'bait+transfer', bonus: 12,
+    // Lời chào mời tốt quá phải kèm thúc ép, giấu giếm hoặc đòi phí: "vay 50 triệu" tự nó đã có chữ tiền.
+    khop: (s) => coMotTrong(s, FIN_CHUYEN_MANH) && (coMotTrong(s, ['MAN_COLD_APPROACH', 'WEB_LINK_LURE'])
+      || (co(s, 'MAN_TOO_GOOD_OFFER') && coMotTrong(s, ['MAN_URGENCY', 'MAN_SECRECY', 'OFF_ADVANCE_FEE']))),
+  },
+  {
+    // Đòi chuyển tiền + dặn giấu người nhà + thúc gấp: ba điều này đi chung thì không còn là nhờ vả.
+    id: 'transfer+secrecy+pressure', bonus: 14,
+    khop: (s) => coMotTrong(s, FIN_CHUYEN_MANH) && coMotTrong(s, ['MAN_SECRECY', 'MAN_ISOLATION'])
+      && coMotTrong(s, ['MAN_URGENCY', 'MAN_FEAR_THREAT', 'MAN_SCARCITY_PRESSURE']),
+  },
+  {
+    id: 'linklure+credential', bonus: 10,
+    khop: (s) => co(s, 'WEB_LINK_LURE') && coTienTo(s, 'CRED_'),
+  },
+  {
+    // Không cơ quan, cửa hàng hay người thân nào cần được trả bằng thẻ cào / thẻ quà kèm lời doạ hoặc dặn giấu.
+    // KHÔNG tính MAN_URGENCY: "Mua thẻ cào ngay trên My Viettel" là quảng cáo thật.
+    id: 'giftcard+pressure', bonus: 16,
+    khop: (s) => co(s, 'FIN_GIFT_CARD_PAYMENT')
+      && coMotTrong(s, ['MAN_FEAR_THREAT', 'MAN_SECRECY', 'MAN_ISOLATION', 'MAN_EXTORTION_MEDIA_THREAT', 'MAN_STRANGER_DEMAND']),
+  },
+  /*
+   * 23/12/2026 (rule 2.1.0) — HAI DẤU HIỆU NẶNG ĐI CÙNG NHAU mà trước đó dừng ở 36–44 điểm. Mỗi cặp là
+   * một việc không nơi thật nào nhờ; đứng riêng thì điểm giữ nguyên như cũ.
+   */
+  {
+    id: 'twosecrets', bonus: 10,          // xin cùng lúc hai thứ bí mật: số thẻ + mã, căn cước + mật khẩu
+    khop: (s) => ['CRED_OTP_SHARE', 'CRED_PASSWORD_PIN', 'CRED_CARD_SECRET', 'CRED_ID_BIOMETRIC_DOCS'].filter((x) => s.has(x)).length >= 2,
+  },
+  {
+    id: 'strangerdemand+device', bonus: 8,
+    khop: (s) => co(s, 'MAN_STRANGER_DEMAND') && coTienTo(s, 'DEV_'),
+  },
+  {
+    id: 'accountrent+credential', bonus: 10,
+    khop: (s) => co(s, 'FIN_ACCOUNT_OPENING_FOR_OTHERS') && coTienTo(s, 'CRED_'),
+  },
+  {
+    id: 'miracle+purchase', bonus: 10,    // hứa khỏi bệnh + bảo mua ngay: hại cả tiền lẫn sức khoẻ
+    khop: (s) => co(s, 'MAN_HEALTH_MIRACLE_CLAIM') && coMotTrong(s, FIN_CHUYEN_MANH),
+  },
+  {
+    id: 'brandmismatch+linklure', bonus: 10,
+    khop: (s) => co(s, 'WEB_BRAND_DOMAIN_MISMATCH') && co(s, 'WEB_LINK_LURE'),
   },
   {
     id: 'advancefee+transfer', bonus: 14,
@@ -317,6 +381,27 @@ const SYNERGIES = Object.freeze([
     // này / chỉ định / bên thu hồi" nên không khớp lời nhờ trả lại bình thường.
     id: 'mistakenredirect+transfer', bonus: 19,
     khop: (s) => co(s, 'FIN_MISTAKEN_TRANSFER_REDIRECT') && coMotTrong(s, FIN_CHUYEN_MANH),
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // "BẮT CÓC ONLINE" — THÊM 23/12/2026 (rule 1.8.0), người dùng duyệt sau khi xem số.
+  //
+  // Người xưng công an bắt nạn nhân thuê phòng một mình, giữ kín với bố mẹ, tự quay
+  // clip — và CHƯA đòi đồng nào. Mọi tổ hợp cũ của kịch bản này (`fear+isolation+transfer`,
+  // `secrecy+isolation+transfer`) đều chờ vế chuyển tiền, nên tin dừng ở 32–34 điểm.
+  // Lúc tiền được nhắc tới thì nạn nhân đã bị tách khỏi người có thể can.
+  //
+  // Đo trên 10.055 mẫu (không tính bộ mù): 7 mẫu đổi mức — 4 nhãn CAO, 3 nhãn
+  // NGHI_NGO có trần CAO, 0 mẫu lành. +15 vì "cơ quan + cô lập + giữ bí mật" là 30 điểm:
+  // +13 thì dừng ở 43. Cơ quan + cô lập trơ trọi (20) vẫn chỉ ra NGHI_NGO.
+  // Vì sao không chạm tin lành: cơ quan thật không bao giờ dặn dân giấu gia đình.
+  //
+  // ⚠️ NGƯỠNG 20/45, CAP 69 VÀ SỐ LƯỢNG 10 CRITICAL OVERRIDE KHÔNG BỊ ĐỤNG TỚI.
+  // ══════════════════════════════════════════════════════════════════════════
+  {
+    id: 'authority+cutoff', bonus: 15,
+    khop: (s) => co(s, 'ID_AUTHORITY_IMPERSONATION')
+      && (co(s, 'MAN_ISOLATION') || (co(s, 'MAN_FEAR_THREAT') && co(s, 'MAN_SECRECY'))),
   },
 ]);
 

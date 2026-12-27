@@ -18,7 +18,7 @@ const express = require('express');
 const { analyze, toHopDong } = require('./src/analysis/pipeline');
 const { CAU_HOI } = require('./src/bo-hoi-nhanh');
 const { trichTinHieu } = require('./src/analysis/llm-extractor');
-const { layCauHinh, goiChat, layCacDuong, locDuongThiGiac } = require('./src/ai/fable-client');
+const { layCauHinh, goiChat, layCacDuong, locDuongThiGiac, tomTatDuong } = require('./src/ai/fable-client');
 const { kiemModelSong } = require('./src/ai/kiem-model-song');
 const { dungSafetyCard } = require('./src/safety-card');
 const { dungTrang } = require('./src/safety-card-page');
@@ -29,6 +29,7 @@ const {
 } = require('./src/journey-engine');
 const { laTinHieu } = require('./src/analysis/signal-registry');
 const { buocTiepTheo } = require('./src/kich-ban-di-tiep');
+const { cauDangNgo } = require('./src/cau-dang-ngo');
 const { tinLuaDao } = require('./src/tin-lua-dao');
 const { traLoiTroLy } = require('./src/tro-ly-noi');
 const TK = require('./src/tai-khoan');
@@ -39,6 +40,7 @@ const TC = require('./src/trusted-circle');
 const { taoKho, traNguCanh, docMaRaDa } = require('./src/intel-radar');
 const { napTuDuLieu } = require('./src/intel-store');
 const CONG_DONG = require('./src/cong-dong-canh-giac');
+const { taoRaDaCongDong } = require('./src/ldp/ra-da-cong-dong');
 const TV = require('./src/tu-vung-dong');
 const crypto = require('node:crypto');
 const { moKho } = require('./src/vault-store');
@@ -146,6 +148,13 @@ const CSP = [
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
   "img-src 'self' data: blob:",
+  /*
+   * ⚠️ THIẾU DÒNG NÀY LÀ APP CÂM, IM LẶNG — thấy trên app thật 23/12/2026. Giọng đọc xin từ
+   * `/api/doc-to` và lời nhắn thu sẵn của con đều phát từ `blob:`; không khai `media-src` thì
+   * trình duyệt dùng `default-src 'self'` và chặn cả hai, chỉ console biết. `blob:` do chính
+   * trang này tạo ra, không mở đường ra máy chủ nào.
+   */
+  "media-src 'self' blob:",
   LA_BAN_CHAY_THAT ? "connect-src 'self'" : "connect-src 'self' ws: wss:",
   "object-src 'none'",
   "base-uri 'none'",
@@ -479,7 +488,16 @@ function locTrangThaiNguoiDung(raw) {
   return raw === 'da_chuyen_hoac_doc_ma' ? { outcome: 'money_lost', nguon: 'nguoi_dung_tu_khai' } : undefined;
 }
 
+/**
+ * App chỉ chờ 30 giây với tin chữ, 75 giây với ảnh và ghi âm (`TRAN_CHO_MS`, src/App.tsx). AI phải xong
+ * trước mốc đó, không thì bác nhận kết quả sơ bộ mà máy chủ vẫn gọi tiếp và tốn lượt (đo 23/12/2026).
+ */
+const hanChotAi = (coTep) => (coTep
+  ? Number(process.env.AI_HAN_CHOT_TEP_MS) || 70_000
+  : Number(process.env.AI_HAN_CHOT_MS) || 27_000);
+
 async function xuLyPhanTich(req, res) {
+  const batDau = Date.now();
   const {
     vanBan, anh, amThanh, qrChuoi: qrChuoiRaw, ghiAm, ghiAmConfidence, ghiAmFailed, ghiAmMaLoi,
     traLoiBoHoiNhanh: traLoiBoHoiNhanhRaw,
@@ -621,6 +639,7 @@ async function xuLyPhanTich(req, res) {
     const kq = await trichTinHieu(coVanBan ? vanBanHieuLuc : '', {
       anh: moHinhDocDuocAnh ? anh : undefined,
       sourceId: (anh && moHinhDocDuocAnh && !coVanBan) ? 'anh_ocr' : 'van_ban',
+      hanChot: batDau + hanChotAi(Boolean(anh || req.body?.amThanh)),
     });
     llmSignals = kq.signals;
     aiError = kq.loi;
@@ -1297,6 +1316,17 @@ app.get('/api/proof/chieu-kiem/:caseId', chanProof, canPhien,
  * bao giờ được đụng vào `nhan` hay điểm số. Hàng rào:
  * test/kich-ban-khong-ha-muc.test.js chạy 445 mẫu hai lượt.
  */
+/**
+ * CÂU ĐÁNG NGỜ TRONG TIN (23/12/2026) — xem src/cau-dang-ngo.js. Đường RIÊNG vì hợp đồng
+ * `/api/analyze` không được thêm trường. Không trả nhãn, không ghi nội dung tin.
+ */
+app.post('/api/cau-dang-ngo', chanDoc, (req, res) => {
+  const { vanBan } = req.body || {};
+  if (typeof vanBan !== 'string' || !vanBan.trim()) return res.status(400).json({ maLoi: 'THIEU_NOI_DUNG' });
+  if (vanBan.length > GIOI_HAN_VAN_BAN) return res.status(413).json({ maLoi: 'NOI_DUNG_QUA_DAI' });
+  return res.json(cauDangNgo(vanBan));
+});
+
 app.get('/api/kich-ban/:hoKichBan', chanDoc, (req, res) => {
   const { hoKichBan } = req.params;
   // Thiếu `giaiDoan` ⇒ coi như mới bị tiếp cận: trả về từ bước sớm nhất. Đây là
@@ -1456,6 +1486,23 @@ try {
  * ⚠️ NHẬN MÃ, KHÔNG NHẬN NỘI DUNG. Giao diện gửi `hoKichBan` + `maLyDo` của
  * lượt phân tích bác đang xem. Gửi kèm `vanBan` cũng bị bỏ — xem `docMaRaDa`.
  */
+/*
+ * RA-ĐA CỘNG ĐỒNG ε-LDP (27/12/2026) — xem docs/specs/ra-da-ldp-v1.md.
+ * Báo cáo tới đây đã bị làm nhiễu trên máy bác; máy chủ cộng vào bộ đếm rồi bỏ.
+ * ⚠️ Không ghi log thân yêu cầu hay IP của hai route này.
+ */
+const raDaLdp = taoRaDaCongDong({ layKho: () => KP.khoChung() });
+app.post('/api/ra-da/bao-cao', gioiHanTanSuat('ra_da_ldp', 10), async (req, res) => {
+  try {
+    const kq = await raDaLdp.nhan(req.body, req.ip);
+    if (kq.ok) return res.status(202).json({ ok: true });
+    return res.status(kq.maLoi === 'RATE_LIMITED' ? 429 : 400).json({ maLoi: kq.maLoi });
+  } catch { return res.status(500).json({ maLoi: 'LOI_MAY_CHU' }); }
+});
+app.get('/api/ra-da/song', chanDoc, async (req, res) => {
+  try { return res.json(await raDaLdp.docSong()); } catch { return res.status(500).json({ maLoi: 'LOI_MAY_CHU' }); }
+});
+
 app.post('/api/ra-da', chanDoc, (req, res) => {
   const vao = docMaRaDa(req.body);
   if (!vao.ok) return res.status(400).json({ maLoi: vao.maLoi });
@@ -1988,6 +2035,12 @@ app.get('/api/suc-khoe', async (req, res) => {
     noiDungSangBenThuBa: chay ? !c.laCucBo : false,
     /** Mô hình có nhìn được ảnh không — quyết định ảnh vào daKiem hay chuaKiem. */
     coThiGiac: chay ? c.coThiGiac : false,
+    /**
+     * TỪNG ĐƯỜNG AI, theo lượt gọi THẬT gần nhất (23/12/2026). `lyDo: 'HET_HAN_MUC'` = ví
+     * cạn, phải nạp tiền. `chay: null` = chưa gọi lượt nào từ lúc khởi động, KHÔNG phải "tốt".
+     * `hetDuong: true` ⇒ mọi lượt kiểm đang chạy chỉ bằng luật.
+     */
+    aiDuong: chay ? tomTatDuong() : null,
     /** Lỗi AI gần nhất, chỉ mã và trạng thái. `null` = lượt gần nhất chạy tốt. */
     loiAiGanNhat,
     /** Lượt chạy được gần nhất: nhận mấy tín hiệu, loại mấy, vì sao loại. */

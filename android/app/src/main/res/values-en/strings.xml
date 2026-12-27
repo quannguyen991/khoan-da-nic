@@ -29,6 +29,18 @@
     <string name="keyboard_confirm_body">This text will be handed to Khoan Da for checking with its existing analysis service. The check may send text to the server as disclosed in the app. Review before continuing:\n\n%1$s</string>
     <string name="keyboard_cancel">Cancel</string>
     <string name="keyboard_continue">Continue</string>
+    <string name="keyboard_paste">Paste</string>
+    <string name="keyboard_no_clip">Nothing to paste yet.</string>
+    <string name="keyboard_nudge">Hold on a moment. Is someone rushing you?</string>
+    <string name="keyboard_nudge_hold">To send with this keyboard, hold the Send key for 3 seconds.</string>
+    <string name="keyboard_hold_send">Hold to send</string>
+    <string name="keyboard_ask_family">Ask family</string>
+    <string name="keyboard_im_ok">I am OK</string>
+    <string name="keyboard_nudge_title">Remind me when I type in a rush</string>
+    <string name="keyboard_nudge_about">The keyboard learns your usual typing rhythm over at least 3 days. When you type very differently and have just pasted an account number or typed a code, it shows a reminder.\n\nWhat you type stays in temporary memory and is cleared when you leave the field. The phone keeps only a few average numbers about your rhythm. Nothing is sent. Turning this off deletes them.</string>
+    <string name="keyboard_nudge_on">Turn on</string>
+    <string name="keyboard_nudge_off">Turn off and delete</string>
+    <string name="keyboard_system_settings">Keyboard settings</string>
     <string name="app_name">Khoan Đã</string>
     <string name="title_activity_main">Khoan Đã</string>
 
@@ -157,4 +169,5 @@
     <string name="kiem_link_ten">Check link with Khoan Đã</string>
     <string name="kiem_link_khong_co_trinh_duyet">No external browser app found on this device to open this link</string>
     <string name="tile_chup_nhanh">Quick capture check</string>
+    <string name="nhan_soi_bien_lai">Check a receipt on this phone</string>
 </resources>

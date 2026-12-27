@@ -12,7 +12,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const SIGNAL_DESCRIPTIONS = require('../backend/src/analysis/signal-descriptions');
-const { SIGNAL_IDS } = require('../backend/src/analysis/signal-registry');
+const { SIGNAL_IDS, SIGNAL_IDS_CHO_AI } = require('../backend/src/analysis/signal-registry');
 const {
   CHI_THI,
   TRUONG_BI_CAM,
@@ -22,7 +22,7 @@ const {
 const ROOT = path.join(__dirname, '..');
 
 test('signal-descriptions.js phủ 100% SIGNAL_IDS (64 mã), bao gồm thủ đoạn 2025-2026 và không lộ điểm/ngưỡng (§4.2)', () => {
-  assert.equal(SIGNAL_IDS.length, 64);
+  assert.equal(SIGNAL_IDS.length, 73);   // 64 cho AI chọn + 9 mã chỉ luật bật (23/12/2026)
 
   const keys = Object.keys(SIGNAL_DESCRIPTIONS);
   for (const id of SIGNAL_IDS) {
@@ -57,7 +57,7 @@ test('llm-extractor.js CHI_THI giữ nguyên kỷ luật §4.2, hỗ trợ obfus
   assert.match(CHI_THI, /Ví dụ D, người cao tuổi kể lan man/);
   assert.match(CHI_THI, /CẢNH BÁO \/ TUYÊN TRUYỀN/);
 
-  for (const id of SIGNAL_IDS) {
+  for (const id of SIGNAL_IDS_CHO_AI) {
     assert.ok(CHI_THI.includes(`- ${id}:`), `CHI_THI thiếu dòng liệt kê ${id}`);
   }
 

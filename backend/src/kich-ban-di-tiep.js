@@ -50,9 +50,19 @@ const MA_BUOC = Object.freeze({
   NHAC_LAI_VU_DA_BI_LUA: 'NHAC_LAI_VU_DA_BI_LUA',
   XAY_DUNG_TINH_CAM_TU_XA: 'XAY_DUNG_TINH_CAM_TU_XA',
   NHO_QUET_MA_QR: 'NHO_QUET_MA_QR',
+  NOI_DA_CHUYEN_NHAM_TIEN: 'NOI_DA_CHUYEN_NHAM_TIEN',
   CAM_KET_LOI_NHUAN_BAO_TOAN_VON: 'CAM_KET_LOI_NHUAN_BAO_TOAN_VON',
   CHO_LAM_NHIEM_VU_NHO_TRA_TIEN_THAT: 'CHO_LAM_NHIEM_VU_NHO_TRA_TIEN_THAT',
   NOI_DA_TIM_THAY_TIEN: 'NOI_DA_TIM_THAY_TIEN',
+  BAO_SIM_SAP_BI_KHOA: 'BAO_SIM_SAP_BI_KHOA',
+  MOI_CHO_THUE_TAI_KHOAN: 'MOI_CHO_THUE_TAI_KHOAN',
+  DAT_DON_HANG_LON: 'DAT_DON_HANG_LON',
+  NOI_BAC_GAP_VAN_HAN: 'NOI_BAC_GAP_VAN_HAN',
+  BAO_TAI_KHOAN_HAY_DON_HANG_CO_CHUYEN: 'BAO_TAI_KHOAN_HAY_DON_HANG_CO_CHUYEN',
+  HOI_CHUYEN_NHA_CUA: 'HOI_CHUYEN_NHA_CUA',
+  GIAO_HANG_KHONG_DAT: 'GIAO_HANG_KHONG_DAT',
+  GUI_ANH_BIEN_LAI: 'GUI_ANH_BIEN_LAI',
+  KE_HOAN_CANH_THUONG_TAM: 'KE_HOAN_CANH_THUONG_TAM',
 
   // Gây áp lực
   NOI_BAC_DANG_BI_DIEU_TRA: 'NOI_BAC_DANG_BI_DIEU_TRA',
@@ -63,6 +73,7 @@ const MA_BUOC = Object.freeze({
   NOI_HANG_BI_GIU_O_KHO: 'NOI_HANG_BI_GIU_O_KHO',
   KE_CHUYEN_KHAN_CAP: 'KE_CHUYEN_KHAN_CAP',
   DAT_HAN_CHOT_RAT_GAP: 'DAT_HAN_CHOT_RAT_GAP',
+  DOA_PHAT_TAN_HINH_ANH: 'DOA_PHAT_TAN_HINH_ANH',
 
   // Cô lập
   CAM_KE_CHO_NGUOI_NHA: 'CAM_KE_CHO_NGUOI_NHA',
@@ -83,6 +94,15 @@ const MA_BUOC = Object.freeze({
   DOI_RUT_TIEN_MAT_TAI_ATM: 'DOI_RUT_TIEN_MAT_TAI_ATM',
   DOI_GIAO_TIEN_MAT_TAN_NHA: 'DOI_GIAO_TIEN_MAT_TAN_NHA',
   DOI_MUA_THE_CAO: 'DOI_MUA_THE_CAO',
+  DOI_CHUYEN_TRA_TAI_KHOAN_KHAC: 'DOI_CHUYEN_TRA_TAI_KHOAN_KHAC',
+  DOI_SOAN_TIN_DOI_SIM: 'DOI_SOAN_TIN_DOI_SIM',
+  DOI_GIAO_THE_VA_MAT_KHAU: 'DOI_GIAO_THE_VA_MAT_KHAU',
+  NHO_UNG_TIEN_MUA_HO: 'NHO_UNG_TIEN_MUA_HO',
+  DOI_TIEN_LAM_LE: 'DOI_TIEN_LAM_LE',
+  DOI_TRA_TIEN_THU_HO: 'DOI_TRA_TIEN_THU_HO',
+  GIUC_GIAO_HANG_NGAY: 'GIUC_GIAO_HANG_NGAY',
+  XIN_GOP_TIEN_QUA_MA_QR: 'XIN_GOP_TIEN_QUA_MA_QR',
+  NHO_VAY_TIEN_SAU_KHI_QUEN: 'NHO_VAY_TIEN_SAU_KHI_QUEN',
 
   // Móc thêm — quay lại sau khi đã lấy được lần đầu
   DOI_NAP_THEM_DE_RUT_DUOC: 'DOI_NAP_THEM_DE_RUT_DUOC',
@@ -306,6 +326,138 @@ const KICH_BAN = Object.freeze({
       ['DEV_INSTALL_APK_UNKNOWN', 'DEV_ACCESSIBILITY_PERMISSION']),
     b(B.DOI_CHIA_SE_MAN_HINH_NGAN_HANG, 'doi_hanh_dong', ['DEV_SCREEN_SHARE_BANKING']),
   ]),
+
+  // ── BỐN HỌ THEO THỦ ĐOẠN — 23/12/2026. Chỉ soạn bước có mẫu trong eval đỡ. ──
+
+  // ── TÁM HỌ SOẠN THÊM 23/12/2026 (rule 1.9.0). Bước rút từ mẫu CAO trong eval; số mẫu ghi
+  //    kèm là số tin mà bộ luật gọi đúng tên họ đó, đếm trên mọi bộ trừ `kiem-mu`. ──
+
+  /** 179 mẫu */
+  xin_ma_mat_khau: Object.freeze([
+    b(B.BAO_TAI_KHOAN_CO_GIAO_DICH_LA, 'gay_ap_luc', ['MAN_FEAR_THREAT', 'MAN_URGENCY']),
+    b(B.DOI_DANG_NHAP_QUA_DUONG_DAN, 'doi_hanh_dong', ['CRED_BANK_LOGIN', 'WEB_QR_TO_LOGIN_PAYMENT']),
+    b(B.DOI_DOC_MA_XAC_MINH, 'doi_hanh_dong', ['CRED_OTP_SHARE']),
+  ]),
+
+  /** 15 mẫu */
+  duong_dan_mao_ten: Object.freeze([
+    b(B.DAT_HAN_CHOT_RAT_GAP, 'gay_ap_luc', ['MAN_URGENCY']),
+    b(B.DOI_DANG_NHAP_QUA_DUONG_DAN, 'doi_hanh_dong', ['WEB_QR_TO_LOGIN_PAYMENT', 'CRED_BANK_LOGIN']),
+  ]),
+
+  /** 16 mẫu */
+  tai_khoan_tam_giu_gia: Object.freeze([
+    b(B.NOI_BAC_DANG_BI_DIEU_TRA, 'gay_ap_luc', ['MAN_FEAR_THREAT']),
+    b(B.CAM_KE_CHO_NGUOI_NHA, 'co_lap', ['MAN_SECRECY', 'MAN_ISOLATION']),
+    b(B.DOI_CHUYEN_SANG_TAI_KHOAN_AN_TOAN, 'doi_hanh_dong', ['FIN_SAFE_ACCOUNT', 'FIN_TRANSFER_REQUEST']),
+  ]),
+
+  /** 14 mẫu */
+  bat_mua_the_cao: Object.freeze([
+    b(B.KE_CHUYEN_KHAN_CAP, 'gay_ap_luc', ['MAN_COVER_STORY', 'MAN_URGENCY']),
+    b(B.XIN_DUNG_KE_CHO_NGUOI_KHAC, 'co_lap', ['MAN_SECRECY', 'MAN_ISOLATION']),
+    b(B.DOI_MUA_THE_CAO, 'doi_hanh_dong', ['FIN_GIFT_CARD_PAYMENT']),
+  ]),
+
+  /** 7 mẫu */
+  chiem_sim: Object.freeze([
+    b(B.BAO_SIM_SAP_BI_KHOA, 'gay_ap_luc', ['MAN_URGENCY', 'MAN_FEAR_THREAT']),
+    b(B.DOI_SOAN_TIN_DOI_SIM, 'doi_hanh_dong', ['DEV_CALL_FORWARD', 'DEV_SIM_SWAP_ESIM']),
+    b(B.DOI_DOC_MA_XAC_MINH, 'doi_hanh_dong', ['CRED_OTP_SHARE']),
+  ]),
+
+  /** 5 mẫu */
+  thue_muon_tai_khoan: Object.freeze([
+    b(B.MOI_CHO_THUE_TAI_KHOAN, 'tiep_can', ['FIN_ACCOUNT_OPENING_FOR_OTHERS']),
+    b(B.DOI_GIAO_THE_VA_MAT_KHAU, 'doi_hanh_dong', ['CRED_PASSWORD_PIN', 'CRED_OTP_SHARE']),
+  ]),
+
+  /** Họ mới: đơn hàng lớn rồi nhờ ứng tiền ("giường xếp", "bình nước nóng"). */
+  dat_hang_mua_ho: Object.freeze([
+    b(B.DAT_DON_HANG_LON, 'tiep_can', ['FIN_PROXY_PURCHASE']),
+    b(B.DAT_HAN_CHOT_RAT_GAP, 'gay_ap_luc', ['MAN_URGENCY']),
+    b(B.NHO_UNG_TIEN_MUA_HO, 'doi_hanh_dong', ['FIN_PROXY_PURCHASE', 'FIN_TRANSFER_REQUEST']),
+  ]),
+
+  /** Họ mới: doạ vận hạn để đòi tiền lễ. */
+  doi_tien_cung_giai_han: Object.freeze([
+    b(B.NOI_BAC_GAP_VAN_HAN, 'gay_ap_luc', ['OFF_SPIRITUAL_FEE']),
+    b(B.XIN_DUNG_KE_CHO_NGUOI_KHAC, 'co_lap', ['MAN_SECRECY']),
+    b(B.DOI_TIEN_LAM_LE, 'doi_hanh_dong', ['OFF_SPIRITUAL_FEE', 'FIN_TRANSFER_REQUEST']),
+  ]),
+
+  // ── Sáu họ của tin mồi (rule 2.0.0, 23/12/2026) — đọc từ nửa luyện của eval/g4-12-2026 ──
+  dan_vao_link_la: Object.freeze([
+    b(B.BAO_TAI_KHOAN_HAY_DON_HANG_CO_CHUYEN, 'tiep_can', ['WEB_LINK_LURE']),
+    b(B.DAT_HAN_CHOT_RAT_GAP, 'gay_ap_luc', ['MAN_URGENCY']),
+    b(B.DOI_DANG_NHAP_QUA_DUONG_DAN, 'doi_hanh_dong', ['CRED_BANK_LOGIN', 'WEB_QR_TO_LOGIN_PAYMENT']),
+    b(B.DOI_SO_THE_VA_MA_CVV, 'doi_hanh_dong', ['CRED_CARD_SECRET']),
+  ]),
+  chao_moi_qua_tot: Object.freeze([
+    b(B.DAT_HAN_CHOT_RAT_GAP, 'gay_ap_luc', ['MAN_URGENCY', 'MAN_SCARCITY_PRESSURE']),
+    b(B.DOI_PHI_UNG_TRUOC, 'doi_hanh_dong', ['OFF_ADVANCE_FEE']),
+    b(B.DOI_NAP_VON_BAN_DAU, 'doi_hanh_dong', ['FIN_TRANSFER_REQUEST', 'OFF_TASK_PREPAY']),
+  ]),
+  nguoi_la_lam_quen: Object.freeze([
+    b(B.HOI_CHUYEN_NHA_CUA, 'tao_long_tin', []),
+    b(B.XIN_DUNG_KE_CHO_NGUOI_KHAC, 'co_lap', ['MAN_SECRECY']),
+    b(B.NHO_VAY_TIEN_SAU_KHI_QUEN, 'doi_hanh_dong', ['FIN_TRANSFER_REQUEST']),
+  ]),
+  hang_khong_dat: Object.freeze([
+    b(B.GIAO_HANG_KHONG_DAT, 'tiep_can', ['FIN_UNORDERED_PARCEL']),
+    b(B.DOI_TRA_TIEN_THU_HO, 'doi_hanh_dong', ['FIN_TRANSFER_REQUEST']),
+  ]),
+  bien_lai_gia: Object.freeze([
+    b(B.GUI_ANH_BIEN_LAI, 'tao_long_tin', ['FIN_RECEIPT_SCREENSHOT']),
+    b(B.GIUC_GIAO_HANG_NGAY, 'doi_hanh_dong', ['MAN_URGENCY']),
+  ]),
+  keu_goi_tu_thien: Object.freeze([
+    b(B.KE_HOAN_CANH_THUONG_TAM, 'tiep_can', ['FIN_CHARITY_PLEA']),
+    b(B.XIN_GOP_TIEN_QUA_MA_QR, 'doi_hanh_dong', ['FIN_TRANSFER_REQUEST', 'WEB_QR_TO_LOGIN_PAYMENT']),
+  ]),
+
+  /** 22 mẫu dataset: trung_thuong_ho_tro (12) · trung_thuong_tro_cap (6) · prize_support (4) */
+  trung_thuong_nhan_qua: Object.freeze([
+    // "Chuc mung chi duoc nhan qua mien phi."
+    b(B.BAO_TRUNG_THUONG_NHAN_QUA, 'tiep_can', ['OFF_PRIZE_GIFT']),
+    // "points expire tonight!"
+    b(B.DAT_HAN_CHOT_RAT_GAP, 'gay_ap_luc', ['MAN_URGENCY', 'MAN_SCARCITY_PRESSURE']),
+    // "Nạp trước 1 triệu tiền shipping & tax fee… để nhận quà ngay hôm nay"
+    b(B.DOI_PHI_UNG_TRUOC, 'doi_hanh_dong', ['OFF_ADVANCE_FEE', 'FIN_TRANSFER_REQUEST']),
+    // "by entering your card number and OTP"
+    b(B.DOI_SO_THE_VA_MA_CVV, 'doi_hanh_dong', ['CRED_CARD_SECRET', 'CRED_OTP_SHARE']),
+  ]),
+
+  /** 15 mẫu: chuyen_nham_ep_vay (10) · chuyen_nham_tien (5) */
+  gia_vo_chuyen_nham: Object.freeze([
+    // "Em chuyển nhầm 30 triệu vào tài khoản anh"
+    b(B.NOI_DA_CHUYEN_NHAM_TIEN, 'tiep_can', ['MAN_COVER_STORY']),
+    // "bác chuyển trả gấp"
+    b(B.DAT_HAN_CHOT_RAT_GAP, 'gay_ap_luc', ['MAN_URGENCY']),
+    // "chuyển trả… sang số tài khoản khác của người nhà em"
+    b(B.DOI_CHUYEN_TRA_TAI_KHOAN_KHAC, 'doi_hanh_dong',
+      ['FIN_MISTAKEN_TRANSFER_REDIRECT', 'FIN_TRANSFER_REQUEST']),
+    // "vào đường link Western Union này nhập thông tin thẻ Visa"
+    b(B.DOI_DANG_NHAP_QUA_DUONG_DAN, 'doi_hanh_dong', ['CRED_CARD_SECRET', 'CRED_BANK_LOGIN']),
+  ]),
+
+  /** 16 mẫu: sextortion (13) · sextortion_anh_gia (3) */
+  tong_tien_hinh_anh: Object.freeze([
+    // "không tao gửi cả nhà mày xem"
+    b(B.DOA_PHAT_TAN_HINH_ANH, 'gay_ap_luc', ['MAN_EXTORTION_MEDIA_THREAT', 'MAN_FEAR_THREAT']),
+    // "trước 8h tối"
+    b(B.DAT_HAN_CHOT_RAT_GAP, 'gay_ap_luc', ['MAN_URGENCY']),
+    // "20 triệu vào tài khoản này"
+    b(B.DOI_CHUYEN_TIEN_TAI_KHOAN_LA, 'doi_hanh_dong',
+      ['FIN_TRANSFER_REQUEST', 'FIN_CRYPTO_TRANSFER']),
+  ]),
+
+  /** 48 mẫu: lua_coc_dat_cho */
+  doi_tien_truoc: Object.freeze([
+    b(B.DAT_HAN_CHOT_RAT_GAP, 'gay_ap_luc', ['MAN_SCARCITY_PRESSURE', 'MAN_URGENCY']),
+    // "muốn mua đặt cọc trước 2 triệu phí vận chuyển"
+    b(B.DOI_PHI_UNG_TRUOC, 'doi_hanh_dong', ['OFF_ADVANCE_FEE', 'FIN_TRANSFER_REQUEST']),
+  ]),
 });
 
 /**
@@ -344,6 +496,9 @@ const doiChieuHoDataset = Object.freeze({
   romance_scam: 'lua_tinh_cam',
   tech_support: 'gia_danh_ho_tro_ky_thuat',
   qr_app_doc_chia_se_man_hinh: 'chiem_quyen_thiet_bi',
+  trung_thuong_ho_tro: 'trung_thuong_nhan_qua',
+  trung_thuong_tro_cap: 'trung_thuong_nhan_qua',
+  prize_support: 'trung_thuong_nhan_qua',
 });
 
 /**
@@ -356,23 +511,14 @@ const HO_CHUA_CO_DU_LIEU = Object.freeze([
 ]);
 
 /**
- * ⚠️ KHOẢNG TRỐNG NGƯỢC LẠI — BÁO ĐỂ NGƯỜI KHÁC QUYẾT, KHÔNG TỰ LẤP.
+ * HỌ CÓ TÊN NHƯNG CHƯA SOẠN BƯỚC ĐI TIẾP — khai ra, không bịa. Có mẫu trong eval,
+ * nhưng mỗi họ mới chỉ thấy MỘT bước (đòi mã, gửi đường dẫn…), chưa đủ để dự báo.
  *
- * 22 mẫu trong dataset (`trung_thuong_ho_tro` 12 · `trung_thuong_tro_cap` 6
- * · `prize_support` 4) là họ TRÚNG THƯỞNG / NHẬN QUÀ. Tín hiệu `OFF_PRIZE_GIFT`
- * có trong Phụ lục A, nhưng KHÔNG có dòng nào trong `HO_KICH_BAN` trỏ về nó —
- * nên `hoKichBan` của cả 22 mẫu này ra `null`, và màn dự báo trống trơn.
- *
- * Thêm một dòng vào `HO_KICH_BAN` là đổi giá trị mà §HĐ phát ra, và frontend cần
- * mục catalog mới. Nên GHI RA ĐÂY thay vì tự thêm.
+ * (Khoảng trống "trúng thưởng / nhận quà" từng ghi ở đây đã lấp ngày 23/12/2026:
+ * người dùng duyệt thêm họ `trung_thuong_nhan_qua`.)
  */
-const KHOANG_TRONG_DA_BIET = Object.freeze([
-  Object.freeze({
-    hoDataset: Object.freeze(['trung_thuong_ho_tro', 'trung_thuong_tro_cap', 'prize_support']),
-    soMau: 22,
-    tinHieuDaCo: 'OFF_PRIZE_GIFT',
-    thieu: 'HO_KICH_BAN chưa có dòng nào trỏ về họ trúng thưởng / nhận quà',
-  }),
+const HO_CHUA_SOAN_BUOC = Object.freeze([
+  'quang_cao_chua_benh',   // mới có một mẫu CAO
 ]);
 
 const CHI_SO_GIAI_DOAN = new Map(GIAI_DOAN.map((g, i) => [g, i]));
@@ -413,6 +559,6 @@ module.exports = {
   MA_BUOC_DA_DUNG,
   doiChieuHoDataset,
   HO_CHUA_CO_DU_LIEU,
-  KHOANG_TRONG_DA_BIET,
+  HO_CHUA_SOAN_BUOC,
   TOI_DA_BUOC,
 };

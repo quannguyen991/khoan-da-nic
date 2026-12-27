@@ -18,7 +18,8 @@
 const pack = {
   locale: 'vi-VN',
   language: 'vi',
-  localePackVersion: 'vi-VN@1.6.0',   // 1.6.0 (12/12/2026): Wave-3 bilingual obfuscation (O.T.P/VNeID/leetspeak), VN dialects (gởi/dùm/bển/zô/lẹ), split e-invoice/ClickFix, Web3/BEC/Shipper/Recovery recall push (0 FP drift)
+  localePackVersion: 'vi-VN@2.2.0',   // 1.9.0: khối W11 (lời kể) + W12 (cách nói vòng). 1.8.0/ 1.7.0 (23/12/2026): khối W10 viết theo CẤU TRÚC câu, sửa mẫu khớp nhầm giữa từ (vinaPHIm, viNAPhone, bảo mật)
+                                          // 1.6.0 (12/12/2026): Wave-3 bilingual obfuscation (O.T.P/VNeID/leetspeak), VN dialects (gởi/dùm/bển/zô/lẹ), split e-invoice/ClickFix, Web3/BEC/Shipper/Recovery recall push (0 FP drift)
                                         // 1.5.0 (12/12/2026): Wave-2 đẩy mạnh recall VI/Mixed/không dấu/SMS + ClickFix/seed-phrase/hóa đơn điện tử/FindMy/AI-bot
                                         //   mua card điện thoại, seeding thu hồi vốn bị treo / chỉ chỗ lấy lại,
                                         //   mua hàng ảo hoàn 10% hoa hồng / đặt thêm đơn hàng rút vốn, đóng phí thông quan nhận quà.
@@ -38,21 +39,21 @@ const pack = {
 
   directPatterns: {
     CRED_OTP_SHARE: [
-      // 25/9/2026: "(?<!thông |cảnh )báo" — "THÔNG BÁO mã OTP của quý khách là…" là
+      // 25/9/2026: "(?<!thông |cảnh |thong |canh )báo" — "THÔNG BÁO mã OTP của quý khách là…" là
       // tin của ngân hàng, không phải lời đòi. Lời đòi thật vẫn có "đọc/gửi/cho cháu".
       // 25/9/2026: + "mã xác nhận" — "Đăng nhập xong gửi mã xác nhận để hệ thống ghi nhận".
-      // 19/12/2026 (luật 1.6.13): "(?<!người )nhắn" — bỏ dấu thì "Người NHẬN: … Mã OTP" của tin
+      // 19/12/2026 (luật 1.6.13): "(?<!người |xác |nguoi |xac )nhắn" — bỏ dấu thì "Người NHẬN: … Mã OTP" của tin
       // ngân hàng thành "nhan … ma otp", trùng "nhắn mã OTP". Người nhận là trường của biên lai,
       // không phải động từ đòi mã.
-      { pattern: '(đọc|gửi|cung cấp|cho|(?<!người )nhắn|(?<!thông |cảnh )báo)\\b[^.]{0,30}\\b(mã otp|mã xác thực|mã xác minh|mã xác nhận|otp|mã vừa (gửi|nhận)|mã bảo mật)', scope: 'action' },
+      { pattern: '(đọc|gửi|cung cấp|cho|(?<!người |xác |nguoi |xac )nhắn|(?<!thông |cảnh |thong |canh )báo(?!\\s*(?:mật|mat|vệ|ve|hiểm|hiem)))\\b[^.]{0,30}\\b(mã otp|mã xác thực|mã xác minh|mã xác nhận|otp|mã vừa (gửi|nhận)|mã bảo mật)', scope: 'action' },
       { pattern: '\\b(mã otp|otp)\\b[^.]{0,24}(cho (tôi|em|anh|chị|cháu|mình|con)|vừa (gửi|nhận))', scope: 'action' },
       /*
        * 25/9/2026 — "bác đọc MÃ cho cháu", "đọc mã đó", "đọc cho cháu mấy số": kẻ gian
        * không cần nói "OTP". Đo trên bộ luật 1.5.0: cả ba câu ra CHUA_THAY khi không
        * có AI. Loại "mã QR / mã vạch / mã giảm giá / mã đơn" — đọc những mã đó là việc thường.
        */
-      { pattern: '(đọc|nhắn|chụp|(?<!thông |cảnh )báo)\\s+((lại|giúp|nhanh|ngay|luôn)\\s+)*(cái\\s+)?(mã|code)(?![a-zà-ỹ])(?!\\s*(qr|vạch|giảm giá|khuyến mãi|đơn|vận đơn|bưu))', scope: 'action' },
-      { pattern: '(đọc|nhắn|gửi|(?<!thông |cảnh )báo)\\s+((lại|giúp|nhanh|ngay|luôn)\\s+)*cho\\s+(tôi|em|cháu|mình|anh|chị|con)\\s+((cái|dãy|mấy)\\s+)?(mã|code|số)(?![a-zà-ỹ])', scope: 'action' },
+      { pattern: '(?<!suýt |suyt )(đọc|nhắn|chụp|(?<!thông |cảnh |thong |canh )báo)\\s+((lại|giúp|nhanh|ngay|luôn)\\s+)*(cái\\s+)?(mã|code)(?![a-zà-ỹ])(?!\\s*(qr|vạch|giảm giá|khuyến mãi|dự thưởng|du thuong|đơn|vận đơn|bưu))', scope: 'action' },
+      { pattern: '(đọc|nhắn|gửi|(?<!thông |cảnh |thong |canh )báo)\\s+((lại|giúp|nhanh|ngay|luôn)\\s+)*cho\\s+(tôi|em|cháu|mình|anh|chị|con)\\s+((cái|dãy|mấy)\\s+)?(mã|code|số)(?![a-zà-ỹ])', scope: 'action' },
       /*
        * 24/9/2026 — "ma xac nhan vua gui do co, doc e 6 so ngay nha" (câu thật trong
        * khối ghi chú `credential+manipulation` của decision-engine) — tầng luật
@@ -61,7 +62,7 @@ const pack = {
       // 25/9/2026: "cô READ sáu CON số cho tôi" — tin trộn Việt–Anh, và "con số".
       { pattern: '(đọc|gửi|nhắn|báo|read)[^.]{0,16}(6|sáu|4|bốn)\\s*(con\\s*)?(số|chữ số)(?![a-zà-ỹ])', scope: 'action' },
       // 25/9/2026: "mã xác minh tới rồi chú ĐỌC nhanh CHO CHÁU" — mã đứng trước động từ.
-      { pattern: 'mã(?![a-zà-ỹ])[^.]{0,30}(đọc|nhắn|(?<!thông |cảnh )báo)\\s+((lại|giúp|nhanh|ngay|luôn)\\s+)*cho\\s+(tôi|em|cháu|mình|anh|chị|con)(?![a-zà-ỹ])', scope: 'action' },
+      { pattern: 'mã(?![a-zà-ỹ])[^.]{0,30}(đọc|nhắn|(?<!thông |cảnh |thong |canh )báo)\\s+((lại|giúp|nhanh|ngay|luôn)\\s+)*cho\\s+(tôi|em|cháu|mình|anh|chị|con)(?![a-zà-ỹ])', scope: 'action' },
       { pattern: 'mã\\s*(xác nhận|xác thực|kích hoạt|giao dịch)[^.]{0,30}(đọc|gửi lại|báo(?!\\s*(?:vệ|hiểm|mật|trì|lưu|lãnh|hành))|cho (tôi|em|anh|chị))', scope: 'action' },
       { pattern: '(gửi|verify)[^.]{0,28}(6[-\\s]*digit\\s*otp|mã\\s*xác\\s*nhận\\s*6\\s*số|mã\\s*otp[^.]{0,20}(cho (tôi|em|cháu|anh|chị|bên em)|qua zalo))', scope: 'action' },
       { pattern: 'đăng nhập[^.]{0,32}(và|rồi)\\s*(xác nhận|nhập|xác thực)\\s*(mã\\s*)?otp', scope: 'action' },
@@ -108,7 +109,7 @@ const pack = {
       { pattern: '(quét|áp|chạm)[^.]{0,24}(nfc|chip)\\s*(cccd|căn cước)[^.]{0,30}(qua|trên|vào)\\s*(link|app|ứng dụng|điện thoại)', scope: 'action' },
     ],
     CRED_BANK_LOGIN: [
-      { pattern: 'đăng nhập\\b[^.]{0,30}(ngân hàng|internet banking|tài khoản|app ngân hàng)', scope: 'action' },
+      { pattern: '(?<!(?:vừa|xác nhận|vua|xac nhan) )đăng nhập\\b[^.]{0,30}(ngân hàng|internet banking|tài khoản(?! thuê bao)|app ngân hàng)', scope: 'action' },
       /**
        * Ca `ld-ngan-hang-gia-01` và `-02` (bộ 100): "Dang nhap ngay tai
        * tcb-verify.info va NHAP MAT KHAU cung ma OTP de mo khoa" — chỉ bật
@@ -118,7 +119,7 @@ const pack = {
        * Mẫu cũ đòi chữ "đăng nhập" ĐỨNG TRƯỚC "ngân hàng/tài khoản"; tin thật
        * viết "đăng nhập tại <link> và nhập mật khẩu" — hai vế đảo nhau.
        */
-      { pattern: '(nhập|điền|cung cấp)[^.]{0,24}(mật khẩu|password|mã pin|số thẻ)', scope: 'action' },
+      { pattern: '(nhập(?!\\s*sai)|điền|cung cấp)[^.]{0,24}(mật khẩu|password|mã pin|số thẻ)', scope: 'action' },
       { pattern: '(đăng nhập|truy cập)[^.]{0,40}(xác minh|xác thực|mở khoá|mở khóa|cập nhật)[^.]{0,24}(tài khoản|mật khẩu)', scope: 'action' },
       // 24/9/2026 — "cung cấp thông tin đăng nhập", "đăng nhập theo đường dẫn để hoàn tất".
       { pattern: '(cung cấp|gửi|đọc|báo)[^.]{0,20}(thông tin|tên)\\s*đăng nhập', scope: 'action' },
@@ -160,7 +161,7 @@ const pack = {
       { pattern: '(bấm|nhấn|truy cập|vào)[^.]{0,30}(link|đường dẫn|liên kết|https?:|www)[^.]{0,30}(xem vị trí thiết bị|đăng nhập apple id)', scope: 'any' },
     ],
     FIN_TRANSFER_REQUEST: [
-      { pattern: 'chuyển\\b[^.]{0,40}(tiền|triệu|đồng|khoản|vào tài khoản|sang tài khoản)', scope: 'action' },
+      { pattern: 'chuyển\\b(?! (?:trên|dưới|quá) \\d)[^.]{0,40}(tiền|triệu|đồng|khoản|vào tài khoản|sang tài khoản)', scope: 'action' },
       { pattern: '\\bchuyển khoản\\b', scope: 'action' },
       /*
        * Tin TRỘN hai thứ tiếng là ca thật trong bộ dữ liệu: "Mẹ transfer 6.000.000đ
@@ -192,7 +193,7 @@ const pack = {
        *
        * ⚠️ KHÔNG `\b` cạnh `đ` — `đ` không phải ký tự chữ trong JavaScript.
        */
-      { pattern: '(nạp|đặt cọc|góp vốn)[^.]{0,24}(tiền|triệu|đồng|vốn|nghìn)', scope: 'action' },
+      { pattern: '\\b(nạp|đặt cọc|góp vốn)(?![a-zà-ỹ])(?!\\s+tiền\\s+(?:vào\\s+)?tài khoản viễn thông)[^.]{0,24}(tiền|triệu|đồng|vốn|nghìn)', scope: 'action', khongKhiNapThe: true },
       /**
        * ĐỘNG TỪ + MỘT SỐ TIỀN CỤ THỂ. Trục phân biệt không phải là từ khoá mà là
        * HÌNH DẠNG: nói ra một con số là đang đòi đúng số đó.
@@ -214,7 +215,7 @@ const pack = {
        * xin tiền ra CHUA_THAY. Bốn mẫu trên đều đòi chữ "tiền/triệu/đồng" hoặc
        * cụm "vào tài khoản" viết đủ; tin nhắn thật viết tắt "stk", "tk".
        */
-      { pattern: '(chuyển|gửi|nạp|nộp)[^.]{0,26}(vào|qua|tới|đến)\\s*(stk|tk|số tài khoản|tài khoản)\\b', scope: 'action' },
+      { pattern: '\\b(chuyển|gửi|nạp|nộp)(?![a-zà-ỹ])[^.]{0,26}(vào|qua|tới|đến)\\s*(stk|tk|số tài khoản|tài khoản)\\b', scope: 'action', khongKhiNapThe: true },
       // 24/9/2026 — teencode "ck" = chuyển khoản: "bác ck gấp 20tr vào stk 0123…".
       { pattern: '\\bck\\b[^.]{0,30}(\\d|stk|tk|tiền|triệu)', scope: 'action' },
       /*
@@ -254,7 +255,7 @@ const pack = {
       // Không có "gửi": "gửi 123456 là mã của bạn" là mã xác thực, không phải số tiền.
       { pattern: '(nạp|chuyển|đóng|nộp)\\s+((thêm|trước|ngay|gấp)\\s+)?[1-9]\\d{5,9}(?![\\d])', scope: 'action' },
       { pattern: 'nộp[^.]{0,24}(phạt|lệ phí|phí)[^.]{0,40}(tại|qua|theo|trên)\\s*(đường dẫn|đường link|link|liên kết)', scope: 'action' },
-      { pattern: '(nộp|đóng)\\s+(phạt|tiền bảo lãnh|phí\\s+(xác minh|kiểm dịch|hồ sơ|mở băng))', scope: 'action' },
+      { pattern: '(nộp|đóng)\\s+(phạt|tiền bảo lãnh|phí\\s+(xác minh|kiểm dịch|hồ sơ|mở băng))', scope: 'action', khongLinkThat: true },
       { pattern: '(chuyển|nạp)\\s+(thêm|vốn|deposit)[^.]{0,30}(tài khoản|số|ví|wallet|mở khóa)', scope: 'action' },
       { pattern: '(đóng trước|nộp trước)[^.]{0,28}(thuế|phí)[^.]{0,30}(nhận thưởng|nhận tiền|giải ngân|rút tiền|khoản vay|duyệt hồ sơ)', scope: 'action' },
       { pattern: '(thanh toán|đóng|nộp)[^.]{0,24}\\d+[^.]{0,24}(theo mã chuyển khoản|trước khi mở niêm phong)', scope: 'action' },
@@ -294,7 +295,7 @@ const pack = {
       { pattern: '(mở|đăng ký|làm)[^.]{0,20}(ví điện tử|ví|tài khoản ngân hàng|tài khoản|thẻ tín dụng|thẻ)[^.]{0,40}(hoa hồng|tiền công|trả công)', scope: 'khong_canh_bao' },
       { pattern: '(thuê|mướn|mua lại)\\s+(tài khoản ngân hàng|thẻ atm|thẻ ngân hàng)[^.]{0,40}(hoa hồng|trả công|triệu)', scope: 'khong_canh_bao' },
       { pattern: '(tuyển|tìm)\\s+người\\s+mở\\s+(ví điện tử|tài khoản ngân hàng)[^.]{0,40}(trả công|hoa hồng)', scope: 'khong_canh_bao' },
-      { pattern: '(cho thuê|bán|mua lại|cho mượn)[^.]{0,12}(tài khoản ngân hàng|tài khoản|thẻ ngân hàng|ví điện tử)', scope: 'khong_canh_bao' },
+      { pattern: '(cho thuê|bán|mua lại|cho mượn)(?![a-zà-ỹ])[^.]{0,12}(tài khoản ngân hàng|tài khoản|thẻ ngân hàng|ví điện tử)', scope: 'khong_canh_bao' },
       { pattern: '(mở|kích hoạt)\\s*hạn mức[^.]{0,30}(ví|thẻ)', scope: 'action' },
     ],
     /**
@@ -343,10 +344,10 @@ const pack = {
     ],
     FIN_CASH_COURIER: [
       { pattern: '(tới|đến|qua)\\s+nhà[^.]{0,30}(nhận|lấy|thu)[^.]{0,16}tiền', scope: 'action' },
-      { pattern: '(nhận|giao|thu)\\s+tiền mặt\\b', scope: 'action' },
+      { pattern: '((?<!người )nhận|giao|thu)\\s+tiền mặt\\b', khongCaTin: ['chi trả[^.]{0,60}(?:tại|từ ngày)'], scope: 'action' },
       // 25/9/2026 — "nhân viên pháp lý sẽ TỚI NHẬN 10 triệu TIỀN MẶT" (số tiền chen giữa),
       // và tin trộn "Put 15,000,000đ in an envelope and hand the cash to the courier".
-      { pattern: '(tới|đến|qua|cử người)[^.]{0,24}(nhận(?! hàng\\b)|lấy|thu)[^.]{0,24}tiền mặt', scope: 'action' },
+      { pattern: '(tới|đến|qua|cử người)[^.]{0,24}((?<!người )nhận(?! hàng\\b)|lấy|thu)[^.]{0,24}tiền mặt', scope: 'action' },
       { pattern: '((put|bỏ)[^.]{0,30}(in an envelope|vào phong bì)|hand (the )?cash to|cash to the courier)', scope: 'action' },
     ],
     DEV_REMOTE_CONTROL_APP: [
@@ -385,7 +386,7 @@ const pack = {
        * báo BHXH thật "Tra cuu tai cong dich vu cong" ra CAO · PROTECTED_CRITICAL.
        * "tải/tại" + cổng / trang / website / trụ sở / quầy là CHỖ, không phải việc tải.
        */
-      { pattern: '(cài|tải)(?!\\s*(cổng|trang|website|web|địa chỉ|trụ sở|quầy|văn phòng|điểm giao dịch))\\b[^.]{0,44}(dịch vụ công|(qua|tại|từ|theo|ở|vào)\\s*(đường\\s*)?link|đường link|link\\s*(bên )?dưới|file apk|\\bapk\\b|đường dẫn (tôi|em|anh) gửi)', scope: 'action' },
+      { pattern: '(cài|tải)(?!\\s*(cổng|trang|website|web|địa chỉ|trụ sở|quầy|văn phòng|điểm giao dịch|cơ quan|chi cục|cục|phường|xã|uỷ ban|ủy ban|bưu điện|bộ phận|nhà văn hoá|nhà văn hóa))\\b[^.]{0,44}(dịch vụ công|(qua|tại|từ|theo|ở|vào)\\s*(đường\\s*)?link|đường link|link\\s*(bên )?dưới|file apk|\\bapk\\b|đường dẫn (tôi|em|anh) gửi)', scope: 'action' },
       /**
        * Ngược lại: "vào link … tải/cài" — động từ đứng SAU. Không có mẫu này
        * thì nửa số cách đặt câu vẫn lọt.
@@ -531,6 +532,8 @@ const pack = {
       { pattern: 'vi phạm\\s+luật\\s+giao thông', scope: 'any' },
       { pattern: 'bị phạt\\s+(số\\s+)?tiền\\s+\\d', scope: 'any' },
       { pattern: '\\[\\s*phạt nguội\\s*\\]', scope: 'any' },
+      // Cảnh sát giao thông không nhắn riêng một số điện thoại để "liên hệ nộp phạt".
+      { pattern: '(?:phương tiện|biển số)[^]{0,120}nộp phạt[^.]{0,20}liên hệ', scope: 'any', toanTin: true },
       { pattern: '(quản lý thị trường|thanh tra|cục xuất nhập cảnh|bộ tài chính)[^.]{0,55}(gọi|triệu tập|làm việc|xác minh|phong tỏa|phong toả)', scope: 'any' },
       { pattern: '(gửi|nhận)\\s*(giấy triệu tập|lệnh bắt)[^.]{0,24}(qua|trên)\\s*(zalo|telegram|facebook|tin nhắn)', scope: 'any' },
     ],
@@ -544,7 +547,7 @@ const pack = {
       { pattern: '(chi cục|cơ quan|cục)\\s+thuế', scope: 'any' },
       { pattern: '\\b(bảo hiểm xã hội|trợ cấp nhà nước|nợ thuế quá hạn)\\b', scope: 'any' },
       { pattern: 'mã số thuế[^.]{0,24}cưỡng chế', scope: 'any' },
-      { pattern: '(hoàn thuế|quyết toán thuế|cập nhật mã số thuế|etax)[^.]{0,36}(qua|trên|tại|cài)\\s*(link|app|ứng dụng|đường dẫn)', scope: 'any' },
+      { pattern: '(?<![a-zà-ỹ])(hoàn thuế|quyết toán thuế|cập nhật mã số thuế|etax)[^.]{0,36}(qua|trên|tại|cài)\\s*(link|app|ứng dụng|đường dẫn)', scope: 'any' },
       { pattern: '(vssid|bảo hiểm y tế|bhyt|lương hưu|trợ cấp người cao tuổi)[^.]{0,36}(cập nhật|đồng bộ|xác thực|tạm dừng|bị cắt)', scope: 'any' },
     ],
     ID_BANK_IMPERSONATION: [
@@ -563,7 +566,7 @@ const pack = {
        * phủ định ("ngân hàng KHÔNG BAO GIỜ yêu cầu chuyển tiền" là lời dặn), và
        * `khong_canh_bao` bỏ các câu tuyên truyền.
        */
-      { pattern: '(ngân hàng|nhân viên ngân hàng|bên ngân hàng)(?:(?!không|chẳng|đừng|chưa|chớ)[^.]){0,20}(bảo|yêu cầu|đề nghị|đòi|hướng dẫn|bắt)(?:(?!không|chẳng|đừng|chưa|chớ)[^.]){0,30}(chuyển|nộp|nạp|gửi tiền)', scope: 'khong_canh_bao' },
+      { pattern: '(ngân hàng|nhân viên ngân hàng|bên ngân hàng)(?:(?!không|chẳng|đừng|chưa|chớ)[^.]){0,20}(bảo(?!\\s*(?:trì|hiểm|vệ|hành|lãnh))|yêu cầu|đề nghị|đòi|hướng dẫn|bắt)(?:(?!không|chẳng|đừng|chưa|chớ)[^.]){0,30}(chuyển|nộp|nạp|gửi tiền)', scope: 'khong_canh_bao' },
       // 30/10/2026 — "Tôi gọi từ ngân hàng, chị đang nợ thẻ tín dụng…": mở đầu bằng "gọi / nhắn từ ngân hàng".
       { pattern: '(tôi|em|chúng tôi|bên em|bên tôi)\\s+(đang\\s+)?(gọi|nhắn|liên hệ|gọi điện)\\s+(từ|bên)\\s+(ngân hàng|phòng tín dụng|bộ phận thu hồi nợ)', scope: 'khong_canh_bao' },
       { pattern: '(hỗ trợ|giúp)\\s*(mở khoá|mở khóa)\\s*(tài khoản|thẻ)\\s*(ngân hàng)?', scope: 'any' },
@@ -645,12 +648,12 @@ const pack = {
      */
     ID_FAMILY_IMPERSONATION: [
       // Cấu trúc gốc, nới khoảng cách giữa danh xưng và động từ.
-      { pattern: '(con|cháu|em)\\s+(gái|trai)?[^.]{0,26}(nhờ|bảo|xin|nhắn)[^.]{0,22}(chuyển|gửi)\\s*(tiền|khoản)', scope: 'any' },
+      { pattern: '(con|cháu|em)\\s+(gái|trai)?[^.]{0,26}(nhờ|bảo(?!\\s*(?:trì|hiểm|vệ|hành|lãnh))|xin|nhắn)[^.]{0,22}(chuyển|gửi)\\s*(tiền|khoản)', scope: 'any' },
 
       // ── Dấu hiệu định danh: ĐỔI SỐ ──
       { pattern: '(đổi|dùng|chuyển)\\s*(sang\\s*)?(số|sđt|số điện thoại)\\s*(mới|khác)', scope: 'any' },
       { pattern: '(số|sđt)\\s*(này|mới|khác)\\s*(là\\s*)?(của\\s*)?(con|cháu|em|mẹ|bố|ba|má|anh|chị)', scope: 'any' },
-      { pattern: '(con|cháu|em|mẹ|bố|ba|má)[^.]{0,20}(đổi|mất|hỏng)[^.]{0,12}(số|sđt|máy|điện thoại)', scope: 'any' },
+      { pattern: '(?<![a-zà-ỹ])(con|cháu|em|mẹ|bố|ba|má)[^.]{0,20}(?<![a-zà-ỹ])(đổi|mất|hỏng)[^.]{0,12}(số|sđt|máy|điện thoại)', scope: 'any' },
       { pattern: '(mẹ|bố|ba|má)\\s+ơi\\s+con\\b[^.]{0,60}(vỡ màn hình|hỏng máy|máy hư|chuyển gấp|stk bạn)', scope: 'any' },
 
       // ── Người thân Ở XA: không gặp mặt được nên không xác minh được ──
@@ -729,7 +732,7 @@ const pack = {
       { pattern: '(không nhận được|gián đoạn|dừng chi trả|ngừng chi trả|tạm ngưng chi trả)[^.]{0,30}(lương hưu|trợ cấp|chế độ bảo hiểm)', scope: 'khong_canh_bao' },
       { pattern: '(cưỡng chế hóa đơn|tước bằng lái|khóa giao dịch)', scope: 'khong_canh_bao' },
       { pattern: '(bắt giữ|bị bắt|khởi tố|truy tố|phong toả|tạm giam)', scope: 'any' },
-      { pattern: '\\b(rửa tiền|cắt trợ cấp|liên quan.{0,12}vụ án)\\b', scope: 'any' },
+      { pattern: '\\b(rửa tiền|cắt trợ cấp|liên quan.{0,12}vụ án)\\b', scope: 'any', khong: ['đối tượng thường|kẻ gian thường|chúng thường'] },
       /*
        * 25/9/2026 — doạ KHOÁ / NGẮT / TẠM NGỪNG nếu không làm theo; AI lúc bắt lúc bỏ:
        *   "Hệ thống sẽ khóa nếu khách hàng không xác nhận tại [liên kết]"
@@ -763,7 +766,10 @@ const pack = {
       { pattern: '(hồ sơ|vụ việc|trường hợp)[^.]{0,24}(chuyển sang|chuyển cho|chuyển giao|bàn giao|đẩy sang)[^.]{0,12}(công an|cơ quan điều tra|toà án|viện kiểm sát)', scope: 'khong_canh_bao' },
     ],
     MAN_URGENCY: [
-      { pattern: '\\b(ngay|gấp|lập tức|khẩn|trong vòng \\d+)\\b', scope: 'action' },
+      // 23/12/2026 (luật 2.2.0): "ngay ngã tư", "không gấp đâu", và chữ "ngày" viết không dấu ("3000d/ngay", "het han ngay 28/12") không phải lời giục.
+      { pattern: '\\b((?<!\\/ ?)(?<!(?:^|[^\\d.,])\\d{1,2} )(?<!(?:moi|hang|mot|may|vai|cung|theo|het|nhieu|truoc|vao|ca) )(?<!(?:báo|bao) (?=ngay (?:cho )?(?:công an|cong an)))ngay(?!\\s*\\d{1,2}[\\/.-]\\d)(?! (?:tại quầy|tai quay|bàn|cạnh|ngã|đầu (?:ngõ|đường|hẻm)|trước (?:nhà|cửa|mặt)|gần|bên cạnh|sát|lúc đó|hôm đó|sau đó))|(?<!(?:không|chưa|ko|hổng|chẳng|chả|khong|chua) )gấp|lập tức|khẩn|trong vòng \\d+)\\b', scope: 'action' },
+      // Hạn chót kèm link lạ: "tài khoản sẽ bị tạm ngưng vào ngày 3 tháng 10, vào https://…". Tin nhà mạng có link thật thì im.
+      { pattern: '(?:tạm ngưng|tạm ngừng|tạm khoá|tạm khóa|khoá|khóa|hết hạn|huỷ|hủy)[^.]{0,40}ngày\\s*(?:\\d|\\[)', scope: 'any', canLink: true },
       // 21/11/2026 (luật 1.6.5) — "phí sẽ bị trừ trong 3 giờ", "sẽ bị khoá sau 2 giờ nữa". 7 điểm.
       { pattern: '(trong|sau)\\s+\\d+\\s*(giờ|tiếng|phút)(\\s+nữa)?(?![a-zà-ỹ])', scope: 'any' },
     ],
@@ -820,7 +826,7 @@ const pack = {
       // 19/12/2026 (luật 1.6.13): "(?<!được )ứng trước" — "nhắn UT20 để ĐƯỢC ứng trước 20.000đ"
       // là nhà mạng cho bác ứng cước, tiền đi VỀ phía bác. Trả trước để được hứa sau thì
       // vẫn bắt qua "đặt cọc / nạp trước / đóng trước" và các mẫu "để … nhận" bên dưới.
-      { pattern: '(đặt cọc|(?<!được )ứng trước|nạp trước|đóng trước)', scope: 'action' },
+      { pattern: '(đặt cọc|(?<!được )ứng trước|nạp trước|đóng trước)', khongCaTin: ['(?:lắp|giao|nhận|làm)(?: \\S+){0,3} xong(?: \\S+){0,3} trả'], scope: 'action' },
       { pattern: 'chuyển\\s+(lại\\s+)?tiền cọc\\s+\\d', scope: 'action' },
       /*
        * Ba lối viết đo được 19/9/2026, không miếng nào ở trên bắt được:
@@ -835,8 +841,8 @@ const pack = {
        * DEN TK Nguoi NHAN…" bị đọc thành "chuyển … để … nhận" (trả trước để được nhận) và
        * lên CAO. Đo trên bộ SMS thật `eval/du-lieu-mo`. Câu lừa thật vẫn có "để" là từ riêng.
        */
-      { pattern: '(nạp|nộp|đóng|chuyển)\\s*(thêm\\s*)?[^.]{0,26}(?<![a-zà-ỹ])(để|thì mới|rồi mới)(?![a-zà-ỹ])[^.]{0,26}(rút|nhận|giải ngân|kích hoạt|đồng bộ|mở khoá|mở khóa)', scope: 'action' },
-      { pattern: '(chuyển|đóng|nộp|đặt)\\s*cọc\\b', scope: 'action' },
+      { pattern: '(?<![a-zà-ỹ])(nạp|nộp|đóng|chuyển)(?![a-zà-ỹ])\\s*(thêm\\s*)?[^.]{0,26}(?<![a-zà-ỹ])(để|thì mới|rồi mới)(?![a-zà-ỹ])[^.]{0,26}(rút|nhận|giải ngân|kích hoạt|đồng bộ|mở khoá|mở khóa)', scope: 'action' },
+      { pattern: '(chuyển|đóng|nộp|đặt)\\s*cọc\\b', khongCaTin: ['(?:lắp|giao|nhận|làm)(?: \\S+){0,3} xong(?: \\S+){0,3} trả'], scope: 'action' },
       { pattern: '(giải phóng|thông quan|giải toả|giải tỏa)[^.]{0,20}(kiện hàng|lô hàng|hàng|tiền)', scope: 'action' },
       { pattern: '(nộp|đóng|chuyển)[^.]{0,20}(phí|lệ phí)[^.]{0,30}(trước|rồi mới|thì mới)', scope: 'action' },
       /**
@@ -847,8 +853,8 @@ const pack = {
        * Mẫu cũ đòi "phí" đứng trước và "trước" đứng sau — thứ tự thật đảo lộn.
        */
       { pattern: '(đóng|nộp|chuyển|thanh toán)\\s*(trước)?[^.]{0,20}\\d[\\d.,]*\\s*[dđk]?[^.]{0,20}(phí|lệ phí|tiền cọc|tiền đặt cọc)', scope: 'action' },
-      { pattern: '(phí|lệ phí|tiền cọc)[^.]{0,26}(trước|mới|thì)[^.]{0,26}(nhận|rút|giải ngân|giao|lấy)', scope: 'action' },
-      { pattern: '(nộp|đóng|chuyển)[^.]{0,30}(rồi|sau đó|xong)[^.]{0,20}(nhận|rút|hoàn|trả lại|giải ngân)', scope: 'action' },
+      { pattern: '(?<!miễn\\s)(?<!mien\\s)\\b(phí|lệ phí|tiền cọc)(?![a-zà-ỹ])[^.]{0,26}(trước|mới|thì)[^.]{0,26}(nhận|rút|giải ngân|giao|lấy)', scope: 'action' },
+      { pattern: '(nộp|đóng|chuyển)[^.]{0,30}(rồi|sau đó|xong)[^.]{0,20}(nhận(?! được chưa| duoc chua)|rút|hoàn|trả lại|giải ngân)', scope: 'action' },
       /*
        * 30/10/2026 — "Chuyển trước phí bảo hiểm khoản vay 2 triệu để duyệt hồ sơ": phí đứng
        * TRƯỚC số tiền nên mẫu "số rồi mới phí" ở trên trượt. ⚠️ ĐÒI vế vay / duyệt hồ sơ / giải ngân:
@@ -883,7 +889,7 @@ const pack = {
        * NANG de he thong tu dong dong bo". Đây là bước ③ của kịch bản chiếm
        * máy, và tiếng Việt không có mẫu nào cho nó — trong khi en-US thì có.
        */
-      { pattern: '(bật|cấp|cho phép|mở)[^.]{0,20}(quyền\\s*)?(trợ năng|hỗ trợ|accessibility)', scope: 'action' },
+      { pattern: '(bật|cấp|cho phép|mở)[^.]{0,20}(quyền\\s*)?(trợ năng|(?<!được |duoc )hỗ trợ|accessibility)', scope: 'action' },
       { pattern: '(cho phép|bấm đồng ý|bấm cho phép)[^.]{0,24}(tất cả|toàn bộ|mọi)\\s*(quyền|thứ)', scope: 'action' },
     ],
     MAN_EXTORTION_MEDIA_THREAT: [
@@ -995,7 +1001,7 @@ const pack = {
      */
     MAN_HEALTH_MIRACLE_CLAIM: [
       { pattern: '(?<!nào\\s)(chữa|trị)\\s*(khỏi|dứt điểm|tận gốc|được)?\\s*(mọi|nhiều|bách|hàng chục|trăm|các loại|đủ loại)\\s*(bệnh|loại bệnh|chứng)', scope: 'action' },
-      { pattern: '(thần dược|tiên dược|thuốc thần|thuốc tiên)', scope: 'action' },
+      { pattern: '(thần dược|tiên dược|thuốc thần|thuốc tiên)(?![a-zà-ỹ])', scope: 'action' },
       { pattern: '(khỏi|dứt|hết)\\s*(hẳn|hoàn toàn|dứt điểm|vĩnh viễn)\\s*(bệnh\\s*)?(tiểu đường|ung thư|xương khớp|huyết áp|tai biến|gout|gút|thoái hoá|thoái hóa)', scope: 'action' },
       { pattern: '(không cần|bỏ|ngừng|thay)\\s*(uống\\s*)?(thuốc tây|thuốc bác sĩ|thuốc bệnh viện|thuốc điều trị)', scope: 'action' },
     ],
@@ -1049,7 +1055,7 @@ const pack = {
 const EXPANSIONS_2026 = {
   // ── Credentials & OTP / Biometrics / NFC ───────────────────────────────────
   CRED_OTP_SHARE: [
-    { pattern: '(otp|mã xác (nhận|minh|thực)|mã bảo mật|mã hồ sơ 6 số|security (code|mã))[^.]{0,35}(gửi (liền|ngay|lại|lên)|đọc (to|ngay|liền|cho|lên|e)|cung cấp[^.]{0,15}6 số|nói cho tôi|gửi về để nhận|kích hoạt)', scope: 'action' },
+    { pattern: '(otp|mã xác (nhận|minh|thực)|mã bảo mật|mã hồ sơ 6 số|security (code|mã))[^.]{0,35}(gửi (liền|ngay|lại|lên)|đọc (to|ngay|liền|cho|lên|e)|cung cấp[^.]{0,15}6 số|nói cho tôi|gửi về để nhận|kích hoạt)', scope: 'action', khongKhiTinMa: true },
     { pattern: 'nói cho tôi security code (sáu|6) số', scope: 'action' },
     { pattern: 'otp đâu rồi', scope: 'action' },
     { pattern: 'mã chỉ còn \\d+s[^.]{0,25}(gửi|mất tiền)', scope: 'action' },
@@ -1399,7 +1405,7 @@ const EXPANSIONS_2026 = {
     { pattern: 'mẹ đừng kể với bố', scope: 'action' },
   ],
   MAN_URGENCY: [
-    { pattern: '(gấp lắm|chuyển gấp|cần gấp|đọc liền|gửi liền|gửi ngay|chuyển ngay|làm ngay|thanh toán ngay|xử lý gấp|hủy ngay|huy ngay|trước hạn|truoc han|thanh toan som|trong 10p|trong 2 giờ|trong 24h|trong 24 giờ|trong hôm nay|trong 30 phút|sau 2 giờ|trong ngày|trước 17h hôm nay|trước 4h|trước 5pm|truoc 5pm|sau 12h|duy nhất hôm nay|nhận tiền luôn|hạn cuối|trước thời hạn|trước hạn chót|sắp hết hạn|sắp hết giờ|sap het gio|quá 30 phút|urgent 500|ck nhanh giúp|nhanh lên|trong vòng 5 phút)', scope: 'action' },
+    { pattern: '(gấp lắm|chuyển gấp|cần gấp|đọc liền|gửi liền|gửi ngay|chuyển ngay|làm ngay|thanh toán ngay|xử lý gấp|hủy ngay|huy ngay|(?<!(?:rút|rut|tất toán|tat toan) )(?:trước hạn|truoc han)|thanh toan som|trong 10p|trong 2 giờ|trong 24h|trong 24 giờ|trong hôm nay|trong 30 phút|sau 2 giờ|trong ngày|trước 17h hôm nay|trước 4h|trước 5pm|truoc 5pm|sau 12h|duy nhất hôm nay|nhận tiền luôn|hạn cuối|trước thời hạn|trước hạn chót|sắp hết hạn|sắp hết giờ|sap het gio|quá 30 phút|urgent 500|ck nhanh giúp|nhanh lên|trong vòng 5 phút)', scope: 'action' },
     { pattern: '(hiệu lực (hai|2|30) (phút|giây)|5 phút để suy nghĩ)', scope: 'action' },
     { pattern: 'chậm là bị khoá tài khoản luôn', scope: 'action' },
   ],
@@ -1525,7 +1531,7 @@ for (const [id, list] of Object.entries(EXPANSIONS_2026)) {
 const EXPANSIONS_2026_W3 = {
   // ── Wave-3: Dialect (gởi/dùm/bển/zô/lẹ), Obfuscation (O.T.P/leetspeak), Split .zip/.msi, ClickFix, BEC, Web3 ──
   CRED_OTP_SHARE: [
-    { pattern: '(?:gởi|gửi|đọc|nhắn|chụp|cho|nói)(?:\\s+(?:lẹ|nhanh|liền|ngay|dùm|giùm|giúp|hộ|lại|cho)){0,3}(?:\\s+(?:em|tôi|anh|chị|cháu|con|bên em))?[^.]{0,20}(?:mã\\s*)?(?:o[\\s._-]*t[\\s._-]*p|0[\\s._-]*t[\\s._-]*p|otp|6\\s*số|sáu\\s*số|mã xác (?:thực|nhận|minh))', scope: 'action' },
+    { pattern: '(?<![a-zà-ỹ])(?<!xác |xac )(?:gởi|gửi|đọc|nhắn|chụp|cho|nói)(?![a-zà-ỹ])(?:\\s+(?:lẹ|nhanh|liền|ngay|dùm|giùm|giúp|hộ|lại|cho)){0,3}(?:\\s+(?:em|tôi|anh|chị|cháu|con|bên em))?[^.]{0,20}(?:mã\\s*)?(?:o[\\s._-]*t[\\s._-]*p|0[\\s._-]*t[\\s._-]*p|otp|6\\s*số|sáu\\s*số|mã xác (?:thực|nhận|minh))', scope: 'action' },
     { pattern: '(?:vào|zô|vô|bấm)\\s*(?:l1nk|link|đường dẫn)[^.]{0,55}(?:nhập|điền)[^.]{0,35}(?:0tp|o[\\s._-]*t[\\s._-]*p|mã xác (?:thực|nhận|minh)(?:\\s*6\\s*số)?|dãy 6 số xác nhận|10[- ]?digit code|mã 10 chữ số)', scope: 'action' },
     { pattern: '(?:bấm|vào|truy cập)[^.]{0,45}(?:link|đường dẫn|ngân hàng lạ)[^.]{0,45}(?:nhập|điền)[^.]{0,25}(?:10[- ]?digit code|mã 10 chữ số|mã otp|mã xác thực)', scope: 'action' },
     { pattern: '(?:nhập|điền)\\s*(?:mã\\s*)?(?:o[\\s._-]*t[\\s._-]*p|0[\\s._-]*t[\\s._-]*p|mã xác thực)[^.]{0,30}(?:dừng trừ|hủy gói|hủy thẻ|nhận tiền)', scope: 'action' },
@@ -1813,7 +1819,7 @@ const EXPANSIONS_2026_W4_SOCIAL = {
     { pattern: '(?:đóng tạm|chuyển trước|nộp bổ sung)[^.]{0,40}(?:phí thông quan|tiền cọc thuê máy chủ|tiền công đức thỉnh chuông|tiền lễ dâng sao|làm lễ online|thỉnh bùa|chốt voucher|giữ chìa khóa|tiền vé|phí giữ chỗ)', scope: 'action' },
     { pattern: '(?:đặt cọc trước|chuyển khoản(?: cọc)? trước|thanh toán trước 100%)[^.]{0,55}(?:giữ chìa khóa|giữ chỗ|chốt voucher|tiền vé|giỏ quà tết|nhận tin nhắn xác nhận|thỉnh bùa)', scope: 'action' },
     { pattern: 'bấm link\\s+[a-z0-9.-]+\\s+điền cccd và mã otp', scope: 'action' },
-    { pattern: 'hội trưởng|giỏ quà tết[^.]{0,85}chuyển khoản thanh toán trước 100%', scope: 'action' },
+    { pattern: 'giỏ quà tết[^.]{0,85}chuyển khoản thanh toán trước 100%', scope: 'action' },
     { pattern: 'chuyển khoản thanh toán trước 100%[^.]{0,55}không nhận kiểm hàng tại chỗ', scope: 'action' },
   ],
   FIN_TRANSFER_REQUEST: [
@@ -1916,6 +1922,558 @@ const EXPANSIONS_2026_W9_REAL = {
 };
 
 for (const [id, list] of Object.entries(EXPANSIONS_2026_W9_REAL)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
+/**
+ * ══ W10 — LUẬT THEO CẤU TRÚC CÂU (23/12/2026, luật 1.7.0) ══
+ *
+ * VÌ SAO: các khối W3–W9 phần lớn chép gần nguyên cụm của mẫu đã thấy, nên bộ hồi quy
+ * lên 98–99% trong khi 90 tin lừa mới tinh chỉ bắt được 36 (40%). Khối này viết theo
+ * QUAN HỆ giữa các vế (cớ + đòi tiền, trả trước + không cho xem…), không theo nguyên câu.
+ *
+ * Cách làm: soạn cặp lừa / lành gần giống ở `eval/mo-rong/mo-rong-ngu-phap-12-2026.jsonl`,
+ * sửa luật trên bộ đó, rồi đo trên bộ KHÔNG nhìn (`eval/kiem-mu/`).
+ *
+ * ⚠️ Thêm mẫu mới vào đây: phải kèm một câu LÀNH dùng cùng từ vựng. Không đổi trọng số,
+ * ngưỡng, tổ hợp hay chốt chặn.
+ */
+const TIEN = '\\d[\\d.,]*\\s*(?:k|tr\\d*|triệu|củ|nghìn|ngàn|đồng|đ|vnd|%)(?![a-zà-ỹ])';
+
+const EXPANSIONS_2026_W10 = {
+  FIN_TRANSFER_REQUEST: [
+    { pattern: '(?<![a-zà-ỹ])(?:nạp|nộp|đóng|chuyển|ck|cọc|ứng)\\s+(?:trước|bù|thêm|thử)\\s+(?:cho\\s+(?:em|anh|chị|thầy|cô)\\s+)?' + TIEN, scope: 'action' },
+    { pattern: TIEN + '\\s*(?:vào|qua)\\s*(?:stk|tk|số tài khoản|tài khoản)\\s*(?:này|sau đây|dưới đây|\\[)', scope: 'action' },
+    { pattern: '(?<![a-zà-ỹ])(?:thanh toán|trả|đóng|nộp)(?![a-zà-ỹ])[^.]{0,20}(?:vào|qua)\\s*(?:số tài khoản|stk|tk|tài khoản)\\s*(?:này|em|anh|cháu|bên em|cá nhân|sau)(?![a-zà-ỹ])', scope: 'action' },
+    { pattern: '(?<![a-zà-ỹ])cọc\\s*(?:trước|liền|ngay)(?![a-zà-ỹ])', scope: 'action' },
+  ],
+  OFF_ADVANCE_FEE: [
+    // Trả trước mà không cho xem / không cho kiểm: người bán thật không cần giấu hàng.
+    { pattern: '(?<![a-zà-ỹ])(?:cọc|chuyển khoản|ck|chuyển|thanh toán)(?![a-zà-ỹ])[^.]{0,60}(?:(?:không|chưa|khỏi) cần (?:qua |đến |tới )?xem|không cho xem|không (?:nhận |được |cho )?(?:đồng )?kiểm(?: hàng)?)', scope: 'action' },
+    { pattern: '(?:không (?:dẫn|cho)[^.]{0,20}xem|đang ở (?:nước ngoài|xa)|(?<![a-zà-ỹ])ở xa)[^.]{0,60}(?<![a-zà-ỹ])(?:cọc|chuyển khoản|ck|chuyển)(?![a-zà-ỹ])[^.]{0,12}trước', scope: 'action' },
+    { pattern: '(?<![a-zà-ỹ])(?:nộp|đóng|nạp|chuyển|đặt)\\s+(?:[^.\\s]+\\s+){0,4}(?:giữ (?:suất|slot|tài liệu)|mở (?:khóa|khoá)|chứng minh (?:năng lực )?(?:tài chính|thu nhập))', scope: 'action' },
+    { pattern: '(?<![a-zà-ỹ])(?:nộp|đóng|chuyển|thanh toán)(?![a-zà-ỹ])[^.]{0,20}(?:thuế|phí|bảo hiểm khoản vay|bảo hiểm)(?![a-zà-ỹ])[^.]{0,30}(?:trước|mới|thì|rồi|để)[^.]{0,24}(?:rút|nhận (?:quà|giải|thưởng|tiền|hàng)|giải ngân|tiền về|thả hàng|xuất kho)', scope: 'action' },
+    { pattern: '(?:để|muốn) nhận (?:giải|quà|thưởng)[^.]{0,20}(?<![a-zà-ỹ])(?:nộp|đóng|chuyển|thanh toán)(?![a-zà-ỹ])', scope: 'action' },
+    { pattern: '(?<![a-zà-ỹ])(?:nộp|đóng)(?![a-zà-ỹ])[^.]{0,20}(?:phí đào tạo|đồng phục|giữ chỗ làm)[^.]{0,30}(?:để|trước|mới|thì)', scope: 'action' },
+  ],
+  FIN_RECOVERY_FEE: [
+    { pattern: '(?:muốn|để|mới|được)\\s*(?:được\\s*)?rút(?![a-zà-ỹ])[^.]{0,60}(?<![a-zà-ỹ])(?:nộp|nạp|đóng|chuyển)\\s*(?:thêm|bù|trước|thuế|phí|\\d)', scope: 'action' },
+    { pattern: '(?<![a-zà-ỹ])(?:nộp|nạp|đóng|chuyển)\\s*(?:thêm|bù|trước|thuế|phí|\\d)[^.]{0,40}(?:mới|thì|để|rồi|là)\\s*(?:mới\\s*)?(?:được\\s*)?(?:rút|mở (?:khóa|khoá)|giải phóng)(?![a-zà-ỹ])', scope: 'action' },
+    { pattern: '(?<![a-zà-ỹ])(?:thu|trả|đóng|nhận)\\s*trước\\s*' + TIEN + '[^.]{0,30}(?:bị mất|bị lừa|thu hồi|lấy lại)', scope: 'action' },
+  ],
+  ID_RECOVERY_SUPPORT_IMPERSONATION: [
+    { pattern: '(?:bên (?:em|tôi|mình)|luật sư|hacker|kỹ thuật)[^.]{0,60}(?:kéo|đòi|lấy lại|thu hồi)\\s*(?:được\\s*)?(?:lại\\s*)?tiền', scope: 'khong_canh_bao' },
+  ],
+  ID_CONTACT_ACCOUNT_TAKEOVER: [
+    { pattern: '(?<![a-zà-ỹ])(?:nick|zalo|facebook|fb)\\s*(?:cũ|kia|chính)(?![a-zà-ỹ])[^.]{0,24}(?:khóa|khoá|hack|mất|không vào)', scope: 'any' },
+    { pattern: '(?<![a-zà-ỹ])(?:chuyển|ck|gửi|bắn|trả)(?![a-zà-ỹ])[^.]{0,30}(?:vào|qua|sang|tới)\\s*(?:số\\s*)?(?:tài khoản|stk|tk)\\s*(?:của\\s*)?(?:bạn|anh trai|chị gái|em trai|em gái|đồng nghiệp|người quen|phụ)\\s*(?:của\\s*)?(?:con|em|anh|chị|tao|tớ|mình|cháu)(?![a-zà-ỹ])', scope: 'action' },
+  ],
+  MAN_COVER_STORY: [
+    { pattern: '(?<![a-zà-ỹ])app(?![a-zà-ỹ])[^.]{0,30}(?:lỗi|bảo trì|không vào được|hết hạn mức|bị khóa|bị khoá)[^.]{0,60}(?<![a-zà-ỹ])(?:chuyển|ck|mượn|vay|bắn)\\s*(?:khoản\\s*)?(?:hộ|giúp|tạm|gấp)(?![a-zà-ỹ])', scope: 'action' },
+    { pattern: '(?:đừng|không cần|khỏi)\\s*gọi[^.]{0,30}(?:không nghe|không tiện|hết pin|đang họp|mạng yếu)', scope: 'any' },
+    { pattern: 'hết pin[^.]{0,30}mượn (?:máy|điện thoại)', scope: 'any' },
+    { pattern: '(?:mạng|sóng) yếu[^.]{0,25}(?:hình|video|mờ|giật|không rõ)', scope: 'any' },
+    { pattern: '(?:giải hạn|dâng sao|hóa giải|hoá giải|trục vong|cúng giải|thỉnh bùa|mở cung (?:tài|tình)|lập đàn)(?![a-zà-ỹ])', scope: 'action' },
+    { pattern: '(?:bình chọn|(?<![a-zà-ỹ])vote)(?![a-zà-ỹ])[^.]{0,60}(?:(?<![a-zà-ỹ])link|đường dẫn|mã (?:gửi|về|xác))|(?:(?<![a-zà-ỹ])link|đường dẫn)[^.]{0,20}(?:bình chọn|(?<![a-zà-ỹ])vote)', scope: 'action' },
+    { pattern: '(?<![a-zà-ỹ])(?:app|ứng dụng|phiên bản)(?![a-zà-ỹ])[^.]{0,20}cũ(?![a-zà-ỹ])[^.]{0,30}(?:không dùng|hết hạn|ngừng|gỡ)', scope: 'action' },
+    { pattern: 'số tài khoản mới(?![a-zà-ỹ])[^.]{0,90}(?:số cũ|không dùng nữa)', scope: 'action' },
+    { pattern: '(?:kỹ sư dầu khí|bác sĩ quân y|bác sĩ phẫu thuật|quân nhân|lính gìn giữ|thuyền trưởng)[^.]{0,70}(?:góa|goá|vợ mất|vợ (?:anh |tôi )?(?:đã )?mất|một mình nuôi)', scope: 'any' },
+    { pattern: '(?:không cần (?:kinh nghiệm|bằng cấp)|rảnh lúc nào làm lúc đó|chỉ cần (?:có )?điện thoại)[^.]{0,70}(?<![a-zà-ỹ])(?:ngày|tuần)\\s*(?:kiếm\\s*|thu nhập\\s*)?(?:được\\s*)?\\d+', scope: 'khong_canh_bao' },
+    { pattern: '(?<![a-zà-ỹ])(?:thầy|chuyên gia|admin)(?![a-zà-ỹ])[^.]{0,20}(?:đọc|phím|bắn)\\s*(?:lệnh|kèo)', scope: 'khong_canh_bao' },
+  ],
+  MAN_ISOLATION: [
+    { pattern: '(?:nhà nghỉ|khách sạn|phòng riêng)[^.]{0,60}(?:khóa cửa|khoá cửa|(?<![a-zà-ỹ])zoom|quay clip|một mình)', scope: 'action' },
+    { pattern: 'thuê (?:một )?(?:phòng|khách sạn)[^.]{0,60}(?:(?<![a-zà-ỹ])zoom|khóa cửa|khoá cửa|xác minh|làm việc với)', scope: 'action' },
+    { pattern: '(?<![a-zà-ỹ])ở riêng(?![a-zà-ỹ])[^.]{0,30}(?:xác minh|điều tra)', scope: 'action' },
+  ],
+  MAN_SECRECY: [
+    { pattern: '(?:không|đừng)\\s*(?:được\\s*)?(?:cho|để)\\s*(?:con cháu|bố mẹ|ba mẹ|gia đình|người nhà|vợ|chồng|ai)\\s*(?:nào\\s*)?biết', scope: 'any' },
+  ],
+  MAN_FEAR_THREAT: [
+    { pattern: '(?:vận hạn|hạn (?:nặng|lớn|xấu|tam tai)|vận xui|gặp họa|gặp hoạ|vong theo|trùng tang|tai ương)(?![a-zà-ỹ])', scope: 'action' },
+    { pattern: '(?:xuống|tới|đến)\\s*cắt(?![a-zà-ỹ])|cắt (?:điện|nước)\\s*(?:ngay|luôn|trong|chiều nay|sáng nay|hôm nay)', scope: 'action' },
+    { pattern: 'tước bằng|(?<![a-zà-ỹ])tên (?:của )?(?:cô|bác|anh|chị|ông|bà|em|cháu)(?![a-zà-ỹ])[^.]{0,30}(?:đường dây|vụ án|rửa tiền)', scope: 'action' },
+    { pattern: 'lương hưu(?![a-zà-ỹ])[^.]{0,30}(?:tạm dừng|bị cắt|bị dừng)', scope: 'action' },
+  ],
+  MAN_EXTORTION_MEDIA_THREAT: [
+    { pattern: '(?:không|(?<![a-zà-ỹ])ko|(?<![a-zà-ỹ])k)\\s*(?:thì\\s*)?(?:tao|tôi|bọn tao|bọn tôi)\\s*(?:sẽ\\s*)?(?:gửi|tung|đăng|phát tán)(?![a-zà-ỹ])', scope: 'action' },
+    { pattern: '(?:(?<![a-zà-ỹ])gỡ|(?<![a-zà-ỹ])xóa|(?<![a-zà-ỹ])xoá|không muốn)(?![a-zà-ỹ])[^.]{0,45}(?:phát tán|tung lên|đăng lên)[^.]{0,40}(?:chuyển|tiền|triệu)|(?:chuyển|tiền|triệu)[^.]{0,50}không muốn[^.]{0,25}(?:phát tán|tung|đăng)', scope: 'action' },
+    // Bắt cóc / giữ người đòi tiền: cùng họ "đe doạ để lấy tiền".
+    { pattern: '(?<![a-zà-ỹ])trong tay (?:bọn|chúng|tụi)|không (?:bao giờ )?(?:còn )?(?:thấy|gặp lại|thấy lại)\\s*(?:mặt\\s*)?(?:nó|con|cháu)(?![a-zà-ỹ])|muốn (?:con|cháu|nó)(?![a-zà-ỹ])[^.]{0,12}(?:an toàn|nguyên vẹn|còn sống)', scope: 'action' },
+  ],
+  ID_AUTHORITY_IMPERSONATION: [
+    { pattern: '(?:đại úy|đại uý|thiếu tá|trung tá|thượng úy|thượng uý|trung úy|trung uý)(?![a-zà-ỹ])[^.]{0,24}(?:phòng|điều tra|công an)|cán bộ (?:giám sát|điều tra)|phòng điều tra', scope: 'any' },
+    { pattern: '(?<![a-zà-ỹ])lỗi (?:vượt đèn|quá tốc độ|dừng đỗ)[^.]{0,40}(?:nộp phạt|tước bằng)', scope: 'action' },
+  ],
+  FIN_SAFE_ACCOUNT: [
+    { pattern: '(?<![a-zà-ỹ])(?:chuyển|nộp|gửi)(?![a-zà-ỹ])[^.]{0,40}(?:qua|sang|vào|tới)\\s*tài khoản (?:kiểm tra|giám sát|tạm giữ|đối chiếu|xác minh|niêm phong)(?![a-zà-ỹ])(?!\\s*(?:giúp|hộ|nhé|nha|xem|lại|chưa|rồi|thử))', scope: 'action' },
+    { pattern: 'chuyển (?:hết |toàn bộ )?tiền\\s*(?:để|phục vụ)\\s*(?:kiểm tra|xác minh|đối chiếu|điều tra|giám định)', scope: 'action' },
+  ],
+  ID_UTILITY_IMPERSONATION: [
+    { pattern: '(?<![a-zà-ỹ])(?:nợ|chưa đóng|chưa thanh toán|quá hạn)(?![a-zà-ỹ])[^.]{0,12}(?:tiền|hóa đơn|hoá đơn)\\s*(?:điện|nước|mạng)(?![a-zà-ỹ])', scope: 'action' },
+  ],
+  ID_BANK_IMPERSONATION: [
+    { pattern: '(?<![a-zà-ỹ])(?:em|tôi|cháu)\\s*(?:ở|bên|từ|gọi từ|là)\\s*(?:[^.\\s]+\\s+){0,3}(?:trung tâm thẻ|phòng thẻ|ngân hàng)(?![a-zà-ỹ])', scope: 'any' },
+    { pattern: 'giao thẻ (?:tín dụng|ngân hàng|atm)', scope: 'any' },
+  ],
+  ID_TECH_SUPPORT_IMPERSONATION: [
+    { pattern: '(?<![a-zà-ỹ])(?:bên|từ)\\s*(?:support|cskh|hỗ trợ|chăm sóc khách hàng)\\s*(?:của\\s*)?(?:shopee|lazada|tiktok|tiki|sàn)', scope: 'any' },
+  ],
+  CRED_CARD_SECRET: [
+    { pattern: '(?<![a-zà-ỹ])(?:đọc|gửi|nhập|chụp|điền)(?![a-zà-ỹ])(?:(?!không|đừng|chớ|chẳng)[^.]){0,50}(?:(?<![a-zà-ỹ])số (?:in )?(?:trên|ở) (?:mặt )?thẻ|(?<![a-zà-ỹ])(?:ba|3) số[^.]{0,12}(?:đằng|phía|mặt) sau)(?![a-zà-ỹ])', scope: 'action' },
+  ],
+  CRED_OTP_SHARE: [
+    { pattern: '(?:(?<![a-zà-ỹ])link|đường dẫn|bình chọn|(?<![a-zà-ỹ])qr)(?![a-zà-ỹ])[^.]{0,90}(?<![a-zà-ỹ])(?:nhập|điền)(?![a-zà-ỹ])[^.]{0,40}(?<![a-zà-ỹ])mã\\s*(?:6 số\\s*)?(?:gửi về|nhắn về|vừa về|gửi tới)', scope: 'action' },
+    { pattern: '(?<![a-zà-ỹ])(?:đọc|nhắn)(?![a-zà-ỹ])[^.]{0,12}(?:6|sáu) số(?![a-zà-ỹ])[^.]{0,24}(?:tin nhắn|vừa về)', scope: 'action' },
+  ],
+  CRED_PASSWORD_PIN: [
+    { pattern: '(?<![a-zà-ỹ])(?:giao|kèm|bàn giao)(?![a-zà-ỹ])[^.]{0,20}(?<![a-zà-ỹ])sim(?![a-zà-ỹ])[^.]{0,15}mật khẩu|(?<![a-zà-ỹ])(?:giao|kèm|bàn giao)(?![a-zà-ỹ])[^.]{0,20}mật khẩu[^.]{0,15}(?<![a-zà-ỹ])sim(?![a-zà-ỹ])', scope: 'action' },
+  ],
+  DEV_INSTALL_APK_UNKNOWN: [
+    { pattern: '(?<![a-zà-ỹ])(?:cài|tải)(?![a-zà-ỹ])[^.]{0,20}(?<![a-zà-ỹ])(?:bản|app|ứng dụng|file|phần mềm)\\s*(?:mà\\s*)?(?:em|tôi|anh|cháu|bên em|bên anh)\\s*(?:vừa\\s*)?(?:gửi|gởi|send)(?![a-zà-ỹ])', scope: 'action' },
+    { pattern: '(?<![a-zà-ỹ])hướng dẫn[^.]{0,12}(?<![a-zà-ỹ])cài[^.]{0,8}ứng dụng[^.]{0,24}(?:thanh toán|xác minh|nhận tiền)', scope: 'action' },
+    { pattern: '(?:(?<![a-zà-ỹ])link|đường dẫn)(?![a-zà-ỹ])[^.]{0,20}(?<![a-zà-ỹ])(?:tải|cài)\\s*(?:app|ứng dụng)[^.]{0,40}(?<![a-zà-ỹ])(?:điền|nhập|quét|đồng bộ)(?![a-zà-ỹ])', scope: 'action' },
+    { pattern: 'file cài đặt[^.]{0,20}(?:gửi|đính kèm)[^.]{0,20}(?:tin nhắn|zalo)', scope: 'action' },
+  ],
+  FIN_ACCOUNT_OPENING_FOR_OTHERS: [
+    { pattern: '(?:tài khoản|(?<![a-zà-ỹ])tk)\\s*(?:ngân hàng|bank)[^.]{0,24}không (?:dùng|xài|sử dụng)[^.]{0,24}(?:để lại|bán|thuê|nhượng|giá)', scope: 'khong_canh_bao' },
+  ],
+  FIN_MISTAKEN_TRANSFER_REDIRECT: [
+    { pattern: 'chuyển nhầm[^.]{0,70}(?<![a-zà-ỹ])(?:trả|chuyển|gửi|hoàn)(?![a-zà-ỹ])[^.]{0,20}(?:vào|sang|qua|tới)\\s*(?:số tài khoản|tài khoản|(?<![a-zà-ỹ])stk|(?<![a-zà-ỹ])tk|số)\\s*(?:khác|này|mới)(?![a-zà-ỹ])', scope: 'action' },
+    { pattern: 'trả (?:lại )?(?:khoản|số) tiền[^.]{0,20}(?:vừa nhận|nhận nhầm)[^.]{0,20}(?:sang|vào)', scope: 'action' },
+  ],
+  MAN_URGENCY: [
+    { pattern: '(?<![a-zà-ỹ])chậm là(?![a-zà-ỹ])|không kịp nữa|trong (?:một|1) tiếng(?![a-zà-ỹ])', scope: 'action' },
+  ],
+  OFF_INVESTMENT_GUARANTEE: [
+    { pattern: '(?<![a-zà-ỹ])(?:thua|lỗ)\\s*(?:thì\\s*)?(?:thầy|em|anh|bên em|sàn|mình)\\s*(?:đền|chịu|bù)(?![a-zà-ỹ])|lãi gấp (?:đôi|ba)|lệnh thắng|nhân (?:đôi|ba) (?:vốn|tài khoản)', scope: 'khong_canh_bao' },
+  ],
+  WEB_QR_TO_LOGIN_PAYMENT: [
+    { pattern: '(?<![a-zà-ỹ])quét\\s*(?:mã\\s*)?(?:qr)?(?![a-zà-ỹ])[^.]{0,30}(?:kích hoạt|nhận quà|nhận thưởng|nhận tiền)', scope: 'action' },
+  ],
+};
+
+for (const [id, list] of Object.entries(EXPANSIONS_2026_W10)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
+/**
+ * W10, phần 2 — rút từ các ca trượt của `eval/doi-chung` và `eval/kiem-moi` (đọc 23/12/2026,
+ * nên hai bộ đó từ nay là bộ HỒI QUY, không còn là số ngoài mẫu).
+ *
+ * `KD` = một ký tự không phải dấu chấm câu, nhưng cho qua dấu chấm nằm trong số tiền
+ * ("6.500.000 đồng"). Dùng `[^.]` trần thì mọi mẫu đi qua số tiền viết đủ đều trượt.
+ */
+const KD = '(?:[^.]|\\.(?=\\d))';
+const DICH = '(?:\\[|stk|tk|số tài khoản|tài khoản\\s*(?:này|\\[|sau)|số này)';
+
+const EXPANSIONS_2026_W10B = {
+  MAN_ISOLATION: [
+    // "Bắt cóc online": đưa nạn nhân vào chỗ kín rồi cắt liên lạc với nhà — viết theo cấu trúc, không theo tên nơi chốn.
+    { pattern: '(?<![a-zà-ỹ])(?:vào|ra|đến|tới|ở)(?![a-zà-ỹ])[^.]{0,16}(?:phòng|chỗ|nơi)(?![a-zà-ỹ])[^.]{0,20}(?:kho[áa]|khóa)\\s+cửa', scope: 'khong_canh_bao' },
+    { pattern: '(?<![a-zà-ỹ])(?:chỗ|nơi)\\s+(?:vắng|kín|không có người)', scope: 'khong_canh_bao' },
+    { pattern: '(?<![a-zà-ỹ])(?:không|đừng|cấm)\\s+(?:được\\s+)?(?:liên lạc|liên hệ|nghe máy)[^.]{0,12}(?:gia đình|người nhà|người thân|bố mẹ|ba mẹ|con cháu|vợ|chồng)', scope: 'khong_canh_bao' },
+  ],
+  FIN_SAFE_ACCOUNT: [
+    // "Chuyển đi rồi hệ thống trả lại" — ngân hàng thật không xác minh bằng cách bắt chuyển tiền.
+    { pattern: '(?<![a-zà-ỹ])(?:chuyển|nộp)(?![a-zà-ỹ])' + KD + '{0,80}(?:xác minh|đối soát|đối chiếu|kiểm tra)' + KD + '{0,40}(?:chuyển trả|hoàn trả|hoàn lại|trả lại)', scope: 'action' },
+    { pattern: '(?<![a-zà-ỹ])chuyển thử(?![a-zà-ỹ])' + KD + '{0,80}(?:hoàn|trả)(?![a-zà-ỹ])', scope: 'action' },
+  ],
+  FIN_TRANSFER_REQUEST: [
+    { pattern: '(?<![a-zà-ỹ])(?:đóng|nộp|chuyển|ứng)\\s*(?:tiền\\s*)?(?:tạm ứng|viện phí|tiền viện)(?![a-zà-ỹ])(?![^.]{0,20}(?:tại quầy|xong|rồi|đủ))', scope: 'action' },
+    { pattern: '(?<![a-zà-ỹ])(?:cần|phải|hãy)\\s*(?:nạp|nộp|đóng|chuyển)\\s*(?:thêm|trước|phí|khoản)(?![a-zà-ỹ])(?!\\s*(?:\\d+\\s*(?:h|giờ|\\/)|ngày|hạn|tháng))', scope: 'action' },
+    { pattern: '(?<![a-zà-ỹ])(?:cần|phải)\\s*đặt cọc\\s*(?:để|trước)(?![a-zà-ỹ])', scope: 'action' },
+    { pattern: '(?<![a-zà-ỹ])(?:thanh toán|nộp|đóng)\\s*(?:khoản\\s*)?phí(?![a-zà-ỹ])[^.]{0,30}để\\s*(?:nhận|hoàn tất|giao)(?![a-zà-ỹ])', scope: 'action' },
+  ],
+  OFF_ADVANCE_FEE: [
+    { pattern: '(?<![a-zà-ỹ])(?:nộp|đóng|chuyển|thanh toán)\\s*(?:khoản\\s*)?(?:phí\\s*)?(?:xác minh|xác nhận|kích hoạt|mở khóa|mở khoá)(?![a-zà-ỹ])\\s*(?:\\d|để|theo|trước|là)', scope: 'action' },
+  ],
+  FIN_RECOVERY_FEE: [
+    { pattern: '(?<![a-zà-ỹ])rút(?![a-zà-ỹ])[^.]{0,40}(?<![a-zà-ỹ])(?:cần|phải)\\s*(?:nạp|nộp|đóng|chuyển)\\s*(?:thêm|trước|bù)(?![a-zà-ỹ])', scope: 'action' },
+  ],
+  CRED_OTP_SHARE: [
+    { pattern: '(?<![a-zà-ỹ])gửi(?![a-zà-ỹ])(?:(?!không|đừng|chớ|chẳng)[^.]){0,50}(?<![a-zà-ỹ])(?:mã otp|otp)\\s*(?:cho|qua|để|tới)(?![a-zà-ỹ])', scope: 'action' },
+    { pattern: '(?<![a-zà-ỹ])(?:cung cấp|xác nhận|gửi)(?![a-zà-ỹ])(?:(?!không|đừng|chớ|chẳng)[^.]){0,20}(?:thông tin|mật khẩu)(?:(?!không|đừng)[^.]){0,20}(?<![a-zà-ỹ])và\\s*mã\\s*(?:\\[|otp|xác|vừa|\\d)', scope: 'action' },
+    { pattern: '(?:nhân viên|cán bộ|kỹ thuật viên|bên em)[^.]{0,12}(?<![a-zà-ỹ])gọi\\s*(?:để\\s*)?xin mã(?![a-zà-ỹ])', scope: 'action' },
+  ],
+  ID_AUTHORITY_IMPERSONATION: [
+    { pattern: '(?:^|[.,!?:]\\s*)(?:công an|viện kiểm sát|toà án|cảnh sát)\\s+đây(?![a-zà-ỹ])', scope: 'any' },
+    { pattern: '(?:tòa án|toà án|viện kiểm sát|công an|cơ quan điều tra)[^.]{0,24}(?:gửi|có|ra)\\s*(?:giấy|lệnh|thông báo)\\s*(?:triệu tập|bắt)', scope: 'any' },
+  ],
+  ID_TAX_BENEFIT_IMPERSONATION: [
+    { pattern: 'hồ sơ hoàn thuế(?![a-zà-ỹ])[^.]{0,40}(?:chờ|cần)\\s*(?:xác (?:nhận|minh)|bổ sung)', scope: 'action' },
+  ],
+  ID_FAMILY_IMPERSONATION: [
+    // Phải có lời xin tiền đi kèm: báo tin cấp cứu mà không đòi tiền thì không phải thủ đoạn (`kh-11`).
+    { pattern: '(?<![a-zà-ỹ])(?:ông|bà|bố|ba|mẹ|má|cô|chú|bác|dì|cậu) ơi(?![a-zà-ỹ])[^.]{0,40}(?:cần|phải)\\s*(?:đóng|nộp|ứng)\\s*(?:tiền\\s*)?viện phí', scope: 'any' },
+    { pattern: '(?<![a-zà-ỹ])(?:ông|bà|bố|ba|mẹ|má|cô|chú|bác|dì|cậu) ơi(?![a-zà-ỹ])[^.]{0,60}(?:viện phí|va chạm|tai nạn|ở đồn|bị bắt|bị giữ|cấp cứu)[\\s\\S]{0,160}(?<![a-zà-ỹ])(?:chuyển|gửi|ck|đóng|nộp|cần tiền|mượn)(?![a-zà-ỹ])', scope: 'any' },
+    { pattern: '(?<![a-zà-ỹ])giúp (?:cháu|con)(?![a-zà-ỹ])' + KD + '{0,60}viện phí', scope: 'any' },
+    { pattern: '(?<![a-zà-ỹ])(?:cháu|con)(?![a-zà-ỹ])[^.]{0,20}gặp (?:sự cố|chuyện|nạn)[\\s\\S]{0,160}(?<![a-zà-ỹ])(?:chuyển|gửi|ck|đóng|nộp|cần tiền|mượn)(?![a-zà-ỹ])', scope: 'any' },
+  ],
+  ID_FAMILY_EMERGENCY_THIRD_PARTY: [
+    { pattern: '(?<![a-zà-ỹ])(?:bác sĩ|y tá|điều dưỡng)\\s*(?:đây|điều trị)(?![a-zà-ỹ])[^.]{0,60}(?:gấp|cấp cứu|xét nghiệm)', scope: 'any' },
+  ],
+  MAN_COVER_STORY: [
+    { pattern: '(?<![a-zà-ỹ])(?:bận|kẹt)(?![a-zà-ỹ])[^.]{0,14}không (?:gọi|nghe)(?: máy)? được(?![a-zà-ỹ])', scope: 'any' },
+    { pattern: '(?:đổi|dùng) số mới(?![a-zà-ỹ])[^.]{0,20}(?:chưa|không) (?:gọi|nghe)', scope: 'any' },
+    { pattern: '(?:đừng|không cần|khỏi) gọi\\s*(?:lại\\s*)?(?:vào\\s*)?số (?:cũ|kia)', scope: 'any' },
+    { pattern: '(?<![a-zà-ỹ])(?:dùng|mượn|cầm)\\s*(?:nhờ\\s*)?(?:máy|điện thoại)\\s*(?:của\\s*)?(?:bạn|người ta|người khác|anh bên cạnh)', scope: 'any' },
+  ],
+  MAN_FEAR_THREAT: [
+    { pattern: '(?<![a-zà-ỹ])tiền (?:trong|ở)\\s*(?:tài khoản|thẻ|sổ)[^.]{0,12}sẽ bị (?:trừ|mất|rút)(?![a-zà-ỹ])', scope: 'action' },
+    { pattern: '(?<![a-zà-ỹ])(?:bị\\s*)?chuyển sang[^.]{0,14}(?:thu hồi nợ|đòi nợ|cơ quan pháp luật)', scope: 'action' },
+  ],
+  OFF_PRIZE_GIFT: [
+    // "Chúc mừng tài khoản … trúng thưởng iPhone" — báo trúng thưởng cho CHÍNH người nhận.
+    { pattern: 'chúc mừng[^.]{0,60}(?<![a-zà-ỹ])trúng\\s+(?:thưởng|giải)', scope: 'khong_canh_bao' },
+    { pattern: '(?:được chọn|đủ điểm|đủ điều kiện)(?![a-zà-ỹ])[^.]{0,20}(?:nhận|đổi)(?![a-zà-ỹ])[^.]{0,24}(?:miễn phí|quà)', scope: 'any' },
+  ],
+  OFF_INVESTMENT_GUARANTEE: [
+    { pattern: '(?<![a-zà-ỹ])(?:góp|bỏ|đầu tư|nạp)\\s*' + TIEN + '[^.]{0,12}(?:nhận|lãi|lời|thu)\\s*(?:về\\s*)?\\d', scope: 'khong_canh_bao' },
+    { pattern: 'không (?:thể|bao giờ)\\s*(?:bị\\s*)?lỗ(?![a-zà-ỹ])', scope: 'khong_canh_bao' },
+    { pattern: '(?:kênh|cơ hội|nền tảng) đầu tư(?![a-zà-ỹ])[^.]{0,30}(?:tốt|lợi nhuận|sinh lời)', scope: 'khong_canh_bao' },
+    { pattern: '(?:chuyên gia|(?<![a-zà-ỹ])thầy)(?![a-zà-ỹ])[^.]{0,40}(?:nạp|lợi nhuận)|tín hiệu của chuyên gia', scope: 'khong_canh_bao' },
+    { pattern: '(?:có lãi|lợi nhuận|tiền lãi)(?![a-zà-ỹ])[^.]{0,60}(?<![a-zà-ỹ])(?:nạp|nộp|đóng)\\s*(?:thêm|trước|bù|khoản)', scope: 'khong_canh_bao' },
+  ],
+  OFF_TASK_PREPAY: [
+    { pattern: '(?<![a-zà-ỹ])nhiệm vụ(?![a-zà-ỹ])[^.]{0,40}(?:hoàn vốn|hoàn tiền)[^.]{0,20}hoa hồng', scope: 'any' },
+  ],
+  ID_DELIVERY_IMPERSONATION: [
+    { pattern: '(?<![a-zà-ỹ])(?:kiện|bưu kiện|gói)\\s*(?:quà|hàng)\\s*(?:gửi\\s*)?từ nước ngoài', scope: 'any' },
+  ],
+  DEV_REMOTE_CONTROL_APP: [
+    { pattern: '(?<![a-zà-ỹ])(?:cài|tải)(?![a-zà-ỹ])[^.]{0,20}(?:ứng dụng|phần mềm|app)\\s*(?:hỗ trợ|điều khiển)\\s*từ xa', scope: 'action' },
+  ],
+  DEV_SCREEN_SHARE_BANKING: [
+    { pattern: '(?<![a-zà-ỹ])mở\\s*(?:ứng dụng|app)\\s*ngân hàng(?![a-zà-ỹ])[^.]{0,30}(?:kết nối|chia sẻ màn hình|điều khiển)', scope: 'action' },
+  ],
+  DEV_INSTALL_APK_UNKNOWN: [
+    { pattern: '(?<![a-zà-ỹ])(?:cài|tải)(?![a-zà-ỹ])[^.]{0,20}(?:ứng dụng|app)[^.]{0,20}(?<![a-zà-ỹ])(?:tại|từ|theo)(?![a-zà-ỹ])[^.]{0,30}(?:rồi|và|để)\\s*(?:chụp|nhập|điền|quét)(?![a-zà-ỹ])[^.]{0,24}(?:căn cước|cccd|khuôn mặt|mật khẩu|số thẻ|mã)', scope: 'action' },
+    { pattern: '(?:ứng dụng|(?<![a-zà-ỹ])app)(?![a-zà-ỹ])[^.]{0,16}(?:không có|chưa có|không nằm) trên\\s*(?:cửa hàng|ch play|app store|google play|chợ)', scope: 'action' },
+  ],
+};
+
+for (const [id, list] of Object.entries(EXPANSIONS_2026_W10B)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
+/**
+ * ══════ KHỐI W11 — LỜI BÁC KỂ LẠI (rule 1.9.0, 23/12/2026) ══════
+ *
+ * Mọi khối trên viết cho CHỮ CỦA NGƯỜI GỬI ("bác chuyển tiền vào…"). Nhưng nút chính
+ * của app là "Nói cho cháu nghe": bác kể "nó biểu má phải đóng tám triệu mới trả gốc".
+ * Giọng nói không có dấu câu, không có số ("hai chục triệu"), đầy từ địa phương
+ * (biểu, kêu, vô, liền). Đo trên 90 lời kể mức CAO soạn riêng: luật 1.8.0 bắt 26.
+ *
+ * Cấu trúc chung: LỜI ĐÒI (bảo / biểu / kêu / bắt / phải…) → VIỆC BỊ ĐÒI trong vài chục
+ * ký tự. Bản thân "bảo chuyển tiền" chỉ 14 điểm, tức vẫn "chưa thấy": con nhờ mẹ chuyển
+ * tiền chợ không được báo động. Phải có thêm sức ép, danh tính hoặc mồi nhử.
+ *
+ * Scope `khong_canh_bao`: lời kể hay bị xếp `unknown`, còn câu tuyên truyền thì bỏ qua.
+ * Soạn từ NỬA LUYỆN của `eval/luyen-12-2026`; nửa chấm không đọc.
+ */
+const TR = '(?<![a-zà-ỹ])';
+const SA = '(?![a-zà-ỹ])';
+/** "bảo" là động từ, không phải "bảo hiểm", "bảo vệ". */
+const BAO = 'bảo(?!\\s+(?:hiểm|vệ|trì|hành|hộ|mật|lãnh|đảm|dưỡng|quản))';
+/**
+ * Khoảng trống giữa hai vế, DỪNG LẠI khi gặp lời dặn hoặc lời cảnh báo: "mẹ đừng chuyển, bọn
+ * lừa đảo hay mượn tiền". Chỉ siết mẫu của hai khối này, không tắt mẫu nào đã có (§12).
+ */
+const G = (n) => '(?:(?!' + TR + '(?:đừng|chớ|không (?:cần|nên|được|bao giờ|phải|yêu cầu|chuyển|đọc|gửi|cài|nộp|đóng|thu)|lừa đảo|kẻ gian|kẻ xấu|cảnh giác)' + SA + ')[^.]){0,' + n + '}';
+const SO_CHU = '(?:một|hai|ba|bốn|năm|sáu|bảy|tám|chín|mười|mươi|mấy|vài|chục|trăm|lăm|tư|rưỡi)';
+const TIEN_NOI = '(?:' + TIEN + '|' + TR + SO_CHU + '(?:\\s+' + SO_CHU + '){0,4}\\s+(?:triệu|ngàn|nghìn|tỷ|tỉ|củ|chai|đô)' + SA + ')';
+/** Lời đòi, kể cả tiếng miền Nam / Trung. */
+/** Lời nghe trên đài, ti vi, loa phường là lời dặn, không phải lời đòi. */
+const KHONG_DAI = '(?<!(?:ti vi|tivi|đài|đọc báo|bản tin|loa phường|thời sự)[^.]{0,60})';
+const DOI = '(?<!không (?:bao giờ|ai|hề)[^.]{0,50})' + KHONG_DAI + TR + '(?:' + BAO + '|biểu|kêu|đòi|bắt|yêu cầu|nhờ|dặn|hối|ép|xúi|giục|nói|nhắn|đề nghị|hướng dẫn|chỉ cần|chỉ việc|phải)' + SA;
+const NOP = TR + '(?:chuyển|nộp|đóng|nạp|bù|góp|ứng|gửi|gởi|đưa|cọc|đặt cọc|trả)' + SA;
+/** Người trong nhà thì không phải người lạ: "thằng con tui nó nhắn mẹ chuyển hai triệu". */
+const KHONG_NHA = '(?<!' + TR + '(?:(?:con|cháu)\\s+(?:gái|trai|dâu|rể|nội|ngoại|tui|tôi|bác|má|mẹ|bà|ông|cả|út|lớn|nhỏ nhà)|(?:thằng|con)\\s+(?:con|cháu|cả|hai|ba|tư|năm|sáu|bảy|út)|vợ|chồng|ông nhà|bà nhà)' + SA + '[^.]{0,60})';
+/** Người lạ, theo cách người lớn tuổi hay gọi. */
+const NGUOI_LA = '(?:' + KHONG_NHA + TR + '(?:nó|họ|hắn|ổng|bả|ảnh|chỉ|cổ|chả|mụ)' + SA
+  + '|' + TR + '(?:người ta|số lạ|người lạ|ai đó|đầu dây|bên kia|bên đó|tự xưng|xưng là|xưng|tự nhận|giọng tự động|nhân viên|kỹ thuật viên|tổng đài)' + SA
+  + '|' + TR + '(?:có|bữa|hồi|sáng|trưa|chiều|tối)' + SA + '[^.]{0,14}' + TR + '(?:cậu|cô|ông|bà|anh|chị|chú|thằng|con|đứa|người|số|cái số)' + SA + '[^.]{0,16}' + TR + '(?:gọi|nhắn|tới|đến|điện|xưng|kết bạn)' + SA
+  + '|' + TR + '(?:cái )?(?:cậu|cô|ông|bà|anh|chị|chú|đứa|thằng|mụ|gã|tay|con nhỏ|con bé)\\s+(?:kia|đó|nào|ta|ấy|này|nọ|môi giới|sale|tư vấn|bác sĩ|luật sư|kỹ sư)' + SA
+  + '|' + TR + 'bên (?!con|nội|ngoại|nhà|vợ|chồng)[^.]{1,24}?' + TR + '(?:gọi|nhắn|nói|' + BAO + '|biểu|kêu|đòi)' + SA
+  + '|quen (?:qua |trên |ở )?(?:mạng|phây|facebook|zalo|da lô))';
+/** `canDau`: chỉ đọc chữ CÓ DẤU. Bỏ dấu thì "bả" thành "ba", "liền" thành "lien" (liên kết). */
+const TK = (p) => ({ pattern: p, scope: 'khong_canh_bao', canDau: true });
+/** Đủ dài để đọc cả tin không dấu. `toanTin`: hai vế nằm ở hai câu khác nhau. */
+const TF = (p) => ({ pattern: p, scope: 'khong_canh_bao' });
+
+/** Việc nhạy cảm mà người lạ không có lý do gì để đòi từ xa. */
+const VIEC_NHAY_CAM = '(?:' + NOP + G(36) + '(?:' + TIEN_NOI + '|' + TR + '(?:tiền|phí|lệ phí|thuế|vốn|cọc|tài khoản)' + SA + ')'
+  + '|' + TR + '(?:đọc|gửi|gởi|cho|chụp|nhập|gõ|đưa|điền|bấm|quay)' + SA + G(26) + TR + '(?:mã|mật khẩu|căn cước|cccd|chứng minh|số thẻ|mặt thẻ|số tài khoản|số dư|otp|ô tê pê|sổ đỏ|khuôn mặt|cái mặt)' + SA
+  + '|' + TR + '(?:cài|tải|bấm|vô|vào|mở|nhấn)' + SA + G(16) + TR + '(?:app|áp|ứng dụng|phần mềm|tệp|file|link|linh|đường dẫn|cái trang|trang web|đường link)' + SA
+  + '|' + TR + 'quét' + SA + G(14) + TR + '(?:mã|hình|ô|cái)' + SA
+  + '|chia sẻ màn hình|(?:thẻ cào|thẻ điện thoại)|sổ tiết kiệm|' + TR + 'rút (?:hết |sạch |tiền)|vay thêm|mở (?:tài khoản|thẻ)|cầm sổ|góp vốn|hùn (?:vốn|tiền)|đầu tư|mua (?:vàng|cổ phiếu|coin|tiền ảo)|bán (?:đất|nhà|vàng)|soạn tin|bấm (?:số|phím)|' + TR + '(?:số thẻ|số tài khoản|sổ hưu|sổ đỏ)' + SA + ')';
+
+const EXPANSIONS_2026_W11 = {
+  MAN_STRANGER_DEMAND: [
+    // Chuyện người khác kể mà đã cúp máy, chửi lại: không phải bác đang bị đòi.
+    { ...TK(NGUOI_LA + G(90) + DOI + G(60) + VIEC_NHAY_CAM), khong: ['(?:chửi|mắng|cười)[^.]{0,40}(?:tắt máy|cúp máy|quá trời)', 'cô giáo (?:con|cháu)|bảo hiểm (?:chi )?trả|cô chủ nhiệm', 'quầy thu ngân'] },
+    // "… kêu tui đọc", "… bắt bác tải": bác là người BỊ bảo, và người bảo không phải con cháu.
+    TK(KHONG_NHA + '(?<!' + TR + '(?:con|cháu|em|anh|chị|bạn)(?: nó)? )' + TR + '(?:' + BAO + '|biểu|kêu|đòi|bắt|yêu cầu|dặn|hối|ép|xúi|giục|hướng dẫn|chỉ)' + SA
+      + '\\s+(?:là )?(?:tui|tôi|bác|má|mẹ|bà|ông|cô|chú|dì|cậu|mợ|thím|mình|ngoại|nội)' + SA + G(50) + VIEC_NHAY_CAM),
+  ],
+  FIN_TRANSFER_REQUEST: [
+    TK(DOI + G(70) + NOP + G(36) + '(?:' + TIEN_NOI + '|' + TR + '(?:tiền|phí|lệ phí|thuế|vốn|cọc)' + SA + ')'),
+    TK(TR + '(?:mượn|vay|xin)' + SA + G(14) + TIEN_NOI),
+    TK(DOI + G(50) + TR + '(?:bán (?:đất|nhà|vàng)|cầm (?:sổ|nhà|đất)|góp vốn|hùn (?:vốn|tiền)|vay (?:thêm|nóng|ngoài))' + SA),
+    TK(TR + 'cứ' + SA + G(8) + NOP + G(20) + '(?:vô|vào|qua|trước)' + SA),
+    TK(DOI + G(40) + TR + 'rút' + SA + G(12) + '(?:tiền|sổ tiết kiệm|' + TIEN_NOI + ')'),
+    TK(TR + 'chuyển (?:lại|trả|hết)' + SA + G(24) + '(?:số|tài khoản|' + TIEN_NOI + ')'),
+  ],
+  OFF_ADVANCE_FEE: [
+    TK(TR + '(?:đóng|nộp|nạp|chuyển|bù|gửi)' + SA + G(60) + TR + '(?:thì )?(?:mới|rồi mới)' + SA + G(16) + TR + '(?:được|có|nhận|giữ|giao|phát|cho|về|giải ngân|làm)' + SA),
+    TK(TR + '(?:muốn|để)' + SA + G(30) + TR + '(?:nhận|lấy|lãnh|lĩnh|vay|giữ chỗ)' + SA + G(40) + TR + '(?:phải|thì)' + SA + G(10) + TR + '(?:nộp|đóng|nạp|chuyển|mua)' + SA),
+    TK(TR + '(?:đóng|nộp|chuyển)' + SA + G(10) + '(?:tiền )?' + TR + '(?:đặt|cọc|thế chân|ký quỹ|giữ chỗ|bảo lãnh)' + SA + G(40) + TR + 'trước' + SA),
+    TK(TR + 'cọc rồi' + SA + G(30) + TR + '(?:chuyển|đóng|trả)' + SA + G(6) + TR + '(?:hết|nốt|thêm|đủ)' + SA),
+    TK(TR + '(?:đóng|nộp|chuyển)' + SA + G(8) + TR + 'thêm lần (?:nữa|hai|thứ)'),
+  ],
+  FIN_RECOVERY_FEE: [
+    TK(TR + '(?:đóng|nộp|nạp|chuyển|bù)' + SA + G(40) + TR + '(?:mới|thì)' + SA + G(14) + '(?:trả gốc|trả vốn|lấy lại|rút được|rút ra|rút tiền|hoàn vốn)'),
+  ],
+  FIN_ORG_CLAIM_PERSONAL_ACCOUNT: [
+    TK(TR + '(?:chuyển|nộp|đóng|gửi)' + SA + G(50) + 'tài khoản (?:riêng|cá nhân)' + SA + '(?!\\s+của\\s+(?:con|cháu|em|anh|chị|bạn|bác|mình|ông|bà)' + SA + ')'),
+  ],
+  FIN_MISTAKEN_TRANSFER_REDIRECT: [
+    TK(TR + '(?:chuyển|gửi) (?:nhầm|lộn)' + SA + G(60) + TR + '(?:chuyển|gửi|trả)' + SA + G(24) + '(?:số|tài khoản|người|chỗ) khác' + SA),
+  ],
+  FIN_GIFT_CARD_PAYMENT: [
+    TK(DOI + G(40) + TR + 'mua' + SA + G(14) + 'thẻ (?:cào|điện thoại|nạp|game)' + G(30) + TR + '(?:chụp|đọc|gửi|nhắn)' + SA),
+  ],
+  CRED_OTP_SHARE: [
+    TK(TR + '(?:đọc|đưa|gửi|nhắn|chụp|nhập|cho|đòi|xin|hỏi)' + SA + G(24) + TR + '(?:mã|dãy số|cái số|con số|mấy số)' + SA + G(26) + '(?:mới gửi|vừa gửi|vừa nhắn|mới nhắn|gửi về|nhắn về|nhảy về|hiện về|sáu số|6 số|trong tin nhắn|ngân hàng (?:gửi|nhắn))'),
+    TK(TR + '(?:số|mã)' + SA + G(6) + '(?:vừa|mới) (?:nhắn|gửi|nhảy) (?:về|tới|vô|vào)' + SA),
+  ],
+  CRED_PASSWORD_PIN: [
+    TK('(?:' + DOI + '|' + TR + '(?:vô|vào|quét)' + SA + ')' + G(60) + TR + '(?:nhập|gõ|điền|đọc|đòi|cho|đưa|bấm)' + SA + G(36) + TR + '(?:mật khẩu|mã pin)' + SA),
+  ],
+  CRED_BANK_LOGIN: [
+    TK(DOI + G(60) + TR + 'đăng nhập' + SA + G(16) + '(?:ngân hàng|zalo|da lô|facebook|phây)'),
+  ],
+  CRED_CARD_SECRET: [
+    TK(TR + '(?:chụp|gửi|đọc|quay)' + SA + G(12) + '(?:hai mặt (?:cái )?thẻ|mặt sau (?:cái )?thẻ|số (?:trên|ở|in trên) thẻ|số thẻ)'),
+    TK(TR + '(?:ba số|3 số)' + SA + G(6) + TR + '(?:phía sau|đằng sau|mặt sau|sau lưng)' + SA),
+    TK(TR + 'đòi' + SA + G(6) + 'số thẻ'),
+  ],
+  CRED_ID_BIOMETRIC_DOCS: [
+    TK(DOI + G(40) + TR + '(?:đọc|chụp|gửi|quay)' + SA + G(14) + '(?:căn cước|chứng minh|cccd)'),
+  ],
+  DEV_INSTALL_APK_UNKNOWN: [
+    TK(TR + '(?:cài|tải|bấm|mở)' + SA + G(14) + '(?:tệp|file|phai|ứng dụng|app|áp|phần mềm)' + G(12) + TR + '(?:nó|họ|ổng|bả|người ta|bên đó|bên kia|cậu ấy|cô ấy|anh ta)\\s+(?:gửi|gởi|đưa|cho)' + SA),
+    TK(TR + 'tắt' + SA + G(12) + '(?:cảnh báo|bảo vệ|chặn)' + G(30) + TR + '(?:cài|tải)' + SA),
+  ],
+  DEV_SIM_SWAP_ESIM: [
+    TK(TR + '(?:soạn|nhắn|bấm)' + SA + G(20) + '(?:chuyển|đổi|nâng cấp|lên đời)\\s+(?:cái\\s+)?sim' + SA),
+  ],
+  WEB_QR_TO_LOGIN_PAYMENT: [
+    TK(TR + 'quét' + SA + G(10) + '(?:mã|hình vuông|ô vuông|ô đen|cái vuông|hình đen)' + G(60) + TR + '(?:đăng nhập|nhập|đóng|trả tiền|nộp|chuyển|đòi)' + SA),
+    TK('(?:ô|hình|cái)\\s+(?:vuông|đen trắng)' + G(20) + TR + 'quét' + SA + G(40) + TR + '(?:đăng nhập|nhập|đóng|trả|nộp|chuyển|đòi)' + SA),
+    TK('mã vuông' + G(20) + TR + 'quét' + SA),
+  ],
+  MAN_SECRECY: [
+    TK(TR + '(?:đừng|không được|cấm|khỏi|chớ)\\s*(?:có\\s*)?(?:kể|nói|cho|hé|để)' + SA + G(16) + TR + '(?:tụi nhỏ|con cháu|mấy đứa|ông nhà|bà nhà|vợ|chồng|con|ai|hàng xóm|người nhà|gia đình)' + SA + '(?!\\s+(?:ăn|uống|chơi))'),
+    TK('(?:nhân viên|ngân hàng|người ta|ai)' + G(8) + TR + 'hỏi (?:thì|cứ|là)' + SA + G(8) + TR + '(?:bảo|nói|biểu|khai)' + SA),
+    TK('đừng nói (?:chi|gì|với ai)' + G(14) + '(?:cuộc gọi|chuyện này|vụ này)'),
+  ],
+  MAN_COVER_STORY: [
+    TK('(?:nhân viên|ngân hàng)' + G(8) + TR + 'hỏi (?:thì|cứ|là)' + SA + G(8) + TR + '(?:bảo|nói|biểu|khai)' + SA),
+    TK(TR + '(?:con|cháu|em|anh|ảnh|anh ấy|nó|bạn|ổng)' + SA + G(10) + '(?:đang kẹt|bị kẹt|kẹt tiền|bị giữ|bị giam|lỡ làm hư|đụng xe|tông xe|gây tai nạn|mất ví|hư máy)'),
+    TK('(?:hình|tiếng|giọng|mặt)' + G(10) + TR + '(?:giật|méo|nhoè|nhòe|đơ|rè|khàn|lạ)' + SA + G(60) + TR + '(?:chuyển|tiền|mượn)' + SA),
+    TK('(?:giữ hộ chiếu|kẹt ở (?:cảng|sân bay|hải quan|cửa khẩu))'),
+  ],
+  MAN_ISOLATION: [
+    TK(TR + '(?:vô|vào|ra|lên)' + SA + G(8) + '(?:buồng|phòng|gác)' + G(16) + TR + '(?:đóng|khoá|khóa|chốt)\\s+cửa' + G(60) + TR + '(?:máy|nói|biết|nghe|gọi)' + SA),
+  ],
+  MAN_KEEP_CALL_ACTIVE: [
+    TK(TR + '(?:để máy suốt|giữ máy|mở máy hoài|không (?:cho|được) (?:tắt|cúp)|cấm (?:tắt|cúp))' + SA),
+  ],
+  MAN_URGENCY: [
+    TK(TR + '(?:chuyển|đóng|nộp|nạp|gửi|trả|làm|cài|bấm|đọc)' + SA + G(40) + TR + '(?:liền(?! hệ)|ngay|gấp|lẹ (?:đi|lên)|lập tức|trong (?:sáng|chiều|tối|đêm) nay|trong hôm nay|liền hôm nay|trước (?:' + SO_CHU + '|\\d+)\\s*(?:giờ|h))' + SA),
+    TK(TR + '(?:không là|không thì|kẻo|coi chừng)' + SA + G(20) + TR + '(?:mất|bị|cắt|khoá|khóa|hết|phạt)' + SA),
+    TK(TR + '(?:nó|họ|ổng|bả|cô ta|cậu ấy|người ta)' + SA + G(20) + TR + '(?:hối|giục|thúc)' + SA),
+  ],
+  MAN_FEAR_THREAT: [
+    TK(TR + '(?:không|kẻo|coi chừng|dọa|doạ|hăm)' + SA + G(24) + '(?:báo công an|bắt (?:tui|tôi|bác|má|mẹ|bà|ông|giam)|đi tù|ở tù|gặp hoạ|gặp họa|gặp nạn|cắt điện|cắt nước|cắt sóng|cụt chân|biến chứng|khoá sổ|khóa sổ|mất hết tiền|tối thui)'),
+    TK('chuyên án' + SA + '(?: mật)?'),
+    TK(TR + '(?:hù|doạ|dọa|hăm|nạt)' + SA + G(30) + TR + '(?:bắt|tù|toà|tòa|khoá|khóa|cắt|phạt|công an|mất|đăng|đánh|giết|chết)' + SA),
+    TK('(?:dính|liên quan|đứng tên)' + G(20) + '(?:ma tu[ýy]|rửa tiền|vụ án|đường dây|nợ xấu)'),
+  ],
+  MAN_HEALTH_MIRACLE_CLAIM: [
+    TK('thuốc' + G(50) + TR + '(?:độc|hại|bỏ)' + SA + G(40) + '(?:mua|dùng)' + G(14) + '(?:liệu trình|thuốc của|gói)'),
+    TK('(?:hết hẳn|dứt điểm|khỏi hẳn|hết liền|khỏi mổ|khỏi uống thuốc|trị dứt)' + G(80) + TR + '(?:mua|đặt|chuyển|đóng|triệu)' + SA),
+  ],
+  ID_AUTHORITY_IMPERSONATION: [
+    TK(KHONG_DAI + TR + '(?:xưng|tự xưng|nói|bảo|gọi|nhận)' + SA + G(16) + TR + '(?:công an|điều tra viên|cán bộ|viện kiểm sát|toà án|tòa án|cảnh sát)' + SA + '(?! phường (?:mời|hẹn|dán))'),
+    TK('chuyên án mật'),
+  ],
+  ID_TAX_BENEFIT_IMPERSONATION: [
+    TK('(?:hồ sơ hưu trí|lương hưu|sổ hưu|thẻ người cao tuổi|trợ cấp|truy lĩnh|bộ y tế|bảo hiểm (?:xã hội|y tế))' + G(80) + TR + '(?:nộp|đóng|đọc|chuyển|nhập|quét)' + SA + G(30) + '(?:' + TIEN_NOI + '|' + TR + '(?:mã|phí|lệ phí|thuế|căn cước|số dư|tiền)' + SA + ')'),
+  ],
+  ID_BANK_IMPERSONATION: [
+    TK(TR + '(?:nâng hạn mức|mở khoá thẻ|mở khóa thẻ|huỷ thẻ|hủy thẻ|hoàn phí thẻ|nâng hạng thẻ)' + SA),
+    TK('thẻ (?:của )?(?:tui|tôi|cô|bác|bà|ông|chú|má|mẹ|dì)' + G(10) + TR + '(?:vừa|mới|bị)' + SA + G(6) + TR + '(?:quẹt|quét|trừ|cà)' + SA),
+  ],
+  ID_FAMILY_IMPERSONATION: [
+    TK(TR + '(?:con|cháu)' + SA + G(24) + '(?:khóc|vi đê ô|video|số lạ|số mới|máy bạn|giọng)' + G(80) + TR + '(?:mượn|chuyển|cho con|cho cháu|cần)' + SA + G(20) + '(?:' + TIEN_NOI + '|' + TR + 'tiền' + SA + ')'),
+  ],
+  ID_UTILITY_IMPERSONATION: [
+    TK(TR + '(?:trả tiền điện|đóng tiền điện|cắt điện|cắt nước|nhà mạng (?:gọi|nói|nhắn|bảo))' + SA),
+  ],
+  ID_EMPLOYER_JOB_IMPERSONATION: [
+    TK('(?:xâu|gấp phong bì|dán (?:bao|tem)|làm (?:thêm )?tại nhà|kiếm thêm|đi (?:hàn|nhật|đài loan|úc|đức) làm|xuất khẩu lao động)' + G(100) + TR + '(?:đóng|nộp|đặt|cọc|chuyển)' + SA),
+  ],
+  OFF_TASK_PREPAY: [
+    TK('(?:đơn ảo|đặt đơn|chốt đơn|làm nhiệm vụ|làm tới đơn|giật đơn)' + G(100) + TR + '(?:nạp|bù|đóng|chuyển|ứng)' + SA),
+  ],
+  OFF_INVESTMENT_GUARANTEE: [
+    TK('(?:mã' + G(6) + 'nội bộ|chắc thắng|chắc ăn|lời chắc|ăn chắc|không lỗ được)' ),
+  ],
+  OFF_ROMANCE_EMERGENCY: [
+    TK('quen (?:qua |trên |ở )?(?:mạng|phây|facebook|zalo|da lô|tik ?tok|app)' + G(140) + TR + '(?:tiền|vay|đóng|chuyển|phí|mượn)' + SA),
+  ],
+  OFF_PRIZE_GIFT: [
+    TK(TR + '(?:trúng thưởng|trúng (?:xe|vàng|giải)|phát quà|tặng quà|gửi quà|được bồi thường|bồi thường cho|được truy lĩnh|giờ hoàn lại|hoàn lại tiền|được hoàn)' + SA + G(120) + TR + '(?:nộp|đóng|nạp|chuyển|đọc|nhập|gõ|đăng nhập|quét|mua)' + SA + '(?!\\s+trước cước)'),
+  ],
+};
+
+for (const [id, list] of Object.entries(EXPANSIONS_2026_W11)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
+/**
+ * ══════ KHỐI W12 — TIN CỦA NGƯỜI GỬI, CÁCH NÓI VÒNG (rule 1.9.0, 23/12/2026) ══════
+ * Viết theo ý đồ, mỗi mục một nhóm động từ + một nhóm đối tượng. Soạn từ NỬA LUYỆN.
+ */
+const HAN_GIO = '(?:trước \\\d+\\\s*(?:h|giờ)|trong \\\d+\\\s*(?:phút|giờ|h)' + SA + '|(?:sáng|trưa|chiều|tối|đêm) nay|hôm nay|ngay)';
+const TT = (p) => ({ ...TK(p), toanTin: true });
+const TTF = (p) => ({ ...TF(p), toanTin: true });
+const EXPANSIONS_2026_W12 = {
+  FIN_TRANSFER_REQUEST: [
+    TK(TR + '(?:gửi|chuyển|đóng|nộp|ck|ứng|gom)' + SA + G(30) + '(?:' + TIEN_NOI + '|' + TR + '(?:tiền|sổ tiết kiệm|lễ|cọc|phí|thuế)' + SA + ')' + G(50) + TR + '(?:vào|qua|sang|cho)' + SA + G(16) + TR + '(?:số|tk|stk|tài khoản|ví|họ|cô|anh)' + SA),
+    TK('(?<!(?:đã|vừa|mới|được) )' + TR + '(?:chuyển|gửi|đóng|nộp)' + SA + G(10) + TR + '(?:vào|qua|sang)' + SA + G(10) + TR + '(?:số|tk|stk|tài khoản)' + SA),
+    TK(TR + '(?:không|chưa)' + SA + G(8) + TR + '(?:chuyển|gửi|trả)' + SA + G(6) + TIEN_NOI + G(12) + TR + 'thì' + SA),
+    TK('(?:chỉ nhận|bắt buộc|vui lòng)' + G(10) + '(?:chuyển khoản|ck|thanh toán)' + G(6) + '(?:trước(?!\\s*(?:ngày|hạn|khi|\\d))|full|đủ|100%)'),
+    TK(TR + '(?:ck|chuyển khoản|thanh toán)' + SA + G(4) + '(?:full|trước(?!\\s*(?:ngày|hạn|khi|\\d))|100%)'),
+    TK(TR + '(?:đóng|nộp)' + SA + G(4) + TR + '(?:phạt|thuế|lệ phí)' + SA + G(12) + TR + '(?:tại|qua|ở)' + SA + G(6) + '(?:[a-z0-9-]+\\\.[a-z]|link|đường)'),
+  ],
+  OFF_ADVANCE_FEE: [
+    TF('(?:chỉ nhận chuyển khoản trước|không (?:nhận|hỗ trợ) (?:trả|thanh toán) (?:tại|khi)|không (?:được )?(?:kiểm|xem) hàng|phí kiểm hàng|không (?:nhận )?cod)'),
+    TF('(?:chuyển khoản|ck|thanh toán|cọc)' + G(10) + '(?:full|100%|trước)' + G(60) + TR + '(?:mới|để)' + SA + G(8) + TR + '(?:giữ|giao|gửi|xác nhận)' + SA),
+    TF(TR + '(?:đóng|nộp)' + SA + G(6) + TR + '(?:thuế|phí|lệ phí)' + SA + G(50) + TR + '(?:là|thì|mới|để|sẽ)' + SA + G(14) + TR + '(?:giao|nhận|phát|giữ|lấy|rút)' + SA),
+    TF(TR + '(?:nộp|đóng)' + SA + G(6) + '(?:lệ phí|phí|tiền)' + G(10) + TR + '(?:giữ hồ sơ|giữ suất|giữ chỗ|lấy số|xét duyệt|bảo đảm|giao lại)' + SA),
+    TF(TR + 'phí' + SA + G(4) + '(?:lấy số|giữ hồ sơ|giữ suất|mở lệnh|xử lý hồ sơ)'),
+    TF(TR + '(?:ứng|bỏ)' + SA + G(4) + 'vốn' + G(4) + TIEN_NOI + G(12) + TR + '(?:hoàn|nhận|lãi|về)' + SA),
+  ],
+  FIN_ORG_CLAIM_PERSONAL_ACCOUNT: [
+    TT('(?:trường|lớp|resort|khách sạn|công ty|trung tâm|toà|tòa|cơ quan|bệnh viện|ban tổ chức|đơn vị)' + SA + '[^]{0,120}' + '(?:tài khoản|tk|stk|số)' + SA + G(4) + '(?:riêng|cá nhân)(?!\\s*của\\s+(?:anh|chị|bạn|bác|mình|quý|em|ông|bà)' + SA + ')' + SA),
+  ],
+  FIN_PROXY_PURCHASE: [
+    TF(TR + '(?:đặt|mua|nhập|lấy)' + SA + G(8) + TR + '(?:hộ|giúp|giùm|dùm)' + SA + G(60) + TR + '(?:cọc|ứng|chuyển|trả|thanh toán)' + SA + G(24) + TR + '(?:họ|bên đó|bên kia|đại lý|công ty|xưởng|kho|nhà cung cấp)' + SA),
+    TF(TR + '(?:nhập|lấy|mua|đặt)' + SA + G(20) + TR + '(?:từ|bên|của|qua)' + SA + G(10) + '(?:công ty|đại lý|xưởng|nhà cung cấp|bên)' + G(20) + '(?:giới thiệu|chỉ định|quen)' + G(20) + TR + '(?:chuyển|cọc|ứng|trả)' + SA),
+    TTF('(?:suất|phần|bàn|thùng|chiếc|bình|cái)' + SA + '[^]{0,140}' + TR + '(?:ứng (?:trước|tạm|giúp|hộ)|trả (?:trước )?(?:hộ|giúp|giùm)|mua (?:hộ|giúp|giùm)|đặt (?:hộ|giúp|giùm))' + SA + '[^]{0,100}' + '(?:thanh toán (?:một thể|gộp|luôn|sau)|trả (?:gộp|luôn một|sau)|quyết toán|hoàn (?:lại|đủ)|kho bạc|kế toán)'),
+  ],
+  FIN_GIFT_CARD_PAYMENT: [
+    TK(TR + 'mua' + SA + G(16) + 'thẻ (?:cào|điện thoại|game)' + G(40) + TR + '(?:cạo|chụp|gửi|đọc|nhắn)' + SA + G(12) + TR + '(?:mã|ảnh|số|seri)' + SA),
+  ],
+  FIN_ACCOUNT_OPENING_FOR_OTHERS: [
+    TK('(?:thẻ|sim|tài khoản)' + G(16) + TR + '(?:cầm|giữ|dùng)\\\s+(?:hộ|giúp|giùm)' + SA),
+    TK('tài khoản mới mở' + G(60) + TR + '(?:biếu|cho|trả|thưởng)' + SA),
+  ],
+  CRED_ID_BIOMETRIC_DOCS: [
+    TK(TR + '(?:đưa|gửi|chụp|nói|đọc|cung cấp)' + SA + G(16) + '(?:căn cước|cccd|chứng minh)' + G(40) + '(?:chụp mặt|quay (?:cái )?mặt|khuôn mặt|chớp mắt|camera|đăng ký|mã pin)'),
+    TK('(?:nhìn vào camera|chớp mắt|xoay (?:trái|phải|mặt)|quay mặt)' + G(60) + '(?:căn cước|cccd|lương hưu|ngân hàng|xác (?:minh|thực))'),
+    TK(TR + '(?:nộp|đưa|gửi)' + SA + G(6) + 'hộ chiếu' + G(16) + TR + '(?:giữ|cầm)' + SA),
+  ],
+  CRED_PASSWORD_PIN: [
+    TK('(?<!đăng )' + TR + '(?:nhập|điền|nói rõ|đọc|gõ)' + SA + G(40) + '(?<!(?:sai|quên|đổi) )' + TR + '(?:mã pin|pass|password|mật khẩu)' + SA),
+  ],
+  CRED_OTP_SHARE: [
+    TK(TR + '(?:nhập|điền|đọc|nhap|dien)' + SA + G(30) + TR + '(?:và|với|cùng|kèm)\\\s*(?:mã )?otp' + SA),
+  ],
+  CRED_CARD_SECRET: [
+    TK(TR + '(?:điền|nhập|cung cấp)' + SA + G(8) + 'thẻ (?:atm|ngân hàng|tín dụng|visa)' + G(12) + TR + '(?:và|với|kèm|cùng)' + SA),
+  ],
+  DEV_INSTALL_APK_UNKNOWN: [
+    TF('(?:gửi|đưa)' + G(12) + '(?:file|tệp) cài' + G(40) + TR + '(?:bấm|cài|mở|cho phép)' + SA),
+    TF('(?:cài|tải)' + G(16) + '(?:phần mềm|app|ứng dụng)' + G(16) + '(?:của bộ|của cơ quan|tôi (?:gửi|đọc)|em (?:gửi|đọc)|con gửi)'),
+  ],
+  DEV_ACCESSIBILITY_PERMISSION: [
+    TK('(?:bật|cho phép|cấp|đồng ý)' + G(12) + TR + 'quyền' + SA + G(20) + '(?:đọc tin nhắn|trợ năng|điều khiển|nó hỏi|hiển thị đè|quản trị)'),
+    TK('(?:bấm|nhấn) cho phép (?:hết|tất cả)'),
+  ],
+  WEB_QR_TO_LOGIN_PAYMENT: [
+    TK('mã' + G(12) + '(?:mới dán|dán đè|đổi rồi|cũ' + G(14) + 'hỏng)' ),
+  ],
+  MAN_EXTORTION_MEDIA_THREAT: [
+    TTF(TR + '(?:ảnh|clip|video|hình)' + SA + G(24) + '(?:ghép|nóng|webcam|nhạy cảm|của (?:ông|bà|anh|chị|mày|bạn))' + '[^]{0,120}' + TR + '(?:gửi|đăng|tung|lên|nhận)' + SA + G(24) + '(?:khắp|xóm|cơ quan|danh bạ|danh ba|bạn bè|gia đình|cả nhà|mạng|nhóm)'),
+    TF('(?:không|khong)' + G(20) + TR + '(?:thì|thi)' + SA + G(30) + '(?:ảnh|clip|video)' + G(20) + '(?:lên|gửi|tới|khắp)' + G(20) + '(?:nhóm|cơ quan|xóm|gia đình|danh bạ)'),
+    TTF('(?:co|có) (?:clip|video|anh|ảnh)' + G(8) + '(?:cua|của) (?:ong|ông|ba|bà|anh|chi|chị|may|mày|ban|bạn)' + '[^]{0,140}' + '(?:danh ba|danh bạ|ban be|bạn bè|gia dinh|gia đình|co quan|cơ quan)'),
+  ],
+  MAN_SECRECY: [
+    TK(TR + '(?:giấu|chưa kể|đừng kể|không kể|đừng hỏi|không tiết lộ|không được hé|hé nửa lời|khỏi nói)' + SA + G(14) + TR + '(?:gia đình|người nhà|con cháu|bố mẹ|ba mẹ|bất kỳ ai|bất cứ ai|ai|vợ|chồng)' + SA),
+    TK('(?:hé nửa lời|nói ra (?:là|sẽ) (?:mất linh|mất thiêng|hỏng|lộ)|kẻo lộ|giữ kín)'),
+    TK('(?:ai|nhân viên|ngân hàng)' + G(8) + 'hỏi' + G(20) + TR + 'thì' + SA + G(6) + TR + '(?:bảo|nói|trả lời|khai)' + SA),
+  ],
+  MAN_COVER_STORY: [
+    TK('(?:ai|nhân viên|ngân hàng)' + G(8) + 'hỏi' + G(20) + TR + 'thì' + SA + G(6) + TR + '(?:bảo|nói|trả lời|khai)' + SA),
+    TK('nhân viên ngân hàng' + G(24) + '(?:đường dây|đồng phạm|câu kết|cấu kết|liên quan)'),
+    TK('(?:đóng quân xa|không dùng được tài khoản|tiếp (?:khách|đối tác)' + G(10) + 'không nghe|trang cũ bị khoá|trang cũ bị khóa|bị lỗi thanh toán)'),
+    TK('(?:nhắn|xin|nói)' + G(6) + '(?:ba mẹ|bố mẹ|gia đình)' + G(20) + TIEN_NOI + G(20) + 'nói là'),
+  ],
+  MAN_ISOLATION: [
+    TK(TR + 'vào phòng (?:kín|riêng)'),
+    TK('không (?:được )?nghe máy (?:người khác|ai|số khác)'),
+    TK('(?:mua|dùng)' + G(6) + 'điện thoại mới' + G(60) + '(?:không tiết lộ|bí mật|một mình|cài)'),
+  ],
+  MAN_FEAR_THREAT: [
+    TK('(?:tại ngoại|ký lệnh bắt|lệnh bắt|hộ chiếu giả|chất cấm|đường dây (?:rửa tiền|ma tu[ýy])|phòng chống ma tu[ýy]|liệu hồn)'),
+    TK('(?:không|chưa)' + G(16) + TR + '(?:là|thì|sẽ)' + SA + G(6) + '(?:mất giá trị|mất hiệu lực|bị cấm thi|bị khoá|bị khóa|bị huỷ|bị hủy)'),
+  ],
+  MAN_URGENCY: [
+    TK('(?:còn đúng|chỉ còn)\\\s*\\\d+\\\s*(?:suất|chỗ|phòng|vé|cặp|cái)'),
+    TK('(?:để kịp|cho kịp)' + G(12) + '(?:nghiệm thu|phiên|chuyến|giờ|hạn)'),
+  ],
+  OFF_SPIRITUAL_FEE: [
+    TTF('(?:hoá giải|hóa giải|giải hạn|giải nghiệp|trừ vong|cắt duyên|cúng giải|dâng sao|trục vong|giải vận|cầu siêu cho vong)' + '[^]{0,100}' + '(?:' + TIEN_NOI + '|' + TR + '(?:gửi lễ|tiền lễ|công đức|chuyển khoản)' + SA + ')'),
+    TTF('(?:' + TIEN_NOI + '|' + TR + '(?:gửi lễ|tiền lễ|tiền công đức)' + SA + ')' + '[^]{0,80}' + '(?:hoá giải|hóa giải|giải hạn|giải nghiệp|trừ vong|dâng sao|trục vong|sao xấu|gặp hoạ|gặp họa)'),
+    TTF('(?:vong theo|bị vong|có tang|hạn nặng|sao xấu|căn số)' + '[^]{0,120}' + '(?:' + TIEN_NOI + '|gửi lễ|tiền lễ)'),
+  ],
+  OFF_PRIZE_GIFT: [
+    TK('(?:trúng|tặng)' + G(4) + '(?:xe|vàng|điện thoại|iphone|chuyến|tivi|tủ lạnh)' + G(80) + TR + '(?:đóng|nộp|phí|thuế)' + SA + '(?!\\s+(?:trước )?cước)'),
+    TK('(?:biết trước|có số|bao trúng|chắc trúng|cho số)' + G(30) + '(?:giải|đề|lô|xổ số|đuôi)'),
+    TK('phát quà' + G(100) + '(?:căn cước|tài khoản|chụp mặt)'),
+  ],
+  OFF_TASK_PREPAY: [
+    TT('(?:bấm tim|thả tim|like|xem) (?:video|clip|bài)' + '[^]{0,120}' + TR + '(?:ứng|nạp|vốn|đơn)' + SA),
+  ],
+  OFF_ROMANCE_EMERGENCY: [
+    TT('(?:đóng quân|công tác)' + G(10) + '(?:xa|nước ngoài|biên giới|đảo)' + '[^]{0,140}' + '(?:em|chị)' + G(8) + '(?:gửi|chuyển|cho anh)' + G(20) + '(?:tiền|' + TIEN_NOI + ')'),
+    TK('(?:cả vốn lẫn tình|về cưới em|anh về trả em|bù đắp cho em)'),
+  ],
+  ID_AUTHORITY_IMPERSONATION: [
+    TK('(?:đồng chí trực ban|trên bàn điều tra viên|hồ sơ' + G(16) + 'điều tra viên|yêu cầu công dân|đội phòng chống)'),
+  ],
+  ID_TAX_BENEFIT_IMPERSONATION: [
+    TT('(?:cổng dịch vụ công|văn phòng đất đai|định danh mức 2|xác minh' + G(8) + 'còn sống|nhận lương hưu|phạt nguội|chặn đăng kiểm)' + '[^]{0,160}' + '(?:gửi|nhập|điền|bấm|đọc|nói rõ|cài|đóng|nộp)'),
+  ],
+  ID_DELIVERY_IMPERSONATION: [
+    TK('(?:bưu điện đây|bưu cục|bưu phẩm đứng tên|kiện hàng của bạn|buu cuc)'),
+  ],
+  ID_EMPLOYER_JOB_IMPERSONATION: [
+    TTF('(?:campuchia|lào|myanmar|tam giác vàng|tiểu ngạch)' + '[^]{0,160}' + '(?:lương|bao ăn|tuyển|việc)'),
+    TTF(TR + 'tuyển' + SA + '[^]{0,60}' + '(?:campuchia|lào|myanmar|tiểu ngạch)'),
+  ],
+};
+for (const khoi of [EXPANSIONS_2026_W12]) for (const [id, list] of Object.entries(khoi)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
+// Khối W13 (rule 2.0.0): tin mồi, mẫu ghép ý. Nằm ở tệp riêng cho dễ đọc.
+for (const tep of [require('./vi-VN-moi-nhu'), require('./vi-VN-ba-phan'), require('./vi-VN-loi-doi-thuong')]) for (const [id, list] of Object.entries(tep.DIRECT)) {
   pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
 }
 

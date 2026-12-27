@@ -13,9 +13,11 @@ const { traMienLua } = require('../detect/mien-lua-da-biet');
 const { buildContext, laDoanDoiBiMat } = require('./context-builder');
 const { directPrecheck } = require('./direct-precheck');
 const { decide } = require('./decision-engine');
+const { hopMuc, giaiThichHop } = require('./hop-muc');
 const { evaluateOverrides } = require('./critical-overrides');
 const { locTheoEvidence, locTheoScopeChiTiet } = require('./evidence-validator');
 const { phanTichUrl, trichUrlChiTiet } = require('./url-analyzer');
+const { chiLaLinkHoacSo, chiCoLinkChinhThuc, linkNhaiDungMotMinh } = require('./link-la');
 const { phanTichChuoiQr } = require('./vietqr-analyzer');
 const { phanTichLienHe } = require('./contact-indicator-analyzer');
 const { laTinHieu } = require('./signal-registry');
@@ -336,9 +338,54 @@ const HO_KICH_BAN = [
   ['OFF_ROMANCE_EMERGENCY', 'lua_tinh_cam'],
 ];
 
-function chonHoKichBan(ids) {
+/**
+ * HỌ THEO THỦ ĐOẠN — thêm 23/12/2026 (rule 1.8.0, người dùng duyệt).
+ *
+ * Bảng trên hỏi "họ XƯNG LÀ AI", nên tin không xưng danh ai ("cọc 2 triệu giữ chỗ",
+ * "chuyển nhầm rồi", "tao có clip của mày") ra cảnh báo đỏ mà không gọi được tên chiêu:
+ * 743/2.095 tin CAO trong các bộ eval có `hoKichBan: null`. Bảng này hỏi "họ LÀM GÌ".
+ *
+ * ⚠️ ĐỨNG SAU bảng trên: tin nào trước đây đã có họ thì giữ nguyên họ đó.
+ * ⚠️ CHỈ GẮN KHI NHÃN ĐÃ LÀ NGHI_NGO/CAO. "Tặng quà khai trương" ra "chưa thấy dấu
+ *    hiệu" mà mang tên một thủ đoạn là tự dựng cảnh báo bộ luật không hề đưa ra (§4.6).
+ * ⚠️ CHỈ ĐỂ GỌI TÊN: không đổi điểm, nhãn hay `canThiep` (§4.2).
+ * Thứ tự: hẹp → rộng. "Đòi phí trước" gần như có mặt khắp nơi nên đứng gần cuối.
+ */
+const HO_THEO_THU_DOAN = [
+  ['MAN_EXTORTION_MEDIA_THREAT', 'tong_tien_hinh_anh'],
+  ['FIN_MISTAKEN_TRANSFER_REDIRECT', 'gia_vo_chuyen_nham'],
+  ['DEV_SIM_SWAP_ESIM', 'chiem_sim'],
+  ['DEV_CALL_FORWARD', 'chiem_sim'],
+  ['OFF_TASK_PREPAY', 'gia_danh_tuyen_dung'],
+  ['FIN_ACCOUNT_OPENING_FOR_OTHERS', 'thue_muon_tai_khoan'],
+  ['OFF_PRIZE_GIFT', 'trung_thuong_nhan_qua'],
+  ['CRED_OTP_SHARE', 'xin_ma_mat_khau'],
+  ['CRED_PASSWORD_PIN', 'xin_ma_mat_khau'],
+  ['CRED_CARD_SECRET', 'xin_ma_mat_khau'],
+  ['CRED_BANK_LOGIN', 'xin_ma_mat_khau'],
+  ['FIN_SAFE_ACCOUNT', 'tai_khoan_tam_giu_gia'],
+  ['FIN_GIFT_CARD_PAYMENT', 'bat_mua_the_cao'],
+  ['FIN_PROXY_PURCHASE', 'dat_hang_mua_ho'],
+  ['OFF_SPIRITUAL_FEE', 'doi_tien_cung_giai_han'],
+  ['OFF_ADVANCE_FEE', 'doi_tien_truoc'],
+  ['WEB_BRAND_DOMAIN_MISMATCH', 'duong_dan_mao_ten'],
+  ['MAN_HEALTH_MIRACLE_CLAIM', 'quang_cao_chua_benh'],
+  // Tin mồi (2.0.0): đứng cuối, chỉ gọi tên khi không có thủ đoạn nào rõ hơn.
+  ['FIN_UNORDERED_PARCEL', 'hang_khong_dat'],
+  ['FIN_RECEIPT_SCREENSHOT', 'bien_lai_gia'],
+  ['FIN_CHARITY_PLEA', 'keu_goi_tu_thien'],
+  ['MAN_TOO_GOOD_OFFER', 'chao_moi_qua_tot'],
+  ['MAN_COLD_APPROACH', 'nguoi_la_lam_quen'],
+  ['WEB_LINK_LURE', 'dan_vao_link_la'],
+];
+
+/** @param {string} [riskLabel] thiếu ⇒ chỉ tra bảng theo danh tính, như trước 1.8.0 */
+function chonHoKichBan(ids, riskLabel) {
   const tap = new Set(ids);
   for (const [id, ho] of HO_KICH_BAN) if (tap.has(id)) return ho;
+  if (riskLabel === 'HIGH' || riskLabel === 'SUSPICIOUS') {
+    for (const [id, ho] of HO_THEO_THU_DOAN) if (tap.has(id)) return ho;
+  }
   return null;
 }
 
@@ -430,6 +477,16 @@ function analyze(input = {}, nguCanhTinCay = {}) {
   const ctx = buildContext(vanBan, { sourceId: 'van_ban' });
   const direct = directPrecheck(ctx, docNguCanhTinCay(nguCanhTinCay));
   const web = [...phanTichUrl(nguonWeb), ...qrPhanTich.signals, ...phanTichLienHe(vanBan)];
+  /*
+   * DÁN RIÊNG MỘT LINK NHÁI — 23/12/2026. "https://vietcornbank.com" bật đúng WEB_BRAND_DOMAIN_MISMATCH
+   * nhưng chỉ 16 điểm, nên bác dán link để hỏi lại nhận "Chưa thấy dấu hiệu". Cả tin chỉ có cái link thì
+   * cái link chính là câu hỏi: thêm WEB_LINK_LURE, đủ tới Nghi ngờ (trần nhóm web 20, không tới Cao).
+   */
+  const chiLink = chiLaLinkHoacSo(vanBan);
+  if (chiLink && !web.some((s) => s.id === 'WEB_LINK_LURE')) {
+    const nhai = linkNhaiDungMotMinh(web);
+    if (nhai) web.push({ ...nhai, id: 'WEB_LINK_LURE' });
+  }
 
   /**
    * ⚠️ "AI ĐÃ ĐỌC, KHÔNG THẤY GÌ" ≠ "AI KHÔNG CHẠY" — §4.3, LẦN THỨ NĂM.
@@ -606,7 +663,8 @@ function analyze(input = {}, nguCanhTinCay = {}) {
       .map((s) => ({ ...s, source: 'case_memory', confidence: 1.0 }))
     : [];
 
-  const signals = ghepTinHieu([...direct, ...web, ...boHoiNhanh, ...kyTuChoi, ...trangThaiMay, ...vuViec], llm);
+  const tinHieuLuat = [...direct, ...web, ...boHoiNhanh, ...kyTuChoi, ...trangThaiMay, ...vuViec];
+  const signals = ghepTinHieu(tinHieuLuat, llm);
   const nhanDuoc = signals.filter((s) => s.state === 'present').map((s) => s.id);
 
   const kq = decide(signals);
@@ -629,7 +687,9 @@ function analyze(input = {}, nguCanhTinCay = {}) {
 
   // §4.3 — sàn: KHÔNG nguồn nào đọc được thì nhãn KHÔNG được là "chưa thấy".
   // Sàn chỉ LÀM TĂNG cảnh giác, không bao giờ giảm (§4.2).
-  let riskLabel = kq.riskLabel;
+  // Mức cuối không bao giờ thấp hơn mức của riêng bộ luật — xem `hop-muc.js`.
+  const mucLuat = llm.length ? decide(ghepTinHieu(tinHieuLuat, [])).riskLabel : kq.riskLabel;
+  let riskLabel = hopMuc(mucLuat, kq.riskLabel);
   /*
    * ⚠️ `trang_thai_may` KHÔNG PHẢI NỘI DUNG. Đo 30/10/2026 trên APK: một ảnh chụp màn hình mà máy chủ
    * KHÔNG đọc được chữ nào (`khong_doc_duoc_anh`, AI không chạy) vẫn ra "Chưa thấy dấu hiệu rủi ro",
@@ -777,7 +837,7 @@ function analyze(input = {}, nguCanhTinCay = {}) {
     maLyDo: kq.maLyDo,
     daKiem: san.daKiem,
     chuaKiem,
-    hoKichBan: chonHoKichBan(nhanDuoc),
+    hoKichBan: chonHoKichBan(nhanDuoc, riskLabel),
     aiDaChay,
     canThiep: chonCanThiep({ score: kq.score, overrides, caseContext: input.caseContext }),
 
@@ -787,6 +847,9 @@ function analyze(input = {}, nguCanhTinCay = {}) {
     baseScore: kq.baseScore,
     groupScores: kq.groupScores,
     appliedSynergies: kq.appliedSynergies,
+    hopMuc: giaiThichHop(mucLuat, hopMuc(mucLuat, kq.riskLabel),
+      tinHieuLuat.filter((s) => s.state === 'present').map((s) => s.id),
+      llm.filter((s) => s.state === 'present').map((s) => s.id)),
     overrides,
     signals,
     language: ctx.language,
@@ -850,7 +913,8 @@ function analyze(input = {}, nguCanhTinCay = {}) {
   const coTinHieuNhungChuaDu = (envelope.maLyDo || []).length > 0;
   if (soTu > 0 && soTu <= NGUONG_TU_QUA_NGAN
       && riskLabel === 'NO_SIGNS_FOUND'
-      && coTinHieuNhungChuaDu
+      // Dán riêng một số điện thoại hay một link lạ: không có lời nào để xét, im lặng là nói hớ (§4.3).
+      && (coTinHieuNhungChuaDu || (chiLink && !chiCoLinkChinhThuc(vanBan)))
       && !envelope.chuaKiem.includes('noi_dung_qua_ngan')) {
     envelope.chuaKiem = [...envelope.chuaKiem, 'noi_dung_qua_ngan'];
   }
@@ -872,7 +936,7 @@ function toHopDong(envelope) {
 }
 
 /** Mọi mã họ kịch bản backend có thể phát ra — frontend cần nhãn cho từng mã. */
-const HO_KICH_BAN_MA = Object.freeze([...new Set(HO_KICH_BAN.map(([, ho]) => ho))]);
+const HO_KICH_BAN_MA = Object.freeze([...new Set([...HO_KICH_BAN, ...HO_THEO_THU_DOAN].map(([, ho]) => ho))]);
 
 module.exports = {
   analyze, toHopDong, chonCanThiep, unreadableInputFloor,

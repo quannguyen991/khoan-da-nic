@@ -10,7 +10,7 @@
  * §12: model KHÔNG được gọi tool / network trực tiếp trong đường risk analysis.
  */
 
-const { SIGNAL_IDS, laTinHieu } = require('./signal-registry');
+const { SIGNAL_IDS_CHO_AI, laTinHieu } = require('./signal-registry');
 const MO_TA = require('./signal-descriptions');
 const { goiChat, LoiNhaCungCap } = require('../ai/fable-client');
 
@@ -189,7 +189,7 @@ Con ơi sáng nay mẹ đi chợ về đau chân quá, vừa ngồi xuống thì
 {"signals":[{"id":"ID_AUTHORITY_IMPERSONATION","state":"present","confidence":0.95,"evidence":[{"quote":"tự xưng cán bộ công an","start":0,"end":0,"sourceId":"van_ban"}]},{"id":"MAN_SECRECY","state":"present","confidence":0.95,"evidence":[{"quote":"không được nói với con cháu","start":0,"end":0,"sourceId":"van_ban"}]},{"id":"FIN_SAFE_ACCOUNT","state":"present","confidence":0.95,"evidence":[{"quote":"chuyển 40 triệu sang tài khoản tạm giữ để chứng minh trong sạch","start":0,"end":0,"sourceId":"van_ban"}]},{"id":"MAN_FEAR_THREAT","state":"present","confidence":0.95,"evidence":[{"quote":"chiều nay tới bắt","start":0,"end":0,"sourceId":"van_ban"}]}]}
 
 SIGNAL_ID hợp lệ, kèm nghĩa của từng mã. Chỉ dùng mã có trong danh sách này:
-${SIGNAL_IDS.map((id) => `- ${id}: ${MO_TA[id] || ''}`).join('\n')}`;
+${SIGNAL_IDS_CHO_AI.map((id) => `- ${id}: ${MO_TA[id] || ''}`).join('\n')}`;
 
 /**
  * §12 — nội dung người dùng nằm trong THẺ DỮ LIỆU, không trộn vào chỉ thị.
@@ -300,7 +300,7 @@ async function trichTinHieu(vanBan, opts = {}) {
      * cấu hình. Khi đường chính chết và app rơi xuống qwen cục bộ, hai thứ đó
      * khác nhau — và bác cần biết cái thứ nhất (§11).
      */
-    return { ...kq, ocrText, aiDaChay: true, loi: null, noiChayThat: duongDaDung?.noiChay ?? null };
+    return { ...kq, ocrText, aiDaChay: true, loi: null, noiChayThat: duongDaDung?.noiChay ?? null, moHinhThat: duongDaDung?.model ?? null };
   } catch (e) {
     const ma = e instanceof LoiNhaCungCap ? e.ma : 'AI_NETWORK';
     return { signals: [], rejected: [], ocrText: '', aiDaChay: false, loi: ma, chiTiet: e };

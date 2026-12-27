@@ -18,6 +18,7 @@
     "check": "node scripts/kiem-cu-phap.js",
     "eval": "node eval/run.js",
     "eval:ghi": "node eval/run.js --ghi",
+    "eval:ci": "node eval/run.js --offline --so-moc",
     "eval:quocte": "node eval/khoanbench.js",
     "eval:quocte:ghi": "node eval/khoanbench.js --ghi",
     "build:apk": "vite build --mode apk && npx cap sync android"

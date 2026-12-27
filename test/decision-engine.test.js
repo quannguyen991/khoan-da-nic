@@ -127,10 +127,14 @@ test('Dedup — cùng SIGNAL_ID gửi hai lần không cộng hai lần', () => 
 
 // ─────────────── B.2 — mười tổ hợp cộng hưởng ───────────────
 
-test('B.2 — đúng hai mươi sáu tổ hợp, không thừa không thiếu', () => {
-  assert.strictEqual(SYNERGIES.length, 26);
+test('B.2 — đúng ba mươi tám tổ hợp, không thừa không thiếu', () => {
+  assert.strictEqual(SYNERGIES.length, 38);
   const mong = {
     'secrecy+fear+transfer': 15,
+    // Thêm 23/12/2026 (rule 2.0.0): tin mồi gặp lời đòi.
+    'bait+transfer': 12, 'linklure+credential': 10, 'giftcard+pressure': 16, 'transfer+secrecy+pressure': 14,
+    // Thêm 23/12/2026 (rule 2.1.0): hai dấu hiệu nặng đi cùng nhau, trước đó dừng ở 36–44 điểm.
+    twosecrets: 10, 'strangerdemand+device': 8, 'accountrent+credential': 10, 'miracle+purchase': 10, 'brandmismatch+linklure': 10,
     'recoverysupport+recoveryfee': 15,
     'devicetakeover+banklogin': 15,
     'identity+transfer': 14,
@@ -162,6 +166,11 @@ test('B.2 — đúng hai mươi sáu tổ hợp, không thừa không thiếu', 
     'qr+pressure': 14,
     'credential+offer': 14,
     'mistakenredirect+transfer': 19,
+    // Thêm 23/12/2026 (rule 1.8.0), người dùng duyệt: "bắt cóc online" chưa đòi tiền.
+    'authority+cutoff': 15,
+    // Thêm 23/12/2026 (rule 1.9.0) — lời bác kể có người lạ đòi mã / đòi tiền.
+    'strangerdemand+credential': 10,
+    'strangerdemand+transfer': 8,
   };
   for (const s of SYNERGIES) {
     assert.strictEqual(s.bonus, mong[s.id], `bonus ${s.id}`);

@@ -43,7 +43,7 @@ const THUONG_HIEU = [
   { ten: 'momo', domains: ['momo.vn'] },
   { ten: 'zalopay', domains: ['zalopay.vn'] },
   { ten: 'vnpay', domains: ['vnpay.vn'] },
-  { ten: 'viettelmoney', domains: ['viettelmoney.vn'] },
+  { ten: 'viettelmoney', domains: ['viettelmoney.vn', 'vtmoney.vn', 'viettelmoney.go.link'] },
   { ten: 'dichvucong', domains: ['dichvucong.gov.vn'] },
   { ten: 'vneid', domains: ['vneid.gov.vn', 'dichvucong.gov.vn', 'bocongan.gov.vn'] },
   { ten: 'csgt', domains: ['csgt.vn', 'bocongan.gov.vn', 'dichvucong.gov.vn'] },
@@ -303,7 +303,8 @@ function phanTichUrl(text = '') {
 
     let daBatNhai = false;
     for (const th of THUONG_HIEU) {
-      if (host.includes(th.ten) && !th.domains.includes(reg)) {
+      // So cả `host`: `viettelmoney.go.link` là của Viettel, còn `go.link` thì ai thuê cũng được.
+      if (host.includes(th.ten) && !th.domains.includes(reg) && !th.domains.includes(host)) {
         them('WEB_BRAND_DOMAIN_MISMATCH', host);
         daBatNhai = true;
         break;

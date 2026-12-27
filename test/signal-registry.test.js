@@ -45,10 +45,10 @@ const {
  * Bốn thủ đoạn đó không có mã nào trong Phụ lục A. Cùng cách xử lý với tín hiệu
  * thứ 59: legacyKey `null`, con số 22 KHÔNG đổi, Phụ lục A cần cập nhật theo mã.
  */
-test('§6.2 — đúng 64 tín hiệu (58 Phụ lục A + 1 ngày 5/9 + 5 ngày 24/9/2026)', () => {
-  assert.strictEqual(SIGNAL_IDS.length, 64);
-  assert.strictEqual(Object.keys(SIGNALS).length, 64);
-  for (const id of ['FIN_MISTAKEN_TRANSFER_REDIRECT', 'FIN_ACCOUNT_OPENING_FOR_OTHERS', 'CRED_ID_BIOMETRIC_DOCS', 'DEV_SIM_SWAP_ESIM', 'MAN_HEALTH_MIRACLE_CLAIM']) {
+test('§6.2 — đúng 73 tín hiệu (58 Phụ lục A + 1 ngày 5/9 + 5 ngày 24/9 + 9 ngày 23/12/2026)', () => {
+  assert.strictEqual(SIGNAL_IDS.length, 73);
+  assert.strictEqual(Object.keys(SIGNALS).length, 73);
+  for (const id of ['FIN_MISTAKEN_TRANSFER_REDIRECT', 'FIN_ACCOUNT_OPENING_FOR_OTHERS', 'CRED_ID_BIOMETRIC_DOCS', 'DEV_SIM_SWAP_ESIM', 'MAN_HEALTH_MIRACLE_CLAIM', 'MAN_STRANGER_DEMAND', 'FIN_PROXY_PURCHASE', 'OFF_SPIRITUAL_FEE']) {
     assert.ok(SIGNALS[id], `thiếu ${id}`);
     assert.strictEqual(SIGNALS[id].legacyKey, null, `${id}: không có trong Phụ lục A nên không có legacyKey`);
   }
@@ -56,15 +56,15 @@ test('§6.2 — đúng 64 tín hiệu (58 Phụ lục A + 1 ngày 5/9 + 5 ngày 
 
 test('§6.2 — đúng 8 nhóm với số lượng đã chốt', () => {
   const mong = {
-    money: 14, identity: 12, manipulation: 11, offer: 7,
-    web: 6, device: 6, credential: 5, case: 3,
+    money: 18, identity: 12, manipulation: 14, offer: 8,
+    web: 7, device: 6, credential: 5, case: 3,
   };
   assert.strictEqual(GROUP_IDS.length, 8);
   for (const [nhom, soLuong] of Object.entries(mong)) {
     assert.strictEqual(listByGroup(nhom).length, soLuong, `nhóm ${nhom}`);
   }
   const tong = Object.values(mong).reduce((a, b) => a + b, 0);
-  assert.strictEqual(tong, 64);
+  assert.strictEqual(tong, 73);
 });
 
 // ⚠️ MÂU THUẪN TÀI LIỆU ĐÃ GHI NHẬN (15/8/2026)

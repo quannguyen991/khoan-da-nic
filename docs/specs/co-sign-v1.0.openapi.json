@@ -1,0 +1,625 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Co-Sign",
+    "version": "1.0.0",
+    "description": "Đề xuất mở. Ngân hàng tự chạy trong hệ thống của mình. Chưa có ngân hàng nào dùng. Mọi tham số xác thực giữa các bên (mTLS, OAuth...) theo quy định của ngân hàng."
+  },
+  "paths": {
+    "/co-sign/lenh": {
+      "post": {
+        "summary": "Mở yêu cầu, kèm chữ ký của chính chủ",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LenhMoi"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/YeuCau"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Đầu vào sai",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Chữ ký hoặc người ký không hợp lệ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Trạng thái không cho phép",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/co-sign/lenh/{txId}/nguoi-than": {
+      "parameters": [
+        {
+          "name": "txId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{8,64}$"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Những gì người thân được thấy",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManNguoiThan"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Đầu vào sai",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Chữ ký hoặc người ký không hợp lệ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Trạng thái không cho phép",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Người thân đồng ý hoặc từ chối",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/YKien"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KetQua"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Đầu vào sai",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Chữ ký hoặc người ký không hợp lệ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Trạng thái không cho phép",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/co-sign/lenh/{txId}/van-xa": {
+      "parameters": [
+        {
+          "name": "txId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{8,64}$"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Chính chủ xin đề bài mới, sau 24 giờ",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeBai"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Đầu vào sai",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Chữ ký hoặc người ký không hợp lệ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Trạng thái không cho phép",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Chính chủ ký để mở",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChuKy"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KetQua"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Đầu vào sai",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Chữ ký hoặc người ký không hợp lệ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Trạng thái không cho phép",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/co-sign/lenh/{txId}/mo-truc-tiep": {
+      "parameters": [
+        {
+          "name": "txId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{8,64}$"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Ngân hàng đã nhận ra chính chủ qua VNeID hoặc tại quầy",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoTrucTiep"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KetQua"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Đầu vào sai",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Chữ ký hoặc người ký không hợp lệ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Trạng thái không cho phép",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/co-sign/lenh/{txId}/dung": {
+      "parameters": [
+        {
+          "name": "txId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{8,64}$"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Dùng lệnh một lần (gọi nội bộ trong ngân hàng)",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KetQua"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Đầu vào sai",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Chữ ký hoặc người ký không hợp lệ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Trạng thái không cho phép",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Loi"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CoPResult": {
+        "type": "string",
+        "enum": [
+          "MATCH",
+          "CLOSE_MATCH",
+          "NO_MATCH",
+          "UNAVAILABLE"
+        ],
+        "description": "UNAVAILABLE = chưa đối chiếu được tên, không phải là khớp"
+      },
+      "TrangThai": {
+        "type": "string",
+        "enum": [
+          "CHO_NGUOI_THAN",
+          "DU_CHU_KY",
+          "KHONG_DU_CHU_KY",
+          "MO_BOI_CHINH_CHU",
+          "HET_HAN",
+          "DA_DUNG"
+        ]
+      },
+      "ChuKy": {
+        "type": "object",
+        "description": "AuthenticationResponseJSON của WebAuthn"
+      },
+      "LenhMoi": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "txId",
+          "soTien",
+          "soTaiKhoan",
+          "destBankBIN",
+          "coPResult",
+          "phanHoiChinhChu"
+        ],
+        "properties": {
+          "txId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{8,64}$"
+          },
+          "soTien": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "VND"
+          },
+          "soTaiKhoan": {
+            "type": "string",
+            "pattern": "^\\d{6,19}$"
+          },
+          "destBankBIN": {
+            "type": "string",
+            "pattern": "^\\d{6}$"
+          },
+          "coPResult": {
+            "$ref": "#/components/schemas/CoPResult"
+          },
+          "phanHoiChinhChu": {
+            "$ref": "#/components/schemas/ChuKy"
+          }
+        }
+      },
+      "YeuCau": {
+        "type": "object",
+        "required": [
+          "txId",
+          "txDigest",
+          "expiresAt",
+          "vanXaLuc"
+        ],
+        "properties": {
+          "txId": {
+            "type": "string"
+          },
+          "txDigest": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "integer"
+          },
+          "vanXaLuc": {
+            "type": "integer"
+          }
+        }
+      },
+      "ManNguoiThan": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "khoangTien",
+          "destBankBIN",
+          "destAccountMask",
+          "coPResult",
+          "chuaKiemTenNguoiNhan",
+          "expiresAt",
+          "txDigest"
+        ],
+        "properties": {
+          "khoangTien": {
+            "type": "string",
+            "enum": [
+              "duoi_5",
+              "5_10",
+              "10_20",
+              "20_50",
+              "tren_50"
+            ]
+          },
+          "destBankBIN": {
+            "type": "string"
+          },
+          "destAccountMask": {
+            "type": "string",
+            "pattern": "^\\*{4}\\d{4}$"
+          },
+          "coPResult": {
+            "$ref": "#/components/schemas/CoPResult"
+          },
+          "chuaKiemTenNguoiNhan": {
+            "type": "boolean"
+          },
+          "expiresAt": {
+            "type": "integer"
+          },
+          "txDigest": {
+            "type": "string"
+          }
+        }
+      },
+      "YKien": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dongY",
+          "phanHoi"
+        ],
+        "properties": {
+          "dongY": {
+            "type": "boolean"
+          },
+          "phanHoi": {
+            "$ref": "#/components/schemas/ChuKy"
+          }
+        }
+      },
+      "DeBai": {
+        "type": "object",
+        "required": [
+          "challenge"
+        ],
+        "properties": {
+          "challenge": {
+            "type": "string"
+          }
+        }
+      },
+      "MoTrucTiep": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cach",
+          "maDoiChieu"
+        ],
+        "properties": {
+          "cach": {
+            "type": "string",
+            "enum": [
+              "VNEID",
+              "QUAY"
+            ]
+          },
+          "maDoiChieu": {
+            "type": "string",
+            "minLength": 8
+          }
+        }
+      },
+      "KetQua": {
+        "type": "object",
+        "required": [
+          "trangThai"
+        ],
+        "properties": {
+          "trangThai": {
+            "$ref": "#/components/schemas/TrangThai"
+          },
+          "moBang": {
+            "type": "string"
+          }
+        }
+      },
+      "Loi": {
+        "type": "object",
+        "required": [
+          "maLoi"
+        ],
+        "properties": {
+          "maLoi": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

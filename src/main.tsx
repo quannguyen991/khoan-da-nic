@@ -101,9 +101,12 @@ if (!vaiTrinhDien && laLanDauVao()) {
  */
 if ((import.meta as any).env?.DEV && 'serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations()
-    .then((ds) => Promise.all(ds.map((d) => d.unregister())))
+    .then((ds) => Promise.all(ds.filter((d) => {
+      const sw = d.active || d.waiting || d.installing;
+      return sw?.scriptURL === new URL('/sw.js', location.origin).href;
+    }).map((d) => d.unregister())))
     .then(() => (typeof caches !== 'undefined' ? caches.keys() : []))
-    .then((ten) => Promise.all([...ten].map((k) => caches.delete(k))))
+    .then((ten) => Promise.all([...ten].filter((k) => k.startsWith('vo-khoan-da-')).map((k) => caches.delete(k))))
     .catch(() => { /* trình duyệt chặn — ở dev thì kệ */ });
 }
 

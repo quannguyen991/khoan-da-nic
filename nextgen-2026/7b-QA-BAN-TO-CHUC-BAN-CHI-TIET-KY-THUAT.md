@@ -609,14 +609,14 @@
 
 ### E3. 🔧 "Điểm số được tính thế nào? Ngưỡng 20/45/69 từ đâu ra?" — KT
 
-**🗣️ VI:** *"Tín hiệu chia 8 nhóm — tiền, thông tin đăng nhập, thiết bị, thao túng tâm lý, giả danh, ưu đãi, web, vụ việc. Mỗi nhóm có trần điểm riêng để không nhóm nào lấn át. Cộng các nhóm, thêm điểm cho 26 tổ hợp 'cộng hưởng' (ví dụ giả danh + đòi chuyển tiền), rồi cắt ở 69. **Từ 20 là Nghi ngờ, từ 45 là Cao.** Ngưỡng 20/45/69 là quyết định khoá của đội — nói thật là chúng được chọn bằng đo đạc trên bộ mẫu tự soạn, chưa hiệu chỉnh trên dữ liệu thật."*
+**🗣️ VI:** *"Tín hiệu chia 8 nhóm — tiền, thông tin đăng nhập, thiết bị, thao túng tâm lý, giả danh, ưu đãi, web, vụ việc. Mỗi nhóm có trần điểm riêng để không nhóm nào lấn át. Cộng các nhóm, thêm điểm cho 38 tổ hợp 'cộng hưởng' (ví dụ giả danh + đòi chuyển tiền), rồi cắt ở 69. **Từ 20 là Nghi ngờ, từ 45 là Cao.** Ngưỡng 20/45/69 là quyết định khoá của đội — nói thật là chúng được chọn bằng đo đạc trên bộ mẫu tự soạn, chưa hiệu chỉnh trên dữ liệu thật."*
 
 **🗣️ EN:** *"Signals fall into 8 groups — money, credentials, device, manipulation, identity, offers, web, case. Each group has its own point cap so none dominates. We sum the groups, add points for 26 'synergy' combinations (e.g. impersonation + transfer request), then clip at 69. **20 and above is Suspicious; 45 and above is High.** The 20/45/69 thresholds are a locked team decision — honestly, they were chosen by measuring on our self-authored set and have not been calibrated on real data."*
 
 **📖 Chi tiết / Detail**
 
-- **VI.** Trần nhóm (`signal-registry.js`): tiền 30, đăng nhập 25, thiết bị 30, thao túng 24, giả danh 16, ưu đãi 12, web 20, vụ việc 12. Registry hiện có **64 tín hiệu** (chú thích đầu dòng `version.js` còn ghi "58" — là chú thích cũ). Có **26 cộng hưởng** và 1 luật suy ra (`OFF_ADVANCE_FEE` + `OFF_PRIZE_GIFT` ⇒ thêm `FIN_TRANSFER_REQUEST`). Mỗi bonus áp **một lần**. Chú thích trong mã ghi lại các ứng viên đã **loại vì báo oan** (ví dụ coi mọi "đóng phí ứng trước" là đòi tiền làm mã giảm giá 50k lên mức Cao).
-- **EN.** Group caps (`signal-registry.js`): money 30, credentials 25, device 30, manipulation 24, identity 16, offers 12, web 20, case 12. The registry now holds **64 signals** (a leading comment in `version.js` still says "58" — a stale comment). There are **26 synergies** and 1 inferred rule (`OFF_ADVANCE_FEE` + `OFF_PRIZE_GIFT` ⇒ add `FIN_TRANSFER_REQUEST`). Each bonus applies **once**. Comments in the code record candidates we **rejected for false alarms** (e.g. treating every "advance fee" as a money demand pushed a "50k discount voucher" to High).
+- **VI.** Trần nhóm (`signal-registry.js`): tiền 30, đăng nhập 25, thiết bị 30, thao túng 24, giả danh 16, ưu đãi 12, web 20, vụ việc 12. Registry hiện có **73 tín hiệu** (chú thích đầu dòng `version.js` còn ghi "58" — là chú thích cũ). Có **38 cộng hưởng** và 1 luật suy ra (`OFF_ADVANCE_FEE` + `OFF_PRIZE_GIFT` ⇒ thêm `FIN_TRANSFER_REQUEST`). Mỗi bonus áp **một lần**. Chú thích trong mã ghi lại các ứng viên đã **loại vì báo oan** (ví dụ coi mọi "đóng phí ứng trước" là đòi tiền làm mã giảm giá 50k lên mức Cao).
+- **EN.** Group caps (`signal-registry.js`): money 30, credentials 25, device 30, manipulation 24, identity 16, offers 12, web 20, case 12. The registry now holds **73 signals** (a leading comment in `version.js` still says "58" — a stale comment). There are **38 synergies** and 1 inferred rule (`OFF_ADVANCE_FEE` + `OFF_PRIZE_GIFT` ⇒ add `FIN_TRANSFER_REQUEST`). Each bonus applies **once**. Comments in the code record candidates we **rejected for false alarms** (e.g. treating every "advance fee" as a money demand pushed a "50k discount voucher" to High).
 
 **🏷️** `[ĐÃ ĐO qua mã nguồn]` (đã đếm bằng node ngày 30/9). Ngưỡng hiệu chỉnh trên dữ liệu thật: `[CHƯA CÓ]`.
 
@@ -1440,7 +1440,7 @@ Chốt chặn tính trên **tín hiệu gốc**, không tính trên tín hiệu 
 | Khởi động lạnh · Cold start | 15,0 s → 0,3–0,8 s | `[ĐÃ ĐO 29/9]` | n nhỏ, không có tệp số |
 | Test | 1.637 đạt · 0 lỗi · 135 tệp · ~58 s | `[ĐÃ ĐO 30/9]` | `node --test` |
 | Luật · Rule versions | RULE 1.6.3 · REGISTRY 1.2.0 (64 tín hiệu) · PROMPT 1.4.0 | `[ĐÃ ĐO]` | vi-VN 1.2.1 · en-US 1.1.1 |
-| Ngưỡng · Thresholds | 20 · 45 · trần 69 · 10 chốt · 26 cộng hưởng | `[ĐÃ ĐO qua mã]` | **khoá, không đổi khi chưa hỏi** |
+| Ngưỡng · Thresholds | 20 · 45 · trần 69 · 10 chốt · 38 cộng hưởng | `[ĐÃ ĐO qua mã]` | **khoá, không đổi khi chưa hỏi** |
 | Model | `deepseek-v4-flash-0731` qua AI Box | `[ĐÃ ĐO]` | dự phòng: cổng 2, Gemini |
 | Chi phí AI · AI cost | ~3 đồng/lượt (model **cũ**) | `[ĐÃ ĐO 3/9, cũ]` | model hiện tại: chưa có |
 | APK | 1.6 · versionCode 7 · đã ký · Firebase | `[ĐÃ ĐO]` | CN=Khoan Da |

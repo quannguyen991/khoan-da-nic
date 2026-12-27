@@ -106,6 +106,9 @@ function buildTrustReceipt(envelope) {
     maGiaiThich: 'ai_bat_co_luat_quyet_dinh',
     soTinHieu: envelope.maLyDo.length,
     overrides: [...(envelope.overrides || [])],
+    // Vì sao mức cao hơn mức của riêng bộ luật: tín hiệu nào do AI đọc ra.
+    aiDaNangMuc: envelope.hopMuc?.aiDaNangMuc === true,
+    tinHieuAiThem: [...(envelope.hopMuc?.tinHieuAiThem || [])],
   };
 }
 

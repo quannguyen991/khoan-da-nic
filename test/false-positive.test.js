@@ -151,3 +151,21 @@ test('§6.12 — locale pack CHỈ chứa dữ liệu, không weight/threshold/c
     }
   }
 });
+
+// ─────────────── Giảm bắt nhầm (2.2.0 FP hardening) ───────────────
+
+const FP_HARDENING_CASES = [
+  'Security Reminder. Enable 2FA to secure your account. Visit settings to set it up.',
+  'Recent Account Activity. View your recent login activity in your Google account settings.',
+  'Please transfer me to the customer support department.',
+  'We are calling from customer services regarding our credit card offer.',
+  '(TB) Quy khach da hoa mang goi cuoc VinaPhone va duoc nhan 03 ma du thuong. Vui long soan tin 30NAM gui 1543 (mien phi) truoc 0h ngay 05/08 de nhan co hoi trung giai.',
+  '[TB] NAP THE ONLINE - Tang 35% gia tri the nap khi nap tien vao tai khoan vien thong trong ngay.',
+];
+
+for (const vanBan of FP_HARDENING_CASES) {
+  test(`FP hardening — "${vanBan.slice(0, 48)}…" phải ra CHUA_THAY`, () => {
+    const kq = analyze({ vanBan });
+    assert.strictEqual(kq.nhan, 'CHUA_THAY', `bắt nhầm ${kq.maLyDo.join(',')}`);
+  });
+}

@@ -25,6 +25,8 @@ public final class OcrTaiMay {
     public interface KetQua {
         void xong(String vanBan, boolean dangKiem, boolean coTinHieuTien);
         void hong(String maLoi);
+        /** Vị trí từng dòng, từng cụm (JSON), gọi ngay trước `xong`. Chỉ màn soi biên lai cần. */
+        default void boCuc(String json) { }
     }
 
     private OcrTaiMay() { }
@@ -72,6 +74,27 @@ public final class OcrTaiMay {
         catch (Throwable t) { cb.hong("OCR_THAT_BAI"); }
     }
 
+    private static String boCuc(com.google.mlkit.vision.text.Text t, int rong, int cao) {
+        try {
+            org.json.JSONArray dong = new org.json.JSONArray();
+            for (com.google.mlkit.vision.text.Text.TextBlock b : t.getTextBlocks()) for (com.google.mlkit.vision.text.Text.Line l : b.getLines()) {
+                org.json.JSONObject d = hop(l.getText(), l.getBoundingBox());
+                if (d == null) continue;
+                org.json.JSONArray tu = new org.json.JSONArray();
+                for (com.google.mlkit.vision.text.Text.Element e : l.getElements()) {
+                    org.json.JSONObject o = hop(e.getText(), e.getBoundingBox());
+                    if (o != null) tu.put(o);
+                }
+                dong.put(d.put("tu", tu));
+            }
+            return new org.json.JSONObject().put("rong", rong).put("cao", cao).put("dong", dong).toString();
+        } catch (org.json.JSONException e) { return ""; }
+    }
+
+    private static org.json.JSONObject hop(String chu, android.graphics.Rect r) throws org.json.JSONException {
+        return r == null ? null : new org.json.JSONObject().put("chu", chu).put("x", r.left).put("y", r.top).put("w", r.width()).put("h", r.height());
+    }
+
     private static void chay(final Bitmap anhCuoi, final boolean thuHoi, final KetQua cb) {
         InputImage img = InputImage.fromBitmap(anhCuoi, 0);
         final TextRecognizer recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
@@ -81,6 +104,7 @@ public final class OcrTaiMay {
                         String vanBan = res == null || res.getText() == null ? "" : res.getText().trim();
                         boolean dangKiem = DocThongBao.laTinDangKiem(vanBan);
                         boolean coTien = DocThongBao.coTinHieuTienHoacLink(vanBan);
+                        if (res != null) cb.boCuc(boCuc(res, anhCuoi.getWidth(), anhCuoi.getHeight()));
                         cb.xong(vanBan, dangKiem, coTien);
                     } finally {
                         if (thuHoi) try { anhCuoi.recycle(); } catch (Throwable ignored) { }

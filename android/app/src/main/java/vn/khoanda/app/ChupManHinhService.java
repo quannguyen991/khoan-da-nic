@@ -77,6 +77,8 @@ public class ChupManHinhService extends Service {
     private boolean xong = true;
     private boolean lienTuc = false;
     private boolean dangOcr = false;
+    // Phân biệt kết quả OCR đến muộn của phiên đã dừng với phiên mới.
+    private long phienChup = 0;
     private String daBao = "";
     private long baoLuc = 0;
 
@@ -103,6 +105,7 @@ public class ChupManHinhService extends Service {
             return START_NOT_STICKY;
         }
         xong = false;
+        solan = 0;
         lienTuc = CHE_DO_LIEN_TUC.equals(intent.getStringExtra(KHOA_CHE_DO));
         try {
             taoKenh();
@@ -230,11 +233,12 @@ public class ChupManHinhService extends Service {
                 return;
             }
             dangOcr = true;
+            final long phienOcr = phienChup;
             OcrTaiMay.nhanDienTuBitmap(bmp, new OcrTaiMay.KetQua() {
                 @Override public void xong(String vanBan, boolean dangKiem, boolean coTien) {
-                    dangOcr = false;
+                    if (phienOcr == phienChup) dangOcr = false;
                     try {
-                        if (ChupManHinhService.this.xong || !dangKiem || MainActivity.dangMo) return;
+                        if (phienOcr != phienChup || ChupManHinhService.this.xong || !dangKiem || MainActivity.dangMo) return;
                         String khoa = vanBan == null ? "" : vanBan.replaceAll("\\s+", " ").trim();
                         if (khoa.equals(daBao)) return;
                         daBao = khoa;
@@ -254,7 +258,7 @@ public class ChupManHinhService extends Service {
                     }
                 }
                 @Override public void hong(String maLoi) {
-                    dangOcr = false;
+                    if (phienOcr == phienChup) dangOcr = false;
                     try { bmp.recycle(); } catch (Throwable ignored) { }
                 }
             });
@@ -293,6 +297,8 @@ public class ChupManHinhService extends Service {
     /** Tắt hẳn: nhả màn hình ảo, dừng chia sẻ, dừng service. Gọi cả lúc thành công lẫn thất bại. */
     private void dung() {
         xong = true;
+        phienChup++;
+        dangOcr = false;
         dangCanh = false;
         luong.removeCallbacksAndMessages(null);
         try { if (manAo != null) manAo.release(); } catch (Throwable ignored) { }

@@ -58,8 +58,9 @@ const TIMEOUT_MAC_DINH = 35_000;
 const TIMEOUT_DU_PHONG_CUOI = 45_000;
 
 class LoiNhaCungCap extends Error {
-  constructor(ma, { cause, providerStatus, providerMessage } = {}) {
+  constructor(ma, { cause, providerStatus, providerMessage, nghiMs } = {}) {
     super(ma);
+    this.nghiMs = nghiMs;
     this.name = 'LoiNhaCungCap';
     this.ma = ma;
     this.cause = cause;
@@ -523,6 +524,21 @@ function duongGemini(env, key, i) {
 const SO_LAN_HONG_THI_NGAT = 3;
 const NGAT_TRONG_MS = 5 * 60_000;
 
+/**
+ * HẾT LƯỢT THEO NGÀY — THÊM 23/12/2026. Khoá Gemini miễn phí chỉ có 20 lượt/ngày; hết rồi thì 5 phút sau
+ * vẫn hết. Google nói rõ tên hạn mức (`...PerDay...`) và giờ chờ, nhưng cả hai nằm SAU 300 ký tự đầu, nên
+ * phải đọc từ thân lỗi đầy đủ. Quá nhịp theo phút thì không tính ở đây.
+ * @returns {number|undefined} số mili giây nên để đường này nghỉ
+ */
+const NGHI_NGAY_TOI_DA_MS = 24 * 60 * 60_000;
+function thoiGianNghi(status, than) {
+  if (status !== 429 || !/PerDay/.test(than)) return undefined;
+  const m = than.match(/retry in (?:(\d+)h)?(?:(\d+)m)?(\d+(?:\.\d+)?)s/i);
+  if (!m) return 60 * 60_000;
+  const giay = (Number(m[1]) || 0) * 3600 + (Number(m[2]) || 0) * 60 + Number(m[3]);
+  return Math.min(Math.ceil(giay * 1000), NGHI_NGAY_TOI_DA_MS);
+}
+
 /** khoá = base + model. Một model hỏng không nên làm tội model khác cùng gateway. */
 const soHong = new Map();
 
@@ -533,18 +549,66 @@ function dangNgat(c, bayGio) {
   return Boolean(t && t.ngatToi > bayGio);
 }
 
-function ghiHong(c, bayGio) {
-  const k = khoaDuong(c);
-  const t = soHong.get(k) || { lan: 0, ngatToi: 0 };
-  t.lan += 1;
-  if (t.lan >= SO_LAN_HONG_THI_NGAT) { t.ngatToi = bayGio + NGAT_TRONG_MS; t.lan = 0; }
-  soHong.set(k, t);
+/**
+ * ══════ HẾT TIỀN / HẾT HẠN MỨC PHẢI KÊU LÊN — THÊM 23/12/2026 ══════
+ *
+ * Ngày 23/12/2026 gateway chính trả 403 `insufficient_user_quota` (số dư âm) và cả năm
+ * khoá Gemini trả 429 hết hạn mức. App vẫn "chạy": mọi lượt lặng lẽ rơi về rule-only,
+ * còn lỗi duy nhất đọc được là của đường CUỐI, che mất lỗi của đường chính.
+ * Đo cùng ngày trên 85 tin lừa của bộ mù: chỉ luật bắt 37, có AI bắt 76. Nên ví cạn
+ * là hỏng nặng, không phải chuyện nhỏ.
+ *
+ * Phần này chỉ GHI NHỚ kết quả lượt gọi thật gần nhất của từng đường để `/api/suc-khoe`
+ * nói ra; không tự gọi thêm lượt nào. Không giữ khoá, địa chỉ, số dư hay nội dung.
+ */
+const trangThai = new Map();
+
+function lyDoHong(e) {
+  if (!(e instanceof LoiNhaCungCap)) return 'KHONG_RO';
+  const chu = String(e.providerMessage || '');
+  if (e.providerStatus === 402 || e.ma === 'AI_KEY_EXPIRED'
+    || ([403, 429].includes(e.providerStatus) && /quota|balance|billing|credit|余额|额度/i.test(chu))) return 'HET_HAN_MUC';
+  if (e.providerStatus === 401 || e.providerStatus === 403) return 'KHOA_BI_TU_CHOI';
+  if (e.providerStatus === 429) return 'QUA_TAN_SUAT';
+  if (e.providerStatus) return `HTTP_${e.providerStatus}`;
+  return e.ma;
 }
 
-function ghiChay(c) { soHong.delete(khoaDuong(c)); }
+function ghiHong(c, bayGio, loi) {
+  const k = khoaDuong(c);
+  const t = soHong.get(k) || { lan: 0, ngatToi: 0 };
+  const lyDo = loi ? lyDoHong(loi) : null;
+  t.lan += 1;
+  // Ví cạn thì lượt sau cũng cạn: ngắt ngay, không bắt hai bác tiếp theo chờ thử lại.
+  if (t.lan >= SO_LAN_HONG_THI_NGAT || lyDo === 'HET_HAN_MUC') { t.ngatToi = bayGio + NGAT_TRONG_MS; t.lan = 0; }
+  if (loi?.nghiMs) t.ngatToi = Math.max(t.ngatToi, bayGio + loi.nghiMs);
+  soHong.set(k, t);
+  if (!lyDo) return;
+  if (trangThai.get(k)?.lyDo !== lyDo) console.error(`[ai] đường ${c.nhanKhoa || c.noiChay} (${c.model}) hỏng: ${lyDo}`);
+  trangThai.set(k, { chay: false, lyDo, luc: bayGio });
+}
+
+function ghiChay(c) {
+  const k = khoaDuong(c);
+  soHong.delete(k);
+  trangThai.set(k, { chay: true, lyDo: null, luc: Date.now() });
+}
+
+/**
+ * Tóm tắt cho `/api/suc-khoe`. `chay: null` = chưa gọi lượt nào từ lúc khởi động —
+ * KHÔNG được đọc thành "đang chạy tốt" (§4.3).
+ */
+function tomTatDuong(env = process.env) {
+  const duong = layCacDuong(env).map((c, i) => {
+    const t = trangThai.get(khoaDuong(c));
+    const nghi = soHong.get(khoaDuong(c))?.ngatToi;
+    return { ten: `${i}:${c.noiChay}`, model: c.model, chay: t ? t.chay : null, lyDo: t?.lyDo ?? null, luc: t ? new Date(t.luc).toISOString() : null, nghiToi: nghi > Date.now() ? new Date(nghi).toISOString() : null };
+  });
+  return { duong, hetDuong: duong.length > 0 && duong.every((d) => d.chay === false) };
+}
 
 /** Cho test dọn trạng thái giữa các ca — không dùng trong mã chạy thật. */
-function xoaCauDao() { soHong.clear(); }
+function xoaCauDao() { soHong.clear(); trangThai.clear(); }
 
 /**
  * Bỏ những đường đang ngắt — nhưng nếu ngắt hết thì trả lại cả danh sách.
@@ -608,6 +672,9 @@ function locDuongConSong(duong, bayGio) {
   return conSong.length > 0 ? conSong : duong;
 }
 
+const CON_LAI_TOI_THIEU_MS = 1500;           // dưới mức này không lượt nào kịp trả lời
+const CAT_NGAN_KHONG_TINH_LOI_MS = 15_000;
+
 async function goiChatCoDuPhong(messages, opts = {}) {
   const duong = layCacDuong(opts.env);
   if (duong.length === 0) throw new LoiNhaCungCap('AI_NOT_CONFIGURED');
@@ -637,8 +704,19 @@ async function goiChatCoDuPhong(messages, opts = {}) {
 
   let loiCuoi;
   for (const c of thuTu) {
+    /*
+     * TRẦN CHỜ CHUNG (`opts.hanChot`, 23/12/2026). Trần của từng đường cộng lại dài hơn nhiều so với lúc app
+     * còn chờ; gọi tiếp sau đó chỉ tốn lượt cho một câu trả lời không ai đọc.
+     */
+    let duongGoi = c;
+    let biCat = false;
+    if (opts.hanChot) {
+      const con = opts.hanChot - Date.now();
+      if (con < CON_LAI_TOI_THIEU_MS) break;
+      if (con < c.timeout) { duongGoi = { ...c, timeout: con }; biCat = con < CAT_NGAN_KHONG_TINH_LOI_MS; }
+    }
     try {
-      const noiDung = await goiMotDuong(messages, c, opts);
+      const noiDung = await goiMotDuong(messages, duongGoi, opts);
       ghiChay(c);
       return { noiDung, cauHinh: c };
     } catch (e) {
@@ -649,10 +727,11 @@ async function goiChatCoDuPhong(messages, opts = {}) {
        * tiếp chỉ tốn thêm thời gian của một người đang chờ.
        */
       if (e instanceof LoiNhaCungCap && e.ma === 'AI_SCHEMA_INVALID') throw e;
-      ghiHong(c, bayGio);
+      // Bị cắt vì giờ chung sắp hết thì chưa biết đường đó hỏng hay không.
+      if (!(biCat && e.ma === 'AI_TIMEOUT')) ghiHong(c, bayGio, e);
     }
   }
-  throw loiCuoi;
+  throw loiCuoi || new LoiNhaCungCap('AI_TIMEOUT');
 }
 
 /** Gọi ĐÚNG MỘT đường đã cho. Phần dựng chuỗi nằm ở `goiChatCoDuPhong`. */
@@ -737,6 +816,7 @@ async function goiMotDuong(messages, cauHinh, opts = {}) {
     throw new LoiNhaCungCap('AI_PROVIDER_ERROR', {
       providerStatus: res.status,
       providerMessage: chiTiet.slice(0, 300),
+      nghiMs: thoiGianNghi(res.status, chiTiet),
     });
   }
 
@@ -776,6 +856,7 @@ async function goiMotDuong(messages, cauHinh, opts = {}) {
 
 module.exports = {
   goiChat: goiChatCoDuPhong, goiMotDuong, layCauHinh, layCacDuong, nenTatSuyNghi, xoaCauDao, locDuongConSong, locDuongThiGiac, coThiGiacTheoTen, ghiHong, ghiChay,
+  tomTatDuong, lyDoHong,
   LoiNhaCungCap, TIMEOUT_MAC_DINH,
   laThongBaoDichVu, MAU_THONG_BAO_DICH_VU,
 };

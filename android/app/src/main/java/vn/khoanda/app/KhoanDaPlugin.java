@@ -569,8 +569,9 @@ public class KhoanDaPlugin extends Plugin {
     public void docTo(PluginCall call) {
         final String chu = call.getString("chu", "");
         final String ngonNgu = call.getString("ngonNgu", "vi-VN");
+        final String giong = call.getString("giong", null);
         call.setKeepAlive(true);
-        chayTrenUi(call, "DOC_HONG", () -> DocVanBan.doc(getContext(), chu, ngonNgu,
+        chayTrenUi(call, "DOC_HONG", () -> DocVanBan.doc(getContext(), chu, ngonNgu, giong,
                 new DocVanBan.KetQua() {
                     @Override public void xong() {
                         JSObject r = new JSObject();
@@ -579,6 +580,51 @@ public class KhoanDaPlugin extends Plugin {
                     }
                     @Override public void hong(String ma) { call.reject(ma); }
                 }));
+    }
+
+    /** Mã nội bộ của từng giọng đúng ngôn ngữ. Android không cho biết giọng thuộc miền nào. */
+    @PluginMethod
+    public void dsGiongDoc(PluginCall call) {
+        final String ngonNgu = call.getString("ngonNgu", "vi-VN");
+        chayTrenUi(call, "DOC_HONG", () -> DocVanBan.lietKeGiong(getContext(), ngonNgu, ds -> {
+            JSObject r = new JSObject();
+            r.put("ds", new com.getcapacitor.JSArray(ds));
+            call.resolve(r);
+        }));
+    }
+
+    /**
+     * RUNG THEO NHỊP THỞ: 4 giây mạnh dần, 6 giây nhẹ dần (0,1 Hz), sáu nhịp rồi tự ngừng.
+     * ⚠️ Máy không chỉnh được độ mạnh thì KHÔNG rung: rung bật/tắt là rung báo động, ngược với mục đích.
+     */
+    @PluginMethod
+    public void rungTho(PluginCall call) {
+        JSObject r = new JSObject();
+        boolean co = false;
+        try {
+            android.os.Vibrator v = (android.os.Vibrator) getContext().getSystemService(android.content.Context.VIBRATOR_SERVICE);
+            if (v != null) {
+                v.cancel();
+                if (Build.VERSION.SDK_INT >= 26 && v.hasVibrator() && v.hasAmplitudeControl()) {
+                    co = true;
+                    if (Boolean.TRUE.equals(call.getBoolean("bat", false))) v.vibrate(nhipTho());
+                }
+            }
+        } catch (Exception e) { co = false; }
+        r.put("coRung", co);
+        call.resolve(r);
+    }
+
+    @androidx.annotation.RequiresApi(26)
+    private static android.os.VibrationEffect nhipTho() {
+        final int nhip = 6, len = 8, xuong = 12, buoc = 500, manh = 90;
+        long[] t = new long[nhip * (len + xuong)];
+        int[] a = new int[t.length];
+        for (int n = 0, i = 0; n < nhip; n++) {
+            for (int k = 1; k <= len; k++, i++) { t[i] = buoc; a[i] = manh * k / len; }
+            for (int k = xuong - 1; k >= 0; k--, i++) { t[i] = buoc; a[i] = manh * k / xuong; }
+        }
+        return android.os.VibrationEffect.createWaveform(t, a, -1);
     }
 
     @PluginMethod
@@ -873,6 +919,7 @@ public class KhoanDaPlugin extends Plugin {
         r.put("co", true);
         if (k.vanBan != null) r.put("vanBan", k.vanBan);
         if (k.anh != null) r.put("anh", k.anh);
+        if (k.dauTep != null) { r.put("dauTep", k.dauTep); r.put("rong", k.rong); r.put("cao", k.cao); }
         if (k.loiTat != null) r.put("loiTat", k.loiTat);
         if (k.riskFlags != null && !k.riskFlags.isEmpty()) {
             JSArray rf = new JSArray();
@@ -1052,6 +1099,20 @@ public class KhoanDaPlugin extends Plugin {
             call.resolve(r);
         } catch (Exception e) {
             call.reject("KHONG_GOI_DUOC");
+        }
+    }
+
+    /** Bảng chia sẻ của Android: bác tự chọn người nhận và tự bấm gửi. App không biết kết quả. */
+    @PluginMethod
+    public void moBangChiaSe(PluginCall call) {
+        String chu = call.getString("chu", "");
+        if (chu == null || chu.trim().isEmpty()) { call.reject("THIEU_CHU"); return; }
+        try {
+            Intent gui = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, chu);
+            getContext().startActivity(Intent.createChooser(gui, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("KHONG_MO_DUOC");
         }
     }
 
@@ -1524,11 +1585,16 @@ public class KhoanDaPlugin extends Plugin {
             return;
         }
         call.setKeepAlive(true);
+        final boolean canBoCuc = Boolean.TRUE.equals(call.getBoolean("boCuc", false));
         OcrTaiMay.nhanDienTuDataUri(anh, new OcrTaiMay.KetQua() {
+            private String boCuc;
+            @Override public void boCuc(String json) { boCuc = json; }
+
             @Override
             public void xong(String vanBan, boolean dangKiem, boolean coTinHieuTien) {
                 JSObject r = new JSObject();
                 r.put("docDuoc", true);
+                if (canBoCuc && boCuc != null) r.put("boCuc", boCuc);
                 r.put("vanBan", vanBan);
                 r.put("dangKiem", dangKiem);
                 r.put("coTinHieuTien", coTinHieuTien);

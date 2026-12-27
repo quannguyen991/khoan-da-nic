@@ -156,7 +156,7 @@ export async function dongBoBoLuatTang0(): Promise<boolean> {
   }
 }
 
-function trichTenMienTaiMay(vanBan: string): Array<{ url: string; host: string; laApk: boolean }> {
+export function trichTenMienTaiMay(vanBan: string): Array<{ url: string; host: string; laApk: boolean }> {
   const sachChe = String(vanBan || '')
     .replace(/\bhxxps:\/\//gi, 'https://')
     .replace(/\bhxxp:\/\//gi, 'http://')

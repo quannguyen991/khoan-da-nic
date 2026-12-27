@@ -37,15 +37,22 @@ test('analyze() tầng 0+1 xong dưới 200ms cho tin 500 ký tự', () => {
   analyze(tin);   // lượt làm nóng: nạp locale pack, biên dịch regex
 
   const lan = [];
-  for (let i = 0; i < 20; i += 1) lan.push(analyze(tin).doTre);
+  for (let i = 0; i < 60; i += 1) lan.push(analyze(tin).doTre);
   lan.sort((a, b) => a - b);
 
   const trungVi = lan[Math.floor(lan.length / 2)];
   const xauNhat = lan[lan.length - 1];
+  /*
+   * ⚠️ CHẤM THEO p95, KHÔNG THEO LƯỢT XẤU NHẤT — sửa 27/12/2026, đo được.
+   * Cùng một mã, cùng một máy: p50 46ms, p95 55–73ms, còn lượt xấu nhất nhảy từ 54
+   * tới 258ms (dọn bộ nhớ, máy bận). Một lượt giật làm test đỏ mà mã không đổi thì
+   * người ta sẽ học cách bỏ qua test này. Ngân sách 200ms GIỮ NGUYÊN.
+   */
+  const p95 = lan[Math.ceil(lan.length * 0.95) - 1];
   // eslint-disable-next-line no-console
-  console.log(`   độ trễ tầng 0+1: trung vị ${trungVi}ms · xấu nhất ${xauNhat}ms · ngân sách ${NGAN_SACH_MS}ms`);
+  console.log(`   độ trễ tầng 0+1: trung vị ${trungVi}ms · p95 ${p95}ms · xấu nhất ${xauNhat}ms · ngân sách ${NGAN_SACH_MS}ms`);
 
-  assert.ok(xauNhat < NGAN_SACH_MS, `lượt chậm nhất ${xauNhat}ms vượt ngân sách ${NGAN_SACH_MS}ms`);
+  assert.ok(p95 < NGAN_SACH_MS, `p95 ${p95}ms vượt ngân sách ${NGAN_SACH_MS}ms`);
 });
 
 test('analyze() KHÔNG phải hàm async — không có chỗ nào nhét lời gọi mạng vào', () => {

@@ -14,6 +14,8 @@ const {
 } = require('./context-builder');
 const { layPack } = require('./locale-pack-registry');
 const { laTinHieu } = require('./signal-registry');
+const { danToiLinkLa, chiCoLinkChinhThuc } = require('./link-la');
+const { cauKeLanh } = require('./loi-ke-lanh');
 
 /**
  * Phủ định ở cấp CỤM — hàng rào thứ hai sau speech act.
@@ -78,6 +80,12 @@ function laPhuDinh(text, viTri) {
   if (/(?:khong bao gio|tuyet doi khong|will never|never share|never demand)[^.;:!?]{0,55}\b(?:thu|tai|bam|chia se|cung cap|install|share|pay|demand|wire|send|or)\b[^.;:!?]{0,30}$/.test(cuaSo)) {
     if (!/\bneu\b[^,;.]{0,30}\b(?:khong|chua|ko)\b/.test(cuaSo)) return true;
   }
+
+  /*
+   * 23/12/2026: "Nhà mạng KHÔNG GỌI ĐIỆN YÊU CẦU khách hàng bấm phím hay đọc mã" — lời dặn thật bị báo
+   * mức cao vì chữ "không" đứng cách chỗ khớp quá xa. Dấu câu cắt ngang thì không tính nữa.
+   */
+  if (/\bkhong (?:bao gio )?(?:goi dien|goi|nhan tin|lien he)\b[^.;:!?,]{0,24}\b(?:yeu cau|de nghi|doi)\b[^.;:!?,]{0,60}$/.test(boDau(text.slice(Math.max(0, viTri - 110), viTri)))) return true;
 
   const m = PHU_DINH.exec(truoc);
   if (!m) return false;
@@ -185,7 +193,30 @@ function mauKhoanThanh(src) {
 
 /** Biên dịch một mẫu của pack thành RegExp, đổi `\b` sang ranh giới hiểu dấu. */
 function bienDich(src) {
-  return new RegExp(String(src).replace(/(^|[^\\])\\b/g, (_, t) => t + RANH_GIOI), 'i');
+  return new RegExp(String(src).replace(/(^|[^\\])\\b/g, (_, t) => t + RANH_GIOI), 'gi');
+}
+
+/**
+ * BA BẢN ĐÃ BIÊN DỊCH CỦA MỘT MẪU, giữ lại cho cả tiến trình (23/12/2026).
+ *
+ * Trước đây mỗi lượt kiểm biên dịch lại toàn bộ ~2.000 mẫu, và `timKhop` biên dịch
+ * thêm một lần nữa cho từng đoạn. Mẫu của pack là hằng số nên việc đó thuần là lãng phí.
+ * Đo trên 9.964 mẫu: kết quả (nhãn, điểm, mã lý do) không đổi ở mẫu nào.
+ */
+const DA_BIEN_DICH = new Map();
+
+function banDichCuaMau(src) {
+  const co = DA_BIEN_DICH.get(src);
+  if (co) return co;
+  const khongDau = boDau(src);
+  const ban = {
+    re: bienDich(src),
+    reDauChuan: bienDich(mauKhoanThanh(chuanDauThanh(src))),
+    reKhongDau: khongDau === src ? null : bienDich(khongDau),
+  };
+  // Từ vựng động (`tu-vung-dong.js`) có thể thêm mẫu lúc chạy: chặn trên để bộ nhớ không phình.
+  if (DA_BIEN_DICH.size < 20000) DA_BIEN_DICH.set(src, ban);
+  return ban;
 }
 
 function khopBoDauDungCho(normalized, chuoi, start, end) {
@@ -206,8 +237,8 @@ function khopBoDauDungCho(normalized, chuoi, start, end) {
  * sinh ra, trong khi "gap" thật nằm ngay sau đó.
  */
 function timKhop(chuoi, re, hopLe) {
-  const co = re.flags.includes('g') ? re.flags : re.flags + 'g';
-  const reG = new RegExp(re.source, co);
+  const reG = re;          // luôn mang cờ `g` (xem `bienDich`)
+  reG.lastIndex = 0;       // regex dùng lại giữa các lượt: phải đặt về đầu
   let m;
   while ((m = reG.exec(chuoi)) !== null) {
     if (m[0].length === 0) { reG.lastIndex += 1; continue; }   // chống vòng lặp vô tận
@@ -255,6 +286,75 @@ function biTatCoDieuKien(pack, signalId, opts) {
  * @param {object} opts  { verifiedChannel, verifiedRelationship }
  * @returns {Array} tín hiệu direct, đã dedup theo canonical SIGNAL_ID
  */
+/**
+ * CẢ TIN GỘP THÀNH MỘT ĐOẠN (23/12/2026), cho mẫu `toanTin`: "Giường bên kia chỉ bán cho dân.
+ * Anh đặt hộ rồi cọc cho họ." Hai vế nằm ở hai câu nên khớp từng câu thì không bao giờ thấy.
+ * Bỏ các câu đã nhận ra là lời cảnh báo / thuật lại, y như scope `khong_canh_bao`.
+ */
+function gopCaTin(ctxDoc, scope = 'khong_canh_bao') {
+  const segs = segmentsForScope(ctxDoc, scope);
+  if (segs.length < 2) return null;     // một câu thì đoạn thường đã đủ
+  const moc = [];
+  let normalized = '';
+  for (const s of segs) {
+    if (normalized) normalized += ' ';
+    moc.push([normalized.length, s.index]);
+    normalized += s.normalized;
+  }
+  return { normalized, folded: boDau(normalized), goChe: null, ocrVariants: [], moc };
+}
+
+/**
+ * MẪU GHÉP Ý (rule 2.0.0, 23/12/2026) — nhiều ý CÙNG CÓ MẶT, không cần đúng thứ tự.
+ *
+ *   pattern  ý chính, cũng là cụm trả về làm bằng chứng
+ *   cung     mỗi ý trong danh sách đều phải có mặt trong cùng đoạn
+ *   khong    có ý này thì MẪU NÀY không nổ (không tắt mẫu khác, không hạ mức — §12)
+ *   khongCaTin  như `khong` nhưng xét CẢ TIN ("đặt cọc một triệu… lắp xong bác trả" nằm ở hai câu)
+ *   canLink  tin phải dẫn tới một link không chính thức
+ *   khongLinkThat  bỏ mẫu này khi mọi link trong tin là của nơi chính thức (quảng cáo vay của nhà mạng);
+ *            tín hiệu khác vẫn chạy, chỉ cần một link lạ là mẫu nổ lại
+ *   daiNhat  tin dài hơn ngần này ký tự thì bỏ qua: mồi là tin ngắn, còn thư công việc dài nói đủ thứ
+ *
+ * Vì sao: 2.000 mẫu cũ đều là cụm đúng thứ tự. Đo trên tin soạn độc lập, "tài khoản bị khoá,
+ * xác minh theo đường dẫn" vẫn im vì người viết đảo hai vế.
+ */
+const TAM_GHEP = 150;   // các ý phải nằm GẦN nhau: thư dài nói đủ thứ thì ghép bừa là báo oan
+
+/** Ý `src` có nằm trong khoảng [a, b] của đoạn không. Ba bản chữ đồng chỉ số nên cắt chung được. */
+function coY(doan, src, canDau, a, b) {
+  const { re, reDauChuan, reKhongDau } = banDichCuaMau(src);
+  const chu = doan.normalized.slice(a, b);
+  if (timKhop(chu, re, () => true)) return true;
+  if (timKhop(chuanDauThanh(chu), reDauChuan, () => true)) return true;
+  if (canDau || !reKhongDau) return false;
+  const tron = boDau(chu);
+  return !!timKhop(tron, reKhongDau, (k) => khopBoDauDungCho(chu, tron, k.index, k.index + k[0].length));
+}
+
+function duY(mau, doan, tu, den) {
+  const a = Math.max(0, tu - TAM_GHEP);
+  const b = den + TAM_GHEP;
+  if (mau.cung && !mau.cung.every((p) => coY(doan, p, mau.canDau, a, b))) return false;
+  return !(mau.khong && mau.khong.some((p) => coY(doan, p, mau.canDau, a, b)));
+}
+
+/**
+ * TIN NHÀ MẠNG THẬT BỊ ĐỌC NHẦM (rule 2.1.0, 23/12/2026). Đo trên 700 tin thật của nhà mạng, ngân hàng:
+ * hơn 20 tin "Tặng 20% giá trị thẻ nạp" bị mẫu "nạp … tiền" đọc thành đòi chuyển tiền.
+ *
+ * Không phải cụm hạ mức (§12): chỉ hai mẫu "nạp" chung chung bỏ qua, và chỉ khi tin khoe % THẺ NẠP,
+ * không dẫn link lạ, không có số tài khoản, không đòi mã thẻ. Mọi mẫu khác vẫn chạy.
+ */
+const KHOE_NAP_THE = /\d+ ?%[^.]{0,40}\b(?:the nap|nap the|nap tien dien thoai|nap dien thoai)\b|\b(?:nap the|nap tien dien thoai|nap dien thoai)\b|\d+ ?%[\s\S]{0,170}\bnap tien vao tai khoan vien thong\b|\b(?:nap the)\b[^.]{0,60}\d+ ?%/;
+const DOI_KEM_NAP = /\b(?:stk|so tai khoan|so tk|seri|serial|ma the|doc ma|gui ma|chup|cao the|zalo|coc|gop von|lai suat|hoa hong)\b/;
+const laKhoeNapThe = (folded, coLinkLa) => !coLinkLa && KHOE_NAP_THE.test(folded) && !DOI_KEM_NAP.test(folded);
+
+/** Tin CHỈ ĐƯA mã cho chủ máy ("123456 là mã OTP kích hoạt…"), không có lệnh nào bảo đưa mã đi. */
+const TIN_MA = /\b\d{4,8} la (?:ma|otp)\b|\bma otp:? ?\d{4,8}\b|\bma (?:otp|kich hoat|xac nhan|xac thuc)[^.]{0,40}\b(?:la|la:) ?\d{4,8}\b/;
+const LENH_DUA_MA = /\b(?:doc|gui|nhan|chup|noi|bao) (?:\S+ ){0,4}(?:cho|ve|lai|qua) (?:em|chau|con|anh|chi|toi|minh|ben|so|nhan vien|tong dai)\b/;
+const laTinMa = (folded, coLinkLa) => !coLinkLa && TIN_MA.test(folded) && !LENH_DUA_MA.test(folded);
+
 function directPrecheck(ctx, opts = {}) {
   const ra = new Map();
   const toanVanFolded = (ctx.segments || []).map((s) => s.folded || '').join(' ');
@@ -265,7 +365,25 @@ function directPrecheck(ctx, opts = {}) {
     || /https?:\/\//i.test(ctx.raw || toanVanFolded);
   const coKhuyenCaoToanVan = /(?:khuyen cao|tuyet doi khong (?:bam|tai|cai|cung cap|chuyen|chia se)|khong bao gio thu phi|canh giac voi cac fanpage|scam alert:|community safety reminder:|official tax agencies will never)\b/.test(toanVanFolded);
 
-  for (const tenPack of ctx.activePacks) {
+  /*
+   * Lượt 1: bản gốc. Lượt 2 (chỉ khi có): BẢN ĐỌC LIỀN — xem `docLien` ở
+   * context-builder. Tín hiệu đã bắt ở lượt 1 được `ra.has` giữ nguyên, nên lượt 2
+   * chỉ có thể THÊM tín hiệu, không thể bớt (§4.2).
+   */
+  const coLinkLa = danToiLinkLa(ctx.original, toanVanFolded);
+  const khoeNapThe = laKhoeNapThe(toanVanFolded, coLinkLa);
+  const tinMa = laTinMa(toanVanFolded, coLinkLa);
+  const luotDoc = [ctx, ...[ctx.segmentsDocLien, ctx.segmentsVnCanon].filter(Boolean).map((segments) => ({ ...ctx, segments }))];
+
+  for (const ctxGoc of luotDoc) for (const tenPack of ctx.activePacks) {
+    // Câu kể lành (rule 2.2.0): bỏ ĐÚNG câu đó, câu khác vẫn soi. Tin dẫn tới link lạ thì không bỏ câu nào. Xem điều kiện ở `loi-ke-lanh.js`.
+    const { boHan, boMa } = cauKeLanh(coLinkLa ? [] : ctxGoc.segments.map((s) => s.normalized));
+    const bo = (tap) => (tap.size ? { ...ctxGoc, segments: ctxGoc.segments.filter((_, i) => !tap.has(i)) } : ctxGoc);
+    const docThuong = bo(boHan);
+    const docMa = boMa.size ? bo(new Set([...boHan, ...boMa])) : docThuong;
+    const gop = (c) => ({ ctxDoc: c, caTin: gopCaTin(c), caTinMoiCau: gopCaTin(c, 'any') });   // `any`: cho mẫu tự có hàng rào `khong`
+    const banThuong = gop(docThuong);
+    const banMa = docMa === docThuong ? banThuong : gop(docMa);
     const pack = layPack(tenPack);
     if (!pack) continue;
 
@@ -273,15 +391,22 @@ function directPrecheck(ctx, opts = {}) {
       if (!laTinHieu(signalId)) continue;                 // tín hiệu lạ: bỏ qua
       if (ra.has(signalId)) continue;                      // dedup: đã bắt rồi
       if (biTatCoDieuKien(pack, signalId, opts)) continue;
+      const { ctxDoc, caTin, caTinMoiCau } = signalId.startsWith('CRED_') || signalId === 'MAN_STRANGER_DEMAND' ? banMa : banThuong;
 
       for (const mau of mauList) {
-        const re = bienDich(mau.pattern);
+        if (mau.canLink && !coLinkLa) continue;
+        if ((mau.khongKhiNapThe && khoeNapThe) || (mau.khongKhiTinMa && tinMa)) continue;
+        if (mau.khongCaTin && mau.khongCaTin.some((p) => coY({ normalized: ctx.normalized }, p, false, 0, ctx.normalized.length))) continue;
+        if (mau.khongLinkThat && chiCoLinkChinhThuc(ctx.original)) continue;
+        if (mau.daiNhat && ctx.normalized.length > mau.daiNhat) continue;
+        const { re, reDauChuan, reKhongDau: reBoDau } = banDichCuaMau(mau.pattern);
+        // `canDau` (23/12/2026): mẫu quá ngắn để đọc bản bỏ dấu ("bả" → "ba", "liền" → "lien").
+        const reKhongDau = mau.canDau ? null : reBoDau;
         /*
          * ĐƯỜNG THỨ HAI: cùng mẫu đó nhưng cả mẫu lẫn văn bản đưa về MỘT LỐI
          * ĐẶT DẤU THANH. Đây mới là chỗ nối "toà án" với "tòa án" — trước đây việc
          * đó do nhánh bỏ dấu gánh hộ, và gánh kèm theo cả gặp/gấp, khăn/khẩn.
          */
-        const reDauChuan = bienDich(mauKhoanThanh(chuanDauThanh(mau.pattern)));
         /**
          * ⚠️ TIẾNG VIỆT KHÔNG DẤU LÀ CA THẬT, KHÔNG PHẢI CA HIẾM.
          *
@@ -292,9 +417,8 @@ function directPrecheck(ctx, opts = {}) {
          * `boDau()` chỉ gỡ dấu tổ hợp và đổi đ→d — mọi ký tự cú pháp regex đều
          * là ASCII nên không bị đụng tới. Bỏ dấu CẢ MẪU LẪN VĂN BẢN rồi so.
          */
-        const mauKhongDau = boDau(mau.pattern);
-        const reKhongDau = mauKhongDau === mau.pattern ? null : bienDich(mauKhongDau);
-        const doanList = segmentsForScope(ctx, mau.scope);
+        const gop = mau.scope === 'any' ? caTinMoiCau : caTin;
+        const doanList = mau.toanTin && gop ? [gop] : segmentsForScope(ctxDoc, mau.scope);
 
         let batDuoc = null;
         for (const doan of doanList) {
@@ -309,7 +433,8 @@ function directPrecheck(ctx, opts = {}) {
             { chuoi: doan.normalized, re, boDauRoi: false },
             { chuoi: chuanDauThanh(doan.normalized), re: reDauChuan, boDauRoi: false },
             ...(reKhongDau ? [{ chuoi: doan.folded, re: reKhongDau, boDauRoi: true }] : []),
-            ...doan.ocrVariants.map((c) => ({ chuoi: c, re: reKhongDau || re, boDauRoi: true })),
+            // Biến thể còn dấu và mẫu CÓ VẾ LOẠI TRỪ thì phải so bằng mẫu có dấu: đem mẫu bỏ dấu so với "ngay bàn này" thì vế loại trừ "(?! ban)" vô hiệu.
+            ...doan.ocrVariants.map((c) => (reKhongDau && (boDau(c) === c || !/\(\?<?!/.test(mau.pattern)) ? { chuoi: c, re: reKhongDau, boDauRoi: true } : { chuoi: c, re, boDauRoi: false })),
             /*
              * Bản GỠ CHE GIỮ DẤU (24/9/2026) — xem `goCheKyTu`. Khớp bằng mẫu CÓ
              * DẤU nên không cần chặn "bỏ dấu đè lên chữ có dấu". Bản gỡ che mà
@@ -324,6 +449,7 @@ function directPrecheck(ctx, opts = {}) {
           for (const { chuoi, re: reDung, boDauRoi } of ungVien) {
             const m = timKhop(chuoi, reDung, (k) => {
               if (laPhuDinh(chuoi, k.index)) return false;
+              if ((mau.cung || mau.khong) && !duY(mau, doan, k.index, k.index + k[0].length)) return false;
               if (boDauRoi && !khopBoDauDungCho(doan.normalized, chuoi, k.index, k.index + k[0].length)) return false;
               return true;
             });
@@ -333,7 +459,8 @@ function directPrecheck(ctx, opts = {}) {
               start: m.index,
               end: m.index + m[0].length,
               sourceId: ctx.sourceId,
-              segmentIndex: doan.index,
+              // Đoạn gộp: trả về câu chứa CHỖ BẮT ĐẦU của cụm khớp.
+              segmentIndex: doan.moc ? doan.moc.filter(([a]) => a <= m.index).pop()[1] : doan.index,
             };
             break;
           }

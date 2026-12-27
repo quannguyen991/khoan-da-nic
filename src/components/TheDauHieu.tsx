@@ -25,7 +25,7 @@ export function TheDauHieu({
 }) {
   if (cau.length === 0) return null;
   return (
-    <div className="w-full mb-2 bg-white rounded-[20px] px-4 py-3 text-left shadow-[0_10px_24px_-12px_rgba(0,0,0,0.45)]">
+    <div className="w-full mb-2 bg-white rounded-[22px] px-4 py-3 text-left shadow-[0_10px_24px_-12px_rgba(0,0,0,0.45)]">
       {tieuDe && (
         <p className="text-[14px] font-bold text-red-800 mb-1">{tieuDe}</p>
       )}

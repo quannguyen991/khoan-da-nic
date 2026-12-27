@@ -4,7 +4,7 @@ Soạn ngày 18/12/2026, rút gọn và chỉnh xưng hô ngày 20/12/2026. Mỗ
 
 **Trước khi gửi, kiểm tra 3 việc:**
 1. Điền tên trường và số điện thoại ở phần ký (các chỗ còn để trống).
-2. Tên ba giải trong nước (Best Storytelling, Dự án mang dấu ấn khởi nghiệp, Top 30 Build@HUB) chép đúng theo giấy chứng nhận. Giải AI-JAM đã đối chiếu với trang aijam-us.com.
+2. Tên ba giải trong nước (Best Storytelling là giải tiềm năng, Dự án mang dấu ấn cộng đồng, Top 30 Build@HUB) chép đúng theo giấy chứng nhận. Giải AI-JAM đã đối chiếu với trang aijam-us.com.
 3. Đính kèm `GIOI-THIEU-KHOAN-DA.pdf`.
 
 **Quy ước xưng hô:** với cơ quan, tổ chức, anh chị: **em**. Với các bác, cô chú lớn tuổi: **cháu**.
@@ -150,7 +150,7 @@ dụng miễn phí, không cần đăng ký tài khoản, không lưu nội dung
 
 Ứng dụng đạt Grand Prix AI-JAM US 2026 (840 đội, 1.240 người, 41 quốc gia), vào chung kết NextGen
 Innovator 2026 (giải Best Storytelling), Top 7 Đấu trường Khởi nghiệp 2026 (giải Dự án mang dấu ấn
-khởi nghiệp) và Top 30 Build@HUB Hackathon 2026.
+cộng đồng) và Top 30 Build@HUB Hackathon 2026.
 
 Cháu không dám đề nghị Báo đưa tin. Cháu chỉ kính mong các cô chú, những người hiểu bạn đọc cao
 tuổi nhất, dùng thử và góp ý giúp: cách nói của ứng dụng đã gần gũi chưa, có chỗ nào khó hiểu hay

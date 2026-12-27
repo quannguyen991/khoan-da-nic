@@ -1,0 +1,5 @@
+{
+  "phienBan": 1,
+  "ghiChu": "CHƯA CÓ MẪU NÀO. Mẫu phải tạo từ ảnh chụp THẬT của từng app, do người có quyền cung cấp: node scripts/tao-mau-man-hinh.mjs <ma-mau> <anh.png>. Không tự vẽ hay đoán mẫu. Mảng rỗng thì màn soi ảnh khai 'chưa so được khung'.",
+  "mau": []
+}

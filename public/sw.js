@@ -69,7 +69,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const ten = await caches.keys();
-    await Promise.all(ten.filter((t) => t !== KHO_VO).map((t) => caches.delete(t)));
+    await Promise.all(ten.filter((t) => t.startsWith('vo-khoan-da-') && t !== KHO_VO).map((t) => caches.delete(t)));
     await self.clients.claim();
   })());
 });

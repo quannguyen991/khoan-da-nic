@@ -24,6 +24,18 @@
     <string name="keyboard_confirm_body">Nội dung này sẽ được chuyển vào Khoan Đã để kiểm tra bằng bộ phân tích hiện có. Lượt kiểm có thể gửi chữ lên máy chủ theo cách app thông báo. Bác xem lại trước khi tiếp tục:\n\n%1$s</string>
     <string name="keyboard_cancel">Hủy</string>
     <string name="keyboard_continue">Tiếp tục kiểm</string>
+    <string name="keyboard_paste">Dán</string>
+    <string name="keyboard_no_clip">Chưa có gì để dán.</string>
+    <string name="keyboard_nudge">Bác ơi, khoan đã. Có ai đang giục bác không?</string>
+    <string name="keyboard_nudge_hold">Muốn gửi bằng bàn phím này thì giữ phím Gửi 3 giây.</string>
+    <string name="keyboard_hold_send">Giữ để gửi</string>
+    <string name="keyboard_ask_family">Hỏi người thân</string>
+    <string name="keyboard_im_ok">Tôi ổn</string>
+    <string name="keyboard_nudge_title">Nhắc khi gõ vội</string>
+    <string name="keyboard_nudge_about">Bàn phím học nhịp gõ thường ngày của bác trong ít nhất 3 ngày. Khi bác gõ khác hẳn, đồng thời vừa dán số tài khoản hoặc gõ mã, nó hiện một dải nhắc.\n\nChữ bác gõ chỉ nằm trong bộ nhớ tạm và bị xoá khi rời ô nhập. Máy chỉ giữ vài con số trung bình về nhịp gõ. Không gửi gì đi. Tắt là xoá hết.</string>
+    <string name="keyboard_nudge_on">Bật</string>
+    <string name="keyboard_nudge_off">Tắt và xoá</string>
+    <string name="keyboard_system_settings">Cài đặt bàn phím</string>
     <string name="app_name">Khoan Đã</string>
     <string name="title_activity_main">Khoan Đã</string>
     <string name="package_name">vn.khoanda.app</string>
@@ -171,4 +183,5 @@
     <string name="kiem_link_ten">Kiểm link với Khoan Đã</string>
     <string name="kiem_link_khong_co_trinh_duyet">Chưa thấy trình duyệt khác trên máy để mở tiếp liên kết này</string>
     <string name="tile_chup_nhanh">Chụp kiểm Khoan Đã</string>
+    <string name="nhan_soi_bien_lai">Soi biên lai trên máy</string>
 </resources>

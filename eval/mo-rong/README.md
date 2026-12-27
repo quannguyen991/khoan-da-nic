@@ -74,3 +74,9 @@ vá bằng cụm từ.
 
 Trên 860 mẫu (bộ chính 571 + ChatGPT 153 + hai bộ mở rộng): **14 mẫu được nâng mức — cả 14 là tin lừa đảo và
 nằm trong trần cho phép; 0 tin lành bị nâng; 1 tin bị hạ — chính bài dặn thật của công an nói trên.**
+
+## `mo-rong-ngu-phap-12-2026.jsonl` (23/12/2026)
+
+91 mẫu tự soạn theo cặp lừa / lành gần giống, dùng để viết luật 1.7.0 nên là bộ hồi quy.
+Sau khi đo lượt đầu, ba mẫu (shipper xin chuyển khoản, xin tiền từ thiện, combo du lịch) đổi nhãn từ CAO
+xuống NGHI_NGO vì một tin đơn lẻ như vậy không phân biệt được với giao dịch thật.

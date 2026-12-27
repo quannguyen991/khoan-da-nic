@@ -484,7 +484,8 @@ async function layTinMoi(lang = 'vi', tuyChon = {}) {
 async function tinLuaDao({ epLayMoi = false, lang = 'vi', fetchFn, nguonTuyChon, docDemFn, ghiDemFn } = {}) {
   const doc = typeof docDemFn === 'function' ? docDemFn : docDem;
   const ghi = typeof ghiDemFn === 'function' ? ghiDemFn : ghiDem;
-  const dem = doc(lang);
+  let dem = null;
+  try { dem = doc(lang); } catch { /* Bộ đệm lỗi: vẫn thử lấy tin mới. */ }
   const conHan = dem && Date.now() - dem.luc < HAN_DEM_MS;
   if (conHan && !epLayMoi) return { ...dem, tuDem: true };
 
@@ -495,7 +496,7 @@ async function tinLuaDao({ epLayMoi = false, lang = 'vi', fetchFn, nguonTuyChon,
     }
     // Chỉ ghi đệm khi lấy được ít nhất 1 nguồn sống; tránh đóng băng kết quả rỗng khi mất mạng hoàn toàn.
     if (moi.tin.length > 0 || moi.chuaLayDuoc.length === 0) {
-      ghi(moi, lang);
+      try { ghi(moi, lang); } catch { /* Không bỏ tin mới chỉ vì ghi đệm lỗi. */ }
     }
     return { ...moi, tuDem: false };
   } catch {

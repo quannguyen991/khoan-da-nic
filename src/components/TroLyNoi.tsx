@@ -86,6 +86,14 @@ export function TroLyNoi({
 
   const nhanRef = useRef<any>(null);
   const oAnhRef = useRef<HTMLInputElement | null>(null);
+  const nutKiemRef = useRef<HTMLButtonElement | null>(null);
+  /*
+   * Nút vàng mọc ra SAU câu trả lời, ở dưới micro — trên máy cao 812px nó nằm nửa dưới
+   * thanh "Quay lại" (đo 23/12/2026). Cuộn tới nó một lần; không tự bấm thay bác.
+   */
+  useEffect(() => {
+    if (canKiem) nutKiemRef.current?.scrollIntoView({ block: 'center' });
+  }, [canKiem]);
   const conSong = useRef(true);
   const lichSuRef = useRef<Luot[]>([]);
   lichSuRef.current = lichSu;
@@ -327,6 +335,7 @@ export function TroLyNoi({
         */}
         {canKiem && (
           <button
+            ref={nutKiemRef}
             type="button"
             data-vai-tro="nut-chinh"
             onClick={() => onKiemTin(canKiem)}

@@ -13,6 +13,8 @@
  */
 
 // Chỉ dùng cho đường đọc to dự phòng (`/api/doc-to`) — bản APK phải gọi sang máy chủ thật.
+import { docChonGiong } from './lib/giong-doc';
+import type { DongChu } from './lib/kiem-anh';
 import { api } from './api-goc';
 
 /**
@@ -31,7 +33,10 @@ interface CauNoi {
   tatBongBong(): Promise<void>;
   trangThaiBongBong(): Promise<{ dangChay: boolean; coQuyen: boolean }>;
   dayAppXuong(): Promise<void>;
-  docTo(o: { chu: string; ngonNgu: string }): Promise<{ xong: boolean }>;
+  docTo(o: { chu: string; ngonNgu: string; giong?: string | null }): Promise<{ xong: boolean }>;
+  dsGiongDoc(o: { ngonNgu: string }): Promise<{ ds: string[] }>;
+  /** `coRung:false` khi máy không chỉnh được độ mạnh: khi đó Java KHÔNG rung gì cả. */
+  rungTho(o: { bat: boolean }): Promise<{ coRung: boolean }>;
   dungDocTo(): Promise<void>;
   trangThaiQuyenDocThongBao(): Promise<{ daBat: boolean }>;
   moCaiDatDocThongBao(): Promise<void>;
@@ -86,6 +91,8 @@ interface CauNoi {
   trangThaiTheoDoiCuocGoi(): Promise<{ coQuyen: boolean; dangBat: boolean }>;
   datTheoDoiCuocGoi(o: { bat: boolean }): Promise<{ dangBat: boolean; maLoi?: string }>;
   /** Phần 4 (23/9/2026) — gọi thẳng một chạm; thiếu quyền thì mở bàn phím quay số. */
+  /** Mở bảng chia sẻ của Android. Không biết bác chọn ai, có bấm gửi hay không. */
+  moBangChiaSe(o: { chu: string }): Promise<void>;
   goiThang(o: { so: string }): Promise<{ cach: 'goi_thang' | 'mo_ban_phim' }>;
   xinQuyenGoiThang(): Promise<{ daCo: boolean }>;
   /** 3/10/2026 — nhắn SMS cho con khi thông báo đẩy không tới được. CHỈ GỬI, không đọc SMS. */
@@ -114,8 +121,8 @@ interface CauNoi {
   trangThaiQuyenUsageStats(): Promise<{ daBat: boolean }>;
   moCaiDatUsageStats(): Promise<void>;
   kiemTraNfc(): Promise<{ hoTro: boolean; dangBat: boolean }>;
-  ocrAnh(o: { anh: string }): Promise<{
-    docDuoc: boolean; vanBan: string; dangKiem: boolean; coTinHieuTien: boolean; maLoi?: string;
+  ocrAnh(o: { anh: string; boCuc?: boolean }): Promise<{
+    boCuc?: string; docDuoc: boolean; vanBan: string; dangKiem: boolean; coTinHieuTien: boolean; maLoi?: string;
   }>;
   trangThaiVpnDns(): Promise<{ dangChay: boolean; daCapQuyen: boolean; soTenMienDaChan: number }>;
   batVpnDns(): Promise<{ dangChay: boolean; maLoi?: string }>;
@@ -653,6 +660,10 @@ export interface NoiDungChiaSe {
   vanBan?: string;
   /** data URI. Backend `/api/analyze` nhận đúng hình dạng này ở trường `anh`. */
   anh?: string;
+  /** Chỉ có ở lối `soi-bien-lai`: 64 KB đầu tệp gốc (base64) và khổ ảnh gốc. Không gửi đi đâu. */
+  dauTep?: string;
+  rong?: number;
+  cao?: number;
   /** `dang-bi-goi` · `kiem-tin-nhan` · `goi-nguoi-than` */
   loiTat?: string;
   /** Các mã enum cờ quyền rủi ro từ deep-link thông báo (`?riskFlags=...`), không chứa PII. */
@@ -1082,12 +1093,16 @@ export async function tinhTrangNghe(): Promise<TinhTrangNghe> {
  * Nhiều giọng cùng ngôn ngữ thì ưu tiên giọng tự nhiên (Natural/Online/Google)
  * hơn giọng máy đọc cứng.
  */
-export function chonGiong(dsGiong: SpeechSynthesisVoice[], ngonNgu: string): SpeechSynthesisVoice | null {
+function locGiong(dsGiong: SpeechSynthesisVoice[], ngonNgu: string): SpeechSynthesisVoice[] {
   const ma = ngonNgu.toLowerCase().split(/[-_]/)[0];
-  const cungTieng = dsGiong.filter((v) => {
+  return dsGiong.filter((v) => {
     const l = String(v.lang || '').toLowerCase().replace('_', '-');
     return l === ma || l.startsWith(`${ma}-`);
   });
+}
+
+export function chonGiong(dsGiong: SpeechSynthesisVoice[], ngonNgu: string): SpeechSynthesisVoice | null {
+  const cungTieng = locGiong(dsGiong, ngonNgu);
   if (cungTieng.length === 0) return null;
   return cungTieng.find((v) => /natural|online|neural|google/i.test(v.name)) ?? cungTieng[0] ?? null;
 }
@@ -1163,7 +1178,7 @@ export async function docTo(chu: string, ngonNgu = 'vi-VN'): Promise<{ ok: boole
           window.setTimeout(traVe, 700);
         });
       }
-      const giong = chonGiong(dsGiong, ngonNgu);
+      const giong = locGiong(dsGiong, ngonNgu).find((v) => v.voiceURI === docChonGiong().giong) ?? chonGiong(dsGiong, ngonNgu);
       if (!giong) return docBangMayChu(chu, ngonNgu);
       const u = new SpeechSynthesisUtterance(chu);
       u.lang = giong.lang;
@@ -1174,7 +1189,7 @@ export async function docTo(chu: string, ngonNgu = 'vi-VN'): Promise<{ ok: boole
     } catch { return docBangMayChu(chu, ngonNgu); }
   }
   try {
-    await c.docTo({ chu, ngonNgu });
+    await c.docTo({ chu, ngonNgu, giong: docChonGiong().giong });
     return { ok: true };
   } catch (e: any) {
     const ma = String(e?.message || e?.code || 'DOC_HONG');
@@ -1182,6 +1197,24 @@ export async function docTo(chu: string, ngonNgu = 'vi-VN'): Promise<{ ok: boole
     if (ma === 'MAY_CHUA_CO_GIONG' || ma === 'MAY_KHONG_CO_BO_DOC') return docBangMayChu(chu, ngonNgu);
     return { ok: false, ma };
   }
+}
+
+/** Các giọng đúng ngôn ngữ mà máy đang có. Rỗng = máy không có giọng nào, hoặc không hỏi được. */
+export async function dsGiongDoc(ngonNgu: string): Promise<{ ma: string }[]> {
+  const c = (await cauHoacNull())?.cau;
+  if (c) return (await hanGio(c.dsGiongDoc({ ngonNgu }).then((r) => r.ds), [] as string[], 4000)).map((ma) => ({ ma }));
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return [];
+  let ds = window.speechSynthesis.getVoices();
+  if (!ds.length) { await new Promise((r) => { window.setTimeout(r, 700); }); ds = window.speechSynthesis.getVoices(); }
+  return locGiong(ds, ngonNgu).slice(0, 6).map((v) => ({ ma: v.voiceURI }));
+}
+
+/** Rung theo nhịp thở. `true` = máy chỉnh được độ mạnh nên có rung; `false` = dùng hình và tiếng. */
+export async function rungTho(bat: boolean): Promise<boolean> {
+  const c = (await cauHoacNull())?.cau;
+  // Trình duyệt chỉ rung bật/tắt được, không rung êm: coi như không có.
+  if (!c) return false;
+  return hanGio(c.rungTho({ bat }).then((r) => r.coRung === true), false);
 }
 
 export async function dungDocTo(): Promise<void> {
@@ -1254,6 +1287,23 @@ function laMayCaiDongBo(): boolean {
     return typeof window !== 'undefined'
       && (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.() === true;
   } catch { return false; }
+}
+
+/**
+ * Mở bảng chia sẻ của hệ điều hành. ⚠️ `da_mo` chỉ nghĩa là bảng ĐÃ MỞ, không phải đã gửi (§11).
+ * WebView của Android không có `navigator.share`, nên trên APK phải đi qua Java.
+ */
+export async function moBangChiaSe(chu: string): Promise<'da_mo' | 'da_chep' | 'khong_duoc'> {
+  if (laMayCaiDongBo()) {
+    const c = (await cauHoacNull())?.cau;
+    if (c && await hanGio(c.moBangChiaSe({ chu }).then(() => true), false)) return 'da_mo';
+  } else if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    try { await navigator.share({ text: chu }); return 'da_mo'; } catch (e) {
+      // Bác tự đóng bảng: bảng đã mở thật, không chép gì thêm sau lưng bác.
+      if ((e as { name?: string })?.name === 'AbortError') return 'da_mo';
+    }
+  }
+  try { await navigator.clipboard.writeText(chu); return 'da_chep'; } catch { return 'khong_duoc'; }
 }
 
 export function goiDienThoai(so: string): void {
@@ -1369,6 +1419,18 @@ export interface KetQuaOcrTaiMay {
   dangKiem: boolean;
   coTinHieuTien: boolean;
   maLoi?: string;
+}
+
+/** Chữ kèm vị trí từng dòng, từng cụm. `null` khi không phải APK hoặc máy không đọc được: khai ở `chuaKiem`. */
+export async function ocrBoCuc(anh: string): Promise<{ rong: number; cao: number; dong: DongChu[] } | null> {
+  const c = (await cauHoacNull())?.cau;
+  if (!c || typeof c.ocrAnh !== 'function') return null;
+  try {
+    const r = await hanGio(c.ocrAnh({ anh, boCuc: true }), null as unknown as { docDuoc: boolean; boCuc?: string }, 8000);
+    if (!r?.docDuoc || !r.boCuc) return null;
+    const b = JSON.parse(r.boCuc);
+    return b.rong > 0 && Array.isArray(b.dong) && b.dong.length ? b : null;
+  } catch { return null; }
 }
 
 /** Chạy OCR offline trên thiết bị cho một ảnh chụp/chia sẻ (không quét thư viện ảnh). */

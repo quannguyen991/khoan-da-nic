@@ -26,6 +26,8 @@ import {
  * trên dải tối, phần con cháu dạng danh sách. Ít chữ, chữ to, nút vai xếp dọc.
  */
 
+import { ChonGiongDoc } from './ChonGiongDoc';
+
 /** Lần đầu vào link: chưa chọn vai, chưa đăng nhập, không mở bằng lối tắt nào. */
 export function laLanDauVao(): boolean {
   try {
@@ -221,6 +223,9 @@ export function GioiThieuTinhNang() {
             ))}
           </ol>
         </section>
+
+        {/* GIỌNG ĐỌC — chọn được ngay từ lần đầu, trước khi vào app. */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-8 pb-8 flex justify-center"><ChonGiongDoc lang={lang} /></section>
 
         {/* NGUYÊN TẮC */}
         <section className="bg-[#2e1065] text-white">

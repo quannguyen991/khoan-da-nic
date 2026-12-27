@@ -14,7 +14,7 @@
 const pack = {
   locale: 'en-US',
   language: 'en',
-  localePackVersion: 'en-US@1.5.0',   // 1.5.0 (12/12/2026): Wave-3 Global EN (AU/UK/SG/CA tolls/post/tax), macOS ClickFix, WhatsApp task, BEC wire, split e-invoice, obfuscated OTP
+  localePackVersion: 'en-US@2.2.0',   // 1.9.0 (23/12/2026): khối W11. 1.5.0 (12/12/2026): Wave-3 Global EN (AU/UK/SG/CA tolls/post/tax), macOS ClickFix, WhatsApp task, BEC wire, split e-invoice, obfuscated OTP
                                       // 1.4.0 (12/12/2026): Wave-2 ClickFix/seed-phrase/drainer/e-invoice/FindMy/AI-bot + EN/Mixed parity recall push
                                       // 1.1.2 (26/11/2026): account takeover borrow-transfer, wrong transfer memo, watch-videos-to-earn, inheritance scam
                                       // 1.1.1 (25/9/2026): lời kể lại "the bank says/told me to transfer", "or my account gets locked"
@@ -88,7 +88,7 @@ const pack = {
     CRED_CARD_SECRET: [
       { pattern: '\\b(confirm|verify|update|provide|give)\\b[^.]{0,26}\\b(card|bank|account|payment) details\\b', scope: 'any' },
       { pattern: '\\b(card|account) (number|details)\\b[^.]{0,30}\\b(to|so we can|for)\\b[^.]{0,26}\\b(receive|release|process|confirm)\\b', scope: 'any' },
-      { pattern: '\\b(cvv|cvc|card number|expiry date)\\b', scope: 'action' },
+      { pattern: '\\b(cvv|cvc)\\b|\\b(give|send|read|tell|share|provide|enter|confirm|verify|update|need|ask(?:ed|ing)?\\s+for)\\b[^.]{0,28}\\b(card number|credit card number|debit card number|expiry date|expiration date)\\b', scope: 'action' },
     ],
     CRED_BANK_LOGIN: [
       { pattern: '\\blink\\b[^.]{0,30}\\b(confirm|verify|enter)\\b[^.]{0,24}\\b(my|your) details\\b', scope: 'any' },
@@ -99,7 +99,7 @@ const pack = {
       { pattern: '\\b(verify|confirm|reactivate|unlock)\\b[^.]{0,26}\\b(your )?(account|online banking|access)\\b[^.]{0,26}\\b(here|now|link|within)\\b', scope: 'any' },
       // "log into" — nhánh `in` khớp trước rồi `\b` trượt vì sau `in` là `t`.
       // Phải để nhánh DÀI trước nhánh ngắn.
-      { pattern: 'log ?(into|onto|in|on)\\b[^.]{0,30}\\b(bank|banking|account)\\b', scope: 'action' },
+      { pattern: '\\b(log|sign)\\s*(into|onto|in\\s+to|on\\s+to)\\b[^.]{0,30}\\b(bank|banking|account)\\b', scope: 'action' },
       { pattern: '\\b(your )?(bank|banking) (login|credentials|username)\\b', scope: 'action' },
       { pattern: '\\b(unusual|unauthorized|suspicious) (sign[- ]?in|login|activity|transaction)\\b[^.]{0,60}\\b(verify|confirm|secure|cancel|click|visit)\\b', scope: 'khong_canh_bao' },
       { pattern: '\\b(find my|iphone|icloud)\\b[\\s\\S]{0,60}\\b(located|location)\\b[\\s\\S]{0,60}\\b(link|click|tap|view location|apple id)\\b', scope: 'any' },
@@ -128,9 +128,9 @@ const pack = {
        * account". Đo trên bộ 200: đây là mẫu hụt nhiều ca nhất.
        * Vẫn đòi ĐỘNG TỪ CHUYỂN + SỐ, không lấy mỗi con số.
        */
-      { pattern: '\\b(send|transfer|wire|remit|deposit|pay)\\b[^.]{0,24}\\b[\\d][\\d,.]{2,}\\b', scope: 'action' },
+      { pattern: '\\b(send|transfer|wire|remit|deposit(?! of \\$?[\\d,.]+ (?:from|was|has|posted))|pay)\\b[^.]{0,24}\\b[\\d][\\d,.]{2,}\\b', scope: 'action' },
       { pattern: '\\b(send|transfer|wire|pay)\\b[^.]{0,30}\\b(to|into)\\b[^.]{0,24}\\b(this|that|the following|our) (account|number)\\b', scope: 'action' },
-      { pattern: '\\btransfer\\b[^.]{0,40}\\b(to|into)\\b', scope: 'action' },
+      { pattern: '\\btransfer\\b(?!\\s+(?:me|you|us|him|her|them|the call|calls|your call|and save))[^.]{0,40}\\b(to|into)\\b[^.]{0,24}\\b(?:this|that|another|a |my |our |the )?(?:account|wallet|bank|iban|routing|beneficiary|address)\\b|\\btransfer\\b[^.]{0,24}\\b(?:money|funds|cash|payment|balance|savings|\\$|£|€|\\d)', scope: 'action' },
       { pattern: '\\btransfer\\b[^.]{0,24}\\b(money|funds)\\b', scope: 'action' },
       { pattern: '\\b(send|wire|move)\\b[^.]{0,26}\\b(the )?(money|funds|\\$\\s?[\\d,]+)', scope: 'action' },
       { pattern: '\\bsend\\b[^.]{0,14}\\$\\s?[\\d,]+', scope: 'action' },
@@ -171,7 +171,7 @@ const pack = {
        *   "transfer to a safe bank account"  → TRƯỢT
        * Chỉ vì chữ "bank" nằm giữa hai từ. Cho phép một chữ đệm tuỳ ý.
        */
-      { pattern: '\\b(safe|secure|protected|holding)( \\w+)? (account|wallet)\\b', scope: 'action' },
+      { pattern: '\\b(safe|protected|holding)( \\w+)? (account|wallet)\\b|\\b(a|an|this|that|another|new|temporary)\\s+secure\\s+(?:bank\\s+|holding\\s+)?(account|wallet)\\b', scope: 'action' },
     ],
     FIN_CRYPTO_TRANSFER: [
       { pattern: '\\b(bitcoin|btc|crypto|cryptocurrency|ethereum|usdt)\\b', scope: 'action' },
@@ -223,21 +223,21 @@ const pack = {
       { pattern: '\\b(told|asked|instructed)\\b[^.]{0,16}\\b(me|us|him|her)\\b[^.]{0,30}\\b(buy|purchase|get)\\b[^.]{0,24}\\b(voucher|gift cards?)\\b', scope: 'action' },
       { pattern: '\\b(voucher|gift card)s?\\b[^.]{0,40}\\b(code|number|photo|photograph|scratch)\\b', scope: 'any' },
       { pattern: '\\b(apple|google play|steam|itunes|amazon|razer)\\s+(gift\\s*)?cards?\\b[^.]{0,40}\\b(code|pin|send|photo|clear|pay)\\b', scope: 'action' },
-      { pattern: '\\bgift ?cards?\\b', scope: 'action' },
+      { pattern: '(?<!(?:gave|given|got) (?:me|us) (?:a|an) )\\bgift ?cards?\\b(?! location)', scope: 'action', khong: ['\\b(?:strung|string) (?:him|her|them) along\\b'] },
     ],
     FIN_PRECIOUS_METAL_PURCHASE: [
       { pattern: '\\b(gold|silver) (bars?|bullion|coins?)\\b', scope: 'action' },
     ],
     FIN_CASH_COURIER: [
       { pattern: '\\b(only accepted?|only takes?|cash only)\\b[^.]{0,30}\\b(cash|transfer)\\b', scope: 'any' },
-      { pattern: '\\b(no receipt|without a receipt)\\b', scope: 'any' },
+      { pattern: '\\b(no receipt|without a receipt)\\b', khongCaTin: ['\\b(?:took|bring|brought|return(?:ed|ing)?|exchange)\\b[^.]{0,60}\\b(?:back|shop|store|refund)\\b'], scope: 'any' },
       /*
        * Hai kịch bản đã có ở Việt Nam và đang lan sang tin tiếng Anh:
        *   · người tới tận nhà "thu giữ thẻ để bảo quản"
        *   · nhờ nhận tiền vào tài khoản rồi chuyển tiếp (money mule)
        */
       { pattern: '\\b(courier|driver|officer|colleague)\\b[^.]{0,40}\\b(collect|pick up|come for)\\b[^.]{0,26}\\b(card|cards|cash|money)\\b', scope: 'any' },
-      { pattern: '\\b(withdraw|take out)\\b[^.]{0,30}\\b(cash|money)\\b[^.]{0,40}\\b(hand|give|pass)\\b', scope: 'any' },
+      { pattern: '\\b(withdraw|take out)\\b[^.]{0,30}\\b(cash|money)\\b[^.]{0,40}\\b(hand|give|pass)\\b', scope: 'any', khong: ['\\bno (?:government )?(?:agency|agencies|bank|police force) will ever\\b'] },
       { pattern: '\\b(receive|accept)\\b[^.]{0,30}\\b(payment|money|funds)\\b[^.]{0,40}\\b(forward|pass|send) (it|them|on)\\b', scope: 'any' },
       { pattern: '\\b(collect|pick up|courier)\\b[^.]{0,40}\\b(cash|money)\\b', scope: 'action' },
       { pattern: '\\bcome to your (home|house|address)\\b[^.]{0,40}\\b(cash|money|collect)', scope: 'action' },
@@ -406,7 +406,7 @@ const pack = {
     ],
     MAN_URGENCY: [
       { pattern: '\\b(immediately|right away|urgent(ly)?|within \\d+ (minutes?|hours?))\\b', scope: 'action' },
-      { pattern: '\\b(now|today)\\b', scope: 'action' },
+      { pattern: '\\b(?<!(?:done with|long gone|all right|over|used to it|better) )(now|today)\\b', scope: 'action' },
     ],
     MAN_KEEP_CALL_ACTIVE: [
       { pattern: '\\b(please )?hold\\b', scope: 'any' },
@@ -643,7 +643,7 @@ const EXPANSIONS_2026 = {
     { pattern: '\\bnhap so tai khoan[^.]{0,30}\\bmat khau ngan hang\\b', scope: 'action' },
   ],
   CRED_ID_BIOMETRIC_DOCS: [
-    { pattern: '\\b(photo|picture|scan|upload|send)\\b[^.]{0,25}\\b(front and back of )?(your )?(driver license|passport|ssn|social security|national id|taxpayer id)\\b', scope: 'action' },
+    { pattern: '\\b(photo|picture|scan|upload|send)\\b[^.]{0,25}\\b(front and back of )?(your )?(driver license|passport(?![- ]size)|ssn|social security|national id|taxpayer id)\\b', scope: 'action' },
     { pattern: '\\b(tax|compliance|taxpayer) (file|identity)\\b[^.]{0,25}\\b(do not match|misuse|suspended)\\b', scope: 'action' },
   ],
 
@@ -727,7 +727,7 @@ const EXPANSIONS_2026 = {
     { pattern: '\\btrung tuyen\\b[^.]{0,25}\\bhoan tat ho so\\b', scope: 'action' },
   ],
   ID_TAX_BENEFIT_IMPERSONATION: [
-    { pattern: '\\b(irs|hmrc|ato|tax enforcement|tax unit|taxpayer identity|tax file|social security|ssa|medicare)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(irs|hmrc|ato|tax enforcement|tax unit|taxpayer identity|tax file|social security|ssa(?! treas)|medicare)\\b', scope: 'khong_canh_bao' },
     { pattern: '\\b(tax refund|stimulus|senior[- ]?support payment|student loan forgiveness)\\b', scope: 'khong_canh_bao' },
     { pattern: '\\b(e-?invoice|tax (statement|return|notice|summons)|archive_q4)\\b[^.]{0,45}\\.(exe|msi|zip|rar|lnk|iso)\\b', scope: 'khong_canh_bao' },
     { pattern: '\\bcuc thue\\b[^.]{0,35}\\bhoan thue\\b', scope: 'action' },
@@ -825,7 +825,7 @@ const EXPANSIONS_2026 = {
     { pattern: '\\b(selected for an invitation-?only crypto|won [\\d,]+ usdt airdrop|complimentary (lobster dinner|cruise voucher))\\b', scope: 'action' },
   ],
   OFF_ADVANCE_FEE: [
-    { pattern: '\\b(storage fee|depot fee|inspection charge|import bond|service charge|conversion deposit|compliance bond|activation tax|refundable (security )?deposit|security deposit|refundable.*bond|fees may apply|prepaid validation purchase|to release the pending balance|to activate the refund|to activate the position|gas liquidity fee)\\b', scope: 'action' },
+    { pattern: '\\b(storage fee|depot fee|inspection charge|import bond|service charge|conversion deposit|compliance bond|activation tax|refundable (security )?deposit|security deposit(?= (?:before|without|to hold|to secure|via|by|through|today|now|directly))|(?:withdraw|unlock|release|usdt|crypto)[^.]{0,60}security deposit|security deposit[^.]{0,60}(?:withdraw|unlock|release|usdt|crypto)|refundable.*bond|fees may apply|prepaid validation purchase|to release the pending balance|to activate the refund|to activate the position|gas liquidity fee)\\b', scope: 'action' },
     { pattern: '\\b(auto-?renewal|phi giu cho)\\b[^.]{0,30}\\b(call|refund|cancel|charged|trung tuyen)\\b', scope: 'action' },
     { pattern: '\\b(flight|hotel|concert|ticket|pnr)\\b[^.]{0,40}\\b(escrow|100% upfront|advance deposit|reserve (now|before)|send half|transfer deposit)\\b', scope: 'action' },
   ],
@@ -1135,6 +1135,66 @@ const EXPANSIONS_2026_W9_REAL = {
 };
 
 for (const [id, list] of Object.entries(EXPANSIONS_2026_W9_REAL)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
+/** W10 (23/12/2026, rule 1.7.0) — structural patterns, see the matching block in vi-VN.js. */
+const EXPANSIONS_2026_W10 = {
+  FIN_TRANSFER_REQUEST: [
+    { pattern: '\\bpay (?:here|now|it for me|this for me)\\b', scope: 'action' },
+    { pattern: '\\bsend (?:me )?the (?:difference|extra|rest|balance) back\\b', scope: 'action' },
+    { pattern: '\\bmove (?:your|all your|the) (?:savings|money|funds|balance)\\b', scope: 'action' },
+  ],
+  OFF_ADVANCE_FEE: [
+    { pattern: '\\b(?:unpaid|outstanding|pending) (?:customs|shipping|delivery|postage|import) (?:charge|fee|duty)\\b', scope: 'action' },
+    { pattern: '\\b(?:deposit|payment|fee)\\b[^.]{0,40}\\b(?:before (?:touring|viewing|you view)|without viewing|no viewings?|no in-person)\\b', scope: 'action' },
+    { pattern: '\\b(?:no in-person visits?|cannot show|can\'t show)\\b[^.]{0,80}\\b(?:deposit|fee|payment)\\b', scope: 'action' },
+  ],
+  FIN_MISTAKEN_TRANSFER_REDIRECT: [
+    { pattern: '\\b(?:refunded|credited|transferred|sent)\\b[^.]{0,30}\\btoo much\\b', scope: 'any' },
+  ],
+  DEV_INSTALL_APK_UNKNOWN: [
+    { pattern: '\\bapp (?:that )?(?:i|we) (?:told|asked) you to (?:install|download)\\b', scope: 'action' },
+  ],
+  FIN_SAFE_ACCOUNT: [
+    { pattern: '\\bnew account (?:that )?(?:we|i)(?:\'ve| have)? (?:opened|created|set up)\\b', scope: 'action' },
+  ],
+  ID_BANK_IMPERSONATION: [
+    { pattern: '\\b(?:calling|call) from (?:the |your )?(?:bank\'?s? )?(?:fraud|security) (?:team|department)\\b', scope: 'any' },
+  ],
+};
+
+for (const [id, list] of Object.entries(EXPANSIONS_2026_W10)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
+/**
+ * ══ KHỐI W11 — bản tiếng Anh của ba tín hiệu 23/12/2026 (rule 1.9.0) ══ người dùng KỂ LẠI một
+ * người lạ gọi tới, nhờ mua hộ, đòi tiền giải hạn. Cùng tập mã với vi-VN (§6.10).
+ */
+const EXPANSIONS_2026_W11 = {
+  MAN_STRANGER_DEMAND: [
+    {
+      pattern: '\\b(?:he|she|they|someone|some (?:man|guy|woman|lady|person)|a (?:man|guy|woman|lady|caller|stranger)|the caller|this (?:man|guy|woman|person))\\b[^.]{0,80}\\b(?:told|asked|wants?|wanted|made|telling|asking|kept telling|kept asking)\\s+(?:me|us)\\b(?!\\s+not\\b|\\s+never\\b)[^.]{0,60}\\b(?:(?:read|give|send|tell|share)\\b[^.]{0,24}\\b(?:codes?|passwords?|pin|card number|bank details|social security)|(?:send|transfer|wire|pay)\\b[^.]{0,24}(?:\\$|£|€|\\bmoney\\b|\\bfee\\b|\\bdeposit\\b)|install\\b|download\\b|buy\\b[^.]{0,20}\\bgift cards?)',
+      scope: 'khong_canh_bao',
+    },
+  ],
+  FIN_PROXY_PURCHASE: [
+    { pattern: '\\b(?:order|purchase|buy)\\b[^.]{0,60}\\b(?:from|through) (?:our|my|this|a) (?:other |preferred |specific )?(?:supplier|vendor|distributor)\\b[^.]{0,80}\\b(?:pay|cover|front|advance)\\b[^.]{0,60}\\b(?:reimburse|refund|repay|add it to|settle|pay you back)\\b', scope: 'khong_canh_bao' },
+    { pattern: '\\b(?:pay|front|cover)\\b[^.]{0,30}\\b(?:our|my|the|this) (?:supplier|vendor|distributor|mover|shipper)\\b[^.]{0,80}\\b(?:reimburse|repay|settle|pay you back|with the (?:total|final) bill)\\b', scope: 'khong_canh_bao' },
+  ],
+  OFF_SPIRITUAL_FEE: [
+    { pattern: '\\b(?:remove|lift|break|clear|cleanse)\\b[^.]{0,30}\\b(?:curse|bad luck|evil spirits?|hex|bad karma|negative energy)\\b[^.]{0,100}(?:\\$|£|€|\\bpay\\b|\\bsend\\b|\\bfee\\b|\\boffering\\b)', scope: 'khong_canh_bao' },
+    { pattern: '(?:\\$|£|€|\\bpay\\b|\\bsend\\b|\\bfee\\b|\\boffering\\b)[^.]{0,60}\\b(?:remove|lift|break|clear|cleanse)\\b[^.]{0,30}\\b(?:curse|bad luck|evil spirits?|hex|bad karma|negative energy)\\b', scope: 'khong_canh_bao' },
+  ],
+};
+
+for (const [id, list] of Object.entries(EXPANSIONS_2026_W11)) {
+  pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
+}
+
+// Khối W13 (rule 2.0.0): tin mồi, mẫu ghép ý. Nằm ở tệp riêng cho dễ đọc.
+for (const tep of [require('./en-US-moi-nhu'), require('./en-US-ba-phan'), require('./en-US-loi-doi-thuong')]) for (const [id, list] of Object.entries(tep.DIRECT)) {
   pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
 }
 

@@ -17,8 +17,19 @@ require('dotenv').config({ quiet: true });
 const B = require('./lib/bo-danh-gia');
 
 const co = (c) => process.argv.includes(c);
+const offline = co('--offline');
 const dungAi = co('--ai');
 const ghi = co('--ghi');
+/**
+ * `--offline` (CI): KHOÁ đường ra mạng, không chỉ "không gọi AI". Có ai thêm một lời
+ * gọi mạng vào tầng luật thì lượt CI đỏ ngay, thay vì âm thầm phụ thuộc máy chủ ngoài.
+ */
+if (offline) {
+  if (dungAi) { console.log('\n✖ --offline và --ai loại trừ nhau.\n'); process.exit(1); }
+  const chan = () => { throw new Error('EVAL_OFFLINE: tầng luật vừa thử ra mạng'); };
+  globalThis.fetch = chan;
+  require('node:net').Socket.prototype.connect = chan;
+}
 const soCo = (ten, macDinh) => {
   const i = process.argv.indexOf(ten);
   return i > 0 ? Number(process.argv[i + 1]) : macDinh;
@@ -40,7 +51,7 @@ const gioiHan = soCo('--gioi-han', null);
  * Nhãn do máy gán, chưa người duyệt; luật được chỉnh sau khi nhìn bộ này nên đây là số HỒI QUY,
  * không phải số độc lập. Không vào `latest.json`.
  */
-const BO_RIENG = { 'doi-chung': 'doi-chung', 'mau-that': 'mau-that', 'mo-rong': 'mo-rong', 'kiem-moi': 'kiem-moi', 'bao-chi': 'bao-chi', 'thu-doan-2026': 'thu-doan-2026', 'du-lieu-mo': 'du-lieu-mo' };
+const BO_RIENG = { 'doi-chung': 'doi-chung', 'mau-that': 'mau-that', 'mo-rong': 'mo-rong', 'kiem-moi': 'kiem-moi', 'kiem-mu': 'kiem-mu', 'luyen-12-2026': 'luyen-12-2026', 'g4-12-2026': 'g4-12-2026', 'g5-12-2026': 'g5-12-2026', 'g6-12-2026': 'g6-12-2026', 'g7-12-2026': 'g7-12-2026', 'g8-12-2026': 'g8-12-2026', 'g9-12-2026': 'g9-12-2026', 'tet-2027': 'tet-2027', 'bao-chi': 'bao-chi', 'thu-doan-2026': 'thu-doan-2026', 'du-lieu-mo': 'du-lieu-mo' };
 const iBo = process.argv.indexOf('--bo');
 const tenBo = iBo > 0 ? process.argv[iBo + 1] : null;
 if (tenBo && !BO_RIENG[tenBo]) {
@@ -124,7 +135,8 @@ const NGUONG = [
   const mauThat = B.thongKeMauThat(kq);
   const latCatDanXuat = B.tinhLatCatDanXuat(kq);
   const metadata = B.dungMetadata({ mau, dungAi });
-  const bao = { metadata, chiSo, parity, mauThat, latCatDanXuat, tranHong, thoiGianGiay: Number(giay) };
+  const moRong = B.tinhChiSoMoRong(kq);
+  const bao = { metadata: { ...metadata, offline }, chiSo, ...moRong, parity, mauThat, latCatDanXuat, tranHong, thoiGianGiay: Number(giay) };
 
   // ── §4.3 — TRẦN LƯỢT HỎNG. Kiểm TRƯỚC khi in bất kỳ con số nào. ──
   if (tranHong.vuotTran) {
@@ -164,6 +176,17 @@ const NGUONG = [
   console.log(`  4. vượt trần toi_da          ${pt(chiSo.vuotTranToiDa)}`);
   console.log(`  5. tụt dưới muc_do (bỏ sót)  ${pt(chiSo.tutDuoiMucDo)}`);
   console.log(`     tổng đạt                  ${pt(chiSo.tyLeDat)}  (${chiSo.dat}/${chiSo.tongMau})`);
+
+  // ── Precision · hiệu chuẩn · độ trễ ──
+  console.log('\n── PRECISION · HIỆU CHUẨN · ĐỘ TRỄ ──');
+  console.log(`  precision mức CAO            ${pt(moRong.precision.precisionCao)}  (${moRong.precision.soBaoCao} lượt báo CAO)`);
+  console.log(moRong.hieuChuan.ece === null
+    ? `  ECE                          — (${moRong.hieuChuan.lyDo}, n=${moRong.hieuChuan.soMau})`
+    : `  ECE (kiểm chứng chéo)        ${moRong.hieuChuan.ece.toFixed(4)}  · Brier ${moRong.hieuChuan.brier.toFixed(4)}  (n=${moRong.hieuChuan.soMau}, bỏ mẫu vàng NGHI_NGO)`);
+  console.log(`  độ trễ tầng luật             p50 ${moRong.doTre.p50} ms · p95 ${moRong.doTre.p95} ms (máy đo, không phải điện thoại)`);
+  for (const [ten, v] of Object.entries(moRong.theoNguon)) {
+    console.log(`  nguồn ${ten.padEnd(22)} ${v.soMau ? `n=${v.soMau}  recall ${pt(v.chiSo.dangerousRecall)}  FP ${pt(v.chiSo.highRiskFP)}` : '0 mẫu — CHƯA ĐO'}`);
+  }
 
   // ── Parity (§6.14) ──
   console.log('\n── PARITY THEO NGÔN NGỮ (§6.14 — đo TỪNG ngôn ngữ, không lấy trung bình) ──');
@@ -216,6 +239,12 @@ const NGUONG = [
   console.log('\n── METADATA (§2B.6: THIẾU LÀ KHÔNG DÙNG ĐƯỢC TRÊN SLIDE) ──');
   for (const [k, v] of Object.entries(metadata)) console.log(`  ${k.padEnd(16)} ${v === null ? '—' : v}`);
   console.log(`  ${'thoiGianGiay'.padEnd(16)} ${giay}s`);
+  if (dungAi) {
+    // §11 — `model` ở trên là model CẤU HÌNH. Đây là model ĐÃ TRẢ LỜI từng mẫu.
+    const dem = {};
+    for (const r of kq) if (!r.hong) { const m = r.moHinhThat || 'không rõ (đệm cũ)'; dem[m] = (dem[m] || 0) + 1; }
+    console.log(`  ${'moHinhDaTraLoi'.padEnd(16)} ${Object.entries(dem).map(([m, n]) => `${m}: ${n}`).join(' · ') || '—'}`);
+  }
 
   if (!dungAi) {
     console.log('\n  ⚠️ Lượt này CHƯA GỌI AI. Đừng gán số ở đây cho bất kỳ model nào (§11).');
@@ -251,6 +280,16 @@ const NGUONG = [
     const p = require('node:path').join(B.KET_QUA, 'chi-tiet.jsonl');
     require('node:fs').writeFileSync(p, `${dong}\n`, 'utf8');
     console.log(`  đã ghi ${p}`);
+  }
+
+  // CI: chỉ TỤT so với mốc đã ghi mới đỏ. Ngưỡng §2B.6 chưa đạt là nợ đã công bố, không phải hồi quy.
+  if (co('--so-moc')) {
+    const p = require('node:path').join(B.KET_QUA, tenBo ? `${tenBo}.json` : 'latest.json');
+    const { soVoiMoc } = require('./lib/so-moc');
+    const kqSo = soVoiMoc(bao, JSON.parse(require('node:fs').readFileSync(p, 'utf8')));
+    console.log('\n── SO VỚI MỐC ĐÃ GHI ──');
+    kqSo.dong.forEach((d) => console.log(`  ${d}`));
+    if (!kqSo.ok) process.exitCode = 1;
   }
 
   console.log(`\n${hong === 0 && thieuLat === 0 ? '✅ Mọi ngưỡng và sàn đều đạt.'

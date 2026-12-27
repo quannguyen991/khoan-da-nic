@@ -89,6 +89,16 @@ module.exports = Object.freeze({
   MAN_KEEP_CALL_ACTIVE: 'bảo giữ máy, đừng tắt, đừng cúp, ở lại đầu dây, hoặc bật camera / phòng Zoom 24/7 không được tắt',
   MAN_LOVE_BOMBING: 'tán tỉnh dồn dập, tỏ tình nhanh bất thường, gọi bằng những lời thân mật quá mức',
   MAN_SCARCITY_PRESSURE: 'ép ký / mua ngay tại chỗ vì giảm giá sốc, suất cuối, hết hôm nay',
+  // Ba mã 23/12/2026 chỉ luật bật (`direct-only`), không vào lời nhắc.
+  MAN_STRANGER_DEMAND: 'người dùng kể lại: một người lạ gọi / nhắn đòi mình chuyển tiền, đọc mã, gửi giấy tờ, cài ứng dụng hoặc quét mã',
+  FIN_PROXY_PURCHASE: 'đặt đơn hàng lớn rồi nhờ người bán ứng tiền mua hộ mặt hàng khác từ một đại lý do họ chỉ định',
+  WEB_LINK_LURE: 'báo tài khoản / thuê bao / phạt / hoàn tiền / quà có vấn đề rồi dẫn tới một đường link không chính thức',
+  MAN_TOO_GOOD_OFFER: 'lời mời tốt bất thường: việc nhẹ lương cao, vay không giấy tờ, lãi cao, giá rẻ khó tin, quà miễn phí để lấy thông tin',
+  MAN_COLD_APPROACH: 'người lạ bắt chuyện: báo đổi số, nhầm số rồi làm quen, tán tỉnh, dò hỏi nhà cửa',
+  FIN_UNORDERED_PARCEL: 'có gói hàng gửi tới mà người nhận không đặt',
+  FIN_RECEIPT_SCREENSHOT: 'gửi ảnh chụp biên lai chuyển tiền rồi giục giao hàng khi tiền chưa về',
+  FIN_CHARITY_PLEA: 'kêu gọi từ thiện gấp qua mã QR / số tài khoản, không rõ nơi nhận',
+  OFF_SPIRITUAL_FEE: 'đòi tiền làm lễ cúng, giải hạn, trừ vong, hoá giải vận xấu',
   MAN_HEALTH_MIRACLE_CLAIM: 'quảng cáo sản phẩm sức khoẻ thần kỳ: chữa được nhiều / mọi bệnh, "thần dược", '
     + 'khỏi hẳn tiểu đường / ung thư / xương khớp, hoặc bảo bỏ thuốc bác sĩ kê',
 

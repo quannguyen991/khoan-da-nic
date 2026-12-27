@@ -1,18 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ChevronLeft, Copy, Download, Radar, FileText, Timer, ClipboardList } from 'lucide-react';
 import {
-  MAN_HO_SO, MAN_RA_DA, MAN_DONG_HO, MAN_SO_DO, HO_KICH_BAN, tra, type Lang,
+  MA_LY_DO, RA_DA_LDP, MAN_HO_SO, MAN_RA_DA, MAN_DONG_HO, MAN_SO_DO, HO_KICH_BAN, tra, type Lang,
 } from '../catalog';
 import { dungHoSo, xuatVanBan, type KhaiBao } from '../lib/ho-so-vu-viec';
 import { tomTat, dungGoiChiaSe, kiemTraAnToanChiaSe } from '../lib/ra-da-nha-minh';
 import { thongKe } from '../lib/do-thoi-gian-toi-nguoi-that';
+import { dangBat, datBat, docSong, type KetQuaSong } from '../lib/ra-da-ldp';
 import { CAC_HANH_DONG, demHanhVi, dungGoiSoDo, kiemTraGoiSoDo } from '../lib/so-do-tren-may';
 
 /**
  * HAI MÀN: hồ sơ vụ việc và ra-đa thủ đoạn.
  *
- * Cả hai chỉ ĐỌC dữ liệu đã có trong máy và trình bày lại. Không màn nào gọi
- * mạng, không màn nào tự gửi gì đi.
+ * Cả hai ĐỌC dữ liệu đã có trong máy và trình bày lại, không tự gửi gì đi. Ngoại lệ
+ * duy nhất: khối "Góp tín hiệu ẩn danh" (27/12/2026) đọc số chung từ máy chủ.
  */
 
 const chep = async (van: string): Promise<boolean> => {
@@ -165,6 +166,42 @@ export function ManHoSoVuViec({
 
 // ══════════════════════ RA-ĐA THỦ ĐOẠN ══════════════════════
 
+function GopTinHieu({ lang }: { lang: Lang }) {
+  const [bat, setBat] = useState(dangBat);
+  const [kq, setKq] = useState<KetQuaSong | null | 'dang_doc'>('dang_doc');
+  const chu = (ma: string) => tra(RA_DA_LDP, ma, lang) ?? '';
+  useEffect(() => { let con = true; void docSong().then((x) => { if (con) setKq(x); }); return () => { con = false; }; }, []);
+
+  const doi = () => { datBat(!bat); setBat(dangBat()); };
+  return (
+    <section className="mt-6 bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] rounded-[18px] px-4 py-4">
+      <h2 className="text-[16px] font-black text-[#1e1b4b] flex items-center gap-2 mb-2">
+        <Radar size={20} aria-hidden="true" />{chu('TIEU_DE')}
+      </h2>
+      <p className="text-[15px] text-slate-800 leading-relaxed">{chu('MO_TA')}</p>
+      <p className="mt-3 text-[16px] font-bold text-[#1e1b4b]" role="status">{chu(bat ? 'DANG_BAT' : 'DANG_TAT')}</p>
+      <button type="button" aria-pressed={bat} onClick={doi} className="mt-2 w-full min-h-[56px] rounded-2xl border-2 border-[#2e1065] bg-[#f3e8ff] px-4 py-3 text-[16px] font-bold text-[#4c1d95]">
+        {chu(bat ? 'NUT_TAT' : 'NUT_BAT')}
+      </button>
+      {kq !== 'dang_doc' && (
+        <div className="mt-3 border-t border-slate-200 pt-3 text-[15px] leading-relaxed text-slate-800">
+          {!kq ? <p>{chu('KHONG_DOC_DUOC')}</p> : (
+            <>
+              <p>{chu(kq.warmupMode ? 'DANG_TICH_LUY' : kq.song.length ? 'CO_SONG' : 'KHONG_CO_SONG')}</p>
+              {!kq.warmupMode && kq.song.length > 0 && (
+                <ul className="mt-1 list-disc pl-5">
+                  {kq.song.map((s) => { const ten = tra(MA_LY_DO, s.ma, lang); return ten ? <li key={s.ma}>{ten}</li> : null; })}
+                </ul>
+              )}
+              <p className="mt-1">{chu('SO_BAO_CAO').replace('{so}', String(kq.soBaoCaoChuKyTruoc))}</p>
+            </>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
 export function ManRaDaThuDoan({
   setView, t, lang, lichSu,
 }: {
@@ -280,6 +317,8 @@ export function ManRaDaThuDoan({
           })}
         </div>
       )}
+
+      <GopTinHieu lang={lang} />
 
       {/* ── Đồng hồ phản ứng (vòng A) ── */}
       <div className="mt-6 bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] rounded-[18px] px-4 py-4">

@@ -179,6 +179,7 @@ export const MA_LY_DO: Record<string, Cap> = {
   FIN_TRANSFER_MEMO_MISMATCH: c('Nội dung chuyển khoản không khớp', 'Transfer memo does not match'),
   FIN_NEW_RECIPIENT: c('Người nhận lần đầu xuất hiện', 'Recipient appears for the first time'),
   FIN_MISTAKEN_TRANSFER_REDIRECT: c('Báo “chuyển nhầm” rồi đòi trả sang tài khoản khác', 'Claims a mistaken transfer and asks you to send it to a different account'),
+  FIN_PROXY_PURCHASE: c('Đặt hàng lớn rồi nhờ ứng tiền mua hộ thứ khác', 'Places a big order, then asks you to pay another supplier for them'),
   FIN_ACCOUNT_OPENING_FOR_OTHERS: c('Nhờ mở ví, thẻ hoặc tài khoản để lấy hoa hồng', 'Asks you to open a wallet, card or account for a commission'),
 
   // thông tin bí mật
@@ -217,6 +218,7 @@ export const MA_LY_DO: Record<string, Cap> = {
   MAN_KEEP_CALL_ACTIVE: c('Bắt giữ máy, không cho tắt', 'Insists you stay on the line'),
   MAN_LOVE_BOMBING: c('Dồn dập lời yêu thương', 'Overwhelming affection'),
   MAN_SCARCITY_PRESSURE: c('Doạ hết suất, hết hạn', 'Claims the offer is about to run out'),
+  MAN_STRANGER_DEMAND: c('Người lạ từ xa bảo bác làm việc dính tới tiền, mã hoặc máy', 'A stranger is asking you to do something with money, codes or your phone'),
   MAN_HEALTH_MIRACLE_CLAIM: c('Quảng cáo thuốc chữa bách bệnh, thần dược', 'Advertises a miracle cure for many diseases'),
 
   // danh tính
@@ -234,6 +236,13 @@ export const MA_LY_DO: Record<string, Cap> = {
   ID_DELIVERY_IMPERSONATION: c('Xưng là bên giao hàng', 'Claims to be a delivery service'),
 
   // lời mời chào
+  WEB_LINK_LURE: c('Dẫn bác tới một link không rõ của ai', 'Leads you to a link of unknown origin'),
+  MAN_TOO_GOOD_OFFER: c('Lời mời tốt bất thường', 'An offer that looks too good'),
+  MAN_COLD_APPROACH: c('Số lạ bắt chuyện hoặc báo đổi số', 'An unknown number starts a chat or says they changed numbers'),
+  FIN_UNORDERED_PARCEL: c('Có gói hàng mà bác không đặt', 'A parcel you did not order'),
+  FIN_RECEIPT_SCREENSHOT: c('Đưa ảnh biên lai để lấy hàng', 'Uses a payment screenshot to get the goods'),
+  FIN_CHARITY_PLEA: c('Kêu gọi góp tiền, chưa rõ nơi nhận', 'Asks for donations with no clear recipient'),
+  OFF_SPIRITUAL_FEE: c('Đòi tiền cúng, giải hạn', 'Asks for money for a ritual to lift bad luck'),
   OFF_ADVANCE_FEE: c('Đòi nộp phí trước', 'Asks for a fee up front'),
   OFF_CONTRACT_EXIT_UPSELL: c('Đòi nâng gói để rút ra được', 'Asks you to upgrade to get your money out'),
   OFF_INVESTMENT_GUARANTEE: c('Cam kết lợi nhuận, bảo toàn vốn', 'Guarantees profit or protected capital'),
@@ -478,6 +487,78 @@ export const HO_KICH_BAN: Record<string, Cap> = {
   chiem_quyen_thiet_bi: c('chiếm quyền thiết bị', 'device takeover'),
   du_dau_tu_loi_nhuan_cao: c('dụ đầu tư lợi nhuận cao', 'high-return investment lure'),
   lua_tinh_cam: c('lừa tình cảm', 'romance scam'),
+  // Họ theo THỦ ĐOẠN — 23/12/2026, xem HO_THEO_THU_DOAN ở pipeline.js.
+  tong_tien_hinh_anh: c('tống tiền bằng hình ảnh, clip', 'blackmail with photos or videos'),
+  gia_vo_chuyen_nham: c('giả vờ chuyển nhầm tiền', 'fake mistaken transfer'),
+  chiem_sim: c('dụ đổi SIM, chuyển hướng cuộc gọi', 'SIM swap or call forwarding'),
+  thue_muon_tai_khoan: c('thuê, mượn tài khoản ngân hàng', 'renting or borrowing your bank account'),
+  trung_thuong_nhan_qua: c('báo trúng thưởng, tặng quà', 'prize or free gift lure'),
+  xin_ma_mat_khau: c('xin mã, mật khẩu hoặc số thẻ', 'asking for codes, passwords or card numbers'),
+  tai_khoan_tam_giu_gia: c('dụ chuyển vào “tài khoản tạm giữ”', 'fake “holding account” transfer'),
+  bat_mua_the_cao: c('bắt mua thẻ cào, thẻ quà tặng', 'demanding gift cards or top-up cards'),
+  doi_tien_truoc: c('đòi cọc hoặc phí trước', 'asking for a deposit or fee up front'),
+  duong_dan_mao_ten: c('đường dẫn mạo tên thương hiệu', 'link posing as a known brand'),
+  quang_cao_chua_benh: c('quảng cáo chữa bệnh thần kỳ', 'miracle cure advertising'),
+  dat_hang_mua_ho: c('đặt hàng rồi nhờ ứng tiền mua hộ', 'big order that asks you to pay another supplier'),
+  doi_tien_cung_giai_han: c('đòi tiền cúng, giải hạn', 'asking for money to lift bad luck'),
+  dan_vao_link_la: c('dẫn vào một đường link lạ', 'leading you to an unknown link'),
+  chao_moi_qua_tot: c('lời mời tốt bất thường', 'an offer that looks too good'),
+  nguoi_la_lam_quen: c('số lạ bắt chuyện hoặc báo đổi số', 'an unknown number starting a chat or saying they changed numbers'),
+  hang_khong_dat: c('gói hàng bác không đặt', 'a parcel you did not order'),
+  bien_lai_gia: c('đưa ảnh biên lai khi tiền chưa về', 'a payment screenshot before the money arrives'),
+  keu_goi_tu_thien: c('kêu gọi từ thiện chưa rõ nơi nhận', 'a charity appeal with no clear recipient'),
+};
+
+// ═══════════════ MỘT ĐIỀU CẦN NHỚ, theo họ kịch bản — 23/12/2026 ═══════════════
+//
+// Một sự thật ngắn về đúng kiểu lừa vừa gặp, để bác nhớ cho lần sau. Chỉ hiện ở mức
+// CAO / NGHI_NGO. ⚠️ Nói về CÁCH LÀM VIỆC THẬT, không buộc tội người đang gọi (§11).
+
+export const SU_THAT_THEO_HO: Record<string, Cap> = {
+  gia_danh_cong_an: c('Công an không làm việc vụ án qua điện thoại, và không bảo ai chuyển tiền để kiểm tra.', 'Police do not handle cases over the phone, and never ask anyone to transfer money to be checked.'),
+  gia_danh_co_quan_thue: c('Cơ quan thuế không thu thuế vào tài khoản cá nhân của ai.', 'Tax offices do not collect tax into anyone’s personal account.'),
+  gia_danh_ngan_hang: c('Ngân hàng không bao giờ hỏi mật khẩu hay mã OTP của bác.', 'Banks never ask for your password or one-time code.'),
+  gia_danh_ho_tro_ky_thuat: c('Hãng máy không tự gọi tới để báo máy bác có vi-rút.', 'Device makers do not call you out of the blue about a virus.'),
+  gia_danh_ho_tro_lay_lai_tien: c('Công an không thu phí để tìm lại tiền cho người bị lừa.', 'Police do not charge a fee to look for money lost in a scam.'),
+  lua_lay_lai_tien: c('Công an không thu phí để tìm lại tiền cho người bị lừa.', 'Police do not charge a fee to look for money lost in a scam.'),
+  gia_danh_nguoi_than: c('Giọng nói và hình ảnh đều làm giả được. Bác gọi lại số cũ của người đó.', 'Voices and video can be faked. Call that person back on the number you already have.'),
+  bao_tin_nguoi_than_gap_nan: c('Bệnh viện cấp cứu trước, không chờ người nhà chuyển tiền rồi mới cứu.', 'Hospitals give emergency care first. They do not wait for a transfer.'),
+  tai_khoan_nguoi_than_bi_chiem: c('Người khác có thể đang cầm tài khoản Zalo, Facebook của người quen mà nhắn cho bác.', 'Someone else may be using your friend’s Zalo or Facebook account to message you.'),
+  gia_danh_giao_hang: c('Không đặt hàng thì bác không phải trả đồng nào.', 'If you did not order it, you owe nothing.'),
+  gia_danh_dich_vu_thiet_yeu: c('Bên điện, nước, nhà mạng không cần bác cài ứng dụng từ đường dẫn trong tin nhắn.', 'Power, water and phone companies do not need you to install an app from a link in a message.'),
+  gia_danh_tuyen_dung: c('Đi làm là được trả tiền, không phải nộp tiền trước.', 'A job pays you. You do not pay first.'),
+  chiem_quyen_thiet_bi: c('Ai điều khiển được máy của bác là mở được cả ngân hàng trong máy.', 'Anyone who can control your phone can also open the bank app on it.'),
+  du_dau_tu_loi_nhuan_cao: c('Không có chỗ nào vừa lãi cao vừa chắc chắn giữ được vốn.', 'No investment offers both high returns and guaranteed capital.'),
+  lua_tinh_cam: c('Chưa gặp mặt lần nào mà đã hỏi tiền thì bác khoan đưa, dù lý do nghe rất thương.', 'If you have never met and they ask for money, hold off, however touching the story.'),
+  tong_tien_hinh_anh: c('Trả một lần rồi họ thường đòi tiếp. Bác giữ tin nhắn lại để báo công an.', 'Paying once usually brings more demands. Keep the messages and report to the police.'),
+  gia_vo_chuyen_nham: c('Chuyển nhầm thật thì ngân hàng đứng ra xử lý. Bác không phải tự chuyển lại.', 'For a real mistaken transfer, the banks sort it out. You do not have to send it back yourself.'),
+  chiem_sim: c('Mất SIM là mất chỗ nhận mã ngân hàng. Đổi SIM thì bác ra cửa hàng nhà mạng.', 'Losing your SIM means losing where bank codes arrive. Change a SIM only at the phone company’s shop.'),
+  thue_muon_tai_khoan: c('Tài khoản đứng tên bác thì bác có thể phải chịu trách nhiệm, kể cả khi người khác dùng.', 'An account in your name can be your responsibility even when someone else uses it.'),
+  trung_thuong_nhan_qua: c('Quà tặng thật không bắt bác chuyển tiền trước cho người lạ.', 'A real gift does not require you to send money to a stranger first.'),
+  xin_ma_mat_khau: c('Mã gửi về máy là chìa khoá tài khoản. Không nhân viên nào cần bác đọc mã đó.', 'A code sent to your phone is the key to your account. No staff member needs you to read it out.'),
+  tai_khoan_tam_giu_gia: c('Không cơ quan nào giữ hộ tiền của dân qua một tài khoản đọc trên điện thoại.', 'No authority looks after your money through an account number given over the phone.'),
+  bat_mua_the_cao: c('Không cơ quan nào thu tiền bằng thẻ cào.', 'No authority collects payment in top-up cards.'),
+  doi_tien_truoc: c('Tiền cọc đã chuyển cho người lạ thì rất khó đòi lại.', 'A deposit sent to a stranger is very hard to get back.'),
+  duong_dan_mao_ten: c('Tên thương hiệu trong đường dẫn thì ai cũng viết được. Bác mở ứng dụng có sẵn trong máy.', 'Anyone can put a brand name in a link. Open the app already on your phone instead.'),
+  quang_cao_chua_benh: c('Bác hỏi bác sĩ đang khám cho mình trước khi mua hoặc đổi thuốc.', 'Ask your own doctor before buying or changing any medicine.'),
+  dat_hang_mua_ho: c('Khách mua hàng thật tự trả tiền hàng của họ, không nhờ người bán ứng tiền mua hộ.', 'Real customers pay for their own goods. They do not ask a seller to pay for them.'),
+  doi_tien_cung_giai_han: c('Đi lễ là tuỳ lòng. Ai doạ gặp hoạ để đòi tiền thì bác khoan đưa.', 'Offerings are a personal choice. If someone threatens bad luck to get money, hold off.'),
+  dan_vao_link_la: c('Bác không cần bấm link. Mở ứng dụng có sẵn trong máy là xem được tài khoản.', 'If something is wrong with an account, the app already on your phone will show it. You do not need the link in the message.'),
+  chao_moi_qua_tot: c('Lời mời thật vẫn còn đó vào ngày mai. Bác cứ hỏi người nhà trước đã.', 'A real offer will still be there tomorrow. Ask your family first.'),
+  nguoi_la_lam_quen: c('Ai báo đổi số thì bác gọi lại số cũ đã lưu. Người quen thật sẽ không phiền vì chuyện đó.', 'If someone says they have a new number, call the old one you saved. A real friend will not mind.'),
+  hang_khong_dat: c('Hàng mình không đặt thì bác có quyền không nhận và không trả tiền.', 'If you did not order it, you can refuse it and pay nothing.'),
+  bien_lai_gia: c('Ảnh biên lai chưa phải là tiền. Bác thấy tiền về tài khoản mình rồi hẵng giao hàng.', 'A screenshot is not money. Wait until the balance in your own banking app goes up before handing anything over.'),
+  keu_goi_tu_thien: c('Muốn giúp thì bác gửi qua phường, bệnh viện hoặc hội mà bác tự tìm được số.', 'If you want to help, give through the ward office, the hospital or a charity whose number you looked up yourself.'),
+};
+
+/** Khối "câu đáng ngờ trong tin" — components/CauDangNgo.tsx. */
+export const CAU_DANG_NGO: Record<string, Cap> = {
+  TIEU_DE: c('Xem câu nào đáng ngờ', 'See which sentences look suspicious'),
+  DIEU_CAN_NHO: c('Một điều cần nhớ', 'One thing to remember'),
+  DANG_TIM: c('Đang tìm câu đáng ngờ…', 'Looking for the sentences…'),
+  KHONG_HOI_DUOC: c('Lúc này chưa chỉ ra được câu nào vì mất kết nối. Kết quả ở trên vẫn giữ nguyên.', 'Could not point out the sentences because the connection failed. The result above still stands.'),
+  CHUA_CHI_DUOC: c('Chưa chỉ ra được đúng câu nào. Kết quả ở trên vẫn giữ nguyên.', 'Could not point to an exact sentence. The result above still stands.'),
+  CAU_KHAC: c('Câu không có ở đây vẫn có thể có vấn đề.', 'Sentences not listed here may still be a problem.'),
 };
 
 // ═══════════════ §16.1 — bước kịch bản đi tiếp ═══════════════
@@ -502,6 +583,10 @@ export const MA_BUOC: Record<string, Cap> = {
   BAO_DOI_SO_DIEN_THOAI: c('Họ thường nói vừa đổi số điện thoại', 'They usually say they changed their phone number'),
   BAO_MAY_NHIEM_VIRUS: c('Họ thường nói máy bác nhiễm vi-rút', 'They usually say your device is infected'),
   BAO_TAI_KHOAN_CO_GIAO_DICH_LA: c('Họ thường nói tài khoản có giao dịch lạ', 'They usually say your account had an odd transaction'),
+  BAO_TRUNG_THUONG_NHAN_QUA: c('Họ thường báo bác trúng thưởng hoặc được tặng quà', 'They usually say you won a prize or a free gift'),
+  NOI_DA_CHUYEN_NHAM_TIEN: c('Họ thường nói đã chuyển nhầm tiền cho bác', 'They usually say they sent you money by mistake'),
+  DOI_CHUYEN_TRA_TAI_KHOAN_KHAC: c('Họ thường đòi trả lại vào một tài khoản KHÁC', 'They usually ask you to return it to a DIFFERENT account'),
+  DOA_PHAT_TAN_HINH_ANH: c('Họ thường doạ gửi hình ảnh, clip cho người quen của bác', 'They usually threaten to send photos or videos to people you know'),
   BAT_GIU_MAY_LIEN_TUC: c('Họ thường bắt bác giữ máy, không cho tắt', 'They usually insist you stay on the line'),
   CAM_KET_LOI_NHUAN_BAO_TOAN_VON: c('Họ thường cam kết lợi nhuận và bảo toàn vốn', 'They usually guarantee profit and protected capital'),
   CAM_KE_CHO_NGUOI_NHA: c('Họ thường cấm bác kể cho người nhà', 'They usually forbid you from telling family'),
@@ -539,6 +624,23 @@ export const MA_BUOC: Record<string, Cap> = {
   TU_XUNG_HO_TRO_KY_THUAT: c('Họ thường tự xưng là hỗ trợ kỹ thuật', 'They usually claim to be technical support'),
   TU_XUNG_NHAN_VIEN_NGAN_HANG: c('Họ thường tự xưng là nhân viên ngân hàng', 'They usually claim to work for a bank'),
   XAY_DUNG_TINH_CAM_TU_XA: c('Họ thường xây dựng tình cảm từ xa một thời gian', 'They usually build a relationship from a distance first'),
+  BAO_SIM_SAP_BI_KHOA: c('Họ thường báo SIM sắp bị khoá hoặc cần nâng cấp', 'They usually say your SIM will be locked or needs an upgrade'),
+  DOI_SOAN_TIN_DOI_SIM: c('Họ thường đòi bác soạn tin hoặc bấm số theo lời họ', 'They usually ask you to send a text or dial a code they give you'),
+  MOI_CHO_THUE_TAI_KHOAN: c('Họ thường trả tiền để dùng tài khoản đứng tên bác', 'They usually offer money to use an account in your name'),
+  DOI_GIAO_THE_VA_MAT_KHAU: c('Họ thường đòi bác đưa thẻ, SIM hoặc mật khẩu', 'They usually ask you to hand over the card, SIM or password'),
+  DAT_DON_HANG_LON: c('Họ thường đặt một đơn hàng rất lớn', 'They usually place a very large order'),
+  NHO_UNG_TIEN_MUA_HO: c('Họ thường nhờ bác ứng tiền mua hộ thứ khác ở một chỗ họ chỉ', 'They usually ask you to pay for something else at a supplier they name'),
+  NOI_BAC_GAP_VAN_HAN: c('Họ thường nói nhà bác gặp vận hạn', 'They usually say your family faces bad luck'),
+  DOI_TIEN_LAM_LE: c('Họ thường đòi tiền làm lễ', 'They usually ask for money for a ritual'),
+  BAO_TAI_KHOAN_HAY_DON_HANG_CO_CHUYEN: c('Họ thường báo tài khoản, đơn hàng hoặc điểm thưởng có chuyện', 'They usually say something is wrong with an account, order or reward'),
+  HOI_CHUYEN_NHA_CUA: c('Họ thường hỏi bác sống với ai, nhà ở đâu', 'They usually ask who you live with and where'),
+  NHO_VAY_TIEN_SAU_KHI_QUEN: c('Họ thường nhờ vay tiền sau khi đã quen', 'They usually ask to borrow money once you know each other'),
+  GIAO_HANG_KHONG_DAT: c('Họ thường giao một gói hàng bác không nhớ đã đặt', 'They usually deliver a parcel you do not remember ordering'),
+  DOI_TRA_TIEN_THU_HO: c('Họ thường đòi trả tiền rồi mới cho mở hàng', 'They usually want payment before you open it'),
+  GUI_ANH_BIEN_LAI: c('Họ thường gửi ảnh chụp biên lai chuyển tiền', 'They usually send a picture of a payment receipt'),
+  GIUC_GIAO_HANG_NGAY: c('Họ thường giục giao hàng khi tiền chưa về', 'They usually rush you to hand over goods before the money arrives'),
+  KE_HOAN_CANH_THUONG_TAM: c('Họ thường kể một hoàn cảnh rất thương tâm', 'They usually tell a very sad story'),
+  XIN_GOP_TIEN_QUA_MA_QR: c('Họ thường xin góp tiền qua mã QR hoặc số tài khoản riêng', 'They usually ask for money through a QR code or a private account'),
   XIN_DUNG_KE_CHO_NGUOI_KHAC: c('Họ thường xin bác đừng kể cho ai', 'They usually ask you not to tell anyone'),
 };
 
@@ -1189,6 +1291,131 @@ export const MAN_HO_SO: Record<string, Cap> = {
 };
 
 /** Màn ra-đa thủ đoạn. */
+/** Soi ảnh biên lai trên máy — `lib/kiem-anh.ts`. Không câu nào nói ảnh thật hay ảnh giả. */
+export const SOI_ANH: Record<string, Cap> = {
+  TIEU_DE: c('Soi ảnh biên lai', 'Look closely at a receipt'),
+  MO_TA_MUC: c('Tìm chỗ mâu thuẫn trong ảnh chuyển khoản, ngay trên máy', 'Find contradictions in a transfer image, on this device'),
+  GIOI_THIEU: c('Ảnh ở lại trên máy bác, không gửi đi đâu. Cháu chỉ tìm chỗ mâu thuẫn trong ảnh.', 'The picture stays on this device and is not sent anywhere. We only look for contradictions in it.'),
+  QUAY_LAI: c('Quay lại', 'Back'),
+  CHON_ANH: c('Chọn ảnh', 'Choose a picture'),
+  CHON_KHAC: c('Chọn ảnh khác', 'Choose another picture'),
+  ANH_DA_CHON: c('Ảnh bác vừa chọn', 'The picture you chose'),
+  DANG_SOI: c('Đang soi…', 'Looking…'),
+  KHONG_MO_DUOC: c('Cháu chưa mở được ảnh này. Bác thử chọn lại nhé.', 'This picture could not be opened. Please try choosing it again.'),
+  CO_MAU_THUAN: c('Ảnh có chỗ mâu thuẫn', 'This picture contradicts itself'),
+  KHONG_THAY: c('Chưa thấy chỗ mâu thuẫn trong phần đọc được', 'No contradiction seen in the part that could be read'),
+  CHUA_DOC_DUOC: c('Chưa đọc được chữ trong ảnh, nên chưa soi được nội dung', 'The text in the picture could not be read, so its content was not checked'),
+  LUU_Y: c('Điều cần biết thêm', 'Also worth knowing'),
+  CHUA_KIEM: c('Cháu chưa kiểm được', 'Not checked'),
+  SO_TIEN_LECH_DONG: c('Các chữ số của số tiền cao thấp không đều', 'The digits of the amount are uneven'),
+  SO_TIEN_SAI_NHOM: c('Số tiền "{x}" đặt dấu chấm phẩy sai chỗ', 'The amount "{x}" has separators in the wrong place'),
+  SO_VA_CHU_KHAC_NHAU: c('Số tiền viết bằng chữ là {x}, khác với số tiền viết bằng số', 'The amount in words is {x}, which differs from the amount in digits'),
+  GIO_TUONG_LAI: c('Thời gian {x} chưa tới, so với đồng hồ máy này', 'The time {x} is in the future by this device clock'),
+  NGAY_KHONG_CO: c('Ngày {x} không có trong lịch', 'The date {x} does not exist'),
+  THU_SAI_NGAY: c('Thứ trong tuần không khớp với ngày {x}', 'The weekday does not match the date {x}'),
+  TEN_CA_NHAN_CO_QUAN: c('Ảnh nhắc tới cơ quan nhà nước, nhưng người nhận là tên cá nhân: {x}', 'The picture mentions a state agency, but the recipient is a personal name: {x}'),
+  DIA_CHI_KHONG_GOV: c('Ảnh nhắc VNeID hoặc Dịch vụ công, nhưng địa chỉ {x} không có đuôi gov.vn', 'The picture mentions VNeID or public services, but the address {x} does not end in gov.vn'),
+  PHAN_MEM_SUA_ANH: c('Tệp ảnh có dấu của {x}, một phần mềm chỉnh ảnh. Ảnh bình thường cũng có thể đi qua phần mềm này.', 'The file carries a mark from {x}, an image editor. Ordinary pictures can pass through it too.'),
+  PHAN_MEM_TRINH_DUYET: c('Tệp ảnh có dấu của {x}, tức là chụp từ trang web chứ không phải từ app ngân hàng.', 'The file carries a mark from {x}, meaning it was captured from a web page, not a bank app.'),
+  TI_LE_LA: c('Khổ ảnh không giống ảnh chụp màn hình điện thoại. Có thể ảnh đã bị cắt.', 'The picture is not shaped like a phone screenshot. It may have been cropped.'),
+  DAU_CACH_LAN_LON: c('Số tiền "{x}" dùng lẫn dấu chấm và dấu phẩy. Bác nhìn lại trong ảnh giúp cháu.', 'The amount "{x}" mixes dots and commas. Please look at it again in the picture.'),
+  CK_TIEN_DA_VAO: c('Tiền đã vào tài khoản hay chưa', 'Whether the money has arrived'),
+  CK_MA_GIAO_DICH: c('Mã giao dịch có đúng của ngân hàng không', 'Whether the transaction code belongs to the bank'),
+  CK_DAU_TEP: c('Ảnh đã qua phần mềm nào', 'Which software the picture went through'),
+  CK_KHUNG: c('Khung màn hình có giống app thật không', 'Whether the layout matches the real app'),
+  CK_CHU: c('Chữ trong ảnh', 'The text in the picture'),
+  CK_HINH_SO: c('Hình các chữ số của số tiền', 'The shape of the digits in the amount'),
+  NHAC_SO_DU: c('Bác mở app ngân hàng của mình, xem số dư đã tăng chưa. Chưa tăng thì chưa giao hàng, chưa trả tiền lại.', 'Open your own bank app and see whether the balance went up. Until it does, do not hand over goods or send money back.'),
+  HOI_NGUOI_THAN: c('Gọi người thân hỏi', 'Call family to ask'),
+};
+
+/** Ba hình và nhịp thở trên màn cảnh báo — `components/BaHinh.tsx`. */
+export const BA_HINH: Record<string, Cap> = {
+  TIEU_DE: c('Ba việc làm ngay', 'Three things to do now'),
+  CUP_MAY: c('Cúp máy', 'Hang up'),
+  GIU_TIEN: c('Đừng chuyển tiền', 'Send no money'),
+  GOI_NGUOI_THAN: c('Gọi người thân', 'Call family'),
+  NGHE: c('Nghe đọc ba việc này', 'Hear these three things'),
+  NHIP_THO: c('Thở chậm theo vòng tròn', 'Breathe slowly with the circle'),
+  HIT: c('Hít vào…', 'Breathe in…'),
+  THO: c('Thở ra thật chậm…', 'Breathe out slowly…'),
+  TAT_RUNG: c('Tắt rung', 'Stop vibration'),
+  BAT_RUNG: c('Bật rung', 'Turn on vibration'),
+  BAT_TIENG: c('Bật tiếng nhịp thở', 'Turn on breathing sound'),
+  TAT_TIENG: c('Tắt tiếng', 'Turn off sound'),
+};
+
+/** Chọn lời gọi và giọng đọc — `lib/giong-doc.ts`. */
+export const GIONG_DOC: Record<string, Cap> = {
+  TIEU_DE: c('Giọng đọc và lời gọi', 'Voice and greeting'),
+  HUONG_DAN: c('Bấm vào là nghe thử. Bác chọn giọng nào quen tai.', 'Tap to listen. Pick the voice you find easiest to follow.'),
+  NHAN_LOI_GOI: c('Cháu gọi bác thế nào', 'How to greet you'),
+  NHAN_GIONG: c('Giọng đọc của máy', 'Voices on this phone'),
+  GOI_bac: c('Bác ơi, khoan đã.', 'Hold on a moment.'),
+  GOI_co_chu: c('Cô chú ơi, khoan đã.', 'Please wait, just a moment.'),
+  CAU_THU: c('Mình gọi người thân hỏi trước rồi hãy làm nhé.', 'Let us call someone you trust before doing anything.'),
+  GIONG_SO: c('Giọng {so}', 'Voice {so}'),
+  MOT_GIONG: c('Máy này chỉ có một giọng đọc.', 'This phone has only one voice.'),
+  CHUA_CAI_GIONG: c('Máy này chưa cài giọng đọc phù hợp. Khi cần đọc, app nhờ giọng đọc qua mạng.', 'This device has no matching voice installed. When needed, the app uses an online voice.'),
+  KHONG_GIONG: c('Máy chưa đọc được. Bác vào cài đặt điện thoại để tải giọng đọc.', 'This phone cannot read aloud yet. Download a voice in the phone settings.'),
+};
+
+/** Chuỗi các bước đã thấy trong một lần mở app — `lib/chuoi-phien.ts`. */
+export const CHUOI_PHIEN: Record<string, Cap> = {
+  TIEU_DE: c('{so} tin bác vừa kiểm có thể nối với nhau', 'The {so} messages you just checked may be connected'),
+  mao_danh: c('Xưng là cơ quan, ngân hàng hoặc người quen', 'Claiming to be an agency, a bank or someone you know'),
+  co_lap: c('Dặn giữ kín, hoặc không cho cúp máy', 'Asking you to keep it secret or stay on the line'),
+  cai_app: c('Bảo cài ứng dụng hoặc điều khiển máy', 'Asking you to install an app or let them control the phone'),
+  chuyen_tien: c('Đòi chuyển tiền', 'Asking for money'),
+  lua_lan_hai: c('Hứa lấy lại tiền nếu trả phí trước', 'Offering to recover money for an upfront fee'),
+  LOI_KHUYEN: c('Nếu là cùng một người, bác dừng lại và gọi người thân trước khi làm tiếp.', 'If it is the same person, stop and call someone you trust before going further.'),
+  TU_XOA: c('Cháu chỉ nhớ các bước này khi ứng dụng đang mở, tự xoá sau 30 phút, không gửi đi đâu.', 'These steps are kept only while the app is open, cleared after 30 minutes, and never sent anywhere.'),
+  NUT_XOA: c('Không phải cùng một chuyện', 'These are not connected'),
+  LAN_HAI_TIEU_DE: c('Coi chừng bị lừa lần thứ hai', 'Watch out for a second scam'),
+  LAN_HAI_CHU: c(
+    'Người hứa lấy lại tiền mà đòi phí, thuế hay tiền cọc trước là dấu hiệu thường gặp trong các vụ lừa đảo. Bác đừng chuyển thêm khoản nào. Bác gọi ngân hàng bằng số in sau thẻ, và báo công an nơi gần nhất.',
+    'Asking for a fee, tax or deposit before returning lost money is commonly seen in scams. Do not send anything more. Call your bank using the number on the back of your card, and report to the nearest police station.',
+  ),
+};
+
+/** Hỏi người thân một lần qua bảng chia sẻ của điện thoại — `lib/hoi-nguoi-than.ts`. */
+export const HOI_NGUOI_THAN: Record<string, Cap> = {
+  NUT_MO: c('Nhờ người thân xem giúp', 'Ask someone I trust to look'),
+  TIEU_DE: c('Bác xem trước rồi hãy gửi', 'Check this before you send it'),
+  MO_DAU: c('Xem giúp tôi việc này với.', 'Please help me look at this.'),
+  KET_QUA: c('Khoan Đã báo: {nhan}.', 'Khoan Đã says: {nhan}.'),
+  DAU_HIEU: c('Dấu hiệu thấy được:', 'Signs found:'),
+  NOI_DUNG: c('Nội dung (đã che số và đường link):', 'Message (numbers and links hidden):'),
+  NHO: c('Gọi lại cho tôi bằng số đã lưu nhé.', 'Please call me back on the number you have saved.'),
+  KEM_TIN: c('Kèm nội dung tin, đã che số và đường link', 'Include the message, with numbers and links hidden'),
+  NHAC_TEN: c('Tên người vẫn còn trong tin. Bác đọc lại trước khi gửi.', 'Names are still in the message. Read it again before sending.'),
+  NUT_GUI: c('Chọn người để gửi', 'Choose who to send it to'),
+  KQ_da_mo: c('Cháu đã mở bảng chia sẻ. Bác chọn người rồi bấm gửi.', 'The share menu is open. Pick a person, then press send.'),
+  KQ_da_chep: c('Cháu đã chép lại. Bác mở tin nhắn rồi dán vào.', 'Copied. Open your messages and paste it.'),
+  KQ_khong_duoc: c('Máy không mở được bảng chia sẻ. Bác gọi điện cho người thân nhé.', 'The share menu could not open. Please call someone you trust.'),
+  CHE_SO: c('[số đã che]', '[number hidden]'),
+  CHE_LINK: c('[đường link đã che]', '[link hidden]'),
+  CHE_EMAIL: c('[email đã che]', '[email hidden]'),
+};
+
+/** Ra-đa cộng đồng ε-LDP — mặc định TẮT. */
+export const RA_DA_LDP: Record<string, Cap> = {
+  TIEU_DE: c('Góp tín hiệu ẩn danh', 'Share anonymous signals'),
+  MO_TA: c(
+    'Mỗi tuần một lần, máy chọn ngẫu nhiên một kiểu dấu hiệu, trộn nhiễu ngay trên máy rồi mới gửi. Máy chủ không biết riêng nhà bác gặp gì, chỉ thấy số chung của nhiều nhà. Không gửi tin nhắn, đường link, tên hay số điện thoại.',
+    'Once a week your phone picks one type of warning sign at random, mixes in noise on the phone, then sends it. The server cannot tell what your household met, only totals across many households. No messages, links, names or phone numbers are sent.',
+  ),
+  DANG_TAT: c('Đang tắt. Không có gì được gửi.', 'Off. Nothing is sent.'),
+  DANG_BAT: c('Đang bật.', 'On.'),
+  NUT_BAT: c('Bật góp tín hiệu', 'Turn on sharing'),
+  NUT_TAT: c('Tắt góp tín hiệu', 'Turn off sharing'),
+  DANG_TICH_LUY: c('Đang tích lũy tín hiệu cộng đồng. Chưa đủ nhà góp để nói có đợt lừa mới hay không.', 'Collecting community signals. Not enough households yet to say whether there is a new scam wave.'),
+  SO_BAO_CAO: c('Tuần trước có {so} máy góp.', '{so} phones contributed last week.'),
+  KHONG_CO_SONG: c('Tuần trước chưa thấy dấu hiệu nào tăng rõ. Điều này không có nghĩa là không có lừa đảo.', 'No sign rose clearly last week. That does not mean there were no scams.'),
+  CO_SONG: c('Dấu hiệu tăng rõ tuần trước:', 'Signs that rose clearly last week:'),
+  KHONG_DOC_DUOC: c('Chưa đọc được số chung. Bác thử lại khi có mạng.', 'Could not load the totals. Try again when online.'),
+};
+
 export const MAN_RA_DA: Record<string, Cap> = {
   TIEU_DE: c('Ra-đa nhà mình', 'Your household radar'),
   MO_TA: c(
@@ -1207,8 +1434,8 @@ export const MAN_RA_DA: Record<string, Cap> = {
     'The summary contains only scam-type names and counts, by week. No message content, no phone numbers, no names.',
   ),
   CHUA_CO_MAY_CHU: c(
-    'Chưa có máy chủ gom ra-đa giữa các nhà — phần đó chưa làm. Hiện bác tự chọn gửi bản này cho ai.',
-    'There is no server collecting radars across households yet — that part is not built. For now you choose who to send this to.',
+    'Bản chép này không tự gửi đi đâu. Bác tự chọn gửi cho ai.',
+    'This copy is not sent anywhere automatically. You choose who to send it to.',
   ),
   BI_CHAN: c(
     'Bản chia sẻ có thứ không hợp lệ nên đã bị chặn, không chép gì cả.',
@@ -1615,6 +1842,44 @@ export const TOTEM_UI: Record<string, Cap> = {
   DOI_MA: c('Đổi mã', 'New seed'),
   NHAP_MA_PLACEHOLDER: c('Nhập mã 8 ký tự từ máy con', 'Enter 8-character seed from family'),
   DONG_BO: c('Đồng bộ', 'Sync'),
+};
+
+/** Thẻ "Thử bình tĩnh 5 giây". ⚠️ Không câu nào ở đây được nói "là người thật" — xem lib/the-binh-tinh.ts. */
+export const THE_BINH_TINH_UI: Record<string, Cap> = {
+  NUT_VAO: c('Cuộc gọi video nghi ngờ?', 'Suspicious video call?'),
+  NUT_VAO_PHU: c('Nhờ người kia làm một động tác nhỏ', 'Ask the caller to do one small thing'),
+  TIEU_DE: c('Thử bình tĩnh 5 giây', 'Calm 5-second check'),
+  QUAY_LAI: c('Quay lại', 'Back'),
+  DOC_LAI: c('Đọc lại', 'Read again'),
+  BUOC_1: c('Bước 1. Bác nhờ người trong máy làm việc này:', 'Step 1. Ask the person on the screen to do this:'),
+  BUOC_2: c('Bước 2. Bác hỏi tiếp:', 'Step 2. Now ask:'),
+  HUONG_trai: c('trái', 'left'),
+  HUONG_phai: c('phải', 'right'),
+  DONG_TAC_bop_ma: c('Quay hẳn mặt sang bên {huong}, rồi bóp nhẹ má.', 'Turn your face fully to the {huong}, then gently squeeze your cheek.'),
+  DONG_TAC_gap_tai: c('Quay hẳn mặt sang bên {huong}, rồi gấp vành tai lại.', 'Turn your face fully to the {huong}, then fold your ear.'),
+  DONG_TAC_an_mui: c('Quay hẳn mặt sang bên {huong}, rồi ấn đầu mũi xuống.', 'Turn your face fully to the {huong}, then press down the tip of your nose.'),
+  DONG_TAC_keo_moi: c('Quay hẳn mặt sang bên {huong}, rồi kéo nhẹ khoé miệng.', 'Turn your face fully to the {huong}, then gently pull the corner of your mouth.'),
+  DU_PHONG: c('Đưa máy lại sát mặt, rồi nghiêng đầu dưới bóng đèn.', 'Bring the phone close to your face, then tilt your head under a light.'),
+  NUT_DU_PHONG: c('Họ không tiện làm', 'They cannot do that'),
+  HOI_MAT_KHAU: c('Mật khẩu nhà mình là gì?', 'What is our family password?'),
+  GIO_NGON: c('Vừa nói vừa giơ {so} ngón tay trước mặt.', 'Hold up {so} finger(s) in front of your face while you answer.'),
+  GOI_NHO: c('Câu nhắc của bác (đừng đọc thành tiếng):', 'Your reminder (do not say it aloud):'),
+  NHO_TRONG_DAU: c('Bác tự nhớ mật khẩu trong đầu, đừng nhắc hộ người kia.', 'You know the password. Do not help the caller remember it.'),
+  CHUA_CO_MAT_KHAU: c('Nhà mình chưa đặt mật khẩu. Bác hỏi một chuyện chỉ người nhà mới biết.', 'No family password yet. Ask about something only your family knows.'),
+  DAU_HIEU_NE: c('Để ý xem họ có né, nổi nóng, giục bác, hay nói “mạng lag” không.', 'Watch for dodging, anger, rushing you, or “the connection is bad”.'),
+  NUT_NE: c('Họ né, cáu, hoặc bảo mạng lag', 'They dodged, got angry, or blamed the connection'),
+  NUT_LAM_DUOC: c('Họ làm theo được', 'They did it'),
+  NUT_KHONG_RO: c('Bác không chắc', 'I am not sure'),
+  DOI_THE: c('Đổi thẻ khác', 'Try another one'),
+  KQ_NE_TRANH: c('Né tránh là lý do đủ để dừng cuộc gọi này. Bác đừng chuyển tiền, đừng đọc mã.', 'Dodging is reason enough to stop this call. Do not send money or read out any code.'),
+  KQ_LAM_DUOC: c('Làm được cũng chưa chắc là người nhà. Máy tính bây giờ giả mặt rất khéo. Bác vẫn nên gọi lại.', 'Doing it does not prove who they are. Computers can fake faces very well now. Please still call back.'),
+  KQ_KHONG_RO: c('Không chắc thì cứ dừng lại. Người nhà sẽ không giận vì bác gọi lại.', 'If you are not sure, stop. Family will not mind you calling back.'),
+  KHONG_XEM_DUOC: c('Khoan Đã không xem được cuộc gọi này, nên chưa kiểm được người bên kia là ai.', 'Khoan Đã cannot see this call, so it has not checked who is on the other side.'),
+  CUP_MAY_TRUOC: c('Bác bấm cúp máy trước, rồi gọi lại số đã lưu.', 'Hang up first, then call back on the saved number.'),
+  GOI_LAI: c('Cúp máy và gọi lại {ten}', 'Hang up and call {ten} back'),
+  NGUOI_THAN: c('người thân', 'family'),
+  CHUA_CO_SO: c('Lưu số người thân để gọi lại', 'Save a family number to call back'),
+  TOI_ON: c('Tôi ổn, không có gì nguy hiểm', 'I’m fine, nothing dangerous here'),
 };
 
 export const THU_KY_UI: Record<string, Cap> = {

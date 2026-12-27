@@ -27,11 +27,21 @@ export type ViecAnToan =
   | 'goi_so_cu_nguoi_than'     // giả danh người thân / tài khoản người thân bị chiếm
   | 'goi_so_sau_the'           // giả danh ngân hàng — cúp máy, gọi số sau thẻ
   | 'khong_doc_ma'             // xin mã OTP
+  | 'goi_nguoi_nha_ngay' // xưng công an rồi bắt ở một mình / giấu gia đình ("bắt cóc online")
+  | 'khong_tra_giu_tin' // tống tiền bằng hình ảnh, clip
+  | 'khong_tu_chuyen_lai' // giả vờ chuyển nhầm
+  | 'ra_cua_hang_nha_mang' // dụ đổi eSIM / bấm mã chuyển hướng cuộc gọi
+  | 'khong_cho_muon_tai_khoan' // thuê / mượn tài khoản ngân hàng
+  | 'khong_dong_tien_truoc' // đòi cọc, phí, nạp tiền trước rồi mới được nhận
   | 'cup_may_goi_nguoi_than';  // mặc định cho mọi cảnh báo còn lại
 
 const NHOM_CHIEM_MAY = ['DEV_INSTALL_APK_UNKNOWN', 'DEV_REMOTE_CONTROL_APP', 'DEV_SCREEN_SHARE_BANKING', 'DEV_ACCESSIBILITY_PERMISSION'];
 const NHOM_NGUOI_THAN = ['ID_FAMILY_IMPERSONATION', 'ID_FAMILY_EMERGENCY_THIRD_PARTY', 'ID_CONTACT_ACCOUNT_TAKEOVER'];
 const NHOM_NGAN_HANG = ['ID_BANK_IMPERSONATION', 'CRED_BANK_LOGIN'];
+
+// Theo THỦ ĐOẠN — 23/12/2026. Chỉ đọc mã, không thêm tín hiệu nào.
+const NHOM_DOI_SIM = ['DEV_SIM_SWAP_ESIM', 'DEV_CALL_FORWARD'];
+const NHOM_TIEN_TRUOC = ['OFF_ADVANCE_FEE', 'OFF_TASK_PREPAY', 'OFF_PRIZE_GIFT'];
 
 const HO_CHIEM_MAY = ['chiem_quyen_thiet_bi'];
 const HO_NGUOI_THAN = ['gia_danh_nguoi_than', 'bao_tin_nguoi_than_gap_nan', 'tai_khoan_nguoi_than_bi_chiem'];
@@ -44,6 +54,12 @@ const HO_NGAN_HANG = ['gia_danh_ngan_hang'];
  *     TRONG LÚC bác còn đang đọc màn này — nó gấp hơn mọi kịch bản khác.
  *  3. Người thân và ngân hàng: đổi KÊNH gọi là việc cần làm, không đổi người gọi.
  *  4. OTP một mình: câu lệnh hẹp nhất và rõ nhất.
+ *
+ * Thêm 23/12/2026 — sáu việc theo thủ đoạn:
+ *  · Bị bắt ở một mình và tống tiền đứng ngay sau chiếm máy: việc cần làm NGƯỢC với
+ *    lời khuyên chung (ra khỏi phòng; đừng xoá tin), làm sai là mất người, mất bằng chứng.
+ *  · "Chuyển nhầm" đứng trước người thân và ngân hàng vì nó hẹp hơn cả hai.
+ *  · Đòi tiền trước đứng cuối: rộng nhất, chỉ thay cho câu mặc định.
  *
  * `null` ⇒ không có cảnh báo ⇒ không có việc gì để giục. Màn "Chưa thấy dấu
  * hiệu" không được mọc ra một nút khẩn cấp (§4.6: báo oan đắt hơn bỏ sót).
@@ -66,9 +82,15 @@ export function chonViecAnToan(vao: {
   if (!coCanhBao) return null;
 
   if (co(NHOM_CHIEM_MAY) || HO_CHIEM_MAY.includes(ho)) return 'khong_cai_gui_nguoi_than';
+  if (ma.has('ID_AUTHORITY_IMPERSONATION') && ma.has('MAN_ISOLATION')) return 'goi_nguoi_nha_ngay';
+  if (ma.has('MAN_EXTORTION_MEDIA_THREAT') || ho === 'tong_tien_hinh_anh') return 'khong_tra_giu_tin';
+  if (ma.has('FIN_MISTAKEN_TRANSFER_REDIRECT') || ho === 'gia_vo_chuyen_nham') return 'khong_tu_chuyen_lai';
+  if (co(NHOM_DOI_SIM) || ho === 'chiem_sim') return 'ra_cua_hang_nha_mang';
   if (co(NHOM_NGUOI_THAN) || HO_NGUOI_THAN.includes(ho)) return 'goi_so_cu_nguoi_than';
   if (co(NHOM_NGAN_HANG) || HO_NGAN_HANG.includes(ho)) return 'goi_so_sau_the';
   if (ma.has('CRED_OTP_SHARE')) return 'khong_doc_ma';
+  if (ma.has('FIN_ACCOUNT_OPENING_FOR_OTHERS') || ho === 'thue_muon_tai_khoan') return 'khong_cho_muon_tai_khoan';
+  if (co(NHOM_TIEN_TRUOC) && !ma.has('ID_AUTHORITY_IMPERSONATION')) return 'khong_dong_tien_truoc';
   return 'cup_may_goi_nguoi_than';
 }
 
@@ -82,6 +104,12 @@ export const CAU_VIEC_AN_TOAN: Record<ViecAnToan, string> = {
   goi_so_cu_nguoi_than: 'Bác gọi lại số cũ đã lưu của người thân để hỏi thật.',
   goi_so_sau_the: 'Bác cúp máy, rồi gọi số in ở mặt sau thẻ ngân hàng.',
   khong_doc_ma: 'Bác đừng đọc mã cho ai, kể cả người xưng là ngân hàng.',
+  goi_nguoi_nha_ngay: 'Bác ra khỏi phòng, gọi người nhà ngay. Công an không điều tra qua điện thoại.',
+  khong_tra_giu_tin: 'Bác đừng trả tiền, đừng xoá tin nhắn. Giữ lại để trình báo công an.',
+  khong_tu_chuyen_lai: 'Bác đừng tự chuyển lại. Gọi số in sau thẻ để ngân hàng xử lý.',
+  ra_cua_hang_nha_mang: 'Bác đừng bấm mã, đừng quét mã. Ra cửa hàng nhà mạng để hỏi.',
+  khong_cho_muon_tai_khoan: 'Bác đừng cho ai thuê hay mượn tài khoản, thẻ, căn cước.',
+  khong_dong_tien_truoc: 'Bác đừng đóng cọc hay phí trước. Hỏi người nhà đã.',
   cup_may_goi_nguoi_than: 'Bác đừng chuyển tiền, đừng đọc mã nào.',
 };
 
@@ -111,11 +139,47 @@ export const CAU_LENH_NGAN: Record<ViecAnToan, string> = {
   goi_so_cu_nguoi_than: 'Gọi lại số cũ của người thân.',
   goi_so_sau_the: 'Gọi số in sau thẻ ngân hàng.',
   khong_doc_ma: 'Đừng đọc mã cho ai.',
+  goi_nguoi_nha_ngay: 'Ra khỏi phòng. Gọi người nhà ngay.',
+  khong_tra_giu_tin: 'Đừng trả tiền. Đừng xoá tin nhắn.',
+  khong_tu_chuyen_lai: 'Đừng tự chuyển lại. Gọi ngân hàng mình.',
+  ra_cua_hang_nha_mang: 'Đừng bấm mã. Ra cửa hàng nhà mạng.',
+  khong_cho_muon_tai_khoan: 'Đừng cho ai mượn tài khoản.',
+  khong_dong_tien_truoc: 'Đừng đóng tiền trước.',
   cup_may_goi_nguoi_than: 'Đừng chuyển tiền.',
 };
 
 export const CAU_LENH_KHI_CHUA_CO_SO: Partial<Record<ViecAnToan, string>> = {
   khong_cai_gui_nguoi_than: 'Đừng cài gì.',
+};
+
+/**
+ * CÂU NÓI SẴN VỚI NGƯỜI GỌI, theo họ kịch bản — 23/12/2026. Đứng dưới câu chung
+ * "Để tôi hỏi con rồi gọi lại." Bốn họ cũ (công an, ngân hàng, chiếm máy, người
+ * thân) vẫn viết tại màn vì có thêm phần riêng.
+ *
+ * ⚠️ KHÔNG CÓ CÂU NÀO CHO `tong_tien_hinh_anh`: với kẻ tống tiền, đáp lại câu gì cũng
+ * là mở mặc cả. Việc cần làm ở đó là im lặng, giữ tin nhắn, báo công an.
+ * ⚠️ Câu nói về việc CỦA BÁC, không buộc tội người đang gọi (§11).
+ */
+export const CAU_NOI_THEO_HO: Record<string, string> = {
+  gia_vo_chuyen_nham: 'Anh chị báo ngân hàng của mình. Ngân hàng sẽ làm việc với tôi.',
+  trung_thuong_nhan_qua: 'Tôi không đóng khoản nào để nhận quà.',
+  doi_tien_truoc: 'Tôi xem tận nơi rồi mới trả tiền.',
+  gia_danh_tuyen_dung: 'Đi làm mà phải nạp tiền thì tôi không nhận.',
+  chiem_sim: 'Tôi sẽ tự ra cửa hàng nhà mạng.',
+  xin_ma_mat_khau: 'Tôi không đọc mã cho ai qua điện thoại.',
+  dat_hang_mua_ho: 'Anh chị tự trả tiền hàng bên đó, tôi không ứng hộ.',
+  doi_tien_cung_giai_han: 'Việc lễ lạt để tôi bàn với gia đình.',
+  dan_vao_link_la: 'Tôi sẽ tự mở ứng dụng của tôi để xem.',
+  chao_moi_qua_tot: 'Để tôi hỏi người nhà rồi trả lời sau.',
+  nguoi_la_lam_quen: 'Để tôi gọi lại số cũ đã lưu trong máy.',
+  hang_khong_dat: 'Tôi không đặt hàng này nên tôi không nhận.',
+  bien_lai_gia: 'Khi nào tài khoản tôi báo có tiền, tôi giao hàng.',
+  keu_goi_tu_thien: 'Tôi sẽ tự góp qua phường hoặc bệnh viện.',
+  bat_mua_the_cao: 'Tôi không mua thẻ cào cho ai.',
+  thue_muon_tai_khoan: 'Tài khoản của tôi, tôi không cho ai dùng.',
+  quang_cao_chua_benh: 'Để tôi hỏi bác sĩ của tôi đã.',
+  tai_khoan_tam_giu_gia: 'Tiền của tôi để nguyên chỗ cũ. Tôi sẽ ra quầy ngân hàng.',
 };
 
 /**

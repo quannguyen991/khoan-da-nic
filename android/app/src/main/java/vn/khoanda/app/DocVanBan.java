@@ -48,6 +48,35 @@ final class DocVanBan {
      */
     private static final String BO_DOC_GOOGLE = "com.google.android.tts";
 
+    /** Mã giọng bác đã chọn; null = để máy tự chọn. */
+    private static String giongMuon = null;
+
+    interface DanhSach { void xong(java.util.List<String> ds); }
+
+    /** Liệt kê giọng đúng ngôn ngữ, đã nằm sẵn trong máy (không cần mạng). Hỏng thì trả danh sách rỗng. */
+    static void lietKeGiong(Context ctx, String ngonNgu, DanhSach goiLai) {
+        final String ma = ngonNgu != null && ngonNgu.toLowerCase().startsWith("en") ? "en" : "vi";
+        if (boDoc != null && sanSang) { goiLai.xong(locGiong(ma)); return; }
+        dung();
+        boDoc = new TextToSpeech(ctx.getApplicationContext(), k -> {
+            sanSang = k == TextToSpeech.SUCCESS;
+            goiLai.xong(sanSang ? locGiong(ma) : new java.util.ArrayList<>());
+        });
+    }
+
+    private static java.util.List<String> locGiong(String ma) {
+        java.util.List<String> ra = new java.util.ArrayList<>();
+        try {
+            for (android.speech.tts.Voice v : boDoc.getVoices()) {
+                if (!ma.equals(v.getLocale().getLanguage()) || v.isNetworkConnectionRequired()) continue;
+                if (v.getFeatures() != null && v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) continue;
+                ra.add(v.getName());
+            }
+        } catch (Throwable ignored) { }
+        java.util.Collections.sort(ra);
+        return ra.size() > 6 ? new java.util.ArrayList<>(ra.subList(0, 6)) : ra;
+    }
+
     private DocVanBan() { }
 
     /**
@@ -57,7 +86,8 @@ final class DocVanBan {
      * dùng được — phải đợi `onInit`. Gọi `speak()` trước lúc đó thì không có
      * tiếng nào và cũng không có lỗi nào. Nên mọi thứ nằm trong callback.
      */
-    static void doc(Context ctx, String chu, String ngonNgu, KetQua goiLai) {
+    static void doc(Context ctx, String chu, String ngonNgu, String giong, KetQua goiLai) {
+        giongMuon = giong;
         if (chu == null || chu.trim().isEmpty()) { goiLai.hong("KHONG_CO_CHU"); return; }
 
         final Locale noi = ngonNgu != null && ngonNgu.toLowerCase().startsWith("en")
@@ -109,6 +139,10 @@ final class DocVanBan {
                  */
                 goiLai.hong("MAY_CHUA_CO_GIONG");
                 return;
+            }
+            // Giọng đã chọn có thể đã bị gỡ khỏi máy: không thấy thì dùng giọng mặc định đúng ngôn ngữ.
+            if (giongMuon != null && boDoc.getVoices() != null) for (android.speech.tts.Voice v : boDoc.getVoices()) {
+                if (v.getName().equals(giongMuon) && v.getLocale().getLanguage().equals(noi.getLanguage())) { boDoc.setVoice(v); break; }
             }
             boDoc.setSpeechRate(0.92f);   // chậm hơn mặc định một chút — người cao tuổi
             boDoc.setOnUtteranceProgressListener(new UtteranceProgressListener() {

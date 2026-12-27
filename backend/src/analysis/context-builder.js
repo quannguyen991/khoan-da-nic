@@ -17,6 +17,8 @@
  *  4. Động từ quá khứ ngôi thứ nhất ở GIỮA câu thường là mệnh đề phụ.
  */
 
+const VN = require('./vn-canon');
+
 const SPEECH_ACTS = Object.freeze([
   'request_command',    // yêu cầu hiện tại gửi tới người dùng
   'notification',       // "Quý khách đã chuyển 5.000.000đ"
@@ -119,6 +121,57 @@ function goCheKyTu(s) {
   // Cách từng chữ một: "c h u y ể n" — từ 3 chữ đơn liền nhau trở lên thì ghép.
   t = t.replace(/(?<![\p{L}\p{N}])\p{L}(?:\s\p{L}(?![\p{L}\p{N}])){2,}/gu, (m) => m.replace(/\s/g, ''));
   return t.normalize('NFC').replace(/[ \t]+/g, ' ').trim();
+}
+
+/**
+ * ══════ BẢN ĐỌC LIỀN — THÊM 23/12/2026 (rule 1.8.0) ══════
+ *
+ * `goCheKyTu` chạy TRÊN TỪNG CÂU đã cắt, nên không cứu được cái gì làm câu bị cắt
+ * SAI ngay từ đầu. Đo trên 480 tin CAO đang bắt đúng:
+ *   xuống dòng giữa câu (chữ đọc từ ảnh chụp màn hình)   480 → 236, 147 tin im hẳn
+ *   một dấu chấm giữa từ ("chuy.ển")                     480 → 252, 155 tin im hẳn
+ * Không bộ eval nào có mẫu xuống dòng giữa câu nên không phép đo nào thấy.
+ *
+ * Hàm này dựng lại TOÀN VĂN như khi được viết liền, rồi `directPrecheck` khớp thêm
+ * một lượt nữa trên đó. `null` ⇒ không có gì để dựng lại (đa số tin nhắn).
+ *
+ * ⚠️ CHỈ LÀ LƯỢT KHỚP THÊM, KHÔNG THAY BẢN GỐC (§4.2). Nối dòng có thể kéo một lệnh
+ * vào khung cảnh báo ở dòng trên; vì bản gốc vẫn khớp nguyên vẹn nên không tín hiệu
+ * nào mất đi. Hàng rào: test/ban-doc-lien.test.js.
+ */
+const RE_TOKEN_DUONG_DAN = /:\/\/|www\.|@|\.(?:com|net|org|info|online|top|xyz|site|vn|shop|store|club|icu|live|cc|app|link|space|website|apk|exe|zip|rar|pdf|invalid|test|example)(?![a-z0-9])/i;
+const SO_THAY_CHU = { 0: 'o', 1: 'i', 3: 'e', 4: 'a' };
+
+/**
+ * "NapTien" · "NhanThuong" → tách. CHỈ khi MỌI mảnh có dạng âm tiết tiếng Việt:
+ * tách bừa theo chữ hoa làm "I just PayNow you" thành lệnh "pay now" (đo: 1 tin lành
+ * lên NGHI_NGO). "PayNow", "WhatsApp", "ZaloPay" đều không qua được điều kiện này.
+ */
+const RE_AM_TIET = /^(?:ngh|ng|nh|ch|gh|gi|kh|ph|qu|th|tr|[bcdghklmnrstvx])?[aeiouy]{1,3}(?:ng|nh|ch|[cmnpt])?$/;
+function tachAmTietDinh(tu) {
+  const manh = tu.split(/(?<=\p{Ll})(?=\p{Lu}\p{Ll})/u);
+  if (manh.length < 2 || !manh.every((m) => RE_AM_TIET.test(boDau(m).toLowerCase()))) return tu;
+  return manh.join(' ');
+}
+
+function docLien(goc) {
+  const dau = String(goc);
+  let t = dau.replace(/\r\n?/g, '\n');
+  // Dòng ngắt mềm: dòng trên chưa hết câu, dòng dưới tiếp bằng chữ THƯỜNG hoặc con số
+  // (không phải "1." "2)" của danh sách). Dòng trống hoặc viết hoa ⇒ câu mới, để yên.
+  t = t.replace(/([\p{L}\p{N},%])[ \t]*\n[ \t]*(?=\p{Ll}|\d(?!\d?[.)]))/gu, '$1 ');
+  // Emoji chen giữa hoặc dính vào chữ.
+  t = t.replace(/(?<=\p{L}\s?)[\p{Extended_Pictographic}\uFE0F\u200D]+|[\p{Extended_Pictographic}\uFE0F\u200D]+(?=\s?\p{L})/gu, ' ');
+  // Trong từng từ; chừa đường dẫn, email, tên tệp.
+  t = t.replace(/[^\s]+/gu, (tu) => {
+    if (RE_TOKEN_DUONG_DAN.test(tu)) return tu;
+    return tu
+      .replace(/(\p{Ll})[.·•_*|-](?=\p{Ll})/gu, '$1')
+      .replace(/(?<=\p{L})[0134](?=\p{Ll})/gu, (c) => SO_THAY_CHU[c])
+      .replace(/^\p{L}+/u, tachAmTietDinh);
+  });
+  const gon = (x) => x.replace(/\r\n?/g, '\n').replace(/[ \t]+/g, ' ').trim();
+  return gon(t) === gon(dau) ? null : t;
 }
 
 /** Case-fold để khớp, GIỮ ranh giới câu và dấu câu tới khi phủ định/scope giải xong. */
@@ -293,10 +346,18 @@ const DAU_VIET = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèé�
 const TU_VIET = /\b(bac|oi|nhe|khong|chuyen|tien|giup|cua|minh|toi|cai|nguoi|ngay|ma|quy khach|chau|anh|chi|ong|ba)\b/;
 const TU_ANH = /\b(please|install|the|you|your|and|is|are|was|were|for|with|from|this|that|my|me|we|they|can|will|would|should|does|did|have|has|not|so|help|send|transfer|account|code|money|call|bank|share|hold|check|now|today|never|if|someone|officer|scammer|refund|fee|gift|card|screen|wallet|crypto|collect|cash|arrested|confidential)\b/;
 
+/**
+ * TIẾNG VIỆT KHÔNG DẤU BỊ NHẬN LÀ TIẾNG ANH — vá 23/12/2026.
+ * "Ho tro vay 50tr giai ngan trong 30p, ko can the chap…" không có từ nào của `TU_VIET`, lại có "can"
+ * và "the" của tiếng Anh ⇒ chỉ nạp en-US, cả bộ luật tiếng Việt không chạy và tin ra "Chưa thấy".
+ * Danh sách này chỉ gồm âm tiết KHÔNG phải từ tiếng Anh. Nó chỉ THÊM gói luật, không bớt gói nào.
+ */
+const TU_VIET_KHONG_DAU = /\b(duoc|trong|nhan|vay|voi|nay|truoc|khoan|khach|thong bao|lien he|dang ky|tai khoan|ngan hang|trieu|thang|luong|viec|phai|hoac|neu|nhung|cac|gui|mien phi|ho tro|giai ngan|can ho|cho thue|tin nhan|qua tang|trung thuong|uu dai|khuyen mai|the chap|kiem|thue bao|nha|ko|dc|hang ngay|tuyen|xe|dat|giao hang|don hang|buu)\b/;
+
 function detectLanguage(raw) {
   if (!raw || !raw.trim()) return 'unknown';
   const n = chuanHoa(raw);
-  const laViet = DAU_VIET.test(n) || TU_VIET.test(boDau(n));
+  const laViet = DAU_VIET.test(n) || TU_VIET.test(boDau(n)) || TU_VIET_KHONG_DAU.test(boDau(n));
   const laAnh = TU_ANH.test(n);
   if (laViet && laAnh) return 'mixed';
   if (laViet) return 'vi';
@@ -458,6 +519,7 @@ const KHUNG_GIAO_DUC = new RegExp([
   // "Cảnh giác cuộc gọi tự xưng nhân viên điện lực yêu cầu cài ứng dụng…"
   '(cảnh giác|đề phòng|coi chừng|cẩn thận|cẩn trọng)[^.]{0,30}(cuộc gọi|tin nhắn|người|đối tượng|số lạ|trường hợp|trang|đường link)'
     + '[^.]{0,30}(tự xưng|giả danh|mạo danh|xưng là|lạ|giả)',
+  '(cảnh giác|đề phòng|coi chừng|cẩn thận|cẩn trọng)[^.]{0,20}(chiêu trò|thủ đoạn|hình thức|dịch vụ)[^.]{0,30}(tự xưng|giả danh|mạo danh|lừa đảo)',
   // "Cảnh giác quảng cáo thuốc chữa bách bệnh" — khuyến cáo về MAN_HEALTH_MIRACLE_CLAIM.
   '(cảnh giác|đề phòng|coi chừng|cẩn thận|đừng tin)[^.]{0,20}(quảng cáo|sản phẩm|thuốc|thực phẩm chức năng|hội thảo)',
   // "Bài học 3: Nhận biết yêu cầu chia sẻ màn hình khi đang đăng nhập ngân hàng."
@@ -992,24 +1054,7 @@ function buildContext(raw = '', opts = {}) {
   const folded = boDau(normalized);
   const language = detectLanguage(original);
 
-  const segments = catCau(original).map((d, index) => {
-    const n = chuanHoa(d.text);
-    const speechAct = phanLoai(n);
-    return {
-      index,
-      text: d.text,
-      start: d.start,
-      end: d.end,
-      normalized: n,
-      folded: boDau(n),
-      // Bản gỡ che GIỮ DẤU — `null` khi không có gì để gỡ (đa số tin nhắn).
-      goChe: (() => { const g = chuanHoa(goCheKyTu(d.text)); return g === n ? null : g; })(),
-      ocrVariants: bienTheOcr(boDau(n), goCheChu(n)),
-      speechAct,
-      direction: huong(n),
-      actionable: !NON_ACTIONABLE_ACTS.has(speechAct),
-    };
-  });
+  const lien = docLien(original);
 
   return {
     original,
@@ -1019,8 +1064,40 @@ function buildContext(raw = '', opts = {}) {
     language,
     activePacks: packDangDung(language),
     sourceId: opts.sourceId || 'van_ban',
-    segments,
+    segments: dungDoan(original),
+    // Lượt khớp thêm của `directPrecheck` — xem `docLien`. `null` khi không cần.
+    segmentsDocLien: lien === null ? null : dungDoan(lien),
+    // Lượt thứ ba: teencode, ký tự thay chữ, giọng ba miền — xem `vn-canon.js`.
+    segmentsVnCanon: dungDoanVnCanon(lien === null ? original : lien),
   };
+}
+
+/** Cắt câu TRƯỚC rồi mới đọc lại, nên `text` vẫn là nguyên văn người gửi viết. */
+function dungDoanVnCanon(vanBan) {
+  const cau = catCau(vanBan);
+  const lai = cau.map((d) => VN.vnCanon(d.text));
+  return lai.every((x) => x === null) ? null : dungDoan(vanBan, cau, lai);
+}
+
+function dungDoan(vanBan, cau = catCau(vanBan), lai = []) {
+  return cau.map((d, index) => {
+    const n = chuanHoa(lai[index] ?? d.text);
+    const speechAct = phanLoai(n);
+    return {
+      index,
+      text: d.text,
+      start: d.start,
+      end: d.end,
+      normalized: n,
+      folded: boDau(n),
+      // Bản gỡ che GIỮ DẤU — `null` khi không có gì để gỡ (đa số tin nhắn).
+      goChe: (() => { const g = chuanHoa(goCheKyTu(lai[index] ?? d.text)); return g === n ? null : g; })(),
+      ocrVariants: bienTheOcr(boDau(n), goCheChu(n)),
+      speechAct,
+      direction: huong(n),
+      actionable: !NON_ACTIONABLE_ACTS.has(speechAct),
+    };
+  });
 }
 
 /**
@@ -1047,6 +1124,6 @@ module.exports = {
   boThanh,
   chuanDauThanh,
   buildContext, detectLanguage, segmentsForScope, laDoanDoiBiMat, viTriLenhTrucTiep,
-  chuanHoa, boDau, bienTheOcr, catCau, goCheChu, goCheKyTu,
+  chuanHoa, boDau, bienTheOcr, catCau, goCheChu, goCheKyTu, docLien,
   SPEECH_ACTS, NON_ACTIONABLE_ACTS,
 };

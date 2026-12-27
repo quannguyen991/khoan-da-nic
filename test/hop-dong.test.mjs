@@ -183,6 +183,8 @@ test('§6.8 · CSP, x-frame-options, referrer-policy có mặt', async () => {
   // img-src KHÔNG được mở cho https: bên ngoài — ảnh từ máy chủ lạ là một lượt
   // gọi ra ngoài mỗi lần bác mở app.
   assert.ok(!/img-src[^;]*https:/.test(csp), 'img-src đã mở cho máy chủ ngoài');
+  // Giọng đọc và lời nhắn thu sẵn phát từ blob: — thiếu là app câm. Máy chủ ngoài thì vẫn cấm.
+  assert.match(csp, /media-src 'self' blob:(;|$)/);
   assert.equal(r.headers.get('x-frame-options'), 'SAMEORIGIN');
   assert.equal(r.headers.get('referrer-policy'), 'no-referrer');
   assert.equal(r.headers.get('x-content-type-options'), 'nosniff');

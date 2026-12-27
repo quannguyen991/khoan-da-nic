@@ -13,13 +13,14 @@ import {
   CreditCard,
   FileText,
   EyeOff,
+  Video,
 } from 'lucide-react';
 import { ViewState } from '../App';
 import { api } from '../api-goc';
 import maHopDong from '../config/ma-hop-dong.json';
 import {
   Lang, NHAN, MAU_NHAN, CHUA_KIEM, MA_LY_DO,
-  CAU_HOI_NHANH, NHANH_HANH_DONG, CAU_HOI_NHANH_KHUNG,
+  CAU_HOI_NHANH, NHANH_HANH_DONG, CAU_HOI_NHANH_KHUNG, THE_BINH_TINH_UI,
   tra, traNhieu,
 } from '../catalog';
 import { ghiKetQua } from '../lib/ket-qua-can-thiep';
@@ -578,6 +579,20 @@ export function HoiNhanhView({ setView, t, lang = 'vi', onTriggerEmergency, fami
 
       {/* Người gọi xưng là con, cháu ⇒ hỏi con qua kênh khác, một chạm (23/9/2026). */}
       <HoiCon t={t} familyMembers={familyMembers} api={hoiConApi} nhipMs={hoiConApi ? 700 : undefined} autoStart={tuDongHoiCon} />
+
+      {/* Gọi video mà mặt giống con cháu: thử thách nhỏ rồi cúp máy gọi lại (27/12/2026). */}
+      <button
+        type="button"
+        onClick={() => setView('the_binh_tinh')}
+        data-vai-tro="nut-chinh"
+        className="w-full mb-4 flex items-center gap-3 rounded-[32px] border-2 border-[#5b21b6] bg-[#f3ecff] py-4 pl-3 pr-4 text-left transition-transform duration-150 ease-out active:scale-[0.98] motion-reduce:transition-none"
+      >
+        <span aria-hidden="true" className="grid place-items-center w-12 h-12 shrink-0 rounded-full bg-[#5b21b6] text-white"><Video size={24} /></span>
+        <span className="flex-1">
+          <span className="block text-[1.125rem] font-black text-[color:var(--color-ink)]">{tra(THE_BINH_TINH_UI, 'NUT_VAO', lang)}</span>
+          <span className="block text-[15px] text-[color:var(--color-ink-2)]">{tra(THE_BINH_TINH_UI, 'NUT_VAO_PHU', lang)}</span>
+        </span>
+      </button>
 
       <div className="flex flex-col gap-3 mb-6">
         {MA_NHANH.map((ma) => {

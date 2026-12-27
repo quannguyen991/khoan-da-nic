@@ -47,6 +47,7 @@ export function GopY({ t, setView }: { t: (s: string) => string; setView: (v: Vi
   const [khoHieu, setKhoHieu] = useState('');
   const [mongMuon, setMongMuon] = useState('');
   const [thongBao, setThongBao] = useState<string | null>(null);
+  const [hienBanSaoThuCong, setHienBanSaoThuCong] = useState(false);
 
   const coYKien = Boolean(mucDe || huuIch.trim() || khoHieu.trim() || mongMuon.trim());
 
@@ -66,8 +67,10 @@ export function GopY({ t, setView }: { t: (s: string) => string; setView: (v: Vi
   const saoChep = async () => {
     try {
       await navigator.clipboard.writeText(noiDung());
+      setHienBanSaoThuCong(false);
       setThongBao(t('Đã sao chép. Bác dán vào email hoặc tin nhắn rồi gửi nhé.'));
     } catch {
+      setHienBanSaoThuCong(true);
       setThongBao(t('Chưa sao chép được. Bác chọn chữ và sao chép bằng tay nhé.'));
     }
   };
@@ -172,7 +175,19 @@ export function GopY({ t, setView }: { t: (s: string) => string; setView: (v: Vi
           </p>
         </div>
 
-        {thongBao && <p className="text-[14px] font-bold text-[#5b21b6] leading-snug">{thongBao}</p>}
+        <div role="status" aria-live="polite">
+          {thongBao && <p className="text-[14px] font-bold text-[#5b21b6] leading-snug">{thongBao}</p>}
+        </div>
+        {hienBanSaoThuCong && (
+          <textarea
+            readOnly
+            value={noiDung()}
+            aria-label={t('Sao chép nội dung')}
+            onFocus={(e) => e.currentTarget.select()}
+            rows={6}
+            className="w-full min-h-[144px] rounded-2xl border border-[#dcc7ff] bg-[#fcfaff] p-3 text-[15px] text-[#321379] focus:ring-2 focus:ring-[#c4a7ff]"
+          />
+        )}
       </div>
     </div>
   );

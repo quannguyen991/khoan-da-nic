@@ -22,7 +22,6 @@ import {
   Phone,
   PhoneCall,
   Plus,
-  Download,
   Upload,
   Trash2,
   Image as ImageIcon,
@@ -58,7 +57,7 @@ import { translations, Lang, t as translate } from './i18n';
  * Backend trả ENUM và MÃ; chữ tiếng Việt / tiếng Anh nằm ở `catalog.ts`, và
  * CHỈ ở đó. Hệ quả cố ý: đổi ngôn ngữ KHÔNG THỂ làm đổi kết luận.
  */
-import { NHAN, MA_LY_DO, CHUA_KIEM, CHUA_LAY_TIN, NOI_CHAY_AI, tra, traNhieu, CHU_NATIVE , TRANG_THAI_MAY, NHAC_CUOC_GOI, MA_TAI_KHOAN, KHUNG_KICH_BAN, KET_KICH_BAN, MA_BUOC, KHUNG_PHUC_HOI, BUOC_PHUC_HOI, CANH_BAO_PHUC_HOI, QUY_TAC_KHUNG, MAN_HO_SO, MAN_RA_DA, DOI_PHAN_UNG, SO_NGAN_HANG, VIETQR_UI, SHIELD_UI } from './catalog';
+import { NHAN, MA_LY_DO, CHUA_KIEM, CHUA_LAY_TIN, NOI_CHAY_AI, tra, traNhieu, CHU_NATIVE , TRANG_THAI_MAY, NHAC_CUOC_GOI, MA_TAI_KHOAN, KHUNG_KICH_BAN, KET_KICH_BAN, MA_BUOC, KHUNG_PHUC_HOI, BUOC_PHUC_HOI, CANH_BAO_PHUC_HOI, SOI_ANH, QUY_TAC_KHUNG, MAN_HO_SO, MAN_RA_DA, DOI_PHAN_UNG, SO_NGAN_HANG, VIETQR_UI, SHIELD_UI, HO_KICH_BAN } from './catalog';
 import { api } from './api-goc';
 import {
   dangKy as dangKyTaiKhoan, dangNhap as dangNhapTaiKhoan,
@@ -94,6 +93,14 @@ import { HangRaoLoi } from './hang-rao-loi';
 import { MatKhauGiaDinh, docMatKhauGiaDinh } from './components/MatKhauGiaDinh';
 import { KhoiQuyTac, ManDatQuyTac } from './components/QuyTacGiaDinh';
 import { CanhBaoChinhThuc } from './components/CanhBaoChinhThuc';
+import { CauDangNgo } from './components/CauDangNgo';
+import { CanhBaoLuaLanHai, ChuoiPhien, HoiNguoiThan } from './components/ChuoiPhien';
+import { ghiLuot as ghiChuoiPhien } from './lib/chuoi-phien';
+import { BaHinh, NhipTho } from './components/BaHinh';
+import { KHUNG_TOI, NUT_PHU_TOI } from './components/kieu-man-canh-bao';
+import { SoiAnh, type AnhSoi } from './components/SoiAnh';
+import { ChonGiongDoc } from './components/ChonGiongDoc';
+import { ManDuLieuThietBi, ManQuyenRiengTu } from './components/DuLieuCuaBac';
 import { TroLyNoi } from './components/TroLyNoi';
 import { QuaCauNoi } from './components/QuaCauNoi';
 import { phanTichVietQR, tinhSha256Hex, type KetQuaVietQR } from './lib/vietqr-inspector';
@@ -132,9 +139,12 @@ import { ghiKetQua, type HanhDong } from './lib/ket-qua-can-thiep';
 import { chonLoaiBaoCon } from './lib/loai-bao-con';
 import { nhanSmsDuPhong, cauTrangThaiSms } from './lib/sms-bao-con';
 import { docQuyTacDem } from './lib/quy-tac-bao-dem';
-import { chonViecAnToan, CAU_VIEC_AN_TOAN, cauLenhNgan, CAU_LENH_TU_BAT } from './lib/viec-an-toan-tiep-theo';
+import { chonViecAnToan, CAU_VIEC_AN_TOAN, cauLenhNgan, CAU_LENH_TU_BAT, CAU_NOI_THEO_HO } from './lib/viec-an-toan-tiep-theo';
 import { useDocToMotLan } from './lib/doc-to-mot-lan';
 import { HoiNhanhView } from './components/HoiNhanh';
+import { TheBinhTinh } from './components/TheBinhTinh';
+import { ghiCho, guiNeuToiHan } from './lib/ra-da-ldp';
+import { trichTenMienTaiMay } from './lib/tang-0-cuc-bo';
 import { CanhBaoToanManHinh } from './components/CanhBaoToanManHinh';
 import { useCanhBaoThuDong } from './canh-bao-thu-dong';
 import { dongBoKhungTheoVai } from './khung-dien-thoai';
@@ -246,7 +256,7 @@ function KhungTaiTre({ t, children }: { t: any; children: React.ReactNode }) {
 }
 import { EMERGENCY_NUMBERS } from './data/so-khan-cap';
 
-export type ViewState = 'intro' | 'home' | 'voice' | 'phone' | 'link' | 'qr' | 'learn' | 'profile' | 'settings' | 'history' | 'family' | 'search' | 'login' | 'add_family' | 'warning' | 'guardian' | 'account' | 'privacy' | 'notifications' | 'device_data' | 'hoi_nhanh' | 'mat_khau_gia_dinh' | 'quy_tac_gia_dinh' | 'ho_so_vu_viec' | 'ho_so_72h_xuat' | 'kiem_tra_truoc_khi_di' | 'ra_da_thu_doan' | 'cong_dong' | 'doi_phan_ung' | 'so_ngan_hang' | 'theo_doi_72h' | 'tro_ly' | 'ghep_con_chau' | 'con_cai_giup' | 'chia_khoa' | 'ngan_hang_mo_phong' | 'trung_tam_bao_ve' | 'cuu_giu' | 'thoat_an_toan' | 'ban_phim' | 'gop_y' | 'thu_ky' | 'phong_thu_bgk';
+export type ViewState = 'intro' | 'home' | 'voice' | 'learn' | 'profile' | 'settings' | 'history' | 'family' | 'search' | 'login' | 'add_family' | 'warning' | 'guardian' | 'account' | 'privacy' | 'notifications' | 'device_data' | 'hoi_nhanh' | 'mat_khau_gia_dinh' | 'quy_tac_gia_dinh' | 'ho_so_vu_viec' | 'ho_so_72h_xuat' | 'kiem_tra_truoc_khi_di' | 'ra_da_thu_doan' | 'cong_dong' | 'doi_phan_ung' | 'so_ngan_hang' | 'theo_doi_72h' | 'tro_ly' | 'ghep_con_chau' | 'con_cai_giup' | 'chia_khoa' | 'ngan_hang_mo_phong' | 'trung_tam_bao_ve' | 'cuu_giu' | 'thoat_an_toan' | 'ban_phim' | 'gop_y' | 'thu_ky' | 'phong_thu_bgk' | 'the_binh_tinh' | 'soi_anh';
 
 /**
  * MỘT NGƯỜI THÂN TRONG VÒNG TRÒN GIA ĐÌNH.
@@ -973,6 +983,9 @@ export default function App() {
     });
   };
 
+  const [anhSoi, setAnhSoi] = useState<AnhSoi | null>(null);
+  useEffect(() => { void guiNeuToiHan(); }, []);
+
   const handleAnalyze = async (
     text: string,
     image?: string | null,
@@ -1117,6 +1130,8 @@ export default function App() {
       clearTimeout(dongHo);
       setBuocDangLam(null);
       if (finalResult) {
+        // Ghi TRƯỚC khi dựng màn kết quả: khối chuỗi đọc trạng thái đúng một lần lúc dựng.
+        if (!finalResult.khongGoiDuocMayChu) ghiChuoiPhien(Array.isArray(finalResult.maLyDo) ? finalResult.maLyDo : [], finalResult.canThiep === 'RECOVERY');
         setAnalyzeResult(finalResult);
         /*
          * §6.11 — BỘ NHỚ VỤ VIỆC (24/9/2026). Chạy SAU khi kết quả đã hiện: đây là
@@ -1126,6 +1141,14 @@ export default function App() {
          */
         if (text.trim() && !finalResult.khongGoiDuocMayChu && typeof finalResult.nhan === 'string') {
           void kiemVuViec(text, finalResult).then((cau) => setCauHoiVuViec(cau));
+        }
+        /*
+         * Ra-đa cộng đồng: GHI TẠM TRÊN MÁY, chưa gửi gì. Hàm này tự bỏ qua khi bác
+         * chưa bật. Gửi (sau khi làm nhiễu) chỉ xảy ra lúc mở app — `guiNeuToiHan`.
+         */
+        if (finalResult.nhan === 'CAO' || finalResult.nhan === 'NGHI_NGO') {
+          ghiCho(Array.isArray(finalResult.maLyDo) ? finalResult.maLyDo : [],
+            finalResult.nhan === 'CAO' ? trichTenMienTaiMay(text).map((x) => x.host) : []);
         }
         // Luồng hai phía ở bản web: chỉ gửi về dashboard Guardian một bản tóm
         // tắt, không lưu nguyên văn nội dung Bác đã nói hoặc ảnh đã quét.
@@ -1331,6 +1354,12 @@ export default function App() {
             canhBaoCoPilot: coPilotMode,
           });
           setView('warning');
+          return;
+        }
+        // Lối "Soi biên lai" trong bảng chia sẻ: ảnh KHÔNG đi qua `handleAnalyze`, không gửi lên máy chủ.
+        if (d.loiTat === 'soi-bien-lai') {
+          if (d.anh) setAnhSoi({ anh: d.anh, dauTep: d.dauTep, rong: d.rong, cao: d.cao });
+          setView('soi_anh');
           return;
         }
         if (d.loiTat === 'kiem-link' && d.vanBan) {
@@ -1909,8 +1938,11 @@ export default function App() {
           */}
           {/* Nền kẻ ô caro — nằm dưới hai đốm sáng, cùng lớp -z-10 (người dùng duyệt 24/9/2026). */}
           <div className="absolute inset-0 -z-10 nen-caro pointer-events-none select-none" aria-hidden="true"></div>
-          <div className="absolute -z-10 top-[-5%] left-[-10%] w-72 h-72 bg-white opacity-60 rounded-full blur-3xl pointer-events-none select-none"></div>
-          <div className="absolute -z-10 bottom-1/4 right-[-20%] w-80 h-80 bg-[#d8b4fe] opacity-30 rounded-full blur-[80px] pointer-events-none select-none"></div>
+          {/* Bọc trong khung cắt riêng (23/12/2026): đốm lòi ra ngoài làm khung rộng 450px trên màn 375px, gõ chữ là trình duyệt đẩy cả màn sang trái 75px mà bác không kéo lại được. */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10" aria-hidden="true">
+            <div className="absolute -z-10 top-[-5%] left-[-10%] w-72 h-72 bg-white opacity-60 rounded-full blur-3xl pointer-events-none select-none"></div>
+            <div className="absolute -z-10 bottom-1/4 right-[-20%] w-80 h-80 bg-[#d8b4fe] opacity-30 rounded-full blur-[80px] pointer-events-none select-none"></div>
+          </div>
           
           {/*
             ⚠️ MỘT MÀN HỎNG THÌ CHỈ MÀN ĐÓ HIỆN LỖI.
@@ -2028,6 +2060,8 @@ export default function App() {
             {view === 'learn' && <KhungTaiTre t={t}><LearnView setView={setView} t={t} lang={lang} onTriggerEmergency={triggerEmergencyAlert} /></KhungTaiTre>}
             {view === 'login' && <LoginView setView={setView} t={t} lang={lang} onDangNhapXong={setHoSo} userRole={userRole} setUserRole={setUserRole} />}
             {view === 'add_family' && <AddFamilyView setView={setView} t={t} setFamilyMembers={setFamilyMembers} />}
+            {view === 'soi_anh' && <SoiAnh setView={setView} lang={lang} san={anhSoi} onDaLay={() => setAnhSoi(null)} />}
+            {view === 'the_binh_tinh' && <TheBinhTinh setView={setView} lang={lang} familyMembers={familyMembers} />}
             {view === 'mat_khau_gia_dinh' && <MatKhauGiaDinh setView={setView} t={t} lang={lang} />}
             {view === 'quy_tac_gia_dinh' && <ManDatQuyTac setView={setView} t={t} lang={lang} />}
             {view === 'doi_phan_ung' && <ManDoiPhanUng setView={setView} t={t} lang={lang} />}
@@ -2067,7 +2101,7 @@ export default function App() {
               }} />}
             {view === 'guardian' && <GuardianView setView={setView} t={t} lang={lang} setUserRole={setUserRole} isDesktop={false} isLoggedIn={isLoggedIn} onAnalyze={handleAnalyze} familyMembers={familyMembers} onTriggerEmergency={triggerEmergencyAlert} />}
             {view === 'account' && <AccountView setView={setView} t={t} hoSo={hoSo} onDangXuat={dangXuat} onLuuTen={async (ten) => setHoSo(await suaHoSoTaiKhoan({ ten }))} />}
-            {view === 'privacy' && <PrivacyView setView={setView} t={t} />}
+            {view === 'privacy' && <ManQuyenRiengTu t={t} quayLai={() => setView('profile')} xoaLichSu={() => setHistoryItems([])} />}
             {view === 'notifications' && (
               <NotificationsView 
                 setView={setView} 
@@ -2086,7 +2120,7 @@ export default function App() {
                 setShowInAppBanner={setShowInAppBanner}
               />
             )}
-            {view === 'device_data' && <DeviceDataView setView={setView} t={t} />}
+            {view === 'device_data' && <ManDuLieuThietBi t={t} quayLai={() => setView('profile')} moQuyenRiengTu={() => setView('privacy')} />}
             {view === 'hoi_nhanh' && <HoiNhanhView setView={(v) => { if (v !== 'hoi_nhanh') setTuDongHoiCon(false); setView(v); }} t={t} lang={lang} onTriggerEmergency={triggerEmergencyAlert} familyMembers={familyMembers} tuDongHoiCon={tuDongHoiCon} />}
             {view === 'settings' && (
               <SettingsView
@@ -2171,10 +2205,10 @@ export default function App() {
                   vừa bắt mắt phải đi từ giữa màn xuống tận đáy mỗi lần đổi mục —
                   còn trên máy tính thì chỗ người ta nhìn đầu tiên là đỉnh màn.
                 */
-                className="absolute bottom-0 left-0 w-full px-4 pb-6 pt-10 bg-gradient-to-t from-[#cfb8f8] via-[#e2d2f9]/80 to-transparent z-50 pointer-events-none
+                className="absolute bottom-0 left-0 w-full px-[16px] pb-6 pt-10 bg-gradient-to-t from-[#cfb8f8] via-[#e2d2f9]/80 to-transparent z-50 pointer-events-none
                   lg:static lg:order-first lg:w-full lg:h-auto lg:shrink-0 lg:px-8 lg:pt-5 lg:pb-3 lg:bg-none"
               >
-                <div className="bg-gradient-to-r from-[#9e76ea] via-[#ad8af0] to-[#9e76ea] rounded-full p-[6px] px-3 sm:px-4 flex justify-between items-center shadow-[0_15px_30px_rgba(90,30,160,0.3)] border border-white/20 h-16 sm:h-18 max-w-lg sm:max-w-xl mx-auto relative overflow-hidden pointer-events-auto
+                <div className="bg-gradient-to-r from-[#9e76ea] via-[#ad8af0] to-[#9e76ea] rounded-full p-[6px] px-[4px] min-[400px]:px-3 sm:px-4 flex justify-between items-center shadow-[0_15px_30px_rgba(90,30,160,0.3)] border border-white/20 h-16 sm:h-18 max-w-lg sm:max-w-xl mx-auto relative overflow-hidden pointer-events-auto
                   lg:justify-center lg:gap-2 lg:h-[4.25rem] lg:max-w-3xl lg:rounded-full lg:px-3 lg:shadow-[0_10px_28px_rgba(90,30,160,0.22)]">
                   <div className="absolute inset-0 bg-gradient-to-t from-white/10 to-transparent pointer-events-none"></div>
                   
@@ -2203,7 +2237,7 @@ export default function App() {
                         className={`relative z-10 transition-all duration-300 flex items-center justify-center rounded-full active:scale-95 shrink-0
                           lg:rounded-full lg:px-5 lg:h-[3.4rem] lg:gap-2.5 lg:w-auto ${
                           isActive
-                            ? 'bg-white/25 shadow-[0_0_20px_rgba(255,255,255,0.4)] text-white px-2.5 min-[375px]:px-3.5 h-[52px] sm:h-[3.6rem] lg:bg-white lg:text-[#6d28d9] lg:shadow-md'
+                            ? 'bg-white/25 shadow-[0_0_20px_rgba(255,255,255,0.4)] text-white px-2.5 min-[375px]:px-[8px] min-[400px]:px-3.5 h-[52px] sm:h-[3.6rem] lg:bg-white lg:text-[#6d28d9] lg:shadow-md'
                             : 'text-white/70 hover:text-white w-[52px] h-[52px] sm:w-[3.6rem] sm:h-[3.6rem] lg:text-white/85 lg:hover:bg-white/20 lg:w-auto'
                         }`}
                         /*
@@ -4657,53 +4691,6 @@ function AccountView({ setView, t, hoSo, onDangXuat, onLuuTen }: {
   );
 }
 
-// --- Privacy View ---
-function PrivacyView({ setView, t }: { setView: (v: ViewState) => void, t: any }) {
-  return (
-    <motion.div 
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -20 }}
-      className="absolute inset-0 z-50 bg-[#f8f4ff] flex flex-col items-center justify-start overflow-hidden px-6 pt-12"
-    >
-      <button aria-label={t("Quay lại")} 
-        onClick={() => setView('profile')}
-        className="absolute top-6 left-6 p-2 bg-white/60 rounded-full shadow-sm text-[#6d28d9] active:scale-95 transition-all"
-      >
-        <ChevronLeft size={24} />
-      </button>
-      <h2 className="text-3xl font-black text-[#3b1d7d] mt-2 mb-10">{t("Quyền riêng tư")}</h2>
-      
-      <div className="w-full max-w-[360px] flex flex-col gap-4">
-         <div className="bg-white rounded-[20px] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065]">
-            <h3 className="font-bold text-[#1e1b4b] mb-4 text-[16px]">{t("Quản lý dữ liệu")}</h3>
-            <div className="flex flex-col gap-4">
-               <button className="flex items-center gap-3 active:scale-95 transition-transform text-left">
-                  <div className="w-10 h-10 rounded-full bg-[#f3e8ff] flex items-center justify-center text-[#6d28d9]">
-                    <Download size={20} />
-                  </div>
-                  <div>
-                    <span className="block font-bold text-[#1e1b4b] text-[15px]">{t("Xuất dữ liệu")}</span>
-                    <span className="block text-[14px] text-[#6b7280]">{t("Tải xuống toàn bộ lịch sử kiểm tra")}</span>
-                  </div>
-               </button>
-               <div className="w-full h-[1px] bg-[#f1f5f9]"></div>
-               <button className="flex items-center gap-3 active:scale-95 transition-transform text-left">
-                  <div className="w-10 h-10 rounded-full bg-[#fee2e2] flex items-center justify-center text-[#ef4444]">
-                    <Trash2 size={20} />
-                  </div>
-                  <div>
-                    <span className="block font-bold text-[#ef4444] text-[15px]">{t("Xóa dữ liệu")}</span>
-                    <span className="block text-[14px] text-[#6b7280]">{t("Xóa vĩnh viễn tài khoản và lịch sử")}</span>
-                  </div>
-               </button>
-            </div>
-         </div>
-      </div>
-    </motion.div>
-  );
-}
-
 // --- Notifications View ---
 /**
  * CỬA SỔ NỔI CỦA BẢN APK — quyền `SYSTEM_ALERT_WINDOW`.
@@ -6107,96 +6094,10 @@ function NotificationsView({
         <span>{t('Bắn thử một thông báo ra máy')}</span>
       </button>
 
-      {/* 6. Other Standard Alert Toggles */}
-      <div className="w-full max-w-[420px] bg-white rounded-[24px] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065]">
-        <h4 className="text-[14px] font-bold text-slate-400 uppercase tracking-wider mb-4">{t("Các thông báo an toàn khác")}</h4>
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between">
-            <div className="flex flex-col pr-2">
-              <span className="font-bold text-[#1e1b4b] text-[14px]">{t("Cảnh báo rủi ro tức thì")}</span>
-              <span className="text-[#64748b] text-[14px]">{t("Thông báo chuông khi phát hiện bẫy lừa đảo")}</span>
-            </div>
-            <div className="w-12 h-7 bg-[#8b5cf6] rounded-full relative shadow-inner shrink-0">
-              <div className="absolute right-1 top-1 w-5 h-5 bg-white rounded-full shadow-sm"></div>
-            </div>
-          </div>
-          
-          <div className="w-full h-[1px] bg-[#f1f5f9]"></div>
-          
-          <div className="flex items-center justify-between">
-            <div className="flex flex-col pr-2">
-              <span className="font-bold text-[#1e1b4b] text-[14px]">{t("Thông báo từ người thân")}</span>
-              <span className="text-[#64748b] text-[14px]">{t("Nhận tin nhắn hỗ trợ từ con cháu")}</span>
-            </div>
-            <div className="w-12 h-7 bg-[#8b5cf6] rounded-full relative shadow-inner shrink-0">
-              <div className="absolute right-1 top-1 w-5 h-5 bg-white rounded-full shadow-sm"></div>
-            </div>
-          </div>
-          
-          <div className="w-full h-[1px] bg-[#f1f5f9]"></div>
-          
-          <div className="flex items-center justify-between">
-            <div className="flex flex-col pr-2">
-              <span className="font-bold text-[#1e1b4b] text-[14px]">{t("Cập nhật thủ đoạn mới")}</span>
-              <span className="text-[#64748b] text-[14px]">{t("Bản tin cảnh giác phòng chống tội phạm")}</span>
-            </div>
-            <div className="w-12 h-7 bg-[#8b5cf6] rounded-full relative shadow-inner shrink-0">
-              <div className="absolute right-1 top-1 w-5 h-5 bg-white rounded-full shadow-sm"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-// --- Device Data View ---
-function DeviceDataView({ setView, t }: { setView: (v: ViewState) => void, t: any }) {
-  return (
-    <motion.div 
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -20 }}
-      className="absolute inset-0 z-50 bg-[#f8f4ff] flex flex-col items-center justify-start overflow-hidden px-6 pt-12"
-    >
-      <button aria-label={t("Quay lại")} 
-        onClick={() => setView('profile')}
-        className="absolute top-6 left-6 p-2 bg-white/60 rounded-full shadow-sm text-[#6d28d9] active:scale-95 transition-all"
-      >
-        <ChevronLeft size={24} />
-      </button>
-      <h2 className="text-3xl font-black text-[#3b1d7d] mt-2 mb-10 text-center">{t("Dữ liệu thiết bị")}</h2>
-      
-      <div className="w-full max-w-[360px] bg-white rounded-[20px] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065]">
-         <div className="flex flex-col items-center mb-6">
-            <div className="w-20 h-20 rounded-full bg-[#f3e8ff] flex items-center justify-center mb-3">
-               <Database size={32} className="text-[#8b5cf6]" />
-            </div>
-            <span className="font-black text-[#1e1b4b] text-[24px]">24.5 MB</span>
-            <span className="text-[#64748b] text-[14px]">{t("Dung lượng đã sử dụng")}</span>
-         </div>
-         
-         <div className="flex flex-col gap-4">
-            <div className="flex justify-between items-center text-[14px]">
-               <span className="text-[#64748b]">{t("Lịch sử kiểm tra (Lưu tạm)")}</span>
-               <span className="font-bold text-[#1e1b4b]">12.0 MB</span>
-            </div>
-            <div className="flex justify-between items-center text-[14px]">
-               <span className="text-[#64748b]">{t("Bộ nhớ cache hệ thống")}</span>
-               <span className="font-bold text-[#1e1b4b]">8.5 MB</span>
-            </div>
-            <div className="flex justify-between items-center text-[14px]">
-               <span className="text-[#64748b]">{t("Cài đặt & Tùy chọn")}</span>
-               <span className="font-bold text-[#1e1b4b]">4.0 MB</span>
-            </div>
-         </div>
-         
-         <div className="w-full h-[1px] bg-[#f1f5f9] my-6"></div>
-         
-         <button className="w-full py-4 bg-[#f8f4ff] text-[#6d28d9] rounded-[16px] font-bold text-[15px] active:bg-[#f3e8ff] transition-colors">
-            {t("Xóa bộ nhớ đệm")}
-         </button>
-      </div>
+      {/*
+        ĐÃ BỎ THẺ "CÁC THÔNG BÁO AN TOÀN KHÁC" — 23/12/2026. Ba công tắc trong đó là hình vẽ luôn ở
+        thế "bật", bấm không đổi gì: màn hình khai thứ không ai kiểm (§4.3).
+      */}
     </motion.div>
   );
 }
@@ -6316,7 +6217,7 @@ function ProfileView({ setView, t, isLoggedIn, hoSo, onDangXuat }: {
              </button>
           </div>
 
-          <button className="w-full mt-6 py-4 bg-gradient-to-r from-[#8b5cf6] to-[#7c3aed] text-white rounded-[20px] font-bold text-[16px] shadow-lg shadow-[#8b5cf6]/30 flex items-center justify-center gap-2 active:scale-95 transition-transform">
+          <button type="button" onClick={() => setView('account')} className="w-full mt-6 py-4 bg-gradient-to-r from-[#8b5cf6] to-[#7c3aed] text-white rounded-[20px] font-bold text-[16px] shadow-lg shadow-[#8b5cf6]/30 flex items-center justify-center gap-2 active:scale-95 transition-transform">
              <Settings size={20} /> {t("Chỉnh sửa hồ sơ")}
           </button>
         </>
@@ -6433,6 +6334,20 @@ function SettingsView({
         Đặt ở Cài đặt chứ không đặt ở trang chủ: đây là thứ dùng lúc bình tĩnh,
         không phải lúc đang bị thúc. Trang chủ giữ cho đúng một việc — kiểm.
       */}
+      <button
+        onClick={() => setView('soi_anh')}
+        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
+      >
+        <div className="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-300 flex items-center justify-center text-sky-900 shrink-0">
+          <FileText size={24} />
+        </div>
+        <div className="flex-1 min-w-0">
+          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{tra(SOI_ANH, 'TIEU_DE', lang)}</h3>
+          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">{tra(SOI_ANH, 'MO_TA_MUC', lang)}</p>
+        </div>
+        <ChevronRight size={20} className="text-slate-500 shrink-0" />
+      </button>
+
       <button
         onClick={() => setView('kiem_tra_truoc_khi_di')}
         className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
@@ -6717,6 +6632,8 @@ function SettingsView({
           </div>
         </div>
       )}
+
+      <ChonGiongDoc lang={lang} />
 
       <div className="w-full max-w-[360px] bg-white rounded-3xl p-6 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6">
         <h3 className="text-lg font-bold text-[#4c1d95] mb-3">{t("nhan_co_chu")}</h3>
@@ -7013,8 +6930,10 @@ function IntroView({
       </div>
 
       {/* Decorative ambient background */}
-      <div className="absolute top-[-10%] left-[-10%] w-60 h-60 bg-white rounded-full blur-3xl pointer-events-none select-none"></div>
-      <div className="absolute bottom-[20%] right-[-20%] w-80 h-80 bg-[#d8b4fe]/25 rounded-full blur-3xl pointer-events-none select-none"></div>
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div className="absolute top-[-10%] left-[-10%] w-60 h-60 bg-white rounded-full blur-3xl pointer-events-none select-none"></div>
+        <div className="absolute bottom-[20%] right-[-20%] w-80 h-80 bg-[#d8b4fe]/25 rounded-full blur-3xl pointer-events-none select-none"></div>
+      </div>
 
       {/* Slide Content */}
       <div className="flex-1 flex flex-col items-center justify-center px-4 relative z-10 overflow-hidden min-h-0 pointer-events-none select-none">
@@ -8935,6 +8854,19 @@ export function WarningView({
                 : (nhanChu ?? t('Chưa có kết quả'))}
         </h1>
         {/*
+          GỌI TÊN CHIÊU — 23/12/2026. Một dòng, không phải một khối: người dùng đã báo màn
+          gấp "nhiều chữ". Có tên thì bác kể lại được cho con cháu và tra được trên báo.
+          ⚠️ "GIỐNG chiêu", không phải "đây là" (§11 — không quy kết ai). Chỉ hiện khi
+          bộ luật đã ra NGHI_NGO/CAO, và ẩn ở màn phục hồi: người vừa mất tiền không
+          cần đọc tên chiêu mình vừa mắc.
+        */}
+        {(nhan === 'CAO' || nhan === 'NGHI_NGO') && !tuBamDung && !dangPhucHoi && !canRecovery && !khongGoiDuoc
+          && tra(HO_KICH_BAN, result?.hoKichBan ?? '', lang) && (
+          <p data-vai-tro="ten-chieu" className="text-[17px] font-bold text-white text-center leading-snug mb-2">
+            {t('Giống chiêu: {ten}').replace('{ten}', tra(HO_KICH_BAN, result?.hoKichBan ?? '', lang) ?? '')}
+          </p>
+        )}
+        {/*
           §6.11 — BỘ NHỚ VỤ VIỆC (24/9/2026). Kết quả này đã xét CẢ VỤ bác xác nhận
           — nói ra, để bác hiểu vì sao tin ngắn này lại có mức đó.
         */}
@@ -9008,26 +8940,31 @@ export function WarningView({
                 tự dán vào, lúc đó không có ai ở đầu dây.
                 ⚠️ Đứng DƯỚI nút gọi — hành động trước, chữ sau (test thứ tự màn gấp).
               */}
-              <div data-vai-tro="cau-noi-voi-nguoi-goi" className="w-full rounded-[18px] bg-black/30 border-2 border-white/30 px-4 py-3 text-center">
+              <div data-vai-tro="cau-noi-voi-nguoi-goi" className={`${KHUNG_TOI} text-center`}>
                 <p className="text-[15px] font-bold text-white/85 leading-snug">{t('Đang nghe máy thì nói:')}</p>
                 <p className="text-[21px] font-black text-white leading-snug">“{t('Để tôi hỏi con rồi gọi lại.')}”</p>
                 {result?.hoKichBan === 'gia_danh_cong_an' && (
-                  <p className="mt-1.5 text-[15px] font-bold text-amber-200 leading-snug">
+                  <p className="mt-1.5 text-[17px] font-bold text-amber-200 leading-snug">
                     “{t('Tôi đang ghi âm. Con tôi sẽ ra Công an phường xác minh. Đọc rõ số hiệu CAND.')}”
                   </p>
                 )}
                 {result?.hoKichBan === 'gia_danh_ngan_hang' && (
-                  <p className="mt-1.5 text-[15px] font-bold text-amber-200 leading-snug">
+                  <p className="mt-1.5 text-[17px] font-bold text-amber-200 leading-snug">
                     “{t('Tôi sẽ cúp máy và tự gọi số tổng đài in ở mặt sau thẻ ngân hàng.')}”
                   </p>
                 )}
                 {result?.hoKichBan === 'chiem_quyen_thiet_bi' && (
-                  <p className="mt-1.5 text-[15px] font-bold text-amber-200 leading-snug">
+                  <p className="mt-1.5 text-[17px] font-bold text-amber-200 leading-snug">
                     “{t('Tôi không cài ứng dụng ngoài và không chia sẻ màn hình. Để tôi hỏi con đã.')}”
                   </p>
                 )}
+                {CAU_NOI_THEO_HO[result?.hoKichBan ?? ''] && (
+                  <p className="mt-1.5 text-[17px] font-bold text-amber-200 leading-snug">
+                    “{t(CAU_NOI_THEO_HO[result?.hoKichBan ?? ''])}”
+                  </p>
+                )}
                 {(result?.hoKichBan === 'gia_danh_nguoi_than' || result?.hoKichBan === 'tai_khoan_nguoi_than_bi_chiem' || result?.hoKichBan === 'bao_tin_nguoi_than_gap_nan') && (
-                  <p className="mt-1.5 text-[15px] font-bold text-amber-200 leading-snug">
+                  <p className="mt-1.5 text-[17px] font-bold text-amber-200 leading-snug">
                     “{t('Đọc đúng mật hiệu gia đình hôm nay đi, rồi tôi mới tin.')}”
                   </p>
                 )}
@@ -9067,7 +9004,7 @@ export function WarningView({
                       }
                     } catch { /* ignore */ }
                   }}
-                  className="mt-2 w-full min-h-[48px] rounded-[14px] bg-white/15 hover:bg-white/25 text-white border border-white/35 font-bold text-[15px] px-3 py-1.5"
+                  className={`${NUT_PHU_TOI} mt-3`}
                 >
                   {t('Phát tiếng chuông cửa làm cớ cúp máy')}
                 </button>
@@ -9381,6 +9318,13 @@ export function WarningView({
           một quy tắc an toàn ngay dưới dòng đó là tự tạo ra một cảnh báo mà bộ
           luật không hề đưa ra.
         */}
+        {/* Ba hình + nhịp thở: dưới nút gọi (hành động trước), trên mọi khối chữ. */}
+        {(laCao || laNghiNgo) && !khongGoiDuoc && (
+          <>
+            <BaHinh lang={lang} />
+            <NhipTho lang={lang} />
+          </>
+        )}
         {duocHienQuyTac(nhan) && quyTacNha && (
           <KhoiQuyTac
             quyTac={quyTacNha}
@@ -9517,6 +9461,21 @@ export function WarningView({
           Ở các mức khác (Nghi ngờ / đường xác minh) nó vẫn hiện thẳng như cũ,
           vì ở đó bằng chứng CHÍNH LÀ việc cần làm: đọc rồi tự xác minh.
         */}
+        {!manGapGap && !laDienTap && !khongGoiDuoc && !tuBamDung && (
+          <>
+            <CanhBaoLuaLanHai maLyDo={result?.maLyDo ?? []} daMatTien={canRecovery} lang={lang} />
+            <ChuoiPhien lang={lang} />
+            {!laChuaThay && <HoiNguoiThan nhan={nhan ?? null} maLyDo={result?.maLyDo ?? []} vanBan={result?.queryText ?? ''} lang={lang} />}
+          </>
+        )}
+        {!manGapGap && (
+          <CauDangNgo
+            nhan={nhan ?? null}
+            vanBan={result?.queryText ?? ''}
+            hoKichBan={hoKichBanHienTai}
+            lang={lang}
+          />
+        )}
         {!manGapGap && (
           <CanhBaoChinhThuc
             nhan={nhan ?? null}
@@ -9590,7 +9549,7 @@ export function WarningView({
           Hàng rào mới: `test/chua-kiem-duoc-bang-co-nhan.test.js`.
         */}
         {chuaKiem.length > 0 && (
-          <div className="w-full bg-black/45 border-2 border-white/40 rounded-2xl p-4 backdrop-blur-md">
+          <div className={KHUNG_TOI}>
             <div className="flex items-center gap-2 mb-2">
               <EyeOff size={24} className="text-white shrink-0" />
               <span className="text-[25px] font-black text-white leading-tight">
@@ -9842,7 +9801,7 @@ export function WarningView({
           <button
             onClick={() => setMoThem((v) => !v)}
             aria-expanded={moThem}
-            className="w-full min-h-[52px] py-2.5 px-3 rounded-2xl text-[15px] font-bold bg-white/15 hover:bg-white/25 text-white border border-white/25 backdrop-blur-md active:scale-98 transition-all flex items-center justify-center gap-1.5 mb-2"
+            className={NUT_PHU_TOI}
           >
             <span>{moThem ? t('Ẩn bớt') : t('Xem thêm')}</span>
             <ChevronRight size={16} className={moThem ? 'rotate-90 transition-transform' : 'transition-transform'} />
@@ -9878,6 +9837,21 @@ export function WarningView({
             </details>
           );
         })()}
+        {manGapGap && !laDienTap && !khongGoiDuoc && !tuBamDung && (
+          <>
+            <CanhBaoLuaLanHai maLyDo={result?.maLyDo ?? []} daMatTien={canRecovery} lang={lang} />
+            <ChuoiPhien lang={lang} />
+            {!laChuaThay && <HoiNguoiThan nhan={nhan ?? null} maLyDo={result?.maLyDo ?? []} vanBan={result?.queryText ?? ''} lang={lang} />}
+          </>
+        )}
+        {manGapGap && (
+          <CauDangNgo
+            nhan={nhan ?? null}
+            vanBan={result?.queryText ?? ''}
+            hoKichBan={hoKichBanHienTai}
+            lang={lang}
+          />
+        )}
         {manGapGap && (
           <CanhBaoChinhThuc
             nhan={nhan ?? null}

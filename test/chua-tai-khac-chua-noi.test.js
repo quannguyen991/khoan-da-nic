@@ -77,7 +77,8 @@ test('máy chủ: bộ đếm theo tài khoản đứng SAU canPhien ở mọi �
 });
 
 test('giao diện: tải hỏng nói "chưa tải được", không mời nối lại, không bật "xem thử", và tự thử lại', () => {
-  const G = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'Guardian.tsx'), 'utf8');
+  const G = fs.readFileSync(path.join(__dirname, '..', 'src', 'components', 'Guardian.tsx'), 'utf8')
+    .replace(/\r\n/g, '\n');   // Windows + autocrlf: tệp lưu CRLF, chuỗi so bên dưới viết \n
   assert.match(G, /useState<'dang_tai' \| 'loi' \| 'xong'>\(coPhien \? 'dang_tai' : 'xong'\)/);
   // Lỗi tải ⇒ trạng thái 'loi' và hẹn thử lại, giãn dần.
   const i = G.indexOf('const tai = () => {');

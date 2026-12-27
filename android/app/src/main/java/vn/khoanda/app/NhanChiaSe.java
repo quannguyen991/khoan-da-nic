@@ -62,6 +62,9 @@ public final class NhanChiaSe {
         public String anh;
         /** Lối tắt bác vừa bấm, ví dụ `dang-bi-goi`. */
         public String loiTat;
+        /** Lối `soi-bien-lai`: 64 KB đầu của tệp GỐC. Nén lại JPEG là mất dấu phần mềm, nên phải lấy trước. */
+        public String dauTep;
+        public int rong, cao;
         /** Các mã enum cờ quyền rủi ro an toàn từ query `?riskFlags=...` (không mang tên gói/PII). */
         public List<String> riskFlags;
         /**
@@ -143,9 +146,14 @@ public final class NhanChiaSe {
             r.vanBan = chu.length() > 5000 ? chu.substring(0, 5000) : chu;
         }
 
+        // Mục "Soi biên lai" (activity-alias) trong bảng chia sẻ: web giữ ảnh trên máy, không gửi đi.
+        boolean soiBienLai = intent.getComponent() != null && intent.getComponent().getClassName().endsWith(".SoiBienLai");
+        if (soiBienLai) { r.loiTat = "soi-bien-lai"; r.vanBan = null; }
+
         Uri uri = layUriAnhDauTien(intent);
         if (uri != null) {
             try {
+                if (soiBienLai) docDauTep(uri, kho, r);
                 r.anh = docAnh(uri, kho);
                 if (r.anh == null) r.maLoi = "ANH_QUA_LON";
             } catch (SecurityException e) {
@@ -157,8 +165,24 @@ public final class NhanChiaSe {
         }
 
         // Không có gì dùng được VÀ không có lỗi nào ⇒ intent này không liên quan.
-        if (r.vanBan == null && r.anh == null && r.maLoi == null) return null;
+        if (r.vanBan == null && r.anh == null && r.maLoi == null && r.loiTat == null) return null;
         return r;
+    }
+
+    private static void docDauTep(Uri uri, ContentResolver kho, KetQua r) {
+        try (InputStream in = kho.openInputStream(uri)) {
+            if (in == null) return;
+            byte[] b = new byte[64 * 1024];
+            int n = 0, k;
+            while (n < b.length && (k = in.read(b, n, b.length - n)) > 0) n += k;
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inJustDecodeBounds = true;
+            BitmapFactory.decodeByteArray(b, 0, n, o);
+            if (o.outWidth <= 0) return;      // web sẽ khai "chưa kiểm được dấu tệp"
+            r.rong = o.outWidth;
+            r.cao = o.outHeight;
+            r.dauTep = Base64.encodeToString(b, 0, n, Base64.NO_WRAP);
+        } catch (Exception ignored) { }
     }
 
     private static String layChuTuClipData(Intent intent) {

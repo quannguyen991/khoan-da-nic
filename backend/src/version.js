@@ -10,12 +10,39 @@
  */
 module.exports = {
   ANALYSIS_VERSION: '1.0.0',
-  REGISTRY_VERSION: '1.2.0',   // 58 tín hiệu Phụ lục A + MAN_ANALYZER_INJECTION (5/9)
+  REGISTRY_VERSION: '1.4.0',   // 58 tín hiệu Phụ lục A + MAN_ANALYZER_INJECTION (5/9)
                                // 1.1.0 (24/9/2026): 63 — thêm FIN_MISTAKEN_TRANSFER_REDIRECT,
                                //   FIN_ACCOUNT_OPENING_FOR_OTHERS, CRED_ID_BIOMETRIC_DOCS,
                                //   DEV_SIM_SWAP_ESIM (người dùng duyệt)
                                // 1.2.0 (24/9/2026): 64 — thêm MAN_HEALTH_MIRACLE_CLAIM
-  RULE_VERSION: '1.6.14',      // cap nhóm + 26 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+                               // 1.3.0 (23/12/2026): 67 — thêm MAN_STRANGER_DEMAND, FIN_PROXY_PURCHASE,
+                               //   OFF_SPIRITUAL_FEE; cả ba `direct-only`, KHÔNG vào lời nhắc AI
+                               // 1.4.0 (23/12/2026): 73 — thêm sáu tín hiệu mồi (WEB_LINK_LURE, MAN_TOO_GOOD_OFFER,
+                               //   MAN_COLD_APPROACH, FIN_UNORDERED_PARCEL, FIN_RECEIPT_SCREENSHOT, FIN_CHARITY_PLEA)
+  RULE_VERSION: '2.3.0',       // cap nhóm + 38 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+                               // 2.3.0 (27/12/2026): VN-Canon v1 (`vn-canon.js`): lượt khớp THÊM cho ký tự thay chữ, teencode, giọng
+                               //   ba miền; phép hợp mức luật ⊔ AI (`hop-muc.js`). Không đổi trọng số, ngưỡng, tổ hợp, chốt chặn.
+                               //   14.664 tin (gồm bộ SMS công khai): 3 tin đổi mức, cả 3 đúng nhãn vàng, 0 tin lành bị nâng.
+                               // 2.2.0 (23/12/2026): BỚT BÁO OAN. Xét bối cảnh lành của cả tin (`loi-ke-lanh.js`), sửa khớp nhầm giữa chữ ("ngày"/"ngay", "liên hệ"/"liền").
+                               // 2.1.0 (23/12/2026): KHUNG BA PHẦN (khối W14: ai xưng · cớ gì · đòi gì), "đóng trước để được
+                               // nhận", 5 cộng hưởng, thu hẹp mẫu đọc nhầm tin nhà mạng và tin mã OTP.
+                               // 2.0.0 (23/12/2026): TIN MỒI. Khối W13 kiểu mẫu ghép ý (`cung`/`khong`/`canLink`), sáu tín
+                               //   hiệu 20 điểm (một mình chỉ tới Nghi ngờ), sáu họ mới, +4 tổ hợp (bait+transfer, transfer+secrecy+pressure,
+                               //   linklure+credential, giftcard+pressure). Tiếng Việt không dấu có chữ "can/the" không còn
+                               //   bị coi là tiếng Anh. "nhà mạng không gọi điện yêu cầu đọc mã" không còn bị đếm là lời đòi.
+                               //   Không đổi ngưỡng, trần, chốt chặn. Số đo: eval/g4-12-2026/README.md.
+                               // 1.9.0 (23/12/2026): đọc LỜI BÁC KỂ LẠI (khối W11: "nó biểu má…", số tiền bằng chữ,
+                               //   tiếng miền Nam) và cách nói vòng (W12); +3 tín hiệu chỉ luật bật; +2 tổ hợp
+                               //   strangerdemand+credential / +transfer. Không đổi ngưỡng, trần, chốt chặn.
+                               //   Số đo nửa chưa đọc: xem eval/luyen-12-2026/README.md.
+                               // 1.8.0 (23/12/2026), người dùng duyệt: "bản đọc liền" — khớp thêm một lượt trên chữ
+                               //   đã nối dòng ngắt giữa câu, gỡ dấu chen, tách chữ dính (chỉ THÊM tín hiệu);
+                               //   tổ hợp authority+cutoff ("bắt cóc online" chưa đòi tiền); hoKichBan gọi tên
+                               //   theo thủ đoạn khi tin không xưng danh ai. Không đổi trọng số, ngưỡng, chốt chặn.
+                               // 1.7.0 (23/12/2026): khối W10 viết theo cấu trúc câu (vi-VN@1.7.0, en-US), sửa mẫu khớp nhầm
+                               //   giữa từ (vinaPHIm, viNAPhone, bảo mật, bảo trì, security deposit khi trả nhà).
+                               //   Không đổi trọng số, ngưỡng, tổ hợp, chốt chặn. Bộ mù eval/kiem-mu: 36 → 38/90;
+                               //   kiem-moi và doi-chung đã bị đọc khi sửa nên là bộ hồi quy. Regex biên dịch một lần.
                                // 1.6.14 (19/12/2026): Wave 9 — sửa "báo" khớp nhầm "bảo vệ" (CRED_OTP_SHARE),
                                //   hàng rào cảnh báo chéo đoạn (chỉ tắt khi không có lệnh đòi/URL ở mọi đoạn),
                                //   không cắt câu ở đuôi tệp (.apk/.exe/...) và TLD (.xyz/.top/...),

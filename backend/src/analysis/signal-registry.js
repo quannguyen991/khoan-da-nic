@@ -40,6 +40,17 @@ const BANG = {
      * `legacyKey` null: không có trong Phụ lục A, nên con số 22 KHÔNG đổi.
      */
     ['FIN_MISTAKEN_TRANSFER_REDIRECT', 20, 'hybrid', null],
+    // 23/12/2026 — đặt đơn lớn rồi nhờ ứng tiền mua hộ hàng của một "đại lý" khác.
+    ['FIN_PROXY_PURCHASE', 22, 'direct-only', null],
+    /**
+     * ══ SÁU TÍN HIỆU MỒI, THÊM 23/12/2026 (registry 1.4.0) ══ người dùng: "nâng cấp thêm, toàn
+     * diện hơn nữa". Tin đầu của kẻ gian chưa đòi tiền nên không có mã nào để gắn: 38/40 tin mồi
+     * soạn độc lập ra "Chưa thấy". 20 điểm = NGHI_NGO, một mình không bao giờ ra CAO.
+     * `direct-only`: không vào lời nhắc AI. `legacyKey` null. Không đụng ngưỡng, cap, override.
+     */
+    ['FIN_UNORDERED_PARCEL', 20, 'direct-only', null],
+    ['FIN_RECEIPT_SCREENSHOT', 20, 'direct-only', null],
+    ['FIN_CHARITY_PLEA', 20, 'direct-only', null],
     ['FIN_ACCOUNT_OPENING_FOR_OTHERS', 18, 'hybrid', null],
   ],
   // ── A.2 CREDENTIAL — cap 25 ───────────────────────────────────────────
@@ -120,6 +131,19 @@ const BANG = {
      * màn "hỏi người thân trước". Không đụng ngưỡng, cap nhóm hay critical override.
      */
     ['MAN_HEALTH_MIRACLE_CLAIM', 20, 'hybrid', null],
+    /**
+     * ══ BA TÍN HIỆU THÊM 23/12/2026 (registry 1.3.0) ══ người dùng: "thêm bộ luật, thêm
+     * nhận diện". `direct-only`: CHỈ luật bật, KHÔNG đưa vào lời nhắc AI, nên lời nhắc giữ
+     * nguyên từng chữ (đổi nó mà chưa đo được bằng AI là đổi mù). `legacyKey` null.
+     *
+     * `MAN_STRANGER_DEMAND` — trong LỜI BÁC KỂ: người lạ từ xa đòi bác làm việc dính tới
+     *   tiền, mã, giấy tờ hoặc máy ("nó biểu má vô cái trang đó…"). Một mình nó 15 điểm,
+     *   dưới ngưỡng; nó làm nặng thêm dấu hiệu khác.
+     */
+    ['MAN_STRANGER_DEMAND', 15, 'direct-only', null],
+    // Hai trong sáu tín hiệu mồi — xem chú thích ở nhóm money.
+    ['MAN_TOO_GOOD_OFFER', 20, 'direct-only', null],
+    ['MAN_COLD_APPROACH', 20, 'direct-only', null],
   ],
   // ── A.5 IDENTITY — cap 16 ─────────────────────────────────────────────
   identity: [
@@ -138,6 +162,8 @@ const BANG = {
   ],
   // ── A.6 OFFER — cap 12 ────────────────────────────────────────────────
   offer: [
+    // 23/12/2026 — đòi tiền cúng, giải hạn, trừ vong.
+    ['OFF_SPIRITUAL_FEE', 12, 'direct-only', null],
     ['OFF_ADVANCE_FEE', 12, 'llm', null],
     ['OFF_CONTRACT_EXIT_UPSELL', 12, 'llm', 'ep_mua_them_hop_dong_de_thoat_hop_dong_cu'],
     ['OFF_INVESTMENT_GUARANTEE', 10, 'llm', 'dau_tu_loi_nhuan_cao_dam_bao'],
@@ -148,6 +174,7 @@ const BANG = {
   ],
   // ── A.7 WEB — cap 20 · deterministic, KHÔNG gọi mạng từ client ─────────
   web: [
+    ['WEB_LINK_LURE', 20, 'direct-only', null],   // tín hiệu mồi, xem nhóm money
     ['WEB_BRAND_DOMAIN_MISMATCH', 16, 'deterministic', null],
     ['WEB_NONOFFICIAL_APP_SOURCE', 12, 'deterministic', null],
     ['WEB_PUNYCODE_IP_LITERAL', 10, 'deterministic', null],
@@ -187,6 +214,9 @@ Object.freeze(SIGNALS);
 
 const SIGNAL_IDS = Object.freeze(Object.keys(SIGNALS));
 
+/** Tín hiệu đưa cho AI chọn — bỏ các mã chỉ luật được bật. */
+const SIGNAL_IDS_CHO_AI = Object.freeze(SIGNAL_IDS.filter((id) => SIGNALS[id].detector !== 'direct-only'));
+
 const getSignal = (id) => SIGNALS[id];
 const listByGroup = (group) => SIGNAL_IDS.filter((id) => SIGNALS[id].group === group);
 const laTinHieu = (id) => Object.prototype.hasOwnProperty.call(SIGNALS, id);
@@ -221,6 +251,6 @@ function scopeCuaTinHieu(id) {
 }
 
 module.exports = {
-  SIGNALS, SIGNAL_IDS, GROUPS, GROUP_IDS,
+  SIGNALS, SIGNAL_IDS, SIGNAL_IDS_CHO_AI, GROUPS, GROUP_IDS,
   getSignal, listByGroup, laTinHieu, khopTienTo, scopeCuaTinHieu,
 };
