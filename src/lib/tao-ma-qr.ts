@@ -164,9 +164,12 @@ export function taoMaTranQr(noiDung: string): { size: number; modules: boolean[]
   }
 
   // Alignment patterns
+  // ⚠️ Chỉ bỏ ba góc có ô định vị. Từ cỡ 7, ô canh ở hàng/cột 6 PHẢI đè lên đường nhịp; bản trước
+  // bỏ qua mọi ô "đã dùng" nên mã dài trên ~134 byte vẽ ra không máy nào đọc được (27/12/2026).
+  const cuoi = spec.align[spec.align.length - 1];
   for (const ar of spec.align) {
     for (const ac of spec.align) {
-      if (reserved[ar]?.[ac]) continue;
+      if ((ar === 6 && ac === 6) || (ar === 6 && ac === cuoi) || (ar === cuoi && ac === 6)) continue;
       for (let dr = -2; dr <= 2; dr++) {
         for (let dc = -2; dc <= 2; dc++) {
           const black = Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0);

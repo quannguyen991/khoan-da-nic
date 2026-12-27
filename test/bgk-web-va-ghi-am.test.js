@@ -22,7 +22,7 @@ function loadTs(relPath) {
   return mod.exports;
 }
 
-test('VoiceView không tự động startRecording lúc mount — người dùng bấm "Bắt đầu ghi âm" mới nghe', () => {
+test('VoiceView chỉ tự nghe khi vừa bấm nút micro ở ngoài; lối vào khác không tự bật micro', () => {
   const app = fs.readFileSync(path.join(GOC, 'src', 'App.tsx'), 'utf8');
   const start = app.indexOf('function VoiceView(');
   const end = app.indexOf('function HistoryView(', start);
@@ -35,7 +35,13 @@ test('VoiceView không tự động startRecording lúc mount — người dùng
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/\/\/[^\n]*/g, '');
 
-  assert.ok(!effectCodeOnly.includes('startRecording('), 'VoiceView useEffect KHÔNG được tự gọi startRecording() khi vừa mở');
+  // Đổi 27/12/2026 theo yêu cầu người dùng: bấm micro ở trang chủ thì vào màn là nghe luôn.
+  assert.strictEqual(effectCodeOnly.split('startRecording(').length - 1, 1, 'chỉ một chỗ được tự bật nghe');
+  assert.match(effectCodeOnly, /else if \(con && vuaBamMicro\(\)\) \{\s*startRecording\(nguon\);/);
+  // Phần vẽ sóng âm không được giành micro trên máy cảm ứng — nguyên nhân thật của lỗi 29/11.
+  assert.match(voiceCode, /nguon !== 'tren_may' && !mayCamUng\) initAudioVisualizer\(\)/);
+  const home = app.slice(app.indexOf("aria-label={t('Chạm để nói')}") - 80, app.indexOf("aria-label={t('Chạm để nói')}"));
+  assert.match(home, /moVaNghe\(setView\)/, 'nút micro trang chủ phải nghe luôn');
   assert.ok(voiceCode.includes('Bắt đầu ghi âm'), 'Phải có nút bấm "Bắt đầu ghi âm" rõ ràng');
 });
 

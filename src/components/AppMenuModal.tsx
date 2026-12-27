@@ -10,10 +10,12 @@ import {
   Sparkles,
   Zap,
   ShieldCheck,
+  Radio,
 } from 'lucide-react';
 import { ViewState, NguoiThan } from '../App';
 import { nguoiGoiDauTien } from '../lib/vong-tron-gia-dinh';
 import { TRUNG_TAM_BAO_VE, tra } from '../catalog';
+import { TIEN_ICH, chuTienIch } from '../catalog-tien-ich';
 
 interface AppMenuModalProps {
   isOpen: boolean;
@@ -285,6 +287,20 @@ export function AppMenuModal({
               giữ lại đúng phần "khi bác đang lo" và Cài đặt.
               ⚠️ Thêm lại thì phải đếm lại số ô: mỗi ô thêm là một giây chần chừ.
             */}
+
+            <button
+              onClick={() => handleGo('tien_ich')}
+              className="shrink-0 bg-white hover:bg-gray-50 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] rounded-2xl p-4 flex items-center justify-between gap-3 active:scale-[0.98] transition-transform"
+            >
+              <span className="flex items-center gap-3.5 min-w-0">
+                <span className="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0"><Radio size={24} /></span>
+                <span className="block text-left min-w-0">
+                  <span className="font-black text-[16px] text-[#1e1b4b] block leading-tight">{chuTienIch(TIEN_ICH, 'TIEU_DE', lang)}</span>
+                  <span className="text-[14px] text-gray-600 font-medium block leading-snug">{chuTienIch(TIEN_ICH, 'MO_TA', lang)}</span>
+                </span>
+              </span>
+              <ChevronRight size={22} className="text-gray-400 shrink-0" />
+            </button>
 
             {/* ── Cài đặt ─────────────────────────────────────────────── */}
             {/*

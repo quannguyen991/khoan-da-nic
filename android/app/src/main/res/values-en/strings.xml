@@ -170,4 +170,26 @@
     <string name="kiem_link_khong_co_trinh_duyet">No external browser app found on this device to open this link</string>
     <string name="tile_chup_nhanh">Quick capture check</string>
     <string name="nhan_soi_bien_lai">Check a receipt on this phone</string>
+
+    <!-- Ô tiện ích 4x2 trên màn hình chính -->
+    <string name="tien_ich_ten">Khoan Đã, three big buttons</string>
+    <string name="tien_ich_mo_ta">Scan a QR code, tell your story, check a message or photo</string>
+    <string name="tien_ich_quet">Scan a QR code</string>
+    <string name="tien_ich_ke">Tell Khoan Đã</string>
+    <string name="tien_ich_kiem">Check a message or photo</string>
+    <string name="so_la_kenh">Unknown caller reminder</string>
+    <string name="so_la_tieu_de">This number is not in your contacts</string>
+    <string name="so_la_noi_dung">You can answer as usual. If they ask for money or a code, hang up and call back on a saved number.</string>
+    <string name="so_la_gioi_han">Khoan Đã cannot see Zalo or Messenger calls, or numbers saved in your contacts.</string>
+    <string name="sau_goi_ten">Khoan Đã: after an unknown call</string>
+    <string name="sau_goi_tieu_de">Just took a call from an unknown number?</string>
+    <string name="sau_goi_hoi">Did they ask for money, a code, or tell you to install an app?</string>
+    <string name="sau_goi_ke">Yes, tell Khoan Đã about it</string>
+    <string name="sau_goi_lo">I already sent money or read out a code</string>
+    <string name="sau_goi_5656">Write a report text to 5656</string>
+    <string name="sau_goi_156">Call 156 to report a scam call</string>
+    <string name="sau_goi_on">No, it was a normal call</string>
+    <string name="sau_goi_tin_mau">LD %1$s (briefly say what they said)</string>
+    <string name="sau_goi_luu_y">You send the text or place the call yourself. Khoan Đã does not do it for you.</string>
+    <string name="sau_goi_bts">A text under the name Vietcombank or VietnamPost can still be fake if it carries a strange link. Do not tap the link.</string>
 </resources>

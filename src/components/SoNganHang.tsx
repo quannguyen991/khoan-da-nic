@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, PhoneCall, Landmark, ExternalLink } from 'lucide-react';
+import { ChevronLeft, MessageSquare, PhoneCall, Landmark, ExternalLink } from 'lucide-react';
 import { SO_NGAN_HANG, tra, type Lang } from '../catalog';
 import { locDanhBa, soDeGoi, type SoNganHang } from '../lib/danh-ba-ngan-hang';
 
@@ -84,6 +84,13 @@ export function DanhSachSoNganHang({ lang, kieu }: { lang: Lang; kieu: 'sang' | 
               >
                 <PhoneCall size={20} className="shrink-0" aria-hidden="true" />
                 <span>{thay(tra(SO_NGAN_HANG, 'GOI', lang) ?? '', { so })}</span>
+              </a>
+            ))}
+            {/* Soạn sẵn, bác tự bấm gửi. Nói rõ câu nào khoá thứ gì. */}
+            {nh.tinKhoa.map((k) => (
+              <a key={k.cuPhap} href={`sms:${k.guiToi}?body=${encodeURIComponent(k.cuPhap)}`} className={`w-full min-h-[56px] px-4 py-2 rounded-2xl border-2 font-bold text-[17px] leading-snug flex items-center justify-center gap-2 ${toi ? 'border-white/60 text-white' : 'border-[#1e1b4b] bg-white text-[#1e1b4b]'}`}>
+                <MessageSquare size={20} className="shrink-0" aria-hidden="true" />
+                <span>{thay(tra(SO_NGAN_HANG, k.khoa === 'the' ? 'TIN_KHOA_THE' : 'TIN_KHOA_SO', lang) ?? '', { cuPhap: k.cuPhap, so: k.guiToi })}</span>
               </a>
             ))}
           </div>

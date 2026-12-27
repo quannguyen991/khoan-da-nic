@@ -22,6 +22,7 @@ const { phanTichChuoiQr } = require('./vietqr-analyzer');
 const { phanTichLienHe } = require('./contact-indicator-analyzer');
 const { laTinHieu } = require('./signal-registry');
 const { coDinhCuocGoi } = require('./co-dinh-cuoc-goi');
+const { doNeLoc, tinHieuNeLoc } = require('./ba-luong');
 const { nhanHopDong } = require('../risk-labels');
 const { chonMuc } = require('../intervention-ladder');
 const { tinHieuTuTraLoi } = require('../bo-hoi-nhanh');
@@ -663,7 +664,9 @@ function analyze(input = {}, nguCanhTinCay = {}) {
       .map((s) => ({ ...s, source: 'case_memory', confidence: 1.0 }))
     : [];
 
-  const tinHieuLuat = [...direct, ...web, ...boHoiNhanh, ...kyTuChoi, ...trangThaiMay, ...vuViec];
+  // Chữ giấu, chữ đọc ngược, chữ giả hình: dấu hiệu né lọc, có trước cả khi hiểu nội dung.
+  const neLoc = direct.some((s) => s.id === 'MAN_ANALYZER_INJECTION') ? [] : tinHieuNeLoc(doNeLoc(vanBan));
+  const tinHieuLuat = [...direct, ...neLoc, ...web, ...boHoiNhanh, ...kyTuChoi, ...trangThaiMay, ...vuViec];
   const signals = ghepTinHieu(tinHieuLuat, llm);
   const nhanDuoc = signals.filter((s) => s.state === 'present').map((s) => s.id);
 
@@ -734,6 +737,16 @@ function analyze(input = {}, nguCanhTinCay = {}) {
   if (riskLabel === 'NO_SIGNS_FOUND' && MAT_NOI_DUNG.some((m) => san.chuaKiem.includes(m))) {
     riskLabel = 'SUSPICIOUS';
   }
+
+  /**
+   * SÀN "AI TRẢ LỜI NHƯNG KHÔNG THEO LƯỢC ĐỒ" (28/12/2026) — đóng về phía cảnh giác.
+   *
+   * ⚠️ KHÁC HẲN "AI KHÔNG CHẠY". Mất mạng, hết hạn mức, quá giờ là chuyện của hạ tầng, không nói
+   * gì về tin nhắn: chỉ khai `ai_khong_phan_hoi`. Áp sàn cho nó thì ngày nào nhà cung cấp chết là
+   * ngày đó mọi tin đều "Nghi ngờ". Còn AI CÓ trả lời mà bỏ lược đồ hoặc từ chối thì nội dung có
+   * thể đã kéo được nó đi, và đó là chuyện về chính cái tin.
+   */
+  if (input.aiTraLoiHong === true && riskLabel === 'NO_SIGNS_FOUND') riskLabel = 'SUSPICIOUS';
 
   /*
    * ══════ SÀN "BÁC ĐÃ KHAI LỠ CHUYỂN TIỀN / ĐỌC MÃ" — thêm 22/9/2026 ══════

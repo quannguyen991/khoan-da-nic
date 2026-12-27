@@ -1,10 +1,12 @@
 {
   "manifest_version": 3,
   "name": "Khoan Đã — Tiện ích cảnh giác trên trình duyệt",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Sàng lọc Tầng 0 100% cục bộ trên máy tính: đối chiếu danh sách hash offline, canh biểu mẫu OTP/CCCD/CVV/mật khẩu, cảnh báo tải .apk và công cụ điều khiển từ xa.",
   "permissions": [
-    "activeTab"
+    "activeTab",
+    "declarativeNetRequest",
+    "offscreen"
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'none'"
@@ -25,6 +27,34 @@
       ],
       "run_at": "document_idle",
       "all_frames": true
+    }
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "minimum_chrome_version": "116",
+  "background": {
+    "service_worker": "nen.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "tinh",
+        "enabled": true,
+        "path": "rules/tinh.json"
+      }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "canh-bao.html"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
     }
   ]
 }

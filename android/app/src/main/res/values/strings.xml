@@ -184,4 +184,26 @@
     <string name="kiem_link_khong_co_trinh_duyet">Chưa thấy trình duyệt khác trên máy để mở tiếp liên kết này</string>
     <string name="tile_chup_nhanh">Chụp kiểm Khoan Đã</string>
     <string name="nhan_soi_bien_lai">Soi biên lai trên máy</string>
+
+    <!-- Ô tiện ích 4x2 trên màn hình chính -->
+    <string name="tien_ich_ten">Khoan Đã, ba nút lớn</string>
+    <string name="tien_ich_mo_ta">Quét mã QR, kể chuyện, kiểm tin hoặc ảnh</string>
+    <string name="tien_ich_quet">Quét mã QR</string>
+    <string name="tien_ich_ke">Kể cho Khoan Đã nghe</string>
+    <string name="tien_ich_kiem">Kiểm tin, ảnh</string>
+    <string name="so_la_kenh">Nhắc khi số lạ gọi</string>
+    <string name="so_la_tieu_de">Số này chưa có trong danh bạ</string>
+    <string name="so_la_noi_dung">Bác cứ nghe bình thường. Họ đòi tiền hay đòi mã thì cúp máy, gọi lại số đã lưu.</string>
+    <string name="so_la_gioi_han">Khoan Đã không thấy được cuộc gọi Zalo, Messenger và số đã lưu trong danh bạ.</string>
+    <string name="sau_goi_ten">Khoan Đã: sau cuộc gọi lạ</string>
+    <string name="sau_goi_tieu_de">Vừa nghe cuộc gọi lạ?</string>
+    <string name="sau_goi_hoi">Họ có đòi tiền, đòi mã, hay bảo bác cài ứng dụng không?</string>
+    <string name="sau_goi_ke">Có, kể cho Khoan Đã</string>
+    <string name="sau_goi_lo">Bác lỡ chuyển tiền hoặc đọc mã rồi</string>
+    <string name="sau_goi_5656">Soạn tin báo số này tới 5656</string>
+    <string name="sau_goi_156">Gọi 156 báo cuộc gọi lừa đảo</string>
+    <string name="sau_goi_on">Không, cuộc gọi bình thường</string>
+    <string name="sau_goi_tin_mau">LD %1$s (ghi ngắn họ nói gì)</string>
+    <string name="sau_goi_luu_y">Tin báo và cuộc gọi đều do bác tự bấm gửi. Khoan Đã không gửi thay.</string>
+    <string name="sau_goi_bts">Tin nhắn mang tên Vietcombank, VietnamPost vẫn có thể giả nếu kèm đường dẫn lạ. Đừng bấm vào đường dẫn.</string>
 </resources>

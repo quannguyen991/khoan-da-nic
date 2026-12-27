@@ -373,7 +373,7 @@ function directPrecheck(ctx, opts = {}) {
   const coLinkLa = danToiLinkLa(ctx.original, toanVanFolded);
   const khoeNapThe = laKhoeNapThe(toanVanFolded, coLinkLa);
   const tinMa = laTinMa(toanVanFolded, coLinkLa);
-  const luotDoc = [ctx, ...[ctx.segmentsDocLien, ctx.segmentsVnCanon].filter(Boolean).map((segments) => ({ ...ctx, segments }))];
+  const luotDoc = [ctx, ...[ctx.segmentsDocLien, ctx.segmentsVnCanon, ctx.segmentsBaLuong].filter(Boolean).map((segments) => ({ ...ctx, segments }))];
 
   for (const ctxGoc of luotDoc) for (const tenPack of ctx.activePacks) {
     // Câu kể lành (rule 2.2.0): bỏ ĐÚNG câu đó, câu khác vẫn soi. Tin dẫn tới link lạ thì không bỏ câu nào. Xem điều kiện ở `loi-ke-lanh.js`.

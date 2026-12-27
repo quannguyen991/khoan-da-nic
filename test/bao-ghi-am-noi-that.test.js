@@ -88,9 +88,11 @@ test('tiếng bíp chỉ phát khi bác TỰ BẤM, và không được làm h�
     'mỗi đường báo (âm thanh, rung) phải tự nuốt lỗi của nó: trình duyệt chặn âm thanh hay '
     + 'máy không có bộ rung đều KHÔNG được làm hỏng việc ghi âm');
 
-  // Chỉ một chỗ gọi: nhánh bác tự bấm.
+  // Hai chỗ gọi, đều là cú bấm của bác: nút trong màn nói, và nút micro ở ngoài (27/12/2026).
   const soGoi = (APP.match(/bipGhiAm\(/g) || []).length - 1;   // trừ chính định nghĩa
-  assert.strictEqual(soGoi, 1,
+  assert.match(APP, /const handleToggle = \(\) => \{[\s\S]{0,160}bipGhiAm\(!isRecording\);/);
+  assert.match(APP, /function moVaNghe\([^)]*\)[^)]*\)[^{]*\{ bipGhiAm\(true\);/);
+  assert.strictEqual(soGoi, 2,
     'chỉ được gọi từ nhánh bác tự bấm. Một tiếng bíp không ai bấm ra là một tiếng động '
     + 'không giải thích được — và màn này hay dùng lúc đang áp điện thoại vào tai.');
 });

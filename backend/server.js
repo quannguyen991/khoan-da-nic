@@ -40,7 +40,8 @@ const TC = require('./src/trusted-circle');
 const { taoKho, traNguCanh, docMaRaDa } = require('./src/intel-radar');
 const { napTuDuLieu } = require('./src/intel-store');
 const CONG_DONG = require('./src/cong-dong-canh-giac');
-const { taoRaDaCongDong } = require('./src/ldp/ra-da-cong-dong');
+const { taoRaDaCongDong, mangCua } = require('./src/ldp/ra-da-cong-dong');
+const { taoBaoCaoAnDanh } = require('./src/blind-rsa');
 const TV = require('./src/tu-vung-dong');
 const crypto = require('node:crypto');
 const { moKho } = require('./src/vault-store');
@@ -602,6 +603,7 @@ async function xuLyPhanTich(req, res) {
   // §6.1 bước 6 — gọi lớp trích tín hiệu. Hỏng thì rơi về bộ luật, KHÔNG sập.
   let llmSignals = [];
   let aiError = loiGoBangAmThanh;
+  let aiTraLoiHong = false;
   const epLoi = KHONG_GOI_AI ? req.body?._epLoiAi : null;
 
   /**
@@ -643,6 +645,7 @@ async function xuLyPhanTich(req, res) {
     });
     llmSignals = kq.signals;
     aiError = kq.loi;
+    aiTraLoiHong = kq.traLoiHong === true;
     // Bản chép chữ trong ảnh — xem `DOI_CHEP_CHU` ở llm-extractor.
     chuTrongAnh = typeof kq.ocrText === 'string' ? kq.ocrText : '';
     if (kq.loi) {
@@ -700,7 +703,7 @@ async function xuLyPhanTich(req, res) {
   }
 
   const envelope = analyze({
-    vanBan: coVanBan ? vanBanHieuLuc : '', anh, qrChuoi, urlMoRong, llmSignals, aiError, traLoiBoHoiNhanh, trangThaiMay, caseContext,
+    vanBan: coVanBan ? vanBanHieuLuc : '', anh, qrChuoi, urlMoRong, llmSignals, aiError, aiTraLoiHong, traLoiBoHoiNhanh, trangThaiMay, caseContext,
     ocrText: chuTrongAnh,
     /*
      * ⚠️ §4.3 — HAI CÁCH KHÔNG ĐỌC ĐƯỢC ẢNH, CẢ HAI ĐỀU PHẢI KHAI.
@@ -1502,6 +1505,22 @@ app.post('/api/ra-da/bao-cao', gioiHanTanSuat('ra_da_ldp', 10), async (req, res)
 app.get('/api/ra-da/song', chanDoc, async (req, res) => {
   try { return res.json(await raDaLdp.docSong()); } catch { return res.status(500).json({ maLoi: 'LOI_MAY_CHU' }); }
 });
+
+/*
+ * BÁO CÁO ẨN DANH (28/12/2026) — RSA mù, xem docs/specs/bao-cao-an-danh-v1.md.
+ * ⚠️ Không ghi log thân yêu cầu hay IP của ba route này. Đủ đồng thuận chỉ là "chờ người duyệt".
+ */
+const baoCaoAnDanh = taoBaoCaoAnDanh({ layKho: () => KP.khoChung(), mangCua });
+const traBaoCao = (viec) => async (req, res) => {
+  try {
+    const kq = await viec(req);
+    if (kq.ok === false) return res.status(kq.maLoi === 'RATE_LIMITED' ? 429 : kq.maLoi === 'KHOA_DA_DOI' || kq.maLoi === 'THE_DA_DUNG' ? 409 : 400).json({ maLoi: kq.maLoi });
+    return res.json(kq);
+  } catch { return res.status(500).json({ maLoi: 'LOI_MAY_CHU' }); }
+};
+app.get('/api/bao-cao-an-danh/khoa', chanDoc, traBaoCao(() => baoCaoAnDanh.congBoKhoa()));
+app.post('/api/bao-cao-an-danh/the', gioiHanTanSuat('the_an_danh', 10), traBaoCao((req) => baoCaoAnDanh.capThe(req.body, req.ip)));
+app.post('/api/bao-cao-an-danh', gioiHanTanSuat('bao_cao_an_danh', 20), traBaoCao((req) => baoCaoAnDanh.nhanBaoCao(req.body, req.ip)));
 
 app.post('/api/ra-da', chanDoc, (req, res) => {
   const vao = docMaRaDa(req.body);

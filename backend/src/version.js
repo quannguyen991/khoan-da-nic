@@ -19,7 +19,12 @@ module.exports = {
                                //   OFF_SPIRITUAL_FEE; cả ba `direct-only`, KHÔNG vào lời nhắc AI
                                // 1.4.0 (23/12/2026): 73 — thêm sáu tín hiệu mồi (WEB_LINK_LURE, MAN_TOO_GOOD_OFFER,
                                //   MAN_COLD_APPROACH, FIN_UNORDERED_PARCEL, FIN_RECEIPT_SCREENSHOT, FIN_CHARITY_PLEA)
-  RULE_VERSION: '2.3.0',       // cap nhóm + 38 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+  RULE_VERSION: '2.4.0',       // cap nhóm + 38 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+                               // 2.4.0 (28/12/2026): ba luồng đọc (`ba-luong.js`): chữ giấu, chữ đọc ngược, chữ giả hình;
+                               //   mười kịch bản 2025–2026 (`vi-VN-kich-ban-2026.js`); dòng ngắt mềm của ảnh chụp không còn
+                               //   cắt đôi câu "đừng / đọc mã"; AI trả lời sai lược đồ thì tối thiểu Nghi ngờ. Không đổi
+                               //   trọng số, ngưỡng, tổ hợp, chốt chặn, danh sách 73 tín hiệu.
+                               //   12.157 tin: 9 tin đổi mức, cả 9 đều LÊN và đều là tin lừa hoặc nghi ngờ; 0 tin lành bị nâng.
                                // 2.3.0 (27/12/2026): VN-Canon v1 (`vn-canon.js`): lượt khớp THÊM cho ký tự thay chữ, teencode, giọng
                                //   ba miền; phép hợp mức luật ⊔ AI (`hop-muc.js`). Không đổi trọng số, ngưỡng, tổ hợp, chốt chặn.
                                //   14.664 tin (gồm bộ SMS công khai): 3 tin đổi mức, cả 3 đúng nhãn vàng, 0 tin lành bị nâng.
@@ -115,7 +120,11 @@ module.exports = {
                                // 1.3.0 (2/9/2026): thêm extortion+transfer,
                                //   keepcall+fear+transfer, secrecy+isolation+transfer,
                                //   brandmismatch+pressure; coverstory+transfer 10->12
-  PROMPT_VERSION: '1.4.3',     // lời nhắc trong llm-extractor.js
+  PROMPT_VERSION: '1.5.0',     // lời nhắc trong llm-extractor.js
+                               // 1.5.0 (28/12/2026): vách ngăn mã ngẫu nhiên thay thẻ cố định, tách phần
+                               //   link, bốn trường đối chiếu, chặn cớ "nghiên cứu / kiểm thử" và khung chat
+                               //   giả. CHƯA ĐO LẠI VỚI AI: ví gateway âm từ 23/12. Số có AI gần nhất là của
+                               //   1.4.x, nằm ở eval/results/lich-su/.
                                // 1.4.3 (21/12/2026): thêm hướng dẫn & ví dụ D cho văn nói người cao tuổi
                                //   kể lan man / tường thuật cuộc gọi đang diễn ra; nới khớp cụm mờ evidence
                                //   (>= 75% token thật + cụm 3 từ gốc) và KHUNG_DANG_BI_DAT ở context-builder.js.

@@ -108,3 +108,6 @@ dtkn-2026/shots/
 # Video giới thiệu: môi trường Python và video đã render (156 MB, vượt giới hạn GitHub)
 video-gioi-thieu/studio/.venv-tts/
 video-gioi-thieu/studio/renders/
+
+# Chỉ mục luật do Chrome tự sinh khi nạp thử tiện ích
+extension/_metadata/

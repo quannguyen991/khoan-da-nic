@@ -22,7 +22,7 @@
  *    worker chỉ hiển thị — nó KHÔNG tự soạn câu.
  */
 
-const PHIEN_BAN = 'khoan-da-v4';   // ⚠️ ĐỔI SỐ NÀY MỖI LẦN ĐỔI APP_SHELL, nếu không máy cũ giữ vỏ cũ.
+const PHIEN_BAN = 'khoan-da-v5';   // ⚠️ ĐỔI SỐ NÀY MỖI LẦN ĐỔI APP_SHELL, nếu không máy cũ giữ vỏ cũ.
 const KHO_VO = `vo-${PHIEN_BAN}`;
 
 /**
@@ -41,6 +41,8 @@ const APP_SHELL = [
    * Màn hỏi nhanh là thứ bác mở lúc đang bị gọi; lúc đó sóng có thể tậm tịt.
    */
   '/config/ma-hop-dong.json',
+  // Màn cấp cứu mở được khi mất mạng thì số ngân hàng đã duyệt cũng phải có sẵn.
+  '/config/support-directory.json',
   /**
    * ⚠️ §4.5 — font tiếng Việt.
    * Bản này bundle `@fontsource/be-vietnam-pro` qua Vite nên tệp `.woff2` nằm

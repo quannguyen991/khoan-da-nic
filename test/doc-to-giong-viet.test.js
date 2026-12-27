@@ -165,7 +165,7 @@ test('② máy không có giọng Việt thì nhờ máy chủ đọc — không
   const nguon = fs.readFileSync(path.join(GOC, 'src', 'native.ts'), 'utf8');
   const i = nguon.indexOf('export async function docTo(');
   const than = nguon.slice(i, nguon.indexOf('export async function dungDocTo', i));
-  assert.match(than, /if \(!giong\) return docBangMayChu\(chu, ngonNgu\);/);
+  assert.match(than, /if \(!giong\) return docBangMayChu\(chu, ngonNgu, o\);/);
   assert.match(than, /MAY_CHUA_CO_GIONG' \|\| ma === 'MAY_KHONG_CO_BO_DOC'\) return docBangMayChu/,
     'APK thiếu giọng Việt cũng phải nhờ máy chủ');
   assert.ok(!/return \{ ok: false, ma: 'MAY_CHUA_CO_GIONG' \};\s*\n\s*if \(giong\)/.test(than), 'còn đường cũ trả lỗi ngay');

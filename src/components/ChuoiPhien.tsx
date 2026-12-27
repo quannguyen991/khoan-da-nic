@@ -31,6 +31,11 @@ export function ChuoiPhien({ lang }: { lang: Lang }) {
         <Link2 size={24} aria-hidden="true" className="shrink-0 text-[#6d28d9]" />
         {(tra(CHUOI_PHIEN, 'TIEU_DE', lang) ?? '').replace('{so}', String(chuoi.soTin))}
       </h3>
+      {chuoi.kichBan?.length ? (
+        <p className="mt-2 text-[16px] font-bold leading-relaxed">
+          {tra(CHUOI_PHIEN, 'GIONG_KICH_BAN', lang)} {chuoi.kichBan.map((k) => tra(CHUOI_PHIEN, `kb_${k}`, lang)).join(' · ')}
+        </p>
+      ) : null}
       <ol className="mt-2 list-decimal pl-6 text-[16px] leading-relaxed">
         {chuoi.buoc.map((b) => <li key={b}>{tra(CHUOI_PHIEN, b, lang)}</li>)}
       </ol>

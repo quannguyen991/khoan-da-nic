@@ -153,6 +153,23 @@
             </intent-filter>
         </service>
 
+        <!--
+          Sau cuộc gọi với số lạ. Hệ thống mở màn này khi app đang giữ vai trò lọc cuộc gọi. Không đọc
+          nhật ký cuộc gọi; số điện thoại do hệ thống đưa vào và chỉ hiện trên màn, không lưu, không gửi.
+        -->
+        <activity
+            android:name=".SauCuocGoiActivity"
+            android:label="@string/sau_goi_ten"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+            <intent-filter>
+                <action android:name="android.telecom.action.POST_CALL" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <!-- Bàn phím tùy chọn: chỉ hệ điều hành mới được bind vào IME này. -->
         <service
             android:name=".KhoanDaKeyboardService"
@@ -238,6 +255,19 @@
                 <data android:scheme="https" />
             </intent-filter>
         </activity>
+
+        <!-- Ô tiện ích 4x2. Chỉ mở app; không đọc gì, không cần quyền nào. -->
+        <receiver
+            android:name=".TienIch4x2"
+            android:label="@string/tien_ich_ten"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tien_ich_4x2" />
+        </receiver>
 
         <service
             android:name=".KhoanDaTileService"

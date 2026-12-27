@@ -21,6 +21,10 @@ export interface KetQuaVietQR {
   soTaiKhoan: string | null;
   tenChuTaiKhoan: string | null;
   soTienVnd: number | null;
+  loaiNhan?: LoaiNhan | null;
+  /** Mã không ghi loại; `loaiNhan` là giá trị mặc định của đặc tả. */
+  loaiNhanMacDinh?: boolean;
+  linkAn?: string | null;
   noiDungChuyen: string | null;
   canhBaoNoiDung: string[];
   tomTatChoBac: string;
@@ -61,7 +65,57 @@ const DANH_BA_BIN: Record<string, string> = {
   '970424': 'Shinhan Bank',
   '970446': 'Co-opBank',
   '422589': 'CIMB Bank',
+  // Khớp `DANH_BA_BIN_VIETQR` ở máy chủ; `test/quet-qr.test.js` canh hai bảng không lệch nhau.
+  '458761': 'HSBC',
+  '533948': 'Citibank',
+  '546034': 'CAKE by VPBank',
+  '546035': 'Ubank by VPBank',
+  '668888': 'KBank',
+  '801011': 'Nonghyup Bank',
+  '963311': 'Vikki',
+  '963369': 'Liobank',
+  '963388': 'Timo Plus',
+  '970400': 'SaigonBank',
+  '970408': 'GPBank',
+  '970409': 'Bac A Bank',
+  '970410': 'Standard Chartered',
+  '970412': 'PVcomBank',
+  '970421': 'VRB',
+  '970430': 'PGBank',
+  '970434': 'Indovina Bank',
+  '970442': 'Hong Leong Bank',
+  '970444': 'CBBank',
+  '970455': 'IBK HN',
+  '970456': 'IBK HCM',
+  '970457': 'Woori Bank',
+  '970459': 'DBS Bank',
+  '970462': 'Kookmin HN',
+  '970463': 'Kookmin HCM',
+  '970466': 'KEB Hana HCM',
+  '970467': 'KEB Hana HN',
+  '970468': 'Timo',
+  '971005': 'ViettelMoney',
+  '971011': 'VNPT Money',
+  '971025': 'MoMo',
+  '971101': 'ZaloPay',
+  '999888': 'VBSP',
 };
+
+/**
+ * LOẠI NGƯỜI NHẬN theo trường 38.02 của NAPAS. Mã TỰ KHAI: ai in mã cũng ghi được, nên màn hình
+ * phải nói kèm là chưa kiểm được người nhận. Thiếu 38.02 thì theo đặc tả coi là đơn vị bán hàng.
+ */
+export type LoaiNhan = 'ca_nhan' | 'don_vi' | 'the' | 'rut_tien';
+const LOAI_DICH: Record<string, LoaiNhan> = {
+  QRIBFTTA: 'ca_nhan', QRPUSH: 'don_vi', QRIBFTTC: 'the', QRCASH: 'rut_tien',
+};
+
+/**
+ * Đường dẫn giấu trong nội dung chuyển hoặc tên người nhận.
+ * Tên miền trơn như "tiki.vn" hay có thật trong tên cửa hàng, nên chỉ bắt khi có giao thức,
+ * có đường dẫn phía sau, là tệp cài đặt, hoặc mang đuôi hay bị lạm dụng.
+ */
+const RE_LINK_AN = /(?:https?:\/\/|www\.|intent:|javascript:)\S+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:[a-z]{2,10}\/\S+|(?:apk|top|xyz|shop|online|site|vip|cc|click|link|icu|cyou)\b)/i;
 
 const TU_KHOA_BAY_NOI_DUNG = [
   {
@@ -247,7 +301,32 @@ export function phanTichVietQR(raw = '', lang: NgonNguVietQR = 'vi'): KetQuaViet
   const tag62 = goc['62'] ? docTLV(goc['62']) : {};
   const noiDungChuyen = tag62['08'] ? tag62['08'].trim() : null;
 
+  const dichVu = tag38['02']?.trim().toUpperCase();
+  const loaiNhan: LoaiNhan | null = !goc['38'] ? null : dichVu ? LOAI_DICH[dichVu] ?? null : 'don_vi';
+  const loaiNhanMacDinh = !!goc['38'] && !dichVu;
+  const linkAn = [noiDungChuyen, tenChuTaiKhoan, ...Object.values(tag62)]
+    .map((s) => s?.match(RE_LINK_AN)?.[0]).find(Boolean) ?? null;
+
   const canhBaoNoiDung: string[] = [];
+  if (linkAn) {
+    canhBaoNoiDung.push(
+      laEn
+        ? `A web link is hidden inside this transfer code (${linkAn}). Do not open it.`
+        : `Trong mã chuyển tiền có giấu một đường dẫn (${linkAn}). Đừng mở.`
+    );
+  }
+  if (tag38['00'] && tag38['00'] !== 'A000000727') {
+    canhBaoNoiDung.push(
+      laEn
+        ? 'This code does not carry the NAPAS identifier used by Vietnamese bank transfer codes.'
+        : 'Mã này không mang số nhận dạng NAPAS mà mã chuyển khoản ngân hàng Việt Nam vẫn dùng.'
+    );
+  }
+  if (goc['53'] && goc['53'] !== '704') {
+    canhBaoNoiDung.push(
+      laEn ? `The currency code is ${goc['53']}, not Vietnamese dong.` : `Mã ghi loại tiền ${goc['53']}, không phải đồng Việt Nam.`
+    );
+  }
   if (crcHopLe === false) {
     canhBaoNoiDung.push(
       laEn
@@ -335,6 +414,9 @@ export function phanTichVietQR(raw = '', lang: NgonNguVietQR = 'vi'): KetQuaViet
     soTaiKhoan,
     tenChuTaiKhoan,
     soTienVnd,
+    loaiNhan,
+    loaiNhanMacDinh,
+    linkAn,
     noiDungChuyen,
     canhBaoNoiDung,
     tomTatChoBac: phan.join(' · '),

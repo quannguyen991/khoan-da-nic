@@ -41,7 +41,13 @@ final class NgheGiongNoi {
         /** @param doTinCay điểm THẤP NHẤT trong các phương án, hoặc -1 nếu máy không chấm. */
         void xong(String vanBan, float doTinCay);
         void hong(String maLoi);
+        /** Đang kể thì ngừng khoảng 4 giây. Tầng web hiện lời nhắc "cứ nói tiếp", không đọc to. */
+        void imLang();
     }
+
+    /** Khớp `NHAC_SAU_MS` và `HET_CAU_MS` trong src/lib/giong-noi.ts. Đổi thì đổi cả hai. */
+    static final long NHAC_SAU_MS = 4_000L;
+    static final long HET_CAU_MS = 6_000L;
 
     private NgheGiongNoi() {}
 
@@ -153,16 +159,22 @@ final class NgheGiongNoi {
          * một lần bộ nghe tưởng đã nói xong. Kết quả: chỉ bắt được vế đầu, đúng
          * lúc vế sau ("…rồi họ bảo tôi chuyển tiền") mới là vế quan trọng.
          *
-         * 2,5 giây là khoảng dài hơn một nhịp nghĩ nhưng ngắn hơn một lần bỏ cuộc.
+         * Người gần 80 tuổi ngừng giữa câu trung bình 5,0–5,3 giây (PMC11431598). Bản trước để
+         * 2,5 giây, tức cắt ngang một nửa số lần ngừng nghĩ. Nay chờ 6 giây.
          * ⚠️ Đây là GỢI Ý, không phải lệnh: nhiều ROM bỏ qua ba cờ này. Nên nút
          * Dừng vẫn phải tự chạy được — xem `KhoanDaPlugin.dungNghe`.
          */
-        y.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2500L);
-        y.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 2500L);
+        y.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, HET_CAU_MS);
+        y.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, HET_CAU_MS);
         y.putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 2000L);
 
+        final android.os.Handler tay = new android.os.Handler(android.os.Looper.getMainLooper());
+        final Runnable nhac = goiLai::imLang;
         bo.setRecognitionListener(new RecognitionListener() {
+            private void conNoi() { tay.removeCallbacks(nhac); tay.postDelayed(nhac, NHAC_SAU_MS); }
+
             @Override public void onResults(Bundle ket) {
+                tay.removeCallbacks(nhac);
                 ArrayList<String> ds = ket.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
                 if (ds == null || ds.isEmpty() || ds.get(0).trim().isEmpty()) {
                     goiLai.hong(KHONG_CO_TIENG_NOI);
@@ -189,6 +201,7 @@ final class NgheGiongNoi {
             }
 
             @Override public void onError(int ma) {
+                tay.removeCallbacks(nhac);
                 if (ma == SpeechRecognizer.ERROR_NO_MATCH
                         || ma == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) {
                     goiLai.hong(KHONG_CO_TIENG_NOI);
@@ -205,7 +218,7 @@ final class NgheGiongNoi {
             }
 
             @Override public void onReadyForSpeech(Bundle p) {}
-            @Override public void onBeginningOfSpeech() {}
+            @Override public void onBeginningOfSpeech() { conNoi(); }
             @Override public void onRmsChanged(float r) {}
             @Override public void onBufferReceived(byte[] b) {}
             @Override public void onEndOfSpeech() {}
@@ -223,6 +236,7 @@ final class NgheGiongNoi {
             @Override public void onPartialResults(Bundle p) {
                 ArrayList<String> ds = p.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
                 if (ds != null && !ds.isEmpty() && !ds.get(0).trim().isEmpty()) {
+                    if (!ds.get(0).equals(tungPhan[0])) conNoi();
                     tungPhan[0] = ds.get(0);
                 }
             }

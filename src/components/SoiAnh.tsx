@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ImageUp, PhoneCall, TriangleAlert, Info } from 'lucide-react';
+import { BadgeCheck, ChevronLeft, ImageUp, PhoneCall, TriangleAlert, Info } from 'lucide-react';
 import type { ViewState } from '../App';
 import { SOI_ANH, tra, type Lang } from '../catalog';
 import { soiAnh, type DiemAnh, type DongChu, type HopChu, type KetQuaAnh, type MauManHinh } from '../lib/kiem-anh';
+import { xemNguonGoc, type NguonGoc } from '../lib/c2pa';
 import khoMau from '../config/mau-man-hinh.json';
 import { ocrBoCuc } from '../native';
 
@@ -32,6 +33,7 @@ export function SoiAnh({ setView, lang, san, onDaLay }: { setView: (v: ViewState
   const chu = (ma: string) => tra(SOI_ANH, ma, lang) ?? '';
   const [anh, setAnh] = useState<string | null>(null);
   const [kq, setKq] = useState<KetQuaAnh | null>(null);
+  const [nguon, setNguon] = useState<NguonGoc>({ loai: 'khong_nhan' });
   const [dang, setDang] = useState(false);
   const [loi, setLoi] = useState(false);
   const oTep = useRef<HTMLInputElement>(null);
@@ -39,8 +41,8 @@ export function SoiAnh({ setView, lang, san, onDaLay }: { setView: (v: ViewState
 
   const soi = async (a: AnhSoi, dau: Uint8Array | null) => {
     const l = luot.current += 1;
-    setAnh(a.anh); setKq(null); setLoi(false); setDang(true);
-    try { const r = await chay(a, dau); if (l === luot.current) setKq(r); } catch { if (l === luot.current) setLoi(true); }
+    setAnh(a.anh); setNguon({ loai: 'khong_nhan' }); setKq(null); setLoi(false); setDang(true);
+    try { const [r, n] = await Promise.all([chay(a, dau), xemNguonGoc(dau)]); if (l === luot.current) { setNguon(n); setKq(n.loai === 'chua_kiem' ? { ...r, chuaKiem: [...r.chuaKiem, 'C2PA'] } : r); } } catch { if (l === luot.current) setLoi(true); }
     if (l === luot.current) setDang(false);
   };
   useEffect(() => {
@@ -77,6 +79,13 @@ export function SoiAnh({ setView, lang, san, onDaLay }: { setView: (v: ViewState
                 <ul className="mt-2 flex list-disc flex-col gap-2 pl-6 text-[18px] font-bold leading-snug">{kq.mauThuan.map((p) => <li key={p.ma + p.chiTiet}>{cau(p)}</li>)}</ul>
               </section>
             ) : <p className="rounded-3xl border-2 border-[#5b2100] bg-white p-4 text-[20px] font-black leading-snug">{chu(kq.daKiem.includes('CHU') ? 'KHONG_THAY' : 'CHUA_DOC_DUOC')}</p>}
+            {/* Chỉ có huy hiệu khi chữ ký đúng VÀ người ký được tin cậy. Không có nhãn thì im lặng. */}
+            {nguon.loai === 'huy_hieu' && (
+              <section className="rounded-3xl border-2 border-[#6d28d9] bg-white p-4">
+                <h3 className="flex items-center gap-2 text-[18px] font-black leading-snug"><BadgeCheck size={24} aria-hidden="true" className="shrink-0 text-[#6d28d9]" />{chu('C2PA_TIEU_DE').replace('{x}', nguon.nguoiKy)}</h3>
+                <p className="mt-2 text-[17px] leading-relaxed">{chu('C2PA_Y')}</p>
+              </section>
+            )}
             {kq.luuY.length > 0 && (
               <section className="rounded-3xl border-2 border-[#d9c6ff] bg-white p-4">
                 <h3 className="flex items-center gap-2 text-[18px] font-black"><Info size={22} aria-hidden="true" className="shrink-0" />{chu('LUU_Y')}</h3>

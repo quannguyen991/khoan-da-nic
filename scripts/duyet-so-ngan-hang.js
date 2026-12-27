@@ -4,6 +4,7 @@
  *
  *   node scripts/duyet-so-ngan-hang.js --liet-ke
  *   node scripts/duyet-so-ngan-hang.js <id> "<số 1>; <số 2>" "<tên người duyệt>" [sourceUrl]
+ *   node scripts/duyet-so-ngan-hang.js --tin-khoa <id> the|ngan_hang_so "<cú pháp>" <đầu số> "<tên người duyệt>" <sourceUrl>
  *   node scripts/duyet-so-ngan-hang.js --go <id> "<tên người gỡ>" "<lý do>"
  *
  * ⚠️ ĐÂY LÀ CHỖ NGUY HIỂM NHẤT CỦA CẢ SẢN PHẨM. Một số sai đưa người đang hoảng
@@ -98,6 +99,28 @@ function goSo(duLieu, id, ten, lyDo, ngay) {
   };
 }
 
+/**
+ * Duyệt một câu lệnh SMS khoá khẩn cấp cho ngân hàng ĐÃ có trong danh bạ.
+ * Phải nói rõ câu đó khoá THẺ hay khoá NGÂN HÀNG SỐ: hiểu nhầm là khoá hụt.
+ */
+function duyetTinKhoa(duLieu, id, khoa, cuPhap, guiToi, ten, ngay, sourceUrl) {
+  const nguoi = chuoiCoChu(ten);
+  if (!nguoi) throw new LoiDuyetSo('THIEU_NGUOI_DUYET');
+  if (khoa !== 'the' && khoa !== 'ngan_hang_so') throw new LoiDuyetSo('KHOA_GI_KHONG_RO', khoa);
+  const cau = chuoiCoChu(cuPhap).toUpperCase().replace(/\s+/g, ' ');
+  if (!/^[A-Z0-9 ]{4,40}$/.test(cau)) throw new LoiDuyetSo('CU_PHAP_KHONG_HOP_LE', cau);
+  if (!/^\d{4}$/.test(chuoiCoChu(guiToi))) throw new LoiDuyetSo('SO_KHONG_HOP_LE', guiToi);
+  const daCo = Array.isArray(duLieu.institutions) ? duLieu.institutions : [];
+  const muc = daCo.find((m) => m.id === id);
+  if (!muc) throw new LoiDuyetSo('KHONG_TIM_THAY_MUC', id);
+  // Mượn đúng luật nguồn của danh bạ: https, trên tên miền chính thức của ngân hàng đó.
+  const kt = mucHopLe({ ...muc, sourceUrl: chuoiCoChu(sourceUrl) });
+  if (!kt.hopLe) throw new LoiDuyetSo('MUC_KHONG_HOP_LE', kt.lyDo);
+  const moi = { khoa, cuPhap: cau, guiToi: chuoiCoChu(guiToi), sourceUrl: chuoiCoChu(sourceUrl), verifiedAt: ngay, reviewedBy: nguoi };
+  const cu = (muc.tinNhanKhoa || []).filter((k) => k.khoa !== khoa);
+  return { ...duLieu, institutions: daCo.map((m) => (m.id === id ? { ...m, tinNhanKhoa: [...cu, moi] } : m)) };
+}
+
 function lietKe(duLieu) {
   for (const m of duLieu.institutions || []) {
     console.log(`\n✔ ${m.id} — ${m.canonicalName}`);
@@ -124,6 +147,12 @@ function chay(argv) {
     console.log(`Đã gỡ số của "${id}". Mục quay về hàng chờ duyệt.`);
     return;
   }
+  if (argv[0] === '--tin-khoa') {
+    const [, id, khoa, cuPhap, guiToi, ten, url] = argv;
+    ghi(duyetTinKhoa(duLieu, id, khoa, cuPhap, guiToi, ten, homNay, url));
+    console.log(`Đã duyệt tin khoá của "${id}". Người duyệt: ${chuoiCoChu(ten)}, ngày ${homNay}.`);
+    return;
+  }
   const [id, chuoiSo, ten, sourceUrl] = argv;
   ghi(duyetSo(duLieu, id, chuoiSo, ten, homNay, sourceUrl));
   console.log(`Đã duyệt "${id}" — người duyệt: ${chuoiCoChu(ten)}, ngày ${homNay}.`);
@@ -138,4 +167,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { duyetSo, goSo, tachSo, LoiDuyetSo, DUONG_TEP: path.resolve(DUONG_MAC_DINH) };
+module.exports = { duyetSo, duyetTinKhoa, goSo, tachSo, LoiDuyetSo, DUONG_TEP: path.resolve(DUONG_MAC_DINH) };

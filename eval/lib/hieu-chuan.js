@@ -57,7 +57,8 @@ function tinhECE(kqVao, { soPhan = SO_PHAN, soO = SO_O } = {}) {
     .filter((r) => !r.mau.dan_xuat_tu && !r.hong && Number.isFinite(r.score) && r.mau.muc_do !== 'NGHI_NGO')
     // Chốt chặn đẩy thẳng lên CAO bất kể điểm, nên thang điểm phải thể hiện điều đó.
     .map((r) => ({
-      id: r.mau.id,
+      // Biến thể của cùng một tin phải nằm cùng phần, không thì mẫu học thấy sẵn đáp án của mẫu chấm.
+      id: r.mau.goc ?? r.mau.id,
       x: (r.overrides?.length ? 1000 : 0) + r.score,
       y: r.mau.muc_do === 'CAO' ? 1 : 0,
     }));

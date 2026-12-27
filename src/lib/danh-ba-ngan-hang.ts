@@ -21,7 +21,11 @@ export interface SoNganHang {
   sourceUrl: string;
   tenMien: string;
   ngayXacMinh: string;
+  /** Tin nhắn khoá khẩn cấp. Chỉ có khi NGƯỜI đã duyệt riêng từng câu lệnh. */
+  tinKhoa: TinKhoa[];
 }
+
+export interface TinKhoa { khoa: 'the' | 'ngan_hang_so'; cuPhap: string; guiToi: string }
 
 const RE_SO = /^\+?[\d\s().-]{6,20}$/;
 const RE_NGAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -40,6 +44,17 @@ export function tenMienNguon(sourceUrl: unknown, officialDomains: unknown): stri
     return !!mien && (host === mien || host.endsWith(`.${mien}`));
   });
   return khop ? host : null;
+}
+
+/** Tin khoá phải có người duyệt RIÊNG và nguồn của chính ngân hàng. Sai một chữ là khoá hụt. */
+function locTinKhoa(v: unknown, officialDomains: unknown): TinKhoa[] {
+  if (!Array.isArray(v)) return [];
+  return v.flatMap((x): TinKhoa[] => {
+    const k = (x ?? {}) as Record<string, unknown>;
+    const du = (k.khoa === 'the' || k.khoa === 'ngan_hang_so') && /^[A-Z0-9 ]{4,40}$/.test(chuoi(k.cuPhap)) && /^\d{4}$/.test(chuoi(k.guiToi))
+      && !!chuoi(k.reviewedBy).trim() && RE_NGAY.test(chuoi(k.verifiedAt)) && !!tenMienNguon(k.sourceUrl, officialDomains);
+    return du ? [{ khoa: k.khoa as TinKhoa['khoa'], cuPhap: chuoi(k.cuPhap), guiToi: chuoi(k.guiToi) }] : [];
+  });
 }
 
 /** Lọc tệp danh bạ thô thành danh sách hiển thị được. KHÔNG BAO GIỜ ném. */
@@ -66,6 +81,7 @@ export function locDanhBa(tho: unknown, maNuoc = 'VN'): SoNganHang[] {
       sourceUrl: chuoi(m.sourceUrl),
       tenMien,
       ngayXacMinh: chuoi(m.verifiedAt),
+      tinKhoa: locTinKhoa(m.tinNhanKhoa, m.officialDomains),
     });
   }
   return ra.sort((a, b) => a.ten.localeCompare(b.ten, 'vi'));

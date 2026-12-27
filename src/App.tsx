@@ -80,7 +80,7 @@ import {
   ngheCuChiCuuGiu, ocrAnhTaiMay,
   trangThaiAppTinNhanMacDinh, quyenUsageStats, xinQuyenUsageStats,
   kiemTraNfc, moCaiDatNfc, trangThaiVpnDns, batVpnDns, tatVpnDns,
-  xinQuyenLocCuocGoi, ganNhanSoDienThoaiNative,
+  xinQuyenLocCuocGoi, ganNhanSoDienThoaiNative, ngheImLang,
   trangThaiCongKiemLink, moCaiDatTrinhDuyetMacDinh,
   type QuyenNative, type TrangThaiMay, type TrangThaiSmsMacDinh,
 } from './native';
@@ -104,6 +104,8 @@ import { ManDuLieuThietBi, ManQuyenRiengTu } from './components/DuLieuCuaBac';
 import { TroLyNoi } from './components/TroLyNoi';
 import { QuaCauNoi } from './components/QuaCauNoi';
 import { phanTichVietQR, tinhSha256Hex, type KetQuaVietQR } from './lib/vietqr-inspector';
+import { docQrTuAnh } from './lib/doc-qr-anh';
+import { DoIm } from './lib/giong-noi';
 import { khoangTuSo } from './lib/chia-khoa';
 import { tinhTinHieuNgay } from './lib/tin-hieu-ngay';
 import { traCuuNhanSdt, luuNhanSdtCucBo, CAC_NHAN_TU_GAN, type MaNhanSdt } from './lib/nhan-so-dien-thoai';
@@ -226,6 +228,21 @@ const GopY = lazy<React.ComponentType<PropsManPhu>>(() => import('./components/G
 const ManNganHangMoPhong = lazy<React.ComponentType<PropsManPhu>>(() => import('./components/NganHangMoPhong')
   .then((m) => ({ default: m.ManNganHangMoPhong as React.ComponentType<PropsManPhu> }))
   .catch(() => ({ default: KhongTaiDuocBaiHoc as React.ComponentType<PropsManPhu> })));
+type PropsTienIch = { setView: (v: ViewState) => void; lang: Lang; onKiem: (vanBan: string) => void };
+const TienIchHangNgay = lazy<React.ComponentType<PropsTienIch>>(() => import('./components/TienIchHangNgay')
+  .then((m) => ({ default: m.TienIchHangNgay as React.ComponentType<PropsTienIch> }))
+  .catch(() => ({
+    default: (({ setView }: PropsTienIch) => (
+      <KhongTaiDuocBaiHoc t={(s: string) => s} setView={setView} />
+    )) as React.ComponentType<PropsTienIch>,
+  })));
+const QuetQR = lazy<React.ComponentType<PropsTienIch>>(() => import('./components/QuetQR')
+  .then((m) => ({ default: m.QuetQR as React.ComponentType<PropsTienIch> }))
+  .catch(() => ({
+    default: (({ setView }: PropsTienIch) => (
+      <KhongTaiDuocBaiHoc t={(s: string) => s} setView={setView} />
+    )) as React.ComponentType<PropsTienIch>,
+  })));
 type PropsPhongBgk = {
   setView: (v: ViewState) => void;
   t: any;
@@ -255,8 +272,10 @@ function KhungTaiTre({ t, children }: { t: any; children: React.ReactNode }) {
   );
 }
 import { EMERGENCY_NUMBERS } from './data/so-khan-cap';
+import { CapCuu60Phut } from './components/CapCuu60Phut';
+import { CAP_CUU, chuTienIch } from './catalog-tien-ich';
 
-export type ViewState = 'intro' | 'home' | 'voice' | 'learn' | 'profile' | 'settings' | 'history' | 'family' | 'search' | 'login' | 'add_family' | 'warning' | 'guardian' | 'account' | 'privacy' | 'notifications' | 'device_data' | 'hoi_nhanh' | 'mat_khau_gia_dinh' | 'quy_tac_gia_dinh' | 'ho_so_vu_viec' | 'ho_so_72h_xuat' | 'kiem_tra_truoc_khi_di' | 'ra_da_thu_doan' | 'cong_dong' | 'doi_phan_ung' | 'so_ngan_hang' | 'theo_doi_72h' | 'tro_ly' | 'ghep_con_chau' | 'con_cai_giup' | 'chia_khoa' | 'ngan_hang_mo_phong' | 'trung_tam_bao_ve' | 'cuu_giu' | 'thoat_an_toan' | 'ban_phim' | 'gop_y' | 'thu_ky' | 'phong_thu_bgk' | 'the_binh_tinh' | 'soi_anh';
+export type ViewState = 'intro' | 'home' | 'voice' | 'learn' | 'profile' | 'settings' | 'history' | 'family' | 'search' | 'login' | 'add_family' | 'warning' | 'guardian' | 'account' | 'privacy' | 'notifications' | 'device_data' | 'hoi_nhanh' | 'mat_khau_gia_dinh' | 'quy_tac_gia_dinh' | 'ho_so_vu_viec' | 'ho_so_72h_xuat' | 'kiem_tra_truoc_khi_di' | 'ra_da_thu_doan' | 'cong_dong' | 'doi_phan_ung' | 'so_ngan_hang' | 'theo_doi_72h' | 'tro_ly' | 'ghep_con_chau' | 'con_cai_giup' | 'chia_khoa' | 'ngan_hang_mo_phong' | 'trung_tam_bao_ve' | 'cuu_giu' | 'thoat_an_toan' | 'ban_phim' | 'gop_y' | 'thu_ky' | 'phong_thu_bgk' | 'the_binh_tinh' | 'soi_anh' | 'cap_cuu_60' | 'quet_qr' | 'tien_ich';
 
 /**
  * MỘT NGƯỜI THÂN TRONG VÒNG TRÒN GIA ĐÌNH.
@@ -722,6 +741,9 @@ export default function App() {
       search: 'search',
       history: 'history',
       family: 'family',
+      quet_qr: 'quet_qr',
+      cap_cuu_60: 'cap_cuu_60',
+      tien_ich: 'tien_ich',
     };
 
     if (targetView === 'warning') {
@@ -942,47 +964,6 @@ export default function App() {
     });
   };
 
-  const docQRTuAnhOffline = async (dataUrl: string): Promise<string | null> => {
-    if (typeof document === 'undefined' || typeof Image === 'undefined') return null;
-    let giaiMaQr: ((data: Uint8ClampedArray, w: number, h: number, opts?: any) => { data?: string } | null) | null = null;
-    try {
-      const mod = await import('jsqr');
-      giaiMaQr = mod.default;
-    } catch {
-      return null;
-    }
-    return new Promise((resolve) => {
-      try {
-        const img = new Image();
-        img.onload = () => {
-          try {
-            const nw = img.naturalWidth || img.width;
-            const nh = img.naturalHeight || img.height;
-            if (!nw || !nh) { resolve(null); return; }
-            const scale = Math.min(1, 1600 / Math.max(nw, nh));
-            const w = Math.max(1, Math.round(nw * scale));
-            const h = Math.max(1, Math.round(nh * scale));
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            if (!ctx || !giaiMaQr) { resolve(null); return; }
-            ctx.drawImage(img, 0, 0, w, h);
-            const imgData = ctx.getImageData(0, 0, w, h);
-            const code = giaiMaQr(imgData.data, w, h, { inversionAttempts: 'attemptBoth' });
-            resolve(code?.data ? code.data.trim() : null);
-          } catch {
-            resolve(null);
-          }
-        };
-        img.onerror = () => resolve(null);
-        img.src = dataUrl;
-      } catch {
-        resolve(null);
-      }
-    });
-  };
-
   const [anhSoi, setAnhSoi] = useState<AnhSoi | null>(null);
   useEffect(() => { void guiNeuToiHan(); }, []);
 
@@ -997,7 +978,7 @@ export default function App() {
     setCauHoiVuViec(null);
     setBuocDangLam(image ? 'doc_anh' : amThanh ? 'doc_ghi_am' : 'doc_chu');
     let finalResult: any = null;
-    const qrRaw = image ? await docQRTuAnhOffline(image) : null;
+    const qrRaw = image ? await docQrTuAnh(image) : null;
     const vietQr = qrRaw ? phanTichVietQR(qrRaw, lang) : null;
     if (vietQr?.soTaiKhoan) {
       const stkClean = vietQr.soTaiKhoan.replace(/\s+/g, '');
@@ -1131,7 +1112,7 @@ export default function App() {
       setBuocDangLam(null);
       if (finalResult) {
         // Ghi TRƯỚC khi dựng màn kết quả: khối chuỗi đọc trạng thái đúng một lần lúc dựng.
-        if (!finalResult.khongGoiDuocMayChu) ghiChuoiPhien(Array.isArray(finalResult.maLyDo) ? finalResult.maLyDo : [], finalResult.canThiep === 'RECOVERY');
+        if (!finalResult.khongGoiDuocMayChu) ghiChuoiPhien(Array.isArray(finalResult.maLyDo) ? finalResult.maLyDo : [], finalResult.canThiep === 'RECOVERY', Date.now(), { vanBan: vanBanGui, nhan: String(finalResult.nhan ?? 'CHUA_THAY') });
         setAnalyzeResult(finalResult);
         /*
          * §6.11 — BỘ NHỚ VỤ VIỆC (24/9/2026). Chạy SAU khi kết quả đã hiện: đây là
@@ -1393,11 +1374,15 @@ export default function App() {
           setView('hoi_nhanh');
           return;
         }
+        if (d.loiTat === 'ke-chuyen') { moVaNghe(setView); return; }
         setView(d.loiTat === 'dang-bi-goi' ? 'voice'
           : d.loiTat === 'thu-ky-nghe-may' ? 'thu_ky'
             : d.loiTat === 'goi-nguoi-than' ? 'family'
               // Lời nhắc 72 giờ trên Android — mở thẳng màn theo dõi, không phải trang con cháu.
               : d.loiTat === 'theo-doi-72-gio' ? 'theo_doi_72h'
+                : d.loiTat === 'cap-cuu' ? 'cap_cuu_60'
+                : d.loiTat === 'tien-ich' ? 'tien_ich'
+                : d.loiTat === 'quet-qr' ? 'quet_qr'
                 : 'guardian');
         return;
       }
@@ -2061,6 +2046,10 @@ export default function App() {
             {view === 'login' && <LoginView setView={setView} t={t} lang={lang} onDangNhapXong={setHoSo} userRole={userRole} setUserRole={setUserRole} />}
             {view === 'add_family' && <AddFamilyView setView={setView} t={t} setFamilyMembers={setFamilyMembers} />}
             {view === 'soi_anh' && <SoiAnh setView={setView} lang={lang} san={anhSoi} onDaLay={() => setAnhSoi(null)} />}
+            {/* Nằm trong gói chính, KHÔNG tải trễ: mở đúng lúc mất mạng. */}
+            {view === 'cap_cuu_60' && <CapCuu60Phut setView={setView} lang={lang} familyMembers={familyMembers} />}
+            {view === 'quet_qr' && <KhungTaiTre t={t}><QuetQR setView={setView} lang={lang} onKiem={(s) => handleAnalyze(s)} /></KhungTaiTre>}
+            {view === 'tien_ich' && <KhungTaiTre t={t}><TienIchHangNgay setView={setView} lang={lang} onKiem={(s) => handleAnalyze(s)} /></KhungTaiTre>}
             {view === 'the_binh_tinh' && <TheBinhTinh setView={setView} lang={lang} familyMembers={familyMembers} />}
             {view === 'mat_khau_gia_dinh' && <MatKhauGiaDinh setView={setView} t={t} lang={lang} />}
             {view === 'quy_tac_gia_dinh' && <ManDatQuyTac setView={setView} t={t} lang={lang} />}
@@ -2873,7 +2862,11 @@ function HomeView({
         thả giữa khoảng trống. Ở khổ điện thoại thì kẹp là đúng, nên chỉ nới từ
         `lg` trở lên.
       */}
-      <div className="pt-2 sm:pt-4 px-4 sm:px-6 lg:px-8 z-50 flex items-center justify-end pointer-events-auto shrink-0 select-none max-w-2xl lg:max-w-none mx-auto w-full">
+      <div className="pt-2 sm:pt-4 px-4 sm:px-6 lg:px-8 z-50 flex items-center justify-between gap-3 pointer-events-auto shrink-0 select-none max-w-2xl lg:max-w-none mx-auto w-full">
+        {/* Một chạm tới màn cấp cứu. Chữ là việc vừa xảy ra, không phải tên tính năng. */}
+        <button type="button" onClick={() => setView('cap_cuu_60')} className="min-h-[56px] rounded-2xl bg-[#8b0000] px-4 py-2 text-left text-[16px] font-bold leading-snug text-white shadow-sm active:scale-95 transition-transform flex items-center gap-2">
+          <ShieldAlert size={22} aria-hidden="true" className="shrink-0" /><span>{chuTienIch(CAP_CUU, 'NUT_VAO', lang)}</span>
+        </button>
         <button aria-label={t("Cài đặt")} onClick={() => setView('settings')} className="w-14 h-14 sm:w-16 sm:h-16 p-0 flex items-center justify-center bg-white/80 hover:bg-white rounded-2xl shadow-sm backdrop-blur-md active:scale-95 transition-all text-[#6d28d9]">
           <Settings size={24} strokeWidth={2.5} />
         </button>
@@ -3043,7 +3036,7 @@ function HomeView({
               chữ nằm ở dòng DƯỚI nút, ngoài phần tử, nên không được ghép vào tên.
             */}
             <button
-              onClick={() => setView('voice')}
+              onClick={() => moVaNghe(setView)}
               aria-label={t('Chạm để nói')}
               className="relative w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full bg-gradient-to-b from-[#b886f8] via-[#8c52f4] to-[#6724d5] border-[3.5px] border-white/90 shadow-[0_10px_25px_rgba(90,30,160,0.35),inset_0_4px_10px_rgba(255,255,255,0.8)] flex flex-col items-center justify-center active:scale-95 transition-transform group overflow-hidden pointer-events-auto"
             >
@@ -3287,6 +3280,16 @@ function HomeView({
 }
 
 // --- Voice View ---
+/**
+ * BẤM MICRO Ở NGOÀI LÀ NGHE LUÔN — 27/12/2026, người dùng: "ấn nút ghi âm ở bên ngoài chuyển vào
+ * phần này nó tự nghe luôn rồi mà, thêm nút làm gì".
+ * Chỉ nút MICRO mới gọi hàm này. Lối vào khác (bấm hình minh hoạ, thông báo "đang bị gọi") mở màn mà
+ * không bật micro. Dấu hết hạn sau 3 giây để lần vào sau bằng lối khác không tự nghe theo.
+ */
+let bamMicroLuc = 0;
+function moVaNghe(setView: (v: ViewState) => void) { bipGhiAm(true); bamMicroLuc = Date.now(); setView('voice'); }
+function vuaBamMicro(): boolean { const co = Date.now() - bamMicroLuc < 3000; bamMicroLuc = 0; return co; }
+
 function VoiceView({
   setView,
   t,
@@ -3364,6 +3367,11 @@ function VoiceView({
   const smoothedVolumesRef = useRef<number[]>(new Array(9).fill(8));
   const restartTimeoutRef = useRef<any>(null);
   const isComponentMounted = useRef<boolean>(true);
+  /** Bác ngừng giữa câu ⇒ hiện "Bác cứ nói tiếp đi ạ". Chỉ hiện chữ: đọc to thì micro nghe luôn giọng máy. */
+  const [nhacNoiTiep, setNhacNoiTiep] = useState(false);
+  /** Vừa nghe xong ⇒ hỏi lại "cháu nghe đúng chưa" trước khi đem đi kiểm. */
+  const [choXacNhan, setChoXacNhan] = useState(false);
+  const doImRef = useRef(new DoIm());
   const audioInputRef = useRef<HTMLInputElement | null>(null);
 
   const handleChonTepGhiAm = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -3392,6 +3400,7 @@ function VoiceView({
 
   useEffect(() => {
     isComponentMounted.current = true;
+    let con = true; // riêng của lượt effect này: StrictMode chạy effect hai lần
 
     /*
      * ⚠️ HỎI MÁY, ĐỪNG SUY TỪ `window.SpeechRecognition`.
@@ -3429,14 +3438,32 @@ function VoiceView({
       setNguonNghe(nguon);
       if (nguon === 'khong_co') {
         setMicHong(true);
+      } else if (con && vuaBamMicro()) {
+        startRecording(nguon);
       }
     })();
 
     return () => {
+      con = false;
       isComponentMounted.current = false;
       stopRecording();
     };
   }, []);
+
+  useEffect(() => {
+    if (!isRecording) { setNhacNoiTiep(false); return; }
+    doImRef.current.xoa();
+    let go = () => {};
+    let con = true;
+    // Bản APK: bộ nghe native tự báo khi im. Bản web: suy từ lúc chữ nghe được đổi lần cuối.
+    void ngheImLang(() => setNhacNoiTiep(true)).then((g) => { if (con) go = g; else g(); });
+    const nhip = nguonNghe === 'trinh_duyet' ? setInterval(() => {
+      const tt = doImRef.current.xem(Date.now());
+      setNhacNoiTiep(tt === 'nhac_noi_tiep');
+      if (tt === 'het_cau') { stopRecording(); setChoXacNhan(true); }
+    }, 500) : null;
+    return () => { con = false; go(); if (nhip) clearInterval(nhip); };
+  }, [isRecording, nguonNghe]);
 
   const initAudioVisualizer = async () => {
     try {
@@ -3516,6 +3543,7 @@ function VoiceView({
       setNguonNghe(nguon);
     }
     setMicHong(false);
+    setChoXacNhan(false);
     setIsRecording(true);
     setDuration(0);
     setInterimText('');
@@ -3577,6 +3605,7 @@ function VoiceView({
         // Nghe được chữ — kể cả khi lượt bị cắt giữa chừng, phần nghe được vẫn dùng.
         if (noSpeechTimeoutRef.current) clearTimeout(noSpeechTimeoutRef.current);
         if (kq.vanBan) {
+          setChoXacNhan(true);
           setTranscript(kq.vanBan);
           setMessages(prev => [...prev, { id: messageIdRef.current++, role: 'user', text: kq.vanBan }]);
         }
@@ -3642,6 +3671,7 @@ function VoiceView({
            * ra ngay. Hạn 8 giây chỉ nhìn chữ chốt nên cắt ngang bác đang nói và báo
            * "Chưa nhận được lời nói" trong khi màn hình đang hiện chữ bác vừa nói.
            */
+          if (chot || tam) { doImRef.current.coTieng(Date.now()); setNhacNoiTiep(false); }
           if ((chot || tam) && noSpeechTimeoutRef.current) {
             clearTimeout(noSpeechTimeoutRef.current);
             noSpeechTimeoutRef.current = null;
@@ -3785,6 +3815,8 @@ function VoiceView({
     bipGhiAm(!isRecording);
     if (isRecording) {
       stopRecording();
+      // Bản APK trả chữ về muộn hơn một nhịp; lúc đó `ngheGiongNoi().then` mới bật bước xác nhận.
+      if (currentDisplayText.trim()) setChoXacNhan(true);
     } else {
       startRecording();
     }
@@ -3837,6 +3869,7 @@ function VoiceView({
    */
 
   const currentDisplayText = transcript + (interimText ? (transcript ? ' ' : '') + interimText : '');
+  const hoiLai = choXacNhan && !isRecording && currentDisplayText.trim() !== '';
 
   return (
     <motion.div 
@@ -3878,16 +3911,33 @@ function VoiceView({
         một cái máy đã tắt.
       */}
       <div className="flex flex-col items-center w-full my-1">
-        <QuaCauNoi
-          dangNghe={isRecording && !micHong}
-          micHong={micHong}
-          coDuoi={false}
-          className="w-[58vw] max-w-[250px] h-[23vh] sm:h-[27vh] my-0"
-        />
+        {/*
+          QUẢ CẦU CHÍNH LÀ NÚT MICRO — 27/12/2026. Rộng nửa màn hình để tay run vẫn trúng.
+          Dùng `onClick`: trình duyệt chỉ báo khi ngón tay NHẤC LÊN còn nằm trên nút, nên chạm lướt
+          hoặc đặt nhầm rồi kéo ra ngoài không bật micro. Đừng đổi sang `onPointerDown`.
+        */}
+        <button
+          type="button"
+          data-vai-tro="nut-chinh"
+          data-nut-micro="lon"
+          onClick={handleToggle}
+          aria-label={isRecording ? t("Dừng ghi âm") : t("Bắt đầu ghi âm")}
+          className="relative flex items-center justify-center rounded-full active:scale-95 transition-transform motion-reduce:transition-none"
+        >
+          <QuaCauNoi
+            dangNghe={isRecording && !micHong}
+            micHong={micHong}
+            coDuoi={false}
+            className={hoiLai ? 'w-[34vw] max-w-[170px] h-[34vw] max-h-[170px] my-0' : 'w-[52vw] max-w-[260px] h-[52vw] max-h-[260px] my-0'}
+          />
+        </button>
         <p aria-live="polite" className={`text-center font-black text-[22px] leading-tight px-3 mt-1 mb-3 ${micHong ? 'text-[#6b3a05]' : 'text-[#4c1d95]'}`}>
           {/* Tương thích hợp đồng cũ: "Cháu đang nghe Bác" đã được rút gọn trên UI mới. */}
           {micHong ? t('Cháu chưa nghe được') : isRecording ? `${t('Tôi đang lắng nghe...')} · ${formatTime(duration)}` : t('Chạm để nói')}
         </p>
+        {nhacNoiTiep && isRecording && (
+          <p role="status" className="mb-3 rounded-2xl bg-white/90 px-4 py-3 text-center text-[20px] font-bold leading-snug text-[#321379]">{t('Bác cứ nói tiếp đi ạ')}</p>
+        )}
 
         <div className="w-full max-w-md flex flex-col gap-3 mb-3 px-1" aria-live="polite">
           {messages.map(message => (
@@ -3922,32 +3972,14 @@ function VoiceView({
           là thêm một lớp giữa bác và việc cần làm.
         */}
         <div className="flex flex-col items-center justify-center w-full mb-3 gap-3">
-          <button
-            type="button"
-            data-vai-tro="nut-chinh"
-            onClick={handleToggle}
-            aria-label={isRecording ? t("Dừng ghi âm") : t("Bắt đầu ghi âm")}
-            className="flex flex-col items-center gap-1.5 active:scale-95 transition-transform"
-          >
-            <span className={`w-[82px] h-[82px] sm:w-[92px] sm:h-[92px] rounded-full border border-white/90 shadow-[0_14px_34px_rgba(124,58,237,0.28)] flex items-center justify-center ${
-              isRecording ? 'bg-gradient-to-b from-[#8b5cf6] to-[#6d28d9]' : 'bg-gradient-to-b from-[#a78bfa] to-[#7c3aed]'
-            }`}>
-              {isRecording
-                ? <span className="w-8 h-8 rounded-lg bg-white" />
-                : <Mic size={38} className="text-white" />}
-            </span>
-            <span className="text-[#321379] font-black text-[15px] sm:text-[16px] leading-snug">
-              {isRecording ? t("Dừng ghi âm") : t("Bắt đầu ghi âm")}
-            </span>
-          </button>
-
           <input
             ref={audioInputRef}
             type="file"
             accept="audio/*"
             onChange={handleChonTepGhiAm}
-            className="hidden"
+            style={{ display: 'none' }}
           />
+          {!hoiLai && !isRecording && (
           <button
             type="button"
             disabled={Boolean(isAnalyzing)}
@@ -3957,6 +3989,7 @@ function VoiceView({
             <Upload size={18} />
             <span>{t('Tải tệp ghi âm lên')}</span>
           </button>
+          )}
         </div>
 
         {/*
@@ -4059,7 +4092,18 @@ function VoiceView({
         bài học, không bị trình bày như kết quả kiểm tra của chính bác.
       */}
 
-      {/* Action Buttons — hai lựa chọn rõ như màn trò chuyện tham chiếu. */}
+      {hoiLai ? (
+        /* Máy nghe nhầm một chữ là đổi cả câu chuyện, nên hỏi lại trước khi kiểm. Muốn sửa thì gõ thẳng vào ô trên. */
+        <section aria-label={t('Cháu nghe thế này đã đúng chưa?')} className="mt-auto flex w-full flex-col gap-3 pb-1" data-xac-nhan-nghe>
+          <h2 className="text-center text-[22px] font-black leading-snug text-[#321379]">{t('Cháu nghe thế này đã đúng chưa?')}</h2>
+          <button type="button" data-vai-tro="nut-chinh" disabled={isAnalyzing} onClick={() => { setChoXacNhan(false); handleAnalyzeVoice(); }} className="flex min-h-[76px] w-full items-center justify-center gap-3 rounded-[22px] border-2 border-[#2e1065] bg-[#6d28d9] px-4 py-3 text-[22px] font-black leading-snug text-white disabled:opacity-60">
+            <CheckCircle2 size={28} aria-hidden="true" className="shrink-0" />{t('Đúng rồi')}
+          </button>
+          <button type="button" onClick={() => { transcriptRef.current = ''; setTranscript(''); setInterimText(''); setMessages((p) => p.slice(0, 1)); startRecording(); }} className="flex min-h-[76px] w-full items-center justify-center gap-3 rounded-[22px] border-2 border-[#2e1065] bg-white px-4 py-3 text-[22px] font-black leading-snug text-[#1e1b4b]">
+            <RotateCcw size={26} aria-hidden="true" className="shrink-0" />{t('Chưa đúng, nghe lại')}
+          </button>
+        </section>
+      ) : (
       <div className="w-full flex flex-col gap-2.5 mt-auto pb-1">
         <div className="flex gap-3">
           <button
@@ -4092,6 +4136,7 @@ function VoiceView({
           <span className="inline-flex items-center gap-1.5"><RotateCcw size={13} />{t("Nói lại từ đầu")}</span>
         </button>
       </div>
+      )}
     </motion.div>
   );
 }
@@ -5602,7 +5647,7 @@ function NotificationsView({
         const sos = pipDoc.getElementById('pipSos');
         if (sos) sos.onclick = () => { window.focus(); if (onTriggerEmergency) onTriggerEmergency(); else setView('warning'); };
         const voi = pipDoc.getElementById('pipVoice');
-        if (voi) voi.onclick = () => { window.focus(); setView('voice'); };
+        if (voi) voi.onclick = () => { window.focus(); moVaNghe(setView); };
         const hom = pipDoc.getElementById('pipHome');
         if (hom) hom.onclick = () => { window.focus(); setView('home'); };
 
@@ -7193,9 +7238,8 @@ function SearchView({
 }) {
   const [searchInput, setSearchInput] = useState('');
   const [searchImage, setSearchImage] = useState<string | null>(null);
-  const [cheDoKiem, setCheDoKiem] = useState<'mac_dinh' | 'qr' | 'link' | 'sdt'>('mac_dinh');
+  const [cheDoKiem, setCheDoKiem] = useState<'mac_dinh' | 'link' | 'sdt'>('mac_dinh');
   const [linkInput, setLinkInput] = useState('');
-  const [qrTextInput, setQrTextInput] = useState('');
   const [sdtInput, setSdtInput] = useState('');
   const [sdtTick, setSdtTick] = useState(0);
   const [thongBaoSdt, setThongBaoSdt] = useState<string | null>(null);
@@ -7329,9 +7373,9 @@ function SearchView({
                type="button"
                onClick={() => {
                  setLoiNhap(null);
-                 setCheDoKiem((c) => (c === 'qr' ? 'mac_dinh' : 'qr'));
+                 setView('quet_qr');
                }}
- className={`flex flex-col items-center justify-center rounded-2xl p-2.5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] active:scale-95 transition-transform ${cheDoKiem === 'qr' ? 'bg-blue-50 ring-2 ring-blue-500' : 'bg-white'}`}
+ className={`flex flex-col items-center justify-center rounded-2xl p-2.5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] active:scale-95 transition-transform bg-white`}
              >
                <div className="w-9 h-9 bg-blue-100 rounded-2xl flex items-center justify-center mb-1 text-blue-600">
                  <QrCode size={18} />
@@ -7442,83 +7486,13 @@ function SearchView({
                 >
                   {t("Bật gắn nhãn tự động khi có cuộc gọi đến (Android)")}
                 </button>
+                {/* §4.3 — nói thẳng phần không phủ được, ngay cạnh nút bật. */}
+                <p className="text-[14px] font-semibold leading-snug text-slate-800">
+                  {t("Chỉ nhắc với số chưa lưu trong danh bạ. Không thấy được cuộc gọi Zalo, Messenger. Không chặn cuộc gọi nào.")}
+                </p>
               </div>
             );
           })()}
-
-          {cheDoKiem === 'qr' && (
-            <div className="mt-3 rounded-[22px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] p-4 flex flex-col gap-3">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <QrCode size={20} className="text-blue-700 shrink-0" />
-                  <h3 className="text-[17px] font-black text-[#2e1065]">{t("Kiểm tra Mã QR / VietQR")}</h3>
-                </div>
-                <button
-                  type="button"
-                  aria-label={t("Đóng")}
-                  onClick={() => { setCheDoKiem('mac_dinh'); setLoiNhap(null); }}
-                  className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-700"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-              <p className="text-[14px] text-slate-700 leading-snug">
-                {t("Tải ảnh chụp mã QR hoặc VietQR để kiểm tra ngân hàng, nội dung chuyển khoản và link ẩn.")}
-              </p>
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="w-full min-h-[56px] rounded-2xl border-2 border-dashed border-blue-600 bg-blue-50/70 hover:bg-blue-100/70 px-4 py-3 flex items-center justify-center gap-2 text-blue-900 font-extrabold text-[16px]"
-              >
-                <ImageIcon size={22} />
-                <span>{searchImage ? t("Đổi ảnh mã QR khác") : t("Tải ảnh mã QR lên / Chụp ảnh")}</span>
-              </button>
-              {searchImage && (
-                <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-blue-50 border border-blue-300">
-                  <img src={searchImage} alt="QR Preview" className="w-16 h-16 object-cover rounded-xl border border-blue-400 shrink-0" />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[14px] font-extrabold text-blue-950">{t("Đã chọn ảnh mã QR")}</p>
-                    <p className="text-[14px] text-blue-800">{t("Bấm nút bên dưới để giải mã và kiểm tra")}</p>
-                  </div>
-                  <button
-                    type="button"
-                    aria-label={t("Đóng")}
-                    onClick={() => setSearchImage(null)}
-                    className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-blue-800 shrink-0"
-                  >
-                    <X size={16} />
-                  </button>
-                </div>
-              )}
-              <input
-                type="text"
-                value={qrTextInput}
-                onChange={(e) => { setQrTextInput(e.target.value); setLoiNhap(null); }}
-                placeholder={t("Hoặc dán chuỗi mã QR / VietQR (nếu có)...")}
-                className="w-full min-h-[52px] rounded-2xl border-2 border-slate-300 focus:border-[#6d28d9] outline-none px-3.5 text-[15px] text-[#1e1b4b]"
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && (searchImage || qrTextInput.trim())) {
-                    handleRunSearch(qrTextInput.trim(), searchImage);
-                  }
-                }}
-              />
-              {loiNhap && <p role="alert" className="text-[14px] font-bold text-rose-700">{loiNhap}</p>}
-              <button
-                type="button"
-                disabled={isAnalyzing}
-                onClick={() => {
-                  if (!searchImage && !qrTextInput.trim()) {
-                    setLoiNhap(t("Bác vui lòng tải ảnh mã QR lên hoặc dán nội dung QR trước khi kiểm tra."));
-                    return;
-                  }
-                  handleRunSearch(qrTextInput.trim(), searchImage);
-                }}
-                className="w-full min-h-[56px] rounded-2xl bg-[#6d28d9] hover:bg-[#5b21b6] text-white font-black text-[17px] px-4 py-3 shadow-sm disabled:opacity-50"
-              >
-                {isAnalyzing ? t("Đang kiểm tra...") : t("Kiểm tra mã QR ngay")}
-              </button>
-            </div>
-          )}
 
           {cheDoKiem === 'link' && (
             <div className="mt-3 rounded-[22px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] p-4 flex flex-col gap-3">
@@ -7562,6 +7536,9 @@ function SearchView({
                   {t("Dán link")}
                 </button>
               </div>
+              <button type="button" onClick={() => setView('quet_qr')} className="w-full min-h-[52px] rounded-2xl border-2 border-[#2e1065] bg-white px-4 py-2.5 text-[16px] font-extrabold text-[#2e1065] flex items-center justify-center gap-2">
+                <QrCode size={20} aria-hidden="true" className="shrink-0" />{t('Quét mã QR')}
+              </button>
               {loiNhap && <p role="alert" className="text-[14px] font-bold text-rose-700">{loiNhap}</p>}
               <button
                 type="button"
@@ -7616,7 +7593,7 @@ function SearchView({
             </div>
          </button>
 
-         <button type="button" onClick={() => { setLoiNhap(null); setCheDoKiem((c) => (c === 'link' ? 'qr' : 'link')); setTimeout(() => linkInputRef.current?.focus(), 80); }} className="w-full text-left bg-white rounded-[1.5rem] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] flex flex-col gap-3 hover: hover:border-purple-300 transition-all cursor-pointer group text-left min-w-0">
+         <button type="button" onClick={() => { setLoiNhap(null); setCheDoKiem('link'); setTimeout(() => linkInputRef.current?.focus(), 80); }} className="w-full text-left bg-white rounded-[1.5rem] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] flex flex-col gap-3 hover: hover:border-purple-300 transition-all cursor-pointer group text-left min-w-0">
             <div className="w-14 h-14 bg-[#f3e8ff] rounded-2xl flex items-center justify-center shadow-inner relative overflow-hidden shrink-0">
                <Globe className="w-7 h-7 text-[#7e22ce] relative z-10" />
                <div className="absolute inset-0 bg-gradient-to-tr from-[#c084fc]/20 to-transparent"></div>
@@ -9657,6 +9634,14 @@ export function WarningView({
                 {tra(SO_NGAN_HANG, moSoNganHang ? 'DONG_DANH_SACH' : 'MO_DANH_SACH', lang)}
               </button>
               {moSoNganHang && <DanhSachSoNganHang lang={lang} kieu="toi" />}
+              <button
+                type="button"
+                onClick={() => setView('cap_cuu_60')}
+                className="w-full min-h-[52px] px-4 bg-black/25 hover:bg-black/35 text-white font-bold rounded-2xl text-[15px] border border-white/30 flex items-center justify-center gap-2 transition-all"
+              >
+                <ShieldAlert size={18} className="shrink-0" />
+                {chuTienIch(CAP_CUU, 'TIEU_DE', lang)}
+              </button>
               <button
                 type="button"
                 onClick={() => setView('ho_so_vu_viec')}

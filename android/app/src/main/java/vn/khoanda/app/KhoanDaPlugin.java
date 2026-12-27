@@ -570,8 +570,10 @@ public class KhoanDaPlugin extends Plugin {
         final String chu = call.getString("chu", "");
         final String ngonNgu = call.getString("ngonNgu", "vi-VN");
         final String giong = call.getString("giong", null);
+        final Double toc = call.getDouble("tocDo");
+        final float tocDo = toc == null ? DocVanBan.TOC_DO_THUONG : toc.floatValue();
         call.setKeepAlive(true);
-        chayTrenUi(call, "DOC_HONG", () -> DocVanBan.doc(getContext(), chu, ngonNgu, giong,
+        chayTrenUi(call, "DOC_HONG", () -> DocVanBan.doc(getContext(), chu, ngonNgu, giong, tocDo,
                 new DocVanBan.KetQua() {
                     @Override public void xong() {
                         JSObject r = new JSObject();
@@ -718,6 +720,10 @@ public class KhoanDaPlugin extends Plugin {
                         r.put("ghiAmFailed", false);
                         call.resolve(r);
                         dungBoNghe();
+                    }
+
+                    @Override public void imLang() {
+                        if (luotNghe != null) notifyListeners("ngheImLang", new JSObject());
                     }
 
                     @Override public void hong(String maLoi) {
@@ -1193,6 +1199,27 @@ public class KhoanDaPlugin extends Plugin {
             r.put("docDuoc", false);
             r.put("dichVuTroNang", new JSArray());
             call.resolve(r);
+        }
+    }
+
+    @PluginMethod
+    public void moCaiDatNguonLa(PluginCall call) {
+        try {
+            getContext().startActivity(KiemTraMay.manNguonLa());
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("KHONG_MO_DUOC_CAI_DAT");
+        }
+    }
+
+    /** Mở Cài đặt mạng để bác tự đặt "DNS riêng tư". App không đọc, không đổi thiết lập đó. */
+    @PluginMethod
+    public void moCaiDatMang(PluginCall call) {
+        try {
+            getContext().startActivity(new Intent(android.provider.Settings.ACTION_WIRELESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("KHONG_MO_DUOC_CAI_DAT");
         }
     }
 

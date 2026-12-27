@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronLeft, PhoneCall, RefreshCw, Volume2, Video, UserPlus } from 'lucide-react';
+import { ChevronLeft, PhoneCall, RefreshCw, Volume2, Video, UserPlus, Timer } from 'lucide-react';
 import type { ViewState } from '../App';
 import { THE_BINH_TINH_UI, tra, type Lang } from '../catalog';
 import { rutThe, loiKhuyen, type QuanSat } from '../lib/the-binh-tinh';
@@ -37,6 +37,9 @@ export function TheBinhTinh({ setView, lang = 'vi', familyMembers }: {
   const [buoc, setBuoc] = useState<Buoc>('dong_tac');
   const [duPhong, setDuPhong] = useState(false);
   const [quanSat, setQuanSat] = useState<QuanSat | null>(null);
+  /** Mốc bác hỏi xong và số giây họ trả lời. Chỉ để bác biết, không vào `loiKhuyen` (chậm hay nhanh đều không chứng minh gì). */
+  const [hoiLuc, setHoiLuc] = useState<number | null>(null);
+  const [treGiay, setTreGiay] = useState<number | null>(null);
   const [matKhau] = useState(() => docMatKhauGiaDinh());
   const chu = (ma: string) => tra(THE_BINH_TINH_UI, ma, lang) ?? '';
 
@@ -99,6 +102,13 @@ export function TheBinhTinh({ setView, lang = 'vi', familyMembers }: {
               </>
             )}
           </div>
+          {buoc === 'mat_khau' && (
+            <div className="mb-4">
+              {treGiay !== null
+                ? <p role="status" className="text-[18px] font-bold leading-relaxed text-[color:var(--color-ink)]">{chu('TRE_KQ').replace('{n}', String(treGiay))}</p>
+                : <button type="button" onClick={() => { if (hoiLuc === null) setHoiLuc(Date.now()); else setTreGiay(Math.max(0, Math.round((Date.now() - hoiLuc) / 1000))); }} className={nutPhu}><Timer size={20} aria-hidden="true" className="shrink-0" /><span>{chu(hoiLuc === null ? 'TRE_HOI' : 'TRE_DAP')}</span></button>}
+            </div>
+          )}
           <p className="rounded-2xl border border-amber-300 bg-amber-50 p-4 mb-5 text-[17px] font-semibold leading-relaxed text-amber-950">{chu('DAU_HIEU_NE')}</p>
           <div className="flex flex-col gap-3">
             <button type="button" onClick={() => chot('ne_tranh')} data-vai-tro="nut-chinh" className="w-full min-h-[56px] rounded-full bg-[#b91c1c] px-5 py-4 text-[1.0625rem] font-bold text-white active:scale-[0.98] motion-reduce:transition-none">{chu('NUT_NE')}</button>

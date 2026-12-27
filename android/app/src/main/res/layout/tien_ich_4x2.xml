@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="horizontal" android:padding="6dp"
+    android:background="@drawable/tien_ich_nen">
+    <LinearLayout
+        android:id="@+id/ti_quet"
+        android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:layout_margin="4dp" android:minHeight="56dp" android:padding="6dp"
+        android:orientation="vertical" android:gravity="center"
+        android:background="@drawable/tien_ich_nut"
+        android:contentDescription="@string/tien_ich_quet">
+        <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/tien_ich_qr" android:importantForAccessibility="no" />
+        <!-- Không maxLines: chữ Việt dài, máy để cỡ chữ to thì xuống thêm dòng, không cắt. -->
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:gravity="center" android:text="@string/tien_ich_quet" android:textColor="#FFFFFF"
+            android:textSize="16sp" android:textStyle="bold" android:importantForAccessibility="no" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/ti_ke"
+        android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:layout_margin="4dp" android:minHeight="56dp" android:padding="6dp"
+        android:orientation="vertical" android:gravity="center"
+        android:background="@drawable/tien_ich_nut"
+        android:contentDescription="@string/tien_ich_ke">
+        <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/tien_ich_mic" android:importantForAccessibility="no" />
+        <!-- Không maxLines: chữ Việt dài, máy để cỡ chữ to thì xuống thêm dòng, không cắt. -->
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:gravity="center" android:text="@string/tien_ich_ke" android:textColor="#FFFFFF"
+            android:textSize="16sp" android:textStyle="bold" android:importantForAccessibility="no" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/ti_kiem"
+        android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+        android:layout_margin="4dp" android:minHeight="56dp" android:padding="6dp"
+        android:orientation="vertical" android:gravity="center"
+        android:background="@drawable/tien_ich_nut"
+        android:contentDescription="@string/tien_ich_kiem">
+        <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/tien_ich_tin" android:importantForAccessibility="no" />
+        <!-- Không maxLines: chữ Việt dài, máy để cỡ chữ to thì xuống thêm dòng, không cắt. -->
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+            android:gravity="center" android:text="@string/tien_ich_kiem" android:textColor="#FFFFFF"
+            android:textSize="16sp" android:textStyle="bold" android:importantForAccessibility="no" />
+    </LinearLayout>
+</LinearLayout>

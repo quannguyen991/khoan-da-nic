@@ -172,6 +172,13 @@ public final class KiemTraMay {
 
             r.put("docDuoc", true);
             r.put("dichVuTroNang", ds);
+            /*
+             * Hai cờ hệ thống, đọc không cần quyền. Thông tư 77/2025/TT-NHNN nói tới gỡ lỗi USB (ADB);
+             * "chế độ nhà phát triển" là cờ của Android, không có trong văn bản, nên trả riêng.
+             * Đọc hụt thì KHÔNG đặt khoá: tầng web hiểu là chưa biết (§4.3).
+             */
+            datCo(ctx, r, "goLoiUsb", Settings.Global.ADB_ENABLED);
+            datCo(ctx, r, "nhaPhatTrien", Settings.Global.DEVELOPMENT_SETTINGS_ENABLED);
         } catch (Throwable t) {
             /*
              * §4.3 — KHÔNG ĐỌC ĐƯỢC ≠ KHÔNG CÓ GÌ.
@@ -186,6 +193,21 @@ public final class KiemTraMay {
             }
         }
         return r;
+    }
+
+    private static void datCo(Context ctx, JSONObject r, String ten, String khoa) {
+        try {
+            r.put(ten, Settings.Global.getInt(ctx.getContentResolver(), khoa, 0) == 1);
+        } catch (Throwable t) {
+            // Không đặt khoá ⇒ tầng web hiểu là chưa đọc được.
+        }
+    }
+
+    /** Danh sách app được phép cài ứng dụng lạ. Chỉ mở màn hình, không xin quyền cài đặt. */
+    public static Intent manNguonLa() {
+        return new Intent(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                ? Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES : Settings.ACTION_SECURITY_SETTINGS)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     }
 
     /** Mở thẳng màn Cài đặt trợ năng của hệ điều hành. */

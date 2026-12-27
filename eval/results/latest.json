@@ -1,11 +1,11 @@
 {
   "metadata": {
-    "commitSha": "077cde3",
+    "commitSha": "4d001a8",
     "cayChuaCommit": true,
     "analysisVersion": "1.0.0",
     "registryVersion": "1.4.0",
-    "ruleVersion": "2.3.0",
-    "promptVersion": "1.4.3",
+    "ruleVersion": "2.4.0",
+    "promptVersion": "1.5.0",
     "datasetVersion": "d12ba1bd284f",
     "datasetSize": 571,
     "aiDaChay": false,
@@ -14,7 +14,7 @@
     "cheDo": "chi_bo_luat",
     "tinHieuTuDem": 0,
     "tinHieuGoiMoi": 0,
-    "offline": true
+    "offline": false
   },
   "chiSo": {
     "tongMau": 531,
@@ -89,8 +89,8 @@
   },
   "doTre": {
     "soLuot": 571,
-    "p50": 19.62,
-    "p95": 46.02,
+    "p50": 26.51,
+    "p95": 58.09,
     "pham_vi": "tang_luat_tren_may_do"
   },
   "theoNguon": {
@@ -232,6 +232,6 @@
     "theoStatus": {},
     "viDu": null
   },
-  "thoiGianGiay": 14.4,
+  "thoiGianGiay": 19.2,
   "bo": "chinh"
 }

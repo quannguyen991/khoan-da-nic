@@ -27,9 +27,24 @@ public class LocCuocGoiDen extends CallScreeningService {
         }
     }
 
+    /**
+     * ⚠️ TRẢ LỜI HỆ THỐNG TRƯỚC, TRA SỐ SAU. Android chờ tối đa 5 giây rồi mới đổ chuông; để việc
+     * tra số và vẽ thông báo đứng trước là mỗi mili giây ở đây cộng thẳng vào lúc người nhà chờ máy.
+     *
+     * Android chỉ gọi hàm này với số KHÔNG có trong danh bạ (app không xin READ_CONTACTS). Cuộc gọi
+     * Zalo, Messenger không đi qua đây. Lời nhắc trên màn hình nói thẳng giới hạn đó.
+     */
     @Override
     public void onScreenCall(Call.Details callDetails) {
+        respondToCall(callDetails, new CallResponse.Builder()
+                .setDisallowCall(false)
+                .setRejectCall(false)
+                .setSkipCallLog(false)
+                .setSkipNotification(false)
+                .build());
         try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && callDetails != null
+                    && callDetails.getCallDirection() == Call.Details.DIRECTION_OUTGOING) return;
             if (callDetails != null && callDetails.getHandle() != null) {
                 Uri handle = callDetails.getHandle();
                 String so = handle.getSchemeSpecificPart();
@@ -37,18 +52,12 @@ public class LocCuocGoiDen extends CallScreeningService {
                 if (kq.canCanhBao) {
                     luuNhanCuocGoiCucBo(kq);
                     hienCanhBaoNhan(kq);
+                } else if (KhoNhanSoDienThoai.NHAN_KHONG_RO.equals(kq.maNhan)) {
+                    ThongBaoCanhBao.nhacSoLa(this);
                 }
             }
         } catch (Throwable ignored) {
             // Không làm gián đoạn cuộc gọi đến.
-        } finally {
-            CallResponse phanHoi = new CallResponse.Builder()
-                    .setDisallowCall(false)
-                    .setRejectCall(false)
-                    .setSkipCallLog(false)
-                    .setSkipNotification(false)
-                    .build();
-            respondToCall(callDetails, phanHoi);
         }
     }
 

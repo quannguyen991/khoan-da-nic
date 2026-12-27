@@ -18,6 +18,7 @@
  */
 
 const VN = require('./vn-canon');
+const { banDocThem } = require('./ba-luong');
 
 const SPEECH_ACTS = Object.freeze([
   'request_command',    // yêu cầu hiện tại gửi tới người dùng
@@ -152,6 +153,22 @@ function tachAmTietDinh(tu) {
   const manh = tu.split(/(?<=\p{Ll})(?=\p{Lu}\p{Ll})/u);
   if (manh.length < 2 || !manh.every((m) => RE_AM_TIET.test(boDau(m).toLowerCase()))) return tu;
   return manh.join(' ');
+}
+
+/**
+ * NGẮT DÒNG MỀM (28/12/2026) — ảnh chụp khung chat cắt dòng theo bề ngang, không theo câu.
+ *
+ * `catCau` coi mọi dấu xuống dòng là hết câu, nên "tuyệt đối đừng / đọc mã OTP cho ai" vỡ đôi:
+ * nửa sau mất chữ "đừng" và lời con dặn mẹ thành Nguy hiểm cao. `docLien` không cứu được vì nó
+ * chỉ THÊM dấu hiệu. Ở đây đổi đúng một ký tự xuống dòng thành dấu cách: vị trí ký tự giữ nguyên.
+ *
+ * Chỉ khi dòng trên dừng giữa chừng (chữ, số, dấu phẩy) VÀ dòng dưới mở bằng chữ thường, và tin
+ * có từ hai chỗ như vậy. Một chỗ lẻ thường là người gửi cố ý xuống dòng.
+ */
+const RE_NGAT_MEM = /(?<=[\p{L}\p{N},%][ \t]*)\n(?=[ \t]*\p{Ll})/gu;
+function goNgatMem(goc) {
+  const so = (goc.match(RE_NGAT_MEM) || []).length;
+  return so >= 2 ? goc.replace(RE_NGAT_MEM, ' ') : goc;
 }
 
 function docLien(goc) {
@@ -1064,11 +1081,13 @@ function buildContext(raw = '', opts = {}) {
     language,
     activePacks: packDangDung(language),
     sourceId: opts.sourceId || 'van_ban',
-    segments: dungDoan(original),
+    segments: dungDoan(goNgatMem(original)),
     // Lượt khớp thêm của `directPrecheck` — xem `docLien`. `null` khi không cần.
     segmentsDocLien: lien === null ? null : dungDoan(lien),
     // Lượt thứ ba: teencode, ký tự thay chữ, giọng ba miền — xem `vn-canon.js`.
     segmentsVnCanon: dungDoanVnCanon(lien === null ? original : lien),
+    // Lượt thứ tư: chữ giấu trong khối thẻ, chữ đọc ngược, 5/7 thay chữ — xem `ba-luong.js`.
+    segmentsBaLuong: (() => { const t = banDocThem(original); return t === null ? null : dungDoan(t); })(),
   };
 }
 

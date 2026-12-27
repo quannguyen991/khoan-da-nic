@@ -56,7 +56,7 @@ export function khoiMoTa(b: Uint8Array): { loai: 'png' | 'jpeg' | 'webp' | 'khac
   if (b.length > 16 && chuoi(0, 4) === 'RIFF' && chuoi(8, 12) === 'WEBP') {
     for (p = 12; p + 8 <= b.length;) {
       const dai = dv.getUint32(p + 4, true); const ten = chuoi(p, p + 4);
-      if (ten === 'EXIF' || ten === 'XMP ') chu += ` ${chuoi(p + 8, p + 8 + dai)}`;
+      if (ten === 'EXIF' || ten === 'XMP ' || ten === 'C2PA') chu += ` ${chuoi(p + 8, p + 8 + dai)}`;
       p += 8 + dai + (dai & 1);
     }
     return { loai: 'webp', chu, docHet: p >= dv.getUint32(4, true) + 8 };

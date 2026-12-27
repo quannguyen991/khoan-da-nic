@@ -27,13 +27,14 @@ type Nhan = 'CAO' | 'NGHI_NGO' | 'CHUA_THAY';
 
 interface CauNoi {
   addListener(eventName: 'rescueGesture', listener: (data: { cuChi: string }) => void): Promise<{ remove(): Promise<void> }>;
+  addListener(eventName: 'ngheImLang', listener: () => void): Promise<{ remove(): Promise<void> }>;
   trangThaiCuChiCuuGiu(): Promise<{ hoTro: boolean; dangBat: boolean; latMay: boolean; lacMay: boolean; dangLangNghe: boolean }>;
   datCuChiCuuGiu(o: { latMay?: boolean; lacMay?: boolean }): Promise<{ hoTro: boolean; dangBat: boolean; latMay: boolean; lacMay: boolean; dangLangNghe: boolean }>;
   batBongBong(): Promise<{ ket: string }>;
   tatBongBong(): Promise<void>;
   trangThaiBongBong(): Promise<{ dangChay: boolean; coQuyen: boolean }>;
   dayAppXuong(): Promise<void>;
-  docTo(o: { chu: string; ngonNgu: string; giong?: string | null }): Promise<{ xong: boolean }>;
+  docTo(o: { chu: string; ngonNgu: string; giong?: string | null; tocDo?: number }): Promise<{ xong: boolean }>;
   dsGiongDoc(o: { ngonNgu: string }): Promise<{ ds: string[] }>;
   /** `coRung:false` khi máy không chỉnh được độ mạnh: khi đó Java KHÔNG rung gì cả. */
   rungTho(o: { bat: boolean }): Promise<{ coRung: boolean }>;
@@ -104,8 +105,12 @@ interface CauNoi {
   trangThaiMay(): Promise<{
     docDuoc: boolean;
     dichVuTroNang: { goi: string; ten: string; nguonCai: string; ngayCai: number }[];
+    goLoiUsb?: boolean;
+    nhaPhatTrien?: boolean;
   }>;
   moCaiDatTroNang(): Promise<void>;
+  moCaiDatNguonLa(): Promise<void>;
+  moCaiDatMang(): Promise<void>;
   trangThaiBoNghe(): Promise<{ daCo: boolean; lyDo?: string; sdk?: number }>;
   moCaiDatGiongNoi(): Promise<void>;
   trangThaiBanPhimKhoanDa(): Promise<{ daBat: boolean }>;
@@ -276,6 +281,16 @@ export async function ngheCuChiCuuGiu(onRescue: (data: { cuChi: string }) => voi
   try {
     const handle = await hanGio(c.addListener('rescueGesture', onRescue), { remove: async () => {} });
     return () => { void handle.remove().catch(() => {}); };
+  } catch { return () => {}; }
+}
+
+/** Bác đang kể thì ngừng khoảng 4 giây (bộ nghe trên máy báo lên). Chỉ để HIỆN lời nhắc, không đọc to: micro đang mở. */
+export async function ngheImLang(goi: () => void): Promise<() => void> {
+  const c = (await cauHoacNull())?.cau;
+  if (!c || typeof c.addListener !== 'function') return () => {};
+  try {
+    const h = await hanGio(c.addListener('ngheImLang', goi), { remove: async () => {} });
+    return () => { void h.remove().catch(() => {}); };
   } catch { return () => {}; }
 }
 
@@ -818,6 +833,9 @@ export interface TrangThaiMay {
   dangNgo: UngDungXemVaBam[];
   /** Tổng số dịch vụ trợ năng đang bật, kể cả app hệ thống. */
   tongSo: number;
+  /** `null` = máy không cho đọc, KHÔNG phải "đang tắt" (§4.3). Chỉ dùng trong máy, không gửi đi. */
+  goLoiUsb?: boolean | null;
+  nhaPhatTrien?: boolean | null;
 }
 
 const BAY_NGAY = 7 * 24 * 60 * 60 * 1000;
@@ -849,6 +867,8 @@ export async function trangThaiMay(): Promise<TrangThaiMay | null> {
     return {
       docDuoc: r.docDuoc === true,
       tongSo: tat.length,
+      goLoiUsb: typeof r.goLoiUsb === 'boolean' ? r.goLoiUsb : null,
+      nhaPhatTrien: typeof r.nhaPhatTrien === 'boolean' ? r.nhaPhatTrien : null,
       dangNgo: tat
         .filter((m) => m.nguonCai !== 'cai_san' && m.nguonCai !== 'ch_play')
         .map((m) => ({
@@ -1013,6 +1033,16 @@ export async function moCaiDatTroNang(): Promise<void> {
   (await cauHoacNull())?.cau.moCaiDatTroNang();
 }
 
+/** Mở màn Cài đặt mạng để bác tự đặt DNS riêng. App không đọc cũng không đổi thiết lập này. */
+export async function moCaiDatMang(): Promise<boolean> {
+  try { const c = (await cauHoacNull())?.cau; if (!c) return false; await c.moCaiDatMang(); return true; } catch { return false; }
+}
+
+/** Mở danh sách app được phép cài ứng dụng lạ. Chỉ mở màn Cài đặt; app không xin quyền cài đặt nào. */
+export async function moCaiDatNguonLa(): Promise<void> {
+  try { await (await cauHoacNull())?.cau.moCaiDatNguonLa(); } catch { /* ROM không có màn này */ }
+}
+
 export async function datThongBaoThuongTruc(bat: boolean): Promise<{
   dangBat: boolean; maLoi?: string;
 }> {
@@ -1129,7 +1159,11 @@ function dungAmMayChu(): void {
   urlAmMayChu = null;
 }
 
-async function docBangMayChu(chu: string, ngonNgu: string): Promise<{ ok: boolean; ma?: string }> {
+/** `tocDo` 1 = tốc độ thường. `khiXong` gọi khi ĐỌC HẾT (không gọi khi bác tự dừng trên APK). */
+export interface TuyChonDoc { tocDo?: number; khiXong?: () => void }
+const TOC_DO_THUONG = 0.92;
+
+async function docBangMayChu(chu: string, ngonNgu: string, o: TuyChonDoc = {}): Promise<{ ok: boolean; ma?: string }> {
   try {
     const r = await fetch(api('/api/doc-to'), {
       method: 'POST',
@@ -1143,7 +1177,9 @@ async function docBangMayChu(chu: string, ngonNgu: string): Promise<{ ok: boolea
     const am = new Audio(url);
     amMayChu = am;
     urlAmMayChu = url;
-    am.onended = () => { if (amMayChu === am) dungAmMayChu(); };
+    // Tệp máy chủ đã ở tốc độ thường của app: nhân theo tỉ lệ, đừng chậm hai lần.
+    if (o.tocDo) am.playbackRate = o.tocDo / TOC_DO_THUONG;
+    am.onended = () => { if (amMayChu === am) dungAmMayChu(); o.khiXong?.(); };
     await am.play();
     return { ok: true };
   } catch {
@@ -1151,12 +1187,12 @@ async function docBangMayChu(chu: string, ngonNgu: string): Promise<{ ok: boolea
   }
 }
 
-export async function docTo(chu: string, ngonNgu = 'vi-VN'): Promise<{ ok: boolean; ma?: string }> {
+export async function docTo(chu: string, ngonNgu = 'vi-VN', o: TuyChonDoc = {}): Promise<{ ok: boolean; ma?: string }> {
   dungAmMayChu();
   const c = (await cauHoacNull())?.cau;
   if (!c) {
     // Không phải APK ⇒ dùng bộ đọc của trình duyệt, nơi nó thực sự chạy.
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return docBangMayChu(chu, ngonNgu);
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return docBangMayChu(chu, ngonNgu, o);
     try {
       window.speechSynthesis.cancel();
       /*
@@ -1179,22 +1215,24 @@ export async function docTo(chu: string, ngonNgu = 'vi-VN'): Promise<{ ok: boole
         });
       }
       const giong = locGiong(dsGiong, ngonNgu).find((v) => v.voiceURI === docChonGiong().giong) ?? chonGiong(dsGiong, ngonNgu);
-      if (!giong) return docBangMayChu(chu, ngonNgu);
+      if (!giong) return docBangMayChu(chu, ngonNgu, o);
       const u = new SpeechSynthesisUtterance(chu);
       u.lang = giong.lang;
       u.voice = giong;
-      u.rate = 0.92;
+      u.rate = o.tocDo ?? TOC_DO_THUONG;
+      if (o.khiXong) u.onend = o.khiXong;
       window.speechSynthesis.speak(u);
       return { ok: true };
-    } catch { return docBangMayChu(chu, ngonNgu); }
+    } catch { return docBangMayChu(chu, ngonNgu, o); }
   }
   try {
-    await c.docTo({ chu, ngonNgu, giong: docChonGiong().giong });
+    await c.docTo({ chu, ngonNgu, giong: docChonGiong().giong, ...(o.tocDo ? { tocDo: o.tocDo } : {}) });
+    o.khiXong?.();
     return { ok: true };
   } catch (e: any) {
     const ma = String(e?.message || e?.code || 'DOC_HONG');
     // Máy thiếu giọng Việt hoặc không có bộ đọc ⇒ nhờ máy chủ, đừng im.
-    if (ma === 'MAY_CHUA_CO_GIONG' || ma === 'MAY_KHONG_CO_BO_DOC') return docBangMayChu(chu, ngonNgu);
+    if (ma === 'MAY_CHUA_CO_GIONG' || ma === 'MAY_KHONG_CO_BO_DOC') return docBangMayChu(chu, ngonNgu, o);
     return { ok: false, ma };
   }
 }
@@ -1282,7 +1320,7 @@ export async function trangThaiBongBong(): Promise<{ dangChay: boolean; coQuyen:
  * đồng bộ được. Trên web nó không có hoặc `isNativePlatform()` là false.
  * ⚠️ Không có đường nào gọi mà không qua một cú bấm của bác (§12).
  */
-function laMayCaiDongBo(): boolean {
+export function laMayCaiDongBo(): boolean {
   try {
     return typeof window !== 'undefined'
       && (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.() === true;

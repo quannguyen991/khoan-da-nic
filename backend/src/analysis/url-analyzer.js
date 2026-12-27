@@ -14,6 +14,8 @@ const { traMienLua } = require('../detect/mien-lua-da-biet');
  * - Khoảng cách chỉnh sửa Levenshtein (nhãn ≥ 6 ký tự) để bắt tên miền nhái chính tả (`vietconbank.com.vn`).
  */
 
+const { khung, giaiPunycode } = require('./ba-luong');
+
 const HAU_TO_KEP = new Set([
   'com.vn', 'net.vn', 'org.vn', 'gov.vn', 'edu.vn', 'ac.vn', 'biz.vn', 'info.vn',
   'co.uk', 'org.uk', 'gov.uk', 'ac.uk', 'me.uk',
@@ -426,6 +428,16 @@ function phanTichUrl(text = '') {
           }
         }
       }
+    }
+
+    /*
+     * Lưới 2b (28/12/2026) — GIẢ HÌNH: so KHUNG HÌNH DÁNG, không so chữ. "vietcornbank" (rn giả m)
+     * và tên miền có chữ Kirin/dấu lạ đều trông như tên thật mà không trùng chữ nào.
+     */
+    if (!daBatNhai && !TEN_MIEN_CHINH_CHU.includes(reg)) {
+      const hinh = khung(giaiPunycode(host));
+      const th = THUONG_HIEU.find((x) => x.ten.length >= 5 && hinh.includes(khung(x.ten)) && !host.includes(x.ten));
+      if (th) { them('WEB_BRAND_DOMAIN_MISMATCH', host); daBatNhai = true; }
     }
 
     /*

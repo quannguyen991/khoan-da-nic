@@ -4,6 +4,9 @@ import type { ViewState } from '../App';
 import { docPhien, kiemChiaKhoa, nhoConXacNhan } from '../tai-khoan';
 import { khoangTuSo, NHAN_KHOANG, NHAN_AI_BAO } from '../lib/chia-khoa';
 import { ChoConXacNhan } from './ChiaKhoaThuHai';
+import { BaBuocXacNhan, ThanhTruotXacNhan } from './ThanhTruotXacNhan';
+import { TRUOT, chuTienIch } from '../catalog-tien-ich';
+import type { Lang } from '../catalog';
 
 /**
  * ═════ NGÂN HÀNG MÔ PHỎNG — cho giám khảo thấy "chìa khoá thứ hai" chen vào đâu ═════
@@ -13,7 +16,7 @@ import { ChoConXacNhan } from './ChiaKhoaThuHai';
  * ⚠️ §6.9 — tên người nhận và số tiền CHÍNH XÁC chỉ nằm trong state của màn này.
  * Lên máy chủ chỉ có MÃ khoảng tiền (`khoangTuSo`) và cờ "người nhận mới".
  */
-type Buoc = 'nhap' | 'can_xac_nhan' | 'dang_cho' | 'khong_can';
+type Buoc = 'nhap' | 'can_xac_nhan' | 'dang_cho' | 'khong_can' | 'thu_chuyen' | 'xong_thu';
 
 export function ManNganHangMoPhong({ t, setView }: { t: (s: string) => string; setView: (v: ViewState) => void }) {
   const daDangNhap = docPhien() !== null;
@@ -24,6 +27,8 @@ export function ManNganHangMoPhong({ t, setView }: { t: (s: string) => string; s
   const [buoc, setBuoc] = useState<Buoc>('nhap');
   const [cho, setCho] = useState<{ yeuCauId: string; hetHan: number } | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
+  const lang: Lang = (() => { try { return localStorage.getItem('lang') === 'en' ? 'en' : 'vi'; } catch { return 'vi'; } })();
+  const chu = (ma: string) => chuTienIch(TRUOT, ma, lang);
 
   const khoang = khoangTuSo(Number(soTrieu.replace(',', '.')));
 
@@ -117,9 +122,21 @@ export function ManNganHangMoPhong({ t, setView }: { t: (s: string) => string; s
         {buoc === 'khong_can' && (
           <div className="flex flex-col gap-3 rounded-[18px] border-2 border-slate-400 p-4">
             <p className="text-[17px] font-bold text-slate-800 leading-snug">{t('Khoản này không cần con xác nhận.')}</p>
+            <button type="button" onClick={() => setBuoc('thu_chuyen')} className={nutChinh}>{chu('THU_CHUYEN')}</button>
             <button type="button" onClick={lamLai} className="w-full min-h-[52px] rounded-[18px] border-2 border-slate-400 text-slate-700 font-bold text-[16px] px-3 leading-snug">
               {t('Làm lại')}
             </button>
+          </div>
+        )}
+
+        {/* Người nhận mới: ba bước thẳng hàng rồi mới tới thanh trượt. Người quen: chỉ thanh trượt. */}
+        {buoc === 'thu_chuyen' && (nguoiMoi
+          ? <BaBuocXacNhan lang={lang} mauThuan={chu('LAN_DAU').replace('{ten}', nguoiNhan.trim())} nhanTruot={chu('KEO')} onLam={() => setBuoc('xong_thu')} onThoi={lamLai} />
+          : <><ThanhTruotXacNhan lang={lang} onXong={() => setBuoc('xong_thu')} /><button type="button" onClick={lamLai} className={nutChinh}>{chu('KHONG_LAM')}</button></>)}
+        {buoc === 'xong_thu' && (
+          <div role="status" className="flex flex-col gap-3 rounded-[18px] border-2 border-slate-400 p-4">
+            <p className="text-[18px] font-bold leading-snug text-slate-800">{chu('DA_THU')}</p>
+            <button type="button" onClick={lamLai} className="w-full min-h-[52px] rounded-[18px] border-2 border-slate-400 px-3 text-[16px] font-bold leading-snug text-slate-700">{t('Làm lại')}</button>
           </div>
         )}
 

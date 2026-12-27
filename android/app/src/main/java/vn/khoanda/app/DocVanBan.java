@@ -50,6 +50,7 @@ final class DocVanBan {
 
     /** Mã giọng bác đã chọn; null = để máy tự chọn. */
     private static String giongMuon = null;
+    private static float tocDoMuon = 0.92f;
 
     interface DanhSach { void xong(java.util.List<String> ds); }
 
@@ -86,7 +87,16 @@ final class DocVanBan {
      * dùng được — phải đợi `onInit`. Gọi `speak()` trước lúc đó thì không có
      * tiếng nào và cũng không có lỗi nào. Nên mọi thứ nằm trong callback.
      */
+    /** Chậm hơn mặc định một chút, cho dễ nghe. */
+    static final float TOC_DO_THUONG = 0.92f;
+
     static void doc(Context ctx, String chu, String ngonNgu, String giong, KetQua goiLai) {
+        doc(ctx, chu, ngonNgu, giong, TOC_DO_THUONG, goiLai);
+    }
+
+    static void doc(Context ctx, String chu, String ngonNgu, String giong, float tocDo, KetQua goiLai) {
+        // Chặn hai đầu: tầng web gửi số lạ thì vẫn ra giọng nghe được.
+        tocDoMuon = Math.max(0.6f, Math.min(1.2f, tocDo));
         giongMuon = giong;
         if (chu == null || chu.trim().isEmpty()) { goiLai.hong("KHONG_CO_CHU"); return; }
 
@@ -144,7 +154,7 @@ final class DocVanBan {
             if (giongMuon != null && boDoc.getVoices() != null) for (android.speech.tts.Voice v : boDoc.getVoices()) {
                 if (v.getName().equals(giongMuon) && v.getLocale().getLanguage().equals(noi.getLanguage())) { boDoc.setVoice(v); break; }
             }
-            boDoc.setSpeechRate(0.92f);   // chậm hơn mặc định một chút — người cao tuổi
+            boDoc.setSpeechRate(tocDoMuon);
             boDoc.setOnUtteranceProgressListener(new UtteranceProgressListener() {
                 @Override public void onStart(String id) { }
                 @Override public void onDone(String id) { goiLai.xong(); }

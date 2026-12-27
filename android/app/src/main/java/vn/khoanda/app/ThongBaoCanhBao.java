@@ -43,6 +43,8 @@ public final class ThongBaoCanhBao {
      */
     private static final String KENH = "khoanda_canh_bao_v2";
     private static final int MA = 2001;
+    private static final String KENH_SO_LA = "khoanda_so_la_v1";
+    private static final int MA_SO_LA = 2002;
     /** Cho `BoQuaTinNhan` huỷ đúng thông báo này. */
     static final int MA_CONG_KHAI = MA;
 
@@ -209,6 +211,50 @@ public final class ThongBaoCanhBao {
         } catch (Exception e) {
             return false;
         }
+    }
+
+    /**
+     * SỐ LẠ GỌI TỚI — lời nhắc nhẹ, KHÔNG phải cảnh báo.
+     *
+     * Kênh riêng: máy đang đổ chuông nên kênh này không kêu thêm, chỉ rung một nhịp ngắn. Tự tắt sau
+     * 60 giây. Không ghi số điện thoại vào thông báo vì nó hiện cả trên màn khoá (§6.9).
+     */
+    static void nhacSoLa(Context ctx) {
+        try {
+            NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (nm == null) return;
+            Notification.Builder b;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                NotificationChannel k = new NotificationChannel(KENH_SO_LA,
+                        ctx.getString(R.string.so_la_kenh), NotificationManager.IMPORTANCE_HIGH);
+                k.setDescription(ctx.getString(R.string.so_la_gioi_han));
+                k.setSound(null, null);
+                k.setVibrationPattern(new long[]{ 0, 120 });
+                nm.createNotificationChannel(k);
+                b = new Notification.Builder(ctx, KENH_SO_LA).setTimeoutAfter(60_000);
+            } else {
+                b = new Notification.Builder(ctx).setPriority(Notification.PRIORITY_HIGH).setVibrate(new long[]{ 0, 120 });
+            }
+            Intent mo = new Intent(Intent.ACTION_VIEW, Uri.parse("khoanda://loi-tat/ke-chuyen"), ctx, MainActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            String than = ctx.getString(R.string.so_la_noi_dung);
+            nm.notify(MA_SO_LA, b.setSmallIcon(R.drawable.ic_launcher_foreground)
+                    .setContentTitle(ctx.getString(R.string.so_la_tieu_de))
+                    .setContentText(than)
+                    .setStyle(new Notification.BigTextStyle().bigText(than + "\n" + ctx.getString(R.string.so_la_gioi_han)))
+                    .setCategory(Notification.CATEGORY_STATUS)
+                    .setAutoCancel(true)
+                    .setContentIntent(PendingIntent.getActivity(ctx, MA_SO_LA, mo,
+                            PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0)))
+                    .build());
+        } catch (Throwable t) {
+            // Thiếu quyền thông báo: cuộc gọi vẫn đổ chuông bình thường.
+        }
+    }
+
+    static void anNhacSoLa(Context ctx) {
+        NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm != null) nm.cancel(MA_SO_LA);
     }
 
     public static void an(Context ctx) {

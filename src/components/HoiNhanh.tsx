@@ -585,7 +585,7 @@ export function HoiNhanhView({ setView, t, lang = 'vi', onTriggerEmergency, fami
         type="button"
         onClick={() => setView('the_binh_tinh')}
         data-vai-tro="nut-chinh"
-        className="w-full mb-4 flex items-center gap-3 rounded-[32px] border-2 border-[#5b21b6] bg-[#f3ecff] py-4 pl-3 pr-4 text-left transition-transform duration-150 ease-out active:scale-[0.98] motion-reduce:transition-none"
+        className="w-full shrink-0 mb-4 flex items-center gap-3 rounded-[32px] border-2 border-[#5b21b6] bg-[#f3ecff] py-4 pl-3 pr-4 text-left transition-transform duration-150 ease-out active:scale-[0.98] motion-reduce:transition-none"
       >
         <span aria-hidden="true" className="grid place-items-center w-12 h-12 shrink-0 rounded-full bg-[#5b21b6] text-white"><Video size={24} /></span>
         <span className="flex-1">

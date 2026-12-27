@@ -34,7 +34,7 @@ function mountContent(html, url, lang = 'vi-VN') {
 test('manifest.json tuân thủ MV3 tối thiểu quyền, all_frames và khóa outbound network (connect-src none)', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(EXT_DIR, 'manifest.json'), 'utf8'));
   assert.equal(manifest.manifest_version, 3);
-  assert.deepEqual(manifest.permissions, ['activeTab']);
+  assert.deepEqual(manifest.permissions, ['activeTab', 'declarativeNetRequest', 'offscreen']);
   assert.match(manifest.content_security_policy?.extension_pages || '', /connect-src 'none'/);
   assert.equal(manifest.content_scripts?.[0]?.all_frames, true);
 
