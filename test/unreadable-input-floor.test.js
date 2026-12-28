@@ -260,3 +260,20 @@ test('§4.3 — trạng thái máy không được tính là đã kiểm nội d
   assert.notStrictEqual(kq.nhan, 'CHUA_THAY', 'ảnh không đọc được mà vẫn ra "Chưa thấy dấu hiệu"');
   assert.ok(kq.chuaKiem.includes('khong_doc_duoc_anh'));
 });
+
+// ═══════════ §4.3 — NGUỒN ĐẦU VÀO THỨ BẢY: TỆP PDF (28/12/2026) ═══════════
+test('PDF #1 — hỏng, khoá, ảnh quét, quá lớn: có mã, không vào daKiem, không ra "chưa thấy" dù kèm lời chào', () => {
+  for (const ma of ['pdf_hong', 'pdf_bi_khoa', 'pdf_khong_co_chu', 'pdf_qua_lon']) {
+    const pdf = { docDuoc: false, chu: '', maLoi: ma, chuaKiem: [ma], lienKet: [], congCu: [] };
+    const san = unreadableInputFloor({ pdf });
+    assert.ok(san.chuaKiem.includes(ma), ma);
+    assert.ok(!san.daKiem.includes('tep_pdf'), `${ma}: chưa đọc được mà khai đã đọc`);
+    for (const vanBan of ['', 'Bác xem giúp cháu tệp này.']) assert.notStrictEqual(analyze({ vanBan, pdf }).nhan, 'CHUA_THAY', `${ma} · "${vanBan}"`);
+  }
+});
+
+test('PDF #2 — tệp hỏng không hạ mức của lời nhắn kèm theo', () => {
+  const vanBan = 'Bác chuyển hết tiền sang tài khoản an toàn của Bộ Công an ngay.';
+  const pdf = { docDuoc: false, chu: '', maLoi: 'pdf_hong', chuaKiem: ['pdf_hong'], lienKet: [], congCu: [] };
+  assert.strictEqual(analyze({ vanBan, pdf }).nhan, analyze({ vanBan }).nhan);
+});

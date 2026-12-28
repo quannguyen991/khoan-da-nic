@@ -86,7 +86,8 @@ export function QuetQR({ setView, lang, onKiem }: { setView: (v: ViewState) => v
     setView('chia_khoa');
   };
 
-  const canhBao = kq ? [...(trongSo ? [chu('TRONG_SO')] : []), ...(kq.loaiQR === 'vietqr' ? kq.canhBaoNoiDung : [])] : [];
+  const tienLon = (kq?.soTienVnd ?? 0) >= 400_000_000 ? 'TIEN_400' : (kq?.soTienVnd ?? 0) >= 5_000_000 ? 'TIEN_5' : null;
+  const canhBao = kq ? [...(trongSo ? [chu('TRONG_SO')] : []), ...(tienLon ? [chu(tienLon).replace('{x}', kq.soTienVnd!.toLocaleString(lang === 'en' ? 'en-US' : 'vi-VN'))] : []), ...(kq.loaiQR === 'vietqr' ? kq.canhBaoNoiDung : [])] : [];
   const loai = kq?.loaiNhan ?? 'khong_ro';
   const laWeb = kq?.loaiQR === 'url';
   const laLenh = kq?.loaiQR === 'scheme_la';

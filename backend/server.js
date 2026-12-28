@@ -16,6 +16,7 @@ const path = require('node:path');
 
 const express = require('express');
 const { analyze, toHopDong } = require('./src/analysis/pipeline');
+const { docPdfGui } = require('./src/analysis/pdf-forensics');
 const { CAU_HOI } = require('./src/bo-hoi-nhanh');
 const { trichTinHieu } = require('./src/analysis/llm-extractor');
 const { layCauHinh, goiChat, layCacDuong, locDuongThiGiac, tomTatDuong } = require('./src/ai/fable-client');
@@ -311,6 +312,8 @@ app.use(
   },
 );
 
+// PDF tối đa 10 MB, thành base64 là ~13,4 MB. Chỉ ba đường phân tích được nới, các đường khác vẫn 8 MB.
+app.use(['/api/analyze', '/api/phan-tich'], express.json({ limit: '14mb' }));
 app.use(express.json({ limit: '8mb' }));
 
 // §6.7 — JSON hỏng trả 400 có cấu trúc, KHÔNG 500 trắng trang.
@@ -500,7 +503,7 @@ const hanChotAi = (coTep) => (coTep
 async function xuLyPhanTich(req, res) {
   const batDau = Date.now();
   const {
-    vanBan, anh, amThanh, qrChuoi: qrChuoiRaw, ghiAm, ghiAmConfidence, ghiAmFailed, ghiAmMaLoi,
+    vanBan, anh, pdf: pdfRaw, amThanh, qrChuoi: qrChuoiRaw, ghiAm, ghiAmConfidence, ghiAmFailed, ghiAmMaLoi,
     traLoiBoHoiNhanh: traLoiBoHoiNhanhRaw,
     trangThaiMay: trangThaiMayRaw,
     trangThaiNguoiDung: trangThaiNguoiDungRaw,
@@ -522,6 +525,8 @@ async function xuLyPhanTich(req, res) {
     // §6.8 — KHÔNG phản chiếu nội dung người dùng vào phản hồi.
     return res.status(400).json({ maLoi: 'INPUT_TOO_LONG', toiDa: GIOI_HAN_VAN_BAN });
   }
+  // Đọc ngay trong bộ nhớ, không ghi ra đĩa, không chạy gì trong tệp (xem `pdf-forensics.js`).
+  const pdf = docPdfGui(pdfRaw);
   let vanBanHieuLuc = typeof vanBan === 'string' ? vanBan : '';
   let coVanBan = vanBanHieuLuc.trim().length > 0;
   const coAmThanh = typeof amThanh === 'string' && amThanh.trim().length > 0;
@@ -541,7 +546,7 @@ async function xuLyPhanTich(req, res) {
    * là biến một trạng thái CẦN NÓI RA thành một lỗi im lặng — bác bấm trả lời,
    * rồi màn hình báo "thiếu đầu vào" như thể bác chưa làm gì. Đúng dạng lỗi §4.3.
    */
-  if (!coVanBan && !anh && !qrChuoi && !ghiAm && !coAmThanh && !coBoHoiNhanh) {
+  if (!coVanBan && !anh && !pdf && !qrChuoi && !ghiAm && !coAmThanh && !coBoHoiNhanh) {
     return res.status(400).json({ maLoi: 'THIEU_DAU_VAO' });
   }
   let nguonGhiAm = { ghiAm, ghiAmConfidence, ghiAmFailed, ghiAmMaLoi };
@@ -583,17 +588,17 @@ async function xuLyPhanTich(req, res) {
    * lừa đảo thúc trên điện thoại ngồi chờ gateway là đánh đổi sai. 60 giây đã
    * mất thì không lấy lại được.
    */
-  const soBo = analyze({ vanBan: coVanBan ? vanBanHieuLuc : '', anh, qrChuoi, traLoiBoHoiNhanh, trangThaiMay, caseContext, ...nguonGhiAm });
+  const soBo = analyze({ vanBan: coVanBan ? vanBanHieuLuc : '', anh, pdf, qrChuoi, traLoiBoHoiNhanh, trangThaiMay, caseContext, ...nguonGhiAm });
   if (soBo.overrides.length > 0) {
     return res.json(toHopDong(soBo));
   }
 
   let urlMoRong = [];
   if (!KHONG_GOI_AI || process.env.KHOAN_DA_BOC_LINK === '1') {
-    const kqLink = await bocLinkRutGonAnToan([coVanBan ? vanBanHieuLuc : '', qrChuoi].filter(Boolean).join('\n')).catch(() => ({ urlMoRong: [] }));
+    const kqLink = await bocLinkRutGonAnToan([coVanBan ? vanBanHieuLuc : '', pdf?.chu, ...(pdf?.lienKet ?? []), qrChuoi].filter(Boolean).join('\n')).catch(() => ({ urlMoRong: [] }));
     urlMoRong = kqLink.urlMoRong || [];
     if (urlMoRong.length > 0) {
-      const soBoMoRong = analyze({ vanBan: coVanBan ? vanBanHieuLuc : '', anh, qrChuoi, urlMoRong, traLoiBoHoiNhanh, trangThaiMay, caseContext, ...nguonGhiAm });
+      const soBoMoRong = analyze({ vanBan: coVanBan ? vanBanHieuLuc : '', anh, pdf, qrChuoi, urlMoRong, traLoiBoHoiNhanh, trangThaiMay, caseContext, ...nguonGhiAm });
       if (soBoMoRong.overrides.length > 0) {
         return res.json(toHopDong(soBoMoRong));
       }
@@ -620,6 +625,7 @@ async function xuLyPhanTich(req, res) {
    * chữ trong ảnh".
    */
   const cauHinhAi = layCauHinh();
+  const chuChoAi = [coVanBan ? vanBanHieuLuc : '', pdf?.chu].filter(Boolean).join('\n').slice(0, GIOI_HAN_VAN_BAN);
   /*
    * ⚠️ HỎI CẢ CHUỖI, KHÔNG HỎI MỖI ĐƯỜNG ĐẦU.
    *
@@ -637,10 +643,10 @@ async function xuLyPhanTich(req, res) {
 
   if (epLoi) {
     aiError = epLoi;
-  } else if (!KHONG_GOI_AI && cauHinhAi.daCauHinh && (coVanBan || (anh && moHinhDocDuocAnh))) {
-    const kq = await trichTinHieu(coVanBan ? vanBanHieuLuc : '', {
+  } else if (!KHONG_GOI_AI && cauHinhAi.daCauHinh && (chuChoAi || (anh && moHinhDocDuocAnh))) {
+    const kq = await trichTinHieu(chuChoAi, {
       anh: moHinhDocDuocAnh ? anh : undefined,
-      sourceId: (anh && moHinhDocDuocAnh && !coVanBan) ? 'anh_ocr' : 'van_ban',
+      sourceId: (anh && moHinhDocDuocAnh && !chuChoAi) ? 'anh_ocr' : 'van_ban',
       hanChot: batDau + hanChotAi(Boolean(anh || req.body?.amThanh)),
     });
     llmSignals = kq.signals;
@@ -689,7 +695,7 @@ async function xuLyPhanTich(req, res) {
         lyDoLoai: boLoc,
       };
     }
-  } else if (!coVanBan && !(anh && moHinhDocDuocAnh)) {
+  } else if (!chuChoAi && !(anh && moHinhDocDuocAnh)) {
     /*
      * KHÔNG CÓ CHỮ NÀO ĐỂ ĐƯA CHO AI — 29/11/2026.
      * Ghi âm hỏng không ra chữ, hoặc chỉ có chuỗi QR. Không gọi AI thì đó KHÔNG phải
@@ -703,7 +709,7 @@ async function xuLyPhanTich(req, res) {
   }
 
   const envelope = analyze({
-    vanBan: coVanBan ? vanBanHieuLuc : '', anh, qrChuoi, urlMoRong, llmSignals, aiError, aiTraLoiHong, traLoiBoHoiNhanh, trangThaiMay, caseContext,
+    vanBan: coVanBan ? vanBanHieuLuc : '', anh, pdf, qrChuoi, urlMoRong, llmSignals, aiError, aiTraLoiHong, traLoiBoHoiNhanh, trangThaiMay, caseContext,
     ocrText: chuTrongAnh,
     /*
      * ⚠️ §4.3 — HAI CÁCH KHÔNG ĐỌC ĐƯỢC ẢNH, CẢ HAI ĐỀU PHẢI KHAI.
@@ -813,7 +819,7 @@ app.post('/api/analyze/so-bo', chanPhanTich, (req, res) => {
    * test/ghi-am-than-yeu-cau.test.js và test/so-bo-khong-cao-hon-ket-qua.test.js.
    */
   const {
-    vanBan, anh, qrChuoi: qrChuoiRaw, ghiAm, ghiAmConfidence, ghiAmFailed, ghiAmMaLoi,
+    vanBan, anh, pdf: pdfRaw, qrChuoi: qrChuoiRaw, ghiAm, ghiAmConfidence, ghiAmFailed, ghiAmMaLoi,
     traLoiBoHoiNhanh: traLoiBoHoiNhanhRaw,
     trangThaiMay: trangThaiMayRaw,
     trangThaiNguoiDung: trangThaiNguoiDungRaw,
@@ -845,10 +851,11 @@ app.post('/api/analyze/so-bo', chanPhanTich, (req, res) => {
   }
   const coVanBan = typeof vanBan === 'string' && vanBan.trim().length > 0;
   const coBoHoiNhanh = Boolean(traLoiBoHoiNhanh && Object.keys(traLoiBoHoiNhanh).length > 0);
-  if (!coVanBan && !anh && !qrChuoi && !ghiAm && !coBoHoiNhanh) return res.status(400).json({ maLoi: 'THIEU_DAU_VAO' });
+  const pdf = docPdfGui(pdfRaw);
+  if (!coVanBan && !anh && !pdf && !qrChuoi && !ghiAm && !coBoHoiNhanh) return res.status(400).json({ maLoi: 'THIEU_DAU_VAO' });
 
   return res.json(toHopDong(analyze({
-    vanBan: coVanBan ? vanBan : '', anh, qrChuoi, ghiAm, ghiAmConfidence, ghiAmFailed, ghiAmMaLoi, traLoiBoHoiNhanh, trangThaiMay, caseContext,
+    vanBan: coVanBan ? vanBan : '', anh, pdf, qrChuoi, ghiAm, ghiAmConfidence, ghiAmFailed, ghiAmMaLoi, traLoiBoHoiNhanh, trangThaiMay, caseContext,
     /*
      * ⚠️ ĐƯỜNG NÀY KHÔNG BAO GIỜ ĐỌC ẢNH — PHẢI KHAI RA (§4.3).
      *

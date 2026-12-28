@@ -4,14 +4,40 @@
   const ALLOWLIST_DOMAINS = [
     'gov.vn', 'chinhphu.vn', 'dichvucong.gov.vn', 'bocongan.gov.vn', 'csgt.vn',
     'gdt.gov.vn', 'thuedientu.gdt.gov.vn', 'baohiemxahoi.gov.vn', 'vneid.gov.vn',
-    'evn.com.vn', 'evnhanoi.vn', 'evnspc.vn',
+    'evn.com.vn', 'evnhanoi.vn', 'evnspc.vn', 'evnhcmc.vn', 'cpc.vn', 'npc.com.vn',
     'vietcombank.com.vn', 'bidv.com.vn', 'vietinbank.vn', 'agribank.com.vn',
     'techcombank.com.vn', 'mbbank.com.vn', 'vpbank.com.vn', 'acb.com.vn',
     'tpbank.vn', 'tpb.vn', 'sacombank.com.vn', 'hdbank.com.vn', 'vib.com.vn',
     'msb.com.vn', 'ocb.com.vn', 'shb.com.vn', 'seabank.com.vn', 'eximbank.com.vn', 'lpbank.com.vn',
+    'namabank.com.vn', 'baca-bank.vn', 'pvcombank.com.vn', 'abbank.vn', 'vietabank.com.vn', 'kienlongbank.com', 'baovietbank.vn', 'bvbank.net.vn', 'vikkibank.vn', 'co-opbank.vn',
     'momo.vn', 'zalopay.vn', 'vnpay.vn', 'viettelmoney.vn',
     'vietnampost.vn', 'vnpost.vn', 'viettelpost.com.vn', 'ghn.vn', 'ghtk.vn', 'shopee.vn',
   ];
+
+  /** Nơi đăng nhập hay bị vẽ giả nhất. Chỉ dùng để nhận địa chỉ HIỆN TRÊN cửa sổ giả, không miễn kiểm cho trang nào. */
+  const NOI_DANG_NHAP = [...ALLOWLIST_DOMAINS, 'zalo.me', 'accounts.google.com', 'facebook.com', 'appleid.apple.com', 'icloud.com', 'login.microsoftonline.com', 'login.live.com'];
+
+  /**
+   * CỬA SỔ VẼ GIẢ: `chuoi` là các mẩu chữ đứng riêng trong một lớp nổi có ô mật khẩu. Mẩu nào trọn vẹn là địa chỉ
+   * của một nơi đăng nhập khác với trang đang mở thì đó là thanh địa chỉ vẽ ra. Địa chỉ nằm giữa câu thì bỏ qua.
+   */
+  function kiemTraCuaSoGia(chuoi, hostThat) {
+    const that = String(hostThat || '').toLowerCase();
+    if (!that || laAllowlist(that)) return null;
+    for (const c of chuoi || []) {
+      const m = /^[^a-z0-9]{0,6}(https?:\/\/)?([a-z0-9-]+(?:\.[a-z0-9-]+)+)(?::\d+)?([/?#]\S*)?[^a-z0-9]{0,4}$/i.exec(String(c || '').trim().replace(/^(\S{0,4}\s*https?:\/\/)\s+/i, '$1').replace(/\s+(?=\/)/g, ''));
+      if (!m || !(m[1] || m[3])) continue;
+      const h = m[2].toLowerCase();
+      if (h === that || that.endsWith(`.${h}`) || h.endsWith(`.${that}`)) continue;
+      if (!NOI_DANG_NHAP.some((d) => h === d || h.endsWith(`.${d}`))) continue;
+      return {
+        maLyDo: 'WEB_BITB_OR_OAUTH_SPOOF', tenMien: h,
+        lyDo: `Cửa sổ này ghi địa chỉ ${h}, nhưng nó chỉ là hình vẽ nằm trong trang ${that}`,
+        lyDoEn: `This window shows the address ${h}, but it is only drawn inside the page ${that}`,
+      };
+    }
+    return null;
+  }
 
   const HAU_TO_KEP = new Set([
     'com.vn', 'net.vn', 'org.vn', 'gov.vn', 'edu.vn', 'ac.vn', 'biz.vn', 'info.vn',
@@ -2763,6 +2789,7 @@
     kiemTraVanBan,
     kiemTraMoTaForm,
     kiemTraLienKetTai,
+    kiemTraCuaSoGia,
   };
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;

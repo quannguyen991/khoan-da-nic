@@ -12,6 +12,8 @@
  * ⚠️ §4.4 — sàn 52px / 14px vẫn giữ nguyên trên máy tính: người dùng vẫn là các bác.
  */
 import React, { useEffect, useRef, useState } from 'react';
+import { XemTep } from './XemTep';
+import { CHAP_NHAN, docTep, laPdf, laTepNhan } from '../lib/tep-gui';
 import {
   BookOpen, ChevronRight, ClipboardCheck, HeartHandshake, History, Home, Image as ImageIcon, Landmark,
   Mic, PhoneCall, QrCode, ReceiptText, Settings, ShieldAlert, ShieldCheck, Timer, User, UserPlus, Users, Wrench, X,
@@ -120,10 +122,8 @@ export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMem
   }, [anhChoKiem]);
 
   const nhanTep = (tep?: File | null) => {
-    if (!tep || !tep.type.startsWith('image/')) return false;
-    const doc = new FileReader();
-    doc.onloadend = () => { setAnh(doc.result as string); setLoi(false); };
-    doc.readAsDataURL(tep);
+    if (!laTepNhan(tep)) return false;
+    docTep(tep, (s) => { setAnh(s); setLoi(false); });
     return true;
   };
 
@@ -133,7 +133,7 @@ export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMem
    */
   useEffect(() => {
     const khiDan = (e: ClipboardEvent) => {
-      const tep = [...(e.clipboardData?.files ?? [])].find((f) => f.type.startsWith('image/'));
+      const tep = [...(e.clipboardData?.files ?? [])].find(laTepNhan);
       if (tep) { e.preventDefault(); nhanTep(tep); return; }
       const noi = e.target as HTMLElement | null;
       if (noi?.closest?.('input, textarea, [contenteditable]')) return;
@@ -201,15 +201,17 @@ export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMem
             />
             {anh && (
               <div className="mt-anh">
-                <img src={anh} alt={t('Ảnh sẽ được kiểm tra')} />
+                {laPdf(anh)
+                  ? <><XemTep src={anh} alt={t('Tệp PDF')} className="w-14 h-14 rounded-2xl shrink-0" /><b>{t('Tệp PDF đã sẵn sàng')}</b></>
+                  : <img src={anh} alt={t('Ảnh sẽ được kiểm tra')} />}
                 <button type="button" onClick={() => setAnh(null)} aria-label={t('Bỏ ảnh')} title={t('Bỏ ảnh')} className="nut-trang rounded-full"><X size={20} aria-hidden="true" /></button>
               </div>
             )}
             <div className="mt-viec">
-              <input ref={chonTep} type="file" hidden accept="image/*" onChange={(e) => { nhanTep(e.target.files?.[0]); e.target.value = ''; }} />
-              <button type="button" onClick={() => chonTep.current?.click()} className="nut-trang rounded-[28px]"><ImageIcon size={21} aria-hidden="true" /><span>{t('Chọn ảnh')}</span></button>
+              <input ref={chonTep} type="file" hidden accept={CHAP_NHAN} onChange={(e) => { nhanTep(e.target.files?.[0]); e.target.value = ''; }} />
+              <button type="button" onClick={() => chonTep.current?.click()} className="nut-trang rounded-[28px]"><ImageIcon size={21} aria-hidden="true" /><span>{t('Chọn ảnh, PDF')}</span></button>
               <button type="button" onClick={onNoi} className="nut-trang rounded-[28px]"><Mic size={21} aria-hidden="true" /><span>{t('Nói')}</span></button>
-              <p role={loi ? 'alert' : undefined} data-loi={loi || undefined}>{loi ? t('Bác dán nội dung hoặc chọn ảnh trước nhé.') : t('Kéo thả ảnh vào đây cũng được')}</p>
+              <p role={loi ? 'alert' : undefined} data-loi={loi || undefined}>{loi ? t('Bác dán nội dung hoặc chọn ảnh trước nhé.') : t('Kéo thả vào đây cũng được')}</p>
               <button type="button" onClick={kiem} disabled={isAnalyzing} data-vai-tro="nut-chinh" title="Ctrl + Enter" className="nut-tim rounded-[28px]">
                 <ShieldCheck size={22} aria-hidden="true" /><span>{isAnalyzing ? t('Đang kiểm tra...') : t('Kiểm tra ngay')}</span>
               </button>

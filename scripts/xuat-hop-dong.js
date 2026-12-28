@@ -41,6 +41,7 @@ const MA_DA_KIEM = [
   'thong_bao_tin_nhan',   // §15.4 — nguồn thứ tư, native Android
   'bo_hoi_nhanh',         // §15.3.3 — bác tự trả lời, offline
   'nguoi_than_xac_nhan',  // §16.3 — nguồn thứ năm, chữ ký Khoan Proof
+  'tep_pdf',              // 28/12/2026 — chữ và cấu trúc tệp PDF
 ];
 
 const MA_CHUA_KIEM = [
@@ -83,6 +84,10 @@ const MA_CHUA_KIEM = [
    * Viết câu cho hai mã này giống nhau là biến một trạng thái bình thường thành
    * một lời buộc tội.
    */
+  // 28/12/2026 — tệp PDF: bốn cách không đọc được, đọc hụt, và chữ ký số có mà chưa kiểm.
+  'pdf_qua_lon', 'pdf_hong', 'pdf_bi_khoa', 'pdf_khong_co_chu', 'pdf_chi_doc_mot_phan', 'pdf_chua_kiem_chu_ky',
+  // 28/12/2026 — lời quanh mã xưng cơ quan mà mã không ghi tên người nhận: chưa đối được tên.
+  'qr_khong_ghi_ten_nguoi_nhan',
   'chua_lien_lac_duoc_nguoi_than',
   'chua_thay_yeu_cau_da_xac_thuc',
 ];

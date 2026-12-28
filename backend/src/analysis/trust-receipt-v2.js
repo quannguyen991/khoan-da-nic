@@ -31,6 +31,7 @@ const NGUON = Object.freeze({
   thong_bao_tin_nhan: 'thong_bao_tin_nhan',
   bo_hoi_nhanh: 'bo_hoi_nhanh',
   nguoi_than_xac_nhan: 'nguoi_than_xac_nhan',
+  tep_pdf: 'tep_pdf',
 });
 
 /** Bảng TĨNH: mã giới hạn kèm theo từng lý do chưa kiểm được. */
@@ -80,6 +81,15 @@ const GIOI_HAN = Object.freeze({
   thong_bao_khong_co_noi_dung: 'thong_bao_khong_co_noi_dung',
   thong_bao_da_bi_xoa: 'thong_bao_da_bi_xoa',
   chua_lien_lac_duoc_nguoi_than: 'chua_lien_lac_duoc_nguoi_than',
+
+  // Tệp PDF: sáu cách chưa kiểm được, mỗi cách một câu. "Có mật khẩu" khác "là ảnh quét": bác xử lý khác nhau.
+  pdf_qua_lon: 'pdf_qua_lon',
+  pdf_hong: 'pdf_hong',
+  pdf_bi_khoa: 'pdf_bi_khoa',
+  pdf_khong_co_chu: 'pdf_khong_co_chu',
+  pdf_chi_doc_mot_phan: 'pdf_chi_doc_mot_phan',
+  pdf_chua_kiem_chu_ky: 'pdf_chua_kiem_chu_ky',
+  qr_khong_ghi_ten_nguoi_nhan: 'qr_khong_ghi_ten_nguoi_nhan',
 });
 
 function buildTrustReceipt(envelope) {

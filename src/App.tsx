@@ -95,6 +95,8 @@ import { MatKhauGiaDinh, docMatKhauGiaDinh } from './components/MatKhauGiaDinh';
 import { KhoiQuyTac, ManDatQuyTac } from './components/QuyTacGiaDinh';
 import { CanhBaoChinhThuc } from './components/CanhBaoChinhThuc';
 import { CauDangNgo } from './components/CauDangNgo';
+import { XemTep } from './components/XemTep';
+import { CHAP_NHAN, docTep, laPdf } from './lib/tep-gui';
 import { CanhBaoLuaLanHai, ChuoiPhien, HoiNguoiThan } from './components/ChuoiPhien';
 import { ghiLuot as ghiChuoiPhien } from './lib/chuoi-phien';
 import { BaHinh, NhipTho } from './components/BaHinh';
@@ -975,11 +977,14 @@ export default function App() {
 
   const handleAnalyze = async (
     text: string,
-    image?: string | null,
+    tep?: string | null,
     trangThaiNguoiDung?: 'da_chuyen_hoac_doc_ma',
     amThanh?: string | null,
   ) => {
-    if (!text.trim() && !image && !amThanh) return;
+    if (!text.trim() && !tep && !amThanh) return;
+    // Tệp bác chọn là ảnh hoặc PDF. PDF không qua bộ đọc QR và đọc chữ trên máy, chỉ máy chủ đọc được.
+    const pdf = laPdf(tep) ? tep : null;
+    const image = pdf ? null : tep;
     setIsAnalyzing(true);
     setCauHoiVuViec(null);
     setBuocDangLam(image ? 'doc_anh' : amThanh ? 'doc_ghi_am' : 'doc_chu');
@@ -1040,7 +1045,7 @@ export default function App() {
      * trần 12s làm hỏng 100% lượt gọi, recall rơi từ 67,6% về 3,8%. Chờ nhanh
      * mà mù thì tệ hơn chờ lâu mà thấy.
      */
-    const TRAN_CHO_MS = (image || amThanh) ? 75_000 : 30_000;
+    const TRAN_CHO_MS = (image || pdf || amThanh) ? 75_000 : 30_000;
     const huyLuot = new AbortController();
     const dongHo = setTimeout(() => huyLuot.abort(), TRAN_CHO_MS);
 
@@ -1061,6 +1066,7 @@ export default function App() {
         body: JSON.stringify({
           vanBan: vanBanGui || '',
           anh: image || undefined,
+          pdf: pdf || undefined,
           amThanh: amThanh || undefined,
           qrChuoi,
           trangThaiMay: tomTatChoMayChu(mayCoUngDungLa),
@@ -1071,7 +1077,7 @@ export default function App() {
         throw new Error(`Server returned ${res.status}`);
       }
       const data = await res.json();
-      finalResult = { ...data, queryText: text, queryImage: image, trangThaiNguoiDung, vietQr };
+      finalResult = { ...data, queryText: text, queryImage: tep, trangThaiNguoiDung, vietQr };
     } catch (err) {
       console.warn('Full AI route fallback to preliminary rule check:', err);
       try {
@@ -1079,10 +1085,10 @@ export default function App() {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           // Đường dự phòng PHẢI mang cùng trạng thái — thiếu nó thì sơ bộ ra màn khác kết quả cuối.
-          body: JSON.stringify({ vanBan: vanBanGui || '', anh: image || undefined, qrChuoi, trangThaiNguoiDung })
+          body: JSON.stringify({ vanBan: vanBanGui || '', anh: image || undefined, pdf: pdf || undefined, qrChuoi, trangThaiNguoiDung })
         });
         const data2 = await res2.json();
-        finalResult = { ...data2, queryText: text, queryImage: image, trangThaiNguoiDung, vietQr };
+        finalResult = { ...data2, queryText: text, queryImage: tep, trangThaiNguoiDung, vietQr };
       } catch (err2) {
         console.error(err2);
         /**
@@ -1109,7 +1115,7 @@ export default function App() {
           chuaKiem: ['khong_goi_duoc_may_chu'],
           aiDaChay: false,
           queryText: text,
-          queryImage: image,
+          queryImage: tep,
           vietQr,
         };
       }
@@ -2752,13 +2758,7 @@ function HomeView({
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setSelectedImage(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
+    if (file) docTep(file, setSelectedImage);
   };
 
   const submitAnalysis = () => {
@@ -2791,14 +2791,14 @@ function HomeView({
         type="file"
         hidden 
         ref={fileInputRefMobile} 
-        accept="image/*" 
+        accept={CHAP_NHAN} 
         onChange={handleImageChange} 
       />
       <input 
         type="file"
         hidden 
         ref={fileInputRefDesktop} 
-        accept="image/*" 
+        accept={CHAP_NHAN} 
         onChange={handleImageChange} 
       />
 
@@ -3046,9 +3046,9 @@ function HomeView({
         {selectedImage && (
           <div className="w-full px-4 sm:px-6 mb-2 pointer-events-auto">
             <div className="flex items-center gap-3 p-2 bg-purple-100/90 backdrop-blur-md rounded-2xl border border-purple-300">
-              <img src={selectedImage} alt="Preview" draggable={false} className="w-11 h-11 sm:w-12 sm:h-12 object-cover rounded-2xl border border-purple-400 shrink-0 select-none" />
+              <XemTep src={selectedImage} alt={t(laPdf(selectedImage) ? "Tệp PDF" : "Ảnh")} className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl border border-purple-400 shrink-0" />
               <div className="flex-1 overflow-hidden">
-                <p className="text-[14px] sm:text-sm font-bold text-purple-900 truncate">{t("Ảnh đã sẵn sàng kiểm tra")}</p>
+                <p className="text-[14px] sm:text-sm font-bold text-purple-900 truncate">{t(laPdf(selectedImage) ? "Tệp PDF đã sẵn sàng" : "Ảnh đã sẵn sàng kiểm tra")}</p>
                 <p className="text-[14px] sm:text-[14px] text-purple-700 truncate">{t("Bấm nút gửi tím để AI phân tích")}</p>
               </div>
               <button aria-label={t("Đóng")} 
@@ -6580,11 +6580,7 @@ function SearchView({
     const file = e.target.files?.[0];
     if (file) {
       setLoiNhap(null);
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setSearchImage(reader.result as string);
-      };
-      reader.readAsDataURL(file);
+      docTep(file, setSearchImage);
     }
   };
 
@@ -6624,7 +6620,7 @@ function SearchView({
         type="file"
         hidden 
         ref={fileInputRef} 
-        accept="image/*" 
+        accept={CHAP_NHAN} 
         onChange={handleImageUpload} 
       />
 
@@ -6635,9 +6631,9 @@ function SearchView({
       <div className="w-full max-w-2xl mx-auto mb-4">
           {searchImage && (
             <div className="flex items-center gap-2 p-2 bg-purple-100/90 backdrop-blur-md rounded-2xl border border-purple-300 mb-2.5">
-              <img src={searchImage} alt="Preview" className="w-10 h-10 object-cover rounded-2xl border border-purple-400 shrink-0" />
+              <XemTep src={searchImage} alt={t(laPdf(searchImage) ? "Tệp PDF" : "Ảnh")} className="w-10 h-10 rounded-2xl border border-purple-400 shrink-0" />
               <div className="flex-1 overflow-hidden">
-                <p className="text-[14px] font-bold text-purple-900 truncate">{t("Ảnh đính kèm đã sẵn sàng")}</p>
+                <p className="text-[14px] font-bold text-purple-900 truncate">{t(laPdf(searchImage) ? "Tệp PDF đã sẵn sàng" : "Ảnh đính kèm đã sẵn sàng")}</p>
                 <p className="text-[14px] text-purple-700 truncate">{t("Bấm nút kính lúp để quét")}</p>
               </div>
               <button aria-label={t("Đóng")} 

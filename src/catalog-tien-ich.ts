@@ -233,6 +233,8 @@ export const QUET_QR: Record<string, Cap> = {
   CK_TEN: c('Tên thật của chủ tài khoản. Bác xem tên app ngân hàng hiện ra, khác thì dừng.', 'The real account name. Check the name your bank app shows, and stop if it differs.'),
   CK_TOAN_VEN: c('Mã có bị sửa hay cắt thiếu không, vì mã thiếu phần tự kiểm.', 'Whether the code was altered, because its self-check part is missing.'),
   CK_TRANG: c('Trang web này làm gì. Cháu chưa mở và chưa kiểm nó.', 'What this website does. We have not opened or checked it.'),
+  TIEN_5: c('Mã điền sẵn {x} đ. Bác đọc lại số này thật chậm trước khi chuyển.', 'The code pre-fills {x} VND. Read the amount slowly before you transfer.'),
+  TIEN_400: c('Mã điền sẵn {x} đ. Khoản từ 400 triệu tới người nhận mới có thể được ngân hàng giữ lại 24 giờ (Công văn 6190/NHNN-TT). Ai giục bác chia nhỏ để né là dấu hiệu lừa đảo.', 'The code pre-fills {x} VND. Transfers from 400 million to a new recipient may be held for 24 hours by the bank (letter 6190/NHNN-TT). Being told to split it to avoid the hold is a scam sign.'),
   TRONG_SO: c('Bác đã đánh dấu tài khoản này trước đây.', 'You marked this account before.'),
   DANH_DAU: c('Đánh dấu tài khoản này là đáng ngờ', 'Mark this account as suspicious'),
   BO_DAU: c('Bỏ dấu tài khoản này', 'Remove the mark'),

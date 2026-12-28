@@ -32,7 +32,7 @@
   "phienBan": {
     "analysis": "1.0.0",
     "registry": "1.5.0",
-    "rule": "3.0.0",
+    "rule": "3.1.0",
     "prompt": "1.5.0"
   },
   "truongHopDong": [
@@ -161,7 +161,8 @@
     "ghi_am",
     "thong_bao_tin_nhan",
     "bo_hoi_nhanh",
-    "nguoi_than_xac_nhan"
+    "nguoi_than_xac_nhan",
+    "tep_pdf"
   ],
   "chuaKiem": [
     "chua_nghe_duoc_cuoc_goi",
@@ -179,6 +180,13 @@
     "chi_doc_duoc_mot_phan_tin",
     "thong_bao_khong_co_noi_dung",
     "thong_bao_da_bi_xoa",
+    "pdf_qua_lon",
+    "pdf_hong",
+    "pdf_bi_khoa",
+    "pdf_khong_co_chu",
+    "pdf_chi_doc_mot_phan",
+    "pdf_chua_kiem_chu_ky",
+    "qr_khong_ghi_ten_nguoi_nhan",
     "chua_lien_lac_duoc_nguoi_than",
     "chua_thay_yeu_cau_da_xac_thuc"
   ],
@@ -196,7 +204,14 @@
     "chi_doc_duoc_mot_phan_tin",
     "thong_bao_khong_co_noi_dung",
     "thong_bao_da_bi_xoa",
-    "chua_lien_lac_duoc_nguoi_than"
+    "chua_lien_lac_duoc_nguoi_than",
+    "pdf_qua_lon",
+    "pdf_hong",
+    "pdf_bi_khoa",
+    "pdf_khong_co_chu",
+    "pdf_chi_doc_mot_phan",
+    "pdf_chua_kiem_chu_ky",
+    "qr_khong_ghi_ten_nguoi_nhan"
   ],
   "hoKichBan": [
     "gia_danh_cong_an",

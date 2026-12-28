@@ -10,9 +10,9 @@
  *    27/12/2026 trái ngược nhau. Đoán sai là vu cho một biên lai thật. Khai ở `chuaKiem`.
  */
 export type MaMauThuan =
-  | 'SO_TIEN_LECH_DONG' | 'SO_TIEN_SAI_NHOM' | 'SO_VA_CHU_KHAC_NHAU' | 'GIO_TUONG_LAI' | 'NGAY_KHONG_CO'
+  | 'SO_TIEN_LECH_DONG' | 'TAI_KHOAN_LECH_DONG' | 'SO_TIEN_SAI_NHOM' | 'SO_VA_CHU_KHAC_NHAU' | 'GIO_TUONG_LAI' | 'NGAY_KHONG_CO'
   | 'THU_SAI_NGAY' | 'TEN_CA_NHAN_CO_QUAN' | 'DIA_CHI_KHONG_GOV';
-export type MaLuuY = 'PHAN_MEM_SUA_ANH' | 'PHAN_MEM_TRINH_DUYET' | 'TI_LE_LA' | 'DAU_CACH_LAN_LON';
+export type MaLuuY = 'PHAN_MEM_SUA_ANH' | 'PHAN_MEM_TRINH_DUYET' | 'TI_LE_LA' | 'DAU_CACH_LAN_LON' | 'THIEU_MA_GIAO_DICH';
 export interface PhatHien<M extends string> { ma: M; chiTiet?: string }
 export interface KetQuaAnh {
   mauThuan: PhatHien<MaMauThuan>[]; luuY: PhatHien<MaLuuY>[];
@@ -243,6 +243,11 @@ export function kiemChu(dong: string[], bayGio: Date): { mauThuan: PhatHien<MaMa
     if (v !== null && so.length && !so.includes(v)) mauThuan.push({ ma: 'SO_VA_CHU_KHAC_NHAU', chiTiet: new Intl.NumberFormat('vi-VN').format(v) });
   });
 
+  // Mỗi ngân hàng đặt mã một kiểu, nên chỉ nói "chưa thấy", không phán mã đúng hay sai. Ảnh bị cắt cũng rơi vào đây.
+  if (/\bthanh cong\b/.test(kdCa) && tien.length
+    && !/\b(ma giao dich|ma gd|so giao dich|ma tham chieu|so tham chieu|ma tra soat|so but toan|ma chuan chi|trace|ref|reference|transaction)\b/.test(kdCa)
+    && !/\b(?=[A-Z0-9]*\d)[A-Z]{2,}[A-Z0-9]{6,}\b/.test(chu)) luuY.push({ ma: 'THIEU_MA_GIAO_DICH' });
+
   for (const m of chu.matchAll(/(?<![\d/.-])(\d{1,2})([/-])(\d{1,2})\2(20\d{2})(?!\d)/g)) {
     const [, d, , t, n] = m; const [D, T, N] = [Number(d), Number(t), Number(n)];
     const ngay = new Date(N, T - 1, D);
@@ -280,6 +285,18 @@ export function oSoTien(dong: DongChu[]): { hop: HopChu; soChuSo: number } | nul
   return { hop: tu, soChuSo: (tu.chu.match(/\d/g) ?? []).length };
 }
 
+const NHAN_TAI_KHOAN = /\b(?:so tai khoan|tai khoan (?:nhan|thu huong|huong|dich)|so tk|stk|account (?:number|no))\b/;
+/** Ô số tài khoản: một dãy số liền, nằm cùng dòng hoặc ngay dưới chữ "số tài khoản". Không có nhãn thì không đoán. */
+export function oTaiKhoan(dong: DongChu[]): { hop: HopChu; soChuSo: number } | null {
+  for (let i = 0; i < dong.length; i += 1) {
+    const kd = (d?: DongChu) => boDau(d?.chu ?? '').toLowerCase();
+    if (!NHAN_TAI_KHOAN.test(kd(dong[i])) && !(NHAN_TAI_KHOAN.test(kd(dong[i - 1])) && !/\d{6}/.test(kd(dong[i - 1])))) continue;
+    const tu = (dong[i]!.tu ?? []).find((x) => /^\d{6,19}$/.test(x.chu));
+    if (tu) return { hop: tu, soChuSo: tu.chu.length };
+  }
+  return null;
+}
+
 export interface DauVaoAnh {
   dauTep: Uint8Array | null; rong: number; cao: number; diem: DiemAnh | null; dong: DongChu[] | null;
   /** Cắt đúng ô đó từ ảnh GỐC, không phải ảnh đã thu nhỏ. */
@@ -287,7 +304,7 @@ export interface DauVaoAnh {
 }
 
 export function soiAnh(v: DauVaoAnh): KetQuaAnh {
-  const kq: KetQuaAnh = { mauThuan: [], luuY: [], daKiem: [], chuaKiem: ['TIEN_DA_VAO', 'MA_GIAO_DICH'], giongMau: null };
+  const kq: KetQuaAnh = { mauThuan: [], luuY: [], daKiem: [], chuaKiem: ['BIEN_LAI_CO_THAT', 'TIEN_DA_VAO', 'MA_GIAO_DICH'], giongMau: null };
   if (v.dauTep) {
     const d = dauPhanMem(v.dauTep); kq.luuY.push(...d.thay);
     (d.docHet || d.thay.length ? kq.daKiem : kq.chuaKiem).push('DAU_TEP');
@@ -295,10 +312,12 @@ export function soiAnh(v: DauVaoAnh): KetQuaAnh {
   const tl = Math.max(v.rong, v.cao) / Math.max(1, Math.min(v.rong, v.cao));
   if (v.cao <= v.rong || tl < 1.6 || tl > 2.5) kq.luuY.push({ ma: 'TI_LE_LA' });
   if (v.diem && v.mau.length) { kq.giongMau = soMau(v.diem, v.mau); kq.daKiem.push('KHUNG'); } else kq.chuaKiem.push('KHUNG');
-  if (!v.dong || !v.dong.length) { kq.chuaKiem.push('CHU', 'HINH_SO'); return kq; }
+  if (!v.dong || !v.dong.length) { kq.chuaKiem.push('CHU', 'HINH_SO', 'HINH_TK'); return kq; }
   const c = kiemChu(v.dong.map((d) => d.chu), v.bayGio);
   kq.mauThuan.push(...c.mauThuan); kq.luuY.push(...c.luuY); kq.daKiem.push('CHU');
   const o = oSoTien(v.dong); const cat = o && v.catO(o.hop); const l = o && cat ? lechDongSo(cat, o.soChuSo) : null;
   if (l) { kq.daKiem.push('HINH_SO'); if (l.lech) kq.mauThuan.unshift({ ma: 'SO_TIEN_LECH_DONG' }); } else kq.chuaKiem.push('HINH_SO');
+  const t = oTaiKhoan(v.dong); const catT = t && v.catO(t.hop); const lt = t && catT ? lechDongSo(catT, t.soChuSo) : null;
+  if (lt) { kq.daKiem.push('HINH_TK'); if (lt.lech) kq.mauThuan.unshift({ ma: 'TAI_KHOAN_LECH_DONG' }); } else kq.chuaKiem.push('HINH_TK');
   return kq;
 }

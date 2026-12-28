@@ -80,6 +80,7 @@
           trangThaiDangHien.daBoQua = true;
           trangThaiDangHien.tamHoanDen = 0;
         }
+        moKhoaCuaSoGia(khoaHienTai);
         noiDungHienTai = '';
         khoaHienTai = '';
         trangThaiDangHien = null;
@@ -92,12 +93,76 @@
     }
     el.setAttribute('data-khoan-da-hold-ms', String(holdMs));
     el.setAttribute('data-khoan-da-key', khoa);
+    if (opts.ma) el.setAttribute('data-khoan-da-ma', opts.ma); else el.removeAttribute('data-khoan-da-ma');
     if (noiDungHienTai === sig) return;
     noiDungHienTai = sig;
     const stEl = document.getElementById(BANNER_ID + '-title');
     const dpEl = document.getElementById(BANNER_ID + '-desc');
     if (stEl) stEl.textContent = tieuDe;
     if (dpEl) dpEl.textContent = chiTiet;
+  }
+
+  /* ─────────────── CỬA SỔ TRÌNH DUYỆT VẼ GIẢ (28/12/2026) ───────────────
+   * Trang lừa vẽ một "cửa sổ đăng nhập" bằng thẻ div, có cả thanh địa chỉ ghi vneid.gov.vn. Nhận ra nhờ: lớp nổi,
+   * trong đó có ô mật khẩu (hoặc OTP, căn cước, khung nhúng) và một mẩu chữ là địa chỉ của nơi khác.
+   * Khoá bằng `inert` để giữ được cả khung nhúng; bác bấm "Tôi ổn" là mở lại ngay (§4.6).
+   */
+  const cuaSoGia = new Map();
+  const O_NHAY_CAM = /\b(otp|ma xac (thuc|nhan|minh)|cccd|cmnd|can cuoc|passcode|verification code|pin)\b/;
+  const khongDau = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[-_]+/g, ' ');
+
+  function moKhoaCuaSoGia(khoa) {
+    for (const [el, k] of cuaSoGia) if (k === khoa) { el.removeAttribute('inert'); cuaSoGia.delete(el); }
+  }
+
+  function lopNoiChua(el) {
+    let ra = null;
+    for (let p = el, i = 0; p && p !== document.body && i < 40; p = p.parentElement, i += 1) {
+      const cs = getComputedStyle(p);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return null;
+      if ((cs.position === 'fixed' || cs.position === 'absolute') && Number(cs.zIndex) >= 10) ra = p;
+    }
+    return ra;
+  }
+
+  function kiemCuaSoGia() {
+    const host = (typeof location !== 'undefined' && location.hostname) || '';
+    if (typeof rules.kiemTraCuaSoGia !== 'function' || rules.laAllowlist(host)) return false;
+    for (const lop of [...cuaSoGia.keys()]) if (!lop.isConnected) cuaSoGia.delete(lop);   // trang tự gỡ cửa sổ đi
+    const daXet = new Set();
+    const o = [...document.querySelectorAll('input, iframe')].filter((x) => x.tagName === 'IFRAME' || x.type === 'password'
+      || O_NHAY_CAM.test(khongDau([x.name, x.id, x.placeholder, x.getAttribute('autocomplete'), x.getAttribute('aria-label'), layNhanField(x)].join(' '))));
+    for (const x of o.slice(0, 40)) {
+      const lop = lopNoiChua(x);
+      if (!lop || daXet.has(lop) || cuaSoGia.has(lop) || (lop.closest && lop.closest('#' + BANNER_ID))) continue;
+      daXet.add(lop);
+      const chuoi = [];
+      for (const n of [lop, ...lop.querySelectorAll('*')].slice(0, 600)) {
+        if (n.tagName === 'INPUT') { if (n.type !== 'password' && n.value) chuoi.push(n.value); } else if ((n.textContent || '').length < 400) chuoi.push(n.textContent);
+        // Chữ nằm trực tiếp trong một thẻ còn có thẻ con khác ("🔒 https://…" cạnh nút đóng).
+        for (const c of n.childNodes) if (c.nodeType === 3 && c.nodeValue.trim()) chuoi.push(c.nodeValue);
+      }
+      const kq = rules.kiemTraCuaSoGia(chuoi, host);
+      const khoa = kq && `bitb:${kq.tenMien}`;
+      if (!kq || boQuaTheoKhoa.has(khoa)) continue;
+      cuaSoGia.set(lop, khoa);
+      lop.setAttribute('inert', '');
+      baoCuaSoGia(kq, khoa);
+      return true;
+    }
+    return false;
+  }
+
+  function baoCuaSoGia(kq, khoa) {
+    taoHoacCapNhatBanner(khoa, bi('Khoan Đã: Cửa sổ đăng nhập này là hình vẽ', 'Wait (Khoan Đã): This sign-in window is only a drawing'),
+      bi(`${kq.lyDo}. Cháu đang tạm khoá nó. Bác đừng nhập mật khẩu hay mã OTP vào đây.`, `${kq.lyDoEn}. It is locked for now. Do not type a password or OTP here.`),
+      { epHien: true, ma: kq.maLyDo });
+  }
+
+  /** Lưới thứ hai cho trình duyệt cũ chưa hiểu `inert`. Phím thoát và phím Tab không bị giữ. */
+  function chanTrongCuaSoGia(e) {
+    if (cuaSoGia.size === 0 || (e.type === 'keydown' && (e.key === 'Escape' || e.key === 'Tab'))) return;
+    for (const lop of cuaSoGia.keys()) if (lop.contains(e.target)) { e.preventDefault(); e.stopImmediatePropagation(); return; }
   }
 
   let vanBanGanNhat = '';
@@ -321,6 +386,7 @@
 
   function kiemTrangHienTai() {
     if (document.visibilityState === 'hidden') return;
+    if (kiemCuaSoGia() || cuaSoGia.size > 0) return;
     if (coHoldDangHoatDong()) return;
 
     const host = (typeof location !== 'undefined' && location.hostname) || '';
@@ -488,6 +554,8 @@
 
   const captureRoot = (typeof window !== 'undefined' && typeof window.addEventListener === 'function') ? window : document;
 
+  for (const loai of ['click', 'keydown', 'submit', 'paste']) captureRoot.addEventListener(loai, chanTrongCuaSoGia, true);
+
   captureRoot.addEventListener('submit', (e) => {
     const host = (typeof location !== 'undefined' && location.hostname) || '';
     if (rules.laAllowlist(host)) return;
@@ -631,6 +699,13 @@
       }
     });
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    // Cửa sổ giả thường có sẵn trong trang ở dạng ẩn, bấm nút mới hiện. Đổi kiểu dáng thì chỉ chạy phép soi nhẹ này.
+    let henSoi = null;
+    new MutationObserver(() => {
+      if (henSoi || document.visibilityState === 'hidden') return;
+      henSoi = setTimeout(() => { henSoi = null; kiemCuaSoGia(); }, MUTATION_DEBOUNCE_MS);
+      if (henSoi && typeof henSoi.unref === 'function') henSoi.unref();
+    }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['style', 'class', 'hidden', 'open'] });
   }
 
   kiemTrangHienTai();

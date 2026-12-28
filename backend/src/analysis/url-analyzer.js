@@ -52,26 +52,79 @@ const THUONG_HIEU = [
   { ten: 'etax', domains: ['thuedientu.gdt.gov.vn', 'gdt.gov.vn'] },
   { ten: 'vssid', domains: ['baohiemxahoi.gov.vn'] },
   { ten: 'baohiemxahoi', domains: ['baohiemxahoi.gov.vn'] },
-  { ten: 'evn', domains: ['evn.com.vn', 'evnhanoi.vn', 'evnspc.vn'] },
+  { ten: 'evn', domains: ['evn.com.vn', 'evnhanoi.vn', 'evnspc.vn', 'evnhcmc.vn'] },
   { ten: 'paypal', domains: ['paypal.com'] },
   { ten: 'hsbc', domains: ['hsbc.co.uk', 'hsbc.com'] },
   { ten: 'vietnampost', domains: ['vietnampost.vn', 'vnpost.vn'] },
   { ten: 'vnpost', domains: ['vnpost.vn', 'vietnampost.vn'] },
   { ten: 'vietpost', domains: ['vietnampost.vn', 'vnpost.vn'] },
-  { ten: 'viettelpost', domains: ['viettelpost.com.vn'] },
+  { ten: 'viettelpost', domains: ['viettelpost.com.vn', 'viettelpost.vn'] },
   { ten: 'ghn', domains: ['ghn.vn'] },
   { ten: 'ghtk', domains: ['ghtk.vn'] },
   { ten: 'shopee', domains: ['shopee.vn'] },
   { ten: 'facebook', domains: ['facebook.com', 'fb.com', 'messenger.com'] },
   { ten: 'apple', domains: ['apple.com', 'icloud.com'] },
   { ten: 'icloud', domains: ['icloud.com', 'apple.com'] },
+  /*
+   * Đợt 28/12/2026. Người dùng đưa danh sách tên; từng tên miền được mở trang chủ để xem nó tự xưng là ai trước khi
+   * vào đây (baoviet.com.vn, manulife.com.vn chặn máy đọc nên chỉ xác nhận được là đang chạy).
+   * `canh: true` = tên quá ngắn, trùng từ thường, hoặc có nhiều đại lý và trang nước ngoài thật. Tên đó đứng một mình
+   * không nói lên gì: chỉ tính khi kèm đuôi rủi ro, hosting dùng chung, hoặc chữ đăng nhập (`khopThuongHieu`).
+   */
+  { ten: 'eximbank', domains: ['eximbank.com.vn'] },
+  { ten: 'namabank', domains: ['namabank.com.vn'] },
+  { ten: 'baca-bank', domains: ['baca-bank.vn'] },
+  { ten: 'bacabank', domains: ['baca-bank.vn'] },
+  { ten: 'pvcombank', domains: ['pvcombank.com.vn'] },
+  { ten: 'abbank', domains: ['abbank.vn'] },
+  { ten: 'vietabank', domains: ['vietabank.com.vn'] },
+  { ten: 'kienlongbank', domains: ['kienlongbank.com'] },
+  { ten: 'baovietbank', domains: ['baovietbank.vn'] },
+  { ten: 'bvbank', domains: ['bvbank.net.vn', 'timo.vn'] },
+  { ten: 'vikkibank', domains: ['vikkibank.vn'] },
+  { ten: 'coopbank', domains: ['co-opbank.vn', 'coopbank.vn'] },
+  { ten: 'pgbank', domains: ['pgbank.com.vn'], canh: true },
+  { ten: 'vietbank', domains: ['vietbank.com.vn'], canh: true },
+  { ten: 'saigonbank', domains: ['saigonbank.com.vn'], canh: true },
+  { ten: 'shinhan', domains: ['shinhan.com.vn'], canh: true },
+  { ten: 'cake', domains: ['cake.vn'], canh: true },
+  { ten: 'timo', domains: ['timo.vn'], canh: true },
+  { ten: 'homecredit', domains: ['homecredit.vn'], canh: true },
+  { ten: 'zalo', domains: ['zalo.me', 'zalo.vn', 'zaloapp.com'], canh: true },
+  { ten: 'vnpt', domains: ['vnpt.com.vn', 'vnpt.vn', 'vnptmoney.vn'], canh: true },
+  { ten: 'viettel', domains: ['viettel.vn', 'vietteltelecom.vn', 'viettel.com.vn', 'myviettel.go.link', 'myvt.page.link'], canh: true },
+  { ten: 'mobifone', domains: ['mobifone.vn', 'mymobifone.page.link'], canh: true },
+  { ten: 'vinaphone', domains: ['vinaphone.com.vn'], canh: true },
+  { ten: 'vietnamobile', domains: ['vietnamobile.com.vn'], canh: true },
+  { ten: 'evncpc', domains: ['cpc.vn'] },
+  { ten: 'cpc', domains: ['cpc.vn'], canh: true },
+  { ten: 'evnnpc', domains: ['npc.com.vn'] },
+  { ten: 'sawaco', domains: ['sawaco.com.vn'] },
+  { ten: 'hawacom', domains: ['hawacom.vn'] },
+  { ten: 'grab', domains: ['grab.com'], canh: true },
+  { ten: 'be', domains: ['be.com.vn'], canh: true },
+  { ten: 'xanhsm', domains: ['xanhsm.com', 'greensm.com'] },
+  { ten: 'tiktokshop', domains: ['tiktok.com'] },
+  { ten: 'tiktok', domains: ['tiktok.com'], canh: true },
+  { ten: 'lazada', domains: ['lazada.vn'], canh: true },
+  { ten: 'tiki', domains: ['tiki.vn'], canh: true },
+  { ten: 'baoviet', domains: ['baoviet.com.vn', 'baovietbank.vn'], canh: true },
+  { ten: 'bic', domains: ['bic.vn'], canh: true },
+  { ten: 'prudential', domains: ['prudential.com.vn'], canh: true },
+  { ten: 'manulife', domains: ['manulife.com.vn'], canh: true },
+  { ten: 'daiichilife', domains: ['daiichilife.com.vn', 'dai-ichi-life.com.vn'], canh: true },
+  { ten: 'vetc', domains: ['vetc.com.vn'], canh: true },
 ];
 
 const TEN_MIEN_CHINH_CHU = Object.freeze([
   ...new Set(THUONG_HIEU.flatMap((t) => t.domains)),
 ]);
 
+/** Lưới đo gần giống chỉ so với tên đủ riêng: "daoviet" cách "baoviet" đúng một chữ mà chẳng liên quan gì. */
+const MIEN_SO_GAN = [...new Set(THUONG_HIEU.filter((t) => !t.canh).flatMap((t) => t.domains))];
+
 const RUT_GON = new Set([
+  'rutgon.com.vn', 's.shopee.vn', 'vn.shp.ee', 'shp.ee', 'linktr.ee', 'beacons.ai', 'forms.gle',
   'bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd', 'buff.ly',
   'rb.gy', 'cutt.ly', 'shorturl.at', 'rebrand.ly', 's.id', 'tiny.cc',
   's.net.vn', 'bom.so', 'bom.to', 'rg.link', 'surl.vn',
@@ -112,7 +165,54 @@ const PAAS_SHARED_ROOTS = new Set([
   'pages.dev', 'vercel.app', 'netlify.app', 'webflow.io', 'duckd' + 'ns.org',
   'web.app', 'firebaseapp.com', '000webhostapp.com', 'workers.dev', 'r2.dev',
   'glitch.me', 'dweb.link', 'weeblysite.com', 'godaddysites.com', 'wixsite.com', 'gitbook.io',
+  'ladipage.vn', 'ldp.page', 'trycloudflare.com', 'ngrok-free.app', 'ngrok.io', 'github.io', 'sites.google.com',
+  'notion.site', 'my.canva.site', 'forms.gle', 'replit.app', 'onrender.com', 'up.railway.app',
 ]);
+
+/** Gốc dùng chung mà `host` nằm trên, hoặc null. Ai cũng mở được trang ở đó nên tên miền gốc không nói gì về chủ trang. */
+function gocDungChung(host) {
+  const p = host.split('.');
+  for (let i = 0; i < p.length - 1; i += 1) { const g = p.slice(i).join('.'); if (PAAS_SHARED_ROOTS.has(g)) return g; }
+  return null;
+}
+
+const TU_DANG_NHAP = /(?:log-?in|sign-?in|verify|xac-?(?:thuc|minh|nhan)|dang-?nhap|cap-?nhat|bao-?mat|\botp\b|kich-?hoat|(?:mo-?)?khoa-?(?:the|tai-?khoan)|sinh-?trac|dinh-?danh|hoan-?(?:tien|thue)|nhan-?(?:thuong|qua)|trung-?thuong|nang-?han-?muc|khieu-?nai)/i;
+
+/** Tên thương hiệu có trong tên miền mà tên miền không phải của họ. */
+function khopThuongHieu(th, host, reg, url = '') {
+  // Tên miền chính chủ của một thương hiệu khác cũng không phải là nhái: "viettelmoney.vn" có chữ "viettel".
+  if (TEN_MIEN_CHINH_CHU.includes(reg) || TEN_MIEN_CHINH_CHU.includes(host)) return false;
+  if (!th.canh) return host.includes(th.ten);
+  const nhan = host.split('.').slice(0, -1).join('.');
+  if (!(th.ten.length >= 6 ? nhan.includes(th.ten) : nhan.split(/[.-]/).includes(th.ten))) return false;
+  if (TU_DANG_NHAP.test(url || host)) return true;
+  return th.ten.length > 3 && (TLD_RUI_RO_SET.has(host.split('.').pop()) || Boolean(gocDungChung(host)));
+}
+
+/** Tên các cổng thanh toán và đăng nhập hộ: "shop.vn/thanh-toan/momo/verify" là đường dẫn bình thường của trang bán hàng thật. */
+const CONG_TREN_TRANG_KHAC = new Set(['momo', 'zalopay', 'vnpay', 'viettelmoney', 'paypal', 'facebook', 'apple', 'icloud', 'zalo', 'tiktok', 'grab', 'be', 'vnpt', 'cake', 'timo', 'tiki', 'cpc', 'bic']);
+
+/**
+ * MẠO DANH TRONG ĐƯỜNG DẪN (28/12/2026): `tenla.xyz/vietcombank/login`, `abc.ladipage.vn/vneid-xac-thuc`. Tên miền
+ * không nhắc thương hiệu nào nên các lưới theo tên miền đều im. Bài báo cũng có tên ngân hàng trong đường dẫn
+ * ("/vietcombank-huong-dan-xac-thuc-sinh-trac-hoc-2024.htm"), nên chỉ xét mẩu NGẮN: tên thương hiệu và chữ đăng nhập
+ * phải nằm ở những mẩu tối đa bốn từ. Trên tên miền bình thường thì mẩu có chữ đăng nhập chỉ được ba từ, vì trang
+ * hướng dẫn hay có "/vneid/huong-dan-dang-nhap.html". Không loại theo chữ "hướng dẫn": đó sẽ là câu thần chú.
+ */
+function maoDanhTrongDuongDan(url, host, reg) {
+  const chung = gocDungChung(host);
+  // Nạp trễ: link-la nạp tệp này trước.
+  if (!chung && require('./link-la').laChinhThuc(host)) return null;
+  let s = String(url).replace(/^[a-z][a-z0-9+.-]*:\/\//i, ''); const i = s.search(/[/?#]/); if (i < 0) return null;
+  s = s.slice(i); try { s = decodeURIComponent(s); } catch { /* giữ nguyên */ }
+  const mau = boDauUrl(s).split(/[/?&=#]+/).map((x) => x.replace(/\.(?:html?|php|aspx?|jsp)$/, '')).filter(Boolean);
+  const ngan = mau.filter((x) => x.split(/[-_.+\s]+/).length <= 4);
+  const deBat = chung || TLD_RUI_RO_SET.has(host.split('.').pop()) || RE_IP.test(host);
+  const th = THUONG_HIEU.find((t) => (deBat ? t.ten.length > 3 : !CONG_TREN_TRANG_KHAC.has(t.ten)) && !t.domains.includes(reg)
+    && ngan.some((x) => x === t.ten || x.split(/[-_.+\s]+/).includes(t.ten) || (t.ten.length >= 7 && x.startsWith(t.ten))));
+  return th && ngan.some((x) => TU_DANG_NHAP.test(x) && (deBat || x.split(/[-_.+\s]+/).length <= 3)) ? th.ten : null;
+}
+const boDauUrl = (s) => s.normalize('NFD').replace(/\p{M}+/gu, '').replace(/đ/gi, 'd').toLowerCase();
 
 const PAAS_IMPERSONATED_SUB_RE = /(?:^|[.-])(vietcombank|techcombank|mbbank|bidv|agribank|vietinbank|vpbank|sacombank|acb|tpbank|momo|zalopay|vnpay|vneid|dichvucong|csgt|vssid|etax|bhxh|paypal|apple|icloud|findmy|microsoft|amazon|facebook|instagram|telegram|whatsapp|coinbase|binance|metamask|trustwallet|ledger|trezor|phantom|uniswap|pancakeswap|usps|fedex|dhl|royalmail|evri|singpost|auspost|ezpass|linkt|mygov|singpass|hmrc|irs|airdrop|walletconnect|wallet-connect|connect-wallet|claim-airdrop|airdrop-claim|web3-airdrop|dapp-connect|connect-dapp|mint-nft|claim-web3|web3-claim|sync-vault|verify-account|bank-login|secure-login)(?:$|[.-])/;
 
@@ -127,6 +227,18 @@ const RE_URL_DAY_DU = /\bhttps?:\/\/[^\s<>"'`)\]]+/gi;
 const RE_URL_IP = /\b\d{1,3}(?:\.\d{1,3}){3}(?::\d{2,5})?\/[^\s<>"'`)\]]*/g;
 const RE_URL_TRAN = /(?:^|[\s(["'<:])((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}(?:\/[^\s<>"'`)\]]*)?)/gi;
 const RE_IP = /^\d{1,3}(\.\d{1,3}){3}$/;
+/** Tên miền trần có chữ ngoài ASCII: "vietсombank.com.vn" với chữ с của tiếng Nga. RE_URL_TRAN chỉ đọc a–z nên bỏ sót. */
+const RE_URL_TRAN_LA = /(?:^|[\s(["'<:])((?:[\p{L}\p{N}](?:[\p{L}\p{N}\p{M}-]{0,61}[\p{L}\p{N}\p{M}])?\.)+[\p{L}]{2,24}(?:\/[^\s<>"'`)\]]*)?)/giu;
+const CHU_HE_KHAC = /[\p{Script=Cyrillic}\p{Script=Greek}\p{Script=Armenian}\p{Script=Cherokee}]/u;
+/** Chữ có dấu gõ thiếu dấu cách ("xong.Mai") không phải tên miền: đòi chữ hệ khác, hoặc hình dáng trùng một thương hiệu. */
+function laTenMienGiaHinh(host) {
+  if (!/[^\x00-\x7f]/.test(host)) return false;
+  const hinh = khung(host).toLowerCase();
+  if (!DUOI_TEN_MIEN_RO.has(hinh.split('.').pop())) return false;
+  if (CHU_HE_KHAC.test(host)) return true;
+  const tran = boDauUrl(hinh);
+  return THUONG_HIEU.some((t) => !t.canh && t.ten.length >= 6 && tran.includes(t.ten));
+}
 
 function lamSachDuoiUrl(u = '') {
   return String(u).replace(/[.,;:!?)]+$/, '');
@@ -256,6 +368,13 @@ function trichUrlChiTiet(text = '') {
     tho.add(sach);
   }
 
+  if (/[^\x00-\x7f]/.test(t)) {
+    for (const m of t.matchAll(RE_URL_TRAN_LA)) {
+      const sach = lamSachDuoiUrl(m[1]);
+      if (laTenMienGiaHinh(sach.split('/')[0]) && ![...tho].some((x) => x.includes(sach))) tho.add(sach);
+    }
+  }
+
   const tatCa = new Set(tho);
   for (const u of tho) {
     for (const con of trichLinkLong(u)) tatCa.add(con);
@@ -291,8 +410,8 @@ function noiNhanOauthLa(url) {
   const reg = layRegistrableDomain(host);
   if (TEN_MIEN_CHINH_CHU.includes(reg) || reg === layRegistrableDomain(u.hostname)) return null;
   const la = RE_IP.test(host) || /(?:^|\.)xn--/.test(host) || NOI_NHAN_DANG_NGO.has(host.split('.').pop())
-    || PAAS_SHARED_ROOTS.has(reg) || RUT_GON.has(reg)
-    || THUONG_HIEU.some((t) => t.ten.length >= 4 && host.includes(t.ten) && !t.domains.includes(reg));
+    || gocDungChung(host) || RUT_GON.has(reg)
+    || THUONG_HIEU.some((t) => t.ten.length >= 4 && khopThuongHieu(t, host, reg));
   return la ? host : null;
 }
 
@@ -320,7 +439,7 @@ function phanTichUrl(text = '') {
     if (host.startsWith('xn--') || host.includes('.xn--') || RE_IP.test(host)) {
       them('WEB_PUNYCODE_IP_LITERAL', host);
     }
-    if (RUT_GON.has(reg)) {
+    if (RUT_GON.has(reg) || RUT_GON.has(host) || /^(?:https?:\/\/)?zalo\.me\/s\//i.test(url)) {
       them('WEB_SHORTENER_REDIRECT', host);
     }
     const noiNhan = noiNhanOauthLa(url);
@@ -329,7 +448,7 @@ function phanTichUrl(text = '') {
     let daBatNhai = false;
     for (const th of THUONG_HIEU) {
       // So cả `host`: `viettelmoney.go.link` là của Viettel, còn `go.link` thì ai thuê cũng được.
-      if (host.includes(th.ten) && !th.domains.includes(reg) && !th.domains.includes(host)) {
+      if (khopThuongHieu(th, host, reg, url)) {
         them('WEB_BRAND_DOMAIN_MISMATCH', host);
         daBatNhai = true;
         break;
@@ -403,8 +522,9 @@ function phanTichUrl(text = '') {
         .replace(/5/g, 's')
         .replace(/(.)\1{2,}/g, '$1$1');
       const normTokens = hostNorm.split(/[.-]/);
-      const subPaaS = PAAS_SHARED_ROOTS.has(reg) && host.length > reg.length + 1
-        ? hostNorm.slice(0, -(reg.length + 1))
+      const gocChung = gocDungChung(host);
+      const subPaaS = gocChung && host.length > gocChung.length + 1
+        ? hostNorm.slice(0, -(gocChung.length + 1))
         : '';
       if (tokens.includes('vcb') && !reg.endsWith('vietcombank.com.vn')) {
         them('WEB_BRAND_DOMAIN_MISMATCH', host);
@@ -439,7 +559,7 @@ function phanTichUrl(text = '') {
         .map((s) => s.trim())
         .filter((s) => s.length >= 6));
       outer: for (const manh of ungVien) {
-        for (const chinhChu of TEN_MIEN_CHINH_CHU) {
+        for (const chinhChu of MIEN_SO_GAN) {
           const nhanChinh = phanNhan(chinhChu);
           if (nhanChinh.length < 6) continue;
           const tran = Math.min(manh.length, nhanChinh.length) >= 8 ? 2 : 1;
@@ -459,9 +579,15 @@ function phanTichUrl(text = '') {
      */
     if (!daBatNhai && !TEN_MIEN_CHINH_CHU.includes(reg)) {
       const hinh = khung(giaiPunycode(host));
-      const th = THUONG_HIEU.find((x) => x.ten.length >= 5 && hinh.includes(khung(x.ten)) && !host.includes(x.ten));
+      const nhan = hinh.split(/[.-]/); const nhanGoc = host.split(/[.-]/); const chuLa = giaiPunycode(host) !== host || /[^\x00-\x7f]/.test(host);
+      // Tên ngắn hoặc hay trùng ("bidv", "zalo") chỉ so khi nó là trọn một nhãn, và tên miền có chữ ngoài ASCII.
+      const th = THUONG_HIEU.find((x) => (x.ten.length >= 5 && !x.canh
+        ? hinh.includes(khung(x.ten)) && !host.includes(x.ten)
+        : chuLa && x.ten.length >= 3 && nhan.includes(khung(x.ten)) && !nhanGoc.includes(x.ten)));
       if (th) { them('WEB_BRAND_DOMAIN_MISMATCH', host); daBatNhai = true; }
     }
+
+    if (!daBatNhai && maoDanhTrongDuongDan(url, host, reg)) { them('WEB_BRAND_DOMAIN_MISMATCH', url); daBatNhai = true; }
 
     /*
      * Lưới 3 (19/12/2026) — TÊN MIỀN ĐÃ CÓ TRONG DANH SÁCH LỪA ĐẢO (crawl threat-intel + SMS thật).
@@ -513,4 +639,6 @@ module.exports = {
   HAU_TO_KEP,
   THUONG_HIEU,
   RUT_GON,
+  TEN_MIEN_CHINH_CHU,
+  gocDungChung,
 };

@@ -500,6 +500,32 @@ function kiemTraMerchantVaBin({
   };
 }
 
+/* ─────────────── NGỮ CẢNH QUANH MÃ (28/12/2026, v3.0 pha 2) ─────────────── */
+
+/** Lời xưng tên cơ quan hoặc đơn vị dịch vụ công, kèm việc trả tiền. "Tiền điện" không đủ: chủ nhà trọ cũng thu tiền điện. */
+const RE_XUNG_CO_QUAN = /\b(?:cong an|canh sat|csgt|vien kiem sat|toa an|kho bac|cuc thue|co quan thue|nganh thue|bao hiem xa hoi|bhxh|hai quan|ngan hang nha nuoc|dien luc|evn\w{0,4}|cong ty (?:cap )?nuoc|cong ty dien|uy ban nhan dan|ubnd|phong giao duc|so giao duc|police|tax (?:office|department|authority)|customs|electricity company|power company)\b/;
+const RE_TRA_TIEN = /\b(?:thanh toan|chuyen (?:tien|khoan)|dong (?:tien|phi|thue|phat)|nop (?:tien|phi|thue|phat)|tra tien|hoan (?:tien|thue)|pay|payment|transfer|refund|fine)\b/;
+const RE_NHAN_TIEN = /\b(?:nhan (?:lai )?(?:tien|qua|thuong|hoan|tro cap|ho tro|luong|\d)|linh (?:tien|thuong|qua)|hoan (?:tien|thue)|tien dien|tien nuoc|hoa don dien|(?:claim|receive|get) (?:your )?(?:money|refund|reward|prize|cash)|(?:electricity|water|power) bill)\b/;
+/** Tên một người: họ Việt đứng đầu, hai tới năm từ, không có chữ của tổ chức. */
+const RE_TEN_NGUOI = /^(?:nguyen|tran|le|pham|hoang|huynh|phan|vu|vo|dang|bui|do|ho|ngo|duong|ly|dinh|trinh|truong|doan|lam|mai|luong|dao|cao|ha|luu|ta|chau|thai|quach|la|tang|thach|vuong|to|kieu|trieu|nong|ma|lo|quan|tong|nghiem|phung|dam|khuat|giang|ninh|luc|an|lieu|son)(?: [a-z]{1,10}){1,4}$/;
+const RE_TEN_TO_CHUC = /\b(?:cty|cong ty|ctcp|tnhh|cp|dien luc|kho bac|trung tam|truong|benh vien|hop tac xa|htx|hkd|ho kinh doanh|shop|cua hang|ngan hang|quy|chi cuc|cuc|vien|phong|ban|nha thuoc)\b/;
+const laTenNguoi = (ten) => { const t = boDau(String(ten || '')).toLowerCase().replace(/\s+/g, ' ').trim(); return RE_TEN_NGUOI.test(t) && !RE_TEN_TO_CHUC.test(t); };
+const gapChu = (s) => boDau(String(s || '')).toLowerCase().replace(/\s+/g, ' ');
+
+/** "Quishing": mã QR không phải mã chuyển tiền mà mở một trang web, trong khi lời mời nói chuyện tiền. */
+function linkLaTrongQr(qrChuoi, vanBanNgoai, them) {
+  const qr = String(qrChuoi || '').trim();
+  if (!qr || /^000201/.test(qr)) return [];
+  const { trichUrl, docHostname } = require('./url-analyzer'); const { laChinhThuc } = require('./link-la');
+  const la = trichUrl(qr).map((u) => { try { return docHostname(u); } catch { return null; } }).find((h) => h && !laChinhThuc(h.toLowerCase()));
+  const kd = gapChu(vanBanNgoai);
+  if (!la || !(RE_TRA_TIEN.test(kd) || RE_NHAN_TIEN.test(kd))) return [];
+  them('WEB_QR_TO_LOGIN_PAYMENT', la);
+  // Nhận tiền hay đóng tiền điện thì không bao giờ cần mở một trang web không rõ của ai.
+  if (RE_NHAN_TIEN.test(kd) || RE_XUNG_CO_QUAN.test(kd)) them('WEB_LINK_LURE', la);
+  return ['QR_MO_TRANG_WEB_LA'];
+}
+
 /**
  * Phân tích mọi chuỗi VietQR hoặc URI nguy hiểm trong văn bản/QR đầu vào.
  * Giữ tương thích ngược 100% cho `pipeline.js`: trả `{ signals, qrKhongToanVen, chiTiet }`.
@@ -532,6 +558,9 @@ function phanTichChuoiQr(vanBan = '', tuyChon = {}) {
       them('DEV_INSTALL_APK_UNKNOWN', khopScheme[0]);
     }
   }
+
+  const canhBaoNguCanh = linkLaTrongQr(tuyChon.qrChuoi, tuyChon.vanBanNgoai, them);
+  let thieuTenNguoiNhan = false;
 
   RE_CHUOI_EMV.lastIndex = 0;
   const dsEmvTho = text.match(RE_CHUOI_EMV) || [];
@@ -577,6 +606,18 @@ function phanTichChuoiQr(vanBan = '', tuyChon = {}) {
     }
 
     const canhBaoMemo = phanTichNoiDungMemo(noiDung, them);
+
+    // Lời quanh mã xưng cơ quan, mà tiền lại vào tài khoản một cá nhân, hoặc mã không ghi tên ai.
+    const kdNgoai = gapChu(vanBanNgoaiQr);
+    if (RE_XUNG_CO_QUAN.test(kdNgoai) && RE_TRA_TIEN.test(kdNgoai)) {
+      if (laTenNguoi(meta.tenChuTaiKhoan)) {
+        them('FIN_ORG_CLAIM_PERSONAL_ACCOUNT', meta.tenChuTaiKhoan);
+        canhBaoMemo.push('XUNG_CO_QUAN_MA_TAI_KHOAN_CA_NHAN');
+      } else if (!meta.tenChuTaiKhoan && meta.soTaiKhoan) thieuTenNguoiNhan = true;
+    }
+    // Chỉ là lời nhắc trên màn, KHÔNG phải tín hiệu: mua xe máy cũng quét mã 40 triệu.
+    if (soTien >= 400_000_000) canhBaoMemo.push('SO_TIEN_TU_400_TRIEU');
+    else if (soTien >= 5_000_000) canhBaoMemo.push('SO_TIEN_TU_5_TRIEU');
 
     const hashes = tinhHashVietQR({
       maBin: meta.maBin,
@@ -625,7 +666,7 @@ function phanTichChuoiQr(vanBan = '', tuyChon = {}) {
     });
   }
 
-  return { signals: [...ra.values()], qrKhongToanVen, chiTiet };
+  return { signals: [...ra.values()], qrKhongToanVen, thieuTenNguoiNhan, canhBaoNguCanh, chiTiet };
 }
 
 /**
@@ -635,7 +676,7 @@ function phanTichChiTietVietQR(raw = '', tuyChon = {}) {
   const vanBanGoc = String(tuyChon?.vanBan || '').trim();
   const qrStr = String(raw || '').trim();
   const dauVao = [qrStr, vanBanGoc].filter(Boolean).join('\n');
-  const kq = phanTichChuoiQr(dauVao, tuyChon);
+  const kq = phanTichChuoiQr(dauVao, { ...tuyChon, qrChuoi: qrStr, vanBanNgoai: vanBanGoc });
   const dauTien = kq.chiTiet[0] || null;
   return {
     hopLe: Boolean(dauTien && !dauTien.qrKhongToanVen && dauTien.maBin && dauTien.soTaiKhoan),
@@ -650,7 +691,7 @@ function phanTichChiTietVietQR(raw = '', tuyChon = {}) {
     tenChuTaiKhoan: dauTien ? dauTien.tenChuTaiKhoan : null,
     soTienVnd: dauTien ? dauTien.soTienVnd : null,
     noiDungChuyen: dauTien ? dauTien.noiDungChuyen : null,
-    canhBaoMa: dauTien ? dauTien.canhBaoMa : [],
+    canhBaoMa: [...(dauTien ? dauTien.canhBaoMa : []), ...(kq.canhBaoNguCanh ?? [])],
     hashes: dauTien ? dauTien.hashes : { hashSoTaiKhoan: null, hashBinSoTaiKhoan: null, hashMerchant: null },
     hashTraCuuNoiBo: dauTien ? dauTien.hashTraCuuNoiBo : [],
     doiChieuCongDong: dauTien ? dauTien.doiChieuCongDong : { daKiem: false, trung: false, loaiTrung: [] },

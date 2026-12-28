@@ -101,18 +101,35 @@ const vao = (x) => ({ dauTep: null, rong: 1080, cao: 2340, diem: nen(manA), dong
 test('soiAnh: không đọc được gì thì mọi thứ nằm ở chuaKiem; luôn khai "tiền đã vào chưa"', () => {
   const k = K.soiAnh(vao({}));
   assert.deepStrictEqual([k.mauThuan, k.luuY, k.daKiem], [[], [], []]);
-  assert.deepStrictEqual([...k.chuaKiem].sort(), ['CHU', 'DAU_TEP', 'HINH_SO', 'KHUNG', 'MA_GIAO_DICH', 'TIEN_DA_VAO']);
+  assert.deepStrictEqual([...k.chuaKiem].sort(), ['BIEN_LAI_CO_THAT', 'CHU', 'DAU_TEP', 'HINH_SO', 'HINH_TK', 'KHUNG', 'MA_GIAO_DICH', 'TIEN_DA_VAO']);
   const v = veSo('12.750.000', { lech: 0, dy: 5 }); const o = { chu: '12.750.000', x: 0, y: 0, w: v.a.width, h: 60 };
   const co = K.soiAnh(vao({ dong: [{ ...o, chu: '12.750.000 VND', tu: [o] }], catO: () => v.a }));
   assert.deepStrictEqual(co.mauThuan, [{ ma: 'SO_TIEN_LECH_DONG' }]);
   assert.ok(co.daKiem.includes('HINH_SO') && co.chuaKiem.includes('TIEN_DA_VAO'));
 });
 
+test('số tài khoản: chữ số lệch dòng bị bắt, không đo được thì khai, số điện thoại hay mã giao dịch không bị nhận nhầm', () => {
+  const dong = (chu, a, nhan) => { const o = { chu, x: 0, y: 0, w: a.width, h: 60 }; return [...(nhan ? [{ chu: nhan, x: 0, y: 0, w: 1, h: 20 }] : []), { ...o, tu: [o] }]; };
+  const soi = (so, o, nhan) => { const v = veSo(so, o); return K.soiAnh(vao({ dong: dong(so, v.a, nhan), catO: () => v.a })); };
+  assert.deepStrictEqual(soi('0123456789', { lech: 6, dy: -5 }, 'Số tài khoản nhận').mauThuan, [{ ma: 'TAI_KHOAN_LECH_DONG' }]);
+  const deu = soi('0123456789', {}, 'Tài khoản thụ hưởng'); assert.deepStrictEqual(deu.mauThuan, []); assert.ok(deu.daKiem.includes('HINH_TK'));
+  for (const nhan of ['Điện thoại', 'Mã giao dịch', null]) { const k = soi('0123456789', { lech: 6, dy: -5 }, nhan); assert.deepStrictEqual(k.mauThuan, []); assert.ok(k.chuaKiem.includes('HINH_TK'), String(nhan)); }
+});
+
+test('biên lai không thấy mã giao dịch: chỉ là lưu ý, không phải mâu thuẫn', () => {
+  const xem = (...d) => K.kiemChu(d, LUC);
+  const thieu = xem('Chuyển tiền thành công', '5.000.000 VND', 'NGUYEN THI HOA');
+  assert.ok(thieu.luuY.some((x) => x.ma === 'THIEU_MA_GIAO_DICH')); assert.deepStrictEqual(thieu.mauThuan, []);
+  for (const m of ['Mã giao dịch: 123456', 'Số tham chiếu 99812', 'FT26361123456789', 'Trace: 88121', 'Mã GD MBVCB.123.456'])
+    assert.ok(!xem('Chuyển tiền thành công', '5.000.000 VND', m).luuY.some((x) => x.ma === 'THIEU_MA_GIAO_DICH'), m);
+  assert.deepStrictEqual(xem('Con gửi mẹ 5.000.000 đ nhé').luuY, [], 'không phải biên lai thì không nhắc');
+});
+
 test('màn soi: có đủ câu hai thứ tiếng, không nói thật/giả, không gọi mạng, chuaKiem cùng cỡ chữ', () => {
   const { SOI_ANH } = nap('src/catalog.ts'); const nguon = doc('src/lib/kiem-anh.ts');
   const maTrongMa = [...nguon.slice(0, nguon.indexOf('export interface PhatHien')).matchAll(/'([A-Z_]{5,})'/g)].map((m) => m[1]);
   assert.ok(maTrongMa.length >= 12);
-  for (const m of [...maTrongMa, ...['TIEN_DA_VAO', 'MA_GIAO_DICH', 'DAU_TEP', 'KHUNG', 'CHU', 'HINH_SO'].map((x) => `CK_${x}`)]) assert.ok(SOI_ANH[m]?.vi && SOI_ANH[m]?.en, m);
+  for (const m of [...maTrongMa, ...['TIEN_DA_VAO', 'MA_GIAO_DICH', 'DAU_TEP', 'KHUNG', 'CHU', 'HINH_SO', 'HINH_TK', 'BIEN_LAI_CO_THAT'].map((x) => `CK_${x}`)]) assert.ok(SOI_ANH[m]?.vi && SOI_ANH[m]?.en, m);
   assert.doesNotMatch(JSON.stringify(SOI_ANH), /100%|ảnh (thật|giả)|an toàn|\b(safe|genuine|fake)\b/i);
   const man = doc('src/components/SoiAnh.tsx');
   for (const s of [nguon, man]) assert.doesNotMatch(s, /\bfetch\(|XMLHttpRequest|localStorage|'\/api/);

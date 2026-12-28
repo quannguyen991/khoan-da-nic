@@ -19,6 +19,7 @@ const { locTheoEvidence, locTheoScopeChiTiet } = require('./evidence-validator')
 const { phanTichUrl, trichUrlChiTiet } = require('./url-analyzer');
 const { chiLaLinkHoacSo, chiCoLinkChinhThuc, linkNhaiDungMotMinh } = require('./link-la');
 const { phanTichChuoiQr } = require('./vietqr-analyzer');
+const { tinHieuTuPdf, MA_CHUA_KIEM_PDF } = require('./pdf-forensics');
 const { phanTichLienHe } = require('./contact-indicator-analyzer');
 const { laTinHieu } = require('./signal-registry');
 const { coDinhCuocGoi } = require('./co-dinh-cuoc-goi');
@@ -111,6 +112,17 @@ function unreadableInputFloor(input = {}) {
     if (ocrHong) chuaKiem.push('khong_doc_duoc_anh');
     else daKiem.push('anh_ocr');
   }
+
+  /**
+   * §4.3 — TỆP PDF (28/12/2026). `chuaKiem` của nó do `soiPdf()` lập sẵn: khoá, hỏng, quá lớn, chỉ có ảnh quét,
+   * đọc được một phần, chữ ký số chưa kiểm. Có đối tượng `pdf` mà không đọc được thì PHẢI khai, không được im.
+   */
+  if (input.pdf) {
+    if (input.pdf.docDuoc === true) daKiem.push('tep_pdf');
+    const ma = (Array.isArray(input.pdf.chuaKiem) ? input.pdf.chuaKiem : []).filter((m) => MA_CHUA_KIEM_PDF.includes(m));
+    chuaKiem.push(...(ma.length || input.pdf.docDuoc === true ? ma : ['pdf_hong']));
+  }
+  if (input.qrThieuTen === true) chuaKiem.push('qr_khong_ghi_ten_nguoi_nhan');
 
   /**
    * §4.3 — NGUỒN ĐẦU VÀO THỨ SÁU: GHI ÂM PHIÊN ÂM TRÊN MÁY.
@@ -460,27 +472,30 @@ function analyze(input = {}, nguCanhTinCay = {}) {
    */
   const chuTrongAnh = typeof input.ocrText === 'string'
     ? input.ocrText.slice(0, GIOI_HAN_VAN_BAN).trim() : '';
-  const vanBan = [vanBanGoc, chuTrongAnh].filter(Boolean).join(String.fromCharCode(10));
+  // Chữ trong tệp PDF đi đúng đường của chữ trong ảnh (28/12/2026). `input.pdf` là kết quả của `soiPdf()`, không phải tệp.
+  const chuTrongPdf = input.pdf?.docDuoc === true && typeof input.pdf.chu === 'string' ? input.pdf.chu.slice(0, GIOI_HAN_VAN_BAN) : '';
+  const linkTrongPdf = Array.isArray(input.pdf?.lienKet) ? input.pdf.lienKet.filter((u) => typeof u === 'string').slice(0, 20) : [];
+  const vanBan = [vanBanGoc, chuTrongAnh, chuTrongPdf].filter(Boolean).join(String.fromCharCode(10));
   const qrChuoi = typeof input.qrChuoi === 'string'
     ? input.qrChuoi.slice(0, 6000).trim() : '';
   const urlMoRong = Array.isArray(input.urlMoRong)
     ? input.urlMoRong.filter((u) => typeof u === 'string' && u.trim()).slice(0, 5)
     : [];
-  const nguonWeb = [vanBan, qrChuoi, ...urlMoRong].filter(Boolean).join(String.fromCharCode(10));
+  const nguonWeb = [vanBan, qrChuoi, ...linkTrongPdf, ...urlMoRong].filter(Boolean).join(String.fromCharCode(10));
 
   // §6.1 bước 3 — có URL hoặc chuỗi QR thì phân tích DETERMINISTIC. KHÔNG tự mở link.
   const { docDuoc: urlList, khongDocDuoc: urlHong } = trichUrlChiTiet(nguonWeb);
-  const qrPhanTich = phanTichChuoiQr([vanBan, qrChuoi].filter(Boolean).join(String.fromCharCode(10)));
+  const qrPhanTich = phanTichChuoiQr([vanBan, qrChuoi].filter(Boolean).join(String.fromCharCode(10)), { qrChuoi, vanBanNgoai: vanBan });
   const urlUnresolvedHop = [
     ...(Array.isArray(input.urlUnresolved) ? input.urlUnresolved : []),
     ...urlHong,
     ...(qrPhanTich.qrKhongToanVen ? ['vietqr_crc_khong_hop_le'] : []),
   ];
-  const san = unreadableInputFloor({ ...input, url: urlList, urlUnresolved: urlUnresolvedHop });
+  const san = unreadableInputFloor({ ...input, url: urlList, urlUnresolved: urlUnresolvedHop, qrThieuTen: qrPhanTich.thieuTenNguoiNhan === true });
 
   const ctx = buildContext(vanBan, { sourceId: 'van_ban' });
   const direct = directPrecheck(ctx, docNguCanhTinCay(nguCanhTinCay));
-  const web = [...phanTichUrl(nguonWeb), ...qrPhanTich.signals, ...phanTichLienHe(vanBan)];
+  const web = [...phanTichUrl(nguonWeb), ...qrPhanTich.signals, ...phanTichLienHe(vanBan), ...tinHieuTuPdf(input.pdf)];
   /*
    * DÁN RIÊNG MỘT LINK NHÁI — 23/12/2026. "https://vietcornbank.com" bật đúng WEB_BRAND_DOMAIN_MISMATCH
    * nhưng chỉ 16 điểm, nên bác dán link để hỏi lại nhận "Chưa thấy dấu hiệu". Cả tin chỉ có cái link thì
@@ -736,7 +751,8 @@ function analyze(input = {}, nguCanhTinCay = {}) {
    * §4.6 nhắc thẳng chuyện đó. Thiếu số đo là điều PHẢI NÓI RA (nó đã nằm trong
    * `chuaKiem`, hiện cùng cỡ chữ với nhãn), không phải điều phải nâng mức.
    */
-  const MAT_NOI_DUNG = ['chi_nghe_duoc_phan_dau', 'khong_nghe_duoc_ghi_am'];
+  // 28/12/2026: PDF kèm chữ khác mà không mở nổi PDF. Thứ bác hỏi nằm trong tệp, không nằm ở câu gõ kèm.
+  const MAT_NOI_DUNG = ['chi_nghe_duoc_phan_dau', 'khong_nghe_duoc_ghi_am', 'pdf_qua_lon', 'pdf_hong', 'pdf_bi_khoa', 'pdf_khong_co_chu'];
   if (riskLabel === 'NO_SIGNS_FOUND' && MAT_NOI_DUNG.some((m) => san.chuaKiem.includes(m))) {
     riskLabel = 'SUSPICIOUS';
   }

@@ -8,10 +8,13 @@
  * Tên miền chính thức ở đây chỉ làm cho MẪU MỚI không nổ. Nó không tắt tín hiệu nào khác và
  * không hạ mức (§12): chỉ cần tin có THÊM một link lạ là mẫu vẫn nổ.
  */
-const { trichUrl, docHostname, THUONG_HIEU } = require('./url-analyzer');
+const { trichUrl, docHostname, gocDungChung, THUONG_HIEU } = require('./url-analyzer');
+
+/** Tên miền là thật, nhưng trang trên đó do người lạ mở: "zalo.me/0912…" dẫn tới một người không rõ là ai. */
+const AI_CUNG_MO_DUOC = new Set(['zalo.me', 'zaloapp.com', 'tiktok.com']);
 
 const CHINH_THUC = [
-  ...THUONG_HIEU.flatMap((t) => t.domains),
+  ...THUONG_HIEU.flatMap((t) => t.domains).filter((d) => !AI_CUNG_MO_DUOC.has(d)),
   'gov.vn', 'edu.vn', 'gov', 'gov.uk', 'nhs.uk', 'gov.au', 'gc.ca', 'canada.ca', 'gov.sg', 'edu',
   'viettel.vn', 'vietteltelecom.vn', 'vtmoney.vn', 'myvt.page.link', 'viettelmoney.go.link', 'myviettel.go.link', 'vtmoney.onelink.me', 'vnptmoney.vn', 'mymobifone.page.link', 'ncovi.vn', 'tokhaiyte.vn', 'vinaphone.com.vn', 'vietnamobile.com.vn', 'vnpt.com.vn', 'vnpt.vn', 'mobifone.vn', 'fpt.vn', 'fpt.com.vn',
   'vnpost.vn', 'vietnampost.vn', 'ghn.vn', 'ghtk.vn', 'viettelpost.vn', 'shopee.vn', 'lazada.vn', 'tiki.vn',
@@ -19,7 +22,8 @@ const CHINH_THUC = [
   'usps.com', 'ups.com', 'fedex.com', 'dhl.com', 'royalmail.com', 'auspost.com.au', 'canadapost.ca',
 ];
 
-const laChinhThuc = (host) => CHINH_THUC.some((d) => host === d || host.endsWith(`.${d}`));
+// `sites.google.com` là của Google nhưng trang trên đó thì ai cũng mở được.
+const laChinhThuc = (host) => !gocDungChung(host) && CHINH_THUC.some((d) => host === d || host.endsWith(`.${d}`));
 
 /** Lời chỉ tới một link mà chính link không nằm trong chữ ("bấm link em gửi", "[liên kết đã ẩn]"). */
 const NHAC_LINK = /(?:duong dan|duong link|\blinks?\b|\blien ket (?:nay|sau|ben duoi|dinh kem|duoi|em|toi|chau|da|rut|trong)|(?:mo|bam|nhan|theo|tai|qua) lien ket|(?:bam|nhan|click|an) (?:vao |vo )?(?:day|nut)\b|quet (?:cai )?(?:ma|qr)\b|\bqr\b|trang (?:duoc |em |toi |chau )?gui|\b(?:tap|click|press) (?:here|below)|\bscan (?:the|this)|\battached (?:page|form))/;
