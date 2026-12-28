@@ -398,6 +398,15 @@ const HO_THEO_THU_DOAN = [
   ['MAN_TOO_GOOD_OFFER', 'chao_moi_qua_tot'],
   ['MAN_COLD_APPROACH', 'nguoi_la_lam_quen'],
   ['WEB_LINK_LURE', 'dan_vao_link_la'],
+  // Mã 3.5.0: dùng lại họ đã có, đứng sau cùng để tin trước đây đã có họ thì giữ nguyên họ đó.
+  // Các mã còn lại (nợ bêu xấu, cán bộ làm từ xa, huỷ dịch vụ, bạn mượn tiền, dặn đừng hỏi) chưa có họ khớp nên để null.
+  ['CRED_WALLET_SEED', 'xin_ma_mat_khau'],
+  ['FIN_PAY_TO_WITHDRAW', 'doi_tien_truoc'],
+  ['FIN_DEPOSIT_UNSEEN', 'doi_tien_truoc'],
+  ['MAN_SPIRITUAL_PRESSURE', 'doi_tien_cung_giai_han'],
+  ['FIN_PYRAMID_RECRUIT', 'chao_moi_qua_tot'],
+  ['WEB_GAMBLING_LURE', 'chao_moi_qua_tot'],
+  ['WEB_OBFUSCATED_TEXT', 'dan_vao_link_la'],
 ];
 
 /** @param {string} [riskLabel] thiếu ⇒ chỉ tra bảng theo danh tính, như trước 1.8.0 */

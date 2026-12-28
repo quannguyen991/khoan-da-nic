@@ -59,6 +59,15 @@ const BANG = {
      * ⚠️ Thêm mã là phải dựng lại `backend/src/ldp/tham-so.json` và tăng `phienBan` của nó.
      */
     ['FIN_SPLIT_TRANSFER_EVASION', 20, 'direct-only', null],
+    /**
+     * ══ MƯỜI HAI TÍN HIỆU THÊM 28/12/2026 (registry 1.6.0) ══ người dùng: "xây thêm tín hiệu đi". Bốn mã tiền ở đây;
+     * còn lại: CRED_WALLET_SEED, MAN_DEBT_SHAMING, MAN_REMOTE_OFFICIAL, MAN_CANCEL_CHARGE_LURE, WEB_GAMBLING_LURE,
+     * WEB_OBFUSCATED_TEXT. MAN_DISCOURAGE_CHECK, MAN_SPIRITUAL_PRESSURE. Tất cả `direct-only`, một mình chỉ tới Nghi ngờ. Ngưỡng, trần nhóm, 10 chốt chặn giữ nguyên.
+     */
+    ['FIN_PYRAMID_RECRUIT', 20, 'direct-only', null],
+    ['FIN_PAY_TO_WITHDRAW', 20, 'direct-only', null],
+    ['FIN_FRIEND_LOAN', 20, 'direct-only', null],
+    ['FIN_DEPOSIT_UNSEEN', 20, 'direct-only', null],
   ],
   // ── A.2 CREDENTIAL — cap 25 ───────────────────────────────────────────
   credential: [
@@ -74,6 +83,7 @@ const BANG = {
      * Phụ lục A không có mã nào cho nó (Vietcombank cảnh báo 03/2026).
      */
     ['CRED_ID_BIOMETRIC_DOCS', 22, 'hybrid', null],
+    ['CRED_WALLET_SEED', 22, 'direct-only', null],   // 12 / 24 chữ khôi phục ví: ai có là lấy được hết ví
   ],
   // ── A.3 DEVICE — cap 30 ───────────────────────────────────────────────
   device: [
@@ -152,6 +162,11 @@ const BANG = {
     // Hai trong sáu tín hiệu mồi — xem chú thích ở nhóm money.
     ['MAN_TOO_GOOD_OFFER', 20, 'direct-only', null],
     ['MAN_COLD_APPROACH', 20, 'direct-only', null],
+    ['MAN_DEBT_SHAMING', 20, 'direct-only', null],
+    ['MAN_REMOTE_OFFICIAL', 20, 'direct-only', null],
+    ['MAN_CANCEL_CHARGE_LURE', 20, 'direct-only', null],
+    ['MAN_DISCOURAGE_CHECK', 20, 'direct-only', null],
+    ['MAN_SPIRITUAL_PRESSURE', 20, 'direct-only', null],
   ],
   // ── A.5 IDENTITY — cap 16 ─────────────────────────────────────────────
   identity: [
@@ -191,6 +206,8 @@ const BANG = {
     ['WEB_QR_TO_LOGIN_PAYMENT', 8, 'hybrid', null],
     ['WEB_SHORTENER_REDIRECT', 4, 'deterministic', null],
     ['WEB_BITB_OR_OAUTH_SPOOF', 18, 'direct-only', null],   // khung đăng nhập giả, OAuth trả về tên miền lạ (1.5.0)
+    ['WEB_GAMBLING_LURE', 20, 'direct-only', null],
+    ['WEB_OBFUSCATED_TEXT', 20, 'direct-only', null],   // đọc hình dạng chữ, xem chu-roi.js
   ],
   // ── A.8 CASE — cap 12 · chỉ chạy SAU KHI người dùng xác nhận gộp vụ việc ──
   case: [

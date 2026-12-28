@@ -41,8 +41,8 @@ const ln = Math.log;
 
 test('danh sách tín hiệu khớp sổ đăng ký, đúng thứ tự (lệch là đếm nhầm tín hiệu)', () => {
   assert.deepStrictEqual(TS.tinHieu, [...SIGNAL_IDS], 'đổi sổ tín hiệu thì phải dựng lại tham-so.json và TĂNG phienBan');
-  assert.strictEqual(D, 77);
-  assert.strictEqual(TS.phienBan, 2, 'bảng 77 tín hiệu là phiên bản 2');
+  assert.strictEqual(D, 89);
+  assert.strictEqual(TS.phienBan, 3, 'bảng 89 tín hiệu là phiên bản 3');
 });
 
 test('ε thực của ngưỡng nguyên không vượt ε khai — cả lớp vĩnh viễn, một lượt, và kênh tên miền', () => {

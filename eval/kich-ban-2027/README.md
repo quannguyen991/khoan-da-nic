@@ -44,3 +44,20 @@ Tin lừa của bộ kín mới: 46 đỏ, 18 vàng, 16 im lặng, hai bản lu�
 
 ⚠️ Mức giảm trên tin nhắn thật chủ yếu là tin khuyến mãi nhà mạng bảo soạn tin tới đầu số ngắn. Tin nhắn thật đã được đọc khi sửa luật.
 Trên tin lạ chỉ 10 → 9 trên 300, chưa đủ để nói là đã giảm. Chỗ duy nhất làm bộ kín nhích là sửa lỗi nền "gần đây" đọc thành "ấn đây".
+
+## Luật 3.5.0 (mười hai tín hiệu mới, 28/12/2026)
+
+- `hoc-28-12.jsonl`: 340 tin (120 lành, 220 lừa) do tác tử độc lập soạn, **đã đọc khi viết mẫu**. Bộ để học: số đẹp ở đây không chứng minh gì.
+- `kin-28-12-lan-2-cham.jsonl`: 360 tin (200 lành, 160 lừa) do tác tử khác soạn, **không ai sửa luật được đọc**. Chỉ đếm số và tên tín hiệu.
+
+| Tin lừa: im / vàng / đỏ | Luật 3.4.0 | Luật 3.5.0 |
+|---|---|---|
+| Bộ kín lần 2, 160 tin | 52 / 51 / 57 | **44 / 57 / 59** |
+| Bộ kín lần 1 (`kin-28-12-cham`), 80 tin | 16 / 18 / 46 | **12 / 19 / 49** |
+| Tin nhắn thật, 696 tin | 256 / 221 / 219 | **133 / 341 / 222** |
+
+Tin lành: hai bộ kín giữ nguyên (193 / 6 / 1 và 291 / 7 / 2). Tin nhắn thật thêm một tin vàng, là tin mời nạp tiền bị ghi nhãn lành.
+Không tin nào tụt mức.
+
+⚠️ Tin nhắn thật đã được đọc khi viết mẫu, nên 256 → 133 là số đẹp hơn thực tế. Trên tin lạ số tin lọt giảm khoảng một phần sáu
+(68 → 56 trên 240), và **vẫn còn hơn một phần năm tin lừa lạ lọt qua luật khi không có AI**.

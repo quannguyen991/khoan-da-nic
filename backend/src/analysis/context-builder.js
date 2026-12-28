@@ -942,6 +942,9 @@ const LENH_TRUC_TIEP = new RegExp(
 /** Bản KHÔNG DẤU, sinh tự động — cùng lý do với `KHUNG_GIAO_DUC_KHONG_DAU`. */
 const LENH_TRUC_TIEP_KHONG_DAU = new RegExp(boDau(LENH_TRUC_TIEP.source), 'g');
 
+const LENH_GOI_CHA_ME = /[,:;]\s*(mẹ|má|bố|ba|dì|cậu|thím|ngoại|nội)\s+(hãy\s+|cứ\s+|nhớ\s+|mau\s+|giúp con\s+)?(chuyển|gửi|đọc|cài|tải|bấm|nhấn|nộp|cho con (?:mượn|vay|xin)|ck)/g;
+const LENH_GOI_CHA_ME_KHONG_DAU = new RegExp(boDau(LENH_GOI_CHA_ME.source), 'g');
+
 function viTriLenhTrucTiep(n) {
   const re = CO_DAU.test(n) ? LENH_TRUC_TIEP : LENH_TRUC_TIEP_KHONG_DAU;
   const chu = CO_DAU.test(n) ? n : boDau(n);
@@ -949,6 +952,16 @@ function viTriLenhTrucTiep(n) {
   const ra = [];
   let m = re.exec(chu);
   while (m) { ra.push(m.index); m = re.exec(chu); }
+  /*
+   * GỌI BẰNG TÊN CHA MẸ (3.5.0, 28/12/2026). "Công an cảnh báo thủ đoạn giả danh…, con đổi số mới, MẸ chuyển con 5 triệu"
+   * từng im lặng vì danh sách trên không có mẹ / bố / ba / má: câu cảnh báo mượn làm vỏ. Bài cảnh báo thật hay trích
+   * nguyên lời kẻ gian trong ngoặc kép, nên lời NẰM TRONG ngoặc kép thì không tính.
+   */
+  const reNha = CO_DAU.test(n) ? LENH_GOI_CHA_ME : LENH_GOI_CHA_ME_KHONG_DAU;
+  reNha.lastIndex = 0;
+  for (let k = reNha.exec(chu); k; k = reNha.exec(chu)) {
+    if ((chu.slice(0, k.index).match(/["“”«»]/g) || []).length % 2 === 0) ra.push(k.index);
+  }
   return ra;
 }
 

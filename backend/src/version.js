@@ -10,7 +10,7 @@
  */
 module.exports = {
   ANALYSIS_VERSION: '1.0.0',
-  REGISTRY_VERSION: '1.5.0',   // 58 tín hiệu Phụ lục A + MAN_ANALYZER_INJECTION (5/9)
+  REGISTRY_VERSION: '1.6.0',   // 58 tín hiệu Phụ lục A + MAN_ANALYZER_INJECTION (5/9)
                                // 1.1.0 (24/9/2026): 63 — thêm FIN_MISTAKEN_TRANSFER_REDIRECT,
                                //   FIN_ACCOUNT_OPENING_FOR_OTHERS, CRED_ID_BIOMETRIC_DOCS,
                                //   DEV_SIM_SWAP_ESIM (người dùng duyệt)
@@ -21,7 +21,15 @@ module.exports = {
                                //   MAN_COLD_APPROACH, FIN_UNORDERED_PARCEL, FIN_RECEIPT_SCREENSHOT, FIN_CHARITY_PLEA)
                                // 1.5.0 (28/12/2026): 77 — thêm DEV_NFC_CARD_TAP, FIN_SPLIT_TRANSFER_EVASION,
                                //   WEB_BITB_OR_OAUTH_SPOOF, ID_FORGED_LEGAL_DOC; cả bốn `direct-only`, lời nhắc AI không đổi
-  RULE_VERSION: '3.4.0',       // cap nhóm + 38 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+                               // 1.6.0 (28/12/2026): 89 — thêm FIN_PYRAMID_RECRUIT, FIN_PAY_TO_WITHDRAW, FIN_FRIEND_LOAN,
+                               //   FIN_DEPOSIT_UNSEEN, CRED_WALLET_SEED, MAN_DEBT_SHAMING, MAN_REMOTE_OFFICIAL,
+                               //   MAN_CANCEL_CHARGE_LURE, MAN_DISCOURAGE_CHECK, MAN_SPIRITUAL_PRESSURE,
+                               //   WEB_GAMBLING_LURE, WEB_OBFUSCATED_TEXT; tất cả `direct-only`, lời nhắc AI không đổi
+  RULE_VERSION: '3.5.0',       // cap nhóm + 38 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+                               // 3.5.0 (28/12/2026): thêm mười hai tín hiệu chỉ luật bật (`vi-VN-ba-nam.js`, `en-US-ba-nam.js`,
+                               //   `chu-roi.js`), mỗi mã một mình chỉ tới Nghi ngờ. Lời gọi "mẹ / bố" sau câu cảnh báo cũng là
+                               //   lệnh. Vế cấm "chớ" không còn bị đọc thành "cho" trên tin không dấu. Tổ hợp đòi chuyển tiền nhận
+                               //   thêm FIN_PAY_TO_WITHDRAW. Trọng số cũ, ngưỡng, trần nhóm, 10 chốt chặn giữ nguyên.
                                // 3.4.0 (28/12/2026): bỏ lượt khớp đọc nhầm ý (`khop-nham.js`): người nhắn tự trả, việc đã trả xong, cú pháp
                                //   soạn tin tới đầu số ngắn, "nhà bếp"; "gần đây" không còn bị đọc thành "ấn đây". Không đổi trọng số, ngưỡng.
                                // 3.3.0 (28/12/2026): bớt báo oan. Không khớp giữa từ ("khuyến" ≠ "huỷ"), bản đọc OCR không được phá vế

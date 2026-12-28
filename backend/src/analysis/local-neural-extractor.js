@@ -2,7 +2,7 @@
 /**
  * CHỖ CẮM MÔ HÌNH NHỎ CHẠY TRÊN MÁY (ONNX) — Pha 4 · 28/12/2026.
  *
- * ⚠️ CHƯA CÓ MÔ HÌNH NÀO ĐI KÈM. PhoBERT-base-v2 công khai chỉ hiểu tiếng Việt, chưa biết 77 tín hiệu của dự án; phải huấn luyện
+ * ⚠️ CHƯA CÓ MÔ HÌNH NÀO ĐI KÈM. PhoBERT-base-v2 công khai chỉ hiểu tiếng Việt, chưa biết 89 tín hiệu của dự án; phải huấn luyện
  *    thêm rồi mới có tệp để đặt vào đây. Chưa có tệp thì mô-đun này đứng yên và bộ luật chạy như cũ.
  * ⚠️ §4.2 — CHỈ BẬT CỜ. Đầu ra là `present` kèm câu trích, hoặc `unknown`. Không có `absent`, không điểm, không mức.
  * ⚠️ §4.3 — KHÔNG CHẠY ĐƯỢC ≠ KHÔNG THẤY GÌ. Mọi ca hỏng trả `daChay: false` và `signals: null`, không bao giờ là danh sách rỗng.

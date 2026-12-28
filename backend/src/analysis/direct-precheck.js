@@ -15,6 +15,7 @@ const {
 const { layPack } = require('./locale-pack-registry');
 const { laTinHieu } = require('./signal-registry');
 const { danToiLinkLa, chiCoLinkChinhThuc } = require('./link-la');
+const { chuRoi } = require('./chu-roi');
 const { khopNham, nhanBangSoanTin } = require('./khop-nham');
 const { cauKeLanh } = require('./loi-ke-lanh');
 
@@ -211,10 +212,17 @@ function bienDich(src) {
  */
 const DA_BIEN_DICH = new Map();
 
+/**
+ * "chớ" BỎ DẤU LÀ "cho" (3.5.0, 28/12/2026). Hơn chục mẫu có vế cấm "(?!không|đừng|chớ)": trên tin không dấu vế đó
+ * thành "(?!…|cho)", nên "gui anh can cuoc CHO em" tự thoát. Chỉ bỏ chữ này trong vế CẤM của bản không dấu; bản có dấu
+ * giữ nguyên. Chỉ làm mẫu khớp nhiều hơn, không bớt (§4.2).
+ */
+const boChoTrongVeCam = (src) => String(src).replace(/\(\?![^)]{0,40}?\|chớ(?=[|)])/g, (m) => m.slice(0, -4));
+
 function banDichCuaMau(src) {
   const co = DA_BIEN_DICH.get(src);
   if (co) return co;
-  const khongDau = boDau(src);
+  const khongDau = boDau(boChoTrongVeCam(src));
   const ban = {
     re: bienDich(src),
     reDauChuan: bienDich(mauKhoanThanh(chuanDauThanh(src))),
@@ -476,6 +484,7 @@ function directPrecheck(ctx, opts = {}) {
          */
         const gop = mau.scope === 'any' ? caTinMoiCau : caTin;
         const doanList = mau.toanTin && gop ? [gop] : segmentsForScope(ctxDoc, mau.scope);
+        if (mau.canLoiKeo && !coLinkLa && !keuRieng) continue;
 
         let batDuoc = null;
         for (const doan of doanList) {
@@ -549,6 +558,10 @@ function directPrecheck(ctx, opts = {}) {
       }
     }
   }
+
+  // Chữ viết rối kèm link lạ: đọc hình dạng, không đọc nghĩa (3.5.0).
+  const roi = chuRoi(ctx.original);
+  if (roi) ra.set('WEB_OBFUSCATED_TEXT', { id: 'WEB_OBFUSCATED_TEXT', state: 'present', source: 'direct', confidence: 1.0, evidence: [{ ...roi, sourceId: ctx.sourceId, segmentIndex: 0 }] });
 
   return [...ra.values()];
 }

@@ -11,9 +11,9 @@ Kết quả chỉ để hiển thị. Nó không đổi điểm, nhãn hay màn 
 
 | | Kênh A — tín hiệu | Kênh B — tên miền |
 |---|---|---|
-| Miền giá trị | 73 mã tín hiệu | 4.096 ô băm |
+| Miền giá trị | 89 mã tín hiệu | 4.096 ô băm |
 | Cơ chế | L-OSUE: OUE (ε∞ = 3) rồi SUE (ε₁ = 2) | OLH, ε = 3, g = 21 |
-| Kích thước | 10 byte | hạt giống 32 bit + y |
+| Kích thước | 12 byte (89 tín hiệu) | hạt giống 32 bit + y |
 | Nhịp | 1 lần / 7 ngày | 1 lần / 6 chu kỳ (42 ngày) |
 | Ngưỡng báo sóng | 4 sigma | 5 sigma (4.096 ô, 4 sigma cho sóng giả khoảng 1/8 lượt quét) |
 

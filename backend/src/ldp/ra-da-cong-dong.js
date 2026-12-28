@@ -17,6 +17,9 @@ const C = require('./co-che');
 
 const D = TS.tinHieu.length;
 const SO_BYTE = Math.ceil(D / 8);
+/** Đúng dạng base64 của SO_BYTE byte. Trước 3.5.0 viết cứng cho 10 byte: sổ vượt 80 tín hiệu là mọi báo cáo bị từ chối. */
+const DEM = (3 - (SO_BYTE % 3)) % 3;
+const DANG_B64 = new RegExp(`^[A-Za-z0-9+/]{${4 * Math.ceil(SO_BYTE / 3) - DEM}}={${DEM}}$`);
 const CHU_KY_MS = TS.chuKyGio * 3600 * 1000;
 const BANG = 'ra_da_ldp';
 const NEN_CHU_KY = 4;               // nền so sánh = bốn chu kỳ trước gộp lại
@@ -36,7 +39,7 @@ const BIT_LECH = 6 * Math.sqrt(D * XS_A.q * (1 - XS_A.q)) + 1;
 function docBaoCao(b) {
   if (!b || typeof b !== 'object' || b.v !== TS.phienBan) return { loi: 'PHIEN_BAN_KHONG_KHOP' };
   let a = null; let m = null;
-  if (typeof b.a !== 'string' || !/^[A-Za-z0-9+/]{14}==$/.test(b.a)) return { loi: 'BAO_CAO_SAI_DANG' };
+  if (typeof b.a !== 'string' || !DANG_B64.test(b.a)) return { loi: 'BAO_CAO_SAI_DANG' };
   a = Buffer.from(b.a, 'base64');
   if (a.length !== SO_BYTE) return { loi: 'BAO_CAO_SAI_DANG' };
   if (a[SO_BYTE - 1] >> (D % 8 || 8)) return { loi: 'BAO_CAO_SAI_DANG' };   // bit thừa phải bằng 0

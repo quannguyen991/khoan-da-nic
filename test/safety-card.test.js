@@ -106,7 +106,8 @@ test('Sự thật kiến trúc khớp code, không phải số chép tay', () =>
   // 67 từ 23/12/2026: thêm 3 tín hiệu chỉ luật bật (registry 1.3.0).
   // 73 từ 23/12/2026: thêm 6 tín hiệu mồi (registry 1.4.0), 38 tổ hợp (rule 2.1.0).
   // 77 từ 28/12/2026: thêm 4 tín hiệu chỉ luật bật (registry 1.5.0).
-  assert.strictEqual(k.soTinHieu, 77);
+  // 89 cùng ngày: thêm 12 tín hiệu chỉ luật bật (registry 1.6.0).
+  assert.strictEqual(k.soTinHieu, 89);
   assert.strictEqual(k.soCriticalOverride, 10);
   // 10 tổ hợp gốc Phụ lục B.2 + 3 tổ hợp thêm 15/8/2026 (rule 1.1.0)
   // + credential+manipulation (rule 1.2.0, xem B.5)
