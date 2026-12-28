@@ -120,12 +120,16 @@ module.exports = {
       Y(w('(?:trả|nhập|điền|thanh toán|xác nhận)(?: \\S+){0,6}? thẻ|chọn ngân hàng'), [w('phí|hoàn|huỷ|hủy|ngưng|phát lại|địa chỉ|xác nhận')], [w('thẻ (?:cào|bảo hiểm|xe|thành viên)')], { canLoiKeo: true, canLink: true }),
     ],
     WEB_LINK_LURE: [
+      // 3.6.0: ba lời mời bấm link rất phổ biến, trước đây chỉ bắt được nhờ đọc nhầm "bỏ qua" thành "quà".
+      Y(w('(?:ai|người|ai đã|\\d+ người)(?: \\S+){0,2}? (?:xem|ghé|theo dõi)(?: \\S+){0,1}? (?:trang cá nhân|tường nhà|facebook|hồ sơ)'), [w('kết nối|đăng nhập|xem danh sách|bấm|nhấn|vào')], [], { canLink: true }),
+      Y(w('thanh toán(?: \\S+){0,3}? (?:thất bại|không thành công|bị từ chối)|từ chối thanh toán'), [w('(?:cập nhật|xác nhận|nhập|bổ sung)(?: \\S+){0,3}? (?:thẻ|thanh toán)')], [], { canLink: true }),
+      Y(w('(?:nhập|điền|khai)(?: \\S+){0,9}? (?:mật khẩu|số thẻ|thẻ atm|thẻ ngân hàng|mã pin)|(?:xác thực|cập nhật) (?:lại )?thẻ (?:atm|ngân hàng|tín dụng|thanh toán)'), [], [w('không bao giờ|đừng|không nhập|không điền|không yêu cầu|không chia sẻ')], { canLink: true }),
       Y(w('(?:đăng nhập|nhập|xác nhận)(?: \\S+){0,4}? (?:mật khẩu|zalo|facebook|fb)|(?:thanh toán|trả) lại tại'), [w('giúp|hộ|bác|cô|chú|chị|anh|bạn|khách|bà|ông')], [w('không bao giờ|đừng|otp|không chia sẻ')], { canLink: true }),
       Y(w('(?:tải|cài)(?: \\S+){0,2}? (?:ứng dụng|app)'), [w('để nhận|hoàn (?:tiền|\\d+)|(?:giúp|hộ) (?:em|con|cháu)|em ngồi|(?:em|cháu|con) hướng dẫn|cán bộ hướng dẫn')], [VIEN_THONG], { canLink: true }),
     ],
     MAN_DEBT_SHAMING: [
       // Nợ của người khác, bắt người nhà trả.
-      Y(w('(?:nợ|khoản nợ|khoản vay|vay)(?: \\S+){0,5}? (?:con dâu|con rể|con trai|con gái|em trai|em gái|cháu|chồng|vợ|người thân)|người thân của|con cô|con bác|danh ba người vay|tính khoản của'), [w('(?:trả|đóng|lo|chuyển|thanh toán)(?: \\S+){0,2}? (?:hộ|giùm|giúp|thay|trước)|thương lượng|giảm(?: \\S+){0,1}? còn|rút (?:hồ sơ|tên)|gỡ bài|mình tính khoản|nợ nhỏ thôi'), TIEN + '|' + w('nợ|một ít|\\d+%')], [w('mẹ trả|con trả rồi|học phí|cảm ơn')]),
+      Y(w('(?:nợ|khoản nợ|khoản vay|vay)(?: \\S+){0,5}? (?:con dâu|con rể|con trai|con gái|em trai|em gái|cháu|chồng|vợ|người thân)|người thân của|con cô|con bác|danh bạ người vay|tính khoản của'), [w('(?:trả|đóng|lo|chuyển|thanh toán)(?: \\S+){0,2}? (?:hộ|giùm|giúp|thay|trước)|thương lượng|giảm(?: \\S+){0,1}? còn|rút (?:hồ sơ|tên)|gỡ bài|mình tính khoản|nợ nhỏ thôi'), TIEN + '|' + w('nợ|một ít|\\d+%')], [w('mẹ trả|con trả rồi|học phí|cảm ơn')]),
       Y(w('vay|nợ|trả góp|khoản vay|bể nợ|quá hạn'), [
         w('ghép (?:ảnh|hình)|(?:đăng|dán|bêu|rải|tung|phát tán)(?: \\S+){0,3}? (?:ảnh|hình|mặt|tên|lên mạng|khắp|facebook)|(?:báo|thông báo|gọi|nhắn|gửi)(?: \\S+){0,4}? (?:danh bạ|cả cơ quan|đồng nghiệp|họ hàng|hàng xóm|người thân)|(?:cho người|kéo (?:quân|người)|anh em)(?: \\S+){0,3}? (?:tới|đến|qua|xuống)|tận nhà|tạt sơn|ảnh hưởng(?: \\S+){0,2}? (?:uy tín|danh dự|gia đình)|xử đẹp|không yên'),
       ], [w('giúp|xin phép|hụi')]),

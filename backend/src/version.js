@@ -25,7 +25,12 @@ module.exports = {
                                //   FIN_DEPOSIT_UNSEEN, CRED_WALLET_SEED, MAN_DEBT_SHAMING, MAN_REMOTE_OFFICIAL,
                                //   MAN_CANCEL_CHARGE_LURE, MAN_DISCOURAGE_CHECK, MAN_SPIRITUAL_PRESSURE,
                                //   WEB_GAMBLING_LURE, WEB_OBFUSCATED_TEXT; tất cả `direct-only`, lời nhắc AI không đổi
-  RULE_VERSION: '3.5.0',       // cap nhóm + 38 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+  RULE_VERSION: '3.6.0',       // cap nhóm + 38 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+                               // 3.6.0 (28/12/2026): đọc đúng tin gõ KHÔNG DẤU. Bảng `doc-dung-dau.json` cho biết chữ nào
+                               //   chắc chắn đọc kiểu nào khi đứng cạnh chữ kia, nên "bua truoc" thôi thành "bùa"; mẫu chỉ
+                               //   chạy trên chữ có dấu nay soi được cả tin không dấu. Thêm khung "hom qua", "nam ngoai"
+                               //   (chặt hơn bản có dấu). Bộ kín bỏ dấu: lành bị báo 52 → 44/823, lừa lọt 150 → 151/615.
+                               //   Trọng số, ngưỡng, chốt chặn không đổi. Thêm ba mẫu mời bấm link lạ.
                                // 3.5.0 (28/12/2026): thêm mười hai tín hiệu chỉ luật bật (`vi-VN-ba-nam.js`, `en-US-ba-nam.js`,
                                //   `chu-roi.js`), mỗi mã một mình chỉ tới Nghi ngờ. Lời gọi "mẹ / bố" sau câu cảnh báo cũng là
                                //   lệnh. Vế cấm "chớ" không còn bị đọc thành "cho" trên tin không dấu. Tổ hợp đòi chuyển tiền nhận

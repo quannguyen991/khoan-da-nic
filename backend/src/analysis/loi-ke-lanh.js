@@ -11,21 +11,26 @@
  * vô số cách nói không nằm trong danh sách động từ. Nên mọi câu khác trong tin vẫn được soi như thường.
  * AI vẫn đọc nguyên tin và vẫn được bật tín hiệu. Hàng rào: test/luat-2-2-0-bao-oan.test.js.
  */
+const { docDungDau } = require('./doc-dung-dau');
+
 const TR = '(?<![\\p{L}\\p{N}])';
 const SA = '(?![\\p{L}\\p{N}])';
 const boDau = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
 const CO_DAU = /[à-ỹđ]/;
 /** Hai bản: có dấu cho tin có dấu, không dấu cho tin không dấu. Không trộn, vì bỏ dấu làm "đừng" thành "dụng". */
-const doi = (s) => { const t = `${TR}(?:${s})${SA}`; return { dau: new RegExp(t, 'giu'), tron: new RegExp(boDau(t), 'giu') }; };
+const MAU_KE = [];   // `scripts/lap-bang-doc-dau.js` đọc danh sách này để biết những chữ nào cần cách đọc
+const doi = (s) => { const t = `${TR}(?:${s})${SA}`; MAU_KE.push(s); return { dau: new RegExp(t, 'giu'), tron: new RegExp(boDau(t), 'giu'), s }; };
+/** Chữ để soi bằng `re`: tin không dấu thì bỏ những chữ mà bảng biết chắc là chữ khác ("do" trong "tu bua do toi nay" không phải "dọ"). */
+const chuDeSoi = (r, re, n) => (r === re.tron ? docDungDau(n, re.s) : n);
 /** "100.000đ" trong tin không dấu là đơn vị tiền, không phải tin có dấu. */
 const laCoDau = (n) => CO_DAU.test(n.replace(/(\d) ?đ(?!\p{L})/gu, '$1'));
 const chon = (re, n) => (laCoDau(n) ? re.dau : re.tron);
-const co = (re, n) => { const r = chon(re, n); r.lastIndex = 0; return r.test(n); };
+const co = (re, n) => { const r = chon(re, n); r.lastIndex = 0; if (!r.test(n)) return false; r.lastIndex = 0; return r.test(chuDeSoi(r, re, n)); };
 // `matchAll` bắt đầu từ `lastIndex` của biểu thức gốc, mà `co` vừa để lại một vị trí: không đặt về 0 là kết quả đổi theo thứ tự gọi.
-const moi = (re, n) => { const r = chon(re, n); r.lastIndex = 0; return [...n.matchAll(r)]; };
+const moi = (re, n) => { const r = chon(re, n); r.lastIndex = 0; return [...chuDeSoi(r, re, n).matchAll(r)]; };
 
 /** Như `moi` và `co` nhưng đọc CẢ hai bản: tin trộn "Nghe bà kể vụ lừa, me chuyen con 5 trieu" có việc nguy hiểm viết không dấu. Chỉ dùng cho điều kiện làm câu KHÔNG được bỏ. */
-const moiCa = (re, n) => { const m = new Map(); for (const r of [re.dau, re.tron]) { r.lastIndex = 0; for (const k of n.matchAll(r)) m.set(k.index, k); } return [...m.values()].sort((a, b) => a.index - b.index); };
+const moiCa = (re, n) => { const m = new Map(); for (const r of [re.dau, re.tron]) { r.lastIndex = 0; for (const k of chuDeSoi(r, re, n).matchAll(r)) m.set(k.index, k); } return [...m.values()].sort((a, b) => a.index - b.index); };
 const coCa = (re, n) => moiCa(re, n).length > 0;
 
 const VIEC = doi('chuyển(?! máy)|chuyển khoản|gửi|gởi|đọc(?! (?:báo|tin|sách|thấy))|cài|tải|bấm|nhấn|nộp|đóng(?! (?:dấu|cửa))|nạp|cung cấp|đăng nhập|truy cập|quét|liên hệ|kết bạn|mua|rút|đưa(?! (?:cả )?(?:tổ|nhà|con|cháu|chồng|vợ)(?: \\S+)? xem)|ck|inbox'
@@ -211,6 +216,7 @@ const DOI_DUA = doi('trừ khi|chỉ cần|nếu|hãy|vui lòng|đọc|gửi|g�
 const TAM_NGUNG = doi('(?:không|chưa)(?: \\S+){0,6} (?:chuyển khoản|chuyển tiền|rút tiền|giao dịch) được');
 /** Biên nhận "Quý khách vừa thanh toán 215.000đ tại nhà thuốc": việc đã xong. Kẻ gian cũng gửi biên nhận giả, nhưng luôn kèm số, link hoặc "bấm phím gặp nhân viên": có thứ đó ở BẤT KỲ đâu trong tin là không bỏ. */
 const VUA_XONG = doi('(?:quý khách|bạn|thẻ|tài khoản)(?: \\S+){0,6} (?:vừa|đã) (?:thanh toán|chi tiêu|rút|nạp)');
+const VUA_DA = doi('vừa|đã');
 const KEO_GAP = doi('phím|nhân viên|cán bộ|gặp|kết bạn|cài đặt|tải (?:app|ứng dụng|về)|đọc|cung cấp|chuyển|link|đường dẫn');
 /**
  * Dặn trước: "Ai gọi nói con bị tai nạn bắt chuyển tiền thì ba gọi lại cho con." Việc nguy hiểm nằm trong lời của người
@@ -229,7 +235,7 @@ function cauChiBao(cau) {
     const ai = moiCa(AI_GOI, c)[0];
     const thi = ai && moiCa(THI_GOI_LAI, c).find((m) => m.index > ai.index);
     if (thi && moiCa(VIEC, c).some((v) => v[0] !== 'goi' && v.index > ai.index) && !coCa(CAN_NGAN, c.slice(ai.index, thi.index)) && !LIEN_LAC.test(caTin) && moiCa(VIEC, c).every((v) => v[0] === 'goi' || (v.index >= ai.index && v.index < thi.index))) { bo.add(i); return; }
-    if (khongAiKeo && coCa(VUA_XONG, c) && moiCa(VIEC, c).every((v) => coCa(doi('vừa|đã'), c.slice(0, v.index)))) { bo.add(i); return; }
+    if (khongAiKeo && coCa(VUA_XONG, c) && moiCa(VIEC, c).every((v) => coCa(VUA_DA, c.slice(0, v.index)))) { bo.add(i); return; }
     if (coCa(DOI_DUA, c)) return;
     if (coCa(DUA_MA, c) && coCa(GIAO_DICH_NAO, c)) { bo.add(i); return; }
     const ngung = moiCa(TAM_NGUNG, c)[0];
@@ -243,4 +249,4 @@ function cauKeLanh(cau) {
   return { boHan: new Set([...cauDaThoat(cau), ...cauNhacTin(cau), ...cauDanTuChoi(cau), ...cauBanTin(cau), ...cauCoQuanCanhBao(cau), ...cauChiBao(cau)]), boMa: cauTuLam(cau) };
 }
 
-module.exports = { cauKeLanh };
+module.exports = { cauKeLanh, MAU_KE };

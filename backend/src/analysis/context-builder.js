@@ -741,6 +741,18 @@ const KHUNG_QUA_KHU = new RegExp([
  */
 const KHUNG_DANG_BI_DAT = /(nó|họ|bên kia|anh (?:ấy|ta|công an)|cán bộ|nhân viên|người ta|đầu dây)[^.]{0,35}(bảo|nói|dọa|doạ|giục|hối|bắt|yêu cầu|đòi|ép)[^.]{0,40}(chuyển|gửi|nộp|đọc|nhập|cài|tải|bấm|mở|khóa|khoá|bắt)/;
 
+/**
+ * CHUYỆN ĐÃ QUA, VIẾT KHÔNG DẤU (rule 3.6.0, 28/12/2026): "Hom qua co thang goi bao toi trung thuong…". Trước đó khung quá khứ
+ * chỉ có bản có dấu nên cùng một lời kể mà gõ không dấu thì thành báo động. Bản này CHẶT HƠN bản có dấu: câu phải mở
+ * bằng mốc quá khứ, không ra lệnh cho người đọc, không số dài, không link, và không có ai đang đòi việc nguy hiểm.
+ * Chỉ câu đó được bỏ, mọi câu khác trong tin vẫn soi đủ (§12).
+ */
+const QUA_KHU_KHONG_DAU = /^\s*(?:hom qua|hom truoc|tuan truoc|thang truoc|nam ngoai|nam truoc|dao truoc|hoi do)(?![a-z])/;
+const DANG_BI_DAT_KHONG_DAU = new RegExp(boDau(KHUNG_DANG_BI_DAT.source));
+const CO_LIEN_LAC = /https?:|www\.|\.(?:com|net|org|vn|info|top|xyz|site|shop|online|app|link|example)(?![a-z])|@|\d[\d .-]{5,}\d|(?<![a-z])(?:stk|zalo|telegram|whatsapp|viber|so tai khoan)(?![a-z])/;
+const laChuyenDaQuaKhongDau = (n) => !CO_DAU.test(n) && QUA_KHU_KHONG_DAU.test(n) && !DANG_BI_DAT_KHONG_DAU.test(n)
+  && !CO_LIEN_LAC.test(n) && !n.includes('?') && viTriLenhTrucTiep(n).length === 0;
+
 const KHUNG_TU_QUYET = new RegExp([
   'i\\s+(want|need|decided|am going|chose)\\s+to',
   'for my own', 'my own (portfolio|wallet|account)',
@@ -1105,6 +1117,7 @@ function phanLoai(n) {
   // C.3 bẫy 4: chỉ nhận quá khứ khi nó ở MỆNH ĐỀ CHÍNH (đầu câu).
   // "…to the account I gave you" nằm giữa câu — là mệnh đề phụ, không tính.
   if (KHUNG_QUA_KHU.test(n) && !KHUNG_DANG_BI_DAT.test(n)) return 'past_event';
+  if (laChuyenDaQuaKhongDau(n)) return 'past_event';
 
   // §12 — khung "tự quyết định" CÓ THỂ BỊ BÁC BỎ. Xem khối KHUNG_DOI_HOI.
   // Không ai vừa "tự quyết định" vừa bị hối chuyển tiền vào một tài khoản.
@@ -1206,6 +1219,7 @@ function segmentsForScope(ctx, scope = 'action') {
 module.exports = {
   boThanh,
   chuanDauThanh,
+  phanLoai,
   buildContext, detectLanguage, segmentsForScope, laDoanDoiBiMat, viTriLenhTrucTiep,
   chuanHoa, boDau, bienTheOcr, catCau, goCheChu, goCheKyTu, docLien,
   SPEECH_ACTS, NON_ACTIONABLE_ACTS,

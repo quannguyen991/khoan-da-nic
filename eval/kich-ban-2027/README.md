@@ -61,3 +61,27 @@ Không tin nào tụt mức.
 
 ⚠️ Tin nhắn thật đã được đọc khi viết mẫu, nên 256 → 133 là số đẹp hơn thực tế. Trên tin lạ số tin lọt giảm khoảng một phần sáu
 (68 → 56 trên 240), và **vẫn còn hơn một phần năm tin lừa lạ lọt qua luật khi không có AI**.
+
+## Luật 3.6.0 (đọc đúng tin gõ không dấu, 28/12/2026)
+
+- `nha-mang-28-12.jsonl`: 80 tin kiểu nhà mạng, ngân hàng, giao hàng do tác tử độc lập soạn, **đã đọc**. Bộ để học.
+- `kin-28-12-lan-3-cham.jsonl`: 80 tin, nửa còn lại của lần soạn đó, **không ai sửa luật được đọc**. Chỉ đếm số và tên tín hiệu.
+
+Cùng một tin, đo hai lần: giữ nguyên và bỏ hết dấu. Chỉ luật, không AI.
+
+| Tin đã bỏ dấu | Luật 3.5.0 | Luật 3.6.0 |
+|---|---|---|
+| Lành bị báo, kho đã mở, 2.109 tin | 137 | **102** |
+| Lừa bị im, kho đã mở, 2.599 tin | 417 | **416** |
+| Lành bị báo, các bộ kín, 823 tin | 52 | **44** |
+| Lừa: im / vàng / đỏ, các bộ kín, 615 tin | 150 / 183 / 282 | **151 / 175 / 289** |
+
+Tin giữ nguyên trên các bộ kín: lành không đổi (31 / 823 bị báo), lừa im 156 → 158, đỏ 289 → 291. Phần đổi chủ yếu là tin vốn gõ không dấu.
+
+Kèm ba mẫu mời bấm link lạ (ai xem trang cá nhân, thanh toán bị từ chối, điền mật khẩu hay số thẻ) và sửa một lỗi chính tả
+trong mẫu cũ ("danh ba người vay" thành "danh bạ người vay").
+
+⚠️ Con số 137 → 102 đẹp hơn thực tế vì bảng đọc chữ dựng từ chính kho đã mở. Trên tin lạ mức giảm khoảng một phần sáu,
+và bản này KHÔNG bắt thêm được tin lừa lạ nào đáng kể.
+Tin không dấu vẫn bị báo nhầm nhiều hơn tin có dấu: 102 so với 47 trên cùng 2.109 tin.
+Dựng lại bảng: `node scripts/lap-bang-doc-dau.js` (không đọc các bộ kín).

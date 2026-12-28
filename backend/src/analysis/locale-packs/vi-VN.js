@@ -2295,7 +2295,7 @@ const EXPANSIONS_2026_W11 = {
     TK(TR + '(?:để máy suốt|giữ máy|mở máy hoài|không (?:cho|được) (?:tắt|cúp)|cấm (?:tắt|cúp))' + SA),
   ],
   MAN_URGENCY: [
-    TK(TR + '(?:chuyển|đóng|nộp|nạp|gửi|trả|làm|cài|bấm|đọc)' + SA + G(40) + TR + '(?:liền(?! hệ)|ngay(?!\\s*\\d{1,2}[\\/.-]\\d)|gấp|lẹ (?:đi|lên)|lập tức|trong (?:sáng|chiều|tối|đêm) nay|trong hôm nay|liền hôm nay|trước (?:' + SO_CHU + '|\\d+)\\s*(?:giờ|h))' + SA),
+    TK(TR + '(?:chuyển|đóng|nộp|nạp|gửi|trả|làm|cài|bấm|đọc)' + SA + G(40) + TR + '(?:liền(?! (?:hệ|he|lạc|lac|quan|tục|tuc|kết|ket)(?![a-zà-ỹ]))|ngay(?!\\s*\\d{1,2}[\\/.-]\\d)|gấp|lẹ (?:đi|lên)|lập tức|trong (?:sáng|chiều|tối|đêm) nay|trong hôm nay|liền hôm nay|trước (?:' + SO_CHU + '|\\d+)\\s*(?:giờ|h))' + SA),
     TK(TR + '(?:không là|không thì|kẻo|coi chừng)' + SA + G(20) + TR + '(?:mất|bị|cắt|khoá|khóa|hết|phạt)' + SA),
     TK(TR + '(?:nó|họ|ổng|bả|cô ta|cậu ấy|người ta)' + SA + G(20) + TR + '(?:hối|giục|thúc)' + SA),
   ],

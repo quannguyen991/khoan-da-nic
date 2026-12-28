@@ -11,12 +11,14 @@
 
 const {
   segmentsForScope, boDau, chuanDauThanh, boThanh, laDoanDoiBiMat, viTriLenhTrucTiep,
+  phanLoai, NON_ACTIONABLE_ACTS,
 } = require('./context-builder');
 const { layPack } = require('./locale-pack-registry');
 const { laTinHieu } = require('./signal-registry');
 const { danToiLinkLa, chiCoLinkChinhThuc } = require('./link-la');
 const { chuRoi } = require('./chu-roi');
 const { khopNham, nhanBangSoanTin } = require('./khop-nham');
+const { docDungDau, traDauChac, banChac } = require('./doc-dung-dau');
 const { cauKeLanh } = require('./loi-ke-lanh');
 
 /**
@@ -233,6 +235,36 @@ function banDichCuaMau(src) {
   return ban;
 }
 
+/** Tin viết không dấu (cho phép lẫn vài chữ có dấu). Tin có dấu thì đã đọc bằng chính chữ của nó. */
+function khongDauHan(normalized) {
+  const tu = normalized.split(/\s+/).filter((t) => /\p{L}/u.test(t));
+  return tu.length > 0 && tu.filter((t) => boDau(t) !== t).length * 5 <= tu.length;
+}
+
+/** Câu mở bằng lời cảnh báo rồi tả kẻ xấu. Đường trả dấu chỉ để bắt thêm, nên bỏ qua nó ở đây không làm nhẹ gì so với trước. */
+const LOI_CANH_BAO = /^\W*(?:canh bao|canh giac|khuyen cao|luu y)(?![a-z]).{0,40}(?<![a-z])(?:ke (?:xau|gian)|doi tuong|thu doan|chieu tro|tinh trang|toi pham)(?![a-z])/;
+/** Chữ phủ định chưa biết chắc cách đọc. "dung" mà bảng biết là "dùng" thì đã mang dấu nên không khớp ở đây. */
+const PHU_DINH_MAP_MO = /(?<![\p{L}~])(?:khong|ko|dung|chua|chang|cha)(?![\p{L}~])/u;
+const NHO_BAN = new WeakMap();
+/**
+ * Bản trả dấu của từng câu trong tin không dấu, để mẫu cần dấu soi được. Trả dấu rồi thì khung câu cũng phải hỏi lại:
+ * "Canh bao: ke xau gia lam nhan vien dien luc…" là lời cảnh báo, không phải người lạ đang đòi.
+ * @returns {Map<object, string>} câu → bản trả dấu; câu không có trong đó thì không đi đường này
+ */
+function banTraDau(ctx) {
+  if (NHO_BAN.has(ctx)) return NHO_BAN.get(ctx);
+  const ra = new Map();
+  NHO_BAN.set(ctx, ra);
+  if (!khongDauHan(ctx.segments.map((s) => s.normalized).join(' '))) return ra;
+  const tra = ctx.segments.map((s) => traDauChac(s.folded));
+  const { boHan } = cauKeLanh(tra);
+  ctx.segments.forEach((s, i) => {
+    if (LOI_CANH_BAO.test(s.folded)) return;
+    if (tra[i] !== s.folded && !boHan.has(i) && !NON_ACTIONABLE_ACTS.has(phanLoai(tra[i]))) ra.set(s, banChac(s.folded));
+  });
+  return ra;
+}
+
 function khopBoDauDungCho(normalized, chuoi, start, end) {
   if (chuoi.length !== normalized.length) return true;   // không đồng chỉ số: không xét
   /*
@@ -352,7 +384,9 @@ function coY(doan, src, canDau, a, b) {
   if (timKhop(chu, re, () => true)) return true;
   if (timKhop(chuanDauThanh(chu), reDauChuan, () => true)) return true;
   if (canDau || !reKhongDau) return false;
-  const tron = boDau(chu);
+  const tho = boDau(chu);
+  if (!timKhop(tho, reKhongDau, () => true)) return false;   // chưa khớp thô thì khỏi tra bảng cách đọc
+  const tron = docDungDau(tho, src);
   return !!timKhop(tron, reKhongDau, (k) => khopBoDauDungCho(chu, tron, k.index, k.index + k[0].length));
 }
 
@@ -498,9 +532,10 @@ function directPrecheck(ctx, opts = {}) {
           const ungVien = [
             { chuoi: doan.normalized, re, boDauRoi: false },
             { chuoi: chuanDauThanh(doan.normalized), re: reDauChuan, boDauRoi: false },
-            ...(reKhongDau ? [{ chuoi: doan.folded, re: reKhongDau, boDauRoi: true }] : []),
+            ...(mau.canDau && banTraDau(ctxDoc).has(doan) ? [{ chuoi: banTraDau(ctxDoc).get(doan), re: reDauChuan, boDauRoi: false, traDau: true }] : []),
+            ...(reKhongDau ? [{ chuoi: doan.folded, re: reKhongDau, boDauRoi: true, docLai: true }] : []),
             // Biến thể còn dấu và mẫu CÓ VẾ LOẠI TRỪ thì phải so bằng mẫu có dấu: đem mẫu bỏ dấu so với "ngay bàn này" thì vế loại trừ "(?! ban)" vô hiệu.
-            ...doan.ocrVariants.map((c) => (reKhongDau && (boDau(c) === c || !/\(\?<?!/.test(mau.pattern)) ? { chuoi: c, re: reKhongDau, boDauRoi: true, ocr: true } : { chuoi: c, re, boDauRoi: false, ocr: true })),
+            ...doan.ocrVariants.map((c) => (reKhongDau && (boDau(c) === c || !/\(\?<?!/.test(mau.pattern)) ? { chuoi: c, docLai: true, re: reKhongDau, boDauRoi: true, ocr: true } : { chuoi: c, re, boDauRoi: false, ocr: true })),
             /*
              * Bản GỠ CHE GIỮ DẤU (24/9/2026) — xem `goCheKyTu`. Khớp bằng mẫu CÓ
              * DẤU nên không cần chặn "bỏ dấu đè lên chữ có dấu". Bản gỡ che mà
@@ -509,12 +544,20 @@ function directPrecheck(ctx, opts = {}) {
             ...(doan.goChe ? [
               { chuoi: doan.goChe, re, boDauRoi: false },
               { chuoi: chuanDauThanh(doan.goChe), re: reDauChuan, boDauRoi: false },
-              ...(reKhongDau && boDau(doan.goChe) === doan.goChe ? [{ chuoi: doan.goChe, re: reKhongDau, boDauRoi: false }] : []),
+              ...(reKhongDau && boDau(doan.goChe) === doan.goChe ? [{ chuoi: doan.goChe, re: reKhongDau, boDauRoi: false, docLai: true }] : []),
             ] : []),
           ];
-          for (const { chuoi, re: reDung, boDauRoi, ocr } of ungVien) {
+          for (const { chuoi: tho, re: reDung, boDauRoi, ocr, docLai, traDau } of ungVien) {
+            // Khớp thô trước cho nhanh, rồi mới tra bảng cách đọc chữ không dấu.
+            if (docLai && !timKhop(tho, reDung, () => true)) continue;
+            const chuoi = docLai ? docDungDau(tho, mau.pattern) : tho;
             const m = timKhop(chuoi, reDung, (k) => {
               if (giuaTu(chuoi, k.index)) return false;
+              if (traDau) {
+                // Chữ chưa trả được dấu ("khong", "dung") làm vế loại trừ mất tác dụng: hỏi lại bằng bản bỏ dấu của cả mẫu.
+                const het = k.index + k[0].length;
+                if (PHU_DINH_MAP_MO.test(chuoi.slice(Math.max(0, k.index - 75), het)) && (laPhuDinh(doan.folded, k.index) || !timKhop(doan.folded, banDichCuaMau(mau.pattern).reKhongDau, (z) => z.index < het && z.index + z[0].length > k.index))) return false;
+              }
               /*
                * Cụm này vốn nằm nguyên trong tin thì các bản trên đã xét và loại rồi; bản đọc OCR chỉ đổi chữ XUNG QUANH nó
                * ("ngay 25/12" → "ngay 2s/i2" làm vế loại trừ ngày tháng vô hiệu). Không được tính lại (28/12/2026).
