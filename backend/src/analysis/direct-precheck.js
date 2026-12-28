@@ -227,6 +227,12 @@ function khopBoDauDungCho(normalized, chuoi, start, end) {
    * "bỏ dấu đè lên chữ có dấu" chỉ vì chữ trong ngoặc có dấu — "vui long nhan vao [liên kết
    * đã ẩn] de huy" mất cả tín hiệu. Chữ trong ngoặc không phải lời kẻ gian nên không xét.
    */
+  /*
+   * TIN VIẾT NỬA CÓ DẤU NỬA KHÔNG (28/12/2026): "Bấm vao link de nhan tien hoan". Đa số từ không dấu thì vài từ có dấu
+   * không làm cụm khớp thành trùng hợp; bỏ qua là kẻ gian chỉ cần gõ dấu một chữ để thoát.
+   */
+  const tuCau = normalized.split(/\s+/).filter((t) => /\p{L}/u.test(t));
+  if (tuCau.length >= 5 && tuCau.filter((t) => boDau(t) !== t).length * 5 <= tuCau.length) return true;
   const doanGoc = normalized.slice(start, end).replace(/\[[^\]]{0,40}(\]|$)/g, '');
   return boDau(doanGoc) === doanGoc;
 }
@@ -246,6 +252,10 @@ function timKhop(chuoi, re, hopLe) {
   }
   return null;
 }
+
+/** Khớp bắt đầu GIỮA một từ: "kHUYến cáo" không phải "huỷ", "tHANh toán" không phải "hạn" (28/12/2026). */
+const CHU = /\p{L}/u;
+const giuaTu = (chuoi, i) => i > 0 && CHU.test(chuoi[i]) && CHU.test(chuoi[i - 1]);
 
 /** C.5 — danh sách tắt vô điều kiện, so trên bản KHÔNG DẤU. */
 /**
@@ -348,7 +358,42 @@ function duY(mau, doan, tu, den) {
  */
 const KHOE_NAP_THE = /\d+ ?%[^.]{0,40}\b(?:the nap|nap the|nap tien dien thoai|nap dien thoai)\b|\b(?:nap the|nap tien dien thoai|nap dien thoai)\b|\d+ ?%[\s\S]{0,170}\bnap tien vao tai khoan vien thong\b|\b(?:nap the)\b[^.]{0,60}\d+ ?%/;
 const DOI_KEM_NAP = /\b(?:stk|so tai khoan|so tk|seri|serial|ma the|doc ma|gui ma|chup|cao the|zalo|coc|gop von|lai suat|hoa hong)\b/;
-const laKhoeNapThe = (folded, coLinkLa) => !coLinkLa && KHOE_NAP_THE.test(folded) && !DOI_KEM_NAP.test(folded);
+/** Mời nạp ví, trả hoá đơn trên chính trang của ví: có link, MỌI link đều chính thức, không kèm số tài khoản hay lời đòi mã. */
+const MOI_TREN_VI = /\b(?:nap (?:tien|the|ngay)|thanh toan|hoan (?:tien|\d+ ?%))\b/;
+const laKhoeNapThe = (folded, coLinkLa, toanLinkThat) => !coLinkLa && !DOI_KEM_NAP.test(folded)
+  && (KHOE_NAP_THE.test(folded) || (toanLinkThat && MOI_TREN_VI.test(folded) && !/\d{9,}/.test(folded.replace(/[ .-]/g, ''))));
+
+/** Kéo người đọc sang chỗ riêng, ngoài kênh của nơi chính thức. */
+const KEU_RIENG = /\b(?:zalo|telegram|whatsapp|viber|inbox|ib|ket ban|stk|so tai khoan|nhan (?:tin )?(?:cho |rieng )?(?:em|chau|anh|chi|minh))\b|(?<!\d)0[35789]\d{2}[ .]?\d{3}[ .]?\d{3}(?!\d)/;
+
+/**
+ * "Ngân hàng nhắn cho mẹ cái mã sáu số": ngân hàng GỬI mã, không ai đòi. Chỉ tính khi cả tin không có động từ đưa mã
+ * hay lời đòi nào ("ngân hàng vừa gửi mã, bác đọc giúp cháu" vẫn báo).
+ */
+const MAY_GUI_MA = /\b(?:ngan hang|may|app|ung dung|he thong) (?:vua |moi |co |da )?(?:nhan|gui|goi)\b/;
+const DONG_TU_LAY_MA = /\b(?:doc|cung cap|nhap|dien|chup|dua|noi|bao lai|chuyen lai|gui lai)\b/;
+
+/**
+ * Hai chỗ có chữ "chuyển tiền", "gửi tiền" mà không ai đòi tiền người đọc (28/12/2026):
+ *   · nêu tên một tính năng: "hạn mức chuyển khoản trong ngày";
+ *   · người nhắn tự trả: "em gửi lại tiền", "cháu gửi tiền sau". "Bác gửi lại tiền cho em" thì vẫn tính.
+ * Chỉ bỏ LƯỢT KHỚP đó, các chỗ khác trong tin vẫn soi.
+ */
+const TEN_TINH_NANG = /\b(?:han muc|lich su|tinh nang|chuc nang) $/;
+const NGUOI_NHAN_TU_TRA = /\b(?:em|chau|con)(?: se)? $/;
+function khongPhaiDoiTien(chuoi, k, coChoKeo) {
+  const truoc = boDau(chuoi.slice(Math.max(0, k.index - 24), k.index));
+  if (TEN_TINH_NANG.test(truoc)) return true;
+  if (coChoKeo || !NGUOI_NHAN_TU_TRA.test(truoc)) return false;
+  const sau = boDau(chuoi.slice(k.index, k.index + k[0].length + 12));
+  return /^(?:gui|tra)(?: lai)? tien(?: sau)?\b/.test(sau) && /\b(?:lai|sau)\b/.test(sau) && !/\bcho\b|\d/.test(sau);
+}
+
+/** Không dấu: "xem tai https://…go.link" là "tại", không phải "tải". Có nêu thứ để cài (app, apk, phần mềm) thì vẫn tính. */
+const TAI_LINK = /^tai(?: day)?\s*:?\s*(?:https?:|www)/;
+const TEN_THU_CAI = /apk|\bapp\b|ung dung|phan mem|\bcai\b|\bfile\b/;
+/** "câu chuyện của anh chàng đồng tính" không phải "chuyển … đồng". */
+const CAU_CHUYEN_CUA = /^chuyen cua\b/;
 
 /** Tin CHỈ ĐƯA mã cho chủ máy ("123456 là mã OTP kích hoạt…"), không có lệnh nào bảo đưa mã đi. */
 const TIN_MA = /\b\d{4,8} la (?:ma|otp)\b|\bma otp:? ?\d{4,8}\b|\bma (?:otp|kich hoat|xac nhan|xac thuc)[^.]{0,40}\b(?:la|la:) ?\d{4,8}\b/;
@@ -371,7 +416,11 @@ function directPrecheck(ctx, opts = {}) {
    * chỉ có thể THÊM tín hiệu, không thể bớt (§4.2).
    */
   const coLinkLa = danToiLinkLa(ctx.original, toanVanFolded);
-  const khoeNapThe = laKhoeNapThe(toanVanFolded, coLinkLa);
+  const chiNhanMa = !DONG_TU_LAY_MA.test(toanVanFolded) && !coLinkLa && !(ctx.segments || []).some(laDoanDoiBiMat);
+  // Tin chỉ có link chính thức mà lại kéo sang chỗ riêng ("liên hệ zalo em", số di động) thì link đó là đồ trang trí (28/12/2026).
+  const toanLinkThat = chiCoLinkChinhThuc(ctx.original);
+  const keuRieng = KEU_RIENG.test(toanVanFolded);
+  const khoeNapThe = laKhoeNapThe(toanVanFolded, coLinkLa, toanLinkThat);
   const tinMa = laTinMa(toanVanFolded, coLinkLa);
   const luotDoc = [ctx, ...[ctx.segmentsDocLien, ctx.segmentsVnCanon, ctx.segmentsBaLuong, ctx.segmentsBongBong, ctx.segmentsBongBongCanon].filter(Boolean).map((segments) => ({ ...ctx, segments }))];
 
@@ -397,7 +446,7 @@ function directPrecheck(ctx, opts = {}) {
         if (mau.canLink && !coLinkLa) continue;
         if ((mau.khongKhiNapThe && khoeNapThe) || (mau.khongKhiTinMa && tinMa)) continue;
         if (mau.khongCaTin && mau.khongCaTin.some((p) => coY({ normalized: ctx.normalized }, p, false, 0, ctx.normalized.length))) continue;
-        if (mau.khongLinkThat && chiCoLinkChinhThuc(ctx.original)) continue;
+        if (mau.khongLinkThat && toanLinkThat && !keuRieng) continue;
         if (mau.daiNhat && ctx.normalized.length > mau.daiNhat) continue;
         const { re, reDauChuan, reKhongDau: reBoDau } = banDichCuaMau(mau.pattern);
         // `canDau` (23/12/2026): mẫu quá ngắn để đọc bản bỏ dấu ("bả" → "ba", "liền" → "lien").
@@ -434,7 +483,7 @@ function directPrecheck(ctx, opts = {}) {
             { chuoi: chuanDauThanh(doan.normalized), re: reDauChuan, boDauRoi: false },
             ...(reKhongDau ? [{ chuoi: doan.folded, re: reKhongDau, boDauRoi: true }] : []),
             // Biến thể còn dấu và mẫu CÓ VẾ LOẠI TRỪ thì phải so bằng mẫu có dấu: đem mẫu bỏ dấu so với "ngay bàn này" thì vế loại trừ "(?! ban)" vô hiệu.
-            ...doan.ocrVariants.map((c) => (reKhongDau && (boDau(c) === c || !/\(\?<?!/.test(mau.pattern)) ? { chuoi: c, re: reKhongDau, boDauRoi: true } : { chuoi: c, re, boDauRoi: false })),
+            ...doan.ocrVariants.map((c) => (reKhongDau && (boDau(c) === c || !/\(\?<?!/.test(mau.pattern)) ? { chuoi: c, re: reKhongDau, boDauRoi: true, ocr: true } : { chuoi: c, re, boDauRoi: false, ocr: true })),
             /*
              * Bản GỠ CHE GIỮ DẤU (24/9/2026) — xem `goCheKyTu`. Khớp bằng mẫu CÓ
              * DẤU nên không cần chặn "bỏ dấu đè lên chữ có dấu". Bản gỡ che mà
@@ -446,8 +495,19 @@ function directPrecheck(ctx, opts = {}) {
               ...(reKhongDau && boDau(doan.goChe) === doan.goChe ? [{ chuoi: doan.goChe, re: reKhongDau, boDauRoi: false }] : []),
             ] : []),
           ];
-          for (const { chuoi, re: reDung, boDauRoi } of ungVien) {
+          for (const { chuoi, re: reDung, boDauRoi, ocr } of ungVien) {
             const m = timKhop(chuoi, reDung, (k) => {
+              if (giuaTu(chuoi, k.index)) return false;
+              /*
+               * Cụm này vốn nằm nguyên trong tin thì các bản trên đã xét và loại rồi; bản đọc OCR chỉ đổi chữ XUNG QUANH nó
+               * ("ngay 25/12" → "ngay 2s/i2" làm vế loại trừ ngày tháng vô hiệu). Không được tính lại (28/12/2026).
+               */
+              if (ocr && doan.folded.includes(boDau(k[0]))) return false;
+              if (signalId === 'CRED_OTP_SHARE' && chiNhanMa && MAY_GUI_MA.test(boDau(chuoi.slice(Math.max(0, k.index - 24), k.index + 4)))) return false;
+              if (signalId === 'FIN_CASH_COURIER' && !coLinkLa && !keuRieng && /\b(?:em|chau|con) gui lai tien$/.test(boDau(k[0]))) return false;
+              if (signalId === 'DEV_INSTALL_APK_UNKNOWN' && TAI_LINK.test(k[0]) && !TEN_THU_CAI.test(k[0])) return false;
+              if (CAU_CHUYEN_CUA.test(k[0])) return false;
+              if (signalId === 'FIN_TRANSFER_REQUEST' && khongPhaiDoiTien(chuoi, k, coLinkLa || keuRieng)) return false;
               if (laPhuDinh(chuoi, k.index)) return false;
               if ((mau.cung || mau.khong) && !duY(mau, doan, k.index, k.index + k[0].length)) return false;
               if (boDauRoi && !khopBoDauDungCho(doan.normalized, chuoi, k.index, k.index + k[0].length)) return false;

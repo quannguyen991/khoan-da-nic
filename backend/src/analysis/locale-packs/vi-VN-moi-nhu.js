@@ -40,12 +40,12 @@ const DIRECT = {
     L(w('sinh trắc|sinh trắc học|định danh|vneid|căn cước|cccd|dữ liệu dân cư'), [
       w('cập nhật|chưa|xác thực|xác minh|đồng bộ|hết hạn|bổ sung|sai|thay đổi'), VIEC_CAN_LAM]),
     L(w('phạt nguội|vi phạm giao thông|lỗi vi phạm|khoản phạt|tiền phạt|biên bản|phạt giao thông|vượt đèn đỏ|quá tốc độ')),
-    L(w('nợ cước|nợ tiền|quá hạn|chưa thanh toán|còn khoản|tiền điện|tiền nước|cước viễn thông|phí đường bộ|phí không dừng|vetc|epass'), [
+    L(w('nợ cước|nợ tiền|quá hạn|chưa thanh toán|còn khoản|tiền điện(?! thoại)|tiền nước|cước viễn thông|phí đường bộ|phí không dừng|vetc|epass'), [
       w('cắt|ngưng|ngừng|tạm ngừng|phạt|khoá|khóa|gián đoạn|trong hôm nay|24h|48h|quá hạn|cưỡng chế|ngay')]),
     L(w('hoàn thuế|hoàn tiền|hoàn phí|hoàn cước|truy lĩnh|trợ cấp|hỗ trợ|lương hưu|bảo hiểm xã hội|bhxh|bhyt|chi trả|khoản tiền|tiền từ nước ngoài|gói an sinh'), [
       w('nhận|chưa nhận|được|khai|xác nhận|cập nhật|bổ sung|điền')], { khong: [w('hoá đơn điện tử|hóa đơn điện tử')] }),
     L(w('điểm thưởng|điểm tích luỹ|điểm tích lũy|tích điểm|đổi điểm|đổi quà|điểm'), [w('hết hạn|mất quyền lợi|sắp hết|hôm nay|đổi quà|đổi điểm')]),
-    L(w('chúc mừng|trúng|trúng thưởng|quay số|tri ân|may mắn|bốc thăm|quà|lì xì|voucher|phần thưởng'), [
+    L(w('chúc mừng|trúng(?! (?:tâm|tam|ương|uong|học|hoc|thu|quốc|quoc|bình|binh|thực|thuc)(?![a-zà-ỹ]))|trúng thưởng|quay số|tri ân|may mắn|bốc thăm|quà|lì xì|voucher|phần thưởng'), [
       w('nhận|xem giải|nhận giải|nhận quà|lấy|lãnh|xác nhận|xác thực|đổi|quét|tham gia|bình chọn')]),
     L(w('bưu kiện|bưu phẩm|kiện hàng|đơn hàng|gói hàng|vận đơn|giao hàng|bưu cục'), [
       w('không giao được|giao không thành công|không thành công|sai địa chỉ|thiếu địa chỉ|thiếu thông tin|thiếu số nhà|lưu kho|hoàn về|trả lại|bị giữ|có vấn đề|chưa giao được|tạm giữ|cập nhật lại|hoàn tiền')]),
@@ -91,9 +91,9 @@ const DIRECT = {
       w('xả|xả kho|thanh lý|giải thể|giá sốc|rẻ bất ngờ|nửa giá|còn (?:đúng |ít |vài )?(?:\\d+ )?(?:suất|chỗ|vé|slot|phòng)|kẻo hết|số lượng có hạn|cho thuê gấp|thuê gấp|đi nước ngoài|ở xa|giữ chỗ|để lấy mã'),
       w('inbox|ib|nhắn|nhắn tin|nhắn riêng|zalo|xem tại|giữ chỗ|liên hệ|để biết|đặt ngay|chốt')], { khong: [w('đã thanh toán|mã đặt chỗ')] }),
     // Hội thảo, khám, quà miễn phí để lôi người già tới hoặc lấy giấy tờ.
-    Y(w('miễn phí|tặng|được tặng|không tính tiền|phát|0 đồng|nhận quà'), [
+    Y(w('miễn phí(?! ship| giao| vận)|tặng|được tặng|không tính tiền|phát|0 đồng|nhận quà'), [
       w('hội thảo|tư vấn sức khoẻ|tư vấn sức khỏe|buổi tư vấn|khám|khám mắt|đo xương|đoàn bác sĩ|xe đưa đón|khai trương|dùng thử|trải nghiệm|tờ rơi|cổng chợ|quét'),
-      w('quà|căn cước|cccd|sổ bảo hiểm|phát kính|đưa đón|ship|địa chỉ|người đầu|dầu ăn|thùng mì|số điện thoại|nồi cơm|quét|mã')], { khong: [w('tờ rơi phòng|trạm y tế|trạm xá|phường|uỷ ban|ủy ban|tổ dân phố|nhà văn hoá|nhà văn hóa')] }),
+      w('quà|căn cước|cccd|sổ bảo hiểm|phát kính|đưa đón|ship|địa chỉ|người đầu|dầu ăn|thùng mì|số điện thoại|nồi cơm|quét|mã')], { khongLinkThat: true, khong: [w('tờ rơi phòng|trạm y tế|trạm xá|phường|uỷ ban|ủy ban|tổ dân phố|nhà văn hoá|nhà văn hóa')] }),
     Y(w('thu mua|mua lại|cần mua'), [w('tiền cũ|tiền giấy cũ|tiền cổ|tiền xu|xu cổ|đồ cổ|số đẹp|seri đẹp'), '(?:' + TIEN + '|' + w('giá cao|mấy chục triệu') + ')']),
     Y(w('đi hàn|đi nhật|đi đài|đi úc|đi mỹ|đi canada|xuất khẩu lao động|lao động nước ngoài|định cư'), [
       w('không cần|khỏi thi|bao đậu|bay sau|bay liền|bay ngay|lương|nhanh'), '(?:' + TIEN + '|' + w('khỏi thi tiếng|không cần thi|bao đậu') + ')']),
@@ -107,7 +107,7 @@ const DIRECT = {
     Y(w('nghỉ dưỡng|kỳ nghỉ|phiếu nghỉ|voucher|resort|khách sạn'), [w('tặng|trúng|miễn phí|0 đồng|được chọn|khách hàng may mắn|tri ân'), w('tham dự|đến dự|hội thảo|buổi giới thiệu|hai vợ chồng|cặp vợ chồng|đến nhận|sự kiện')]),
     Y(w('đất nền|lô đất|nền đất|suất nội bộ|suất ngoại giao|nhà ở xã hội|chung cư mini|đất dự án'), [
       w('sinh lời|giá gốc|ngoại giao|nội bộ|cam kết|mua lại|không cần bốc thăm|suất|rẻ hơn'), w('còn|giữ chỗ|liên hệ|zalo|nhanh|cọc|hôm nay|cuối cùng|inbox|gọi em')]),
-    Y(w('cho|tặng|nhận nuôi|cho lại|tặng lại'), [w('chó|mèo|ghế massage|nồi chiên|xe lăn|máy đo|thuốc|điện thoại|máy lọc|tivi'), w('phí ship|phí vận chuyển|tiền ship|tiền xe|chỉ trả|chỉ cần trả')]),
+    Y(w('cho|tặng|nhận nuôi|cho lại|tặng lại'), [w('chó|mèo|ghế massage|nồi chiên|xe lăn|máy đo|thuốc|điện thoại|máy lọc|tivi'), w('(?<!miễn |mien )phí ship|(?<!miễn |mien )phí vận chuyển|tiền ship|tiền xe|chỉ trả|chỉ cần trả')]),
     Y(w('xoá nợ xấu|xóa nợ xấu|nâng hạn mức|rút tiền thẻ|đáo hạn|mở thẻ tín dụng|thẻ tín dụng'), [w('phí|nhanh|bao đậu|zalo|cam kết|không cần|chỉ cần|trong ngày'), w('inbox|ib|zalo|liên hệ|gọi em|nhắn|hỗ trợ')], { khongLinkThat: true, khong: [w('quầy|chi nhánh|phòng giao dịch')] }),
     Y(w('cơ hội kinh doanh|nhà phân phối|đại lý|tuyến dưới|thành viên mới|giới thiệu (?:thêm )?(?:người|bạn)|rủ thêm'), [w('thu nhập|hoa hồng|thưởng'), w('mỗi tháng|thụ động|không giới hạn|càng nhiều|mỗi người|một người|về hưu|tự do tài chính')]),
     Y(w('khảo sát|trả lời (?:vài|mấy|\\d+) câu|điền phiếu'), [w('quà|voucher|tặng|thưởng|phần quà'), w('nhận|số điện thoại|địa chỉ|ngày sinh|căn cước|zalo')], { khong: [w('trạm y tế|phường|tổ dân phố')] }),
@@ -168,7 +168,7 @@ const DIRECT = {
     Y(w('tiền mặt|sổ tiết kiệm|vàng|bọc tiền|túi tiền'), [w('giao cho|đưa cho|đưa tận tay|để (?:ở|vào|trong)|bỏ vào'), w('người của (?:họ|nó|bên)|người (?:tới|đến) lấy|đợi ở|đứng đợi|chờ ở|thùng rác|gốc cây|đầu ngõ|shipper (?:tới|đến) lấy|cán bộ (?:tới|đến)')]),
   ],
   FIN_TRANSFER_REQUEST: [
-    Y(w('đòi|phải gửi|phải nộp|phải đưa|bắt gửi|không chuyển|ko chuyển|chưa chuyển'), [TIEN, w('không thì|nếu không|thì tụi|thì tao|thì nó|là nó|giữ con|giữ cháu|trong ngày|chiều nay|đang giữ|tung|vào stk|vào số')]),
+    Y(w('(?<!(?:thay|trao|bien) )đòi|phải gửi|phải nộp|phải đưa|bắt gửi|không chuyển|ko chuyển|chưa chuyển'), [TIEN, w('không thì|nếu không|thì tụi|thì tao|thì nó|là nó|giữ con|giữ cháu|trong ngày|chiều nay|đang giữ|tung|vào stk|vào số')]),
   ],
   MAN_EXTORTION_MEDIA_THREAT: [
     Y(w('tung|gửi|đăng|phát tán|bêu'), [w('ảnh|hình|clip|video|mặt'), w('lên mạng|cho vợ|cho chồng|cho gia đình|cơ quan|người thân|danh bạ|cả làng|hàng xóm'), w('nợ|chuyển|triệu|tiền|đòi|không thì|chuộc')], { khong: [w('đám cưới|kỷ niệm|họp mặt|du lịch|sinh nhật')] }),

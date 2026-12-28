@@ -16,7 +16,7 @@ const AI_CUNG_MO_DUOC = new Set(['zalo.me', 'zaloapp.com', 'tiktok.com']);
 const CHINH_THUC = [
   ...THUONG_HIEU.flatMap((t) => t.domains).filter((d) => !AI_CUNG_MO_DUOC.has(d)),
   'gov.vn', 'edu.vn', 'gov', 'gov.uk', 'nhs.uk', 'gov.au', 'gc.ca', 'canada.ca', 'gov.sg', 'edu',
-  'viettel.vn', 'vietteltelecom.vn', 'vtmoney.vn', 'myvt.page.link', 'viettelmoney.go.link', 'myviettel.go.link', 'vtmoney.onelink.me', 'vnptmoney.vn', 'mymobifone.page.link', 'ncovi.vn', 'tokhaiyte.vn', 'vinaphone.com.vn', 'vietnamobile.com.vn', 'vnpt.com.vn', 'vnpt.vn', 'mobifone.vn', 'fpt.vn', 'fpt.com.vn',
+  'viettel.vn', 'vietteltelecom.vn', 'vtmoney.vn', 'myvt.page.link', 'viettelmoney.go.link', 'myviettel.go.link', 'vtmoney.onelink.me', 'vnptmoney.vn', 'mymobifone.page.link', 'ncovi.vn', 'tokhaiyte.vn', 'vinaphone.com.vn', 'vietnamobile.com.vn', 'vnpt.com.vn', 'vnpt.vn', 'mobifone.vn', 'tv360.vn', 'mytv.com.vn', 'fpt.vn', 'fpt.com.vn',
   'vnpost.vn', 'vietnampost.vn', 'ghn.vn', 'ghtk.vn', 'viettelpost.vn', 'shopee.vn', 'lazada.vn', 'tiki.vn',
   'play.google.com', 'apps.apple.com', 'google.com', 'apple.com', 'microsoft.com', 'amazon.com', 'amazon.co.uk',
   'usps.com', 'ups.com', 'fedex.com', 'dhl.com', 'royalmail.com', 'auspost.com.au', 'canadapost.ca',

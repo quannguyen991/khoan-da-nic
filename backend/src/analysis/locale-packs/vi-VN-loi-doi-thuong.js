@@ -60,7 +60,7 @@ const GIU_HO = w('giữ hộ|giữ giùm|giữ dùm|giữ giúp|tạm giữ|giá
 const TIEN_MAT = w('gói (?:giấy báo|trong|vào|vô|kín)|túi (?:rác|bóng|ni lông|đen)|bỏ (?:vào|vô) (?:túi|bao|hộp|bì)|(?:xe ôm|người|cháu bà ấy|cán bộ|nó|shipper|tài xế)(?: \\S+){0,2} (?:tới|đến|qua|lại) (?:lấy|nhận)|đặt (?:ở |dưới |cạnh )?(?:gốc cây|thùng rác|ghế đá|chân cầu)|đem đi cúng|(?:đưa|giao) cho (?:cổ|nó|họ|ổng)');
 const CUA = w('tiền mặt|tiền|triệu|vàng|đôi bông|bông tai|cái kiềng|kiềng|nhẫn|dây chuyền|lắc|sổ tiết kiệm');
 const TRA_TIEN = hoac(
-  w('(?:đóng|nộp|chuyển|nạp|ứng|đưa|gửi|gởi|trả|đòi|cần|thiếu|lo|mất|thanh toán|chuẩn bị|ck|phải có|kiếm)(?: \\S+){0,5}') + '\\s+' + SO_TIEN,
+  w('(?:(?<!mức |muc )đóng|nộp|chuyển|nạp(?! th[àa]nh c[ôo]ng)|ứng|đưa|gửi|gởi|trả|đòi|cần|thiếu(?! (?:nhi|niên|nien|nữ|tá|uý|úy|tướng))|lo|mất|thanh toán|chuẩn bị|ck|phải có|kiếm)(?: \\S+){0,5}') + '\\s+' + SO_TIEN,
   SO_TIEN + '[^.]{0,24}' + w('mới (?:được|cho|nhả|xong|thả|mổ|giao)|trong (?:nửa tiếng|hôm nay|đêm nay|sáng nay|chiều nay|tối nay)'));
 const RA_ATM = w('(?:ra|tới|đến|chạy ra)(?: \\S+){0,2} (?:cây atm|trụ atm|máy atm|cây rút tiền|ngân hàng|nhà băng)');
 

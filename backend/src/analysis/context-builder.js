@@ -448,6 +448,10 @@ function laRanhGioi(s, i) {
    */
   if (c === '.' && /\p{Lu}/u.test(s[i - 1] || '') && !/[\p{L}\p{N}]/u.test(s[i - 2] || '')
     && s[i + 1] === ' ' && /\p{Ll}/u.test(s[i + 2] || '')) return false;
+  // Dấu chấm nằm GIỮA một link không phải hết câu, dù đuôi lạ ("http://evn-lienket.example de khong bi cat dien").
+  if (c === '.' && /\S/.test(s[i + 1] || '') && /(?:https?:\/\/|www\.)\S*$/i.test(s.slice(Math.max(0, i - 80), i))) return false;
+  // "TP.HCM", "TP. Hồ Chí Minh", "Q.5": chữ viết tắt trước địa danh, câu còn tiếp (28/12/2026).
+  if (c === '.' && /(?<![\p{L}\p{N}])(?:tp|ths|ts|bs|gs|tx|tt)$/iu.test(s.slice(Math.max(0, i - 4), i)) && /^ ?\p{Lu}/u.test(s.slice(i + 1, i + 3))) return false;
   // Đuôi tệp (.apk, .exe, ...) hoặc TLD tên miền (.xyz, .top, .com, ...) KHÔNG phải hết câu.
   const sauCham = s.slice(i + 1, i + 10);
   if (c === '.' && /^(?:apk|exe|msi|scr|bat|zip|rar)(?![a-z0-9])/i.test(sauCham)
@@ -981,9 +985,9 @@ function viTriDongTuRuiRo(n) {
  */
 const BI_MAT_CO_DAU = '(mã(?!\\s*(giảm giá|khuyến mãi|đơn|vận đơn|qr|bưu|vạch|số thuế))|otp|pin|mật khẩu|mật mã|số thẻ|thông tin thẻ|cvv|cvc|code|(6|sáu|4|bốn)\\s+(con\\s+|chữ\\s+)?số|password|passcode|card number|digits)';
 const BI_MAT_KHONG_DAU = '(ma\\s+(otp|xac nhan|xac thuc|xac minh|pin|so|bao mat|kich hoat|giao dich|code|dang nhap|do|nay|vua)|otp|pin|mat khau|mat ma|so the|thong tin the|cvv|cvc|code|(6|sau|4|bon)\\s+(con\\s+|chu\\s+)?so|password|passcode|card number|digits)';
-const NGUOI_NHAN = '(tôi|em|cháu|mình|anh|chị|con|chú|cô|bác|bên (em|mình)|chúng tôi|nhân viên|cán bộ|tổng đài viên|me|us)';
+const NGUOI_NHAN = '(tôi|em|cháu|mình|anh|chị|con|chú|cô|bác|bên (em|mình)|chúng tôi|nhân viên|cán bộ|tổng đài viên|(?<!(?:cho|qua|giup|gium|dum|ho)\\s)me|us)';
 const DONG_TU_DUA = '((?<!(thông|cảnh|nhắc|tin|thời)\\s)báo|đọc|cung cấp|chụp|phản hồi|trả lời|read|send|give|tell|share|provide|forward|reply)';
-const DONG_TU_CHO = `((gửi|nhắn|đọc|báo|chụp|cung cấp|send|read|give|text)\\s+((lại|giúp|ngay|nhanh|luôn|it|them|out)\\s+)*(cho|to|qua)\\s+${NGUOI_NHAN})`;
+const DONG_TU_CHO = `((gửi|nhắn|đọc|báo|chụp|cung cấp|send|read|give|text)\\s+((lại|to|giúp|ngay|nhanh|luôn|it|them|out)\\s+)*(cho|to|qua|giúp|giùm|dùm|hộ)\\s+${NGUOI_NHAN})`;
 
 const dungRe = (s, coDau) => new RegExp(coDau ? s : boDau(s), 'giu');
 // Dạng "cho <người nhận>": "cho em xin mã", và "mã OTP … cho tôi" (bí mật đứng trước).

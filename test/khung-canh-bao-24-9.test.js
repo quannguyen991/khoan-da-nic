@@ -75,10 +75,11 @@ test('② gỡ che: ký tự vô hình, chữ Kirin, 0TP, chen chấm, cách ch�
   assert.strictEqual(goCheKyTu('Mẹ ơi con về muộn nhé'), 'mẹ ơi con về muộn nhé');
 });
 
-test('② cắt câu: chấm chen giữa chữ đơn KHÔNG phải hết câu; "xong.Tôi" và "TP.HCM" vẫn như cũ', () => {
+test('② cắt câu: chấm chen giữa chữ đơn KHÔNG phải hết câu; "xong.Tôi" vẫn là hai câu, "TP.HCM" là một', () => {
   assert.strictEqual(catCau('rồi c.h.u.y.ể.n k.h.o.ả.n 10 triệu vào tài khoản.').length, 1);
   assert.strictEqual(catCau('Em làm xong.Tôi về đây.').length, 2);
-  assert.strictEqual(catCau('Tôi ở TP.HCM.').length, 2);
+  // Luật 3.3.0 (28/12/2026): trước đây ra 2, làm "Công an TP.HCM không bao giờ gửi giấy triệu tập qua Zalo" mất chữ "không".
+  assert.strictEqual(catCau('Tôi ở TP.HCM.').length, 1);
 });
 
 test('② năm mẹo che chữ đều ra CAO', () => {

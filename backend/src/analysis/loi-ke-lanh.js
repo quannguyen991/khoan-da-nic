@@ -17,10 +17,16 @@ const boDau = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(
 const CO_DAU = /[à-ỹđ]/;
 /** Hai bản: có dấu cho tin có dấu, không dấu cho tin không dấu. Không trộn, vì bỏ dấu làm "đừng" thành "dụng". */
 const doi = (s) => { const t = `${TR}(?:${s})${SA}`; return { dau: new RegExp(t, 'giu'), tron: new RegExp(boDau(t), 'giu') }; };
-const chon = (re, n) => (CO_DAU.test(n) ? re.dau : re.tron);
+/** "100.000đ" trong tin không dấu là đơn vị tiền, không phải tin có dấu. */
+const laCoDau = (n) => CO_DAU.test(n.replace(/(\d) ?đ(?!\p{L})/gu, '$1'));
+const chon = (re, n) => (laCoDau(n) ? re.dau : re.tron);
 const co = (re, n) => { const r = chon(re, n); r.lastIndex = 0; return r.test(n); };
 // `matchAll` bắt đầu từ `lastIndex` của biểu thức gốc, mà `co` vừa để lại một vị trí: không đặt về 0 là kết quả đổi theo thứ tự gọi.
 const moi = (re, n) => { const r = chon(re, n); r.lastIndex = 0; return [...n.matchAll(r)]; };
+
+/** Như `moi` và `co` nhưng đọc CẢ hai bản: tin trộn "Nghe bà kể vụ lừa, me chuyen con 5 trieu" có việc nguy hiểm viết không dấu. Chỉ dùng cho điều kiện làm câu KHÔNG được bỏ. */
+const moiCa = (re, n) => { const m = new Map(); for (const r of [re.dau, re.tron]) { r.lastIndex = 0; for (const k of n.matchAll(r)) m.set(k.index, k); } return [...m.values()].sort((a, b) => a.index - b.index); };
+const coCa = (re, n) => moiCa(re, n).length > 0;
 
 const VIEC = doi('chuyển(?! máy)|chuyển khoản|gửi|gởi|đọc(?! (?:báo|tin|sách|thấy))|cài|tải|bấm|nhấn|nộp|đóng(?! (?:dấu|cửa))|nạp|cung cấp|đăng nhập|truy cập|quét|liên hệ|kết bạn|mua|rút|đưa(?! (?:cả )?(?:tổ|nhà|con|cháu|chồng|vợ)(?: \\S+)? xem)|ck|inbox'
   + '|send|pay|paid|transfer|wire|read|give|install|download|click|buy|deposit|withdraw|log ?in|share|type');
@@ -29,11 +35,11 @@ const DOC_THUAT = doi('bảo|biểu|kêu|nói|đòi|bắt|yêu cầu|doạ|dọa
 const PHU_DINH = doi('không|chẳng|chả|hổng|khỏi|đừng|chưa|chớ|chẳng ai|không ai|didn.t|did not|never|not|wouldn.t|won.t|don.t|refused to|without');
 
 const MO_CHUYEN = doi('nhận (?:được )?(?:cái |một )?tin|có (?:một )?(?:người|đứa|cô|cậu|ông|bà|anh|chị|thằng|số|cuộc|tin|kẻ)(?: \\S+){0,4}|cuộc gọi|số lạ|(?:đứa|người) (?:nào|lạ)'
-  + '|(?:a|some|this|another|the) (?:\\S+ ){0,3}(?:man|woman|lady|bloke|chap|fella|guy|caller|call|text|email|message|someone)|someone');
+  + '|(?:a|some|this|another|the) (?:\\S+ ){0,3}(?:man|woman|lady|bloke|chap|fella|guy|caller|call|text|email|message|someone)|someone|somebody');
 const DA_THOAT = doi('chẳng ai mất (?:gì|đồng nào|xu nào)|(?:chửi|mắng)(?: \\S+){0,4} rồi (?:tắt|cúp|gác) máy|cúp (?:máy )?(?:luôn|cái rụp|ngang|rồi|cho xong)|(?:tôi|tui|bác|bà|má|mẹ|mệ|ông|mình) (?:\\S+ )?(?:cúp|tắt|gác) máy|tắt máy (?:luôn|rồi|cái)|gác máy luôn|chặn (?:luôn )?(?:số|nó|luôn)'
   + '|(?:không|hổng|chẳng|chả) (?:\\S+ )?(?:đọc|đưa|chuyển|gửi|bấm|trả lời|nghe|cài|làm)(?: \\S+){0,2} (?:hết|gì|chi|cả|nào|đồng)'
   + '|(?:chả|chẳng|không|hổng) mất (?:xu|đồng|gì|một|cắc)(?: \\S+)?'
-  + '|i (?:just |simply )?(?:hung up|put the phone down|blocked|deleted|said no|binned)|hung up on (?:him|her|them)|(?:didn.t|did not|never) (?:give|gave|send|sent|tell|told|pay|paid|buy|bought|click)[^.]{0,24}(?:anything|a thing|penny|cent|dime|any of it)|lost nothing|not a penny|blocked (?:him|her|them|the number|it)');
+  + '|i (?:\\S+ ){0,8}and (?:hung up|put the phone down)|i (?:just |simply )?(?:hung up|put the phone down|blocked|deleted|said no|binned)|hung up on (?:him|her|them)|(?:didn.t|did not|never) (?:give|gave|send|sent|tell|told|pay|paid|buy|bought|click)[^.]{0,24}(?:anything|a thing|penny|cent|dime|any of it)|lost nothing|not a penny|blocked (?:him|her|them|the number|it)');
 
 /** Đã làm theo, đang bị thúc, hoặc đang hỏi: không bao giờ coi là chuyện đã xong. */
 const CON_NGUY = doi('đã (?:lỡ |trót )?(?:chuyển|đọc|gửi|đưa|cài|bấm|nộp|đóng|nạp|mua)|(?:chuyển|đọc|gửi|đưa|cài|bấm|nộp|nạp|mua)(?: \\S+){0,3} (?:rồi|mất rồi|xong)|lỡ|trót|mất (?:hết|sạch|mấy|toi)|bị trừ|tiền (?:bị|đã) (?:trừ|mất)'
@@ -72,9 +78,9 @@ function cauDaThoat(cau) {
   return bo;
 }
 
-const NGUON_TIN = doi('loa (?:phường|xã|thôn|phát thanh)|đọc báo|báo (?:tuổi trẻ|thanh niên|công an|người lao động|đăng|viết|đưa tin)|trên (?:báo|đài|ti vi|tivi)|ti ?vi (?:nói|đưa|chiếu)|thời sự|bản tin|tờ rơi|phòng (?:chống|tránh|ngừa) lừa đảo|nhận biết (?:trò |chiêu )?(?:lừa|giả)'
+const NGUON_TIN = doi('(?:tổ trưởng|trưởng xóm|trưởng thôn|hàng xóm)(?: \\S+){0,2} (?:nhắn|báo|dặn|kể)|nghe (?:\\S+ ){1,3}kể|xem (?:báo|đài|ti ?vi)|loa (?:phường|xã|thôn|phát thanh)|đọc báo|báo (?:tuổi trẻ|thanh niên|công an|người lao động|đăng|viết|đưa tin)|trên (?:báo|đài|ti vi|tivi)|ti ?vi (?:nói|đưa|chiếu)|thời sự|bản tin|tờ rơi|phòng (?:chống|tránh|ngừa) lừa đảo|nhận biết (?:trò |chiêu )?(?:lừa|giả)'
   + '|(?:in|on|read in) the (?:paper|news|radio|telly|tv|bulletin)|gave a talk|scam awareness|crime prevention');
-const DE_TAI = doi('giả (?:danh|làm|giao hàng|công an|con cháu|ngân hàng|vờ)|cuộc gọi giả|lừa(?: đảo| tiền)?|kẻ gian|kẻ xấu|scams?|scammers?|fraud\\w*|con (?:man|men|artists?)|never (?:buy|give|send|tell|share|pay)');
+const DE_TAI = doi('bị (?:người ta|người lạ|số lạ|ai đó|nó)(?: \\S+){0,2} (?:gọi|lừa|dụ|doạ)|(?:vì tin|mất)(?: \\S+){0,4} tự xưng|không nghe theo|người lạ (?:gọi|nhắn)|giả (?:danh|làm|giao hàng|công an|con cháu|ngân hàng|vờ)|cuộc gọi giả|lừa(?: đảo| tiền)?|kẻ gian|kẻ xấu|scams?|scammers?|fraud\\w*|con (?:man|men|artists?)|never (?:buy|give|send|tell|share|pay)');
 
 /** Câu rút ra việc phải làm ("nên bác…", "để tránh…", "nhé") thì không còn là nhắc tin nữa. */
 const RUT_RA_VIEC = doi('nên|vì vậy|vì thế|do đó|để tránh|để an toàn|để khỏi|nhé|nha|nghen|giúp|với ạ|therefore|so (?:please|you|we)|please');
@@ -84,8 +90,8 @@ const KHONG_AI_DOI = doi('(?:chẳng|không|chả|hổng) ai (?:bắt|yêu cầu
 function cauNhacTin(cau) {
   const bo = new Set();
   cau.forEach((c, i) => {
-    if (!sach(c) || co(RA_LENH_NGUOI_DOC, c) || co(RUT_RA_VIEC, c)) return;
-    const viec = moi(VIEC, c);
+    if (!sach(c) || coCa(RA_LENH_NGUOI_DOC, c) || coCa(RUT_RA_VIEC, c)) return;
+    const viec = moiCa(VIEC, c);
     const nhac = moDau(NGUON_TIN, c) && co(DE_TAI, c.concat(' ', cau[i + 1] || ''));
     if (nhac && viec.every((v) => duocThuat(c, v.index))) bo.add(i);
     else if (bo.has(i - 1) && co(KHONG_AI_DOI, c) && viec.length === 1) bo.add(i);
@@ -155,9 +161,86 @@ function cauBanTin(cau) {
   return new Set(cau.map((c, i) => (co(NGUOI_THU_BA, c) ? i : -1)).filter((i) => i >= 0));
 }
 
+/**
+ * LỜI CẢNH BÁO CỦA CƠ QUAN, NGÂN HÀNG (rule 3.3.0, 28/12/2026): "Công an huyện cảnh báo thủ đoạn giả danh nhân viên
+ * điện lực để yêu cầu chuyển khoản." Kẻ gian cũng mở miệng bằng "Công an cảnh báo…", nên câu chỉ được bỏ khi:
+ *   · có khung cảnh báo rồi mới TẢ một thủ đoạn giả danh;
+ *   · không gọi người đọc là bác, quý khách, bạn; không số, không link, không ra lệnh;
+ *   · mọi việc nguy hiểm nằm liền trong lời tả đó. Có dấu phẩy chen vào ("…, yêu cầu người dân chuyển tiền…") là soi lại;
+ *   · không nhắc tài khoản an toàn, tạm giữ, xác minh: đó là lời của kẻ gian.
+ */
+const KHUNG_CANH_BAO = doi('đưa tin|cảnh báo|khuyến cáo|cảnh giác|đề phòng');
+const TA_THU_DOAN = doi('(?:thủ đoạn|chiêu trò|chiêu|tình trạng|hình thức|hiện tượng|đối tượng|kẻ gian|kẻ xấu)(?: \\S+){0,3} (?:giả danh|mạo danh|giả mạo|giả làm)');
+/** "Nhiều người sập bẫy chiêu trò tuyển cộng tác viên": đã gọi thẳng là lừa thì chiêu nào cũng là lời tả. */
+const TA_CHIEU = doi('chiêu trò|chiêu|thủ đoạn');
+const GOI_LA_LUA = doi('lừa đảo|sập bẫy|bị lừa|chiếm đoạt');
+const GOI_NGUOI_DOC = doi('bác|quý khách|quý vị|bạn|anh|chị|cô|chú|mẹ|bố|ba|má|tôi|cháu|em|con|mình');
+const MOI_CUA_KE_GIAN = doi('an toàn|tạm giữ|xác minh|phong toả|phong tỏa|bảo vệ tài (?:khoản|sản)|nộp phạt|hoàn tiền|bồi thường|lấy lại');
+/** "Cảnh sát giao thông không gọi điện thoại để yêu cầu chuyển tiền": nói về mình, phủ nhận trước mọi việc nguy hiểm. "Trừ khi", "chỉ" là cửa hậu nên thấy là soi lại. */
+const CO_QUAN_NOI_KHONG = doi('(?:công an|cảnh sát|cảnh sát giao thông|csgt|toà án|tòa án|viện kiểm sát|cơ quan thuế|ngân hàng|điện lực|bưu điện)(?: \\S+){0,6} (?:không|không bao giờ) (?:gọi điện|gọi|nhắn tin|yêu cầu|gửi|làm việc|thu)');
+const CUA_HAU = doi('trừ|ngoại trừ|trừ khi|chỉ|nếu|nhưng|mà|hãy|vui lòng|ngay');
+const DAN_NGUOI_DAN = doi('người dân|bà con|nhân dân|khách hàng');
+/** "bà con" không phải gọi người đọc là bà hay con. */
+const boBaCon = (c) => c.replace(/bà con(?![\p{L}])/gu, 'người dân').replace(/(?<![\p{L}])ba con(?![\p{L}])/gu, 'nguoi dan');
+function cauCoQuanCanhBao(cau) {
+  const bo = new Set();
+  cau.forEach((goc, i) => {
+    const c = boBaCon(goc);
+    if (!sach(c) || c.includes('?') || coCa(RA_LENH_NGUOI_DOC, c) || coCa(GOI_NGUOI_DOC, c) || coCa(MOI_CUA_KE_GIAN, c)) return;
+    const viec = moiCa(VIEC, c);
+    const ta = moiCa(TA_THU_DOAN, c)[0] || (coCa(GOI_LA_LUA, c) && moiCa(TA_CHIEU, c)[0]);
+    const khung = moiCa(KHUNG_CANH_BAO, c)[0];
+    if (ta && khung && khung.index <= ta.index && viec.every((v) => v.index > ta.index && !/[,;:]/.test(c.slice(ta.index, v.index)))) { bo.add(i); return; }
+    const noiKhong = moiCa(CO_QUAN_NOI_KHONG, c)[0];
+    if (noiKhong && !coCa(CUA_HAU, c) && viec.length > 0 && viec.every((v) => v.index > noiKhong.index && !/[,;:]/.test(c.slice(noiKhong.index, v.index)))) { bo.add(i); return; }
+    // Câu dặn ngay sau: "Người dân không chuyển tiền đặt cọc dưới mọi hình thức."
+    if (bo.has(i - 1) && moDau(DAN_NGUOI_DAN, c) && viec.length > 0 && !/[,;:]/.test(c) && viec.every((v) => truocCo(PHU_DINH, c, v.index))) bo.add(i);
+  });
+  return bo;
+}
+
+/**
+ * HAI CÂU CHỈ ĐỂ BÁO, KHÔNG ĐÒI GÌ (rule 3.3.0, 28/12/2026):
+ *   · "Mã OTP giao dịch chuyển 500.000đ đến LE VAN BINH là 482913": nêu giao dịch và đưa mã cho chủ máy;
+ *   · "Quý khách tạm thời không rút tiền và chuyển khoản được": báo dịch vụ ngưng.
+ * Có lệnh cho người đọc, số liên lạc, link hay lời đòi đưa cho ai là không bỏ. Các câu khác trong tin vẫn soi đủ.
+ */
+const DUA_MA = doi('mã (?:otp|xác thực|xác nhận|giao dịch)(?: \\S+){0,14} (?:là|la:|là:) ?\\d{4,8}|\\d{4,8} là mã (?:otp|xác thực|xác nhận)');
+const GIAO_DICH_NAO = doi('chuyển tiền|chuyển khoản|giao dịch|lệnh|số tiền|thanh toán');
+const DOI_DUA = doi('trừ khi|chỉ cần|nếu|hãy|vui lòng|đọc|gửi|gởi|cung cấp|nhập|báo (?:lại|mã|cho)|bấm|cài|cho (?:em|cháu|con|tôi|nhân viên|cán bộ)');
+const TAM_NGUNG = doi('(?:không|chưa)(?: \\S+){0,6} (?:chuyển khoản|chuyển tiền|rút tiền|giao dịch) được');
+/** Biên nhận "Quý khách vừa thanh toán 215.000đ tại nhà thuốc": việc đã xong. Kẻ gian cũng gửi biên nhận giả, nhưng luôn kèm số, link hoặc "bấm phím gặp nhân viên": có thứ đó ở BẤT KỲ đâu trong tin là không bỏ. */
+const VUA_XONG = doi('(?:quý khách|bạn|thẻ|tài khoản)(?: \\S+){0,6} (?:vừa|đã) (?:thanh toán|chi tiêu|rút|nạp)');
+const KEO_GAP = doi('phím|nhân viên|cán bộ|gặp|kết bạn|cài đặt|tải (?:app|ứng dụng|về)|đọc|cung cấp|chuyển|link|đường dẫn');
+/**
+ * Dặn trước: "Ai gọi nói con bị tai nạn bắt chuyển tiền thì ba gọi lại cho con." Việc nguy hiểm nằm trong lời của người
+ * gọi giả định, sau "thì / xin / hãy" chỉ được là gọi lại, cúp máy. Sau đó còn việc nguy hiểm nào là soi lại.
+ */
+const AI_GOI = doi('(?:ai|có người|nhận (?:được )?(?:cuộc gọi|điện thoại|tin nhắn))(?: \\S+){0,3} (?:gọi|nhắn|báo|nói|xưng|kêu|bảo)');
+/** "Ai gọi bảo mẹ ĐỪNG chuyển thì tắt máy", "ngân hàng hỏi thì…": lời kẻ gian dặn để nạn nhân không nghe người can. */
+const CAN_NGAN = doi('không|đừng|chớ|chẳng|khoan|hỏi|khuyên|can|ngăn|ngân hàng|công an|giao dịch viên|con cháu|người nhà|lừa');
+const THI_GOI_LAI = doi('(?:thì|xin|hãy)(?: \\S+){0,3} (?:gọi lại|gọi ngay|gọi cho|cúp máy|tắt máy|báo (?:ngay|cho|công an))');
+function cauChiBao(cau) {
+  const bo = new Set();
+  const caTin = cau.join(' ');
+  const khongAiKeo = !LIEN_LAC.test(caTin) && !coCa(KEO_GAP, caTin);
+  cau.forEach((c, i) => {
+    if (!sach(c) || c.includes('?')) return;
+    const ai = moiCa(AI_GOI, c)[0];
+    const thi = ai && moiCa(THI_GOI_LAI, c).find((m) => m.index > ai.index);
+    if (thi && moiCa(VIEC, c).some((v) => v[0] !== 'goi' && v.index > ai.index) && !coCa(CAN_NGAN, c.slice(ai.index, thi.index)) && !LIEN_LAC.test(caTin) && moiCa(VIEC, c).every((v) => v[0] === 'goi' || (v.index >= ai.index && v.index < thi.index))) { bo.add(i); return; }
+    if (khongAiKeo && coCa(VUA_XONG, c) && moiCa(VIEC, c).every((v) => coCa(doi('vừa|đã'), c.slice(0, v.index)))) { bo.add(i); return; }
+    if (coCa(DOI_DUA, c)) return;
+    if (coCa(DUA_MA, c) && coCa(GIAO_DICH_NAO, c)) { bo.add(i); return; }
+    const ngung = moiCa(TAM_NGUNG, c)[0];
+    if (ngung && moiCa(VIEC, c).every((v) => v.index > ngung.index && v.index < ngung.index + ngung[0].length)) bo.add(i);
+  });
+  return bo;
+}
+
 /** @param {string[]} cau  các câu đã chuẩn hoá, theo thứ tự  @returns {{ boHan: Set<number>, boMa: Set<number> }} */
 function cauKeLanh(cau) {
-  return { boHan: new Set([...cauDaThoat(cau), ...cauNhacTin(cau), ...cauDanTuChoi(cau), ...cauBanTin(cau)]), boMa: cauTuLam(cau) };
+  return { boHan: new Set([...cauDaThoat(cau), ...cauNhacTin(cau), ...cauDanTuChoi(cau), ...cauBanTin(cau), ...cauCoQuanCanhBao(cau), ...cauChiBao(cau)]), boMa: cauTuLam(cau) };
 }
 
 module.exports = { cauKeLanh };
