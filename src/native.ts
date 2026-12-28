@@ -691,6 +691,8 @@ export interface NoiDungChiaSe {
    * Tầng web đặt nó vào ô xem trước và ĐỢI BÁC BẤM "Kiểm tra" — không tự gửi đi.
    */
   tuChup?: boolean;
+  /** Bác vừa chia sẻ tin hoặc ảnh sang: kiểm xong thì đọc to luôn. */
+  tuDoc?: boolean;
 }
 
 export async function noiDungChiaSe(): Promise<NoiDungChiaSe> {

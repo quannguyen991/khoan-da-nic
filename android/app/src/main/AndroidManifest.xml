@@ -85,6 +85,13 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="khoanda" />
             </intent-filter>
+            <!-- Thẻ NFC và mã QR (Pha 5). Máy xác minh qua /.well-known/assetlinks.json; chưa xác minh thì trang mở trong trình duyệt. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="khoanda.com" android:pathPrefix="/nhanh/" />
+            </intent-filter>
 
             <!--
               ⚠️ THẺ NÀY PHẢI NẰM TRONG <activity> CÓ intent-filter LAUNCHER.

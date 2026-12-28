@@ -93,7 +93,7 @@ test('màn khẩn cấp: có lời nhắn của con thì PHÁT LỜI NHẮN, kh�
   const APP = doc('src', 'App.tsx');
   assert.match(APP, /const loiNhan = useLoiNhanCon\(\);/);
   assert.match(APP, /usePhatMotLan\(loiNhan\.url, heroGap && loiNhan\.daTai && coLoiNhan\);/);
-  assert.match(APP, /useDocToMotLan\(cauTuDoc, heroGap && loiNhan\.daTai && !coLoiNhan,/);
+  assert.match(APP, /useDocToMotLan\(cauTuDoc, heroGap \? loiNhan\.daTai && !coLoiNhan : /);
 });
 
 test('diễn tập: có băng "ĐÂY LÀ DIỄN TẬP" và KHÔNG ghi kết quả can thiệp (§4.6)', () => {

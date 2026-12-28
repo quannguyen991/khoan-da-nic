@@ -73,6 +73,8 @@ public final class NhanChiaSe {
          * có thể chứa thứ bác không định gửi, nên nó không tự rời máy (PERMISSIONS-AND-POLICY.md).
          */
         public boolean tuChup;
+        /** Bác bấm Chia sẻ: kiểm luôn và đọc to kết quả, không đòi bấm thêm (autoRun, autoSpeak). */
+        public boolean tuDoc;
         /**
          * ⚠️ §4.3 — MÃ HỎNG, KHÔNG PHẢI SỰ IM LẶNG.
          * Ảnh quá to, không đọc được, không giải mã được: ba ca khác nhau. Trả
@@ -132,6 +134,15 @@ public final class NhanChiaSe {
             return r;
         }
 
+        // Thẻ NFC và mã QR của nhà mình: https://khoanda.com/nhanh/… Chỉ mở màn, không tự gọi hay gửi.
+        if (Intent.ACTION_VIEW.equals(intent.getAction()) && data != null && "https".equals(data.getScheme())) {
+            String loi = loiTatNhanh(data.getPath());
+            if (loi == null) return null;
+            KetQua r = new KetQua();
+            r.loiTat = loi;
+            return r;
+        }
+
         String action = intent.getAction();
         if (!Intent.ACTION_SEND.equals(action) && !Intent.ACTION_SEND_MULTIPLE.equals(action)) return null;
 
@@ -166,7 +177,15 @@ public final class NhanChiaSe {
 
         // Không có gì dùng được VÀ không có lỗi nào ⇒ intent này không liên quan.
         if (r.vanBan == null && r.anh == null && r.maLoi == null && r.loiTat == null) return null;
+        r.tuDoc = !soiBienLai;
         return r;
+    }
+
+    static String loiTatNhanh(String duong) {
+        if ("/nhanh/noi".equals(duong)) return "ke-chuyen";
+        if ("/nhanh/cap-cuu".equals(duong)) return "cap-cuu";
+        if ("/nhanh/hoi-con".equals(duong)) return "goi-nguoi-than";
+        return null;
     }
 
     private static void docDauTep(Uri uri, ContentResolver kho, KetQua r) {

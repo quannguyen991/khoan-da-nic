@@ -5,7 +5,7 @@
  * ⚠️ MẶC ĐỊNH KHÔNG KÈM NỘI DUNG TIN. Che được số, link, email; tên người và chuyện riêng thì
  *    không máy nào che chắc được, nên kèm hay không là do bác chọn sau khi đọc bản xem trước.
  */
-import { NHAN, MA_LY_DO, HOI_NGUOI_THAN, tra, type Lang } from '../catalog';
+import { NHAN, MA_LY_DO, HOI_NGUOI_THAN, HO_KICH_BAN, tra, type Lang } from '../catalog';
 
 export const TOI_DA_TRICH = 400;
 
@@ -20,19 +20,22 @@ export function cheThongTin(vanBan: string, lang: Lang = 'vi'): string {
     .replace(/\+?\d(?:[\s.,()_-]{0,2}\d){3,}/g, chu('CHE_SO'));
 }
 
-export function banTomTat({ nhan, maLyDo, vanBan, kemTin, lang }: {
-  nhan: string | null; maLyDo: readonly string[]; vanBan: string; kemTin: boolean; lang: Lang;
+export function banTomTat({ nhan, maLyDo, hoKichBan = null, vanBan, kemTin, lang }: {
+  nhan: string | null; maLyDo: readonly string[]; hoKichBan?: string | null; vanBan: string; kemTin: boolean; lang: Lang;
 }): string {
   const chu = (ma: string) => tra(HOI_NGUOI_THAN, ma, lang) ?? '';
-  const lyDo = maLyDo.map((m) => tra(MA_LY_DO, m, lang)).filter(Boolean).slice(0, 4);
+  const lyDo = maLyDo.map((m) => tra(MA_LY_DO, m, lang)).filter(Boolean).slice(0, 3);
   const ten = nhan ? tra(NHAN, nhan, lang) : null;
   const dong = [chu('MO_DAU')];
   if (ten) dong.push(chu('KET_QUA').replace('{nhan}', ten));
+  const kieu = hoKichBan ? tra(HO_KICH_BAN, hoKichBan, lang) : null;
+  if (kieu) dong.push(chu('KICH_BAN').replace('{ten}', kieu));
   if (lyDo.length) dong.push(chu('DAU_HIEU'), ...lyDo.map((x) => `- ${x}`));
   if (kemTin && vanBan.trim()) {
     const che = cheThongTin(vanBan, lang).replace(/\s+/g, ' ').trim();
     dong.push(chu('NOI_DUNG'), che.length > TOI_DA_TRICH ? `${che.slice(0, TOI_DA_TRICH)}…` : che);
   }
-  dong.push(chu('NHO'));
-  return dong.join('\n');
+  dong.push(chu('CHO_24H'), chu('NHO'));
+  // Lưới cuối: dù chữ tới từ đâu, dãy số dài, link và email đều bị che trước khi ra khỏi hàm này.
+  return dong.map((d) => cheThongTin(d, lang)).join('\n');
 }

@@ -176,3 +176,8 @@
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .kinh-noi { background: rgb(255 255 255 / 0.96); }
 }
+
+/* In thẻ QR (TheNhanh.tsx): giấy chỉ có ba mã, không có nút và phần hướng dẫn. */
+@media print {
+  body:has([data-man="the_nhanh"]) :is(.khong-in, .mt-ben, .mt-linh-vat, nav, header) { display: none !important; }
+}

@@ -9,6 +9,7 @@ import { SO_CONG_ICH, duongGoi } from '../data/tong-dai-cong-ich';
 import { kiemQuangCao, type KetQuaQuangCao } from '../lib/kiem-quang-cao';
 import { docTo, dungDocTo, moBangChiaSe, ocrAnhTaiMay } from '../native';
 import { DauMan } from './DauMan';
+import { ChieuTuanNay } from './ChieuTuanNay';
 
 /**
  * VIỆC HẰNG NGÀY — radio, danh bạ công ích, kiểm quảng cáo thuốc, đơn 0 đồng.
@@ -76,6 +77,9 @@ export function TienIchHangNgay({ setView, lang, onKiem, moSan }: {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 overflow-y-auto px-4 pb-28 pt-4 [&>*]:shrink-0" data-man="tien_ich">
       <DauMan ve={() => setView('home')} nhanVe={chu('QUAY_LAI')} veNha tieuDe={chu('TIEU_DE')} />
+
+      <ChieuTuanNay lang={lang} dangDoc={dangDoc} nghe={(ma, bai) => { void nghe(ma, bai); }} />
+      {loiRadio && mo !== 'radio' && <p role="status" className={`${CHU} font-bold`}>{loiRadio}</p>}
 
       <section className={KHUNG}>
         {Khoi({ ma: 'radio', nhan: 'M_RADIO', Icon: Radio })}

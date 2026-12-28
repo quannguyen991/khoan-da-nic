@@ -21,6 +21,7 @@ export function useDocToMotLan(
   ngonNgu: string,
   khiBatDau?: () => void,
   khiXong?: () => void,
+  tocDo?: number,
 ): void {
   const daDoc = useRef(false);
   useEffect(() => {
@@ -28,6 +29,6 @@ export function useDocToMotLan(
     if (daDoc.current || !cau.trim()) return;
     daDoc.current = true;
     khiBatDau?.();
-    void docTo(cau, ngonNgu).then(() => khiXong?.(), () => khiXong?.());
+    void docTo(cau, ngonNgu, tocDo ? { tocDo } : {}).then(() => khiXong?.(), () => khiXong?.());
   }, [bat, cau, ngonNgu]);
 }

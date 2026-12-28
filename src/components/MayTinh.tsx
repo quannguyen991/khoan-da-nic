@@ -30,7 +30,7 @@ export const coMucLuc = (view: string): boolean => !KHONG_MUC_LUC.has(view);
 const THUOC: Record<string, string> = {
   voice: 'home', tro_ly: 'home', search: 'home', quet_qr: 'home', soi_anh: 'home', kiem_tra_truoc_khi_di: 'home', so_ngan_hang: 'home',
   ho_so_vu_viec: 'history', ho_so_72h_xuat: 'history', ra_da_thu_doan: 'history', theo_doi_72h: 'history',
-  add_family: 'family', ghep_con_chau: 'family', mat_khau_gia_dinh: 'family', quy_tac_gia_dinh: 'family', doi_phan_ung: 'family', chia_khoa: 'family', con_cai_giup: 'family',
+  add_family: 'family', ghep_con_chau: 'family', mat_khau_gia_dinh: 'family', quy_tac_gia_dinh: 'family', doi_phan_ung: 'family', chia_khoa: 'family', con_cai_giup: 'family', so_tin_cay: 'family', the_nhanh: 'settings',
   cong_dong: 'learn', the_binh_tinh: 'tien_ich', thu_ky: 'trung_tam_bao_ve', ban_phim: 'trung_tam_bao_ve', thoat_an_toan: 'trung_tam_bao_ve',
   notifications: 'settings', privacy: 'settings', device_data: 'settings', gop_y: 'settings', account: 'profile',
 };

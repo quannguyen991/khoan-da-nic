@@ -73,6 +73,15 @@ summary,
   min-block-size: var(--touch-target-primary);
 }
 
+/* Pha 5 (28/12/2026), cho tay run: nút hành động 56px cả hai chiều, hai nút cạnh nhau cách ít nhất 12px. */
+.nut-tim, .nut-vang, .nut-do, .nut-xanh, .nut-trang, .nut-toi {
+  min-inline-size: var(--touch-target-primary);
+  min-block-size: var(--touch-target-primary);
+}
+:is(.gap-1, .gap-1\.5, .gap-2, .gap-2\.5):has(> :is(.nut-tim, .nut-vang, .nut-do, .nut-xanh, .nut-trang, .nut-toi) ~ :is(.nut-tim, .nut-vang, .nut-do, .nut-xanh, .nut-trang, .nut-toi)) {
+  gap: 0.75rem;
+}
+
 /* ⚠️ `display: grid` TÁCH RIÊNG — SỬA 18/8/2026 CHO BẢN REACT + TAILWIND NÀY.
 
    Lý do gốc của `display: grid` (§FE0 lỗi 3) là `min-height` KHÔNG có tác dụng

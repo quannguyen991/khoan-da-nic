@@ -1419,8 +1419,11 @@ export const CHUOI_PHIEN: Record<string, Cap> = {
 
 /** Hỏi người thân một lần qua bảng chia sẻ của điện thoại — `lib/hoi-nguoi-than.ts`. */
 export const HOI_NGUOI_THAN: Record<string, Cap> = {
-  NUT_MO: c('Nhờ người thân xem giúp', 'Ask someone I trust to look'),
-  TIEU_DE: c('Bác xem trước rồi hãy gửi', 'Check this before you send it'),
+  NUT_MO: c('Gửi thẻ hỏi con cháu', 'Send a card to ask family'),
+  XEM_TRUOC: c('Xem trước thẻ', 'Preview the card'),
+  SOAN_SMS: c('Soạn tin nhắn cho {ten}', 'Write a text to {ten}'),
+  KICH_BAN: c('Giống kiểu: {ten}.', 'Looks like: {ten}.'),
+  CHO_24H: c('Tôi chờ 24 giờ rồi mới quyết, chưa chuyển tiền, chưa đọc mã.', 'I will wait 24 hours before deciding, and will not send money or read out codes.'),
   MO_DAU: c('Xem giúp tôi việc này với.', 'Please help me look at this.'),
   KET_QUA: c('Khoan Đã báo: {nhan}.', 'Khoan Đã says: {nhan}.'),
   DAU_HIEU: c('Dấu hiệu thấy được:', 'Signs found:'),
@@ -1428,7 +1431,6 @@ export const HOI_NGUOI_THAN: Record<string, Cap> = {
   NHO: c('Gọi lại cho tôi bằng số đã lưu nhé.', 'Please call me back on the number you have saved.'),
   KEM_TIN: c('Kèm nội dung tin, đã che số và đường link', 'Include the message, with numbers and links hidden'),
   NHAC_TEN: c('Tên người vẫn còn trong tin. Bác đọc lại trước khi gửi.', 'Names are still in the message. Read it again before sending.'),
-  NUT_GUI: c('Chọn người để gửi', 'Choose who to send it to'),
   KQ_da_mo: c('Cháu đã mở bảng chia sẻ. Bác chọn người rồi bấm gửi.', 'The share menu is open. Pick a person, then press send.'),
   KQ_da_chep: c('Cháu đã chép lại. Bác mở tin nhắn rồi dán vào.', 'Copied. Open your messages and paste it.'),
   KQ_khong_duoc: c('Máy không mở được bảng chia sẻ. Bác gọi điện cho người thân nhé.', 'The share menu could not open. Please call someone you trust.'),

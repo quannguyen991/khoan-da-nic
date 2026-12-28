@@ -3,6 +3,9 @@ import { Volume2 } from 'lucide-react';
 import { GIONG_DOC, tra, type Lang } from '../catalog';
 import { docChonGiong, luuChonGiong, type ChonGiong, type LoiGoi } from '../lib/giong-doc';
 import { docTo, dungDocTo, dsGiongDoc } from '../native';
+import { DOC_TO, chuTienIch } from '../catalog-tien-ich';
+import { docTuDocHet, luuTuDocHet } from '../lib/tu-doc';
+import { CongTac } from './DauMan';
 
 const NUT = 'o-viec flex text-[17px] font-bold';
 const mau = (chon: boolean) => (chon ? 'nut-tim' : 'kinh text-[#2e1065]');
@@ -12,6 +15,7 @@ export function ChonGiongDoc({ lang }: { lang: Lang }) {
   const [chon, setChon] = useState<ChonGiong>(docChonGiong);
   const [ds, setDs] = useState<{ ma: string }[] | null>(null);
   const [hong, setHong] = useState(false);
+  const [tuDoc, setTuDoc] = useState(docTuDocHet);
   const chu = (ma: string) => tra(GIONG_DOC, ma, lang) ?? '';
   const ngon = lang === 'en' ? 'en-US' : 'vi-VN';
   useEffect(() => {
@@ -27,6 +31,13 @@ export function ChonGiongDoc({ lang }: { lang: Lang }) {
   return (
     <section aria-labelledby="chon-giong" className="kinh w-full rounded-[26px] p-4">
       <h3 id="chon-giong" className="text-[1.0625rem] font-bold text-[color:var(--color-ink)] mb-1">{chu('TIEU_DE')}</h3>
+      <div className="mb-4 flex items-center justify-between gap-3 rounded-[22px] bg-white/60 p-3">
+        <span className="text-[17px] font-bold leading-snug text-[color:var(--color-ink)]">
+          {chuTienIch(DOC_TO, 'CONG_TAC', lang)}
+          <span className="block text-[15px] font-medium">{chuTienIch(DOC_TO, 'CONG_TAC_Y', lang)}</span>
+        </span>
+        <CongTac bat={tuDoc} nhan={chuTienIch(DOC_TO, 'CONG_TAC', lang)} onDoi={(b) => { setTuDoc(b); luuTuDocHet(b); }} />
+      </div>
       <p className="text-[16px] leading-relaxed mb-3">{chu('HUONG_DAN')}</p>
       <div role="group" aria-label={chu('NHAN_LOI_GOI')} className="luoi-o mb-4">
         {(['bac', 'co_chu'] as LoiGoi[]).map((g) => (

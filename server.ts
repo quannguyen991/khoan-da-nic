@@ -32,6 +32,21 @@ async function startServer() {
     res.status(404).json({ maLoi: 'KHONG_CO_DUONG' });
   });
 
+  /**
+   * Cho Android biết ứng dụng này được mở các đường /nhanh/* của trang (thẻ NFC, mã QR). Dấu vân tay là của khoá phát hành,
+   * đọc từ khoan-da.apk bằng apksigner; nó công khai trong mọi APK, không phải bí mật.
+   */
+  app.get('/.well-known/assetlinks.json', (_req, res) => {
+    res.json([{
+      relation: ['delegate_permission/common.handle_all_urls'],
+      target: {
+        namespace: 'android_app',
+        package_name: 'vn.khoanda.app',
+        sha256_cert_fingerprints: ['5B:02:DF:B5:2D:40:AD:12:3F:46:93:23:85:0D:F4:65:96:1F:DF:92:12:7E:D5:14:9F:BA:6D:5B:A7:20:6C:45'],
+      },
+    }]);
+  });
+
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({

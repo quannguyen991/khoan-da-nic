@@ -933,6 +933,7 @@ public class KhoanDaPlugin extends Plugin {
             r.put("riskFlags", rf);
         }
         if (k.tuChup) r.put("tuChup", true);
+        if (k.tuDoc) { r.put("tuChay", true); r.put("tuDoc", true); }
         // §4.3 — ca hỏng có mã riêng, KHÔNG im lặng.
         if (k.maLoi != null) r.put("maLoi", k.maLoi);
         call.resolve(r);

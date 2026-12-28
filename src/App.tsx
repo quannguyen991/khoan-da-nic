@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useMemo, useRef, lazy, Suspense } from 'react';
 import {
   Mic,
   UserPlus,
@@ -49,7 +49,7 @@ import {
   Link2,
   HeartHandshake,
   Clock,
-  MessagesSquare,
+  MessagesSquare, BookUser
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { translations, Lang, t as translate } from './i18n';
@@ -97,7 +97,14 @@ import { CanhBaoChinhThuc } from './components/CanhBaoChinhThuc';
 import { CauDangNgo } from './components/CauDangNgo';
 import { XemTep } from './components/XemTep';
 import { CHAP_NHAN, docTep, laPdf } from './lib/tep-gui';
-import { CanhBaoLuaLanHai, ChuoiPhien, HoiNguoiThan } from './components/ChuoiPhien';
+import { CanhBaoLuaLanHai, ChuoiPhien } from './components/ChuoiPhien';
+import { TheHoiConChau } from './components/TheHoiConChau';
+import { ManSoTinCay, TheDoiChieuSo, cauDocLech, useLechSo } from './components/SoTinCay';
+import { TheNhanh } from './components/TheNhanh';
+import { khoaCham, useAntiTremorClick } from './lib/cham-mot-lan';
+import { cauDocNgan, cauDocTranAn, docTuDocHet, luuTuDocHet, TOC_DO_TRAN_AN } from './lib/tu-doc';
+import { docLoiVao } from './lib/loi-tat-nhanh';
+import { DOC_TO, SO_TIN_CAY, THE_NHANH } from './catalog-tien-ich';
 import { ghiLuot as ghiChuoiPhien } from './lib/chuoi-phien';
 import { BaHinh, NhipTho } from './components/BaHinh';
 import { KHUNG_TOI, NUT_PHU_TOI } from './components/kieu-man-canh-bao';
@@ -281,7 +288,7 @@ import { EMERGENCY_NUMBERS } from './data/so-khan-cap';
 import { CapCuu60Phut } from './components/CapCuu60Phut';
 import { CAP_CUU, chuTienIch } from './catalog-tien-ich';
 
-export type ViewState = 'intro' | 'home' | 'voice' | 'learn' | 'profile' | 'settings' | 'history' | 'family' | 'search' | 'login' | 'add_family' | 'warning' | 'guardian' | 'account' | 'privacy' | 'notifications' | 'device_data' | 'hoi_nhanh' | 'mat_khau_gia_dinh' | 'quy_tac_gia_dinh' | 'ho_so_vu_viec' | 'ho_so_72h_xuat' | 'kiem_tra_truoc_khi_di' | 'ra_da_thu_doan' | 'cong_dong' | 'doi_phan_ung' | 'so_ngan_hang' | 'theo_doi_72h' | 'tro_ly' | 'ghep_con_chau' | 'con_cai_giup' | 'chia_khoa' | 'ngan_hang_mo_phong' | 'trung_tam_bao_ve' | 'cuu_giu' | 'thoat_an_toan' | 'ban_phim' | 'gop_y' | 'thu_ky' | 'phong_thu_bgk' | 'the_binh_tinh' | 'soi_anh' | 'cap_cuu_60' | 'quet_qr' | 'tien_ich';
+export type ViewState = 'intro' | 'home' | 'voice' | 'learn' | 'profile' | 'settings' | 'history' | 'family' | 'search' | 'login' | 'add_family' | 'warning' | 'guardian' | 'account' | 'privacy' | 'notifications' | 'device_data' | 'hoi_nhanh' | 'mat_khau_gia_dinh' | 'quy_tac_gia_dinh' | 'ho_so_vu_viec' | 'ho_so_72h_xuat' | 'kiem_tra_truoc_khi_di' | 'ra_da_thu_doan' | 'cong_dong' | 'doi_phan_ung' | 'so_ngan_hang' | 'theo_doi_72h' | 'tro_ly' | 'ghep_con_chau' | 'con_cai_giup' | 'chia_khoa' | 'ngan_hang_mo_phong' | 'trung_tam_bao_ve' | 'cuu_giu' | 'thoat_an_toan' | 'ban_phim' | 'gop_y' | 'thu_ky' | 'phong_thu_bgk' | 'the_binh_tinh' | 'soi_anh' | 'cap_cuu_60' | 'quet_qr' | 'tien_ich' | 'so_tin_cay' | 'the_nhanh';
 
 /**
  * MỘT NGƯỜI THÂN TRONG VÒNG TRÒN GIA ĐÌNH.
@@ -360,6 +367,10 @@ export interface KetQuaPhanTich {
   /** Kết quả giải mã mã QR cục bộ (offline-first, jsQR + VietQR EMVCo). */
   vietQr?: KetQuaVietQR | null;
   queryText?: string;
+  /** Chữ máy tự đọc được trong ảnh. Chỉ để so với sổ tin cậy trên máy này. */
+  chuDaDoc?: string;
+  /** Tin vừa chia sẻ sang: tự đọc to bản ngắn. */
+  tuDoc?: boolean;
   queryImage?: string | null;
   /** Bác tự khai đã chuyển tiền / đọc mã — gửi lên máy chủ để BỘ LUẬT chọn màn. */
   trangThaiNguoiDung?: 'da_chuyen_hoac_doc_ma';
@@ -590,6 +601,7 @@ export default function App() {
     });
   };
   const [analyzeResult, setAnalyzeResult] = useState<KetQuaPhanTich | null>(null);
+  const [luotKiem, setLuotKiem] = useState(0);
   /** §6.11 — câu hỏi "tin này có cùng vụ với tin hôm trước không?" (xem `lib/vu-viec.ts`). */
   const [cauHoiVuViec, setCauHoiVuViec] = useState<CauHoiGopVuViec | null>(null);
   const traLoiVuViec = async (dung: boolean) => {
@@ -736,8 +748,6 @@ export default function App() {
 
     const urlParams = new URLSearchParams(window.location.search);
     const targetView = urlParams.get('view');
-    const isChiaSe = urlParams.get('chia_se');
-    const shareText = urlParams.get('text') || urlParams.get('title') || urlParams.get('url');
 
     const LOI_TAT_HOP_LE: Record<string, ViewState> = {
       hoi_nhanh: 'hoi_nhanh',
@@ -757,11 +767,23 @@ export default function App() {
     } else if (targetView && LOI_TAT_HOP_LE[targetView]) {
       if (targetView === 'kiem_tra_con') setTuDongHoiCon(true);
       setView(LOI_TAT_HOP_LE[targetView]);
-    } else if (isChiaSe && shareText) {
-      // Nội dung chia sẻ sang từ app khác (Zalo, tin nhắn…)
-      handleAnalyze(shareText);
+    } else {
+      moLoiVao();
     }
+    // iPhone mở lại đúng thẻ đang có thì trang không tải lại, chỉ đổi phần sau dấu #.
+    window.addEventListener('hashchange', moLoiVao);
+    return () => window.removeEventListener('hashchange', moLoiVao);
   }, []);
+  /** Thẻ NFC, mã QR, phím tắt iPhone, bảng chia sẻ của điện thoại — xem `lib/loi-tat-nhanh.ts`. */
+  function moLoiVao() {
+    const loi = docLoiVao(window.location.href);
+    if (!loi) return;
+    // Xoá khỏi thanh địa chỉ: tải lại trang không được mở micro hay gửi tin thêm lần nữa, và chữ của bác không nằm lại trong lịch sử.
+    window.history.replaceState(null, '', '/');
+    if ('chu' in loi) void handleAnalyze(loi.chu, null, undefined, null, loi.tuDoc);
+    else if (loi.nhanh === 'noi') moVaNghe(setView);
+    else setView(loi.nhanh === 'cap-cuu' ? 'cap_cuu_60' : 'family');
+  }
 
   /**
    * ══════════ CHẾ ĐỘ SIÊU ĐƠN GIẢN ══════════
@@ -980,6 +1002,8 @@ export default function App() {
     tep?: string | null,
     trangThaiNguoiDung?: 'da_chuyen_hoac_doc_ma',
     amThanh?: string | null,
+    /** Bác vừa chia sẻ tin sang: đọc to mức và một việc ngay khi có kết quả, không đợi bấm. */
+    tuDoc = false,
   ) => {
     if (!text.trim() && !tep && !amThanh) return;
     // Tệp bác chọn là ảnh hoặc PDF. PDF không qua bộ đọc QR và đọc chữ trên máy, chỉ máy chủ đọc được.
@@ -1123,9 +1147,13 @@ export default function App() {
       clearTimeout(dongHo);
       setBuocDangLam(null);
       if (finalResult) {
+        if (tuDoc) finalResult.tuDoc = true;
+        if (vanBanOcr) finalResult.chuDaDoc = vanBanOcr;
         // Ghi TRƯỚC khi dựng màn kết quả: khối chuỗi đọc trạng thái đúng một lần lúc dựng.
         if (!finalResult.khongGoiDuocMayChu) ghiChuoiPhien(Array.isArray(finalResult.maLyDo) ? finalResult.maLyDo : [], finalResult.canThiep === 'RECOVERY', Date.now(), { vanBan: vanBanGui, nhan: String(finalResult.nhan ?? 'CHUA_THAY') });
         setAnalyzeResult(finalResult);
+        // Tin mới thì màn mới: về đầu trang, đồng hồ chạy lại, đọc to lại. Khai thêm cho tin cũ thì giữ nguyên màn đang mở.
+        if (!trangThaiNguoiDung) setLuotKiem((n) => n + 1);
         /*
          * §6.11 — BỘ NHỚ VỤ VIỆC (24/9/2026). Chạy SAU khi kết quả đã hiện: đây là
          * phần THÊM, không được làm chậm hay chặn kết quả chính. Chỉ với tin chữ đã
@@ -1423,7 +1451,7 @@ export default function App() {
         return;
       }
       if (d.vanBan || d.anh) {
-        handleAnalyze(d.vanBan ?? '', d.anh ?? null);
+        handleAnalyze(d.vanBan ?? '', d.anh ?? null, undefined, null, d.tuDoc === true);
       } else if (d.maLoi === 'ANH_QUA_LON' || d.maLoi === 'KHONG_DOC_DUOC_ANH') {
         setAnalyzeResult({
           maLyDo: [],
@@ -2071,6 +2099,8 @@ export default function App() {
             {view === 'cap_cuu_60' && <CapCuu60Phut setView={setView} lang={lang} familyMembers={familyMembers} />}
             {view === 'quet_qr' && <KhungTaiTre t={t}><QuetQR setView={setView} lang={lang} onKiem={(s) => handleAnalyze(s)} /></KhungTaiTre>}
             {view === 'tien_ich' && <KhungTaiTre t={t}><TienIchHangNgay setView={setView} lang={lang} onKiem={(s) => handleAnalyze(s)} /></KhungTaiTre>}
+            {view === 'so_tin_cay' && <ManSoTinCay setView={setView} lang={lang} />}
+            {view === 'the_nhanh' && <TheNhanh setView={setView} lang={lang} />}
             {view === 'the_binh_tinh' && <TheBinhTinh setView={setView} lang={lang} familyMembers={familyMembers} />}
             {view === 'mat_khau_gia_dinh' && <MatKhauGiaDinh setView={setView} t={t} lang={lang} />}
             {view === 'quy_tac_gia_dinh' && <ManDatQuyTac setView={setView} t={t} lang={lang} />}
@@ -2097,7 +2127,7 @@ export default function App() {
             {view === 'con_cai_giup' && (
               <ManConCaiGiup t={t} setView={setView} onDangNhapXong={setHoSo} onDanhSachGhep={hopNhatDaGhep} onDienTap={triggerDienTap} />
             )}
-            {view === 'warning' && <WarningView setView={setView} t={t} lang={lang} result={analyzeResult} familyMembers={familyMembers} noiChayAi={noiChayAi} mayCoUngDungLa={mayCoUngDungLa}
+            {view === 'warning' && <WarningView key={luotKiem} setView={setView} t={t} lang={lang} result={analyzeResult} familyMembers={familyMembers} noiChayAi={noiChayAi} mayCoUngDungLa={mayCoUngDungLa}
               cauHoiVuViec={cauHoiVuViec}
               onTraLoiVuViec={(dung) => { void traLoiVuViec(dung); }}
               onMoThuKy={() => setView('thu_ky')}
@@ -6117,6 +6147,8 @@ function SettingsView({
           <HangMuc Icon={Link2} nhan={t('Nối với con cháu')} onClick={di('ghep_con_chau')} />
           <HangMuc Icon={KeyRound} nhan={t('Chìa khoá thứ hai')} onClick={di('chia_khoa')} />
           <HangMuc Icon={HeartHandshake} nhan={t('Con cháu cài giúp')} onClick={di('con_cai_giup')} />
+          <HangMuc Icon={BookUser} nhan={chuTienIch(SO_TIN_CAY, 'TIEU_DE', lang)} onClick={di('so_tin_cay')} />
+          <HangMuc Icon={QrCode} nhan={chuTienIch(THE_NHANH, 'TIEU_DE', lang)} onClick={di('the_nhanh')} />
         </NhomHang>
 
         <NhomHang ten={t('Kiểm và giấy tờ')}>
@@ -7614,6 +7646,36 @@ export function WarningView({
   }
   const chuaKiem = traNhieu(CHUA_KIEM, maChuaKiem, lang);
 
+  const isEn = lang === 'en';
+  /**
+   * ⚠️ CÂU ĐỌC TO PHẢI NÓI ĐÚNG NHỮNG GÌ MÁY LÀM ĐƯỢC.
+   * Không khẳng định dấu hiệu nào VẮNG MẶT (§11), và nếu có `chuaKiem` thì
+   * đọc luôn — người phải nghe thay vì đọc chính là người dễ bỏ sót nhất phần
+   * "chưa kiểm được".
+   */
+  const phanDau = khongGoiDuoc
+    ? (isEn ? 'This could not be sent for checking.' : 'Nội dung này chưa gửi đi kiểm được.')
+    : nhanChu
+      ? `${isEn ? 'Result' : 'Kết quả'}: ${nhanChu}.`
+      : (isEn ? 'Pause for sixty seconds.' : 'Bác dừng lại sáu mươi giây.');
+
+  const phanKhuyen = laChuaThay
+    ? (isEn
+      ? 'Please still do not read out any code and do not transfer money.'
+      : 'Bác vẫn đừng đọc mã nào và đừng chuyển tiền.')
+    : (isEn
+      ? 'Do not transfer money and do not read out any code. Please call your family.'
+      : 'Bác đừng chuyển tiền và đừng đọc mã nào. Bác gọi cho con cháu nhé.');
+
+  const phanChuaKiem = chuaKiem.length > 0
+    ? ` ${isEn ? 'What I could not check' : 'Những thứ cháu chưa kiểm được'}: ${chuaKiem.join('. ')}.`
+    : '';
+  const dsNguoiThan = useMemo(() => (familyMembers ?? []).map((n) => ({ name: n.name, phone: n.phone })), [familyMembers]);
+  /** So số trong tin với sổ tin cậy, ngay trên máy. Không đụng tới `nhan`. */
+  const lechSo = useLechSo({ vanBan: result?.queryText || result?.chuDaDoc || '', stkQr: result?.vietQr?.soTaiKhoan ?? null, nguoiThan: dsNguoiThan, bat: !result?.moPhong && !result?.dienTap });
+  const phanLech = lechSo.lech.length ? ` ${cauDocLech(lechSo.lech, lang)} ${chuTienIch(SO_TIN_CAY, 'LECH_VIEC', lang)}` : '';
+  const cauDayDu = `${phanDau}${phanLech} ${phanKhuyen}${phanChuaKiem}`;
+
   /*
    * ⚠️ ĐI QUA `docTo()`, KHÔNG GỌI THẮNG `speechSynthesis`.
    *
@@ -7633,34 +7695,9 @@ export function WarningView({
       return;
     }
 
-    const isEn = lang === 'en';
-    /**
-     * ⚠️ CÂU ĐỌC TO PHẢI NÓI ĐÚNG NHỮNG GÌ MÁY LÀM ĐƯỢC.
-     * Không khẳng định dấu hiệu nào VẮNG MẶT (§11), và nếu có `chuaKiem` thì
-     * đọc luôn — người phải nghe thay vì đọc chính là người dễ bỏ sót nhất phần
-     * "chưa kiểm được".
-     */
-    const phanDau = khongGoiDuoc
-      ? (isEn ? 'This could not be sent for checking.' : 'Nội dung này chưa gửi đi kiểm được.')
-      : nhanChu
-        ? `${isEn ? 'Result' : 'Kết quả'}: ${nhanChu}.`
-        : (isEn ? 'Pause for sixty seconds.' : 'Bác dừng lại sáu mươi giây.');
-
-    const phanKhuyen = laChuaThay
-      ? (isEn
-        ? 'Please still do not read out any code and do not transfer money.'
-        : 'Bác vẫn đừng đọc mã nào và đừng chuyển tiền.')
-      : (isEn
-        ? 'Do not transfer money and do not read out any code. Please call your family.'
-        : 'Bác đừng chuyển tiền và đừng đọc mã nào. Bác gọi cho con cháu nhé.');
-
-    const phanChuaKiem = chuaKiem.length > 0
-      ? ` ${isEn ? 'What I could not check' : 'Những thứ cháu chưa kiểm được'}: ${chuaKiem.join('. ')}.`
-      : '';
-
     setIsSpeaking(true);
     setLoiDoc(null);
-    void docTo(`${phanDau} ${phanKhuyen}${phanChuaKiem}`, isEn ? 'en-US' : 'vi-VN')
+    void docTo(cauDayDu, isEn ? 'en-US' : 'vi-VN')
       .then((kq) => {
         setIsSpeaking(false);
         // §4.3 — không đọc được thì NÓI RA. Im lặng ở đây là tệ nhất: bác
@@ -7760,9 +7797,16 @@ export function WarningView({
   const [daBamGoi, setDaBamGoi] = useState(false);
   /** Trả lời sau cuộc gọi. `null` = chưa trả lời. */
   const [conBao, setConBao] = useState<'lua_dao' | null>(null);
+  /** "Tự động đọc to mọi cảnh báo". Tắt thì màn khẩn cấp vẫn đọc câu lệnh như trước. */
+  const [tuDocHet, setTuDocHet] = useState(docTuDocHet);
+  const dauGap = `${tuBamDung ? t('Bác dừng lại 60 giây đã') : (nhanChu ?? '')}. ${t(cauLenh)}`;
   const cauTuDoc = heroGap
-    ? `${tuBamDung ? t('Bác dừng lại 60 giây đã') : (nhanChu ?? '')}. ${t(cauLenh)}`
-    : '';
+    ? (tuDocHet ? cauDocTranAn({ dau: dauGap, coSo: Boolean(firstContact.phone), lang }) : dauGap)
+    : tuDocHet ? cauDayDu
+      : result?.tuDoc ? cauDocNgan({ dau: `${phanDau}${phanLech}`, viec: phanLech ? '' : laChuaThay ? phanKhuyen : `${t(cauLenh)}.`, coChuaKiem: chuaKiem.length > 0, lang }) : '';
+  const cham = useAntiTremorClick();
+  // Chạm thứ hai của tay run không được rơi trúng nút của màn vừa hiện ra.
+  useEffect(() => { khoaCham(); }, []);
   /*
    * LỜI NHẮN BẰNG GIỌNG CỦA CON (Phần 2) — có thì PHÁT LỜI NHẮN thay giọng máy.
    * Đợi đọc xong IndexedDB (`daTai`) rồi mới chọn, để không đọc giọng máy rồi
@@ -7772,8 +7816,8 @@ export function WarningView({
   // Mô phỏng: không phát lời nhắn giọng thật đã ghi trên máy người trình bày.
   const coLoiNhan = !laMoPhong && Boolean(loiNhan.url);
   usePhatMotLan(loiNhan.url, heroGap && loiNhan.daTai && coLoiNhan);
-  useDocToMotLan(cauTuDoc, heroGap && loiNhan.daTai && !coLoiNhan, lang === 'en' ? 'en-US' : 'vi-VN',
-    () => setIsSpeaking(true), () => setIsSpeaking(false));
+  useDocToMotLan(cauTuDoc, heroGap ? loiNhan.daTai && !coLoiNhan : Boolean(cauTuDoc) && lechSo.xong, lang === 'en' ? 'en-US' : 'vi-VN',
+    () => setIsSpeaking(true), () => setIsSpeaking(false), heroGap && tuDocHet ? TOC_DO_TRAN_AN : undefined);
 
   /*
    * ══════ BÁO CHO CON — Phần 3 (23/9/2026) ══════
@@ -7867,7 +7911,7 @@ export function WarningView({
   /** Nút gọi người thân — MỘT định nghĩa, hai chỗ đặt (màn gấp: trên cùng; màn thường: cuối). */
   const nutGoiChinh = (
     <button
-      onClick={handleCallRelative}
+      onClick={cham(handleCallRelative)}
       data-vai-tro="nut-chinh"
       className={`w-full ${heroGap ? 'min-h-[80px] text-[20px]' : 'text-[17px]'} py-4 px-4 rounded-[28px] font-black nut-vang flex flex-col items-center justify-center gap-0.5 active:scale-98 transition-all hover:brightness-105`}
     >
@@ -7884,6 +7928,13 @@ export function WarningView({
       )}
     </button>
   );
+
+  /** Bác bấm mới mở. Mở bảng chia sẻ tính là một hành động bảo vệ, như soạn tin. */
+  const theHoiCon = (
+    <TheHoiConChau nhan={nhan ?? null} maLyDo={result?.maLyDo ?? []} hoKichBan={hoKichBanHienTai} vanBan={result?.queryText ?? ''}
+      nguoiThan={firstContact.phone ? firstContact : null} lang={lang} onMo={() => setDaHanhDong(true)} gon={manGapGap} />
+  );
+  const theDoiChieu = <TheDoiChieuSo lech={lechSo.lech} lang={lang} />;
 
   /** ⚠️ "Soạn tin", KHÔNG phải "đã gửi" — §11. Chưa có số thì không bày ra. */
   const nutNhanTin = firstContact.phone ? (
@@ -7979,6 +8030,7 @@ export function WarningView({
   const nut113Phu = soCongAn ? (
     <a
       href={`tel:${soCongAn.cleanPhone}`}
+      onClick={cham()}
       className="nut-vang rounded-[28px] w-full min-h-[64px] py-3 px-4 font-black text-[18px] flex items-center justify-center gap-2"
     >
       <ShieldCheck size={22} className="shrink-0" />
@@ -7995,6 +8047,7 @@ export function WarningView({
   const nutHanhDongGap = firstContact.phone || !soCongAn ? <>{nutGoiChinh}{firstContact.phone && nut113Phu}</> : (
     <a
       href={`tel:${soCongAn.cleanPhone}`}
+      onClick={cham()}
       data-vai-tro="nut-chinh"
       className="nut-vang rounded-[28px] w-full min-h-[80px] py-4 px-4 font-black text-[20px] flex items-center justify-center gap-2"
     >
@@ -8080,6 +8133,12 @@ export function WarningView({
           </button>
         </div>
 
+        {!manGapGap && (
+          <div className="kinh-toi mb-2 flex w-full items-center justify-between gap-3 rounded-[22px] px-4 text-white">
+            <span className="text-[16px] font-bold leading-snug">{chuTienIch(DOC_TO, 'CONG_TAC', lang)}</span>
+            <CongTac bat={tuDocHet} nhan={chuTienIch(DOC_TO, 'CONG_TAC', lang)} onDoi={(b) => { setTuDocHet(b); luuTuDocHet(b); if (!b) { void dungDocTo(); setIsSpeaking(false); } }} />
+          </div>
+        )}
         {/*
           §4.3 — BẤM MÀ KHÔNG NGHE THẤY GÌ THÌ PHẢI BIẾT VÌ SAO.
           Ba nguyên nhân khác hẳn nhau, và gộp chúng thành im lặng là để bác
@@ -8209,8 +8268,9 @@ export function WarningView({
             <p data-vai-tro="cau-lenh" className="text-[30px] leading-tight font-black text-white text-center mb-4 max-w-sm">
               <CauTungDong chu={t(cauLenh)} />
             </p>
-            <div className="w-full flex flex-col gap-2 mb-3">
+            <div className="w-full flex flex-col gap-3 mb-3">
               {nutHanhDongGap}
+              {laCao && !laDienTap && theHoiCon}
               {/*
                 ══════ CÂU ĐỂ BÁC NÓI VỚI NGƯỜI GỌI — thêm 23/9/2026 ══════
                 Nhiều người cao tuổi KHÔNG DÁM cúp máy với người xưng công an: cúp ngang
@@ -8504,7 +8564,9 @@ export function WarningView({
           giữ nguyên bên trong biến `dongGiaiThichAi`.
         */}
 
+        {!manGapGap && !khongGoiDuoc && !tuBamDung && theDoiChieu}
         {/*
+          (Ngay trên khối dưới đây là thẻ lệch số của sổ tin cậy: nó nói việc cần làm, nên đứng trước hình.)
           THẺ TRUNG TÂM — biểu tượng + vòng đếm ngược trong một khối kính mờ, nổi
           trên nền gradient + hai quầng mờ đã có sẵn phía trên (không đổi bgColor).
           Vòng chỉ là cách trình bày khác của `timeLeft` đã chạy sẵn — không phải
@@ -8745,7 +8807,7 @@ export function WarningView({
           <>
             <CanhBaoLuaLanHai maLyDo={result?.maLyDo ?? []} daMatTien={canRecovery} lang={lang} />
             <ChuoiPhien lang={lang} />
-            {!laChuaThay && <HoiNguoiThan nhan={nhan ?? null} maLyDo={result?.maLyDo ?? []} vanBan={result?.queryText ?? ''} lang={lang} />}
+            {!laChuaThay && theHoiCon}
           </>
         )}
         {!manGapGap && (
@@ -9129,7 +9191,8 @@ export function WarningView({
           <>
             <CanhBaoLuaLanHai maLyDo={result?.maLyDo ?? []} daMatTien={canRecovery} lang={lang} />
             <ChuoiPhien lang={lang} />
-            {!laChuaThay && <HoiNguoiThan nhan={nhan ?? null} maLyDo={result?.maLyDo ?? []} vanBan={result?.queryText ?? ''} lang={lang} />}
+            {theDoiChieu}
+            {!laCao && !laChuaThay && theHoiCon}
           </>
         )}
         {manGapGap && (
@@ -9320,8 +9383,8 @@ export function WarningView({
         */}
         {!canRecovery && (
           <button
-            onClick={() => { ghiHanhDong('da_lo_chuyen'); setDaBamPhucHoi(true); onBaoDaChuyen?.(); }}
-            className="nut-toi rounded-[28px] w-full min-h-[52px] py-3 px-3 font-bold text-[15px] flex items-center justify-center gap-2"
+            onClick={cham(() => { ghiHanhDong('da_lo_chuyen'); setDaBamPhucHoi(true); onBaoDaChuyen?.(); })}
+            className="nut-toi rounded-[28px] w-full min-h-[56px] py-3 px-3 font-bold text-[15px] flex items-center justify-center gap-2"
           >
             <span>{t('Tôi đã lỡ chuyển tiền hoặc đọc mã rồi')}</span>
           </button>
@@ -9344,7 +9407,7 @@ export function WarningView({
           lại để hiệu chỉnh ngưỡng." Trước 22/9/2026 nút này KHÔNG ghi gì.
         */}
         <button
-          onClick={() => { ghiHanhDong(laKhanCap ? 'toi_on' : 've_trang_chu'); setView('home'); }}
+          onClick={cham(() => { ghiHanhDong(laKhanCap ? 'toi_on' : 've_trang_chu'); setView('home'); })}
           className="nut-toi rounded-[28px] w-full py-3 font-bold text-[16px] flex items-center justify-center gap-1.5"
         >
           <span>{laKhanCap ? t('Tôi ổn, không có gì nguy hiểm') : t('Về trang chủ')}</span>

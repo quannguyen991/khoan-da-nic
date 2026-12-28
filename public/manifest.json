@@ -29,7 +29,7 @@
   "scope": "/",
   "description": "Ứng dụng trợ lý AI bảo vệ người cao tuổi và gia đình khỏi các cuộc gọi, tin nhắn và bẫy lừa đảo trên mạng.",
   "share_target": {
-    "action": "/?chia_se=1",
+    "action": "/nhanh/chia-se",
     "method": "GET",
     "enctype": "application/x-www-form-urlencoded",
     "params": {

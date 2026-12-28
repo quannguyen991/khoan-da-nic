@@ -22,7 +22,7 @@
  *    worker chỉ hiển thị — nó KHÔNG tự soạn câu.
  */
 
-const PHIEN_BAN = 'khoan-da-v5';   // ⚠️ ĐỔI SỐ NÀY MỖI LẦN ĐỔI APP_SHELL, nếu không máy cũ giữ vỏ cũ.
+const PHIEN_BAN = 'khoan-da-v6';   // ⚠️ ĐỔI SỐ NÀY MỖI LẦN ĐỔI APP_SHELL, nếu không máy cũ giữ vỏ cũ.
 const KHO_VO = `vo-${PHIEN_BAN}`;
 
 /**
@@ -93,7 +93,9 @@ self.addEventListener('fetch', (e) => {
    */
   if (request.mode === 'navigate') {
     e.respondWith((async () => {
-      try { return await fetch(request); } catch {
+      // Tin bác chia sẻ nằm trong địa chỉ này. Xin trang trống từ máy chủ, đừng gửi kèm nội dung; trang tự đọc nó trên máy.
+      const xin = url.pathname === '/nhanh/chia-se' ? '/' : request;
+      try { return await fetch(xin); } catch {
         return (await caches.match('/')) || Response.error();
       }
     })());
