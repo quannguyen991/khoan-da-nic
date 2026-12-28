@@ -312,6 +312,7 @@ export const SO_TIN_CAY: Record<string, Cap> = {
   TIEU_DE: c('Sổ tin cậy', 'Trusted numbers'),
   MO_DAU: c('Có tin xưng là con cháu hay điện lực, cháu so số trong tin với sổ này.', 'When a message claims to be family or the power company, its number is compared with this list.'),
   KHONG_MO: c('Cháu chưa mở được sổ trên máy này. Bác đóng ứng dụng rồi mở lại giúp cháu.', 'This list could not be opened. Please close the app and open it again.'),
+  KHONG_MO_KQ: c('Cháu chưa mở được sổ tin cậy để so số trong tin', 'I could not open your trusted numbers to compare this message'),
   TRONG: c('Sổ chưa có số nào.', 'No numbers saved yet.'),
   THEM: c('Thêm một số', 'Add a number'),
   DAN: c('Chép số từ hoá đơn, giấy tờ, hoặc số đang dùng. Đừng chép từ tin nhắn vừa nhận.', 'Copy numbers from a bill, papers, or a number already in use. Never from a message just received.'),

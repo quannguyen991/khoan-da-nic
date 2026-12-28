@@ -13,7 +13,7 @@ test('service worker chỉ dọn cache Khoan Đã phiên bản cũ', async () =>
   const context = {
     self: { addEventListener: (name, cb) => { handlers[name] = cb; }, clients: { claim: async () => {} } },
     caches: {
-      keys: async () => ['vo-khoan-da-v3', 'vo-khoan-da-v4', 'vo-khoan-da-v5', 'ung-dung-khac'],
+      keys: async () => ['vo-khoan-da-v3', 'vo-khoan-da-v4', 'vo-khoan-da-v5', 'vo-khoan-da-v6', 'ung-dung-khac'],
       delete: async (key) => { deleted.push(key); },
     },
     URL,
@@ -23,5 +23,5 @@ test('service worker chỉ dọn cache Khoan Đã phiên bản cũ', async () =>
   let work;
   handlers.activate({ waitUntil: (promise) => { work = promise; } });
   await work;
-  assert.deepEqual(deleted, ['vo-khoan-da-v3', 'vo-khoan-da-v4']);
+  assert.deepEqual(deleted, ['vo-khoan-da-v3', 'vo-khoan-da-v4', 'vo-khoan-da-v5']);
 });

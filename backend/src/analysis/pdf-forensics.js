@@ -24,8 +24,17 @@ const TOI_DA_SAU = 40;
  * nhau) vẫn nhỏ hơn 10 MB. Đếm bước chứ không đếm giờ, để cùng một tệp luôn cho cùng một kết quả.
  */
 const TOI_DA_BUOC = 3_000_000;   // 36 tệp thật đo 28/12/2026: nhiều nhất 380 nghìn bước
-let conBuoc = TOI_DA_BUOC;
-const tru = (n = 1) => { conBuoc -= n; if (conBuoc < 0) throw new Error('hết hạn sức'); };
+/**
+ * Bước là số mẩu cú pháp; byte phải đếm riêng. Người soát 28/12/2026: " 1 0 obj%" lặp lại trên một dòng dài làm mỗi vật quét
+ * lại cả dòng, 360 KB mất 10,7 giây mà gần như không tốn bước nào. Tệp hợp lệ lớn nhất: 10 MB gốc cộng 24 MB sau giải nén.
+ */
+const TOI_DA_QUET = 64 * 1024 * 1024;
+class HetSuc extends Error {}
+let conBuoc = TOI_DA_BUOC; let conQuet = TOI_DA_QUET;
+const tru = (n = 1) => { conBuoc -= n; if (!(conBuoc >= 0)) throw new HetSuc('hết hạn sức'); };
+const quet = (n) => { conQuet -= n; if (!(conQuet >= 0)) throw new HetSuc('hết hạn sức quét'); };
+/** Vật hỏng thì bỏ qua đi tiếp; hết hạn sức thì dừng cả tệp, không để từng vật một thử lại. */
+const boQua = (e) => { if (e instanceof HetSuc) throw e; };
 
 const MA_LOI_PDF = Object.freeze({
   QUA_LON: 'pdf_qua_lon', HONG: 'pdf_hong', KHOA: 'pdf_bi_khoa', ANH_QUET: 'pdf_khong_co_chu',
@@ -45,10 +54,10 @@ class Doc {
   constructor(buf, p = 0) { this.b = buf; this.p = p; this.sau = 0; }
 
   bo() {
-    const { b } = this;
+    const { b } = this; const dau = this.p;
     for (;;) {
       while (this.p < b.length && TRANG.has(b[this.p])) this.p += 1;
-      if (b[this.p] !== 37) return;                        // %
+      if (b[this.p] !== 37) { quet(this.p - dau); return; }   // %
       while (this.p < b.length && b[this.p] !== 10 && b[this.p] !== 13) this.p += 1;
     }
   }
@@ -56,13 +65,14 @@ class Doc {
   tuTho() {
     const dau = this.p;
     while (this.p < this.b.length && !TRANG.has(this.b[this.p]) && !NGAN.has(this.b[this.p])) this.p += 1;
+    quet(this.p - dau);
     return this.b.latin1Slice(dau, this.p);
   }
 
   chuoi() {
     const ra = []; let mo = 1; const { b } = this; this.p += 1;
     while (this.p < b.length) {
-      let c = b[this.p]; this.p += 1;
+      let c = b[this.p]; this.p += 1; tru();
       if (c === 92) {
         c = b[this.p]; this.p += 1;
         const t = { 110: 10, 114: 13, 116: 9, 98: 8, 102: 12 }[c];
@@ -92,7 +102,7 @@ class Doc {
       this.p += 1;
       return new Ten(this.tuTho().replace(/#([0-9a-f]{2})/gi, (_, h) => String.fromCharCode(parseInt(h, 16))));
     }
-    if (c === 40) { const s = this.chuoi(); tru(s.length); return s; }
+    if (c === 40) return this.chuoi();
     if (c === 60 && b[this.p + 1] === 60) {
       this.p += 2;
       if ((this.sau += 1) > TOI_DA_SAU) throw new Error('lồng quá sâu');
@@ -109,7 +119,7 @@ class Doc {
       return o;
     }
     if (c === 60) {
-      const z = b.indexOf(62, this.p); const het = z < 0 ? b.length : z;
+      const z = b.indexOf(62, this.p); const het = z < 0 ? b.length : z; quet(het - this.p);
       let h = b.latin1Slice(this.p + 1, het).replace(/[^0-9a-f]/gi, ''); if (h.length % 2) h += '0';
       this.p = het + 1; tru(h.length);
       return Buffer.from(h, 'hex');
@@ -170,9 +180,9 @@ class Tep {
     const re = /(?:^|[\0\t\n\f\r >])(\d{1,8})[\0\t\n\f\r ]+\d{1,5}[\0\t\n\f\r ]+obj(?![a-z])/g;
     for (let m = re.exec(s); m; m = re.exec(s)) {
       const d = new Doc(this.buf, m.index + m[0].length);
-      let v; try { v = d.gia(); } catch { continue; }
+      let v; try { v = d.gia(); } catch (e) { boQua(e); continue; }
       if (v === HET) continue;
-      const vat = { v };
+      const vat = { v, o: m.index };
       if (v instanceof Map) {
         d.bo();
         if (s.startsWith('stream', d.p)) {
@@ -180,13 +190,13 @@ class Tep {
           const dai = v.get('Length'); let z = typeof dai === 'number' ? a + dai : -1;
           if (z < a || z > s.length || !/^[\0\t\n\f\r ]*endstream/.test(s.slice(z, z + 16))) z = s.indexOf('endstream', a);
           if (z < 0) { z = s.length; this.cut = true; }
-          vat.tho = [a, z]; re.lastIndex = z;
+          vat.tho = [a, z]; re.lastIndex = z; quet(z - a);
         } else re.lastIndex = Math.max(re.lastIndex, d.p);
       }
-      this.vat.set(Number(m[1]), vat);
+      this.dat(Number(m[1]), vat);
       if (this.vat.size > 200_000) break;
     }
-    for (const t of s.matchAll(/trailer[\0\t\n\f\r ]*(?=<<)/g)) { try { const v = new Doc(this.buf, t.index + t[0].length).gia(); if (v instanceof Map) this.trailer.push(v); } catch { /* trailer hỏng */ } }
+    for (const t of s.matchAll(/trailer[\0\t\n\f\r ]*(?=<<)/g)) { try { const v = new Doc(this.buf, t.index + t[0].length).gia(); if (v instanceof Map) this.trailer.push(v); } catch (e) { boQua(e); /* trailer hỏng */ } }
     for (const { v } of this.vat.values()) if (v instanceof Map && tenCua(v.get('Type')) === 'XRef') this.trailer.push(v);
     this.khoa = this.trailer.some((t) => t.has('Encrypt'));
     if (this.khoa) return;
@@ -197,8 +207,18 @@ class Tep {
       for (let i = 0; i < Math.min(Number(n) || 0, 20_000); i += 1) { const so = dau.gia(); const o = dau.gia(); if (typeof so !== 'number' || typeof o !== 'number') break; ds.push([so, o]); }
       // Vật sau bắt đầu ở đâu thì vật trước hết ở đó: không cho hàng nghìn vật cùng trỏ về một khối lớn để bắt đọc đi đọc lại.
       const moc = [...new Set(ds.map(([, o]) => o))].sort((x1, x2) => x1 - x2); const ke = new Map(moc.map((o, i) => [o, moc[i + 1]])); const daDoc = new Set();
-      for (const [so, o] of ds) { if (daDoc.has(o)) continue; daDoc.add(o); try { const v = new Doc(b.subarray(0, ke.get(o) === undefined ? b.length : goc + ke.get(o)), goc + o).gia(); if (v !== HET && !this.vat.has(so)) this.vat.set(so, { v }); } catch { /* bỏ đối tượng hỏng */ } }
+      for (const [so, o] of ds) { if (daDoc.has(o)) continue; daDoc.add(o); try { const v = new Doc(b.subarray(0, ke.get(o) === undefined ? b.length : goc + ke.get(o)), goc + o).gia(); if (v !== HET) this.dat(so, { v, o: x.o }); } catch (e) { boQua(e); /* bỏ đối tượng hỏng */ } }
     }
+  }
+
+  /**
+   * Cùng số hiệu xuất hiện hai lần: bản nằm sau trong tệp là bản sửa. Nhưng tệp cố ý có thể để bản lành đằng sau mà bảng xref trỏ về
+   * bản lừa, nên hễ một trang hay một khối nội dung bị thay thì khai là chưa đọc hết (§4.3).
+   */
+  dat(so, moi) {
+    const cu = this.vat.get(so);
+    if (cu && (cu.tho || moi.tho || [cu, moi].some((x) => x.v instanceof Map && ['Page', 'Pages'].includes(tenCua(x.v.get('Type')))))) this.hutChu = true;
+    if (!cu || moi.o >= cu.o) this.vat.set(so, moi);
   }
 
   lay(v) { for (let i = 0; v instanceof Tro && i < 8; i += 1) v = this.vat.get(v.so)?.v; return v; }
@@ -210,7 +230,10 @@ class Tep {
     let b = this.buf.subarray(...x.tho);
     const f = this.lay(x.v.get('Filter')); const loc = (Array.isArray(f) ? f : [f]).map((y) => tenCua(this.lay(y))).filter(Boolean);
     x.ra = null;
+    // Có bộ dự đoán (Predictor) thì dữ liệu còn bị xáo, mô-đun không gỡ: đọc ra rác mà không báo lỗi.
+    const dp = this.lay(x.v.get('DecodeParms') ?? x.v.get('DP')); if ((Array.isArray(dp) ? dp : [dp]).some((y) => this.lay(this.lay(y)?.get?.('Predictor')) > 1)) { this.hutChu = true; return null; }
     for (const ten of loc) {
+      quet(b.length);
       if (ten === 'FlateDecode' || ten === 'Fl') {
         const con = TOI_DA_GIAI_NEN - this.daGiai; if (con <= 0) { this.hutChu = true; return null; }
         try { b = zlib.inflateSync(b, { maxOutputLength: con, finishFlush: zlib.constants.Z_SYNC_FLUSH }); } catch (e) {
@@ -221,7 +244,7 @@ class Tep {
         this.daGiai += b.length;
       } else if (ten === 'ASCIIHexDecode' || ten === 'AHx') b = Buffer.from(b.latin1Slice().split('>')[0].replace(/[^0-9a-f]/gi, ''), 'hex');
       else if (ten === 'ASCII85Decode' || ten === 'A85') b = ascii85(b);
-      else return null;
+      else { this.hutChu = true; return null; }   // LZW, RunLength, ảnh nén…
     }
     x.ra = b;
     return b;
@@ -270,13 +293,35 @@ function beRong(tep, f) {
   if (con instanceof Map) {
     const m = new Map(); const w = tep.lay(con.get('W')); const md = tep.lay(con.get('DW'));
     for (let i = 0; Array.isArray(w) && i < w.length;) {
+      tru();
       const c = tep.lay(w[i]); const x = tep.lay(w[i + 1]);
-      if (Array.isArray(x)) { x.forEach((v, k) => m.set(c + k, tep.lay(v))); i += 2; } else { const v = tep.lay(w[i + 2]); tru(Math.max(0, Math.min(x, c + 65_535) - c) || 0); for (let k = c; k <= Math.min(x, c + 65_535); k += 1) m.set(k, v); i += 3; }
+      if (Array.isArray(x)) { tru(x.length); x.forEach((v, k) => m.set(c + k, tep.lay(v))); i += 2; } else { const v = tep.lay(w[i + 2]); tru(Math.max(0, Math.min(x, c + 65_535) - c) || 0); for (let k = c; k <= Math.min(x, c + 65_535); k += 1) m.set(k, v); i += 3; }
     }
     return (c) => m.get(c) ?? (typeof md === 'number' ? md : 1000);
   }
   const ds = tep.lay(f.get('Widths')); const dau = tep.lay(f.get('FirstChar')) || 0;
   return (c) => { const v = Array.isArray(ds) ? tep.lay(ds[c - dau]) : undefined; return typeof v === 'number' && v > 0 ? v : 500; };
+}
+
+/** Tên nét chữ trong `/Differences`. Chỉ nhận tên chắc chắn; tên lạ thì khai là chưa đọc hết. */
+const TEN_NET = { space: ' ', nbspace: ' ', period: '.', comma: ',', hyphen: '-', minus: '-', colon: ':', semicolon: ';', slash: '/', parenleft: '(', parenright: ')', question: '?', exclam: '!', percent: '%', at: '@', underscore: '_', ampersand: '&', plus: '+', equal: '=', quotesingle: "'", quoteright: '’', quoteleft: '‘', quotedblleft: '“', quotedblright: '”', quotedbl: '"', endash: '–', emdash: '—', bullet: '•', fi: 'fi', fl: 'fl', ff: 'ff', ffi: 'ffi', ffl: 'ffl', zero: '0', one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9' };
+const chuCuaNet = (ten) => (/^[A-Za-z]$/.test(ten) ? ten : TEN_NET[ten] ?? (/^uni[0-9A-F]{4}$/.test(ten) ? String.fromCharCode(parseInt(ten.slice(3), 16)) : undefined));
+
+/** Phông một byte không kèm bảng ToUnicode. */
+function bangMaDon(tep, f) {
+  const enc = tep.lay(f.get('Encoding')); const doi = new Map();
+  if (enc instanceof Map) {
+    let ma = 0; const ds = tep.lay(enc.get('Differences')); if (Array.isArray(ds)) tru(ds.length);
+    for (const x of Array.isArray(ds) ? ds : []) { const v = tep.lay(x); if (typeof v === 'number') ma = v; else if (v instanceof Ten) { doi.set(ma, chuCuaNet(v.ten)); ma += 1; } }
+  }
+  // Phông rút gọn nhúng trong tệp mà không nói bảng mã: mã 65 chưa chắc đã là chữ A.
+  const khongRo = enc === undefined && /^[A-Z]{6}\+/.test(tenCua(tep.lay(f.get('BaseFont'))) ?? '');
+  return (c) => {
+    if (khongRo) tep.hutChu = true;
+    if (!doi.has(c)) return String.fromCharCode(c);
+    const s = doi.get(c); if (s === undefined) tep.hutChu = true;
+    return s ?? '';
+  };
 }
 
 const PHONG_MAC_DINH = { byte: 1, chu: (c) => String.fromCharCode(c), rong: () => 500 };
@@ -291,7 +336,7 @@ function phongChu(tep, v, nho) {
       const { bang, byte } = docCMap(tu);
       kq = { byte: kep ? byte : 1, rong, chu: (c) => { const x = bang.get(c); if (x === undefined) tep.hutChu = true; return x ?? ''; } };
     } else if (kep) kq = { byte: 2, rong, chu: () => { tep.hutChu = true; return ''; } };   // chỉ có số hiệu nét chữ
-    else kq = { byte: 1, rong, chu: (c) => String.fromCharCode(c) };
+    else kq = { byte: 1, rong, chu: bangMaDon(tep, f) };
   }
   if (khoa !== null) nho.set(khoa, kq);
   return kq;
@@ -354,7 +399,8 @@ function chuCuaDong(tep, b, taiNguyen, ra, nhoFont, sau, ctm0 = DON_VI) {
         const x = xobj instanceof Map ? tep.vatCua(xobj.get(tenCua(cuoi))) : undefined;
         const loai = x?.v instanceof Map ? tenCua(tep.lay(x.v.get('Subtype'))) : undefined;
         if (loai === 'Image') ra.coAnh = true;
-        if (loai === 'Form' && sau < 4) {
+        if (loai === 'Form' && sau >= 4) tep.hutChu = true;
+        else if (loai === 'Form') {
           const con = tep.giai(x); const m = tep.lay(x.v.get('Matrix'));
           if (con) chuCuaDong(tep, con, x.v.get('Resources') ?? taiNguyen, ra, nhoFont, sau + 1, Array.isArray(m) && m.length === 6 ? nhan(m.map((k) => Number(tep.lay(k)) || 0), g.ctm) : g.ctm);
         }
@@ -378,7 +424,7 @@ function cacTrang(tep) {
   const di = (v, sau) => {
     const o = tep.lay(v); if (!(o instanceof Map) || da.has(o) || sau > 32 || ra.length > 5000) return; da.add(o);
     const kids = tep.lay(o.get('Kids'));
-    if (Array.isArray(kids)) kids.forEach((k) => di(k, sau + 1)); else if (tenCua(tep.lay(o.get('Type'))) === 'Page') ra.push(o);
+    if (Array.isArray(kids)) { tru(kids.length); kids.forEach((k) => di(k, sau + 1)); } else if (tenCua(tep.lay(o.get('Type'))) === 'Page') ra.push(o);
   };
   for (const t of tep.trailer) di(tep.lay(t.get('Root'))?.get?.('Pages'), 0);
   for (const x of tep.vat.values()) if (x.v instanceof Map && tenCua(tep.lay(x.v.get('Type'))) === 'Page' && !da.has(x.v)) ra.push(x.v);
@@ -391,12 +437,21 @@ function docChu(tep) {
   const nhoFont = new Map(); const lienKet = new Set();
   for (const t of trang.slice(0, TOI_DA_TRANG)) {
     const nd = tep.lay(t.get('Contents')); const ds = Array.isArray(nd) ? nd : [t.get('Contents')];
-    const doan = ds.map((x) => tep.giai(tep.vatCua(x))).filter(Boolean);
+    tru(ds.length);
+    const doan = ds.map((x) => { const b = tep.giai(tep.vatCua(x)); if (!b && x !== undefined) tep.hutChu = true; if (b) quet(b.length); return b; }).filter(Boolean);
     if (doan.length) chuCuaDong(tep, Buffer.concat(doan.flatMap((x) => [x, Buffer.from('\n')])), thuaKe(tep, t, 'Resources'), ra, nhoFont, 0);
     ra.push('\n'); ra.vt = null;
     const ct = tep.lay(t.get('Annots'));
-    for (const a of Array.isArray(ct) ? ct : []) {
-      const u = chuThuong(tep.lay(tep.lay(tep.lay(a)?.get?.('A'))?.get?.('URI'))); if (u && lienKet.size < 20) lienKet.add(u.slice(0, 500));
+    if (Array.isArray(ct)) tru(ct.length);
+    for (const a0 of Array.isArray(ct) ? ct : []) {
+      const a = tep.lay(a0); if (!(a instanceof Map)) continue;
+      // Ghi chú, con dấu, ô biểu mẫu: người mở tệp nhìn thấy chữ ở đây như chữ trên trang. Đọc cả hình vẽ lẫn chữ khai kèm.
+      const hinh = tep.vatCua(tep.lay(a.get('AP'))?.get?.('N')); const dau = ra.length;
+      if (hinh?.tho) { const b = tep.giai(hinh); if (b) { quet(b.length); chuCuaDong(tep, b, hinh.v.get('Resources') ?? thuaKe(tep, t, 'Resources'), ra, nhoFont, 0); } }
+      const daCo = ra.slice(dau).join('').replace(/\s+/g, '');
+      for (const v of [a.get('Contents'), a.get('V'), tep.lay(a.get('Parent'))?.get?.('V')]) { const s = chuThuong(tep.lay(v)); if (s.trim() && !daCo.includes(s.replace(/\s+/g, ''))) { ra.push('\n', s.slice(0, TOI_DA_CHU)); ra.dai += s.length; } }
+      ra.push('\n'); ra.vt = null;
+      const u = chuThuong(tep.lay(tep.lay(a.get('A'))?.get?.('URI'))); if (u && lienKet.size < 20) lienKet.add(u.slice(0, 500));
     }
   }
   const chu = ra.join('').normalize('NFC').replace(/[^\S\n]+/g, ' ').replace(/ ?\n[\s]*/g, '\n').trim();
@@ -433,7 +488,7 @@ function soiPdf(dauVao) {
   const buf = Buffer.isBuffer(dauVao) ? dauVao : Buffer.from(dauVao.buffer, dauVao.byteOffset, dauVao.byteLength);
   if (!/%PDF-\d/.test(buf.latin1Slice(0, Math.min(buf.length, 1024)))) return hong(MA_LOI_PDF.HONG);
 
-  conBuoc = TOI_DA_BUOC;
+  conBuoc = TOI_DA_BUOC; conQuet = TOI_DA_QUET;
   const tep = new Tep(buf); let nd;
   try {
     tep.nap();

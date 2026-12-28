@@ -74,7 +74,8 @@ summary,
 }
 
 /* Pha 5 (28/12/2026), cho tay run: nút hành động 56px cả hai chiều, hai nút cạnh nhau cách ít nhất 12px. */
-.nut-tim, .nut-vang, .nut-do, .nut-xanh, .nut-trang, .nut-toi {
+/* Chỉ thứ bấm được: `nut-tim` còn được mượn làm nền cho số thứ tự. */
+:is(button, a, summary):is(.nut-tim, .nut-vang, .nut-do, .nut-xanh, .nut-trang, .nut-toi) {
   min-inline-size: var(--touch-target-primary);
   min-block-size: var(--touch-target-primary);
 }

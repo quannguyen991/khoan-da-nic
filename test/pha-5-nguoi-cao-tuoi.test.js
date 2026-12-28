@@ -107,7 +107,7 @@ test('chống chạm đúp: chạm đầu chạy ngay, chạm sau trong 600 ms b
   assert.deepStrictEqual([0, 150, 599, 600, 900, 1200].map((t) => CHAM.nhanCham(t)), [true, false, false, true, false, true]);
   CHAM.khoaCham(5000); assert.strictEqual(CHAM.nhanCham(5300), false, 'màn vừa hiện: chạm thứ hai của lần trước không trúng nút mới'); assert.strictEqual(CHAM.nhanCham(5600), true);
   assert.match(APP, /onClick=\{cham\(handleCallRelative\)\}/); assert.match(APP, /onClick=\{cham\(\(\) => \{ ghiHanhDong\(laKhanCap \? 'toi_on'/); assert.match(APP, /useEffect\(\(\) => \{ khoaCham\(\); \}, \[\]\)/);
-  const css = doc('public/vung-cham-san.css'); assert.match(css, /\.nut-toi \{\n  min-inline-size: var\(--touch-target-primary\);\n  min-block-size: var\(--touch-target-primary\);/);
+  const css = doc('public/vung-cham-san.css'); assert.match(css, /:is\(button, a, summary\):is\([^)]*\.nut-toi\) \{\n  min-inline-size: var\(--touch-target-primary\);\n  min-block-size: var\(--touch-target-primary\);/);
 });
 
 test('chỉ nghe: bản ngắn nói cả thứ chưa kiểm được, bản khẩn cấp kết thúc bằng lối ra', () => {

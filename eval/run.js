@@ -123,6 +123,10 @@ const NGUONG = [
   if (dungDuoc.length < tatCa.length) console.log(`\n   ${nha.ten}: bỏ ${tatCa.length - dungDuoc.length} mẫu không phải tự soạn, không gửi ra ngoài.`);
   const mau = gioiHan ? dungDuoc.slice(0, gioiHan) : dungDuoc;
 
+  if (mau.length === 0) {
+    console.log('\n✖ Không còn mẫu nào được phép đo bằng cách này, nên không có số để in.\n'); process.exit(1);
+  }
+
   console.log(`\n📊 KHOAN ĐÃ — ĐÁNH GIÁ ${dungAi ? 'BỘ LUẬT + AI' : 'CHỈ BỘ LUẬT'}${tenBo ? ` · BỘ RIÊNG "${tenBo}"` : ''}`);
   if (tenBo === 'doi-chung') {
     console.log('   ⚠️ Bộ này đã dùng để chỉnh luật 1.4.0–1.5.0 — số dưới đây là HỒI QUY, không phải số độc lập.');

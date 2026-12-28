@@ -34,7 +34,7 @@ function ThePhu({ ma, lang, onChep }: { ma: LoiNhanh; lang: Lang; onChep: (s: st
     <article className="the-con flex flex-col items-center gap-3 text-center">
       <h3 className="text-[19px] font-black leading-snug">{chu(`T_${ma}`)}</h3>
       <canvas ref={o} role="img" aria-label={chu('QR').replace('{ten}', chu(`T_${ma}`))} className={hong ? 'hidden' : 'h-auto max-w-full rounded-[14px] bg-white p-2'} />
-      <p className="text-[15px] font-semibold leading-snug [overflow-wrap:anywhere]">{duong.replace('https://', '')}</p>
+      <p className="mt-auto text-[15px] font-semibold leading-snug [overflow-wrap:anywhere]">{duong.replace('https://', '')}</p>
       <button type="button" onClick={() => onChep(duong)} className="nut-trang khong-in flex w-full items-center justify-center gap-2 rounded-[28px] px-3 text-[16px] font-bold"><Copy size={20} aria-hidden="true" />{chu('CHEP')}</button>
     </article>
   );

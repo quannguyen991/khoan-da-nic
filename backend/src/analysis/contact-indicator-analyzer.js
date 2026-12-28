@@ -16,9 +16,10 @@ const path = require('node:path');
 
 const { boDau } = require('./context-builder');
 const { laTinHieu } = require('./signal-registry');
+const { duongDuAn } = require('../duong-du-an');
 const { ALLOWLIST_MAC_DINH } = require('../detect/blocklist-bloom');
 
-const DATA_DIR = path.join(__dirname, '..', '..', 'data');
+const DATA_DIR = duongDuAn('backend', 'data');
 const DISPOSABLE_PATH = path.join(DATA_DIR, 'disposable-email-domains.json');
 const PATTERNS_PATH = path.join(DATA_DIR, 'contact-scam-patterns.json');
 

@@ -17,9 +17,9 @@
  */
 
 const fs = require('node:fs');
-const path = require('node:path');
+const { duongDuAn } = require('../duong-du-an');
 
-const DUONG_MAC_DINH = path.join(__dirname, '..', '..', '..', 'public', 'config', 'support-directory.json');
+const DUONG_MAC_DINH = duongDuAn('public', 'config', 'support-directory.json');
 
 const TRUONG_BAT_BUOC = [
   'id', 'countryCode', 'type', 'canonicalName',

@@ -131,6 +131,10 @@ const RUT_GON = new Set([
   't.ly', 'v.gd', 'short.io', 'bit.do', 'clck.ru', 'gg.gg', 'ln.run', 'dub.sh', 'urlis.net',
 ]);
 
+/** Trang giới thiệu và biểu mẫu: tự nó là trang đích, không chuyển hướng đi đâu. Không cho chiếm lượt mở của link rút gọn thật. */
+const KHONG_CHUYEN_HUONG = new Set(['linktr.ee', 'beacons.ai', 'forms.gle']);
+const laLinkCanBoc = (host) => { const g = layRegistrableDomain(host); return (RUT_GON.has(g) || RUT_GON.has(host)) && !KHONG_CHUYEN_HUONG.has(g); };
+
 const KHO_APP_CHINH_THUC = new Set([
   'play.google.com', 'apps.apple.com', 'itunes.apple.com', 'appgallery.huawei.com',
 ]);
@@ -185,7 +189,8 @@ function khopThuongHieu(th, host, reg, url = '') {
   if (!th.canh) return host.includes(th.ten);
   const nhan = host.split('.').slice(0, -1).join('.');
   if (!(th.ten.length >= 6 ? nhan.includes(th.ten) : nhan.split(/[.-]/).includes(th.ten))) return false;
-  if (TU_DANG_NHAP.test(url || host)) return true;
+  // Tên hai chữ ('be') trùng từ thường: "be-yeu-shop.vn/dang-nhap" là tiệm đồ em bé, nên chữ đăng nhập phải nằm ngay trong tên miền.
+  if (TU_DANG_NHAP.test(th.ten.length <= 2 ? host : url || host)) return true;
   return th.ten.length > 3 && (TLD_RUI_RO_SET.has(host.split('.').pop()) || Boolean(gocDungChung(host)));
 }
 
@@ -362,7 +367,9 @@ function trichUrlChiTiet(text = '') {
     const hostPart = sach.split('/')[0].toLowerCase();
     const duoi = hostPart.split('.').pop() || '';
     const laWww = hostPart.startsWith('www.');
-    if (!DUOI_TEN_MIEN_RO.has(duoi) && !(coDuongDan && DUOI_CAN_DUONG_DAN.has(duoi)) && !laWww) {
+    if (!DUOI_TEN_MIEN_RO.has(duoi) && !(coDuongDan && DUOI_CAN_DUONG_DAN.has(duoi)) && !laWww
+      // `bit.ly/abc`, `t.co/x`: đuôi lạ nhưng đúng tên một trang rút gọn thì chắc chắn là đường dẫn.
+      && !(coDuongDan && (RUT_GON.has(hostPart) || RUT_GON.has(layRegistrableDomain(hostPart))))) {
       continue;
     }
     tho.add(sach);
@@ -639,6 +646,7 @@ module.exports = {
   HAU_TO_KEP,
   THUONG_HIEU,
   RUT_GON,
+  laLinkCanBoc,
   TEN_MIEN_CHINH_CHU,
   PAAS_SHARED_ROOTS,
   gocDungChung,

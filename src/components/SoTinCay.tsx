@@ -4,7 +4,7 @@ import type { ViewState } from '../App';
 import type { Lang } from '../catalog';
 import { SO_TIN_CAY, chuTienIch } from '../catalog-tien-ich';
 import { useAntiTremorClick } from '../lib/cham-mot-lan';
-import { VAI, TOI_DA_MUC, chuanSo, docSoTinCay, doiChieuSo, luuSoTinCay, mucHopLe, type LechSo, type LoaiSo, type MucTinCay, type VaiSo } from '../lib/so-tin-cay';
+import { VAI, TOI_DA_MUC, chuanSo, docSoTinCay, doiChieuSo, luuSoTinCay, mucHopLe, trichSo, vaiDuocXung, type LechSo, type LoaiSo, type MucTinCay, type VaiSo } from '../lib/so-tin-cay';
 import { goiDienThoai } from '../native';
 import { DauMan } from './DauMan';
 
@@ -89,21 +89,23 @@ export function ManSoTinCay({ setView, lang }: { setView: (v: ViewState) => void
  */
 export function useLechSo({ vanBan, stkQr, nguoiThan, bat }: {
   vanBan: string; stkQr?: string | null; nguoiThan: readonly { name: string; phone: string }[]; bat: boolean;
-}): { lech: LechSo[]; xong: boolean } {
-  const [kq, setKq] = useState<{ lech: LechSo[]; tin: string | null }>({ lech: [], tin: null });
+}): { lech: LechSo[]; xong: boolean; khongMo: boolean } {
+  const [kq, setKq] = useState<{ lech: LechSo[]; tin: string | null; khongMo: boolean }>({ lech: [], tin: null, khongMo: false });
   useEffect(() => {
     if (!bat) return;
     let con = true;
     void docSoTinCay().then((ds) => {
       if (!con) return;
       const tuGiaDinh: MucTinCay[] = nguoiThan.filter((n) => mucHopLe('dien_thoai', n.phone)).map((n, i) => ({ id: `gd${i}`, vai: 'con_chau', loai: 'dien_thoai', ten: n.name, so: n.phone }));
-      setKq({ lech: doiChieuSo(vanBan, stkQr, [...(ds ?? []), ...tuGiaDinh]), tin: vanBan });
+      setKq({ lech: doiChieuSo(vanBan, stkQr, [...(ds ?? []), ...tuGiaDinh]), tin: vanBan,
+        // Không mở được sổ mà tin có xưng vai và có số: đó là thứ đáng lẽ phải so, nên phải khai (§4.3).
+        khongMo: ds === null && vaiDuocXung(vanBan).length > 0 && trichSo(vanBan, stkQr).length > 0 });
     });
     return () => { con = false; };
   }, [vanBan, stkQr, nguoiThan, bat]);
   // Kết quả của tin trước không được hiện hay đọc cho tin sau.
   const xong = kq.tin === vanBan;
-  return bat ? { lech: xong ? kq.lech : [], xong } : { lech: [], xong: true };
+  return bat ? { lech: xong ? kq.lech : [], xong, khongMo: xong && kq.khongMo } : { lech: [], xong: true, khongMo: false };
 }
 
 /** Câu máy đọc to. Không đọc dãy số: nghe mười con số chỉ làm rối. */

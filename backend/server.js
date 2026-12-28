@@ -595,11 +595,15 @@ async function xuLyPhanTich(req, res) {
   }
 
   let urlMoRong = [];
-  if (!KHONG_GOI_AI || process.env.KHOAN_DA_BOC_LINK === '1') {
-    const kqLink = await bocLinkRutGonAnToan([coVanBan ? vanBanHieuLuc : '', pdf?.chu, ...(pdf?.lienKet ?? []), qrChuoi].filter(Boolean).join('\n')).catch(() => ({ urlMoRong: [] }));
+  let linkChuaMo = [];
+  {
+    // Tắt gọi mạng thì hàm này không hỏi ai, chỉ trả danh sách link chưa mở để khai ra (§4.3).
+    const khongGoiMang = KHONG_GOI_AI && process.env.KHOAN_DA_BOC_LINK !== '1';
+    const kqLink = await bocLinkRutGonAnToan([coVanBan ? vanBanHieuLuc : '', pdf?.chu, ...(pdf?.lienKet ?? []), qrChuoi].filter(Boolean).join('\n'), { khongGoiMang });
     urlMoRong = kqLink.urlMoRong || [];
+    linkChuaMo = kqLink.chuaMo || [];
     if (urlMoRong.length > 0) {
-      const soBoMoRong = analyze({ vanBan: coVanBan ? vanBanHieuLuc : '', anh, pdf, qrChuoi, urlMoRong, traLoiBoHoiNhanh, trangThaiMay, caseContext, ...nguonGhiAm });
+      const soBoMoRong = analyze({ vanBan: coVanBan ? vanBanHieuLuc : '', anh, pdf, qrChuoi, urlMoRong, urlUnresolved: linkChuaMo, traLoiBoHoiNhanh, trangThaiMay, caseContext, ...nguonGhiAm });
       if (soBoMoRong.overrides.length > 0) {
         return res.json(toHopDong(soBoMoRong));
       }
@@ -714,7 +718,7 @@ async function xuLyPhanTich(req, res) {
 
   const envelope = analyze({
     ...(cucBo.daChay ? { neuralSignals: cucBo.signals } : {}),
-    vanBan: coVanBan ? vanBanHieuLuc : '', anh, pdf, qrChuoi, urlMoRong, llmSignals, aiError, aiTraLoiHong, traLoiBoHoiNhanh, trangThaiMay, caseContext,
+    vanBan: coVanBan ? vanBanHieuLuc : '', anh, pdf, qrChuoi, urlMoRong, urlUnresolved: linkChuaMo, llmSignals, aiError, aiTraLoiHong, traLoiBoHoiNhanh, trangThaiMay, caseContext,
     ocrText: chuTrongAnh,
     /*
      * ⚠️ §4.3 — HAI CÁCH KHÔNG ĐỌC ĐƯỢC ẢNH, CẢ HAI ĐỀU PHẢI KHAI.

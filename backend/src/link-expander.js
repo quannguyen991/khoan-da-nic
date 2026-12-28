@@ -10,7 +10,7 @@
 
 const dns = require('node:dns').promises;
 const { kiemUrl, laIpNoiBo, laIpv6NoiBo, SO_HOP_TOI_DA } = require('./link-shield');
-const { trichUrlChiTiet, docHostname, layRegistrableDomain, RUT_GON } = require('./analysis/url-analyzer');
+const { trichUrlChiTiet, docHostname, laLinkCanBoc } = require('./analysis/url-analyzer');
 
 const SO_LINK_TOI_DA = 2;
 const TIMEOUT_HOP_MS = 1500;
@@ -103,24 +103,25 @@ async function bocMotLink(urlBanDau, { fetchFn, lookupFn, timeoutMs }) {
 
 async function bocLinkRutGonAnToan(vanBan = '', opts = {}) {
   const { docDuoc } = trichUrlChiTiet(String(vanBan || ''));
-  const ungVien = docDuoc.filter((u) => {
-    const h = docHostname(u);
-    return h && RUT_GON.has(layRegistrableDomain(h));
-  }).slice(0, SO_LINK_TOI_DA);
+  const tatCa = [...new Set(docDuoc.filter((u) => { const h = docHostname(u); return h && laLinkCanBoc(h); }))];
+  const ungVien = tatCa.slice(0, SO_LINK_TOI_DA);
 
-  if (ungVien.length === 0) return { urlMoRong: [], chiTiet: [] };
-  if (opts.khongGoiMang) return { urlMoRong: [], chiTiet: [] };
+  if (ungVien.length === 0) return { urlMoRong: [], chiTiet: [], chuaMo: [] };
+  if (opts.khongGoiMang) return { urlMoRong: [], chiTiet: [], chuaMo: tatCa };
 
   const fetchFn = opts.fetchFn || globalThis.fetch;
   const lookupFn = opts.lookupFn || dns.lookup;
   const timeoutMs = Number.isFinite(opts.timeoutMs) ? opts.timeoutMs : TIMEOUT_HOP_MS;
-  if (typeof fetchFn !== 'function') return { urlMoRong: [], chiTiet: [] };
+  if (typeof fetchFn !== 'function') return { urlMoRong: [], chiTiet: [], chuaMo: tatCa };
 
   const chiTiet = await Promise.all(
     ungVien.map((u) => bocMotLink(u, { fetchFn, lookupFn, timeoutMs })),
   );
   const urlMoRong = [...new Set(chiTiet.map((c) => c.dich).filter(Boolean))];
-  return { urlMoRong, chiTiet };
+  // §4.3 — không biết đích cuối thì phải khai: vượt trần hai link, lỗi mạng, chuyển quá nhiều lần, hay trang rút gọn trả lời mà
+  // không chỉ đường đi tiếp (bit.ly hiện trang cảnh báo, t.co chuyển bằng mã trong trang).
+  const chuaMo = [...chiTiet.filter((c) => !c.dich || c.biChan === 'qua_nhieu_hop').map((c) => c.goc), ...tatCa.slice(SO_LINK_TOI_DA)];
+  return { urlMoRong, chiTiet, chuaMo };
 }
 
 module.exports = { bocLinkRutGonAnToan, bocMotLink, kiemDnsAnToan, SO_LINK_TOI_DA };

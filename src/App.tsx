@@ -7634,6 +7634,9 @@ export function WarningView({
   const lyDoHien = lyDo.slice(0, 3);
   const lyDoConLai = lyDo.slice(3, 8);
 
+  const dsNguoiThan = useMemo(() => (familyMembers ?? []).map((n) => ({ name: n.name, phone: n.phone })), [familyMembers]);
+  /** So số trong tin với sổ tin cậy, ngay trên máy. Không đụng tới `nhan`. */
+  const lechSo = useLechSo({ vanBan: result?.queryText || result?.chuDaDoc || '', stkQr: result?.vietQr?.soTaiKhoan ?? null, nguoiThan: dsNguoiThan, bat: !result?.moPhong && !result?.dienTap });
   /**
    * §HĐ luật 3 + `aiDaChay`.
    * `aiDaChay === false` mà `ai_khong_chay` chưa có trong `chuaKiem` thì thêm —
@@ -7644,7 +7647,7 @@ export function WarningView({
   if (result && result.aiDaChay === false && !maChuaKiem.includes('ai_khong_chay')) {
     maChuaKiem.push('ai_khong_chay');
   }
-  const chuaKiem = traNhieu(CHUA_KIEM, maChuaKiem, lang);
+  const chuaKiem = [...traNhieu(CHUA_KIEM, maChuaKiem, lang), ...(lechSo.khongMo ? [chuTienIch(SO_TIN_CAY, 'KHONG_MO_KQ', lang)] : [])];
 
   const isEn = lang === 'en';
   /**
@@ -7670,9 +7673,6 @@ export function WarningView({
   const phanChuaKiem = chuaKiem.length > 0
     ? ` ${isEn ? 'What I could not check' : 'Những thứ cháu chưa kiểm được'}: ${chuaKiem.join('. ')}.`
     : '';
-  const dsNguoiThan = useMemo(() => (familyMembers ?? []).map((n) => ({ name: n.name, phone: n.phone })), [familyMembers]);
-  /** So số trong tin với sổ tin cậy, ngay trên máy. Không đụng tới `nhan`. */
-  const lechSo = useLechSo({ vanBan: result?.queryText || result?.chuDaDoc || '', stkQr: result?.vietQr?.soTaiKhoan ?? null, nguoiThan: dsNguoiThan, bat: !result?.moPhong && !result?.dienTap });
   const phanLech = lechSo.lech.length ? ` ${cauDocLech(lechSo.lech, lang)} ${chuTienIch(SO_TIN_CAY, 'LECH_VIEC', lang)}` : '';
   const cauDayDu = `${phanDau}${phanLech} ${phanKhuyen}${phanChuaKiem}`;
 
