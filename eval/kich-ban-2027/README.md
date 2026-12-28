@@ -15,7 +15,7 @@
 ## Bộ tin cho luật 3.3.0 (bớt báo oan, 28/12/2026)
 
 - `tin-doc-lap-28-12.jsonl`: 707 tin tổng hợp (603 lành, 104 lừa): hai tác tử độc lập, Gemini và người viết luật soạn. **Đã đọc khi sửa luật, nay là bộ hồi quy.**
-- `doc-lap-28-12-cham.jsonl`: 200 tin (150 lành, 50 lừa) do tác tử khác soạn, **không ai sửa luật được đọc**. Chỉ đếm số.
+- `doc-lap-28-12-b.jsonl`: 200 tin (150 lành, 50 lừa) do tác tử khác soạn. Giữ kín suốt luật 3.3.0, **mở ra khi làm 3.4.0**, nay là bộ hồi quy.
 
 | Tin lành bị báo | Luật 3.2.0 | Luật 3.3.0 |
 |---|---|---|
@@ -26,3 +26,21 @@ Tin lừa của bộ kín: 32 đỏ, 8 vàng, 10 im lặng, hai bản luật nh�
 
 ⚠️ Trên tin lạ, báo oan gần như chưa giảm (9 → 8 trên 150). Mức giảm lớn chỉ có ở tin đã đọc. Phần còn lại là nhiều kiểu câu lẻ, mỗi kiểu một nguyên nhân.
 Bộ kín đã chấm bốn lần trong lúc sửa, mỗi lần chỉ nhìn số, không sửa theo nó. Bộ này gần như không có link lành nên không đo được báo oan vì link.
+
+## Luật 3.4.0 (bớt báo oan đợt hai, 28/12/2026)
+
+Cách làm: chấm từng mẫu trong bộ luật (bỏ mẫu đó thì gỡ được mấy tin lành, mất mấy tin lừa) trên 12.924 tin, rồi sửa mẫu đọc nhầm ý.
+
+- `doc-lap-28-12-c.jsonl`: 320 tin (260 lành, 60 lừa) do tác tử độc lập soạn, đã đọc khi sửa. Bộ hồi quy.
+- `kin-28-12-cham.jsonl`: 380 tin (300 lành, 80 lừa) do tác tử khác soạn, **không ai sửa luật được đọc**. Chỉ đếm số và tên tín hiệu.
+
+| Tin lành bị báo (đỏ / vàng) | Luật 3.3.0 | Luật 3.4.0 |
+|---|---|---|
+| Bộ kín mới, 300 tin | 3 / 7 | **2 / 7** |
+| Tin nhắn thật, 1.811 tin | 8 / 97 | **7 / 54** |
+| `doc-lap-28-12-c`, 260 tin (đã đọc) | 3 / 12 | **2 / 6** |
+
+Tin lừa của bộ kín mới: 46 đỏ, 18 vàng, 16 im lặng, hai bản luật như nhau.
+
+⚠️ Mức giảm trên tin nhắn thật chủ yếu là tin khuyến mãi nhà mạng bảo soạn tin tới đầu số ngắn. Tin nhắn thật đã được đọc khi sửa luật.
+Trên tin lạ chỉ 10 → 9 trên 300, chưa đủ để nói là đã giảm. Chỗ duy nhất làm bộ kín nhích là sửa lỗi nền "gần đây" đọc thành "ấn đây".

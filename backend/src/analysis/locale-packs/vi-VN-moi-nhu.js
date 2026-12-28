@@ -46,7 +46,7 @@ const DIRECT = {
       w('nhận|chưa nhận|được|khai|xác nhận|cập nhật|bổ sung|điền')], { khong: [w('hoá đơn điện tử|hóa đơn điện tử')] }),
     L(w('điểm thưởng|điểm tích luỹ|điểm tích lũy|tích điểm|đổi điểm|đổi quà|điểm'), [w('hết hạn|mất quyền lợi|sắp hết|hôm nay|đổi quà|đổi điểm')]),
     L(w('chúc mừng|trúng(?! (?:tâm|tam|ương|uong|học|hoc|thu|quốc|quoc|bình|binh|thực|thuc)(?![a-zà-ỹ]))|trúng thưởng|quay số|tri ân|may mắn|bốc thăm|quà|lì xì|voucher|phần thưởng'), [
-      w('nhận|xem giải|nhận giải|nhận quà|lấy|lãnh|xác nhận|xác thực|đổi|quét|tham gia|bình chọn')]),
+      w('nhận|xem giải|nhận giải|nhận quà|lấy|lãnh|xác nhận|xác thực|đổi|quét|tham gia|bình chọn')], { khongKhiSoanTin: true }),
     L(w('bưu kiện|bưu phẩm|kiện hàng|đơn hàng|gói hàng|vận đơn|giao hàng|bưu cục'), [
       w('không giao được|giao không thành công|không thành công|sai địa chỉ|thiếu địa chỉ|thiếu thông tin|thiếu số nhà|lưu kho|hoàn về|trả lại|bị giữ|có vấn đề|chưa giao được|tạm giữ|cập nhật lại|hoàn tiền')]),
     L(w('hồ sơ|giấy tờ|thông tin|dữ liệu'), [
@@ -118,7 +118,7 @@ const DIRECT = {
     // "Con đổi số mới": người thân thật cũng nhắn vậy, nên chỉ bảo bác gọi lại số cũ.
     C(w('đổi số|số mới|sim mới|đổi sim|dùng tạm số|nick mới|zalo mới|face mới|số này'), [
       w('mẹ|má|ba|bố|bà|ông|ngoại|nội|bác|cô|chú|dì|mk|mình|tao|em|anh|chị'),
-      w('lưu|nhắn lại|kết bạn lại|máy cũ|rớt nước|rơi|mất|hư|hỏng|bị khoá|bị khóa|bay mất|bay|nick cũ|số cũ|bể')], { khong: [DA_GAP_TAN_MAT] }),
+      w('lưu|nhắn lại|kết bạn lại|máy cũ|rớt nước|rơi|mất|hư|hỏng|bị khoá|bị khóa|bay mất|bay|nick cũ|số cũ|bể')], { khong: [DA_GAP_TAN_MAT, 'gọi (?:thử |lại |vào )?số cũ (?:hỏi|xác nhận|cho chắc|kiểm tra)'] }),
     C(w('nhầm số|nhầm người|nhắn nhầm|gọi nhầm|lộn số'), [w('kết bạn|làm quen|nói chuyện|vui tính|duyên|dễ thương|quen nhau|trò chuyện|tâm sự')]),
     C(w('làm quen|kết bạn|quen nhau|quen qua mạng|có duyên|tâm sự|gần gũi|nói chuyện với (?:em|anh|chị|cô|bác)'), [
       w('kỹ sư|bác sĩ|quân nhân|bộ đội|đại tá|tướng|thuyền trưởng|phi công|doanh nhân|việt kiều|nước ngoài|ông tây|bà tây|ngoài khơi|goá|góa|vợ mất|chồng mất|ly dị|ly hôn|ở mỹ|syria|liên hợp quốc|chưa gặp|chưa có dịp gặp|về việt nam')]),

@@ -32,8 +32,8 @@ test('tin mới 28/12: không tin lừa nào bị im lặng, tin lành không b�
   const ds = fs.readFileSync(path.join(__dirname, '../eval/kich-ban-2027/tin-moi-28-12.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
   const muc = (m) => analyze({ vanBan: m.noi_dung }).nhan;
   assert.deepStrictEqual(ds.filter((m) => m.muc_do !== 'CHUA_THAY' && muc(m) === 'CHUA_THAY').map((m) => m.id), []);
-  // Có từ trước: người mua xin mã QR để trả tiền hàng. Thêm cụm để tắt là tặng kẻ lừa một câu thần chú (§12).
-  assert.deepStrictEqual(ds.filter((m) => m.muc_do === 'CHUA_THAY' && muc(m) !== 'CHUA_THAY').map((m) => m.id), ['tm2-lanh-01']);
+  // 3.4.0: "để em chuyển tiền hàng" là người nhắn trả, nên riêng lượt khớp đó không tính là đòi tiền.
+  assert.deepStrictEqual(ds.filter((m) => m.muc_do === 'CHUA_THAY' && muc(m) !== 'CHUA_THAY').map((m) => m.id), []);
 });
 
 test('bốn mã mới: đúng nhóm, đúng trọng số, không vào lời nhắc AI', () => {

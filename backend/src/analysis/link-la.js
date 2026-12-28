@@ -25,8 +25,9 @@ const CHINH_THUC = [
 // `sites.google.com` là của Google nhưng trang trên đó thì ai cũng mở được.
 const laChinhThuc = (host) => !gocDungChung(host) && CHINH_THUC.some((d) => host === d || host.endsWith(`.${d}`));
 
+// `\b` trước động từ là bắt buộc (28/12/2026): thiếu nó, "thời gian gần đây" đọc thành "ấn đây" và mọi tin có chữ "gần đây" bị coi là dẫn tới link lạ.
 /** Lời chỉ tới một link mà chính link không nằm trong chữ ("bấm link em gửi", "[liên kết đã ẩn]"). */
-const NHAC_LINK = /(?:duong dan|duong link|\blinks?\b|\blien ket (?:nay|sau|ben duoi|dinh kem|duoi|em|toi|chau|da|rut|trong)|(?:mo|bam|nhan|theo|tai|qua) lien ket|(?:bam|nhan|click|an) (?:vao |vo )?(?:day|nut)\b|quet (?:cai )?(?:ma|qr)\b|\bqr\b|trang (?:duoc |em |toi |chau )?gui|\b(?:tap|click|press) (?:here|below)|\bscan (?:the|this)|\battached (?:page|form))/;
+const NHAC_LINK = /(?:duong dan|duong link|\blinks?\b|\blien ket (?:nay|sau|ben duoi|dinh kem|duoi|em|toi|chau|da|rut|trong)|\b(?:mo|bam|nhan|theo|tai|qua) lien ket|\b(?:bam|nhan|click|an) (?:vao |vo )?(?:day|nut)\b|quet (?:cai )?(?:ma|qr)\b|\bqr\b|\btrang (?:duoc |em |toi |chau )?gui\b|\b(?:tap|click|press) (?:here|below)|\bscan (?:the|this)|\battached (?:page|form))/;
 
 /** `.example` là đuôi dành riêng cho mẫu thử (RFC 2606), không bao giờ có thật; mẫu thử dùng nó thay cho link sống. */
 const LINK_MAU_THU = /(?:^|[^a-z0-9])[a-z0-9-]+(?:\.[a-z0-9-]+)*\.example\b/i;

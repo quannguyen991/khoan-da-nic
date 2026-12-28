@@ -21,7 +21,9 @@ module.exports = {
                                //   MAN_COLD_APPROACH, FIN_UNORDERED_PARCEL, FIN_RECEIPT_SCREENSHOT, FIN_CHARITY_PLEA)
                                // 1.5.0 (28/12/2026): 77 — thêm DEV_NFC_CARD_TAP, FIN_SPLIT_TRANSFER_EVASION,
                                //   WEB_BITB_OR_OAUTH_SPOOF, ID_FORGED_LEGAL_DOC; cả bốn `direct-only`, lời nhắc AI không đổi
-  RULE_VERSION: '3.3.0',       // cap nhóm + 38 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+  RULE_VERSION: '3.4.0',       // cap nhóm + 38 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+                               // 3.4.0 (28/12/2026): bỏ lượt khớp đọc nhầm ý (`khop-nham.js`): người nhắn tự trả, việc đã trả xong, cú pháp
+                               //   soạn tin tới đầu số ngắn, "nhà bếp"; "gần đây" không còn bị đọc thành "ấn đây". Không đổi trọng số, ngưỡng.
                                // 3.3.0 (28/12/2026): bớt báo oan. Không khớp giữa từ ("khuyến" ≠ "huỷ"), bản đọc OCR không được phá vế
                                //   loại trừ, tin nửa dấu nửa không vẫn khớp, bỏ riêng câu cảnh báo của cơ quan và câu chỉ báo tin.
                                //   Không đổi trọng số, ngưỡng, tổ hợp, chốt chặn, danh sách tín hiệu.

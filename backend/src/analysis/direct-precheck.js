@@ -15,6 +15,7 @@ const {
 const { layPack } = require('./locale-pack-registry');
 const { laTinHieu } = require('./signal-registry');
 const { danToiLinkLa, chiCoLinkChinhThuc } = require('./link-la');
+const { khopNham, nhanBangSoanTin } = require('./khop-nham');
 const { cauKeLanh } = require('./loi-ke-lanh');
 
 /**
@@ -86,6 +87,11 @@ function laPhuDinh(text, viTri) {
    * mức cao vì chữ "không" đứng cách chỗ khớp quá xa. Dấu câu cắt ngang thì không tính nữa.
    */
   if (/\bkhong (?:bao gio )?(?:goi dien|goi|nhan tin|lien he)\b[^.;:!?,]{0,24}\b(?:yeu cau|de nghi|doi)\b[^.;:!?,]{0,60}$/.test(boDau(text.slice(Math.max(0, viTri - 110), viTri)))) return true;
+
+  // 28/12/2026: "we won't ask you to transfer…", "không có chuyện trúng thưởng mà phải nộp phí": lời phủ định đứng xa hơn.
+  const xa = boDau(text.slice(Math.max(0, viTri - 90), viTri));
+  if (/\b(?:won.?t|will not|will never|never|do not|don.?t) (?:ever )?(?:ask|tell|call|text|contact)(?: \S+){0,2} (?:to|for|asking)\b[^.;:!?]{0,40}$/.test(xa) && !/\b(?:if|unless)\b/.test(xa)) return true;
+  if (/\bkhong (?:he )?co (?:chuyen|viec)\b[^.;:!?,]{0,60}$/.test(xa)) return true;
 
   const m = PHU_DINH.exec(truoc);
   if (!m) return false;
@@ -422,6 +428,7 @@ function directPrecheck(ctx, opts = {}) {
   const keuRieng = KEU_RIENG.test(toanVanFolded);
   const khoeNapThe = laKhoeNapThe(toanVanFolded, coLinkLa, toanLinkThat);
   const tinMa = laTinMa(toanVanFolded, coLinkLa);
+  const soanTin = nhanBangSoanTin(ctx.original, toanVanFolded, keuRieng);
   const luotDoc = [ctx, ...[ctx.segmentsDocLien, ctx.segmentsVnCanon, ctx.segmentsBaLuong, ctx.segmentsBongBong, ctx.segmentsBongBongCanon].filter(Boolean).map((segments) => ({ ...ctx, segments }))];
 
   for (const ctxGoc of luotDoc) for (const tenPack of ctx.activePacks) {
@@ -444,6 +451,7 @@ function directPrecheck(ctx, opts = {}) {
 
       for (const mau of mauList) {
         if (mau.canLink && !coLinkLa) continue;
+        if (mau.khongKhiSoanTin && soanTin) continue;
         if ((mau.khongKhiNapThe && khoeNapThe) || (mau.khongKhiTinMa && tinMa)) continue;
         if (mau.khongCaTin && mau.khongCaTin.some((p) => coY({ normalized: ctx.normalized }, p, false, 0, ctx.normalized.length))) continue;
         if (mau.khongLinkThat && toanLinkThat && !keuRieng) continue;
@@ -508,6 +516,7 @@ function directPrecheck(ctx, opts = {}) {
               if (signalId === 'DEV_INSTALL_APK_UNKNOWN' && TAI_LINK.test(k[0]) && !TEN_THU_CAI.test(k[0])) return false;
               if (CAU_CHUYEN_CUA.test(k[0])) return false;
               if (signalId === 'FIN_TRANSFER_REQUEST' && khongPhaiDoiTien(chuoi, k, coLinkLa || keuRieng)) return false;
+              if (khopNham(signalId, chuoi, k, { boDauRoi, coChoKeo: coLinkLa || keuRieng, toanVan: toanVanFolded })) return false;
               if (laPhuDinh(chuoi, k.index)) return false;
               if ((mau.cung || mau.khong) && !duY(mau, doan, k.index, k.index + k[0].length)) return false;
               if (boDauRoi && !khopBoDauDungCho(doan.normalized, chuoi, k.index, k.index + k[0].length)) return false;

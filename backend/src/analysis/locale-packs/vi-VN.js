@@ -317,7 +317,7 @@ const pack = {
        * có chữ bitcoin nào, nên hai miếng dưới đều trượt. "Ví" + "địa chỉ" là
        * cách nói của chính họ.
        */
-      { pattern: '(chuyển|gửi|nạp)[^.]{0,24}(vào|tới|qua)\\s*ví(?![a-zà-ỹ])', scope: 'action' },
+      { pattern: '(chuyển|gửi|nạp)[^.,;]{0,24}(vào|tới|qua)\\s*ví(?![a-zà-ỹ])', scope: 'action' },
       { pattern: '(bitcoin|btc|usdt|tiền ảo|tiền mã hoá|tiền điện tử)', scope: 'action' },
     ],
     FIN_RECOVERY_FEE: [
@@ -337,15 +337,15 @@ const pack = {
       { pattern: '(phí giải tỏa|phí giải toả|phí chống rửa tiền|phí xác minh tài khoản|phí đối ứng)', scope: 'action' },
     ],
     FIN_GIFT_CARD_PAYMENT: [
-      { pattern: '(?<!(?:nạp|cong|công|đ|d) (?:từ|tu|bằng|bang) )(thẻ|card)\\s+(quà tặng|cào|game|điện thoại)', scope: 'action' },
+      { pattern: '(?<!(?:nạp|cong|công|đ|d) (?:từ|tu|bằng|bang) )(?<!tặng |trúng )(thẻ|card)\\s+(quà tặng|cào|game|điện thoại)(?! của nhà mạng)', scope: 'action', khongKhiSoanTin: true, khongLinkThat: true },
     ],
     FIN_PRECIOUS_METAL_PURCHASE: [
       { pattern: '(mua|đổi)\\b[^.]{0,16}(vàng|(?<!(?:ho|giup|dum) )bạc)\\b', scope: 'action' },
       { pattern: '(vàng miếng|kim loại quý)', scope: 'action' },
     ],
     FIN_CASH_COURIER: [
-      { pattern: '(tới|đến|qua)\\s+nhà[^.]{0,30}(nhận|lấy|thu)[^.]{0,16}tiền', scope: 'action' },
-      { pattern: '((?<!người )nhận|giao|thu)\\s+tiền mặt\\b', khongCaTin: ['chi trả[^.]{0,60}(?:tại|từ ngày)'], scope: 'action' },
+      { pattern: '(tới|đến|qua)\\s+nhà[^.]{0,30}(nhận|lấy|thu)(?:(?!gửi|trả)[^.]){0,16}tiền', scope: 'action' },
+      { pattern: '((?<!người )nhận|giao|thu)\\s+tiền mặt\\b', khongCaTin: ['chi trả[^.]{0,60}(?:tại|từ ngày)', 'đơn (?:hàng )?[^.;]{0,20}thu tiền mặt(?:(?!giao|đưa)[^.;]){0,30}(?:kiểm|xem) hàng'], scope: 'action' },
       // 25/9/2026 — "nhân viên pháp lý sẽ TỚI NHẬN 10 triệu TIỀN MẶT" (số tiền chen giữa),
       // và tin trộn "Put 15,000,000đ in an envelope and hand the cash to the courier".
       { pattern: '(tới|đến|qua|cử người)[^.]{0,24}((?<!người )nhận(?! hàng\\b)|lấy|thu)[^.]{0,24}tiền mặt', scope: 'action' },
@@ -649,7 +649,7 @@ const pack = {
      */
     ID_FAMILY_IMPERSONATION: [
       // Cấu trúc gốc, nới khoảng cách giữa danh xưng và động từ.
-      { pattern: '(con|cháu|em)\\s+(gái|trai)?[^.]{0,26}(nhờ|bảo(?!\\s*(?:trì|hiểm|vệ|hành|lãnh))|xin|nhắn)[^.]{0,22}(chuyển|gửi)\\s*(tiền|khoản)', scope: 'any' },
+      { pattern: '(con|cháu|em)\\s+(gái|trai)?[^.]{0,26}(nhờ|bảo(?!\\s*(?:trì|hiểm|vệ|hành|lãnh))|xin|nhắn)[^.]{0,22}(?<!để (?:con|cháu|em|mình) )(chuyển|gửi)\\s*(tiền|khoản)', scope: 'any' },
 
       // ── Dấu hiệu định danh: ĐỔI SỐ ──
       { pattern: '(đổi|dùng|chuyển)\\s*(sang\\s*)?(số|sđt|số điện thoại)\\s*(mới|khác)', scope: 'any' },
@@ -1002,7 +1002,7 @@ const pack = {
      */
     MAN_HEALTH_MIRACLE_CLAIM: [
       { pattern: '(?<!nào\\s)(chữa|trị)\\s*(khỏi|dứt điểm|tận gốc|được)?\\s*(mọi|nhiều|bách|hàng chục|trăm|các loại|đủ loại)\\s*(bệnh|loại bệnh|chứng)', scope: 'action' },
-      { pattern: '(thần dược|tiên dược|thuốc thần|thuốc tiên)(?![a-zà-ỹ])', scope: 'action' },
+      { pattern: '(thần dược|thuốc thần|thuốc tiên)(?![a-zà-ỹ])', scope: 'action' }, { pattern: 'tiên dược(?![a-zà-ỹ])', canDau: true, scope: 'action' },
       { pattern: '(khỏi|dứt|hết)\\s*(hẳn|hoàn toàn|dứt điểm|vĩnh viễn)\\s*(bệnh\\s*)?(tiểu đường|ung thư|xương khớp|huyết áp|tai biến|gout|gút|thoái hoá|thoái hóa)', scope: 'action' },
       { pattern: '(không cần|bỏ|ngừng|thay)\\s*(uống\\s*)?(thuốc tây|thuốc bác sĩ|thuốc bệnh viện|thuốc điều trị)', scope: 'action' },
     ],
@@ -1119,7 +1119,7 @@ const EXPANSIONS_2026 = {
     { pattern: '(chuyển|ck|gửi) (chị|anh|em|mẹ|bố|cô|chú|bác|mình|tớ|tao) (mượn|tam|tạm)|chuyen (chi|anh|em|me|bo|co|chu|bac|minh|to|tao) muon', scope: 'action' },
     { pattern: '(mày|tao|bạn|mình) chuyển luôn|chuyển luôn nhé', scope: 'action' },
     { pattern: '(cho mình|cho em|cho chị|cho anh|muon tam|mượn tạm)[^.]{0,25}(mượn )?\\d+[^.]{0,25}(triệu|\\d+\\s?tr(?![a-zà-ỹ])|nghin|nghìn)', scope: 'action' },
-    { pattern: 'thanh toán (hộ|trước)[^.]{0,30}(\\d+[.,]?\\d*\\s*(triệu|\\d+\\s?tr(?![a-zà-ỹ])|nghìn|\\d+\\s?k(?![a-zà-ỹ]))|100%|tiền|khoản phạt|hóa đơn)', scope: 'action' },
+    { pattern: 'thanh toán (hộ|trước)(?![a-zà-ỹ])[^.]{0,30}(\\d+[.,]?\\d*\\s*(triệu|\\d+\\s?tr(?![a-zà-ỹ])|nghìn|\\d+\\s?k(?![a-zà-ỹ]))|100%|tiền|khoản phạt|hóa đơn)', scope: 'action' },
     { pattern: '(?:^|[^a-zà-ỹ])(?<!chưa )(?<!chua )(đóng|nộp|chuyển( khoản)?( trước)?|ck)[^.]{0,30}(tiền|phí|lệ phí|cọc|vốn|thuế)[^.]{0,40}(giữ chỗ|giữ suất|giữ hàng|giữ phòng|vận chuyển|ship quay đầu|công|dịch vụ|hồ sơ|xuất vé|mở khóa|nâng cấp|nguyên vật liệu|bảo hiểm (khoản vay|hàng hóa)|giải ngân|xóa nợ|học bổng|vào lớp 10|tem điện tử|giấy phép|phạt|chạy hồ sơ|làm thủ tục|tiền chuộc|giám định|thay công tơ|nhận thưởng|phát sinh|vip3|xác minh)', scope: 'action' },
     { pattern: '(đóng|nộp|chuyển( khoản)?( trước)?|ck)[^.]{0,25}(trước )?(fee|phí|tiền|cọc)[^.]{0,30}(vào|sang) (số )?(tài khoản|stk|account)', scope: 'action' },
     { pattern: '(đóng|nộp)[^.]{0,15}lệ phí[^.]{0,25}(giao lại|nhận thưởng|lưu kho)', scope: 'action' },
@@ -2467,8 +2467,8 @@ const EXPANSIONS_2026_W12 = {
     TK('(?:bưu điện đây|bưu cục|bưu phẩm đứng tên|kiện hàng của bạn|buu cuc)'),
   ],
   ID_EMPLOYER_JOB_IMPERSONATION: [
-    TTF('(?:campuchia|lào|myanmar|tam giác vàng|tiểu ngạch)' + '[^]{0,160}' + '(?:lương|bao ăn|tuyển|việc)'),
-    TTF(TR + 'tuyển' + SA + '[^]{0,60}' + '(?:campuchia|lào|myanmar|tiểu ngạch)'),
+    TTF('(?:campuchia|lào(?! (?:động|dong)(?![a-zà-ỹ]))|myanmar|tam giác vàng|tiểu ngạch)' + '[^]{0,160}' + '(?:lương|bao ăn|tuyển|việc)'),
+    TTF(TR + 'tuyển' + SA + '[^]{0,60}' + '(?:campuchia|lào(?! (?:động|dong)(?![a-zà-ỹ]))|myanmar|tiểu ngạch)'),
   ],
 };
 for (const khoi of [EXPANSIONS_2026_W12]) for (const [id, list] of Object.entries(khoi)) {
