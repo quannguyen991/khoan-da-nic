@@ -149,9 +149,10 @@ test('đồng bộ 3 bên (Node blocklist-bloom / Extension tang0-rules / Androi
   assert.equal(extSnap.bloomBase64, nodeSnap.bloomBase64);
   assert.equal(extSnap.soLuong, nodeSnap.soLuong);
   assert.deepEqual([...extSnap.prefixes], [...nodeSnap.prefixes]);
-  assert.equal(nodeSnap.phienBan, '2026.12.19+9');
+  assert.equal(nodeSnap.phienBan, '2026.12.28+10');
+  // 2026.12.28+10: gỡ có chủ ý 288 mục (280 của OpenPhish vì điều khoản, 7 dịch vụ thật và bidv.vn bị nguồn ngoài liệt nhầm).
   // 2026.12.19+9: siêu tập của 2026.12.19+1 (9.702 miền crawl + 1.500 subdomain nền tảng + 288 miền SMS thật + 36 FCA recovery + 23 typosquat VN W9).
-  assert.ok(nodeSnap.soLuong >= 11500, `cần >= 11500 prefix đồng bộ (thực tế ${nodeSnap.soLuong})`);
+  assert.ok(nodeSnap.soLuong >= 11300, `cần >= 11300 prefix đồng bộ (thực tế ${nodeSnap.soLuong})`);
 
   // Đối chiếu hằng số trong BoLocTenMien.java khớp bit-for-bit với Node & Extension
   const javaVer = boLoc.match(/PHIEN_BAN_HASH_MAC_DINH\s*=\s*"([^"]+)"/)?.[1];
@@ -167,7 +168,7 @@ test('đồng bộ 3 bên (Node blocklist-bloom / Extension tang0-rules / Androi
   assert.equal(javaK, nodeSnap.bloomK);
   assert.equal(javaB64, nodeSnap.bloomBase64);
   assert.equal(javaCount, nodeSnap.soLuong);
-  assert.ok(javaPrefixes.length >= 11500, `cần >= 11500 prefix trong Java (thực tế ${javaPrefixes.length})`);
+  assert.ok(javaPrefixes.length >= 11300, `cần >= 11300 prefix trong Java (thực tế ${javaPrefixes.length})`);
   assert.deepEqual(javaPrefixes, [...nodeSnap.prefixes]);
 
   // Kiểm chứng đủ 42 hash gốc/2026 VN + mẫu 7,500 tên miền crawl từ phishing-domains-crawled.json

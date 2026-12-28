@@ -1,14 +1,44 @@
 {
-  "ma": "42d2b8792372cee3",
+  "ma": "317db22c67988b85",
   "dungNgay": "2026-12-28",
-  "soTenMien": 11590,
-  "byte": 30760,
-  "daLoaiTrangSach": 0,
+  "soTenMien": 530172,
+  "byte": 1212456,
+  "tienIch": {
+    "soTenMien": 11302,
+    "byte": 28712
+  },
+  "daLoaiTrangSach": 374,
   "nguon": [
     {
       "loai": "noi-bo",
       "tep": "backend/data",
-      "them": 11490
+      "them": 11202
+    },
+    {
+      "ten": "Phishing.Database",
+      "tep": "phishing-database.txt",
+      "loai": "phishing-database",
+      "giayPhep": "MIT",
+      "url": "https://phish.co.za/latest/phishing-domains-ACTIVE.txt",
+      "ngayLay": "2026-12-28",
+      "sha256": "289639b2e9ed4a35ded59d26bae5837f780966dcb0e73a176d41e18285d0c159",
+      "tepGiayPhep": "pd-license.txt",
+      "dong": 393387,
+      "bo": 518,
+      "them": 392769
+    },
+    {
+      "ten": "CERT Polska Warning List",
+      "tep": "cert-pl.txt",
+      "loai": "cert-pl",
+      "giayPhep": "CERT-PL",
+      "url": "https://hole.cert.pl/domains/v2/domains.txt",
+      "ngayLay": "2026-12-28",
+      "sha256": "e3148508e1f7faa3af6509c6b6a642471e0b91828f6861a90a466616cf34db04",
+      "tepGiayPhep": "cert-dieu-khoan.txt",
+      "dong": 129527,
+      "bo": 0,
+      "them": 129511
     }
   ]
 }

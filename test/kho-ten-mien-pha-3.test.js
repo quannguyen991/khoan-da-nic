@@ -45,7 +45,45 @@ test('kho đang phát hành: đủ mọi mã băm cũ trừ trang chính thức;
   assert.ok(nghiNgoMienLua('login.vneid-hotro247.com'));
   for (const d of ['vietcombank.com.vn', 'khong phai dia chi', '']) assert.strictEqual(nghiNgoMienLua(d), false, d);
   assert.ok(TEP.equals(fs.readFileSync(path.join(GOC, 'android/app/src/main/assets/mien-lua-goc.kdff'))));
-  assert.ok(fs.readFileSync(path.join(GOC, 'extension/kho-fuse.js'), 'utf8').includes(`'${TEP.toString('base64')}'`));
+});
+
+test('tiện ích mang bản nhỏ chỉ gồm tên miền của dự án: nó được nạp ở mọi trang và mọi khung con', () => {
+  const b64 = /KHO_FUSE = '([^']+)'/.exec(fs.readFileSync(path.join(GOC, 'extension/kho-fuse.js'), 'utf8'))[1]; const nho = F.moGoi(Buffer.from(b64, 'base64'));
+  assert.ok(b64.length < 80_000, String(b64.length));
+  const cam = new Set(CHINH.map(F.khoaCua)); assert.deepStrictEqual(mau.filter((k) => !cam.has(k) && !F.coKhoa(nho, k)), []);
+});
+
+test('nguồn ngoài có liệt kê cả trang thật: bit.ly, nền dùng chung và trang phổ biến không được nằm trong kho', () => {
+  assert.ok(f.soMuc > 400_000, String(f.soMuc));
+  for (const d of ['bit.ly', 'telegra.ph', 'amazon.ie', 'apkpure.com', 'getpocket.com', 'bio.link', 'lynk.id', 'linklist.bio', 'bit.do', 'mercadolibre.com.uy', 'amazonlogistics.eu',
+    'google.com', 'facebook.com', 'youtube.com', 'github.io', 'pages.dev', 'duckdns.org', 'webflow.io', 'vnexpress.net', 'tuoitre.vn', 'zalo.me', 'shopee.vn', 'tiki.vn', 'vtv.vn']) assert.strictEqual(nghiNgoMienLua(d), false, d);
+});
+
+test('bidv.vn là của BIDV: không bản nào được cảnh báo hay chặn nó, tên miền nhái vẫn bị bắt', () => {
+  // 28/12/2026: cùng dải máy chủ 203.201.56–59 và cùng một mã xác minh DNS với bidv.com.vn. Scam-Blocklist liệt nhầm, và bản crawl chép theo.
+  const { traMienLua } = require('../backend/src/detect/mien-lua-da-biet'); const { analyze, toHopDong } = require('../backend/src/analysis/pipeline'); const T = require('../extension/tang0-rules.js');
+  for (const d of ['bidv.vn', 'www.bidv.vn', 'smartbanking.bidv.vn']) {
+    assert.strictEqual(traMienLua(d).khop, false, d); assert.strictEqual(nghiNgoMienLua(d), false, d); assert.strictEqual(T.kiemTraTenMien(`https://${d}`).dangNgo, false, d);
+    assert.deepStrictEqual(toHopDong(analyze({ vanBan: `BIDV kinh gui Quy khach. Chi tiet xem tai https://${d}` })).maLyDo, [], d);
+  }
+  for (const t of ['BoLocTenMien.java', 'DocThongBao.java']) assert.match(fs.readFileSync(path.join(JAVA, t), 'utf8'), /"bidv\.com\.vn", "bidv\.vn"/, t);
+  assert.ok(!require('../backend/data/phishing-domains-crawled.json').domains.includes('bidv.vn'));
+  for (const d of ['bidv-vn.top', 'bidv.vn.dang-nhap.top', 'xbidv.vn']) assert.ok(toHopDong(analyze({ vanBan: `https://${d}/dang-nhap` })).maLyDo.includes('WEB_BRAND_DOMAIN_MISMATCH'), d);
+});
+
+test('danh sách của dự án không còn mục OpenPhish, và không gọi dịch vụ thật là lừa đảo', () => {
+  const c = require('../backend/data/phishing-domains-crawled.json'); const { traMienLua } = require('../backend/src/detect/mien-lua-da-biet');
+  assert.ok(!/OpenPhish/.test(JSON.stringify([c.sources, c.entries])));
+  assert.ok(!/name: '(OpenPhish|URLhaus)/.test(fs.readFileSync(path.join(GOC, 'scripts/crawl-scam-intel.js'), 'utf8')));
+  assert.strictEqual(c.totalStandaloneDomains, c.domains.length); assert.strictEqual(c.totalSharedPlatformSubdomains, c.subdomainsOnSharedHosts.length);
+  for (const d of ['grailed.com', 'libertyx.com', 'steamanalyst.com', 'seniormatch.com', 'getonce.com', 'garlic.com', 'whatdoesitmean.com']) { assert.strictEqual(traMienLua(d).khop, false, d); assert.strictEqual(nghiNgoMienLua(d), false, d); }
+  for (const d of ['vlc.de', 'capcutapk.me.in', 'quickbooks-payroll.org', 'veronikalove.com']) assert.strictEqual(traMienLua(d).khop, true, `giữ lại: ${d}`);
+});
+
+test('giấy phép MIT của Phishing.Database đi kèm mọi nơi có kho lớn', () => {
+  for (const t of ['backend/data/mien-lua/NGUON.txt', 'android/app/src/main/assets/mien-lua-NGUON.txt']) {
+    const c = fs.readFileSync(path.join(GOC, t), 'utf8'); assert.match(c, /MIT License/); assert.match(c, /Mitchell Krog/); assert.match(c, /Permission is hereby granted/); assert.match(c, /CERT Polska/);
+  }
 });
 
 test('100.000 tên miền: dưới 260 KB, không sót, trúng nhầm dưới 1/10.000, tra dưới 0,1 ms', () => {
@@ -140,7 +178,9 @@ test('Android: kho nén chỉ mở màn kiểm link, không bao giờ dùng đ�
 });
 
 test('dựng kho: bỏ trang chính thức, trang phổ biến và gốc nền dùng chung, giữ trang con; từ chối OpenPhish/URLhaus', () => {
-  const sach = docSach('1,google.com\n2,wikipedia.org\n');
+  const sach = docSach(`1,google.com\n${'x.example\n'.repeat(10_050)}10052,wikipedia.org\n`); assert.ok(sach.has('wikipedia.org'), 'phải đọc hết danh sách, không dừng ở 10.000 dòng');
+  // Trang con của một trang .vn phổ biến (pay.zing.vn) là của chính trang đó; trang con trên nền cho thuê thì giữ.
+  assert.deepStrictEqual(locMien(['pay.zing.vn', 'lua.webnode.vn', 'lua-zing.vn', 'a.webflow.io'], new Set(['zing.vn', 'webflow.io'])).mien, ['a.webflow.io', 'lua-zing.vn', 'lua.webnode.vn']);
   const r = locMien(['https://lua.top/a', 'LUA.top', 'vietcombank.com.vn', 'hotro.vietcombank.com.vn', 'a.gov.vn', 'b.edu.vn', 'google.com', 'vercel.app', 'vneid-gia.vercel.app', 'shopee.vn'], sach);
   assert.deepStrictEqual(r.mien, ['lua.top', 'vneid-gia.vercel.app']);
   const { kiemNguon } = require('../scripts/dung-bloom-lon');

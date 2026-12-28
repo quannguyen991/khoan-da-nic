@@ -26,8 +26,8 @@ test.beforeEach(() => {
   extRules.datLaiBoLocHash();
 });
 
-test('bo-luat-mac-dinh.json đã nâng cấp lên 2026.12.19+9 và giữ đủ danh sách không rỗng', () => {
-  assert.equal(MAC_DINH.phienBan, '2026.12.19+9');
+test('bo-luat-mac-dinh.json đã nâng cấp lên 2026.12.28+10 và giữ đủ danh sách không rỗng', () => {
+  assert.equal(MAC_DINH.phienBan, '2026.12.28+10');
   assert.ok(MAC_DINH.maoDanh.cum.includes('cán bộ xã'));
   assert.ok(MAC_DINH.maoDanh.cum.includes('e-zpass'));
   assert.ok(MAC_DINH.maoDanh.cum.includes('hmrc'));

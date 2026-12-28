@@ -4,6 +4,7 @@
  *
  *   node scripts/dong-bo-bloom-3-ben.js            # dựng lại và ghi cả 3 tệp
  *   node scripts/dong-bo-bloom-3-ben.js --kiem     # chỉ in thống kê, không ghi
+ *   node scripts/dong-bo-bloom-3-ben.js --go <tệp> # gỡ hẳn các tên miền trong tệp (mỗi dòng một tên), trừ tên còn nguồn khác
  *
  * Nguồn tên miền:
  *   · backend/data/phishing-domains-crawled.json  — domains + subdomainsOnSharedHosts (TẤT CẢ,
@@ -27,7 +28,7 @@ const path = require('node:path');
 const bloom = require('../backend/src/detect/blocklist-bloom');
 
 const GOC = path.join(__dirname, '..');
-const PHIEN_BAN = '2026.12.19+9';
+const PHIEN_BAN = '2026.12.28+10';
 const VN_SMS_TYPOSQUATS_W9 = Object.freeze([
   'vietinbamk.com', 'whastxpp.vip', 'vietcompriority.com', 'vietcompriority-diem.com',
   'dichvuconggov-vn.com', 'dichvucongvn.com', 'dichvucongvngov.com', 'dichvucong-vn.com',
@@ -43,7 +44,8 @@ const MUC_MOI_NHOM_JAVA = 360;
 
 function docJson(p) { return JSON.parse(fs.readFileSync(p, 'utf8')); }
 
-function dungGoi() {
+/** Gỡ là việc có chủ ý và phải nêu tên: bình thường snapshot chỉ được lớn thêm. */
+function dungGoi(go = []) {
   const crawl = docJson(path.join(GOC, 'backend', 'data', 'phishing-domains-crawled.json'));
   const sms = docJson(path.join(GOC, 'backend', 'data', 'phishing-domains-sms-that.json'));
   const recovery = docJson(path.join(GOC, 'backend', 'data', 'recovery-scam-domains-2026.json'));
@@ -54,12 +56,15 @@ function dungGoi() {
     ...(recovery.domains || []),
     ...VN_SMS_TYPOSQUATS_W9,
   ];
+  const con = new Set(domains.map(bloom.chuanHoaTenMien));
+  const bamGo = new Set(go.map(bloom.chuanHoaTenMien).filter((d) => d && !con.has(d)).map((d) => bloom.bamSha256(d).toString('hex').slice(0, 16)));
   const goi = bloom.taoBoLocNhoGon(domains, {
     phienBan: PHIEN_BAN,
-    extraPrefixes: [...bloom.BO_LOC_HASH_MAC_DINH.prefixes],
+    extraPrefixes: bloom.BO_LOC_HASH_MAC_DINH.prefixes.filter((p) => !bamGo.has(p)),
   });
   return {
     goi,
+    bamGo,
     nguon: {
       crawl: crawl.domains.length,
       nenTang: crawl.subdomainsOnSharedHosts.length,
@@ -143,11 +148,11 @@ function thayJava(src, goi) {
   return `${ra.slice(0, i)}${dong.join('\n')}\n${ra.slice(j)}`;
 }
 
-function chay({ ghi = true } = {}) {
-  const { goi, nguon } = dungGoi();
+function chay({ ghi = true, go = [] } = {}) {
+  const { goi, nguon, bamGo } = dungGoi(go);
   const cu = bloom.BO_LOC_HASH_MAC_DINH;
   const tapMoi = new Set(goi.prefixes);
-  const mat = cu.prefixes.filter((p) => !tapMoi.has(p));
+  const mat = cu.prefixes.filter((p) => !tapMoi.has(p) && !bamGo.has(p));
   if (mat.length) throw new Error(`snapshot mới làm MẤT ${mat.length} prefix cũ — dừng`);
   console.log(`[bloom] ${cu.phienBan} (${cu.soLuong}) → ${goi.phienBan} (${goi.soLuong}); `
     + `bits=${goi.bloomBits} k=${goi.bloomK} base64=${goi.bloomBase64.length} ký tự; `
@@ -160,6 +165,10 @@ function chay({ ghi = true } = {}) {
   return goi;
 }
 
-if (require.main === module) chay({ ghi: !process.argv.includes('--kiem') });
+if (require.main === module) {
+  const i = process.argv.indexOf('--go');
+  const go = i > 0 ? fs.readFileSync(process.argv[i + 1], 'utf8').split(/\r?\n/).filter(Boolean) : [];
+  chay({ ghi: !process.argv.includes('--kiem'), go });
+}
 
 module.exports = { dungGoi, khoiJs, thayKhoiJs, thayJava, chay, PHIEN_BAN };

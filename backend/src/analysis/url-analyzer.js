@@ -26,7 +26,8 @@ const HAU_TO_KEP = new Set([
 /** Tên miền chính thức đã xác minh. AI KHÔNG được tự thêm mục nào (§2B.5). */
 const THUONG_HIEU = [
   { ten: 'vietcombank', domains: ['vietcombank.com.vn'] },
-  { ten: 'bidv', domains: ['bidv.com.vn'] },
+  // bidv.vn: cùng dải máy chủ 203.201.56–59 và cùng mã xác minh DNS với bidv.com.vn, kiểm 28/12/2026.
+  { ten: 'bidv', domains: ['bidv.com.vn', 'bidv.vn'] },
   { ten: 'vietinbank', domains: ['vietinbank.vn'] },
   { ten: 'techcombank', domains: ['techcombank.com.vn'] },
   { ten: 'agribank', domains: ['agribank.com.vn'] },
@@ -472,7 +473,7 @@ function phanTichUrl(text = '') {
         'facebook.com', 'fb.com', 'paypal.com', 'apple.com', 'icloud.com', 'microsoft.com',
         'amazon.com', 'google.com', 'usps.com', 'fedex.com', 'ups.com', 'dhl.com',
         'royalmail.com', 'evri.com', 'vnpost.vn', 'vietnampost.vn', 'vietcombank.com.vn',
-        'mbbank.com.vn', 'techcombank.com', 'techcombank.com.vn', 'bidv.com.vn',
+        'mbbank.com.vn', 'techcombank.com', 'techcombank.com.vn', 'bidv.com.vn', 'bidv.vn',
         'agribank.com.vn', 'vietinbank.vn', 'tpb.vn', 'vpbank.com.vn', 'sacombank.com.vn',
         'acb.com.vn', 'hdbank.com.vn', 'zalo.me', 'zalopay.vn', 'momo.vn', 'vnpay.vn',
         'shopee.vn', 'lazada.vn', 'tiktok.com', 'coinbase.com', 'binance.com',

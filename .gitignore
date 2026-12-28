@@ -51,6 +51,7 @@ android/capacitor-cordova-android-plugins/build/
 # sử git công khai là danh sách số điện thoại người cao tuổi đang dùng app
 # chống lừa đảo — đúng danh sách kẻ lừa đảo muốn có nhất.
 backend/.du-lieu/
+/.du-lieu/
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal

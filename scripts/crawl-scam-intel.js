@@ -5,7 +5,7 @@
  *
  * Nguyên tắc bắt buộc (CLAUDE.md):
  * - §6.8: Chỉ gọi nguồn báo chí, cổng cảnh báo chính thức (.gov, NCSC/CERT, FTC, FBI IC3)
- *   và các feed threat-intel công khai (OpenPhish, Phishing Army, PhishStats, Phishing.Database).
+ *   và các feed threat-intel công khai (Phishing Army, PhishStats, Phishing.Database).
  *   TUYỆT ĐỐI KHÔNG fetch/kết nối tới các tên miền phishing thu thập được.
  * - §6.9 & §12: Mọi mô tả trích xuất đều được khử PII bằng `scrubPii()` từ `mau-that-anonymizer.js`
  *   (không lưu SĐT, STK, CCCD, OTP, email, địa chỉ, hay quy kết tên cá nhân cụ thể).
@@ -1342,10 +1342,9 @@ async function thuThapMienPhishing({
   log = console,
 } = {}) {
   const feeds = [
-    { name: 'OpenPhish', url: 'https://openphish.com/feed.txt', format: 'lines', maxBytes: MAX_PAGE_BYTES, maxRedirects: 2, fresh: true, timeoutMs: 15000, stride: 1, priorityCap: 700, generalCap: 700, sharedCap: 400 },
+    // Không lấy OpenPhish và URLhaus: điều khoản miễn phí của họ không cho phân phối lại (đọc 28/12/2026).
     { name: 'PhishStats', url: 'https://api.phishstats.info/api/phishing?_sort=-id&_size=100', format: 'json', maxBytes: MAX_PAGE_BYTES, maxRedirects: 1, fresh: true, timeoutMs: 15000, stride: 1, priorityCap: 250, generalCap: 250, sharedCap: 120 },
     { name: 'Phishing.Database (New Today)', url: 'https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-domains-NEW-today.txt', format: 'lines', maxBytes: MAX_PAGE_BYTES, maxRedirects: 1, fresh: true, timeoutMs: 20000, stride: 1, priorityCap: 400, generalCap: 400, sharedCap: 150 },
-    { name: 'URLhaus (Abuse.ch)', url: 'https://urlhaus.abuse.ch/downloads/hostfile/', format: 'lines', maxBytes: MAX_BLOCKLIST_BYTES, maxRedirects: 1, fresh: true, timeoutMs: 25000, stride: 4, priorityCap: 500, generalCap: 500, sharedCap: 150 },
     { name: 'CERT.PL', url: 'https://hole.cert.pl/domains/v2/domains.txt', format: 'lines', maxBytes: MAX_BLOCKLIST_BYTES, maxRedirects: 1, fresh: false, timeoutMs: 35000, stride: 18, priorityCap: 550, generalCap: 500, sharedCap: 150 },
     { name: 'BlocklistProject (Phishing)', url: 'https://blocklistproject.github.io/Lists/phishing.txt', format: 'lines', maxBytes: MAX_BLOCKLIST_BYTES, maxRedirects: 1, fresh: false, timeoutMs: 35000, stride: 25, priorityCap: 500, generalCap: 450, sharedCap: 150 },
     { name: 'BlocklistProject (Scam)', url: 'https://blocklistproject.github.io/Lists/scam.txt', format: 'lines', maxBytes: MAX_BLOCKLIST_BYTES, maxRedirects: 1, fresh: false, timeoutMs: 25000, stride: 3, priorityCap: 350, generalCap: 400, sharedCap: 100 },

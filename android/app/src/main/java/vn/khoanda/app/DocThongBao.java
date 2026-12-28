@@ -397,7 +397,7 @@ public class DocThongBao extends NotificationListenerService {
     private static final List<String> ALLOWLIST_TEN_MIEN = Arrays.asList(
             "dichvucong.gov.vn", "bocongan.gov.vn", "csgt.vn", "gdt.gov.vn", "thuedientu.gdt.gov.vn",
             "baohiemxahoi.gov.vn", "evn.com.vn", "evnhanoi.vn", "evnspc.vn",
-            "vietcombank.com.vn", "bidv.com.vn", "vietinbank.vn", "agribank.com.vn",
+            "vietcombank.com.vn", "bidv.com.vn", "bidv.vn", "vietinbank.vn", "agribank.com.vn",
             "techcombank.com.vn", "mbbank.com.vn", "vpbank.com.vn", "acb.com.vn",
             "tpbank.vn", "sacombank.com.vn", "hdbank.com.vn", "vib.com.vn",
             "msb.com.vn", "ocb.com.vn", "shb.com.vn", "seabank.com.vn",

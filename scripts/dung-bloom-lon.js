@@ -20,7 +20,8 @@ const crypto = require('node:crypto');
 const readline = require('node:readline');
 const B = require('../backend/src/detect/blocklist-bloom');
 
-const GIAY_PHEP = new Set(['MIT', 'CC0-1.0', 'noi-bo']);
+/** `CERT-PL`: cert.pl/en/warning-list — dùng cho mọi mục đích, kể cả thương mại; không được tỏ ra là NASK/CERT Polska hợp tác (đọc 28/12/2026). */
+const GIAY_PHEP = new Set(['MIT', 'CC0-1.0', 'CERT-PL', 'noi-bo']);
 /** Điều khoản đọc ngày 28/12/2026: OpenPhish cấm dùng thương mại và phân phối lại; URLhaus miễn phí chỉ cho phi lợi nhuận. */
 const CAM = /openphish|urlhaus|abuse\.ch/i;
 const TRAN_BIT = 16_777_216;      // trần của bộ đọc trên Android và Node
@@ -30,6 +31,8 @@ const DOC_DONG = {
   'phishing-database': (d) => d,
   // vn-badsite-filter: dạng hosts "0.0.0.0 mien", dạng adblock "||mien^", hoặc tên miền trần.
   'vn-badsite-filter': (d) => d.replace(/^(?:0\.0\.0\.0|127\.0\.0\.1)\s+/, '').replace(/^\|\|/, '').replace(/\^.*$/, ''),
+  // CERT Polska: mỗi dòng một tên miền.
+  'cert-pl': (d) => d,
   'noi-bo': (d) => d,
 };
 
