@@ -128,7 +128,14 @@ test('kể chuyện khi cuộn: KHÔNG có JS (hay tắt chuyển động) vẫn
     if (/opacity:\s*1\b/.test(m[0]) || bo.startsWith('@') || bo.startsWith('from') || bo.startsWith('to')) continue;
     assert.ok(bo.split(',').every((s) => s.trim().startsWith('.dong')), `luật ẩn không nằm sau .dong: ${bo}`);
   }
-  assert.match(vi, /prefers-reduced-motion: reduce/, 'script phải tôn trọng tắt chuyển động');
+  const js = fs.readFileSync(path.join(__dirname, '..', 'public', 'gioi-thieu.js'), 'utf8');
+  assert.match(js, /prefers-reduced-motion: reduce/, 'script phải tôn trọng tắt chuyển động');
+  // Máy chủ thật chỉ cho `script-src 'self'`: script viết thẳng trong trang bị chặn mà không báo cho ai.
+  // Từ 25/9 đến 28/12/2026 phần chuyển động đã chết trên web thật theo đúng cách đó, vì bản phát triển nới luật này.
+  for (const [, thuoc, than] of vi.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
+    assert.match(thuoc, /src="\/gioi-thieu\.js"/); assert.strictEqual(than, '');
+  }
+  assert.match(vi, /<script src="\/gioi-thieu\.js"/);
   // Mọi câu của kịch bản cuộc gọi đều có trong HTML (không sinh bằng script).
   for (const cau of CHU.vi.c1Loi) assert.ok(vi.includes(cau.replace(/"/g, '&quot;')), cau);
 });
