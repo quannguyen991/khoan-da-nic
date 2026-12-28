@@ -21,7 +21,10 @@ module.exports = {
                                //   MAN_COLD_APPROACH, FIN_UNORDERED_PARCEL, FIN_RECEIPT_SCREENSHOT, FIN_CHARITY_PLEA)
                                // 1.5.0 (28/12/2026): 77 — thêm DEV_NFC_CARD_TAP, FIN_SPLIT_TRANSFER_EVASION,
                                //   WEB_BITB_OR_OAUTH_SPOOF, ID_FORGED_LEGAL_DOC; cả bốn `direct-only`, lời nhắc AI không đổi
-  RULE_VERSION: '3.1.0',       // cap nhóm + 38 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+  RULE_VERSION: '3.2.0',       // cap nhóm + 38 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+                               // 3.2.0 (28/12/2026): thêm mẫu câu cho tám thủ đoạn mà 43 tin mới soạn cho thấy luật còn im (quét mã
+                               //   để "nhận hoàn tiền", người mua ở xa gửi link, vào chỗ kín gặp "cán bộ", góp quỹ rủ thêm người,
+                               //   thẻ quà gọi tên hãng…). Không đổi trọng số, ngưỡng, tổ hợp, chốt chặn, danh sách tín hiệu.
                                // 3.1.0 (28/12/2026): BẰNG CHỨNG NGOÀI CHỮ. Tên miền dựng trên nền dùng chung và giả thương hiệu trong
                                //   đường dẫn, mã QR dẫn sang trang đăng nhập, tệp PDF (`pdf-forensics.js`). Không đổi trọng số,
                                //   ngưỡng, tổ hợp, chốt chặn, danh sách 77 tín hiệu.

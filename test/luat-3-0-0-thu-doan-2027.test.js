@@ -28,6 +28,14 @@ test('tin lành và tin cảnh báo cùng chủ đề không bị báo thêm', (
   for (const m of MAU.filter((x) => x.muc_do === 'CHUA_THAY')) assert.ok(!m.kq.maLyDo.some((i) => MOI.includes(i)), m.id);
 });
 
+test('tin mới 28/12: không tin lừa nào bị im lặng, tin lành không bị báo thêm', () => {
+  const ds = fs.readFileSync(path.join(__dirname, '../eval/kich-ban-2027/tin-moi-28-12.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+  const muc = (m) => analyze({ vanBan: m.noi_dung }).nhan;
+  assert.deepStrictEqual(ds.filter((m) => m.muc_do !== 'CHUA_THAY' && muc(m) === 'CHUA_THAY').map((m) => m.id), []);
+  // Có từ trước: người mua xin mã QR để trả tiền hàng. Thêm cụm để tắt là tặng kẻ lừa một câu thần chú (§12).
+  assert.deepStrictEqual(ds.filter((m) => m.muc_do === 'CHUA_THAY' && muc(m) !== 'CHUA_THAY').map((m) => m.id), ['tm2-lanh-01']);
+});
+
 test('bốn mã mới: đúng nhóm, đúng trọng số, không vào lời nhắc AI', () => {
   const mong = { DEV_NFC_CARD_TAP: ['device', 26], FIN_SPLIT_TRANSFER_EVASION: ['money', 20], WEB_BITB_OR_OAUTH_SPOOF: ['web', 18], ID_FORGED_LEGAL_DOC: ['identity', 12] };
   for (const [id, [g, w]] of Object.entries(mong)) {

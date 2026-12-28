@@ -48,6 +48,16 @@ const EP_THEM = w('giữ bí mật|(?:không được|đừng|cấm) (?:báo|nó
 const VI = '(?<![a-z0-9])(?:t[a-z1-9]{33}|0x[a-f0-9]{40})(?![a-z0-9])';
 const EP_VI = w('gấp|liền|lập tức|trước \\d+(?: ?h| giờ)?|trễ|đừng nói|bí mật|giữ kín|không được nói|công an|điều tra|kiểm sát|cơ quan|chứng minh|tạm giữ|lãi|lợi nhuận|suất|bị khoá|bị khóa|sắp khoá|sắp khóa');
 
+// ── Khối 28/12/2026 lần hai: soạn 28 tin lừa mới rồi mới đo, luật im lặng ở 6 tin. Năm mẫu dưới vá theo thủ đoạn. ──
+const HOAN_TIEN = w('hoàn|hoàn lại|hoàn trả|tiền thừa|thu thừa|nhận lại|truy lĩnh|trả lại|trả thừa|bồi thường|đền bù');
+const QUET_MA_CUA_HO = w('quét(?: \\S+){0,3}? (?:mã|qr)(?: \\S+){0,3}? (?:em|cháu|con|tôi|bên em|bên cháu|bên mình)(?: \\S+){0,2}? (?:gửi|đưa|chụp)');
+const TIEN_TU_XA = w('(?:chuyển|gửi|bắn)(?: \\S+){0,3}? (?:từ|bên|ở) (?:nước ngoài|mỹ|úc|đức|nhật|hàn|đài loan|singapore)|kiều hối|western union|moneygram|chuyển tiền quốc tế');
+const DIEN_DE_NHAN = w('(?:bấm|vào|mở|nhấn)(?: \\S+){0,3}? (?:link|đường dẫn)|điền|nhập');
+const CHO_KIN = w('phòng kín|chỗ kín|(?:đóng|khoá|khóa)(?: \\S+){0,2}? cửa|(?:thuê|vào|ra)(?: \\S+){0,2}? (?:khách sạn|nhà nghỉ)|(?:ngồi|ở|vào)(?: \\S+){0,2}? (?:một mình|phòng riêng)');
+const NGHE_CAN_BO = w('(?:nghe|gặp|làm việc với|chờ|theo)(?: \\S+){0,2}? (?:cán bộ|điều tra viên|công an|đồng chí|kiểm sát viên)|(?:cán bộ|điều tra viên|công an|đồng chí)(?: \\S+){0,3}? (?:hướng dẫn|làm việc|hỏi cung|lấy lời khai|gọi video)');
+const KEO_NGUOI = w('(?:kéo|rủ|mời|giới thiệu|lôi)(?: \\S+){0,2}? (?:thêm|được|đủ)(?: \\S+){0,2}? (?:người|bạn|thành viên)');
+const HUA_TRA = w('gấp (?:đôi|ba|bốn|\\d+)|hoa hồng|nhân (?:đôi|ba)|(?:trả|hoàn)(?: \\S+){0,2}? (?:lại|gốc)');
+
 const DIRECT = {
   // (1) Áp thẻ vào điện thoại: đọc được chip rồi "chuyển tiếp" sang máy kẻ gian để rút tiền
   DEV_NFC_CARD_TAP: [
@@ -62,16 +72,29 @@ const DIRECT = {
     ...HAI(w('(?:né|lách|qua mặt|tránh)(?: \\S+){0,4}? 24 ?(?:h|giờ|tiếng)'), [LENH_TIEN], [KHUYEN_DUNG]),
   ],
   FIN_TRANSFER_REQUEST: [
+    // Quét mã là TRẢ tiền. Không ai phải quét mã của người lạ để nhận tiền về.
+    ...HAI(QUET_MA_CUA_HO, [HOAN_TIEN], [w('trả tiền hàng|tiền hàng|tiền mặt')]),
+    ...HAI(KEO_NGUOI, [HUA_TRA, w('góp|nạp|đóng|chuyển|tham gia') ]),
     ...HAI(CHIA_NHO, [DUOI_NGUONG + '|' + TREO_24H, w('chuyển|ck|chuyển khoản')], [KHUYEN_DUNG]),
     ...HAI(w('chuyển tiền thi hành án|chuyển khoản cho(?: \\S+){0,6}? trước rồi'), []),
   ],
+  OFF_PRIZE_GIFT: [...HAI(QUET_MA_CUA_HO, [HOAN_TIEN], [w('trả tiền hàng|tiền hàng|tiền mặt')])],
+  OFF_INVESTMENT_GUARANTEE: [...HAI(KEO_NGUOI, [HUA_TRA, w('góp|nạp|đóng|chuyển|tham gia')])],
+  // Người "mua hàng" gửi link để người bán "nhận tiền": trang đó lấy đăng nhập ngân hàng.
+  CRED_BANK_LOGIN: [...HAI(TIEN_TU_XA, [DIEN_DE_NHAN, w('tài khoản|số thẻ|ngân hàng'), w('tiền nổi|nhận (?:được )?tiền|tiền (?:về|vào|mới)|để nhận|giải ngân|xác nhận')])],
+  ID_TAX_BENEFIT_IMPERSONATION: [...HAI(w('truy lĩnh|lương hưu|trợ cấp|bảo hiểm xã hội'), [w('(?:xin|đọc|cho|gửi|cung cấp)(?: \\S+){0,5}? (?:số thẻ|mã|otp|mật khẩu|ba số|3 số)')])],
+  MAN_ISOLATION: [...HAI(CHO_KIN, [NGHE_CAN_BO], [w('phòng khám|bệnh viện|xét nghiệm')])],
   MAN_SECRECY: [
     ...HAI(w('(?:đừng|không được|khỏi) (?:nói|báo|kể)(?: \\S+){0,2}? (?:giao dịch viên|nhân viên ngân hàng|ngân hàng|con cái|con cháu)')),
   ],
   MAN_COVER_STORY: [
     ...HAI(w('(?:ngân hàng|giao dịch viên|nhân viên|họ)(?: \\S+){0,2}? hỏi thì(?: \\S+){0,3}? (?:bảo|nói|trả lời|khai)'), [LENH_TIEN + '|' + TIEN]),
   ],
+  // Bảo gỡ lớp bảo vệ của máy rồi cài thứ khác
+  DEV_INSTALL_APK_UNKNOWN: [...HAI(w('(?:gỡ|tắt|xoá|xóa)(?: \\S+){0,3}? (?:diệt virus|play protect|bảo vệ|bảo mật)'), [w('(?:cài|tải|mở)(?: \\S+){0,3}? (?:cái|app|ứng dụng|file|phần mềm|link)')], [w('nâng cấp gói')])],
   FIN_CASH_COURIER: [
+    // Người thân "bị giữ", người lạ nhận tiền mặt "nộp hộ"
+    ...HAI(w('mang|đem|cầm|gom|đưa') + '[^.]{0,20}' + TIEN + '[^.]{0,60}' + w('(?:cho|để) (?:cháu|em|anh|tôi|người)(?: \\S+){0,3}? (?:nộp|lo|đóng|bảo lãnh|chạy)'), [w('bị (?:giữ|bắt|tạm giữ)|đồn|tai nạn|đánh nhau|cấp cứu|bãi nại')]),
     ...HAI(w('đưa (?:cho )?(?:người|cán bộ|nhân viên)(?: \\S+){0,6}? (?:giữ hộ|giữ giùm|niêm phong|kiểm đếm)'), [w('tiền mặt|vàng|sổ tiết kiệm')]),
   ],
   // (3) Phần mềm điều khiển hợp pháp, chia sẻ màn hình
@@ -93,6 +116,8 @@ const DIRECT = {
   // Gửi giấy tố tụng tức là đang tự nhận làm cơ quan tố tụng, dù không nói "tôi là công an".
   ID_AUTHORITY_IMPERSONATION: [
     ...HAI(GIAY_TO_TUNG, [GUI_QUA_MANG, EP_THEM]),
+    // Bảo vào chỗ kín để "cán bộ" làm việc: bắt cóc qua mạng.
+    ...HAI(CHO_KIN, [NGHE_CAN_BO], [w('phòng khám|bệnh viện|xét nghiệm')]),
   ],
   // (5) Ví tiền mã hoá đi kèm lời giục, dặn giấu, mượn danh cơ quan hoặc hứa lãi
   FIN_CRYPTO_TRANSFER: [
