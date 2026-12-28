@@ -1,0 +1,273 @@
+/*
+ * ══════════════ BỐ CỤC TỪNG MÀN — 28/12/2026 ══════════════
+ * Phần 1: chỗ cuộn, dùng cho mọi khổ. Phần 2: máy tính, từ 1024px (khung và trang chủ ở components/MayTinh.tsx).
+ * Tệp này KHÔNG nằm trong @layer nên thắng các lớp Tailwind đặt cho điện thoại; vì vậy ở đây chỉ xếp chỗ,
+ * không đổi màu hay cỡ nút (màu: kinh.css, sàn chạm: public/vung-cham-san.css).
+ */
+
+/*
+ * ⚠️ MÀN DÀI PHẢI CUỘN ĐƯỢC. Vỏ app cao đúng 100dvh và `overflow: hidden`; màn nào không tự khai chỗ cuộn
+ * thì phần dưới bị cắt mất. Đo 28/12/2026: số tổng đài ngân hàng cao 2.559px mà không cuộn được, bác chỉ
+ * thấy 3 ngân hàng đầu; ra-đa, kiểm tra trước khi đi, hồ sơ 72 giờ cũng vậy. Canh bởi test/bo-cuc.test.js.
+ */
+.vo-app { --rong: 36rem; }
+.vo-app > .mx-auto:not(.absolute), .vo-app > .min-h-screen {
+  flex: 1 1 0;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  padding-inline: max(1rem, calc((100% - var(--rong)) / 2));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+/* Tiêu đề được đặt focus bằng mã để trình đọc màn hình đọc trước; không phải chỗ bấm nên không vẽ viền. */
+.vo-app[data-man="warning"] h1:focus { outline: none !important; box-shadow: none !important; }
+
+/* Lời giải thích gập lại: nút mở trông như một dòng chữ, vẫn đủ 52px để chạm. */
+.giai-thich > summary { display: inline-flex !important; align-items: center; gap: 0.25rem; min-height: 52px; cursor: pointer; list-style: none; color: #5b21b6; font-size: 1rem; font-weight: 700; }
+.giai-thich > summary::-webkit-details-marker { display: none; }
+.giai-thich > summary svg { transition: transform 160ms; }
+.giai-thich[open] > summary svg { transform: rotate(90deg); }
+.giai-thich > div { display: flex; flex-direction: column; gap: 0.5rem; padding-bottom: 0.5rem; font-size: 1rem; line-height: 1.55; color: var(--color-ink-2); }
+/* Hai số của một ngân hàng nằm cạnh nhau khi đủ chỗ. */
+.so-nh { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 0.5rem; }
+
+/*
+ * Lịch sử: mỗi lượt một ô, biểu tượng và nút ở trên, nội dung chiếm trọn bề ngang ở dưới. Xếp cùng một hàng
+ * thì ở khổ 375px nhãn mức gãy thành ba dòng và ngày đè lên nút lưu (thấy 28/12/2026).
+ */
+.ds-lich-su { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr)); }
+.ds-lich-su > .col-span-2 { grid-column: 1 / -1; }
+.dong-lich-su { flex-wrap: wrap; align-content: flex-start; gap: 0.5rem 0; padding: 0.625rem; }
+.dong-lich-su > div:nth-child(1) { width: 2.25rem; }
+.dong-lich-su > div:nth-child(2) { order: 3; flex: 1 0 100%; }
+.dong-lich-su > div:nth-child(2) > div { flex-wrap: wrap; }
+.dong-lich-su > div:nth-child(3) { margin-left: auto; gap: 0; }
+.dong-lich-su h3 { font-size: 1.0625rem; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+
+.mt-linh-vat { display: none; }
+
+/* Máy hẹp: bớt lề trong ô để từ dài ("notifications") không gãy giữa chừng. */
+@media (max-width: 359px) { .o-viec { padding: 0.625rem; } }
+
+@media (min-width: 1024px) {
+  .vo-app { --rong: 66rem; --ben: 16.5rem; touch-action: auto !important; }
+  .vo-app[data-ben] { padding-left: var(--ben); }
+  .vo-app[data-ben] > .absolute.inset-0 { left: var(--ben); }
+  .vo-app * { scrollbar-width: thin; scrollbar-color: #b79bee transparent; }
+  /* Chuột có trạng thái rê; điện thoại thì không. */
+  .vo-app :is(.nut-tim, .nut-do, .nut-xanh, .nut-lam, .nut-vang, .nut-trang, .nut-toi):hover:not(:disabled) { filter: brightness(1.05) saturate(1.06); }
+  .vo-app button.kinh:hover { background-color: #f1e8ff; }
+  .vo-app .o-viec:hover { transform: translateY(-3px); }
+  .vo-app :is(button, a, summary, input, textarea):focus-visible { outline: 3px solid #5b21b6; outline-offset: 3px; }
+  .vo-app[data-man="warning"] :is(button, a, summary):focus-visible { outline-color: #fff; }
+
+  /* ─── Mục lục bên trái ─── */
+  [tabindex="-1"]:focus { outline: none; }
+  .mt-ben {
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: var(--ben);
+    padding: 1.125rem 0.875rem;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.78), rgb(246 239 255 / 0.62));
+    box-shadow: 1px 0 0 rgb(124 58 237 / 0.16), 18px 0 34px -30px rgb(76 29 149 / 0.6);
+    overflow-y: auto;
+  }
+  .mt-hieu { display: flex; align-items: center; gap: 0.625rem; padding: 0 0.625rem; border-radius: 18px; color: #2b1064; font-weight: 700; }
+  .mt-hieu img { width: 2.25rem; height: 2.25rem; border-radius: 12px; }
+  .mt-hieu span { font-size: 1.3rem; }
+  .mt-muc { display: flex; flex: 1; flex-direction: column; gap: 0.125rem; }
+  .mt-muc button { display: flex; flex-shrink: 0; align-items: center; gap: 0.75rem; padding: 0 0.875rem; border-radius: 18px; color: #3b1a78; font-weight: 600; text-align: left; transition: background-color 140ms; }
+  .mt-muc button span { font-size: 1rem; }
+  .mt-muc button:hover { background: rgb(158 118 234 / 0.16); }
+  .mt-muc button[aria-current] {
+    color: var(--color-ink);
+    font-weight: 700;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 46%), linear-gradient(100deg, #9e76ea, #ad8af0 50%, #9e76ea);
+    box-shadow: 0 0 0 1px #8157d6, 0 10px 18px -12px rgb(90 30 160 / 0.7);
+  }
+  /* Vẽ bằng <img>, không bằng url() trong CSS: CSS này còn được chép sang màn chạy không mạng. */
+  .mt-linh-vat { position: absolute; right: var(--le); bottom: 1.5rem; z-index: 55; display: none; width: 19rem; pointer-events: none; }
+  .mt-gap { display: flex; flex-direction: column; gap: 0.5rem; }
+  .mt-gap button { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0 0.875rem; font-weight: 700; }
+
+  /* ─── Trang chủ: bàn kiểm tra ─── */
+  .mt-nha { flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 1.25rem max(2.25rem, calc((100% - 74rem) / 2)) 2rem; user-select: text; }
+  .mt-nha h1 { font-size: 2.35rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; color: #2b1064; }
+  .mt-chao { position: relative; padding-right: 19rem; display: flex; align-items: flex-end; min-height: 5.75rem; padding-bottom: 1.125rem; }
+  /* Linh vật ngồi trên mép thẻ "Nhà mình": chỗ đó trống ở cả hai thứ tiếng, tên màn dài mấy cũng không đụng. */
+  .mt-chao img { position: absolute; right: 6.5rem; bottom: -1.1rem; z-index: 2; height: 8rem; pointer-events: none; }
+  .mt-ban { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1.25rem; align-items: start; }
+  .mt-trai, .mt-phai { display: flex; flex-direction: column; gap: 1.25rem; }
+  .mt-o { display: flex; flex-direction: column; border-radius: 30px; padding: 0.5rem; }
+  .mt-o:focus-within { box-shadow: 0 0 0 2px #7c4fd6, 0 0 0 7px rgb(158 118 234 / 0.24), 0 22px 40px -22px rgb(76 29 149 / 0.5); }
+  .mt-o[data-keo] { box-shadow: 0 0 0 3px #5b21b6, 0 0 0 9px rgb(158 118 234 / 0.35); }
+  .mt-o textarea { width: 100%; min-height: clamp(9rem, 34vh, 21rem); resize: none; border-radius: 24px; padding: 1rem 1.125rem; font-size: 1.25rem; line-height: 1.6; color: var(--color-ink); background: transparent; outline: none !important; }
+  .mt-o textarea:focus { box-shadow: none; }
+  .mt-o textarea::placeholder { color: var(--color-placeholder); opacity: 1; }
+  .mt-anh { display: flex; align-items: center; gap: 0.75rem; margin: 0 1rem 0.75rem; }
+  .mt-anh img { max-height: 9rem; max-width: 60%; border-radius: 16px; box-shadow: 0 0 0 1px rgb(124 58 237 / 0.3); }
+  .mt-anh button { display: grid; place-items: center; }
+  .mt-viec { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem; border-top: 1px solid rgb(124 58 237 / 0.14); padding: 0.625rem; }
+  .mt-viec button { display: flex; flex-shrink: 0; align-items: center; gap: 0.5rem; padding: 0 1.125rem; font-weight: 700; }
+  /* Dưới 9rem thì câu gợi ý xuống dòng riêng, không bị bóp thành cột một chữ (đo ở 1280px). */
+  .mt-viec p { flex: 1 1 9rem; min-width: 9rem; padding: 0 0.375rem; font-size: 0.9375rem; line-height: 1.35; color: var(--color-ink-2); }
+  .mt-viec p[data-loi] { font-weight: 700; color: #a11212; }
+  .mt-viec .nut-tim { margin-left: auto; padding: 0 1.5rem; }
+  .mt-congcu { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.875rem; }
+  .mt-congcu button { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; border-radius: 24px; padding: 1rem; font-weight: 700; text-align: left; color: var(--color-ink); transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .mt-congcu button:hover { transform: translateY(-3px); }
+  .mt-the { display: flex; flex-direction: column; gap: 0.625rem; border-radius: 28px; padding: 1.125rem; }
+  .mt-the h2 { font-size: 1.125rem; font-weight: 700; color: #2b1064; }
+  .mt-the > p { font-size: 1rem; color: var(--color-ink-2); }
+  .mt-the > .nut-trang { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0 1rem; font-weight: 700; }
+  .mt-the .mt-nguoi { display: flex !important; justify-content: flex-start !important; text-align: left; align-items: center; gap: 0.75rem; border-radius: 20px; }
+  .mt-nguoi > .nut-xanh { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; flex-shrink: 0; border-radius: 999px; }
+  .mt-nguoi b, .mt-luot b { display: block; font-weight: 700; color: var(--color-ink); }
+  .mt-nguoi span span { font-size: 1.0625rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-ink-2); }
+  .mt-luot { display: flex; align-items: center; gap: 0.5rem; margin: 0 -0.5rem; padding: 0.375rem 0.5rem; border-radius: 16px; text-align: left; color: #6d28d9; }
+  .mt-luot:hover { background: rgb(158 118 234 / 0.14); }
+  .mt-luot > span { flex: 1; min-width: 0; }
+  .mt-luot b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mt-luot span span { font-size: 0.9375rem; font-weight: 700; color: #03543a; }
+  .mt-luot span span[data-muc="CAO"] { color: #a11212; }
+  .mt-luot span span[data-muc="NGHI_NGO"] { color: #8a4b00; }
+
+  /* ─── Các màn khác: tên màn sát trái, nội dung trải theo cột ─── */
+  .vo-app[data-ben] .dau-man h1, .vo-app[data-ben] .dau-chinh { font-size: 2rem; line-height: 1.25; }
+  .vo-app[data-ben] > .flex-1:not(.mt-nha) { padding: 1.75rem max(2.25rem, calc((100% - var(--rong)) / 2)) 2.5rem; }
+  .vo-app[data-ben] > .mx-auto:not(.absolute) { padding: 1.75rem max(2.25rem, calc((100% - var(--rong)) / 2)) 2.5rem; }
+  /* `%` của màn phủ tính theo cả vỏ app, nên phải trừ mục lục. */
+  .vo-app[data-ben] > .absolute.inset-0 { padding: 1.75rem max(2.25rem, calc((100% - var(--ben) - var(--rong)) / 2)) 2.5rem; }
+  .vo-app[data-ben] .dau-chinh { padding-inline: 0; }
+
+  .vo-app[data-ben] > .absolute.inset-0 { align-items: stretch; }
+  .vo-app[data-ben] > .absolute.inset-0 > :is(div, details, section) { max-width: none; margin-inline: 0; }
+
+  /*
+   * KHÔNG CÓ THANH NGANG DÀI (người dùng chốt 28/12/2026). Lưới ô ba bốn cột; nút và ô nhập đứng một mình
+   * dừng ở 26rem dù cột chứa nó rộng tới đâu. Canh bởi test/bo-cuc.test.js.
+   */
+  .luoi-o { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: 0.875rem; }
+  .luoi-o > :only-child { grid-column: auto; }
+  .vo-app[data-ben] :is(.nut-tim, .nut-do, .nut-xanh, .nut-lam, .nut-trang, .o-nhap).w-full:not(textarea) { max-width: 26rem; }
+  .thanh-gon { max-width: 30rem; }
+  .hai-cot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  .hai-cot > .luoi-o, .hai-cot > * > .luoi-o { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+
+  /* Cài đặt: các nhóm chảy thành cột như một trang tuỳ chọn. */
+  .vo-app[data-man="settings"] > .absolute > div { display: block; padding: 0; max-width: none; columns: 19rem; column-gap: 1.5rem; }
+  .vo-app[data-man="settings"] > .absolute > div > * { break-inside: avoid; margin-bottom: 1.25rem; }
+  .vo-app[data-man="settings"] > .absolute > div > header { column-span: all; margin-bottom: 0.25rem; }
+
+  /*
+   * Màn nhiều thẻ cao thấp khác nhau: chảy thành hai cột như trang báo. Vỏ app tự cuộn, gốc màn cao theo
+   * nội dung (gốc mà bị ghìm chiều cao thì cột sẽ tràn sang ngang thay vì chia đều).
+   */
+  .vo-app:is([data-man="ra_da_thu_doan"], [data-man="ban_phim"], [data-man="mat_khau_gia_dinh"], [data-man="notifications"], [data-man="ho_so_72h_xuat"]) { display: block; overflow-y: auto !important; }
+  .vo-app:is([data-man="ra_da_thu_doan"], [data-man="ban_phim"], [data-man="mat_khau_gia_dinh"], [data-man="notifications"], [data-man="ho_so_72h_xuat"]) > :is(.mx-auto, .absolute.inset-0) {
+    position: static;
+    display: block;
+    height: auto;
+    overflow: visible;
+    columns: 2;
+    column-gap: 1.25rem;
+    background: none;
+  }
+  .vo-app:is([data-man="ra_da_thu_doan"], [data-man="ban_phim"], [data-man="mat_khau_gia_dinh"], [data-man="notifications"], [data-man="ho_so_72h_xuat"]) > :is(.mx-auto, .absolute.inset-0) > * { break-inside: avoid; max-width: none; margin-block: 0 1.25rem; }
+  .vo-app > :is(.mx-auto, .absolute.inset-0) > :is(header, div:has(> header)) { column-span: all; grid-column: 1 / -1; max-width: none; }
+
+  /* Mục lục nhỏ bên trái, mục đang mở chiếm cột phải. */
+  .vo-app:is([data-man="tien_ich"], [data-man="cap_cuu_60"]) > main.mx-auto { display: grid; grid-template-columns: 21rem minmax(0, 1fr); grid-auto-rows: max-content; align-items: start; gap: 0.75rem 1.25rem; }
+  .vo-app[data-man] > main.mx-auto > section:has(> h2 > button[aria-expanded="false"]) { grid-column: 1; }
+  .vo-app[data-man] > main.mx-auto > section:has(> h2 > button[aria-expanded="true"]) { grid-column: 2; grid-row: 2 / span 14; }
+  .vo-app[data-man="cap_cuu_60"] > main.mx-auto > div { grid-column: 1; grid-template-columns: 1fr; }
+  .vo-app[data-man="cap_cuu_60"] > main.mx-auto > p { grid-column: 1; }
+  .vo-app[data-man="cap_cuu_60"] main.mx-auto .kinh .kinh { box-shadow: 0 0 0 1px rgb(124 58 237 / 0.2); }
+
+  /* Số ngân hàng: lưới thẻ, liếc một cái là thấy hết. */
+  .vo-app[data-ben] .ds-nh { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
+  .vo-app[data-ben] .ds-nh > :is(p, label) { grid-column: 1 / -1; }
+
+  /* Lịch sử: mỗi lượt một ô, biểu tượng và nút ở trên, nội dung ở dưới. */
+  .vo-app[data-man="history"] > .flex-1 { display: grid; grid-template-columns: 26rem minmax(0, 1fr); grid-auto-rows: max-content; column-gap: 1rem; }
+  .vo-app[data-man="history"] > .flex-1 > :not(.loc-lich-su, .loc-lich-su + *) { grid-column: 1 / -1; }
+  .vo-app[data-man="history"] > .flex-1 > .loc-lich-su { width: auto; margin-inline: 0; }
+  .vo-app[data-man="history"] .ds-lich-su { grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); max-width: none; gap: 1rem; }
+  .vo-app[data-man="history"] :is(.max-w-4xl) { max-width: none; }
+  .vo-app[data-man="history"] .dong-lich-su { padding: 1rem; }
+
+  /* Gia đình: người thân bên trái, số khẩn cấp bên phải. */
+  .vo-app[data-man="family"] .max-w-5xl { max-width: none; }
+
+  /* Trước khi đi: chọn việc bên trái, trả lời bên phải. */
+  .vo-app[data-man="kiem_tra_truoc_khi_di"] .luoi-di { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.25rem; align-items: start; }
+  .vo-app[data-man="kiem_tra_truoc_khi_di"] .luoi-di > * { grid-column: 1; }
+  .vo-app[data-man="kiem_tra_truoc_khi_di"] .luoi-di > .cot-hoi { grid-column: 2; grid-row: 1 / span 8; }
+
+  /* Đang bị ai gọi, Trung tâm bảo vệ: đúng sáu ô, ba cột hai hàng. */
+  .vo-app[data-ben]:is([data-man="hoi_nhanh"], [data-man="trung_tam_bao_ve"]) .luoi-o { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .vo-app[data-ben]:is([data-man="hoi_nhanh"], [data-man="trung_tam_bao_ve"]) .luoi-o > .o-viec { min-height: 9.5rem; padding: 1.25rem; border-radius: 28px; }
+  .vo-app[data-man="hoi_nhanh"] .w-full { margin-inline: auto; }
+  .vo-app[data-man="hoi_nhanh"] .hoi-buoc { justify-content: flex-start; gap: 0.5rem; }
+  .vo-app[data-man="hoi_nhanh"] .hoi-buoc > div { width: 100%; max-width: 44rem; margin-inline: auto; }
+  .vo-app[data-man="hoi_nhanh"] .tra-loi { display: grid; grid-template-columns: 1fr 1fr; }
+  .vo-app[data-ben][data-man="hoi_nhanh"] .nut-do.w-full { max-width: 33rem; }
+  .vo-app[data-ben]:is([data-man="cuu_giu"], [data-man="family"], [data-man="settings"], [data-man="notifications"]) .luoi-o { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vo-app[data-man="trung_tam_bao_ve"] main > :is(p, details, [role="status"]) { width: fit-content; max-width: 100%; }
+
+  /* Nói: quả cầu bên trái, chữ và nút bên phải. */
+  .vo-app[data-man="voice"] > .flex-1 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto auto 1fr; column-gap: 3rem; }
+  .vo-app[data-man="voice"] > .flex-1 > :nth-child(1) { grid-column: 1 / -1; }
+  .vo-app[data-man="voice"] > .flex-1 > :nth-child(2) { grid-column: 1; grid-row: 2 / -1; align-self: center; }
+  .vo-app[data-man="voice"] > .flex-1 > :nth-child(3) { grid-column: 2; grid-row: 3; max-width: none; }
+  .vo-app[data-man="voice"] > .flex-1 > :nth-child(4) { grid-column: 2; grid-row: 4; margin: 0; }
+
+  .vo-app[data-man="voice"] > .flex-1 .justify-start { justify-content: center; }
+
+  /* ─── Cảnh báo ─── */
+  .vo-app[data-man="warning"] > .absolute.inset-0 { padding: 1.25rem max(2.5rem, calc((100% - 72rem) / 2)) 1.25rem; }
+  .vo-app[data-man="warning"] > .absolute.inset-0 > .max-w-md { max-width: none; }
+  /* ⚠️ §HĐ luật 3: nhãn và phần "CHƯA kiểm được" cùng cỡ chữ. Đừng phóng riêng nhãn ở đây. */
+
+  /* Mức vừa và thấp: bên trái là kết luận, bên phải là việc làm tiếp. */
+  .vo-app[data-man="warning"] > .absolute.inset-0:not([data-gap]) { display: grid; grid-template-columns: minmax(0, 40rem) 26rem; grid-template-rows: auto 1fr; justify-content: center; align-items: start; column-gap: 3.5rem; }
+  .vo-app[data-man="warning"] > .absolute.inset-0:not([data-gap]) > :nth-child(2) { grid-column: 1 / -1; }
+  .vo-app[data-man="warning"] > .absolute.inset-0:not([data-gap]) > :nth-child(3) { grid-column: 1; margin-block: auto; }
+  .vo-app[data-man="warning"] > .absolute.inset-0:not([data-gap]) > :nth-child(4) { grid-column: 2; position: sticky; top: 1rem; margin-block: auto; }
+
+  /* Mức cao: nhãn và lệnh chạy ngang hết màn, việc phải làm cột trái, lý do cột phải. */
+  .vo-app[data-man="warning"] > [data-gap] > :nth-child(3) { display: block; columns: 2; column-gap: 1.5rem; margin-block: 0; }
+  .vo-app[data-man="warning"] > [data-gap] > :nth-child(3) > * { break-inside: avoid; margin-top: 0; margin-bottom: 0.875rem; }
+  .vo-app[data-man="warning"] > [data-gap] > :nth-child(3) > :is(h1, h1 ~ p) { column-span: all; max-width: none; margin-inline: auto; margin-bottom: 0.5rem; }
+  .vo-app[data-man="warning"] > [data-gap] > :nth-child(3) .aspect-square { width: 7.5rem; }
+  /* §4.6 — lối ra luôn nằm trong tầm mắt, không phải cuộn mới thấy. */
+  .vo-app[data-man="warning"] > [data-gap] > :nth-child(4):not(:has(> :nth-child(3))) { position: sticky; bottom: 0; flex-direction: row; border-radius: 34px; padding: 0.5rem; background: rgb(52 10 26 / 0.72); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22), 0 18px 34px -16px rgb(0 0 0 / 0.7); }
+}
+
+@media (min-width: 1200px) {
+  /* Màn ngắn: một cột đọc vừa mắt, linh vật ngồi bên phải. */
+  .vo-app[data-ben]:is([data-man="chia_khoa"], [data-man="ghep_con_chau"], [data-man="quet_qr"], [data-man="soi_anh"], [data-man="theo_doi_72h"], [data-man="doi_phan_ung"], [data-man="quy_tac_gia_dinh"], [data-man="con_cai_giup"], [data-man="ho_so_vu_viec"], [data-man="add_family"], [data-man="account"], [data-man="profile"], [data-man="privacy"], [data-man="device_data"], [data-man="cuu_giu"], [data-man="cong_dong"], [data-man="gop_y"]) {
+    --le: max(2.25rem, calc((100vw - var(--ben) - var(--rong)) / 2));
+  }
+  .vo-app[data-ben]:is([data-man="chia_khoa"], [data-man="ghep_con_chau"], [data-man="quet_qr"], [data-man="soi_anh"], [data-man="theo_doi_72h"], [data-man="doi_phan_ung"], [data-man="quy_tac_gia_dinh"], [data-man="con_cai_giup"], [data-man="ho_so_vu_viec"], [data-man="add_family"], [data-man="account"], [data-man="profile"], [data-man="privacy"], [data-man="device_data"], [data-man="cuu_giu"], [data-man="cong_dong"], [data-man="gop_y"]) > :is(.flex-1, .mx-auto, .absolute.inset-0):not(aside) {
+    padding-inline: var(--le) calc(var(--le) + 22rem);
+  }
+  .vo-app[data-ben]:is([data-man="chia_khoa"], [data-man="ghep_con_chau"], [data-man="quet_qr"], [data-man="soi_anh"], [data-man="theo_doi_72h"], [data-man="doi_phan_ung"], [data-man="quy_tac_gia_dinh"], [data-man="con_cai_giup"], [data-man="ho_so_vu_viec"], [data-man="add_family"], [data-man="account"], [data-man="profile"], [data-man="privacy"], [data-man="device_data"], [data-man="cuu_giu"], [data-man="cong_dong"], [data-man="gop_y"]) > .mt-linh-vat { display: block; }
+}
+
+/* Máy tính nhỏ, cửa sổ chia đôi: ô dán chiếm hết bề ngang, hai thẻ bên phải xuống dưới nằm cạnh nhau. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .vo-app { --ben: 14.5rem; }
+  .mt-ban { grid-template-columns: 1fr; }
+  .mt-phai { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .mt-chao { padding-right: 10rem; }
+  .mt-chao img { right: 1.5rem; }
+  .mt-o textarea { min-height: 9rem; }
+}

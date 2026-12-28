@@ -81,7 +81,7 @@ export function ThuTinhHuong({ t, lang = 'vi' }: { t: (k: string) => string; lan
       : 'bg-slate-100 text-slate-800 border-slate-300');
 
   return (
-    <div className="bg-white rounded-[28px] p-5 sm:p-6 border border-slate-200/80 shadow-[0_14px_35px_rgba(30,41,59,0.07)]">
+    <div className="kinh rounded-[28px] p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-4">
         <div>
           <h3 className="text-[18px] font-black text-slate-900">{t('Thử 10 tình huống')}</h3>
@@ -93,7 +93,7 @@ export function ThuTinhHuong({ t, lang = 'vi' }: { t: (k: string) => string; lan
           data-vai-tro="nut-chinh"
           onClick={chayHet}
           disabled={chayTatCa}
-          className="min-h-[48px] px-5 py-3 bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white rounded-xl font-bold text-[15px] flex items-center gap-2 active:scale-95 transition-transform"
+          className="nut-tim min-h-[48px] px-5 py-3 rounded-[28px] font-bold text-[15px] flex items-center gap-2"
         >
           {chayTatCa ? <Loader2 size={18} className="animate-spin" /> : <Play size={18} />}
           <span>{chayTatCa ? `${t('Đang chạy')} ${xong}/10` : t('Chạy tất cả')}</span>
@@ -155,14 +155,14 @@ export function ThuTinhHuong({ t, lang = 'vi' }: { t: (k: string) => string; lan
                     onClick={() => chayMot(th)}
                     disabled={dangChay === th.ma || chayTatCa}
                     aria-label={t('Chạy lại')}
-                    className="px-3 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 disabled:opacity-50 text-slate-800 font-bold text-[14px]"
+                    className="nut-trang rounded-[28px] px-3 py-2 font-bold text-[14px]"
                   >
                     {dangChay === th.ma ? <Loader2 size={16} className="animate-spin" /> : <Play size={16} />}
                   </button>
                   <button
                     onClick={() => setMoRong(mo ? null : th.ma)}
                     aria-label={t('Xem chi tiết')}
-                    className="px-3 py-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800"
+                    className="nut-trang rounded-[28px] px-3 py-2"
                   >
                     {mo ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                   </button>
@@ -173,7 +173,7 @@ export function ThuTinhHuong({ t, lang = 'vi' }: { t: (k: string) => string; lan
                 <div className="border-t border-slate-200 bg-slate-50 p-4 flex flex-col gap-3">
                   <div>
                     <p className="text-[14px] font-black text-slate-600 mb-1">{t('Nội dung đem thử')}</p>
-                    <p className="text-[15px] text-slate-900 leading-snug bg-white rounded-2xl p-3 border border-slate-200">{th.noiDung}</p>
+                    <p className="kinh text-[15px] leading-snug rounded-[24px] p-3">{th.noiDung}</p>
                   </div>
 
                   <div>
@@ -194,7 +194,7 @@ export function ThuTinhHuong({ t, lang = 'vi' }: { t: (k: string) => string; lan
 
                   {/* §HĐ luật 3 — chuaKiem hiện ở mọi nơi có kết quả, không riêng màn của bác. */}
                   {chuaKiem.length > 0 && (
-                    <div className="bg-white border-2 border-slate-300 rounded-2xl p-3">
+                    <div className="kinh rounded-[24px] p-3">
                       <p className="text-[14px] font-black text-slate-800 mb-1 flex items-center gap-1.5">
                         <EyeOff size={16} /> {t('Những thứ chưa kiểm được')}
                       </p>

@@ -82,7 +82,7 @@ export function GhiLoiNhan({ t, onDaLuu }: { t: (s: string) => string; onDaLuu?:
         <button
           type="button"
           onClick={dung}
-          className="w-full min-h-[56px] rounded-[18px] bg-red-700 text-white font-black text-[17px] flex items-center justify-center gap-2 px-3 leading-snug"
+          className="nut-do w-full min-h-[56px] rounded-[28px] font-black text-[17px] flex items-center justify-center gap-2 px-3 leading-snug"
         >
           <Square size={20} aria-hidden="true" /> {t('Dừng ghi')} ({giay}/{TOI_DA_GIAY}s)
         </button>
@@ -90,7 +90,7 @@ export function GhiLoiNhan({ t, onDaLuu }: { t: (s: string) => string; onDaLuu?:
         <button
           type="button"
           onClick={() => { void batDau(); }}
-          className="w-full min-h-[56px] rounded-[18px] bg-[#1e1b4b] text-white font-black text-[17px] flex items-center justify-center gap-2 px-3 leading-snug"
+          className="nut-tim w-full min-h-[56px] rounded-[28px] font-black text-[17px] flex items-center justify-center gap-2 px-3 leading-snug"
         >
           <Mic size={20} aria-hidden="true" /> {trangThai === 'da_co' ? t('Ghi lại') : t('Bấm để ghi (tối đa 15 giây)')}
         </button>
@@ -100,14 +100,14 @@ export function GhiLoiNhan({ t, onDaLuu }: { t: (s: string) => string; onDaLuu?:
           <button
             type="button"
             onClick={() => { void new Audio(url).play().catch(() => undefined); }}
-            className="flex-1 min-h-[52px] rounded-[18px] border-2 border-[#2e1065] text-[#1e1b4b] font-bold text-[16px] flex items-center justify-center gap-2 px-3 leading-snug"
+            className="nut-trang rounded-[28px] flex-1 min-h-[52px] font-bold text-[16px] flex items-center justify-center gap-2 px-3 leading-snug"
           >
             <Play size={18} aria-hidden="true" /> {t('Nghe lại')}
           </button>
           <button
             type="button"
             onClick={() => { void xoa(); }}
-            className="min-h-[52px] px-4 rounded-[18px] border-2 border-rose-700 text-rose-800 font-bold text-[16px] flex items-center justify-center gap-2 leading-snug"
+            className="nut-trang text-[#a11212] rounded-[28px] min-h-[52px] px-4 font-bold text-[16px] flex items-center justify-center gap-2 leading-snug"
           >
             <Trash2 size={18} aria-hidden="true" /> {t('Xoá')}
           </button>

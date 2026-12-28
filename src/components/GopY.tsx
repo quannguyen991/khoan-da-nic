@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { ChevronLeft, Copy, Mail, MessageSquare, ShieldCheck } from 'lucide-react';
+import { Copy, Mail, ShieldCheck } from 'lucide-react';
 import type { ViewState } from '../App';
+import { DauMan, GiaiThich } from './DauMan';
 
 /**
  * Hộp thư nhận góp ý — đúng địa chỉ đã công khai trong chính sách riêng tư
@@ -31,7 +32,7 @@ function Oqa({ nhan, gia, doi }: { nhan: string; gia: string; doi: (v: string) =
         onChange={(e) => doi(e.target.value.slice(0, GIOI_HAN))}
         rows={3}
         aria-label={nhan}
-        className="w-full min-h-[96px] rounded-2xl border border-[#dcc7ff] bg-[#fcfaff] p-3 text-[15px] text-[#321379] outline-none focus:ring-2 focus:ring-[#c4a7ff] resize-none"
+        className="o-nhap w-full min-h-[96px] rounded-[22px] p-3 text-[15px] outline-none resize-none"
       />
       <span className="block text-right text-[14px] text-slate-500 mt-1">
         {gia.length}/{GIOI_HAN}
@@ -77,21 +78,8 @@ export function GopY({ t, setView }: { t: (s: string) => string; setView: (v: Vi
 
   return (
     <div className="p-4 pb-24 max-w-xl mx-auto overflow-y-auto">
-      <button type="button" onClick={() => setView('home')} className="min-h-[52px] flex items-center gap-1 text-[#321379] font-bold text-[15px]">
-        <ChevronLeft size={22} aria-hidden="true" /> {t('Quay lại')}
-      </button>
-
-      <div className="flex items-center gap-3 mt-2 mb-2">
-        <div className="w-12 h-12 rounded-2xl bg-[#f1e8ff] text-[#7c3aed] flex items-center justify-center">
-          <MessageSquare size={25} aria-hidden="true" />
-        </div>
-        <div>
-          <h1 className="text-[24px] font-black text-[#321379] leading-tight">{t('Góp ý cho Khoan Đã')}</h1>
-          <p className="text-[14px] text-slate-600">{t('Cho biết ý kiến để sửa cho dễ dùng hơn.')}</p>
-        </div>
-      </div>
-
-      <div className="rounded-3xl bg-white border border-[#e4d4ff] shadow-[0_10px_30px_rgba(91,33,182,0.10)] p-4 mt-5 space-y-5">
+      <DauMan ve={() => setView('home')} nhanVe={t('Quay lại')} veNha tieuDe={t('Góp ý cho Khoan Đã')} />
+      <div className="kinh rounded-[26px] p-4 mt-5 space-y-5">
         <div className="flex items-start gap-3">
           <ShieldCheck className="text-[#7c3aed] shrink-0 mt-0.5" size={22} aria-hidden="true" />
           <p className="text-[14px] text-[#51436f] leading-relaxed">
@@ -108,8 +96,8 @@ export function GopY({ t, setView }: { t: (s: string) => string; setView: (v: Vi
                 type="button"
                 aria-pressed={vaiTro === v.ma}
                 onClick={() => setVaiTro(v.ma)}
-                className={`min-h-[52px] rounded-2xl border text-[15px] font-bold ${
-                  vaiTro === v.ma ? 'bg-[#7c3aed] border-[#7c3aed] text-white' : 'bg-[#fcfaff] border-[#dcc7ff] text-[#321379]'
+                className={`min-h-[52px] rounded-full text-[15px] font-bold ${
+                  vaiTro === v.ma ? 'nut-tim' : 'nut-trang'
                 }`}
               >
                 {t(v.nhan)}
@@ -120,7 +108,7 @@ export function GopY({ t, setView }: { t: (s: string) => string; setView: (v: Vi
 
         <fieldset>
           <legend className="text-[15px] font-black text-[#321379] mb-2">{t('Dễ dùng đến mức nào?')}</legend>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {[1, 2, 3, 4, 5].map((n) => (
               <button
                 key={n}
@@ -128,8 +116,8 @@ export function GopY({ t, setView }: { t: (s: string) => string; setView: (v: Vi
                 aria-pressed={mucDe === n}
                 aria-label={`${n}/5`}
                 onClick={() => setMucDe(n)}
-                className={`flex-1 min-h-[52px] rounded-2xl border text-[16px] font-black ${
-                  mucDe === n ? 'bg-[#7c3aed] border-[#7c3aed] text-white' : 'bg-[#fcfaff] border-[#dcc7ff] text-[#321379]'
+                className={`flex-1 min-h-[52px] rounded-full text-[16px] font-black ${
+                  mucDe === n ? 'nut-tim' : 'nut-trang'
                 }`}
               >
                 {n}
@@ -143,8 +131,12 @@ export function GopY({ t, setView }: { t: (s: string) => string; setView: (v: Vi
         </fieldset>
 
         <Oqa nhan={t('Điều bạn thấy hữu ích nhất')} gia={huuIch} doi={setHuuIch} />
-        <Oqa nhan={t('Điều khó hiểu hoặc khó chịu')} gia={khoHieu} doi={setKhoHieu} />
-        <Oqa nhan={t('Bạn muốn Khoan Đã thêm gì?')} gia={mongMuon} doi={setMongMuon} />
+        <GiaiThich nhan={t('Viết thêm')}>
+          <div className="space-y-4">
+            <Oqa nhan={t('Điều khó hiểu hoặc khó chịu')} gia={khoHieu} doi={setKhoHieu} />
+            <Oqa nhan={t('Bạn muốn Khoan Đã thêm gì?')} gia={mongMuon} doi={setMongMuon} />
+          </div>
+        </GiaiThich>
 
         <div className="flex flex-col gap-2">
           <a
@@ -153,8 +145,8 @@ export function GopY({ t, setView }: { t: (s: string) => string; setView: (v: Vi
             onClick={(e) => {
               if (!coYKien) e.preventDefault();
             }}
-            className={`min-h-[52px] rounded-full flex items-center justify-center gap-2 font-bold text-white ${
-              coYKien ? 'bg-gradient-to-r from-[#9e76ea] to-[#7c3aed]' : 'bg-[#b8a6e0] pointer-events-none'
+            className={`min-h-[52px] rounded-full flex items-center justify-center gap-2 font-bold ${
+              coYKien ? 'nut-tim' : 'nut-tim opacity-60 pointer-events-none'
             }`}
           >
             <Mail size={18} aria-hidden="true" /> {t('Gửi bằng email')}
@@ -163,16 +155,14 @@ export function GopY({ t, setView }: { t: (s: string) => string; setView: (v: Vi
             type="button"
             onClick={saoChep}
             disabled={!coYKien}
-            className="min-h-[52px] rounded-full border border-[#dcc7ff] bg-white text-[#5b21b6] font-bold flex items-center justify-center gap-2 disabled:opacity-40"
+            className="nut-trang rounded-[28px] min-h-[52px] font-bold flex items-center justify-center gap-2"
           >
             <Copy size={18} aria-hidden="true" /> {t('Sao chép nội dung')}
           </button>
-          <p className="text-[14px] text-slate-600 leading-snug">
-            {t('Gửi tới')}: <span className="font-bold break-all">{EMAIL_GOP_Y}</span>
-          </p>
-          <p className="text-[14px] text-slate-600 leading-snug">
-            {t('Thư sẽ mở trong ứng dụng email của bác. Khoan Đã không lưu ý kiến này trên máy chủ.')}
-          </p>
+          <GiaiThich nhan={t('Gửi tới đâu?')}>
+            <p><b className="break-all">{EMAIL_GOP_Y}</b></p>
+            <p>{t('Thư sẽ mở trong ứng dụng email của bác. Khoan Đã không lưu ý kiến này trên máy chủ.')}</p>
+          </GiaiThich>
         </div>
 
         <div role="status" aria-live="polite">
@@ -185,7 +175,7 @@ export function GopY({ t, setView }: { t: (s: string) => string; setView: (v: Vi
             aria-label={t('Sao chép nội dung')}
             onFocus={(e) => e.currentTarget.select()}
             rows={6}
-            className="w-full min-h-[144px] rounded-2xl border border-[#dcc7ff] bg-[#fcfaff] p-3 text-[15px] text-[#321379] focus:ring-2 focus:ring-[#c4a7ff]"
+            className="o-nhap w-full min-h-[144px] rounded-[22px] p-3 text-[15px]"
           />
         )}
       </div>

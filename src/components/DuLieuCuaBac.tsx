@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ChevronLeft, Copy, Database, Download, Trash2 } from 'lucide-react';
+import { Copy, Database, Download, Trash2 } from 'lucide-react';
+import { DauMan } from './DauMan';
 
 /**
  * ═════ QUYỀN RIÊNG TƯ + DỮ LIỆU TRÊN THIẾT BỊ — LÀM THẬT (23/12/2026) ═════
@@ -70,19 +71,13 @@ export function xoaDaKiem(): boolean {
   } catch { return false; }
 }
 
-const THE = 'w-full max-w-[420px] bg-white rounded-[20px] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065]';
-const NUT = 'w-full min-h-[56px] px-4 py-3 rounded-2xl font-bold text-[16px] border-2 border-[#2e1065] flex items-center justify-center gap-2 active:scale-95 transition-transform';
+const THE = 'kinh w-full max-w-[420px] rounded-[26px] p-5';
+const NUT = 'w-full min-h-[56px] px-4 py-3 rounded-[28px] font-bold text-[16px] flex items-center justify-center gap-2 active:scale-95 transition-transform';
 
 function Khung({ t, tieuDe, quayLai, children }: { t: T; tieuDe: string; quayLai: () => void; children: React.ReactNode }) {
   return (
-    <div className="absolute inset-0 z-50 bg-[#f8f4ff] flex flex-col items-center gap-4 overflow-y-auto px-5 pt-6 pb-28">
-      <div className="w-full max-w-[420px]">
-        <button type="button" aria-label={t('Quay lại')} onClick={quayLai}
-          className="min-w-[52px] min-h-[52px] flex items-center justify-center bg-white rounded-full border-2 border-[#2e1065] text-[#4c1d95]">
-          <ChevronLeft size={24} aria-hidden="true" />
-        </button>
-      </div>
-      <h2 className="text-[26px] leading-snug font-black text-[#3b1d7d] text-center">{tieuDe}</h2>
+    <div className="absolute inset-0 z-50 nen-kinh flex flex-col items-center gap-4 overflow-y-auto px-5 pt-6 pb-28">
+      <div className="w-full max-w-[420px]"><DauMan ve={quayLai} nhanVe={t('Quay lại')} tieuDe={tieuDe} /></div>
       {children}
     </div>
   );
@@ -130,11 +125,11 @@ export function ManQuyenRiengTu({ t, quayLai, xoaLichSu }: { t: T; quayLai: () =
         <p className="text-[15px] leading-relaxed text-[#475569] mb-3">
           {t('Lưu lại những tin bác đã kiểm. Tệp có nguyên văn tin nhắn, bác chỉ đưa cho người bác tin.')}
         </p>
-        <button type="button" onClick={xuat} className={`${NUT} bg-[#f3e8ff] text-[#4c1d95]`}>
+        <button type="button" onClick={xuat} className={`${NUT} nut-trang`}>
           <Download size={20} aria-hidden="true" /> {t('Lưu ra tệp')}
         </button>
         {daXuat && (
-          <button type="button" onClick={chep} className={`${NUT} bg-white text-[#4c1d95] mt-3`}>
+          <button type="button" onClick={chep} className={`${NUT} nut-trang mt-3`}>
             <Copy size={20} aria-hidden="true" /> {t('Chép nội dung')}
           </button>
         )}
@@ -146,14 +141,14 @@ export function ManQuyenRiengTu({ t, quayLai, xoaLichSu }: { t: T; quayLai: () =
           {t('Xóa lịch sử kiểm tra và hồ sơ vụ việc. Người thân, mật khẩu gia đình và cài đặt vẫn giữ. Tài khoản ở máy chủ không bị xóa.')}
         </p>
         {!hoiLai ? (
-          <button type="button" onClick={() => { setBao(null); setHoiLai(true); }} className={`${NUT} bg-white text-[#b91c1c]`}>
+          <button type="button" onClick={() => { setBao(null); setHoiLai(true); }} className={`${NUT} nut-trang text-[#a11212]`}>
             <Trash2 size={20} aria-hidden="true" /> {t('Xóa dữ liệu')}
           </button>
         ) : (
           <div role="group" aria-label={t('Xóa rồi thì không lấy lại được. Bác có chắc không?')}>
             <p className="text-[16px] font-bold text-[#7f1d1d] mb-3">{t('Xóa rồi thì không lấy lại được. Bác có chắc không?')}</p>
-            <button type="button" onClick={() => setHoiLai(false)} className={`${NUT} bg-[#f3e8ff] text-[#4c1d95]`}>{t('Không xóa')}</button>
-            <button type="button" onClick={xoa} className={`${NUT} bg-[#b91c1c] text-white mt-3`}>{t('Xóa hết')}</button>
+            <button type="button" onClick={() => setHoiLai(false)} className={`${NUT} nut-trang`}>{t('Không xóa')}</button>
+            <button type="button" onClick={xoa} className={`${NUT} nut-do mt-3`}>{t('Xóa hết')}</button>
           </div>
         )}
       </section>
@@ -191,7 +186,7 @@ export function ManDuLieuThietBi({ t, quayLai, moQuyenRiengTu }: { t: T; quayLai
           {t('Chưa tính phần app lưu để chạy khi mất mạng và lời nhắn thu âm.')}
         </p>
       </section>
-      <button type="button" onClick={moQuyenRiengTu} className={`${NUT} max-w-[420px] bg-white text-[#4c1d95]`}>
+      <button type="button" onClick={moQuyenRiengTu} className={`${NUT} max-w-[420px] nut-trang`}>
         {t('Lưu ra tệp hoặc xóa')}
       </button>
     </Khung>

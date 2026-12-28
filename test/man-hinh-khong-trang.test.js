@@ -205,8 +205,13 @@ function gieoTrangThaiMoiCai(w) {
   w.localStorage.setItem('khoan_da_sieu_don_gian', '0');
 }
 
-async function moApp(t, gieoThem) {
+/*
+ * jsdom mặc định rộng 1024px, đúng ngưỡng giao diện máy tính (28/12/2026). Các ca ở đây đo bản điện thoại
+ * nên phải khai rõ khổ; ca máy tính tự truyền 1366.
+ */
+async function moApp(t, gieoThem, rong = 390) {
   const { w, loi, don } = dungCuaSo();
+  Object.defineProperty(w, 'innerWidth', { value: rong, configurable: true, writable: true });
   t.after(don);
   gieoTrangThaiMoiCai(w);
   // Ca nào muốn đo đúng trạng thái mặc định thì tự gỡ mấy khoá đã gieo ở trên.
@@ -264,6 +269,21 @@ test('bấm từng tab điều hướng, không tab nào làm trắng màn', { s
       `bấm "${tab}" xong màn hình trắng — ${JSON.stringify(d)}\n${loi.join('\n')}`);
   }
   assert.deepStrictEqual(loi, [], `bấm điều hướng làm ném lỗi:\n${loi.join('\n')}`);
+});
+
+test('máy tính: bấm hết mục lục bên trái, không màn nào trắng và mục lục luôn còn đó', { skip: BO_QUA }, async (t) => {
+  const { w, loi, bam, doDac } = await moApp(t, undefined, 1366);
+  assert.match(w.document.body.textContent, /Có gì lạ\? Dán vào đây\./, 'máy tính phải vào bàn kiểm tra riêng');
+  for (const tab of ['Lịch sử', 'Gia đình', 'Cẩm nang', 'Việc hằng ngày', 'Trung tâm bảo vệ', 'Hồ sơ', 'Cài đặt', 'Vừa lỡ chuyển tiền?', 'Trang chủ']) {
+    assert.ok(await bam(tab), `mục lục thiếu "${tab}"`);
+    const d = doDac();
+    assert.ok(d.soNut > 0 && d.soChu > 0, `bấm "${tab}" xong màn trắng — ${JSON.stringify(d)}`);
+    assert.ok(w.document.querySelector('aside.mt-ben'), `"${tab}" làm mất mục lục`);
+  }
+  // §4.6 — màn khẩn cấp bỏ hết điều hướng.
+  assert.ok(await bam('Dừng lại 60 giây'));
+  assert.equal(w.document.querySelector('aside.mt-ben'), null, 'màn khẩn cấp vẫn còn mục lục');
+  assert.deepStrictEqual(loi, [], `giao diện máy tính ném lỗi:\n${loi.join('\n')}`);
 });
 
 test('mở Menu tác vụ khi CHƯA CÓ người thân nào', { skip: BO_QUA }, async (t) => {

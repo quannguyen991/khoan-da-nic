@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  ChevronLeft,
   ShieldAlert,
   FileSearch,
   Camera,
@@ -8,6 +7,9 @@ import {
   Clock,
   CheckCircle2,
   AlertTriangle,
+  Gift,
+  Landmark,
+  Users,
 } from 'lucide-react';
 import type { ViewState } from '../App';
 import {
@@ -25,6 +27,7 @@ import {
 import { api } from '../api-goc';
 import { ocrAnhTaiMay } from '../native';
 import { ghiKetQua } from '../lib/ket-qua-can-thiep';
+import { DauMan } from './DauMan';
 
 type TabKiemTra = 'truoc_khi_di' | 'soi_hop_dong';
 type LoaiSuKien = 'di_hoi_thao' | 'di_gap' | 'ra_ngan_hang';
@@ -472,42 +475,30 @@ export function KiemTraTruocKhiDi({
   };
 
   const tabBtn = (chon: boolean) =>
-    `flex-1 min-h-[52px] rounded-2xl border-2 px-3 py-2 text-[15px] font-black leading-snug transition-colors ${
+    `flex-1 min-h-[52px] rounded-[28px] px-3 py-2 text-[16px] font-bold leading-snug ${
       chon
-        ? 'bg-[#1e1b4b] text-white border-[#1e1b4b]'
-        : 'bg-white text-[#1e1b4b] border-[#2e1065]'
+        ? 'nut-tim'
+        : 'nut-trang'
     }`;
 
   const chipBtn = (chon: boolean) =>
-    `min-h-[52px] rounded-2xl border-2 px-3 py-2 text-[15px] font-bold leading-snug text-left ${
+    `min-h-[52px] rounded-[28px] px-4 py-2 text-[16px] font-bold leading-snug text-left ${
       chon
-        ? 'bg-[#6d28d9] text-white border-[#2e1065]'
-        : 'bg-white text-[#1e1b4b] border-slate-400'
+        ? 'nut-tim'
+        : 'nut-trang'
     }`;
+
+  const oChon = (chon: boolean) => `${chon ? 'nut-tim' : 'nut-trang'} flex min-h-[7rem] flex-col items-center justify-center gap-2 rounded-[22px] px-1 py-3 text-center text-[15px] max-[359px]:text-[14px] font-bold leading-snug`;
 
   const mauNhan = kqDi ? (MAU_NHAN[kqDi.nhan] ?? MAU_NHAN.NGHI_NGO) : null;
   const mauHd = ketQuaHopDong ? (MAU_NHAN[ketQuaHopDong.nhan] ?? MAU_NHAN.NGHI_NGO) : null;
 
   return (
     <main className="p-4 pb-28 max-w-xl mx-auto text-[#1e1b4b]">
-      <button
-        type="button"
-        onClick={() => setView('home')}
-        className="min-h-[52px] min-w-[52px] flex items-center gap-1 text-[#1e1b4b] font-bold text-[15px]"
-      >
-        <ChevronLeft size={22} aria-hidden="true" />
-        {t('Quay lại')}
-      </button>
-
-      <h1 className="text-[24px] font-black text-[#1e1b4b] mt-2 leading-snug">
-        {t('Kiểm tra trước khi đi & Soi hợp đồng')}
-      </h1>
-      <p className="text-[15px] text-slate-700 leading-relaxed mt-1 mb-4">
-        {t('Dành vài chục giây rà soát trước khi đi gặp, dự hội thảo, ra ngân hàng hoặc ký giấy tờ.')}
-      </p>
+      <DauMan ve={() => setView('home')} nhanVe={t('Quay lại')} veNha tieuDe={t('Kiểm tra trước khi đi')} />
 
       {nhacTrangThai && (
-        <div role="status" className="rounded-[22px] bg-white border-2 border-[#2e1065] p-4 mb-4 text-[#1e1b4b] flex flex-col gap-2">
+        <div role="status" className="kinh rounded-[26px] p-4 mb-4 text-[#1e1b4b] flex flex-col gap-2">
           <p className="text-[14px] font-bold flex items-start gap-2 leading-snug">
             <CheckCircle2 size={18} className="shrink-0 mt-0.5" aria-hidden="true" />
             <span>
@@ -518,14 +509,14 @@ export function KiemTraTruocKhiDi({
           <button
             type="button"
             onClick={huyNhac}
-            className="min-h-[52px] rounded-xl bg-white border border-slate-500 text-[#1e1b4b] font-bold text-[14px] px-3"
+            className="min-h-[52px] nut-trang rounded-[28px] font-bold text-[14px] px-3"
           >
             {t('Hủy nhắc')}
           </button>
         </div>
       )}
 
-      <div role="tablist" aria-label={t('Chọn chế độ kiểm tra')} className="flex gap-2 mb-4">
+      <div role="tablist" aria-label={t('Chọn chế độ kiểm tra')} className="thanh-gon flex gap-2 mb-4">
         <button
           type="button"
           role="tab"
@@ -547,38 +538,41 @@ export function KiemTraTruocKhiDi({
       </div>
 
       {tab === 'truoc_khi_di' && (
-        <div className="flex flex-col gap-3">
-          <div className="rounded-[22px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] p-4">
+        <div className="luoi-di flex flex-col gap-3">
+          <div className="kinh rounded-[26px] p-4">
             <p className="text-[16px] font-black text-[#1e1b4b] mb-2">{t('Bác sắp đi đâu?')}</p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-2">
               <button
                 type="button"
                 aria-pressed={loaiSuKien === 'di_hoi_thao'}
                 onClick={() => setLoaiSuKien('di_hoi_thao')}
-                className={chipBtn(loaiSuKien === 'di_hoi_thao')}
+                className={oChon(loaiSuKien === 'di_hoi_thao')}
               >
+                <Gift size={26} aria-hidden="true" />
                 {t('Hội thảo / nhận quà')}
               </button>
               <button
                 type="button"
                 aria-pressed={loaiSuKien === 'di_gap'}
                 onClick={() => setLoaiSuKien('di_gap')}
-                className={chipBtn(loaiSuKien === 'di_gap')}
+                className={oChon(loaiSuKien === 'di_gap')}
               >
+                <Users size={26} aria-hidden="true" />
                 {t('Gặp người mới quen')}
               </button>
               <button
                 type="button"
                 aria-pressed={loaiSuKien === 'ra_ngan_hang'}
                 onClick={() => setLoaiSuKien('ra_ngan_hang')}
-                className={chipBtn(loaiSuKien === 'ra_ngan_hang')}
+                className={oChon(loaiSuKien === 'ra_ngan_hang')}
               >
+                <Landmark size={26} aria-hidden="true" />
                 {t('Ra ngân hàng')}
               </button>
             </div>
           </div>
 
-          <div className="rounded-[22px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] p-4 flex flex-col gap-3">
+          <div className="cot-hoi kinh rounded-[26px] p-4 flex flex-col gap-3">
             <p className="text-[16px] font-black text-[#1e1b4b]">{t('Bốn câu hỏi kiểm tra nhanh')}</p>
 
             {[
@@ -597,10 +591,10 @@ export function KiemTraTruocKhiDi({
                     type="button"
                     aria-pressed={cau.gt === true}
                     onClick={() => cau.dat((prev) => (prev === true ? null : true))}
-                    className={`flex-1 min-h-[52px] rounded-xl border-2 px-3 font-black text-[15px] ${
+                    className={`flex-1 min-h-[52px] rounded-full px-3 font-black text-[15px] ${
                       cau.gt === true
-                        ? 'bg-[#6d28d9] text-white border-[#2e1065]'
-                        : 'bg-white text-[#1e1b4b] border-slate-400'
+                        ? 'nut-tim'
+                        : 'nut-trang'
                     }`}
                   >
                     {t('Có')}
@@ -609,10 +603,10 @@ export function KiemTraTruocKhiDi({
                     type="button"
                     aria-pressed={cau.gt === false}
                     onClick={() => cau.dat((prev) => (prev === false ? null : false))}
-                    className={`flex-1 min-h-[52px] rounded-xl border-2 px-3 font-black text-[15px] ${
+                    className={`flex-1 min-h-[52px] rounded-full px-3 font-black text-[15px] ${
                       cau.gt === false
-                        ? 'bg-[#1e1b4b] text-white border-[#1e1b4b]'
-                        : 'bg-white text-[#1e1b4b] border-slate-400'
+                        ? 'nut-tim'
+                        : 'nut-trang'
                     }`}
                   >
                     {t('Không')}
@@ -622,7 +616,7 @@ export function KiemTraTruocKhiDi({
             ))}
           </div>
 
-          <div className="rounded-[22px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] p-4">
+          <div className="kinh rounded-[26px] p-4">
             <p className="text-[15px] font-black text-[#1e1b4b] flex items-center gap-2 mb-2">
               <Clock size={18} aria-hidden="true" />
               {t('Đặt mốc tự nhắc hỏi thăm (tuỳ chọn)')}
@@ -647,7 +641,7 @@ export function KiemTraTruocKhiDi({
             data-vai-tro="nut-chinh"
             disabled={dangKiem}
             onClick={() => { void kiemTraTruocKhiDi(); }}
-            className="w-full min-h-[56px] rounded-[18px] bg-[#1e1b4b] text-white font-black text-[17px] px-4 flex items-center justify-center gap-2"
+            className="nut-tim w-full min-h-[56px] rounded-[28px] font-black text-[17px] px-4 flex items-center justify-center gap-2"
           >
             <ShieldAlert size={20} aria-hidden="true" />
             {dangKiem ? t('Đang kiểm tra…') : t('Xem mức cần lưu ý')}
@@ -677,7 +671,7 @@ export function KiemTraTruocKhiDi({
               )}
 
               {kqDi.chuaKiem.length > 0 && (
-                <div className="rounded-2xl bg-white/95 border border-slate-400 p-3 text-[#1e1b4b]">
+                <div className="kinh rounded-[24px] p-3 text-[#1e1b4b]">
                   <p className="text-[18px] font-black leading-snug mb-1">
                     {t('Những thứ chưa kiểm được')}
                   </p>
@@ -690,7 +684,7 @@ export function KiemTraTruocKhiDi({
               )}
 
               {kqDi.cauHoiXacMinh.length > 0 && (
-                <div className="rounded-2xl bg-white/90 border border-slate-300 p-3 text-[#1e1b4b]">
+                <div className="kinh rounded-[24px] p-3 text-[#1e1b4b]">
                   <p className="text-[15px] font-black mb-1">{t('Câu hỏi nên hỏi người thân trước khi đi')}</p>
                   <ul className="list-disc pl-5 text-[15px] leading-relaxed">
                     {kqDi.cauHoiXacMinh.map((q) => (
@@ -704,7 +698,7 @@ export function KiemTraTruocKhiDi({
                 <button
                   type="button"
                   onClick={() => (onCallFamily ? onCallFamily() : setView('family'))}
-                  className="flex-1 min-h-[56px] rounded-[18px] bg-[#1e1b4b] text-white font-black text-[16px] px-3 flex items-center justify-center gap-2"
+                  className="nut-tim flex-1 min-h-[56px] rounded-[28px] font-black text-[16px] px-3 flex items-center justify-center gap-2"
                 >
                   <Phone size={18} aria-hidden="true" />
                   {t('Gọi người thân')}
@@ -720,7 +714,7 @@ export function KiemTraTruocKhiDi({
                     });
                     setKqDi(null);
                   }}
-                  className="flex-1 min-h-[52px] rounded-[18px] bg-white border-2 border-slate-600 text-[#1e1b4b] font-bold text-[15px] px-3"
+                  className="nut-trang rounded-[28px] flex-1 min-h-[52px] font-bold text-[15px] px-3"
                 >
                   {t('Tôi ổn, không có gì nguy hiểm')}
                 </button>
@@ -732,7 +726,7 @@ export function KiemTraTruocKhiDi({
 
       {tab === 'soi_hop_dong' && (
         <div className="flex flex-col gap-3">
-          <div className="rounded-[22px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] p-4 flex flex-col gap-3">
+          <div className="kinh rounded-[26px] p-4 flex flex-col gap-3">
             <p className="text-[15px] font-bold text-[#1e1b4b] leading-relaxed">
               {t('Chụp hoặc dán đoạn điều khoản trong hợp đồng, phiếu đặt cọc để soi dấu hiệu thường gặp. Khoan Đã chỉ hỗ trợ rà soát, không thay thế ý kiến luật sư.')}
             </p>
@@ -749,7 +743,7 @@ export function KiemTraTruocKhiDi({
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className="flex-1 min-h-[56px] rounded-[18px] border-2 border-[#2e1065] bg-[#f8f4ff] text-[#1e1b4b] font-black text-[16px] px-4 flex items-center justify-center gap-2"
+                className="nut-trang rounded-[28px] flex-1 min-h-[56px] font-black text-[16px] px-4 flex items-center justify-center gap-2"
               >
                 <Camera size={20} aria-hidden="true" />
                 {anhHopDong ? t('Đã chọn ảnh hợp đồng (bấm để đổi)') : t('Chụp hoặc chọn ảnh hợp đồng')}
@@ -761,7 +755,7 @@ export function KiemTraTruocKhiDi({
                     setAnhHopDong(null);
                     if (fileRef.current) fileRef.current.value = '';
                   }}
-                  className="min-h-[56px] rounded-[18px] border-2 border-slate-400 bg-white text-[#1e1b4b] font-bold text-[15px] px-4"
+                  className="min-h-[56px] nut-trang rounded-[28px] font-bold text-[15px] px-4"
                 >
                   {t('Xóa ảnh')}
                 </button>
@@ -783,7 +777,7 @@ export function KiemTraTruocKhiDi({
                 value={vanBanHopDong}
                 onChange={(e) => setVanBanHopDong(e.target.value.slice(0, 4000))}
                 placeholder={t('Ví dụ: cam kết mua lại bằng miệng, không được hủy ngang, giữ bí mật...')}
-                className="w-full rounded-2xl border-2 border-[#2e1065] bg-white p-3 text-[16px] text-[#1e1b4b]"
+                className="o-nhap w-full rounded-[22px] p-3 text-[16px]"
               />
             </label>
 
@@ -792,7 +786,7 @@ export function KiemTraTruocKhiDi({
               data-vai-tro="nut-chinh"
               disabled={dangSoi}
               onClick={() => { void soiHopDong(); }}
-              className="w-full min-h-[56px] rounded-[18px] bg-[#1e1b4b] text-white font-black text-[17px] px-4 flex items-center justify-center gap-2"
+              className="nut-tim w-full min-h-[56px] rounded-[28px] font-black text-[17px] px-4 flex items-center justify-center gap-2"
             >
               <FileSearch size={20} aria-hidden="true" />
               {dangSoi ? t('Đang rà soát…') : t('Soi điều khoản cần hỏi lại')}
@@ -820,7 +814,7 @@ export function KiemTraTruocKhiDi({
               )}
 
               {ketQuaHopDong.chuaKiem.length > 0 && (
-                <div className="rounded-2xl bg-white/95 border border-slate-400 p-3 text-[#1e1b4b]">
+                <div className="kinh rounded-[24px] p-3 text-[#1e1b4b]">
                   <p className="text-[18px] font-black mb-1">{t('Những thứ chưa kiểm được')}</p>
                   <ul className="list-disc pl-5 text-[22px] font-bold leading-snug flex flex-col gap-1">
                     {ketQuaHopDong.chuaKiem.map((c) => (
@@ -831,11 +825,11 @@ export function KiemTraTruocKhiDi({
               )}
 
               {ketQuaHopDong.dauHieu.length > 0 && (
-                <div className="rounded-2xl bg-white/95 border border-slate-300 p-3 text-[#1e1b4b]">
+                <div className="kinh rounded-[24px] p-3 text-[#1e1b4b]">
                   <p className="text-[15px] font-black mb-2">{t('Điểm cần hỏi kỹ con cháu hoặc luật sư')}</p>
                   <ul className="flex flex-col gap-2">
                     {ketQuaHopDong.dauHieu.map((dh) => (
-                      <li key={dh.ma} className="rounded-xl bg-[#f8f4ff] border border-[#2e1065]/30 p-3 text-[15px] leading-relaxed">
+                      <li key={dh.ma} className="rounded-[20px] bg-[#f1e9ff] p-3 text-[15px] leading-relaxed">
                         {dh.cumKhop && (
                           <span className="block font-black text-[#4c1d95]">“{dh.cumKhop}”</span>
                         )}
@@ -863,7 +857,7 @@ export function KiemTraTruocKhiDi({
                   });
                   setKetQuaHopDong(null);
                 }}
-                className="w-full min-h-[52px] rounded-[18px] bg-white border-2 border-slate-600 text-[#1e1b4b] font-bold text-[15px]"
+                className="nut-trang rounded-[28px] w-full min-h-[52px] font-bold text-[15px]"
               >
                 {t('Tôi ổn, đóng lại')}
               </button>

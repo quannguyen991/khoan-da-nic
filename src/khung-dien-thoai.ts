@@ -1,6 +1,8 @@
 /**
  * ══════════════ KHUNG ĐIỆN THOẠI CHO NGƯỜI XEM TRÊN MÁY TÍNH ══════════════
  *
+ * ⚠️ 28/12/2026: chỉ còn áp dụng cho khổ 768–1023px; máy tính có bố cục rộng riêng.
+ *
  * Trên màn hình rộng, app không trải hết màn hình mà nằm trong một khung
  * 390×844 căn giữa — đúng thứ bác sẽ thấy trên điện thoại.
  *
@@ -49,6 +51,13 @@
  */
 const NGUONG_RONG = 768;
 
+/**
+ * TỪ MỐC NÀY LÀ MÁY TÍNH: BỎ KHUNG, DÙNG BỐ CỤC RỘNG — 28/12/2026, theo yêu cầu người dùng.
+ * App.tsx có thanh bên trái và cột nội dung riêng cho khổ này (`src/may-tinh.css`).
+ * ⚠️ PHẢI BẰNG MỐC `lg:` CỦA TAILWIND và mốc trong `may-tinh.css`; lệch nhau là khe hở như lỗi 22/9.
+ */
+const NGUONG_MAY_TINH = 1024;
+
 /** Tham số đánh dấu "đây là bản chạy bên trong khung", để nó không tự bọc lại. */
 const DAU_TRONG_KHUNG = 'khung';
 
@@ -88,7 +97,7 @@ function dangOTrongKhung(): boolean {
  * 390px nên không bao giờ hiện ra. Vai con cháu ⇒ trải rộng cả cửa sổ.
  *
  * ⚠️ CHỈ ĐỌC VAI ĐÃ LƯU. Chưa lưu vai ⇒ vẫn đóng khung như cũ (vai bác là mặc
- * định trong khung). Vai bác không bao giờ bị trải rộng.
+ * định trong khung). Từ 28/12/2026, từ 1024px trở lên thì vai nào cũng không đóng khung.
  */
 const KHOA_VAI = 'khoan_da_user_role';
 
@@ -99,8 +108,13 @@ function laVaiConChau(): boolean {
   try { return localStorage.getItem(KHOA_VAI) === 'guardian'; } catch { return false; }
 }
 
+/** Chỉ khoảng máy tính bảng (768–1023px) mới đóng khung. */
+function trongKhoKhung(rong: number): boolean {
+  return rong >= NGUONG_RONG && rong < NGUONG_MAY_TINH;
+}
+
 function nenDongKhung(): boolean {
-  return window.innerWidth >= NGUONG_RONG && !laVaiConChau();
+  return trongKhoKhung(window.innerWidth) && !laVaiConChau();
 }
 
 /**
@@ -127,7 +141,8 @@ export function dongBoKhungTheoVai(vai: 'elder' | 'guardian'): void {
   } catch { return; }
   if (trongKhung && !new URLSearchParams(window.location.search).has(DAU_TRONG_KHUNG)) return;
   try {
-    if (ngoai.innerWidth < NGUONG_RONG) return;
+    // Ngoài khoảng đóng khung thì vai nào cũng không khung: nạp lại ở đây là lặp vô tận.
+    if (!trongKhoKhung(ngoai.innerWidth)) return;
     if (trongKhung && vai === 'guardian') ngoai.location.reload();
     else if (!trongKhung && vai === 'elder') window.location.reload();
   } catch { /* cross-origin iframe */ }

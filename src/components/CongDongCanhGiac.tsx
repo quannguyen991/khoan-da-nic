@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, Users, ShieldCheck, Send, Sparkles } from 'lucide-react';
+import { ShieldCheck, Send, Sparkles } from 'lucide-react';
 import { api } from '../api-goc';
 import type { ViewState } from '../App';
+import { DauMan } from './DauMan';
 
 type BaiViet = {
   id: string;
@@ -53,21 +54,8 @@ export function CongDongCanhGiac({ t, setView }: { t: (s: string) => string; set
 
   return (
     <div className="p-4 pb-24 max-w-xl mx-auto overflow-y-auto">
-      <button type="button" onClick={() => setView('home')} className="min-h-[52px] flex items-center gap-1 text-[#321379] font-bold text-[15px]">
-        <ChevronLeft size={22} aria-hidden="true" /> {t('Quay lại')}
-      </button>
-
-      <div className="flex items-center gap-3 mt-2 mb-2">
-        <div className="w-12 h-12 rounded-2xl bg-[#f1e8ff] text-[#7c3aed] flex items-center justify-center">
-          <Users size={25} aria-hidden="true" />
-        </div>
-        <div>
-          <h1 className="text-[24px] font-black text-[#321379] leading-tight">{t('Cộng đồng cảnh giác')}</h1>
-          <p className="text-[14px] text-slate-600">{t('Chia sẻ để mọi người cùng đề phòng')}</p>
-        </div>
-      </div>
-
-      <div className="rounded-3xl bg-white border border-[#e4d4ff] shadow-[0_10px_30px_rgba(91,33,182,0.10)] p-4 mt-5">
+      <DauMan ve={() => setView('home')} nhanVe={t('Quay lại')} veNha tieuDe={t('Cộng đồng cảnh giác')} />
+      <div className="kinh rounded-[26px] p-4 mt-5">
         <div className="flex items-start gap-3">
           <ShieldCheck className="text-[#7c3aed] shrink-0 mt-0.5" size={22} aria-hidden="true" />
           <p className="text-[14px] text-[#51436f] leading-relaxed">
@@ -78,7 +66,7 @@ export function CongDongCanhGiac({ t, setView }: { t: (s: string) => string; set
           value={noiDung}
           onChange={(e) => setNoiDung(e.target.value.slice(0, 5000))}
           placeholder={t("Bác gặp tình huống gì? Hãy kể ngắn gọn để mọi người cảnh giác...")}
-          className="mt-4 w-full min-h-[128px] rounded-2xl border border-[#dcc7ff] bg-[#fcfaff] p-3 text-[15px] text-[#321379] outline-none focus:ring-2 focus:ring-[#c4a7ff] resize-none"
+          className="o-nhap mt-4 w-full min-h-[128px] rounded-[22px] p-3 text-[15px] outline-none resize-none"
           aria-label={t("Kể lại tình huống")}
         />
         <div className="flex items-center justify-between mt-2 gap-3">
@@ -87,7 +75,7 @@ export function CongDongCanhGiac({ t, setView }: { t: (s: string) => string; set
             type="button"
             onClick={gui}
             disabled={noiDung.trim().length < 12 || dangGui}
-            className="min-h-[52px] px-5 rounded-full bg-gradient-to-r from-[#9e76ea] to-[#7c3aed] text-white font-bold flex items-center gap-2 disabled:opacity-40"
+            className="nut-tim min-h-[52px] px-5 rounded-full font-bold flex items-center gap-2"
           >
             <Send size={18} aria-hidden="true" /> {dangGui ? t('Đang tổng hợp…') : t('Gửi ẩn danh')}
           </button>
@@ -106,7 +94,7 @@ export function CongDongCanhGiac({ t, setView }: { t: (s: string) => string; set
       ) : (
         <div className="mt-3 space-y-3">
           {baiViet.map((b) => (
-            <article key={b.id} className="rounded-2xl bg-white border border-[#e4d4ff] p-4 shadow-[0_6px_18px_rgba(91,33,182,0.08)]">
+            <article key={b.id} className="kinh rounded-[26px] p-4">
               <p className="text-[15px] text-[#321379] leading-relaxed">{b.tomTat}</p>
               <p className="text-[14px] text-slate-500 mt-2">{t('Đăng ẩn danh')} · {new Date(b.luc).toLocaleDateString('vi-VN')}</p>
             </article>

@@ -96,7 +96,7 @@ export function ManTrinhDien() {
   const doiNgonNgu = () => { setDangChon(null); setLang((l) => (l === 'vi' ? 'en' : 'vi')); };
   const src = (vai: VaiMay) => `/?trinhDien=${vai}&kenh=${kenh}&lang=${lang}`;
 
-  const nut = 'min-h-[48px] px-3.5 py-2 rounded-[16px] font-bold text-[15px] leading-snug border-2';
+  const nut = 'min-h-[48px] px-3.5 py-2 rounded-[24px] font-bold text-[15px] leading-snug';
   return (
     <div className="min-h-screen w-full bg-gradient-to-b from-[#f5f3ff] to-[#eef2ff] flex flex-col">
       <div role="note" data-mo-phong="luon-hien" className="sticky top-0 z-10 bg-amber-300 text-amber-950 border-b-2 border-amber-800 px-4 py-2 text-[15px] font-black text-center leading-snug">
@@ -106,13 +106,13 @@ export function ManTrinhDien() {
         <h1 className="text-[22px] font-black text-[#2e1065] mr-auto leading-snug">{t('Khoan Đã — Trình diễn')}</h1>
         {MA_KICH_BAN.map((ma) => (
           <button key={ma} type="button" aria-pressed={dangChon === ma} onClick={() => chon(ma)}
-            className={`${nut} ${dangChon === ma ? 'bg-[#6d28d9] text-white border-[#6d28d9]' : 'bg-white text-[#2e1065] border-[#6d28d9]'}`}>
+            className={`${nut} ${dangChon === ma ? 'nut-tim' : 'nut-trang'}`}>
             {t(NHAN_KICH_BAN[ma])}
           </button>
         ))}
-        <button type="button" onClick={lamLai} className={`${nut} bg-white text-slate-800 border-slate-400`}>{t('Làm lại')}</button>
-        <button type="button" onClick={doiNgonNgu} className={`${nut} bg-white text-slate-800 border-slate-400`}>{t('Xem bằng tiếng Anh')}</button>
-        <a href="/" className={`${nut} bg-slate-900 text-white border-slate-900 inline-flex items-center`}>{t('Về app chính')}</a>
+        <button type="button" onClick={lamLai} className={`${nut} nut-trang`}>{t('Làm lại')}</button>
+        <button type="button" onClick={doiNgonNgu} className={`${nut} nut-trang`}>{t('Xem bằng tiếng Anh')}</button>
+        <a href="/" className={`${nut} nut-trang inline-flex items-center`}>{t('Về app chính')}</a>
       </header>
       {!coKenh() && (
         <p role="alert" className="px-6 text-[16px] font-bold text-rose-800">{t('Trình duyệt này không chạy được màn trình diễn. Dùng Chrome hoặc Edge bản mới.')}</p>
@@ -180,11 +180,11 @@ function ManGoi({ t, ten, kieu, trangThai, onNghe, onCup }: {
       <p className="text-[28px] font-black mt-4 text-center leading-snug">{tieuDe}</p>
       {trangThai === 'dang_noi' && <p className="text-[18px] text-white/85 mt-2 tabular-nums">{mmss(giay)}</p>}
       <div className={`mt-auto w-full grid gap-3 ${doChuong ? 'grid-cols-2' : 'grid-cols-1'}`}>
-        <button type="button" onClick={onCup} className="min-h-[64px] rounded-full bg-red-700 text-white font-black text-[18px] flex items-center justify-center gap-2">
+        <button type="button" onClick={onCup} className="nut-do rounded-[28px] min-h-[64px] font-black text-[18px] flex items-center justify-center gap-2">
           <PhoneOff size={22} aria-hidden="true" /> {doChuong ? t('Từ chối') : t('Kết thúc')}
         </button>
         {doChuong && onNghe && (
-          <button type="button" onClick={onNghe} className="min-h-[64px] rounded-full bg-emerald-700 text-white font-black text-[18px] flex items-center justify-center gap-2">
+          <button type="button" onClick={onNghe} className="nut-xanh rounded-[28px] min-h-[64px] font-black text-[18px] flex items-center justify-center gap-2">
             <Phone size={22} aria-hidden="true" /> {t('Nghe')}
           </button>
         )}
@@ -224,10 +224,10 @@ function ManCuocGoiLa({ t, kichBan, onTiep }: { t: T; kichBan: MaKichBan; onTiep
             {t('Đầu số tổng đài lạ')} · {t('Có người gọi xưng là con cháu?')}
           </p>
           <div className="mt-2.5 flex gap-2">
-            <button type="button" onClick={() => tiep.current()} className="flex-1 min-h-[48px] rounded-xl bg-amber-300 text-amber-950 font-black text-[15px] px-3">
+            <button type="button" onClick={() => tiep.current()} className="nut-vang rounded-[28px] flex-1 min-h-[48px] font-black text-[15px] px-3">
               {t('Kiểm tra máy của con')}
             </button>
-            <button type="button" onClick={() => setBoQuaDai(true)} className="min-h-[48px] rounded-xl bg-white/15 border border-white/40 text-white font-bold text-[15px] px-3">
+            <button type="button" onClick={() => setBoQuaDai(true)} className="nut-toi rounded-[28px] min-h-[48px] font-bold text-[15px] px-3">
               {t('Tôi ổn')}
             </button>
           </div>
@@ -259,7 +259,7 @@ function ManCuocGoiLa({ t, kichBan, onTiep }: { t: T; kichBan: MaKichBan; onTiep
           </p>
         </div>
       )}
-      <button type="button" onClick={() => tiep.current()} className="mt-auto min-h-[56px] px-10 rounded-full bg-white/15 border-2 border-white/50 text-[17px] font-bold">
+      <button type="button" onClick={() => tiep.current()} className="nut-toi rounded-[28px] mt-auto min-h-[56px] px-10 text-[17px] font-bold">
         {t('Tiếp')}
       </button>
     </div>
@@ -375,10 +375,10 @@ function MayCuaBac({ t, lang, kenh }: { t: T; lang: Lang; kenh: string }) {
           <p className="text-[16px] font-black text-amber-200 leading-snug">{t('Lời nhắc khẩn từ')} {conNhacKhan.tenCon}</p>
           <p className="text-[15px] font-bold mt-0.5 leading-snug">{t('Khoan chuyển tiền, gọi lại cho con ngay!')}</p>
           <div className="mt-2.5 flex gap-2">
-            <button type="button" onClick={() => { setConNhacKhan(null); goiMinh(); }} className="flex-1 min-h-[48px] rounded-xl bg-amber-300 text-amber-950 font-black text-[15px] px-3">
+            <button type="button" onClick={() => { setConNhacKhan(null); goiMinh(); }} className="nut-vang rounded-[28px] flex-1 min-h-[48px] font-black text-[15px] px-3">
               {t('Gọi lại cho con')}
             </button>
-            <button type="button" onClick={() => setConNhacKhan(null)} className="min-h-[48px] rounded-xl bg-white/15 border border-white/40 text-white font-bold text-[15px] px-3">
+            <button type="button" onClick={() => setConNhacKhan(null)} className="nut-toi rounded-[28px] min-h-[48px] font-bold text-[15px] px-3">
               {t('Tôi ổn')}
             </button>
           </div>
@@ -413,7 +413,7 @@ function MayCuaBac({ t, lang, kenh }: { t: T; lang: Lang; kenh: string }) {
 function VoCon({ t, children }: { t: T; children: ReactNode }) {
   return (
     <div className="absolute inset-0 overflow-y-auto bg-slate-50">
-      <p className="px-5 pt-5 pb-2 text-[15px] font-black text-sky-800">{t('Khoan Đã · Con cháu')}</p>
+      <p className="px-5 pt-5 pb-2 text-[15px] font-black text-[#5b21b6]">{t('Khoan Đã · Con cháu')}</p>
       <div className="px-4 pb-6 flex flex-col gap-4">{children}</div>
     </div>
   );
@@ -428,7 +428,7 @@ function ThongBaoGia({ t, tieuDe, noiDung, onMo }: { t: T; tieuDe: string; noiDu
     return () => window.clearTimeout(id);
   }, []);
   return (
-    <button type="button" onClick={() => mo.current()} className="absolute top-3 inset-x-3 z-10 text-left rounded-[20px] bg-white text-slate-900 p-3 shadow-xl border border-slate-200 min-h-[52px]">
+    <button type="button" onClick={() => mo.current()} className="nut-trang rounded-[28px] absolute top-3 inset-x-3 z-10 text-left p-3 min-h-[52px]">
       <span className="block text-[14px] font-bold text-slate-700">Khoan Đã · {t('bây giờ')}</span>
       <span className="block text-[16px] font-black leading-snug mt-1">{tieuDe}</span>
       <span className="block text-[15px] leading-snug mt-0.5">{noiDung}</span>
@@ -504,7 +504,7 @@ function MayCuaCon({ t, lang, kenh }: { t: T; lang: Lang; kenh: string }) {
       {(man === 'cho' || man === 'thong_bao') && <ManCho t={t} cau="Minh đang ở công ty" />}
       {man === 'nhac_khan' && (
         <VoCon t={t}>
-          <div className="rounded-[22px] bg-white border-2 border-[#2e1065] p-4 shadow-md flex flex-col gap-3">
+          <div className="kinh rounded-[28px] p-4 flex flex-col gap-3">
             <p className="text-[18px] font-black text-[#2e1065]">{t('Máy của bố mẹ')}</p>
             <p className="text-[15px] text-slate-700 leading-snug">
               {t('Khi con cháu thấy dấu hiệu đáng ngờ, con có thể bấm nút nhắc bác khoan chuyển tiền.')}
@@ -512,7 +512,7 @@ function MayCuaCon({ t, lang, kenh }: { t: T; lang: Lang; kenh: string }) {
             <button
               type="button"
               onClick={guiNhacKhanSangBac}
-              className="min-h-[56px] w-full rounded-2xl bg-[#311068] text-white font-black text-[16px] px-4 flex items-center justify-center gap-2"
+              className="nut-tim rounded-[28px] min-h-[56px] w-full font-black text-[16px] px-4 flex items-center justify-center gap-2"
             >
               <AlertTriangle size={18} className="text-amber-300 shrink-0" aria-hidden="true" />
               {t('Nhắc bố mẹ khoan chuyển tiền')}

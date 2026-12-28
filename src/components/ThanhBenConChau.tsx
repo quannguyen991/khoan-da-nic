@@ -48,14 +48,14 @@ export function ThanhBenConChau({
       aria-label={tr('Mục lục bảng con cháu')}
       className="hidden xl:flex flex-col gap-4 sticky top-[84px]"
     >
-      <section className="bg-white rounded-[24px] p-4 border border-slate-200/80 flex flex-col gap-3">
+      <section className="kinh rounded-[24px] p-4 flex flex-col gap-3">
         <p className="text-[14px] font-bold text-slate-500">{tr('Bố mẹ')}</p>
         {dangTai ? (
           <p className="text-[15px] font-semibold text-slate-600">{tr('Đang tải…')}</p>
         ) : tenBoMe ? (
           <>
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-11 h-11 rounded-2xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-2xl bg-[#f3ecff] text-[#5b21b6] flex items-center justify-center shrink-0">
                 <Smartphone className="w-5 h-5" aria-hidden="true" />
               </div>
               <div className="min-w-0">
@@ -71,7 +71,7 @@ export function ThanhBenConChau({
             {soBoMe && (
               <a
                 href={`tel:${soBoMe.replace(/\s/g, '')}`}
-                className="min-h-[52px] rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-[15px] flex items-center justify-center gap-2"
+                className="nut-tim min-h-[52px] rounded-[28px] font-bold text-[15px] flex items-center justify-center gap-2"
               >
                 <Phone className="w-4 h-4" aria-hidden="true" /> {tr('Gọi bố mẹ')}
               </a>
@@ -83,7 +83,7 @@ export function ThanhBenConChau({
             <button
               type="button"
               onClick={() => toi('kd-noi-may')}
-              className="min-h-[52px] rounded-2xl border border-slate-200 text-sky-700 font-bold text-[15px] flex items-center justify-center gap-2 hover:bg-sky-50"
+              className="nut-trang rounded-[28px] min-h-[52px] font-bold text-[15px] flex items-center justify-center gap-2"
             >
               <Link2 className="w-4 h-4" aria-hidden="true" /> {tr('Nối với máy bố mẹ')}
             </button>
@@ -91,7 +91,7 @@ export function ThanhBenConChau({
         )}
       </section>
 
-      <nav className="bg-white rounded-[24px] p-2 border border-slate-200/80 flex flex-col">
+      <nav className="kinh rounded-[24px] p-2 flex flex-col">
         {MUC_CON_CHAU.map(({ id, nhan, Icon }) => (
           <button
             key={id}

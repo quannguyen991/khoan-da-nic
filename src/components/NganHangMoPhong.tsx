@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { ChevronLeft } from 'lucide-react';
 import type { ViewState } from '../App';
 import { docPhien, kiemChiaKhoa, nhoConXacNhan } from '../tai-khoan';
 import { khoangTuSo, NHAN_KHOANG, NHAN_AI_BAO } from '../lib/chia-khoa';
@@ -7,6 +6,7 @@ import { ChoConXacNhan } from './ChiaKhoaThuHai';
 import { BaBuocXacNhan, ThanhTruotXacNhan } from './ThanhTruotXacNhan';
 import { TRUOT, chuTienIch } from '../catalog-tien-ich';
 import type { Lang } from '../catalog';
+import { DauMan } from './DauMan';
 
 /**
  * ═════ NGÂN HÀNG MÔ PHỎNG — cho giám khảo thấy "chìa khoá thứ hai" chen vào đâu ═════
@@ -53,9 +53,9 @@ export function ManNganHangMoPhong({ t, setView }: { t: (s: string) => string; s
   };
 
   const lamLai = () => { setBuoc('nhap'); setCho(null); setLoi(null); };
-  const oNhap = 'w-full min-h-[52px] rounded-[14px] border-2 border-slate-400 px-3 text-[17px] text-slate-900 bg-white';
-  const nutChinh = 'w-full min-h-[56px] rounded-[18px] bg-[#6d28d9] text-white font-black text-[17px] px-3 leading-snug';
-  const chip = (chon: boolean) => `min-h-[52px] px-3 rounded-[16px] border-2 font-bold text-[16px] leading-snug ${chon ? 'bg-[#6d28d9] text-white border-[#6d28d9]' : 'bg-white text-[#2e1065] border-slate-300'}`;
+  const oNhap = 'o-nhap w-full min-h-[52px] rounded-[18px] px-4 text-[17px]';
+  const nutChinh = 'nut-tim w-full min-h-[56px] rounded-[28px] font-black text-[17px] px-3 leading-snug';
+  const chip = (chon: boolean) => `min-h-[52px] px-3 rounded-[16px] border-2 font-bold text-[16px] leading-snug ${chon ? 'nut-tim' : 'bg-white text-[#2e1065] border-slate-300'}`;
 
   return (
     <div className="pb-24 max-w-xl mx-auto w-full overflow-y-auto">
@@ -63,11 +63,7 @@ export function ManNganHangMoPhong({ t, setView }: { t: (s: string) => string; s
         {t('MÔ PHỎNG — ngân hàng thật chưa tích hợp Khoan Đã')}
       </div>
       <div className="p-4 flex flex-col gap-3">
-        <button type="button" onClick={() => setView('chia_khoa')} className="min-h-[52px] min-w-[52px] flex items-center gap-1 text-[#2e1065] font-bold text-[15px] self-start">
-          <ChevronLeft size={22} aria-hidden="true" /> {t('Quay lại')}
-        </button>
-        <h1 className="text-[22px] font-black text-slate-900 leading-snug">{t('Ngân hàng mẫu · Chuyển khoản')}</h1>
-        <p className="text-[15px] text-slate-700 leading-relaxed">{t('Tên người nhận và số tiền chỉ nằm trên máy này.')}</p>
+        <DauMan ve={() => setView('chia_khoa')} nhanVe={t('Quay lại')} tieuDe={t('Ngân hàng mẫu')} phu={t('Tên người nhận và số tiền chỉ nằm trên máy này.')} />
 
         {!daDangNhap && (
           <button type="button" onClick={() => setView('con_cai_giup')} className={nutChinh}>{t('Con cháu cài giúp')}</button>
@@ -93,7 +89,7 @@ export function ManNganHangMoPhong({ t, setView }: { t: (s: string) => string; s
         )}
 
         {buoc === 'can_xac_nhan' && (
-          <div className="flex flex-col gap-3 rounded-[18px] border-2 border-[#2e1065] p-4">
+          <div className="flex flex-col gap-3 kinh rounded-[26px] p-4">
             <p className="text-[20px] font-black text-[#2e1065] leading-snug">{t('Khoản này cần con xác nhận.')}</p>
             <p className="text-[15px] font-bold text-slate-700">{t('Ai bảo bác chuyển?')}</p>
             <div className="flex flex-wrap gap-2">
@@ -101,10 +97,10 @@ export function ManNganHangMoPhong({ t, setView }: { t: (s: string) => string; s
                 <button key={k} type="button" aria-pressed={aiBao === k} onClick={() => setAiBao(k)} className={chip(aiBao === k)}>{t(NHAN_AI_BAO[k])}</button>
               ))}
             </div>
-            <button type="button" onClick={() => { void nhoCon(); }} className="w-full min-h-[56px] rounded-[18px] bg-[#6d28d9] text-white font-black text-[17px] px-3 leading-snug">
+            <button type="button" onClick={() => { void nhoCon(); }} className="nut-tim w-full min-h-[56px] rounded-[28px] font-black text-[17px] px-3 leading-snug">
               {t('Gửi cho con')}
             </button>
-            <button type="button" onClick={lamLai} className="w-full min-h-[52px] rounded-[18px] border-2 border-slate-400 text-slate-700 font-bold text-[16px] px-3 leading-snug">
+            <button type="button" onClick={lamLai} className="nut-trang rounded-[28px] w-full min-h-[52px] font-bold text-[16px] px-3 leading-snug">
               {t('Thôi, không chuyển nữa')}
             </button>
           </div>
@@ -113,7 +109,7 @@ export function ManNganHangMoPhong({ t, setView }: { t: (s: string) => string; s
         {buoc === 'dang_cho' && cho && (
           <>
             <ChoConXacNhan t={t} yeuCauId={cho.yeuCauId} hetHan={cho.hetHan} />
-            <button type="button" onClick={lamLai} className="w-full min-h-[52px] rounded-[18px] border-2 border-slate-400 text-slate-700 font-bold text-[16px] px-3 leading-snug">
+            <button type="button" onClick={lamLai} className="nut-trang rounded-[28px] w-full min-h-[52px] font-bold text-[16px] px-3 leading-snug">
               {t('Thôi, không chuyển nữa')}
             </button>
           </>
@@ -123,7 +119,7 @@ export function ManNganHangMoPhong({ t, setView }: { t: (s: string) => string; s
           <div className="flex flex-col gap-3 rounded-[18px] border-2 border-slate-400 p-4">
             <p className="text-[17px] font-bold text-slate-800 leading-snug">{t('Khoản này không cần con xác nhận.')}</p>
             <button type="button" onClick={() => setBuoc('thu_chuyen')} className={nutChinh}>{chu('THU_CHUYEN')}</button>
-            <button type="button" onClick={lamLai} className="w-full min-h-[52px] rounded-[18px] border-2 border-slate-400 text-slate-700 font-bold text-[16px] px-3 leading-snug">
+            <button type="button" onClick={lamLai} className="nut-trang rounded-[28px] w-full min-h-[52px] font-bold text-[16px] px-3 leading-snug">
               {t('Làm lại')}
             </button>
           </div>
@@ -136,7 +132,7 @@ export function ManNganHangMoPhong({ t, setView }: { t: (s: string) => string; s
         {buoc === 'xong_thu' && (
           <div role="status" className="flex flex-col gap-3 rounded-[18px] border-2 border-slate-400 p-4">
             <p className="text-[18px] font-bold leading-snug text-slate-800">{chu('DA_THU')}</p>
-            <button type="button" onClick={lamLai} className="w-full min-h-[52px] rounded-[18px] border-2 border-slate-400 px-3 text-[16px] font-bold leading-snug text-slate-700">{t('Làm lại')}</button>
+            <button type="button" onClick={lamLai} className="nut-trang rounded-[28px] w-full min-h-[52px] px-3 text-[16px] font-bold leading-snug">{t('Làm lại')}</button>
           </div>
         )}
 

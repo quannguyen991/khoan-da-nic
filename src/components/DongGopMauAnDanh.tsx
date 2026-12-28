@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ShieldCheck, Send } from 'lucide-react';
 import { api } from '../api-goc';
+import { CongTac } from './DauMan';
 import { MA_LOI, MA_TAI_KHOAN, tra, type Lang } from '../catalog';
 
 const CUM_KHONG_PHAI_TEN = new Set([
@@ -174,7 +175,7 @@ export function DongGopMauAnDanh({
   };
 
   return (
-    <section className="rounded-[22px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] p-4 flex flex-col gap-3 text-[#1e1b4b]">
+    <section className="kinh rounded-[26px] p-4 flex flex-col gap-3 text-[#1e1b4b]">
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1 min-w-0">
           <h3 className="text-[17px] font-black text-[#1e1b4b] flex items-center gap-2 leading-snug">
@@ -186,24 +187,11 @@ export function DongGopMauAnDanh({
           </p>
         </div>
 
-        <button
-          type="button"
-          role="switch"
-          aria-checked={daDongY}
-          aria-label={t('Đóng góp mẫu ẩn danh')}
-          onClick={() => {
-            setDaDongY((prev) => !prev);
-            setTrangThai('cho');
-            setLoiChiTiet(null);
-          }}
-          className={`min-h-[52px] min-w-[68px] px-3 rounded-full border-2 font-black text-[14px] transition-colors shrink-0 ${
-            daDongY
-              ? 'bg-[#1e1b4b] text-white border-[#1e1b4b]'
-              : 'bg-slate-200 text-slate-900 border-slate-500'
-          }`}
-        >
-          {daDongY ? t('Đang bật') : t('Đang tắt')}
-        </button>
+        <CongTac
+          bat={daDongY}
+          nhan={t('Đóng góp mẫu ẩn danh')}
+          onDoi={(b) => { setDaDongY(b); setTrangThai('cho'); setLoiChiTiet(null); }}
+        />
       </div>
 
       {daDongY && (
@@ -217,12 +205,12 @@ export function DongGopMauAnDanh({
               value={noiDung}
               onChange={(e) => setNoiDung(e.target.value.slice(0, 5000))}
               placeholder={t('Dán lại câu vừa kiểm nếu bác muốn đóng góp ẩn danh...')}
-              className="w-full rounded-2xl border-2 border-[#2e1065] bg-white p-3 text-[15px] text-[#1e1b4b]"
+              className="o-nhap w-full rounded-[22px] p-3 text-[15px]"
             />
           </label>
 
           {banDaChe && (
-            <div className="rounded-2xl bg-[#f8f4ff] border border-[#2e1065]/40 p-3">
+            <div className="rounded-[20px] bg-[#f1e9ff] p-3">
               <p className="text-[14px] font-black text-[#4c1d95] mb-1">
                 {t('Bản xem trước sau khi che thông tin cá nhân')}
               </p>
@@ -234,7 +222,7 @@ export function DongGopMauAnDanh({
             type="button"
             disabled={banDaChe.length < 10 || dangGui}
             onClick={() => { void guiMau(); }}
-            className="w-full min-h-[56px] rounded-[18px] bg-[#6d28d9] text-white font-black text-[16px] px-4 flex items-center justify-center gap-2 disabled:opacity-45"
+            className="nut-tim w-full min-h-[56px] rounded-[28px] font-black text-[16px] px-4 flex items-center justify-center gap-2"
           >
             <Send size={18} aria-hidden="true" />
             {dangGui ? t('Đang gửi bản ẩn danh…') : t('Xác nhận gửi mẫu ẩn danh')}

@@ -16,7 +16,7 @@ export function DnsRieng({ lang, tim, trang, chuLop }: { lang: Lang; tim: string
     <>
       <p className={chuLop}>{chu('GIOI_THIEU')}</p>
       <ol className="flex list-decimal flex-col gap-3 pl-7">{['B_1', 'B_2', 'B_3'].map((m) => <li key={m} className={`${chuLop} font-semibold`}>{chu(m)}</li>)}</ol>
-      <p className="break-all rounded-[18px] border-2 border-[#2e1065] bg-[#f5f3ff] p-4 text-center text-[22px] font-black text-[#1e1b4b]" translate="no">{MAY_CHU_DNS}</p>
+      <p className="break-all kinh rounded-[22px] p-4 text-center text-[22px] font-black text-[#1e1b4b]" translate="no">{MAY_CHU_DNS}</p>
       <button type="button" onClick={() => { void chep(); }} className={tim}><Copy size={22} aria-hidden="true" className="shrink-0" />{chu('CHEP')}</button>
       {laMayCaiDongBo() && <button type="button" onClick={() => { void mo(); }} className={trang}><Settings size={22} aria-hidden="true" className="shrink-0" />{chu('MO_CAI_DAT')}</button>}
       {bao && <p role="status" className={`${chuLop} font-bold`}>{bao}</p>}

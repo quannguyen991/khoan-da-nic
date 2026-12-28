@@ -60,14 +60,14 @@ export function ThanhTruotXacNhan({ lang, nhan, onXong }: { lang: Lang; nhan?: s
 
   return (
     <div data-thanh-truot="xac-nhan">
-      <div ref={o} className="relative w-full overflow-hidden rounded-[18px] border-2 border-[#2e1065] bg-white p-1 select-none">
+      <div ref={o} className="kinh relative w-full overflow-hidden rounded-[26px] p-1 select-none">
         <span aria-hidden="true" className="absolute inset-y-0 left-0 bg-[#ede9fe]" style={{ width: `calc(${muc}% * 0.8 + ${muc > 0 ? TAY / 2 : 0}px)` }} />
         <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center pl-[64px] pr-3 text-center text-[18px] font-bold leading-snug text-[#1e1b4b]">{xong ? chu('XONG') : cau}</span>
         <span
           role="slider" tabIndex={0} aria-label={cau} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(muc)}
           aria-valuetext={xong ? chu('XONG') : `${Math.round(muc)}%`} aria-disabled={xong}
           onPointerDown={nam} onPointerMove={keo} onPointerUp={tha} onPointerCancel={tha} onKeyDown={phim}
-          className="relative z-10 flex cursor-grab items-center justify-center rounded-[14px] bg-[#6d28d9] text-white"
+          className="relative z-10 flex cursor-grab items-center justify-center rounded-[22px] nut-tim"
           style={{ width: TAY, height: TAY, touchAction: 'none', transform: `translateX(${(muc / 100) * doQuang()}px)` }}
         ><ChevronsRight size={30} aria-hidden="true" /></span>
       </div>
@@ -105,14 +105,14 @@ export function BaBuocXacNhan({ lang, mauThuan, giuaBuoc, nhanTruot, onLam, onTh
   const [b, setB] = useState<1 | 2 | 3>(1);
   const chu = (ma: string) => chuTienIch(TRUOT, ma, lang);
   return (
-    <section aria-label={chu(`B${b}`)} data-ba-buoc={b} className="flex flex-col gap-4 rounded-[22px] border-[3px] border-double border-[#2e1065] bg-white p-4">
+    <section aria-label={chu(`B${b}`)} data-ba-buoc={b} className="kinh flex flex-col gap-4 rounded-[26px] p-4">
       <p className="text-[18px] font-bold text-[#4c1d95]">{chu('BUOC').replace('{n}', String(b))}</p>
       <h2 className="flex items-start gap-2 text-[22px] font-black leading-snug text-[#1e1b4b]"><TriangleAlert size={26} aria-hidden="true" className="mt-0.5 shrink-0 text-[#8b0000]" />{chu(`B${b}`)}</h2>
       {b === 1 && <div role="alert" className="rounded-[18px] bg-[#fff1f2] p-4 text-[20px] font-bold leading-snug text-[#7f1d1d]">{mauThuan}</div>}
       {b === 2 && <><BaOHinh lang={lang} />{giuaBuoc}</>}
       {b === 3 && <ThanhTruotXacNhan lang={lang} nhan={nhanTruot} onXong={onLam} />}
-      <button type="button" onClick={onThoi} data-vai-tro="nut-chinh" className="w-full rounded-[18px] bg-[#6d28d9] px-4 py-3 text-[18px] font-bold leading-snug text-white">{chu('KHONG_LAM')}</button>
-      {b < 3 && <button type="button" onClick={() => setB((b + 1) as 2 | 3)} className="w-full rounded-[18px] border-2 border-[#2e1065] bg-white px-4 py-3 text-[18px] font-bold leading-snug text-[#1e1b4b]">{chu('XEM_KY')}</button>}
+      <button type="button" onClick={onThoi} data-vai-tro="nut-chinh" className="nut-tim w-full rounded-[28px] px-4 py-3 text-[18px] font-bold leading-snug">{chu('KHONG_LAM')}</button>
+      {b < 3 && <button type="button" onClick={() => setB((b + 1) as 2 | 3)} className="nut-trang w-full rounded-[28px] px-4 py-3 text-[18px] font-bold leading-snug">{chu('XEM_KY')}</button>}
     </section>
   );
 }

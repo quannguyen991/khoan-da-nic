@@ -242,7 +242,7 @@ export function TroLyNoi({
           type="button"
           aria-label={t('Quay lại')}
           onClick={onVeTrangChu}
-          className="w-[52px] h-[52px] rounded-full border border-white/80 bg-white/60 backdrop-blur-md flex items-center justify-center text-[#321379] shadow-[0_8px_22px_rgba(109,40,217,0.14)] active:scale-95 transition-transform shrink-0"
+          className="nut-ve kinh-noi rounded-full active:scale-95 transition-transform"
         >
           <ArrowLeft size={24} />
         </button>
@@ -339,7 +339,7 @@ export function TroLyNoi({
             type="button"
             data-vai-tro="nut-chinh"
             onClick={() => onKiemTin(canKiem)}
-            className="w-full max-w-md mt-4 min-h-[56px] rounded-full bg-amber-400 border border-amber-500 shadow-[0_12px_28px_rgba(217,119,6,0.28)] text-[#2e1065] font-black text-[19px] flex items-center justify-center gap-2 px-5 leading-snug active:scale-[0.98] transition-transform"
+            className="nut-vang rounded-[28px] w-full max-w-md mt-4 min-h-[56px] font-black text-[19px] flex items-center justify-center gap-2 px-5 leading-snug"
           >
             <ShieldAlert size={24} className="shrink-0" />
             <span>{t('Kiểm tin này ngay')}</span>
@@ -385,7 +385,7 @@ export function TroLyNoi({
               data-vai-tro="nut-chinh"
               aria-label={t('Chọn ảnh tình huống')}
               onClick={() => oAnhRef.current?.click()}
-              className="w-14 h-14 rounded-full bg-[#f3eeff] border border-[#ddd0fb] text-[#5b21b6] flex items-center justify-center shrink-0 active:scale-95 transition-transform"
+              className="nut-trang rounded-full w-14 h-14 flex items-center justify-center shrink-0"
             >
               <ImageIcon size={24} />
             </button>
@@ -394,7 +394,7 @@ export function TroLyNoi({
               data-vai-tro="nut-chinh"
               aria-label={t('Gửi')}
               onClick={() => { if (dangGo.trim()) { void gui(dangGo); setDangGo(''); } }}
-              className="w-14 h-14 rounded-full bg-gradient-to-b from-[#8b5cf6] to-[#6d28d9] text-white flex items-center justify-center shrink-0 shadow-[0_8px_20px_rgba(124,58,237,0.3)] active:scale-95 transition-transform"
+              className="nut-tim w-14 h-14 rounded-full flex items-center justify-center shrink-0"
             >
               <Send size={22} />
             </button>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, ChevronLeft, ExternalLink, ImageUp, Landmark, MessageSquare, Package, PhoneCall, Pill, Radio, SearchCheck, Share2, ShieldBan, Square, Volume2 } from 'lucide-react';
+import { ChevronDown, ExternalLink, ImageUp, Landmark, MessageSquare, Package, PhoneCall, Pill, Radio, SearchCheck, Share2, ShieldBan, Square, Volume2 } from 'lucide-react';
 import type { ViewState } from '../App';
 import type { Lang } from '../catalog';
 import { TIEN_ICH, TIN_MAO, chuTienIch } from '../catalog-tien-ich';
@@ -8,6 +8,7 @@ import { CHUYEN, TOC_DO_RADIO } from '../data/radio-khoan-da';
 import { SO_CONG_ICH, duongGoi } from '../data/tong-dai-cong-ich';
 import { kiemQuangCao, type KetQuaQuangCao } from '../lib/kiem-quang-cao';
 import { docTo, dungDocTo, moBangChiaSe, ocrAnhTaiMay } from '../native';
+import { DauMan } from './DauMan';
 
 /**
  * VIỆC HẰNG NGÀY — radio, danh bạ công ích, kiểm quảng cáo thuốc, đơn 0 đồng.
@@ -18,10 +19,10 @@ import { docTo, dungDocTo, moBangChiaSe, ocrAnhTaiMay } from '../native';
  */
 type Muc = 'radio' | 'danh_ba' | 'tin_mao' | 'quang_cao' | 'don_hang' | 'dns';
 
-const KHUNG = 'rounded-[22px] border-2 border-[#2e1065] bg-white shadow-[3px_3px_0_#2e1065]';
-const NUT = 'w-full rounded-[18px] px-4 py-3 text-[18px] font-bold leading-snug flex items-center justify-center gap-2 border-2 border-[#2e1065]';
-const TIM = `${NUT} bg-[#6d28d9] text-white`;
-const TRANG = `${NUT} bg-white text-[#1e1b4b]`;
+const KHUNG = 'kinh rounded-[26px]';
+const NUT = 'w-full min-h-[56px] rounded-[28px] px-4 py-3 text-[18px] font-bold leading-snug flex items-center justify-center gap-2';
+const TIM = `${NUT} nut-tim`;
+const TRANG = `${NUT} nut-trang`;
 const CHU = 'text-[18px] leading-relaxed text-[#1e1b4b]';
 const ngayHien = (iso: string) => iso.split('-').reverse().join('/');
 
@@ -74,8 +75,7 @@ export function TienIchHangNgay({ setView, lang, onKiem, moSan }: {
 
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 overflow-y-auto px-4 pb-28 pt-4 [&>*]:shrink-0" data-man="tien_ich">
-      <button type="button" onClick={() => setView('home')} className="flex items-center gap-1 self-start text-[17px] font-bold text-[#4c1d95]"><ChevronLeft size={24} aria-hidden="true" />{chu('QUAY_LAI')}</button>
-      <h1 className="text-[26px] font-black leading-tight text-[#1e1b4b]">{chu('TIEU_DE')}</h1>
+      <DauMan ve={() => setView('home')} nhanVe={chu('QUAY_LAI')} veNha tieuDe={chu('TIEU_DE')} />
 
       <section className={KHUNG}>
         {Khoi({ ma: 'radio', nhan: 'M_RADIO', Icon: Radio })}
@@ -83,16 +83,20 @@ export function TienIchHangNgay({ setView, lang, onKiem, moSan }: {
           <div id="ti-radio" className={than}>
             <p className={CHU}>{chu('RD_GIOI_THIEU')}</p>
             {loiRadio && <p role="status" className={`${CHU} font-bold`}>{loiRadio}</p>}
+            <div className="luoi-the">
             {CHUYEN.map((ch) => (
-              <article key={ch.ma} className="flex flex-col gap-3 border-t-2 border-[#ede9fe] pt-4">
+              <article key={ch.ma} className="the-con flex flex-col gap-3">
                 <h3 className="text-[20px] font-black leading-snug text-[#1e1b4b]">{ch.ten[lang]}</h3>
-                <button type="button" onClick={() => { void nghe(ch.ma, `${ch.ten[lang]}. ${ch.noiDung[lang]}`); }} className={TIM}>
-                  {dangDoc === ch.ma ? <Square size={22} aria-hidden="true" className="shrink-0" /> : <Volume2 size={22} aria-hidden="true" className="shrink-0" />}{chu(dangDoc === ch.ma ? 'RD_DUNG' : 'RD_NGHE')}
-                </button>
-                <details><summary className="cursor-pointer py-3 text-[17px] font-bold text-[#4c1d95]">{chu('RD_XEM_CHU')}</summary><p className={CHU}>{ch.noiDung[lang]}</p></details>
-                <button type="button" onClick={() => { void gui(`${ch.ten[lang]}\n${ch.noiDung[lang]}`); }} className={TRANG}><Share2 size={22} aria-hidden="true" className="shrink-0" />{chu('RD_GUI')}</button>
+                <div className="flex items-stretch gap-2">
+                  <button type="button" onClick={() => { void nghe(ch.ma, `${ch.ten[lang]}. ${ch.noiDung[lang]}`); }} className={TIM}>
+                    {dangDoc === ch.ma ? <Square size={22} aria-hidden="true" className="shrink-0" /> : <Volume2 size={22} aria-hidden="true" className="shrink-0" />}{chu(dangDoc === ch.ma ? 'RD_DUNG' : 'RD_NGHE')}
+                  </button>
+                  <button type="button" aria-label={chu('RD_GUI')} title={chu('RD_GUI')} onClick={() => { void gui(`${ch.ten[lang]}\n${ch.noiDung[lang]}`); }} className="nut-trang grid w-14 shrink-0 place-items-center rounded-[28px]"><Share2 size={22} aria-hidden="true" /></button>
+                </div>
+                <details><summary className="cursor-pointer text-[16px] font-bold text-[#4c1d95]">{chu('RD_XEM_CHU')}</summary><p className={CHU}>{ch.noiDung[lang]}</p></details>
               </article>
             ))}
+            </div>
           </div>
         )}
       </section>
@@ -102,14 +106,16 @@ export function TienIchHangNgay({ setView, lang, onKiem, moSan }: {
         {mo === 'danh_ba' && (
           <div id="ti-danh_ba" className={than}>
             <p className={CHU}>{chu('DB_GIOI_THIEU')}</p>
+            <div className="luoi-the">
             {SO_CONG_ICH.map((s) => (
-              <div key={s.ma} className="flex flex-col gap-2 border-t-2 border-[#ede9fe] pt-4">
+              <div key={s.ma} className="the-con flex flex-col gap-2">
                 <h3 className="text-[20px] font-black leading-snug text-[#1e1b4b]">{s.ten[lang]}</h3>
                 <p className={CHU}>{s.viec[lang]}</p>
                 <a href={duongGoi(s)} data-vai-tro="nut-chinh" className={`${TIM} min-h-[56px]`}>{s.kieu === 'goi' ? <PhoneCall size={22} aria-hidden="true" className="shrink-0" /> : <MessageSquare size={22} aria-hidden="true" className="shrink-0" />}{chu(s.kieu === 'goi' ? 'DB_GOI' : 'DB_SOAN').replace('{so}', s.so)}</a>
                 <p className="text-[16px] leading-relaxed text-slate-700">{chu('DB_NGUON').replace('{nguon}', s.nguon).replace('{ngay}', ngayHien(s.ngay))}</p>
               </div>
             ))}
+            </div>
             <button type="button" onClick={() => setView('so_ngan_hang')} className={TRANG}><Landmark size={22} aria-hidden="true" className="shrink-0" />{chu('DB_NGAN_HANG')}</button>
           </div>
         )}
@@ -134,12 +140,12 @@ export function TienIchHangNgay({ setView, lang, onKiem, moSan }: {
             <button type="button" onClick={() => oTep.current?.click()} className={TIM}><ImageUp size={22} aria-hidden="true" className="shrink-0" />{chu('QC_CHON')}</button>
             {tt && <p role="status" className={`${CHU} font-bold`}>{chu(tt === 'dang' ? 'QC_DANG_DOC' : 'QC_KHONG_DOC')}</p>}
             <label className="flex flex-col gap-2"><span className={`${CHU} font-bold`}>{chu('QC_O_CHU')}</span>
-              <textarea value={vanBan} rows={4} onChange={(e) => { setVanBan(e.target.value); setKq(null); }} className="w-full rounded-[18px] border-2 border-slate-500 bg-white p-3 text-[18px] leading-relaxed text-[#1e1b4b]" />
+              <textarea value={vanBan} rows={4} onChange={(e) => { setVanBan(e.target.value); setKq(null); }} className="o-nhap w-full rounded-[22px] p-3 text-[18px] leading-relaxed" />
             </label>
             <button type="button" disabled={!vanBan.trim()} onClick={() => setKq(kiemQuangCao(vanBan))} className={`${TRANG} disabled:opacity-60`}><SearchCheck size={22} aria-hidden="true" className="shrink-0" />{chu('QC_KIEM')}</button>
             {kq && (
               <div role="status" className="flex flex-col gap-4">
-                <div className={`rounded-[18px] border-2 p-4 ${kq.dau.length ? 'border-[#8b0000]' : 'border-[#2e1065]'}`}>
+                <div className={`kinh rounded-[22px] p-4 ${kq.dau.length ? 'text-[#8b0000]' : ''}`}>
                   <p className="text-[20px] font-black leading-snug text-[#1e1b4b]">{chu(kq.dau.length ? 'QC_CO' : 'QC_KHONG_GAP')}</p>
                   {kq.dau.length > 0 && <div className="mt-2">{gach(kq.dau.map(chu))}</div>}
                 </div>

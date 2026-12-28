@@ -17,6 +17,8 @@
 @import "@fontsource/quicksand/500.css";
 @import "@fontsource/quicksand/600.css";
 @import "@fontsource/quicksand/700.css";
+@import "./kinh.css";
+@import "./bo-cuc.css";
 
 @theme {
   --font-sans: "Quicksand", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
@@ -196,3 +198,6 @@ html[data-bac-chu="lon"] .mascot-img {
 #root [class*="shadow-[4px_4px_0_#2e1065]"] {
   box-shadow: 0 10px 28px rgba(109, 40, 217, 0.13) !important;
 }
+
+/* Màn gọn đã có thanh "Quay lại" to ở đáy — ẩn nút về trang chủ thứ hai ở đầu màn. */
+[data-man-gon] [data-ve-nha] { display: none; }

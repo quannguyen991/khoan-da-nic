@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, Printer, Download, Copy, FileText, ShieldAlert } from 'lucide-react';
+import { Printer, Download, Copy, ShieldAlert } from 'lucide-react';
 import type { ViewState } from '../App';
 import {
   CHUA_KIEM,
@@ -20,6 +20,7 @@ import { docTheoDoi, type TrangThaiTheoDoi } from '../lib/theo-doi-72-gio';
 import { docHoSoVuViec } from '../lib/vu-viec';
 import { locDanhBa, type SoNganHang } from '../lib/danh-ba-ngan-hang';
 import { tinhSha256Hex } from '../lib/vietqr-inspector';
+import { DauMan } from './DauMan';
 
 const MAX_TS_MS = 4_102_444_800_000;
 
@@ -206,27 +207,17 @@ ${refChe.tkNhanMasked ? `<p><strong>${escapeHtml(t('Tài khoản nhận (đã ch
     }
   };
 
-  const oNhap = 'w-full min-h-[52px] rounded-[16px] border-2 border-[#2e1065] bg-white px-4 text-[16px] text-[#1e1b4b]';
+  const oNhap = 'o-nhap w-full min-h-[52px] rounded-[22px] px-4 text-[16px]';
 
   return (
     <main className="p-4 pb-28 max-w-xl mx-auto text-[#1e1b4b]">
       <div className="print:hidden">
-        <button
-          type="button"
-          onClick={() => (onBack ? onBack() : setView('theo_doi_72h'))}
-          className="min-h-[52px] min-w-[52px] flex items-center gap-1 text-[#1e1b4b] font-bold text-[15px]"
-        >
-          <ChevronLeft size={22} aria-hidden="true" />
-          {t('Quay lại')}
-        </button>
-
-        <h1 className="text-[24px] font-black text-[#1e1b4b] mt-2 mb-1 flex items-center gap-2 leading-snug">
-          <FileText size={24} aria-hidden="true" />
-          {t('Xuất hồ sơ 72 giờ (bản in & JSON)')}
-        </h1>
-        <p className="text-[15px] text-slate-700 leading-relaxed mb-4">
-          {t('Tạo ngay trên máy, không gửi nội dung tin nhắn lên máy chủ. Chỗ nào bác bỏ trống sẽ ghi rõ là chưa khai.')}
-        </p>
+        <DauMan
+          ve={() => (onBack ? onBack() : setView('theo_doi_72h'))}
+          nhanVe={t('Quay lại')}
+          tieuDe={t('Hồ sơ 72 giờ')}
+          phu={t('Lập ngay trên máy. Chỗ bỏ trống sẽ ghi là chưa khai.')}
+        />
       </div>
 
       {tt72h && (
@@ -238,7 +229,7 @@ ${refChe.tkNhanMasked ? `<p><strong>${escapeHtml(t('Tài khoản nhận (đã ch
         </div>
       )}
 
-      <div className="print:hidden rounded-[22px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] p-4 mb-4 flex flex-col gap-3">
+      <div className="kinh print:hidden rounded-[26px] p-4 mb-4 flex flex-col gap-3">
         <label className="block">
           <span className="block text-[15px] font-bold mb-1">{tra(MAN_HO_SO, 'O_SO_TIEN', lang)}</span>
           <input
@@ -264,7 +255,7 @@ ${refChe.tkNhanMasked ? `<p><strong>${escapeHtml(t('Tài khoản nhận (đã ch
         </label>
 
         <label className="block">
-          <span className="block text-[15px] font-bold mb-1">{t('Mã giao dịch (tự che & băm trước khi xuất)')}</span>
+          <span className="block text-[15px] font-bold mb-1">{t('Mã giao dịch (sẽ được che bớt)')}</span>
           <input
             type="text"
             value={khai.maGiaoDich ?? ''}
@@ -284,7 +275,7 @@ ${refChe.tkNhanMasked ? `<p><strong>${escapeHtml(t('Tài khoản nhận (đã ch
         </label>
       </div>
 
-      <section className="rounded-[22px] bg-white border-2 border-[#2e1065] p-4 mb-4">
+      <section className="kinh rounded-[26px] p-4 mb-4">
         <h2 className="text-[18px] font-black mb-2">{t('Bản xem trước để in hoặc đưa ngân hàng')}</h2>
         <p className="text-[14px] text-slate-700 mb-3 leading-relaxed">
           {tra(HO_SO_KHUNG, 'KHONG_NOI_DUNG', lang)}
@@ -336,7 +327,9 @@ ${refChe.tkNhanMasked ? `<p><strong>${escapeHtml(t('Tài khoản nhận (đã ch
           );
         })()}
 
-        <div className="mt-3 border-t border-slate-300 pt-3">
+        {/* Trên màn chỉ báo có kèm; bản in vẫn đủ danh sách. */}
+        <p className="mt-3 border-t border-slate-300 pt-3 text-[15px] font-bold print:hidden">{t('Bản in có kèm số tổng đài ngân hàng.')}</p>
+        <div className="mt-3 hidden border-t border-slate-300 pt-3 print:block">
           <p className="font-black text-[15px] mb-1">{tra(SO_NGAN_HANG, 'TIEU_DE', lang)}</p>
           {danhBa.length === 0 ? (
             <p className="text-[14px] text-slate-700">{tra(SO_NGAN_HANG, 'RONG', lang)}</p>
@@ -361,7 +354,7 @@ ${refChe.tkNhanMasked ? `<p><strong>${escapeHtml(t('Tài khoản nhận (đã ch
           type="button"
           data-vai-tro="nut-chinh"
           onClick={() => window.print()}
-          className="w-full min-h-[56px] rounded-[18px] bg-[#1e1b4b] text-white font-black text-[17px] px-4 flex items-center justify-center gap-2"
+          className="nut-tim w-full min-h-[56px] rounded-[28px] font-black text-[17px] px-4 flex items-center justify-center gap-2"
         >
           <Printer size={20} aria-hidden="true" />
           {t('In hồ sơ 72 giờ ngay')}
@@ -371,7 +364,7 @@ ${refChe.tkNhanMasked ? `<p><strong>${escapeHtml(t('Tài khoản nhận (đã ch
           <button
             type="button"
             onClick={taiHtmlIn}
-            className="min-h-[56px] rounded-[18px] border-2 border-[#2e1065] bg-white text-[#1e1b4b] font-black text-[15px] px-3 flex items-center justify-center gap-2"
+            className="nut-trang min-h-[56px] rounded-[28px] font-black text-[15px] px-3 flex items-center justify-center gap-2"
           >
             <Download size={18} aria-hidden="true" />
             {t('Tải bản in (HTML)')}
@@ -379,7 +372,7 @@ ${refChe.tkNhanMasked ? `<p><strong>${escapeHtml(t('Tài khoản nhận (đã ch
           <button
             type="button"
             onClick={taiJsonDaChe}
-            className="min-h-[56px] rounded-[18px] border-2 border-[#2e1065] bg-white text-[#1e1b4b] font-black text-[15px] px-3 flex items-center justify-center gap-2"
+            className="nut-trang min-h-[56px] rounded-[28px] font-black text-[15px] px-3 flex items-center justify-center gap-2"
           >
             <Download size={18} aria-hidden="true" />
             {t('Tải gói JSON đã che')}
@@ -389,7 +382,7 @@ ${refChe.tkNhanMasked ? `<p><strong>${escapeHtml(t('Tài khoản nhận (đã ch
         <button
           type="button"
           onClick={() => { void chepTomTat(); }}
-          className="w-full min-h-[52px] rounded-[18px] border-2 border-slate-400 bg-white text-[#1e1b4b] font-bold text-[15px] px-3 flex items-center justify-center gap-2"
+          className="nut-trang rounded-[28px] w-full min-h-[52px] font-bold text-[15px] px-3 flex items-center justify-center gap-2"
         >
           <Copy size={18} aria-hidden="true" />
           {tra(MAN_HO_SO, 'NUT_CHEP', lang)}

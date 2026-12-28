@@ -66,17 +66,17 @@ export function TheBinhTinh({ setView, lang = 'vi', familyMembers }: {
     goiDienThoai(so);
   };
 
-  const nutPhu = 'w-full min-h-[56px] rounded-full border-2 border-[#d9c8ff] bg-white px-5 py-3.5 text-[1.0625rem] font-bold text-[color:var(--color-ink)] flex items-center justify-center gap-2 active:scale-[0.98] motion-reduce:transition-none';
+  const nutPhu = 'nut-trang w-full min-h-[64px] rounded-[24px] px-3 py-3 text-[1.0625rem] font-bold leading-snug flex items-center justify-center gap-2 motion-reduce:transition-none';
 
   return (
     <div className="flex-1 flex flex-col w-full relative z-10 px-5 pt-5 pb-8 overflow-y-auto [&>*]:shrink-0" data-man="the_binh_tinh">
       <DocBuoc key={`${buoc}-${duPhong}-${the.huong}-${the.dongTac}-${the.soNgon}`} cau={cauDoc} lang={lang} />
 
       <div className="flex items-center justify-between mb-4">
-        <button type="button" onClick={() => roi('hoi_nhanh')} aria-label={chu('QUAY_LAI')} className="w-14 h-14 rounded-full bg-white border border-[#e9dcff] flex items-center justify-center text-[#5b21b6]">
+        <button type="button" onClick={() => roi('hoi_nhanh')} aria-label={chu('QUAY_LAI')} className="nut-ve kinh-noi rounded-full">
           <ChevronLeft size={24} />
         </button>
-        <button type="button" onClick={() => void docTo(cauDoc, lang === 'en' ? 'en-US' : 'vi-VN')} className="rounded-full bg-white border border-[#e9dcff] px-4 py-3 text-[16px] font-bold text-[#5b21b6] flex items-center gap-2">
+        <button type="button" onClick={() => void docTo(cauDoc, lang === 'en' ? 'en-US' : 'vi-VN')} className="nut-trang rounded-full px-5 py-3 font-bold flex items-center gap-2">
           <Volume2 size={20} aria-hidden="true" /><span>{chu('DOC_LAI')}</span>
         </button>
       </div>
@@ -86,9 +86,10 @@ export function TheBinhTinh({ setView, lang = 'vi', familyMembers }: {
       </h1>
 
       {buoc !== 'ket_qua' && (
-        <>
+        <div className="hai-cot">
+          <div>
           <p className="text-[16px] text-[color:var(--color-ink-2)] mb-4">{chu(buoc === 'dong_tac' ? 'BUOC_1' : 'BUOC_2')}</p>
-          <div className="rounded-[28px] border-2 border-[#5b21b6] bg-white p-6 mb-4">
+          <div className="kinh rounded-[28px] ring-2 ring-[#7c3aed] p-6 mb-4">
             {buoc === 'dong_tac' ? (
               <p className="text-[24px] font-black leading-snug text-[color:var(--color-ink)]">{cauDongTac}</p>
             ) : (
@@ -109,23 +110,24 @@ export function TheBinhTinh({ setView, lang = 'vi', familyMembers }: {
                 : <button type="button" onClick={() => { if (hoiLuc === null) setHoiLuc(Date.now()); else setTreGiay(Math.max(0, Math.round((Date.now() - hoiLuc) / 1000))); }} className={nutPhu}><Timer size={20} aria-hidden="true" className="shrink-0" /><span>{chu(hoiLuc === null ? 'TRE_HOI' : 'TRE_DAP')}</span></button>}
             </div>
           )}
-          <p className="rounded-2xl border border-amber-300 bg-amber-50 p-4 mb-5 text-[17px] font-semibold leading-relaxed text-amber-950">{chu('DAU_HIEU_NE')}</p>
-          <div className="flex flex-col gap-3">
-            <button type="button" onClick={() => chot('ne_tranh')} data-vai-tro="nut-chinh" className="w-full min-h-[56px] rounded-full bg-[#b91c1c] px-5 py-4 text-[1.0625rem] font-bold text-white active:scale-[0.98] motion-reduce:transition-none">{chu('NUT_NE')}</button>
+          <p className="rounded-[22px] border border-amber-700 bg-amber-50 p-4 mb-5 text-[17px] font-semibold leading-relaxed text-amber-950">{chu('DAU_HIEU_NE')}</p>
+          </div>
+          <div className="luoi-o">
+            <button type="button" onClick={() => chot('ne_tranh')} data-vai-tro="nut-chinh" className="nut-do col-span-2 min-h-[64px] rounded-[24px] px-5 py-4 text-[1.0625rem] font-bold motion-reduce:transition-none">{chu('NUT_NE')}</button>
             <button type="button" onClick={() => (buoc === 'dong_tac' ? setBuoc('mat_khau') : chot('lam_duoc'))} className={nutPhu}>{chu('NUT_LAM_DUOC')}</button>
             <button type="button" onClick={() => chot('khong_ro')} className={nutPhu}>{chu('NUT_KHONG_RO')}</button>
             {buoc === 'dong_tac' && (
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <>
                 <button type="button" onClick={() => { setDuPhong(false); setThe(rutThe(the)); }} className={nutPhu}><RefreshCw size={18} aria-hidden="true" className="shrink-0" /><span>{chu('DOI_THE')}</span></button>
                 {!duPhong && <button type="button" onClick={() => setDuPhong(true)} className={nutPhu}>{chu('NUT_DU_PHONG')}</button>}
-              </div>
+              </>
             )}
           </div>
-        </>
+        </div>
       )}
 
       {buoc === 'ket_qua' && (
-        <div className="rounded-[28px] border-2 border-[#5b21b6] bg-white p-6 mb-5" role="status">
+        <div className="kinh rounded-[28px] ring-2 ring-[#7c3aed] p-6 mb-5" role="status">
           <p className="text-[22px] font-black leading-snug text-[color:var(--color-ink)]">{chu(loiKhuyen(quanSat ?? 'khong_ro').ma)}</p>
           {/* §4.3 — thứ app KHÔNG kiểm được, cùng cỡ chữ với câu trên. */}
           <p className="mt-4 text-[22px] font-black leading-snug text-[color:var(--color-ink)]">{chu('KHONG_XEM_DUOC')}</p>
@@ -136,12 +138,12 @@ export function TheBinhTinh({ setView, lang = 'vi', familyMembers }: {
       <div className="mt-5">
         <p className="mb-2 text-[17px] font-bold text-[color:var(--color-ink)]">{chu('CUP_MAY_TRUOC')}</p>
         {so ? (
-          <button type="button" onClick={goiLai} data-vai-tro="nut-chinh" className="w-full min-h-[56px] rounded-full bg-[#5b21b6] px-5 py-4 text-[1.0625rem] font-bold text-white flex items-center justify-center gap-2 active:scale-[0.98] motion-reduce:transition-none">
+          <button type="button" onClick={goiLai} data-vai-tro="nut-chinh" className="nut-tim w-full min-h-[56px] rounded-full px-5 py-4 text-[1.0625rem] font-bold flex items-center justify-center gap-2 motion-reduce:transition-none">
             <PhoneCall size={22} aria-hidden="true" className="shrink-0" />
             <span>{chu('GOI_LAI').replace('{ten}', ten || chu('NGUOI_THAN'))}</span>
           </button>
         ) : (
-          <button type="button" onClick={() => roi('family')} data-vai-tro="nut-chinh" className="w-full min-h-[56px] rounded-full bg-[#5b21b6] px-5 py-4 text-[1.0625rem] font-bold text-white flex items-center justify-center gap-2">
+          <button type="button" onClick={() => roi('family')} data-vai-tro="nut-chinh" className="nut-tim w-full min-h-[56px] rounded-full px-5 py-4 text-[1.0625rem] font-bold flex items-center justify-center gap-2">
             <UserPlus size={22} aria-hidden="true" className="shrink-0" /><span>{chu('CHUA_CO_SO')}</span>
           </button>
         )}

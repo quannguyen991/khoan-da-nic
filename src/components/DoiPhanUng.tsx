@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronUp, ChevronDown, UserMinus, UserPlus, Users, ChevronRight, Check } from 'lucide-react';
+import { ChevronUp, ChevronDown, UserMinus, UserPlus, Users, Check } from 'lucide-react';
 import { DOI_PHAN_UNG, tra, type Lang } from '../catalog';
 import {
   docVongTron, ghiVongTron, themVaoDoi, boKhoiDoi, doiVaiTro, doiThuTu,
   VAI_TRO_DOI, TOI_DA_DOI, type VaiTroDoi, type VongTron, type NguoiThan,
 } from '../lib/vong-tron-gia-dinh';
+import { DauMan } from './DauMan';
 
 /**
  * ĐỘI PHẢN ỨNG NHANH — màn lập đội.
@@ -59,35 +60,21 @@ export function ManDoiPhanUng({
     luu(kq.vongTron);
   };
 
-  const nutNho = 'min-h-[52px] min-w-[52px] rounded-2xl border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] bg-white text-[#1e1b4b] flex items-center justify-center disabled:opacity-40 active:scale-95 transition-transform';
+  const nutNho = 'nut-trang min-h-[52px] min-w-[52px] rounded-[28px] flex items-center justify-center';
 
   return (
     <div className="p-4 pb-24 max-w-xl mx-auto">
-      <button
-        type="button"
-        onClick={() => setView('family')}
-        className="min-h-[52px] min-w-[52px] flex items-center gap-1 text-[#1e1b4b] font-bold text-[15px]"
-      >
-        <ChevronLeft size={22} aria-hidden="true" />
-        {t('Quay lại')}
-      </button>
-
-      <h1 className="text-[24px] font-black text-[#1e1b4b] mt-2 mb-1 leading-snug">
-        {tra(DOI_PHAN_UNG, 'TIEU_DE', lang)}
-      </h1>
-      <p className="text-[15px] text-slate-700 leading-relaxed mb-4">
-        {tra(DOI_PHAN_UNG, 'MO_TA', lang)}
-      </p>
+      <DauMan ve={() => setView('family')} nhanVe={t('Quay lại')} tieuDe={tra(DOI_PHAN_UNG, 'TIEU_DE', lang)} phu={tra(DOI_PHAN_UNG, 'MO_TA', lang)} />
 
       {vt.nguoiThan.length === 0 && (
-        <div className="bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] rounded-[18px] p-4">
+        <div className="kinh rounded-[26px] p-4">
           <p className="text-[16px] text-[#1e1b4b] font-semibold leading-snug mb-3">
             {tra(DOI_PHAN_UNG, 'CHUA_CO_NGUOI', lang)}
           </p>
           <button
             type="button"
             onClick={() => setView('add_family')}
-            className="w-full min-h-[56px] rounded-[18px] bg-[#1e1b4b] text-white font-black text-[17px] flex items-center justify-center gap-2"
+            className="nut-tim w-full min-h-[56px] rounded-[28px] font-black text-[17px] flex items-center justify-center gap-2"
           >
             <UserPlus size={20} aria-hidden="true" />
             {tra(DOI_PHAN_UNG, 'THEM_NGUOI_THAN', lang)}
@@ -103,9 +90,9 @@ export function ManDoiPhanUng({
           const n = theoId(tv.nguoiThanId);
           if (!n) return null;
           return (
-            <div key={tv.nguoiThanId} className="bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] rounded-[20px] p-3.5">
+            <div key={tv.nguoiThanId} className="kinh rounded-[26px] p-3.5">
               <div className="flex items-start gap-3">
-                <span className="w-9 h-9 rounded-full bg-[#1e1b4b] text-white font-black text-[17px] flex items-center justify-center shrink-0">
+                <span className="nut-tim w-9 h-9 rounded-full font-black text-[17px] flex items-center justify-center shrink-0">
                   {i + 1}
                 </span>
                 <div className="flex-1 min-w-0">
@@ -128,7 +115,7 @@ export function ManDoiPhanUng({
                       aria-pressed={co}
                       onClick={() => luu(doiVaiTro(vt, tv.nguoiThanId, vai))}
                       className={`w-full min-h-[52px] px-3 rounded-2xl border-2 text-left font-bold text-[15px] leading-snug flex items-center gap-2 transition-colors ${
-                        co ? 'bg-[#1e1b4b] border-[#1e1b4b] text-white' : 'bg-white border-slate-400 text-[#1e1b4b]'
+                        co ? 'nut-tim' : 'bg-white border-slate-400 text-[#1e1b4b]'
                       }`}
                     >
                       <span className={`w-6 h-6 rounded-md border-2 flex items-center justify-center shrink-0 ${co ? 'border-white' : 'border-slate-500'}`}>
@@ -165,7 +152,7 @@ export function ManDoiPhanUng({
                 <button
                   type="button"
                   onClick={() => { setLoi(null); luu(boKhoiDoi(vt, tv.nguoiThanId)); }}
-                  className="flex-1 min-h-[52px] px-3 rounded-2xl border-2 border-slate-400 bg-white text-slate-700 font-bold text-[15px] flex items-center justify-center gap-1.5"
+                  className="nut-trang rounded-[28px] flex-1 min-h-[52px] px-3 font-bold text-[15px] flex items-center justify-center gap-1.5"
                 >
                   <UserMinus size={18} aria-hidden="true" />
                   {tra(DOI_PHAN_UNG, 'BO_KHOI_DOI', lang)}
@@ -185,7 +172,7 @@ export function ManDoiPhanUng({
                 key={n.id}
                 type="button"
                 onClick={() => them(n.id)}
-                className="w-full min-h-[56px] px-4 py-3 rounded-[18px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] text-left flex items-center gap-3 active:scale-[0.99] transition-transform"
+                className="nut-trang w-full min-h-[56px] px-4 py-3 rounded-[28px] text-left flex items-center gap-3"
               >
                 <UserPlus size={20} className="text-[#1e1b4b] shrink-0" aria-hidden="true" />
                 <span className="flex-1 min-w-0">
@@ -223,18 +210,17 @@ export function TheDoiPhanUng({ setView, lang }: { setView: (v: any) => void; la
     <button
       type="button"
       onClick={() => setView('doi_phan_ung')}
-      className="w-full mt-1 min-h-[56px] bg-white rounded-[20px] p-3.5 border-[2.5px] border-[#2e1065] shadow-[4px_4px_0_#2e1065] flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
+      className="kinh o-viec flex"
     >
-      <span className="w-11 h-11 rounded-2xl bg-indigo-100 border-2 border-[#2e1065] flex items-center justify-center text-indigo-800 shrink-0">
+      <span className="giot">
         <Users size={22} aria-hidden="true" />
       </span>
-      <span className="flex-1 min-w-0">
-        <span className="block font-black text-[16px] text-[#1e1b4b] leading-snug">{tra(DOI_PHAN_UNG, 'TIEU_DE', lang)}</span>
+      <span className="min-w-0">
+        <span className="block font-bold text-[1.0625rem] text-[#1e1b4b] leading-snug">{tra(DOI_PHAN_UNG, 'TIEU_DE', lang)}</span>
         <span className="block text-[14px] text-slate-600 leading-snug mt-0.5">
           {ten.length > 0 ? ten.map((x, i) => `${i + 1}. ${x}`).join(' · ') : tra(DOI_PHAN_UNG, 'CHUA_LAP_DOI', lang)}
         </span>
       </span>
-      <ChevronRight size={20} className="text-indigo-700 shrink-0" aria-hidden="true" />
     </button>
   );
 }

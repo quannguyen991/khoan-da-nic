@@ -79,7 +79,7 @@ export function HoiCon({ t, familyMembers, api, nhipMs = 1000, autoStart = false
 
   const nutGoiLai = con && (
     <button type="button" onClick={() => a.goi(con.phone)}
-      className="w-full min-h-[56px] rounded-full border-2 border-[#e4d7ff] bg-white text-[color:var(--color-ink)] font-black text-[17px] px-4 leading-snug flex items-center justify-center gap-2 shadow-[0_6px_14px_-8px_rgba(90,30,160,0.35)]">
+      className="nut-trang rounded-[28px] w-full min-h-[56px] text-[color:var(--color-ink)] font-black text-[17px] px-4 leading-snug flex items-center justify-center gap-2">
       <Phone size={20} aria-hidden="true" /> {t('Gọi số của {ten} đã lưu').replace('{ten}', con.name)}
     </button>
   );
@@ -88,7 +88,7 @@ export function HoiCon({ t, familyMembers, api, nhipMs = 1000, autoStart = false
     return (
       <div className="flex flex-col gap-2 mb-5">
         <button type="button" onClick={() => { void hoi(); }} disabled={dangGui} data-vai-tro="nut-chinh"
-          className="w-full min-h-[64px] rounded-full bg-[#6d28d9] text-white font-black text-[18px] px-5 leading-snug flex items-center justify-center gap-3 shadow-[0_12px_24px_-12px_rgba(109,40,217,0.7)] disabled:opacity-60">
+          className="nut-tim w-full min-h-[64px] rounded-full font-black text-[18px] px-5 leading-snug flex items-center justify-center gap-3">
           <UserCheck size={26} aria-hidden="true" className="shrink-0" /> {t('Kiểm tra máy của con')}
         </button>
         <p className="text-[14px] font-semibold text-center text-[#5b21b6] leading-snug px-2">
@@ -120,7 +120,7 @@ export function HoiCon({ t, familyMembers, api, nhipMs = 1000, autoStart = false
   }
   if (co.length > 0) {
     return (
-      <div role="status" className="rounded-[28px] bg-white text-[color:var(--color-ink)] border-2 border-[#e4d7ff] p-5 mb-5 flex flex-col gap-2 shadow-[0_10px_24px_-14px_rgba(90,30,160,0.35)]">
+      <div role="status" className="kinh rounded-[28px] text-[color:var(--color-ink)] p-5 mb-5 flex flex-col gap-2">
         {co.map((x) => (
           <p key={x.ten} className="text-[20px] font-black leading-snug">{t('{ten} bấm: đúng {ten} đang gọi.').split('{ten}').join(x.ten)}</p>
         ))}
@@ -142,7 +142,7 @@ export function HoiCon({ t, familyMembers, api, nhipMs = 1000, autoStart = false
   const phut = Math.floor(conLai / 60);
   const giay = String(conLai % 60).padStart(2, '0');
   return (
-    <div role="status" aria-live="polite" className="rounded-[28px] bg-white text-[color:var(--color-ink)] border-2 border-[#e4d7ff] p-5 mb-5 flex flex-col gap-2 shadow-[0_10px_24px_-14px_rgba(90,30,160,0.35)]">
+    <div role="status" aria-live="polite" className="kinh rounded-[28px] text-[color:var(--color-ink)] p-5 mb-5 flex flex-col gap-2">
       <p className="text-[19px] font-black leading-snug">{t('Đang hỏi con…')}</p>
       {mayCon.length > 0 && (
         <div role="alert" className="rounded-2xl bg-red-700 text-white p-3.5 flex flex-col gap-1">

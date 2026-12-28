@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Camera, ChevronLeft, Copy, Flag, ImageUp, QrCode, SearchCheck, Settings, Users } from 'lucide-react';
+import { Camera, Copy, Flag, ImageUp, QrCode, SearchCheck, Settings, Users } from 'lucide-react';
 import type { ViewState } from '../App';
 import type { Lang } from '../catalog';
 import { QUET_QR, chuTienIch } from '../catalog-tien-ich';
@@ -9,6 +9,7 @@ import { bamTaiKhoan, coTrongSo, datDauTaiKhoan } from '../lib/so-den-tai-khoan'
 import { khoangTuSo } from '../lib/chia-khoa';
 import { moCaiDatNguonLa, trangThaiMay, type TrangThaiMay } from '../native';
 import { ThanhTruotXacNhan } from './ThanhTruotXacNhan';
+import { DauMan } from './DauMan';
 
 /**
  * QUÉT MÃ QR — đọc trong máy, không gọi mạng, không tự mở gì.
@@ -19,10 +20,10 @@ import { ThanhTruotXacNhan } from './ThanhTruotXacNhan';
  * nhận" luôn hiện, cùng cỡ chữ (§4.3).
  * ⚠️ Chụp bằng app máy ảnh của điện thoại (`capture`), nên không phải mở quyền camera cho trang web.
  */
-const KHUNG = 'rounded-[22px] border-2 border-[#2e1065] bg-white shadow-[3px_3px_0_#2e1065]';
-const NUT = 'w-full rounded-[18px] px-4 py-3 text-[18px] font-bold leading-snug flex items-center justify-center gap-2 border-2 border-[#2e1065]';
-const TIM = `${NUT} bg-[#6d28d9] text-white`;
-const TRANG = `${NUT} bg-white text-[#1e1b4b]`;
+const KHUNG = 'kinh rounded-[26px]';
+const NUT = 'w-full min-h-[56px] rounded-[28px] px-4 py-3 text-[18px] font-bold leading-snug flex items-center justify-center gap-2';
+const TIM = `${NUT} nut-tim`;
+const TRANG = `${NUT} nut-trang`;
 const CHU = 'text-[18px] leading-relaxed text-[#1e1b4b]';
 const TO = 'text-[20px] font-black leading-snug text-[#1e1b4b]';
 
@@ -35,7 +36,7 @@ const docTep = (tep: File) => new Promise<string>((xong, hong) => {
 
 function Dong({ ten, children }: { ten: string; children: ReactNode }) {
   return (
-    <div className="border-t-2 border-[#ede9fe] pt-3">
+    <div className="border-t border-[#d9c9f7] pt-3">
       <dt className="text-[16px] font-bold text-slate-700">{ten}</dt>
       <dd className="text-[22px] font-black leading-snug text-[#1e1b4b] [overflow-wrap:anywhere]">{children}</dd>
     </div>
@@ -103,8 +104,7 @@ export function QuetQR({ setView, lang, onKiem }: { setView: (v: ViewState) => v
 
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 overflow-y-auto px-4 pb-28 pt-4 [&>*]:shrink-0" data-man="quet_qr">
-      <button type="button" onClick={() => setView('home')} className="flex items-center gap-1 self-start text-[17px] font-bold text-[#4c1d95]"><ChevronLeft size={24} aria-hidden="true" />{chu('QUAY_LAI')}</button>
-      <h1 className="flex items-center gap-3 text-[26px] font-black leading-tight text-[#1e1b4b]"><QrCode size={30} aria-hidden="true" className="shrink-0 text-[#6d28d9]" />{chu('TIEU_DE')}</h1>
+      <DauMan ve={() => setView('home')} nhanVe={chu('QUAY_LAI')} veNha tieuDe={chu('TIEU_DE')} />
 
       <input ref={oChup} type="file" accept="image/*" capture="environment" style={{ display: 'none' }} onChange={(e) => { void nhanAnh(e.target.files?.[0]); e.target.value = ''; }} />
       <input ref={oChon} type="file" accept="image/*" style={{ display: 'none' }} onChange={(e) => { void nhanAnh(e.target.files?.[0]); e.target.value = ''; }} />
@@ -118,7 +118,7 @@ export function QuetQR({ setView, lang, onKiem }: { setView: (v: ViewState) => v
           <details>
             <summary className="cursor-pointer py-3 text-[17px] font-bold text-[#4c1d95]">{chu('DAN')}</summary>
             <div className="flex flex-col gap-3">
-              <textarea aria-label={chu('O_DAN')} value={dan} rows={3} onChange={(e) => setDan(e.target.value)} className="w-full rounded-[18px] border-2 border-slate-500 bg-white p-3 text-[18px] leading-relaxed text-[#1e1b4b]" />
+              <textarea aria-label={chu('O_DAN')} value={dan} rows={3} onChange={(e) => setDan(e.target.value)} className="o-nhap w-full rounded-[22px] p-3 text-[18px] leading-relaxed" />
               <button type="button" disabled={!dan.trim()} onClick={() => { setTt(null); setChuoi(dan.trim()); }} className={`${TRANG} disabled:opacity-60`}>{chu('DOC')}</button>
             </div>
           </details>

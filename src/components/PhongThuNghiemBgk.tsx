@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ArrowLeft, Smartphone, QrCode, PhoneCall, Globe,
-  AlertTriangle, Play, Square, Download, Eye, Layers, Sparkles, Wifi,
+  Smartphone, QrCode, PhoneCall, Globe,
+  AlertTriangle, Play, Square, Download, Eye, Layers, Wifi,
 } from 'lucide-react';
 import type { KetQuaPhanTich, ViewState } from '../App';
+import { DauMan } from './DauMan';
 import type { Lang } from '../catalog';
 import { api } from '../api-goc';
 import { sangLocTinDenTaiMay, type KetQuaSangLocTaiMay } from '../lib/tang-0-cuc-bo';
@@ -409,14 +410,14 @@ export function PhongThuNghiemBgk({
   const kqExt = useMemo(() => sangLocTinDenTaiMay(extInput), [extInput]);
   const [daGhiBuoc1, setDaGhiBuoc1] = useState(false);
 
-  const khungThe = 'rounded-[22px] border-2 border-[#2e1065] bg-white p-4 shadow-[3px_3px_0_#2e1065]';
+  const khungThe = 'kinh rounded-[28px] p-4';
   const nutTab = (id: TabBgk, label: string) => (
     <button
       key={id}
       type="button"
       onClick={() => setTab(id)}
-      className={`min-h-[52px] px-3.5 py-2 rounded-2xl border-2 border-[#2e1065] font-extrabold text-[14px] transition-colors ${
-        tab === id ? 'bg-[#311068] text-white' : 'bg-white text-[#1e1b4b]'
+      className={`min-h-[52px] px-3.5 py-2 rounded-full font-extrabold text-[14px] ${
+        tab === id ? 'nut-tim' : 'nut-trang'
       }`}
     >
       {label}
@@ -425,25 +426,21 @@ export function PhongThuNghiemBgk({
 
   return (
     <main className="mx-auto w-full max-w-4xl px-4 pb-28 pt-4 text-[#1e1b4b]">
-      <div className="flex items-center justify-between gap-2 mb-3">
-        <button type="button" onClick={() => setView('home')} className="min-h-[52px] flex items-center gap-2 font-black text-[16px]">
-          <ArrowLeft size={20} aria-hidden="true" /> {t('Quay lại')}
-        </button>
-        <a href="/?trinhDien=1" className="min-h-[52px] px-4 py-2 rounded-full border-2 border-[#2e1065] bg-amber-200 text-[#2e1065] font-black text-[14px] inline-flex items-center gap-1.5">
-          <Smartphone size={16} aria-hidden="true" /> {bi('Trình diễn 2 máy', '2-Phone Sim')}
-        </a>
-      </div>
-
-      <h1 className="text-[24px] font-black leading-snug flex items-center gap-2">
-        <Sparkles size={24} className="text-[#6d28d9] shrink-0" aria-hidden="true" />
-        {bi('Phòng Thử Nghiệm Trực Tiếp Trên Web (BGK)', 'Live Web Interactive Lab (For Judges)')}
-      </h1>
+      <DauMan
+        ve={() => setView('home')}
+        nhanVe={t('Quay lại')}
+        tieuDe={bi('Phòng thử nghiệm', 'Live lab')}
+      />
       <p className="mt-1 text-[15px] text-slate-700 leading-relaxed">
         {bi(
           'Mọi công cụ dưới đây chạy trên trình duyệt với API thật, SSE thật và bộ luật thật — không cần cài APK hay 2 điện thoại.',
           'Test every capability live in your browser with real server APIs, SSE streams, and the rule engine — no APK required.'
         )}
       </p>
+
+        <a href="/?trinhDien=1" className="nut-vang mt-3 rounded-[28px] min-h-[52px] px-4 py-2 font-bold text-[15px] inline-flex items-center gap-1.5">
+          <Smartphone size={18} aria-hidden="true" /> {bi('Trình diễn 2 máy', '2-Phone Sim')}
+        </a>
 
       {/* Tabs */}
       <div className="mt-4 flex flex-wrap gap-2">
@@ -465,16 +462,16 @@ export function PhongThuNghiemBgk({
             value={vanBanThu}
             onChange={(e) => setVanBanThu(e.target.value)}
             rows={3}
-            className="w-full rounded-2xl border-2 border-[#2e1065] p-3 text-[15px] text-slate-900"
+            className="o-nhap w-full rounded-[22px] p-4 text-[15px]"
           />
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => setVanBanThu('Thong bao phat nguoi xem tai:govdichvucongvn.com tai file.apk ngay')} className="min-h-[52px] px-3.5 rounded-xl border border-slate-400 bg-slate-50 text-[14px] font-bold">
+            <button type="button" onClick={() => setVanBanThu('Thong bao phat nguoi xem tai:govdichvucongvn.com tai file.apk ngay')} className="nut-trang rounded-[28px] min-h-[52px] px-3.5 text-[14px] font-bold">
               {bi('Mẫu: Link ghép + .apk', 'Sample: Fake domain + .apk')}
             </button>
-            <button type="button" onClick={() => setVanBanThu('Toi o Benh vien, doc ma OTP 482913 ngay va dung noi voi con cai')} className="min-h-[52px] px-3.5 rounded-xl border border-slate-400 bg-slate-50 text-[14px] font-bold">
+            <button type="button" onClick={() => setVanBanThu('Toi o Benh vien, doc ma OTP 482913 ngay va dung noi voi con cai')} className="nut-trang rounded-[28px] min-h-[52px] px-3.5 text-[14px] font-bold">
               {bi('Mẫu: Xin OTP + Giữ bí mật', 'Sample: OTP + Keep secret')}
             </button>
-            <button type="button" onClick={() => { void chaySoSanh2Lop(); }} disabled={dangChaySoSanh} className="min-h-[52px] px-5 rounded-xl bg-[#311068] text-white font-black text-[15px] ml-auto">
+            <button type="button" onClick={() => { void chaySoSanh2Lop(); }} disabled={dangChaySoSanh} className="nut-tim rounded-[28px] min-h-[52px] px-5 font-black text-[15px] ml-auto">
               {dangChaySoSanh ? bi('Đang chạy…', 'Running…') : bi('Chạy so sánh 2 lớp', 'Run 2-Layer Compare')}
             </button>
           </div>
@@ -517,7 +514,7 @@ export function PhongThuNghiemBgk({
             <button
               type="button"
               onClick={() => onOpenWarningResult({ ...kqServer, queryText: vanBanThu })}
-              className="min-h-[52px] w-full rounded-2xl border-2 border-[#2e1065] bg-amber-100 font-black text-[15px] text-[#2e1065]"
+              className="nut-trang rounded-[28px] min-h-[52px] w-full font-black text-[15px]"
             >
               {bi('Mở kết quả này trên màn Cảnh báo thật của App →', 'Open on real Warning screen →')}
             </button>
@@ -539,14 +536,14 @@ export function PhongThuNghiemBgk({
             type="button"
             disabled={dangKhoiTaoHaiMay}
             onClick={() => { void khoiTaoHaiMayThat(); }}
-            className="min-h-[52px] rounded-2xl bg-[#311068] text-white font-black text-[16px] px-4"
+            className="nut-tim rounded-[28px] min-h-[52px] font-black text-[16px] px-4"
           >
             {dangKhoiTaoHaiMay ? bi('Đang khởi tạo trên Server…', 'Creating on Server…') : bi('Khởi tạo 2 phiên thật & nối SSE ngay', 'Create 2 Live Sessions & Connect SSE')}
           </button>
 
           {phienMe && phienCon && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="rounded-2xl border-2 border-[#2e1065] bg-purple-50 p-4 flex flex-col gap-2.5">
+              <div className="rounded-[24px] bg-[#f1e9ff] p-4 flex flex-col gap-2.5">
                 <p className="text-[17px] font-black text-[#2e1065]">{bi('MÁY BỐ MẸ:', 'PARENT PHONE:')} {phienMe.ten}</p>
                 {nhacKhanTrenMe && (
                   <div role="alert" className="rounded-xl bg-[#7f1d1d] text-white p-3">
@@ -554,7 +551,7 @@ export function PhongThuNghiemBgk({
                     <p className="text-[14px] font-bold">{bi('Khoan chuyển tiền, gọi lại cho con ngay!', 'Pause any transfer, call back now!')}</p>
                   </div>
                 )}
-                <button type="button" onClick={() => { void meBamHoiConThat(); }} className="min-h-[52px] rounded-xl bg-[#311068] text-white font-black text-[15px] px-3">
+                <button type="button" onClick={() => { void meBamHoiConThat(); }} className="nut-tim rounded-[28px] min-h-[52px] font-black text-[15px] px-3">
                   {t('Kiểm tra máy của con')}
                 </button>
                 {hoiHienTai && (
@@ -576,13 +573,13 @@ export function PhongThuNghiemBgk({
               <div className="rounded-2xl border-2 border-sky-800 bg-sky-50 p-4 flex flex-col gap-2.5">
                 <p className="text-[17px] font-black text-sky-950">{bi('MÁY CON:', 'CHILD PHONE:')} {phienCon.ten}</p>
                 {hoiChoCon ? (
-                  <div className="rounded-xl bg-white border-2 border-sky-700 p-3 flex flex-col gap-2">
+                  <div className="kinh rounded-[24px] p-3 flex flex-col gap-2">
                     <p className="text-[15px] font-black">{hoiChoCon.tenBoMe} {bi('hỏi: Có phải con đang gọi không?', 'asks: Are you calling right now?')}</p>
                     <div className="flex gap-2">
-                      <button type="button" onClick={() => { void conTraLoiThat('CO'); }} className="flex-1 min-h-[52px] rounded-xl bg-emerald-700 text-white font-bold text-[14px]">
+                      <button type="button" onClick={() => { void conTraLoiThat('CO'); }} className="nut-xanh rounded-[28px] flex-1 min-h-[52px] font-bold text-[14px]">
                         {bi('Đúng, con gọi', 'Yes, me')}
                       </button>
-                      <button type="button" onClick={() => { void conTraLoiThat('KHONG'); }} className="flex-1 min-h-[52px] rounded-xl bg-red-700 text-white font-black text-[14px]">
+                      <button type="button" onClick={() => { void conTraLoiThat('KHONG'); }} className="nut-do rounded-[28px] flex-1 min-h-[52px] font-black text-[14px]">
                         {bi('Không phải con!', 'Not me!')}
                       </button>
                     </div>
@@ -590,7 +587,7 @@ export function PhongThuNghiemBgk({
                 ) : (
                   <p className="text-[14px] text-slate-700">{bi('Đang lắng nghe SSE từ máy bố mẹ…', 'Listening for parent SSE events…')}</p>
                 )}
-                <button type="button" onClick={() => { void conGuiNhacBoMeThat(); }} className="min-h-[52px] rounded-xl bg-[#7f1d1d] text-white font-black text-[15px] px-3 mt-auto">
+                <button type="button" onClick={() => { void conGuiNhacBoMeThat(); }} className="nut-do rounded-[28px] min-h-[52px] font-black text-[15px] px-3 mt-auto">
                   {t('Nhắc bố mẹ khoan chuyển tiền')}
                 </button>
               </div>
@@ -618,8 +615,8 @@ export function PhongThuNghiemBgk({
                 key={m.id}
                 type="button"
                 onClick={() => setMauQrId(m.id)}
-                className={`min-h-[52px] px-3.5 py-2 rounded-xl border-2 text-[14px] font-bold ${
-                  mauQrId === m.id ? 'border-[#311068] bg-purple-100 text-[#311068]' : 'border-slate-300 bg-white'
+                className={`min-h-[52px] px-3.5 py-2 rounded-full text-[14px] font-bold ${
+                  mauQrId === m.id ? 'nut-tim' : 'nut-trang'
                 }`}
               >
                 {m.nhan}
@@ -631,7 +628,7 @@ export function PhongThuNghiemBgk({
             <div className="flex flex-col items-center gap-2 rounded-2xl border-2 border-slate-200 p-4 bg-slate-50">
               <canvas ref={qrCanvasRef} className="rounded-xl border border-slate-300 bg-white" />
               {qrPngUrl ? (
-                <a href={qrPngUrl} download="khoanda-trap-qr.png" className="min-h-[52px] px-4 rounded-xl border-2 border-[#2e1065] bg-white font-bold text-[14px] inline-flex items-center gap-1.5">
+                <a href={qrPngUrl} download="khoanda-trap-qr.png" className="nut-trang rounded-[28px] min-h-[52px] px-4 font-bold text-[14px] inline-flex items-center gap-1.5">
                   <Download size={16} aria-hidden="true" /> {bi('Tải ảnh PNG để thử quét', 'Download QR PNG')}
                 </a>
               ) : (
@@ -657,7 +654,7 @@ export function PhongThuNghiemBgk({
                 type="button"
                 onClick={() => { if (qrPngUrl) void onAnalyze('', qrPngUrl); }}
                 disabled={!qrPngUrl}
-                className="min-h-[52px] rounded-2xl bg-[#311068] text-white font-black text-[15px] px-4 mt-1"
+                className="nut-tim rounded-[28px] min-h-[52px] font-black text-[15px] px-4 mt-1"
               >
                 {bi('Quét chính ảnh QR này bằng App thật →', 'Scan this PNG with live Analyzer →')}
               </button>
@@ -679,15 +676,15 @@ export function PhongThuNghiemBgk({
                 key={sc.id}
                 type="button"
                 onClick={() => phatCuocGoiMau(sc.id)}
-                className={`min-h-[52px] px-3.5 py-2 rounded-xl border-2 text-[14px] font-bold flex items-center gap-1.5 ${
-                  goiMauId === sc.id ? 'border-[#311068] bg-purple-100 text-[#311068]' : 'border-slate-300 bg-white'
+                className={`min-h-[52px] px-3.5 py-2 rounded-full text-[14px] font-bold flex items-center gap-1.5 ${
+                  goiMauId === sc.id ? 'nut-tim' : 'nut-trang'
                 }`}
               >
                 <Play size={16} aria-hidden="true" /> {sc.tieuDe}
               </button>
             ))}
             {dangPhatCall && (
-              <button type="button" onClick={dungCuocGoiAudio} className="min-h-[52px] px-3.5 py-2 rounded-xl bg-red-700 text-white font-bold text-[14px] inline-flex items-center gap-1.5">
+              <button type="button" onClick={dungCuocGoiAudio} className="nut-do rounded-[28px] min-h-[52px] px-3.5 py-2 font-bold text-[14px] inline-flex items-center gap-1.5">
                 <Square size={16} aria-hidden="true" /> {t('Dừng ghi âm')}
               </button>
             )}
@@ -722,7 +719,7 @@ export function PhongThuNghiemBgk({
                         setView('hoi_nhanh');
                       }
                     }}
-                    className="min-h-[52px] rounded-xl bg-amber-300 text-amber-950 font-black text-[15px] px-4"
+                    className="nut-vang rounded-[28px] min-h-[52px] font-black text-[15px] px-4"
                   >
                     {sc.nhanNut} →
                   </button>
@@ -751,7 +748,7 @@ export function PhongThuNghiemBgk({
                 'https://capnhat-vneid.top/vneid.apk',
                 'https://vietcombank.com.vn',
               ].map((u) => (
-                <button key={u} type="button" onClick={() => { setExtBoQua(false); setExtInput(u); }} className="min-h-[52px] px-3.5 rounded-xl border border-slate-300 bg-slate-50 text-[14px] font-semibold">
+                <button key={u} type="button" onClick={() => { setExtBoQua(false); setExtInput(u); }} className="nut-trang rounded-[28px] min-h-[52px] px-3.5 text-[14px] font-semibold">
                   {u}
                 </button>
               ))}
@@ -759,7 +756,7 @@ export function PhongThuNghiemBgk({
             <input
               value={extInput}
               onChange={(e) => { setExtBoQua(false); setExtInput(e.target.value); }}
-              className="mt-2.5 w-full min-h-[52px] rounded-xl border-2 border-[#2e1065] px-3 text-[15px] font-mono"
+              className="mt-2.5 w-full min-h-[52px] o-nhap rounded-[18px] px-4 text-[15px] font-mono"
             />
             {kqExt.coDauHieu && !extBoQua ? (
               <div role="alert" className="mt-2.5 rounded-2xl bg-[#7f1d1d] text-white p-3.5 border-b-2 border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -767,7 +764,7 @@ export function PhongThuNghiemBgk({
                   <p className="text-[15px] font-black text-amber-200">{bi('Khoan Đã Extension: Trang / Link có dấu hiệu mạo danh', 'Khoan Đã Extension: Suspicious domain / APK')}</p>
                   <p className="text-[14px]">{bi('Luật Tầng 0:', 'Layer 0 rules:')} {kqExt.luatKhopVoi.join(', ')}</p>
                 </div>
-                <button type="button" onClick={() => setExtBoQua(true)} className="min-h-[52px] px-4 rounded-xl bg-white text-slate-900 font-black text-[14px] shrink-0">
+                <button type="button" onClick={() => setExtBoQua(true)} className="nut-trang rounded-[28px] min-h-[52px] px-4 font-black text-[14px] shrink-0">
                   {t('Tôi ổn')}
                 </button>
               </div>
@@ -802,21 +799,21 @@ export function PhongThuNghiemBgk({
                   }, null);
                   setDaGhiBuoc1(true);
                 }}
-                className="min-h-[52px] px-4 rounded-xl border-2 border-[#2e1065] bg-purple-50 font-bold text-[14px]"
+                className="nut-trang rounded-[28px] min-h-[52px] px-4 font-bold text-[14px]"
               >
                 {bi('Bước 1: Lưu sự kiện ngày 1 (0249998888 · vietpostvn.com)', 'Step 1: Save Day-1 case (0249998888)')}
               </button>
               <button
                 type="button"
                 onClick={() => void onAnalyze('Chuyen 2000000 cho so 0249998888 de nhan buu kien nhe')}
-                className="min-h-[52px] px-4 rounded-xl bg-[#311068] text-white font-black text-[14px]"
+                className="nut-tim rounded-[28px] min-h-[52px] px-4 font-black text-[14px]"
               >
                 {bi('Bước 2: Kiểm tin ngắn hôm nay dùng lại 0249998888 →', 'Step 2: Analyze Day-2 follow-up reusing 0249998888 →')}
               </button>
               <button
                 type="button"
                 onClick={() => { xoaHoSoVuViec(); setDaGhiBuoc1(false); }}
-                className="min-h-[52px] px-3.5 rounded-xl border border-slate-300 text-[14px] font-bold"
+                className="nut-trang rounded-[28px] min-h-[52px] px-3.5 text-[14px] font-bold"
               >
                 {bi('Xóa dữ liệu mẫu', 'Reset')}
               </button>

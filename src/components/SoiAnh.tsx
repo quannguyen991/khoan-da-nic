@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { BadgeCheck, ChevronLeft, ImageUp, PhoneCall, TriangleAlert, Info } from 'lucide-react';
+import { BadgeCheck, ImageUp, PhoneCall, TriangleAlert, Info } from 'lucide-react';
 import type { ViewState } from '../App';
 import { SOI_ANH, tra, type Lang } from '../catalog';
 import { soiAnh, type DiemAnh, type DongChu, type HopChu, type KetQuaAnh, type MauManHinh } from '../lib/kiem-anh';
 import { xemNguonGoc, type NguonGoc } from '../lib/c2pa';
 import khoMau from '../config/mau-man-hinh.json';
 import { ocrBoCuc } from '../native';
+import { DauMan } from './DauMan';
 
 /** Ảnh nhận qua lối "Soi biên lai" của bảng chia sẻ Android. Ảnh KHÔNG đi qua `/api/analyze`. */
 export interface AnhSoi { anh: string; dauTep?: string; rong?: number; cao?: number }
@@ -58,15 +59,13 @@ export function SoiAnh({ setView, lang, san, onDaLay }: { setView: (v: ViewState
     if (url) await soi({ anh: url }, dau); else setLoi(true);
   };
   const cau = (p: { ma: string; chiTiet?: string }) => chu(p.ma).replace('{x}', p.chiTiet ?? '');
-  const NUT = 'w-full min-h-[56px] rounded-2xl px-4 py-3 text-[18px] font-bold leading-snug flex items-center justify-center gap-2';
+  const NUT = 'w-full min-h-[56px] rounded-[28px] px-4 py-3 text-[18px] font-bold leading-snug flex items-center justify-center gap-2';
 
   return (
     <div className="flex-1 flex flex-col gap-4 w-full max-w-[520px] mx-auto px-5 pt-5 pb-8 overflow-y-auto [&>*]:shrink-0 text-[#1e1b4b]" data-man="soi_anh">
-      <button type="button" onClick={() => setView('home')} className="self-start min-h-[52px] flex items-center gap-1 text-[17px] font-bold text-[#4c1d95]"><ChevronLeft size={22} aria-hidden="true" />{chu('QUAY_LAI')}</button>
-      <h2 className="text-[26px] font-black leading-tight text-[#2e1065]">{chu('TIEU_DE')}</h2>
-      <p className="text-[17px] leading-relaxed">{chu('GIOI_THIEU')}</p>
+      <DauMan ve={() => setView('home')} nhanVe={chu('QUAY_LAI')} veNha tieuDe={chu('TIEU_DE')} phu={chu('GIOI_THIEU')} />
       <input ref={oTep} type="file" accept="image/*" style={{ display: 'none' }} onChange={(e) => { void chon(e.target.files?.[0]); e.target.value = ''; }} />
-      <button type="button" onClick={() => oTep.current?.click()} className={`${NUT} bg-[#6d28d9] text-white`}><ImageUp size={24} aria-hidden="true" />{chu(anh ? 'CHON_KHAC' : 'CHON_ANH')}</button>
+      <button type="button" onClick={() => oTep.current?.click()} className={`${NUT} nut-tim`}><ImageUp size={24} aria-hidden="true" />{chu(anh ? 'CHON_KHAC' : 'CHON_ANH')}</button>
       {anh && <img src={anh} alt={chu('ANH_DA_CHON')} className="self-center max-h-[220px] rounded-2xl border-2 border-[#d9c6ff]" />}
       <div role="status" className="flex flex-col gap-3">
         {dang && <p className="text-[18px] font-bold">{chu('DANG_SOI')}</p>}
@@ -87,7 +86,7 @@ export function SoiAnh({ setView, lang, san, onDaLay }: { setView: (v: ViewState
               </section>
             )}
             {kq.luuY.length > 0 && (
-              <section className="rounded-3xl border-2 border-[#d9c6ff] bg-white p-4">
+              <section className="kinh rounded-[26px] p-4">
                 <h3 className="flex items-center gap-2 text-[18px] font-black"><Info size={22} aria-hidden="true" className="shrink-0" />{chu('LUU_Y')}</h3>
                 <ul className="mt-2 flex list-disc flex-col gap-2 pl-6 text-[17px] leading-relaxed">{kq.luuY.map((p) => <li key={p.ma + p.chiTiet}>{cau(p)}</li>)}</ul>
               </section>

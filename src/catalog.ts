@@ -239,6 +239,10 @@ export const MA_LY_DO: Record<string, Cap> = {
   WEB_LINK_LURE: c('Dẫn bác tới một link không rõ của ai', 'Leads you to a link of unknown origin'),
   MAN_TOO_GOOD_OFFER: c('Lời mời tốt bất thường', 'An offer that looks too good'),
   MAN_COLD_APPROACH: c('Số lạ bắt chuyện hoặc báo đổi số', 'An unknown number starts a chat or says they changed numbers'),
+  DEV_NFC_CARD_TAP: c('Bảo bác áp thẻ vào lưng điện thoại', 'Tells you to hold your card against the phone'),
+  FIN_SPLIT_TRANSFER_EVASION: c('Xúi chia nhỏ tiền để khỏi bị giữ 24 giờ', 'Pushes you to split payments to dodge the 24-hour hold'),
+  WEB_BITB_OR_OAUTH_SPOOF: c('Khung đăng nhập có dấu hiệu bị làm giả', 'The sign-in window shows signs of being faked'),
+  ID_FORGED_LEGAL_DOC: c('Gửi lệnh bắt, giấy triệu tập qua mạng', 'Sends an arrest warrant or summons online'),
   FIN_UNORDERED_PARCEL: c('Có gói hàng mà bác không đặt', 'A parcel you did not order'),
   FIN_RECEIPT_SCREENSHOT: c('Đưa ảnh biên lai để lấy hàng', 'Uses a payment screenshot to get the goods'),
   FIN_CHARITY_PLEA: c('Kêu gọi góp tiền, chưa rõ nơi nhận', 'Asks for donations with no clear recipient'),
@@ -1156,6 +1160,15 @@ export const MA_LOI: Record<string, Cap> = {
   CHUA_DANG_KY_PASSKEY: c('Tài khoản chưa đăng ký passkey', 'This account has no passkey yet'),
 };
 
+/** Tên ngắn trên ô chọn. Câu đầy đủ ở QUY_TAC_MAU hiện ngay bước sau, bác sửa được. */
+export const QUY_TAC_NGAN: Record<string, Cap> = {
+  KHONG_CHUYEN_KHI_DANG_NGHE_MAY: c('Đang nghe máy, bị bảo chuyển tiền', 'Told to send money on a call'),
+  KHONG_DOC_MA_OTP: c('Bị hỏi mã trong tin nhắn', 'Asked for a code from a text'),
+  GOI_LAI_TRUOC_KHI_CHUYEN: c('Trước khi chuyển tiền', 'Before sending money'),
+  KHONG_CAI_UNG_DUNG_LA: c('Người lạ bảo cài ứng dụng', 'Told to install an app'),
+  TUY_CHINH: c('Tự viết một câu', 'Write your own'),
+};
+
 // ═══════════════ Quy tắc gia đình — `FAMILY_RULE` (§4.1) ═══════════════
 //
 // Bốn câu mẫu. Người dùng chọn một rồi SỬA LỜI cho giống nhà mình — câu đã sửa
@@ -1177,7 +1190,6 @@ export const MA_LOI: Record<string, Cap> = {
 // phản tác dụng, làm thói quen cũ bật lại (Adriaanse và cộng sự 2011, PSPB). Nên
 // mỗi câu có một TÌNH HUỐNG và một VIỆC ĐỂ LÀM — gọi cho nhau, gửi cho nhau xem.
 // Mã (`KHONG_…`) giữ nguyên: nó là khoá lưu trong máy, không phải câu hiển thị.
-
 export const QUY_TAC_MAU: Record<string, Cap> = {
   KHONG_CHUYEN_KHI_DANG_NGHE_MAY: c(
     'Đang nghe máy mà bị bảo chuyển tiền, nhà mình cúp máy rồi gọi cho nhau.',
@@ -1415,6 +1427,8 @@ export const HOI_NGUOI_THAN: Record<string, Cap> = {
 /** Ra-đa cộng đồng ε-LDP — mặc định TẮT. */
 export const RA_DA_LDP: Record<string, Cap> = {
   TIEU_DE: c('Góp tín hiệu ẩn danh', 'Share anonymous signals'),
+  NGAN: c('Mỗi tuần gửi một kiểu dấu hiệu đã trộn nhiễu. Không gửi tin nhắn, tên hay số điện thoại.', 'Sends one noise-mixed signal type a week. No messages, names or phone numbers.'),
+  XEM_THEM: c('Máy gửi thế nào?', 'How is it sent?'),
   MO_TA: c(
     'Mỗi tuần một lần, máy chọn ngẫu nhiên một kiểu dấu hiệu, trộn nhiễu ngay trên máy rồi mới gửi. Máy chủ không biết riêng nhà bác gặp gì, chỉ thấy số chung của nhiều nhà. Không gửi tin nhắn, đường link, tên hay số điện thoại.',
     'Once a week your phone picks one type of warning sign at random, mixes in noise on the phone, then sends it. The server cannot tell what your household met, only totals across many households. No messages, links, names or phone numbers are sent.',
@@ -1694,6 +1708,8 @@ export const THEO_DOI_72_GIO: Record<string, Cap> = {
  * không mở app ngân hàng, không tự gọi. Không câu nào ở đây được hứa hơn thế.
  */
 export const SO_NGAN_HANG: Record<string, Cap> = {
+  TIM: c('Tìm ngân hàng', 'Find a bank'),
+  KHONG_THAY: c('Danh sách này chưa có ngân hàng đó. Bác gọi số in ở mặt sau thẻ.', 'That bank is not in this list yet. Call the number on the back of your card.'),
   TIEU_DE: c('Số tổng đài ngân hàng', 'Bank hotlines'),
   MO_TA_THE: c(
     'Số lấy từ trang chính thức của từng ngân hàng, có người kiểm lại',
@@ -1820,6 +1836,8 @@ export const TRUNG_TAM_BAO_VE: Record<string, Cap> = {
   KEYBOARD_DISABLED: c('Bàn phím đang tắt. Chưa có nội dung nào được bàn phím xử lý.', 'The keyboard is disabled. It has not processed any text.'),
   KEYBOARD_APK_ONLY: c('Bàn phím Android chỉ có trong ứng dụng APK.', 'The Android keyboard is only available in the APK app.'),
   KEYBOARD_SETUP_TITLE: c('Bật bàn phím khi bác muốn', 'Enable the keyboard when you choose'),
+  KEYBOARD_SHORT: c('Không lưu những gì bác gõ. Chỉ kiểm tra khi bác bấm và xác nhận; khi đó nội dung có thể được gửi lên máy chủ.', 'It does not store what you type. It checks only when you tap and confirm; the text may then be sent to our server.'),
+  KEYBOARD_MORE: c('Bàn phím làm gì với chữ bác gõ?', 'What happens to what you type?'),
   KEYBOARD_PRIVACY: c('Bàn phím không lưu lịch sử gõ, không đọc ô mật khẩu/PIN và không phân tích nền. Khi bác bấm “Kiểm tra bản nháp”, app hiện nội dung để xác nhận trước khi chuyển sang bộ phân tích hiện có; lượt kiểm có thể gửi nội dung lên máy chủ theo thông báo của app.', 'The keyboard does not store typing history, read password/PIN fields, or analyze in the background. When you tap “Check draft,” it shows a confirmation before handing the text to the existing analysis service; the check may send content to the server as disclosed in the app.'),
   KEYBOARD_OPEN_SETTINGS: c('Mở Cài đặt bàn phím', 'Open keyboard settings'),
   KEYBOARD_SELECT: c('Chọn bàn phím để nhập', 'Choose keyboard for typing'),

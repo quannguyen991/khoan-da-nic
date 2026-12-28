@@ -108,16 +108,16 @@ export function GuardianIntroView({
       exit={{ opacity: 0, y: -15 }}
       className="flex-1 flex flex-col items-center justify-center w-full px-6 py-12 max-w-4xl mx-auto text-center"
     >
-      <div className="w-16 h-16 bg-gradient-to-br from-sky-500 to-blue-600 rounded-2xl flex items-center justify-center mb-5 shadow-lg shadow-sky-500/20 text-white">
+      <div className="giot mb-5 h-16 w-16">
         <ShieldCheck size={36} />
       </div>
 
-      <span className="text-[14px] font-bold uppercase tracking-wider text-sky-700 bg-sky-100 border border-sky-200 px-3 py-1 rounded-full mb-3">
+      <span className="text-[14px] font-bold uppercase tracking-wider text-[#5b21b6] bg-[#e9dcff] border border-[#9a80d3] px-3 py-1 rounded-full mb-3">
         {tr("Bảng điều khiển cho con cháu")}
       </span>
 
       <h1 className="text-3xl sm:text-4xl font-black text-slate-900 mb-3 tracking-tight">
-        Khoan Đã <span className="text-sky-600">Guardian</span>
+        Khoan Đã <span className="text-[#5b21b6]">Guardian</span>
       </h1>
 
       <p className="text-slate-600 text-sm sm:text-base max-w-lg mb-8 leading-relaxed">
@@ -130,9 +130,9 @@ export function GuardianIntroView({
             if (setUserRole) setUserRole('guardian');
             setView('guardian');
           }}
-          className="w-full bg-slate-900 hover:bg-slate-800 text-white py-3.5 px-6 rounded-2xl font-bold text-sm shadow-md flex items-center justify-center gap-2 active:scale-95 transition-all"
+          className="nut-tim w-full py-3.5 px-6 rounded-[28px] font-bold text-sm flex items-center justify-center gap-2"
         >
-          <ShieldCheck size={18} className="text-sky-400" />
+          <ShieldCheck size={18} className="text-[#c4a5ff]" />
           {tr("Vào Dashboard ngay")}
         </button>
 
@@ -141,7 +141,7 @@ export function GuardianIntroView({
             if (setUserRole) setUserRole('elder');
             setView('home');
           }}
- className="w-full bg-white hover:bg-slate-50 text-purple-700 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] py-3.5 px-6 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition-all"
+ className="nut-trang w-full text-purple-700 py-3.5 px-6 rounded-[28px] font-bold text-sm flex items-center justify-center gap-2"
         >
           <Smartphone size={18} />
           {tr("Chuyển sang vai Bác (Người già)")}
@@ -208,9 +208,9 @@ export function GuardianAuthView({
       exit={{ opacity: 0, scale: 0.98 }}
       className="flex-1 flex flex-col items-center justify-start sm:justify-center w-full px-4 sm:px-6 py-6 sm:py-10 max-w-md mx-auto"
     >
-      <div className="w-full bg-white rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_rgba(30,41,59,0.08)] border border-sky-100">
+      <div className="kinh w-full rounded-3xl p-6 sm:p-8">
         <div className="flex justify-center mb-4">
-          <div className="w-12 h-12 bg-sky-100 rounded-2xl flex items-center justify-center text-sky-600">
+          <div className="w-12 h-12 bg-[#e9dcff] rounded-2xl flex items-center justify-center text-[#5b21b6]">
             <ShieldCheck size={28} />
           </div>
         </div>
@@ -229,7 +229,7 @@ export function GuardianAuthView({
                 placeholder={tr("Ví dụ: Nguyễn Văn An")}
                 maxLength={60}
                 autoComplete="name"
-                className="w-full min-h-[52px] bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-[16px] font-medium text-slate-900 outline-none focus:border-sky-500 focus:bg-white transition-colors"
+                className="o-nhap w-full min-h-[52px] rounded-[22px] px-4 py-3 text-[16px] font-medium outline-none"
               />
             </div>
           )}
@@ -242,7 +242,7 @@ export function GuardianAuthView({
               onChange={(e) => setPhone(e.target.value)}
               placeholder={tr("Ví dụ: 0988 123 456")}
               autoComplete="tel"
-              className="w-full min-h-[52px] bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-[16px] font-medium text-slate-900 outline-none focus:border-sky-500 focus:bg-white transition-colors"
+              className="o-nhap w-full min-h-[52px] rounded-[22px] px-4 py-3 text-[16px] font-medium outline-none"
             />
           </div>
 
@@ -261,7 +261,7 @@ export function GuardianAuthView({
               onChange={(e) => setMatKhau(e.target.value)}
               autoComplete={dangTao ? 'new-password' : 'current-password'}
               placeholder={dangTao ? tr("Ít nhất 6 ký tự") : undefined}
-              className="w-full min-h-[52px] bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-[16px] font-medium text-slate-900 outline-none focus:border-sky-500 focus:bg-white transition-colors"
+              className="o-nhap w-full min-h-[52px] rounded-[22px] px-4 py-3 text-[16px] font-medium outline-none"
             />
           </div>
 
@@ -276,7 +276,7 @@ export function GuardianAuthView({
           <button
             type="submit"
             disabled={loading}
-            className="w-full min-h-[52px] bg-sky-600 hover:bg-sky-700 active:scale-[0.98] text-white py-3 rounded-2xl font-bold text-[16px] shadow-md transition-transform flex items-center justify-center disabled:opacity-60"
+            className="nut-tim w-full min-h-[52px] py-3 rounded-[28px] font-bold text-[16px] flex items-center justify-center"
           >
             {loading ? (
               <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -287,7 +287,7 @@ export function GuardianAuthView({
           <button
             type="button"
             onClick={() => { setDangTao((x) => !x); setLoi(null); }}
-            className="w-full min-h-[48px] rounded-2xl border border-sky-200 bg-sky-50 text-sky-800 font-bold text-[15px] hover:bg-sky-100 transition-colors"
+            className="nut-trang rounded-[28px] w-full min-h-[48px] font-bold text-[15px]"
           >
             {dangTao ? tr("Tôi đã có tài khoản") : tr("Chưa có tài khoản? Tạo mới")}
           </button>
@@ -299,7 +299,7 @@ export function GuardianAuthView({
               if (setUserRole) setUserRole('elder');
               setView('home');
             }}
-            className="text-[14px] font-bold text-sky-700 hover:underline flex items-center justify-center gap-1 mx-auto"
+            className="text-[14px] font-bold text-[#5b21b6] hover:underline flex items-center justify-center gap-1 mx-auto"
           >
             <Smartphone size={14} /> {tr("Chuyển sang giao diện Người cao tuổi")}
           </button>
@@ -706,7 +706,7 @@ export function GuardianView({
                 <button
                   type="button"
                   onClick={() => { void danhDauBaoNhamHaiPhia(); }}
-                  className="min-h-[52px] px-4 rounded-2xl bg-white border border-slate-300 text-slate-700 font-bold text-[14px] hover:bg-slate-50"
+                  className="nut-trang rounded-[28px] min-h-[52px] px-4 font-bold text-[14px]"
                 >
                   {tra(THU_KY_UI, 'GD_BAO_NHAM_NUT', lang)}
                 </button>
@@ -725,7 +725,7 @@ export function GuardianView({
             exit={{ opacity: 0, y: -20 }}
             className="fixed top-20 right-6 z-50 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2 border border-slate-700 text-[14px] font-bold"
           >
-            <MessageSquare size={16} className="text-sky-400" />
+            <MessageSquare size={16} className="text-[#c4a5ff]" />
             {tr("Đã mở ứng dụng tin nhắn. Anh/chị bấm Gửi trong đó nhé.")}
           </motion.div>
         )}
@@ -737,23 +737,23 @@ export function GuardianView({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
-            className="fixed inset-x-4 bottom-5 z-50 mx-auto max-w-md rounded-3xl border border-sky-200 bg-white p-5 shadow-[0_18px_50px_rgba(15,23,42,0.2)]"
+            className="fixed inset-x-4 bottom-5 z-50 mx-auto max-w-md rounded-3xl border border-[#9a80d3] bg-white p-5 shadow-[0_18px_50px_rgba(15,23,42,0.2)]"
           >
             <div className="flex items-start justify-between gap-3 mb-3">
               <div>
-                <p className="text-[14px] font-black uppercase tracking-wide text-sky-700">{tr('Tin nhắn mẫu')}</p>
+                <p className="text-[14px] font-black uppercase tracking-wide text-[#5b21b6]">{tr('Tin nhắn mẫu')}</p>
                 <h3 className="text-[18px] font-black text-slate-900 mt-1">{tr('Nhắc bố mẹ cảnh giác')}</h3>
               </div>
               <button type="button" onClick={() => setMessageDraft(null)} className="text-slate-400 hover:text-slate-700 text-[22px] leading-none" aria-label={tr('Đóng')}>×</button>
             </div>
-            <p className="rounded-2xl bg-sky-50 border border-sky-100 px-4 py-3 text-[16px] leading-relaxed text-slate-800">{messageDraft}</p>
+            <p className="rounded-2xl bg-[#f3ecff] border border-[#e4d7ff] px-4 py-3 text-[16px] leading-relaxed text-slate-800">{messageDraft}</p>
             <p className="text-[14px] text-slate-500 mt-3">{tr('Đây là bản xem trước cho máy mẫu, chưa gửi đi thật.')}</p>
             <div className="flex gap-2 mt-4">
-              <button type="button" onClick={() => setMessageDraft(null)} className="flex-1 min-h-[48px] rounded-2xl border border-slate-200 bg-white text-slate-700 font-bold">{tr('Đóng')}</button>
+              <button type="button" onClick={() => setMessageDraft(null)} className="nut-trang rounded-[28px] flex-1 min-h-[48px] font-bold">{tr('Đóng')}</button>
               <button type="button" onClick={() => {
                 const so = parentData?.phone.replace(/\s/g, '') ?? '';
                 if (so) window.open(`sms:${so}?body=${encodeURIComponent(messageDraft)}`, '_self');
-              }} className="flex-1 min-h-[48px] rounded-2xl bg-sky-600 text-white font-bold active:scale-[0.98] transition-transform">{tr('Mở ứng dụng SMS')}</button>
+              }} className="nut-tim flex-1 min-h-[48px] rounded-[28px] font-bold">{tr('Mở ứng dụng SMS')}</button>
             </div>
           </motion.div>
         )}
@@ -767,12 +767,12 @@ export function GuardianView({
       */}
       {/* Tải hỏng: nói đúng là chưa tải được — KHÔNG mời nối lại, KHÔNG bật chế độ xem thử. */}
       {!laThat && taiGhep === 'loi' && (
-        <p role="status" className="bg-white border-2 border-amber-600 rounded-2xl px-4 py-3 text-[15px] font-bold text-amber-900 leading-snug">
+        <p role="status" className="kinh rounded-[24px] px-4 py-3 text-[15px] font-bold text-amber-900 leading-snug">
           {tr('Chưa tải được trạng thái nối với máy bố mẹ — đang thử lại.')}
         </p>
       )}
       {!laThat && taiGhep === 'xong' && (
-        <form onSubmit={noiBangMa} id="kd-noi-may" tabIndex={-1} className="scroll-mt-24 outline-none bg-white rounded-[24px] p-5 border border-slate-200/80 shadow-[0_10px_28px_rgba(30,41,59,0.06)] flex flex-col gap-3">
+        <form onSubmit={noiBangMa} id="kd-noi-may" tabIndex={-1} className="kinh scroll-mt-24 outline-none rounded-[24px] p-5 flex flex-col gap-3">
           <h2 className="text-[17px] font-black text-slate-900">{tr('Nối với máy bố mẹ')}</h2>
           <p className="text-[14px] text-slate-600 leading-snug">
             {tr('Trên máy bố mẹ: Cài đặt → Nối với con cháu → Lấy mã. Rồi nhập 6 số đó vào đây.')}
@@ -787,13 +787,13 @@ export function GuardianView({
                 maxLength={7}
                 value={maNhap}
                 onChange={(e) => setMaNhap(e.target.value)}
-                className="min-h-[56px] rounded-2xl border-2 border-slate-300 focus:border-sky-600 px-4 text-[24px] font-black tracking-[0.3em] text-slate-900 tabular-nums outline-none"
+                className="o-nhap min-h-[56px] rounded-[22px] px-4 text-[24px] font-black tracking-[0.3em] tabular-nums outline-none"
               />
               {loiNoi && <p role="alert" className="text-[14px] font-bold text-rose-700">{tr(loiNoi)}</p>}
               <button
                 type="submit"
                 disabled={dangNoi || maNhap.replace(/\D/g, '').length !== 6}
-                className="min-h-[56px] rounded-2xl bg-sky-600 text-white font-black text-[16px] disabled:opacity-50"
+                className="nut-tim min-h-[56px] rounded-[28px] font-black text-[16px]"
               >
                 {dangNoi ? tr('Đang nối…') : tr('Nối máy')}
               </button>
@@ -802,7 +802,7 @@ export function GuardianView({
             <button
               type="button"
               onClick={() => setView('login')}
-              className="min-h-[56px] rounded-2xl bg-sky-600 text-white font-black text-[16px]"
+              className="nut-tim min-h-[56px] rounded-[28px] font-black text-[16px]"
             >
               {tr('Đăng nhập để nối máy')}
             </button>
@@ -828,7 +828,7 @@ export function GuardianView({
         <button
           type="button"
           onClick={napDuLieuMau}
-          className="shrink-0 min-h-[48px] px-4 bg-white hover:bg-sky-50 text-sky-800 border border-sky-200 rounded-xl font-bold text-[14px] flex items-center justify-center gap-2 transition-colors"
+          className="nut-trang rounded-[28px] shrink-0 min-h-[48px] px-4 font-bold text-[14px] flex items-center justify-center gap-2"
         >
           <ShieldCheck size={16} />
           {tr('Nạp tài khoản & máy mẫu')}
@@ -839,7 +839,7 @@ export function GuardianView({
 
       {/* PHẦN 3 — bật nhận cảnh báo của bố mẹ trên máy này (chỉ khi đã nối thật). */}
       {laThat && (
-        <section className="bg-white rounded-[24px] p-5 border border-slate-200/80 shadow-[0_10px_28px_rgba(30,41,59,0.06)] flex flex-col gap-3">
+        <section className="kinh rounded-[24px] p-5 flex flex-col gap-3">
           <h2 className="text-[17px] font-black text-slate-900">{tr('Nhận cảnh báo của bố mẹ trên máy này')}</h2>
           <p className="text-[14px] text-slate-600 leading-snug">
             {tr('Khi bố mẹ gặp nguy hiểm cao và đã bật "báo cho con", máy này sẽ đổ thông báo. Chỉ có mức nguy hiểm và loại tình huống, không có nội dung tin nhắn.')}
@@ -850,7 +850,7 @@ export function GuardianView({
             <button
               type="button"
               onClick={() => { void batNhan(); }}
-              className="min-h-[56px] rounded-2xl bg-sky-600 text-white font-black text-[16px] px-3 leading-snug"
+              className="nut-tim min-h-[56px] rounded-[28px] font-black text-[16px] px-3 leading-snug"
             >
               {tr('Bật nhận cảnh báo')}
             </button>
@@ -865,7 +865,7 @@ export function GuardianView({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
 
         {/* Card 1: LIVE PARENT STATUS & QUICK CONTACT (Cols: 7) */}
-        <div id="kd-may-bo-me" tabIndex={-1} className="scroll-mt-24 outline-none lg:col-span-7 bg-white rounded-[28px] p-5 sm:p-6 border border-slate-200/80 shadow-[0_14px_35px_rgba(30,41,59,0.07)] flex flex-col justify-between">
+        <div id="kd-may-bo-me" tabIndex={-1} className="kinh scroll-mt-24 outline-none lg:col-span-7 rounded-[28px] p-5 sm:p-6 flex flex-col justify-between">
           <div>
             {/* Header row */}
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
@@ -888,7 +888,7 @@ export function GuardianView({
             */}
             <div className="flex flex-col md:flex-row md:items-center lg:flex-col lg:items-start justify-between gap-4 mb-6">
               <div className="flex items-center gap-4 min-w-0">
-                <div className="w-16 h-16 rounded-2xl bg-sky-50 border border-sky-100 shrink-0 flex items-center justify-center text-sky-600">
+                <div className="w-16 h-16 rounded-2xl bg-[#f3ecff] border border-[#e4d7ff] shrink-0 flex items-center justify-center text-[#5b21b6]">
                   <Smartphone size={28} />
                 </div>
                 <div className="min-w-0">
@@ -954,9 +954,9 @@ export function GuardianView({
               href={laThat && parentData?.phone ? `tel:${parentData.phone.replace(/\s/g, '')}` : undefined}
               aria-disabled={!(laThat && parentData?.phone)}
               title={parentData && !laThat ? tr('Dữ liệu mẫu — chưa phải kết nối thật') : undefined}
-              className="aria-disabled:opacity-40 aria-disabled:pointer-events-none min-h-[48px] py-2.5 px-3 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white rounded-2xl font-bold text-[14px] flex items-center justify-center gap-1.5 transition-transform"
+              className="nut-tim aria-disabled:opacity-40 aria-disabled:pointer-events-none min-h-[48px] py-2.5 px-3 rounded-[28px] font-bold text-[14px] flex items-center justify-center gap-1.5"
             >
-              <Phone size={14} className="text-sky-400" />
+              <Phone size={18} aria-hidden="true" />
               {tr("Gọi điện")}
             </a>
 
@@ -964,7 +964,7 @@ export function GuardianView({
               type="button"
               onClick={sendSafetyReminderToParent}
               disabled={!parentData?.phone}
-              className="disabled:opacity-40 min-h-[48px] py-2.5 px-3 bg-sky-50 hover:bg-sky-100 active:scale-95 text-sky-800 border border-sky-200 rounded-2xl font-bold text-[14px] flex items-center justify-center gap-1.5 transition-transform"
+              className="nut-trang rounded-[28px] min-h-[48px] py-2.5 px-3 font-bold text-[14px] flex items-center justify-center gap-1.5"
             >
               <MessageSquare size={14} />
               {/* 25/9/2026: bỏ chữ "an toàn" (§4.1/§11) — nút gửi một lời nhắc, không hứa gì. */}
@@ -983,9 +983,9 @@ export function GuardianView({
               onClick={() => setMoSos((v) => !v)}
               aria-expanded={moSos}
               aria-controls="kd-sos-con-chau"
-              className="min-h-[48px] py-2.5 px-3 bg-red-50 hover:bg-red-100 active:scale-95 text-red-700 border border-red-200 rounded-2xl font-bold text-[14px] flex items-center justify-center gap-1.5 transition-transform"
+              className="nut-trang text-[#a11212] rounded-[28px] min-h-[48px] py-2.5 px-3 font-bold text-[14px] flex items-center justify-center gap-1.5"
             >
-              <ShieldAlert size={14} className="text-red-600" />
+              <ShieldAlert size={18} aria-hidden="true" />
               {tr("Báo động SOS")}
             </button>
           </div>
@@ -998,7 +998,7 @@ export function GuardianView({
                 {laThat && parentData?.phone && (
                   <a
                     href={`tel:${parentData.phone.replace(/\s/g, '')}`}
-                    className="min-h-[52px] rounded-2xl bg-red-600 hover:bg-red-700 text-white font-black text-[15px] flex items-center justify-center gap-2 sm:col-span-2"
+                    className="nut-do min-h-[52px] rounded-[28px] font-black text-[15px] flex items-center justify-center gap-2 sm:col-span-2"
                   >
                     <Phone size={16} /> {tr('Gọi bố mẹ')} · {parentData.phone}
                   </a>
@@ -1011,7 +1011,7 @@ export function GuardianView({
                     <a
                       key={id}
                       href={`tel:${so.cleanPhone}`}
-                      className="min-h-[52px] rounded-2xl bg-white hover:bg-red-50 border border-red-200 text-red-800 font-bold text-[15px] flex items-center justify-center px-3 py-2 text-center"
+                      className="nut-trang text-[#a11212] rounded-[28px] min-h-[52px] font-bold text-[15px] flex items-center justify-center px-3 py-2 text-center"
                     >
                       {tr(nhan)}
                     </a>
@@ -1029,7 +1029,7 @@ export function GuardianView({
                 type="button"
                 disabled={dangGuiNhacKhan}
                 onClick={() => { void guiNhacKhanChoBoMe(); }}
-                className="w-full min-h-[48px] py-2.5 px-4 bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white rounded-xl font-extrabold text-[15px] flex items-center justify-center gap-2 transition-colors"
+                className="nut-tim w-full min-h-[48px] py-2.5 px-4 rounded-[28px] font-extrabold text-[15px] flex items-center justify-center gap-2"
               >
                 <AlertTriangle size={16} className="text-amber-300 shrink-0" />
                 {tr("Nhắc bố mẹ khoan chuyển tiền")}
@@ -1044,14 +1044,14 @@ export function GuardianView({
         </div>
 
         {/* Card 2: REMOTE PROTECTION TOGGLES (Cols: 5) */}
-        <div id="kd-cong-tac" tabIndex={-1} className="scroll-mt-24 outline-none lg:col-span-5 bg-white rounded-[28px] p-5 sm:p-6 border border-slate-200/80 shadow-[0_14px_35px_rgba(30,41,59,0.07)] flex flex-col justify-between">
+        <div id="kd-cong-tac" tabIndex={-1} className="kinh scroll-mt-24 outline-none lg:col-span-5 rounded-[28px] p-5 sm:p-6 flex flex-col justify-between">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 mb-4">
               <span className="text-[14px] font-extrabold text-slate-700 flex items-center gap-1.5">
-                <Sliders size={14} className="text-sky-600" />
+                <Sliders size={14} className="text-[#5b21b6]" />
                 {tr("Công tắc bảo vệ cốt lõi")}
               </span>
-              <span className="whitespace-nowrap text-[14px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">
+              <span className="text-[14px] font-bold text-[#5b21b6] bg-[#f3ecff] px-2 py-0.5 rounded-md">
                 {tr("Quy tắc bảo vệ")}
               </span>
             </div>
@@ -1064,7 +1064,7 @@ export function GuardianView({
                 role="switch"
                 aria-checked={rules.blockUnknown}
                 onClick={() => toggleRule('blockUnknown')}
-                className="w-full text-left gap-3 flex items-center justify-between p-3 rounded-2xl bg-slate-50 hover:bg-slate-100/80 transition-colors border border-slate-100"
+                className="nut-trang rounded-[28px] w-full text-left gap-3 flex items-center justify-between p-3"
               >
                 {/*
                   ⚠️ §12 CẤM TỰ HỨA CHẶN CUỘC GỌI. Bản trước ghi "Chặn số lạ
@@ -1077,8 +1077,8 @@ export function GuardianView({
                   <span className="block font-bold text-slate-900 text-[15px]">{tr("Nhắc khi có số lạ gọi")}</span>
                   <span className="block text-[14px] text-slate-500">{tr("Hiện thẻ nhắc trước khi bắt máy. Khoan Đã không chặn cuộc gọi.")}</span>
                 </div>
-                <div className={`w-11 h-6 rounded-full transition-colors relative p-0.5 shrink-0 ${rules.blockUnknown ? 'bg-sky-600' : 'bg-slate-300'}`}>
-                  <div className={`w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${rules.blockUnknown ? 'translate-x-5' : 'translate-x-0'}`} />
+                <div className={`h-9 w-16 rounded-full border transition-colors relative p-[3px] shrink-0 ${rules.blockUnknown ? 'border-[#046245] bg-[#067a57]' : 'border-[#7d6a9f] bg-[#e4dcf3]'}`}>
+                  <div className={`h-7 w-7 rounded-full bg-white shadow-[0_2px_6px_rgba(30,10,70,0.35)] transition-transform ${rules.blockUnknown ? 'translate-x-7' : 'translate-x-0'}`} />
                 </div>
               </button>
 
@@ -1103,14 +1103,14 @@ export function GuardianView({
                 role="switch"
                 aria-checked={rules.pinNotification}
                 onClick={() => toggleRule('pinNotification')}
-                className="w-full text-left gap-3 flex items-center justify-between p-3 rounded-2xl bg-slate-50 hover:bg-slate-100/80 transition-colors border border-slate-100"
+                className="nut-trang rounded-[28px] w-full text-left gap-3 flex items-center justify-between p-3"
               >
                 <div>
                   <span className="block font-bold text-slate-900 text-[15px]">{tr("Ghim nút cảnh giác trên máy bố mẹ")}</span>
                   <span className="block text-[14px] text-slate-500">{tr("Hiển thị thanh công cụ khẩn cấp liên tục")}</span>
                 </div>
-                <div className={`w-11 h-6 rounded-full transition-colors relative p-0.5 shrink-0 ${rules.pinNotification ? 'bg-sky-600' : 'bg-slate-300'}`}>
-                  <div className={`w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${rules.pinNotification ? 'translate-x-5' : 'translate-x-0'}`} />
+                <div className={`h-9 w-16 rounded-full border transition-colors relative p-[3px] shrink-0 ${rules.pinNotification ? 'border-[#046245] bg-[#067a57]' : 'border-[#7d6a9f] bg-[#e4dcf3]'}`}>
+                  <div className={`h-7 w-7 rounded-full bg-white shadow-[0_2px_6px_rgba(30,10,70,0.35)] transition-transform ${rules.pinNotification ? 'translate-x-7' : 'translate-x-0'}`} />
                 </div>
               </button>
             </div>
@@ -1127,7 +1127,7 @@ export function GuardianView({
         </div>
 
         {/* Card 3: RECENT SECURITY INCIDENTS (Cols: 6) */}
-        <div id="kd-su-viec" tabIndex={-1} className="scroll-mt-24 outline-none lg:col-span-6 bg-white rounded-[28px] p-5 sm:p-6 border border-slate-200/80 shadow-[0_14px_35px_rgba(30,41,59,0.07)]">
+        <div id="kd-su-viec" tabIndex={-1} className="kinh scroll-mt-24 outline-none lg:col-span-6 rounded-[28px] p-5 sm:p-6">
           <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
             <span className="text-[14px] font-extrabold text-slate-700 flex items-center gap-1.5">
               <ShieldAlert size={14} className="text-amber-500" />
@@ -1180,7 +1180,7 @@ export function GuardianView({
                       }}
                       className={`min-h-[52px] px-3 rounded-xl text-[14px] font-bold border ${
                         cg.danhDau === 'dang_ngo'
-                          ? 'bg-red-700 text-white border-red-700'
+                          ? 'nut-do'
                           : 'bg-white text-slate-700 border-slate-300'
                       }`}
                     >
@@ -1193,7 +1193,7 @@ export function GuardianView({
                       }}
                       className={`min-h-[52px] px-3 rounded-xl text-[14px] font-bold border ${
                         cg.danhDau === 'hop_le'
-                          ? 'bg-indigo-700 text-white border-indigo-700'
+                          ? 'nut-tim'
                           : 'bg-white text-slate-700 border-slate-300'
                       }`}
                     >
@@ -1282,14 +1282,14 @@ function KiemNhanhTinhHuong({ tr, lang }: { tr: (k: string) => string; lang: Lan
   };
 
   return (
-    <div id="kd-kiem-ho" tabIndex={-1} className="scroll-mt-24 outline-none lg:col-span-6 bg-white rounded-[28px] p-5 sm:p-6 border border-slate-200/80 shadow-[0_14px_35px_rgba(30,41,59,0.07)] flex flex-col justify-between">
+    <div id="kd-kiem-ho" tabIndex={-1} className="kinh scroll-mt-24 outline-none lg:col-span-6 rounded-[28px] p-5 sm:p-6 flex flex-col justify-between">
       <div>
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
           <span className="text-[14px] font-extrabold text-slate-700 flex items-center gap-1.5">
-            <Sparkles size={14} className="text-sky-600" />
+            <Sparkles size={14} className="text-[#5b21b6]" />
             {tr("Quét nhanh tình huống / Số điện thoại")}
           </span>
-          <span className="text-[14px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">
+          <span className="text-[14px] font-bold text-[#5b21b6] bg-[#f3ecff] px-2 py-0.5 rounded-md">
             AI
           </span>
         </div>
@@ -1309,12 +1309,12 @@ function KiemNhanhTinhHuong({ tr, lang }: { tr: (k: string) => string; lang: Lan
                 if (queryResult) setQueryResult(null);
               }}
               placeholder={tr("Nhập tin nhắn, số điện thoại hoặc tình huống bố mẹ gặp phải...")}
-              className="w-full min-h-[52px] bg-slate-50 border border-slate-200 rounded-2xl pl-4 pr-4 sm:pr-32 py-3 text-[16px] font-medium text-slate-900 outline-none focus:border-sky-600 focus:bg-white transition-colors"
+              className="o-nhap w-full min-h-[52px] rounded-[22px] pl-4 pr-4 sm:pr-32 py-3 text-[16px] font-medium outline-none"
             />
             <button
               type="submit"
               disabled={!queryInput.trim() || isChecking}
-              className="min-h-[52px] justify-center sm:min-h-0 sm:absolute sm:right-1.5 sm:top-1.5 sm:bottom-1.5 px-4 bg-sky-600 hover:bg-sky-700 disabled:opacity-40 text-white rounded-xl text-[14px] font-bold transition-all flex items-center gap-1"
+              className="nut-tim min-h-[52px] justify-center sm:min-h-0 sm:absolute sm:right-1.5 sm:top-1.5 sm:bottom-1.5 px-4 rounded-[28px] text-[14px] font-bold flex items-center gap-1"
             >
               {isChecking ? (
                 <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -1408,7 +1408,7 @@ function KiemNhanhTinhHuong({ tr, lang }: { tr: (k: string) => string; lang: Lan
           onClick={() => {
             setQueryInput(tr('Số lạ gọi yêu cầu chuyển tiền gấp để nộp phạt bưu kiện'));
           }}
-          className="min-h-[44px] px-2 text-sky-700 font-bold hover:underline"
+          className="min-h-[44px] px-2 text-[#5b21b6] font-bold hover:underline"
         >
           {tr("Thử các tình huống mẫu")}
         </button>

@@ -77,42 +77,34 @@ const CON_CHAU = [
 ] as const;
 
 /** Hai nút chọn vai, xếp DỌC (người lớn tuổi đọc từ trên xuống, không phải dò ngang). */
-function NutVai({ t, toi }: { t: (k: string) => string; toi?: boolean }) {
+function NutVai({ t }: { t: (k: string) => string }) {
   return (
     <div className="flex flex-col gap-3 w-full max-w-[460px]">
       <button
         type="button"
         onClick={() => chonVai('elder')}
-        className={`group w-full min-h-[76px] px-4 sm:px-5 py-3 rounded-[22px] text-left flex items-center gap-3 sm:gap-4 border-2 transition-transform active:translate-y-[2px] ${
-          toi
-            ? 'bg-white text-[#2e1065] border-white shadow-[0_4px_0_#c4b5fd]'
-            : 'bg-[#6d28d9] hover:bg-[#5b21b6] text-white border-[#2e1065] shadow-[0_4px_0_#2e1065]'
-        }`}
+        className="nut-tim group w-full px-4 py-3.5 rounded-[30px] text-left flex items-center gap-4"
       >
-        <span className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shrink-0 ${toi ? 'bg-[#6d28d9] text-white' : 'bg-white/15'}`}>
+        <span className="giot h-14 w-14">
           <HeartHandshake className="w-6 h-6" aria-hidden="true" />
         </span>
         <span className="flex-1 min-w-0">
-          <span className="block text-[19px] font-bold leading-snug">{t('Tôi là bác / bố mẹ')}</span>
-          <span className={`block text-[15px] font-medium ${toi ? 'text-[#6d28d9]' : 'text-purple-100'}`}>{t('Chữ to, dễ bấm')}</span>
+          <span className="block text-[1.1875rem] font-bold">{t('Tôi là bác / bố mẹ')}</span>
+          <span className="block text-[15px] font-semibold">{t('Chữ to, dễ bấm')}</span>
         </span>
         <ArrowRight className="w-6 h-6 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
       </button>
       <button
         type="button"
         onClick={() => chonVai('guardian')}
-        className={`group w-full min-h-[76px] px-4 sm:px-5 py-3 rounded-[22px] text-left flex items-center gap-3 sm:gap-4 border-2 transition-transform active:translate-y-[2px] ${
-          toi
-            ? 'bg-transparent text-white border-white/60 hover:bg-white/10'
-            : 'bg-white hover:bg-[#faf5ff] text-[#2e1065] border-[#2e1065] shadow-[0_4px_0_#2e1065]'
-        }`}
+        className="nut-trang group w-full px-4 py-3.5 rounded-[30px] text-left flex items-center gap-4"
       >
-        <span className={`w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center shrink-0 ${toi ? 'bg-white/15' : 'bg-[#f3e8ff] text-[#6d28d9]'}`}>
+        <span className="giot h-14 w-14">
           <Monitor className="w-6 h-6" aria-hidden="true" />
         </span>
         <span className="flex-1 min-w-0">
-          <span className="block text-[19px] font-bold leading-snug">{t('Tôi là con cháu')}</span>
-          <span className={`block text-[15px] font-medium ${toi ? 'text-purple-100' : 'text-[#6b6790]'}`}>{t('Trông chừng giúp bố mẹ')}</span>
+          <span className="block text-[1.1875rem] font-bold">{t('Tôi là con cháu')}</span>
+          <span className="block text-[15px] font-semibold">{t('Trông chừng giúp bố mẹ')}</span>
         </span>
         <ArrowRight className="w-6 h-6 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
       </button>
@@ -124,8 +116,8 @@ function NutVai({ t, toi }: { t: (k: string) => string; toi?: boolean }) {
 function MinhHoa({ t }: { t: (k: string) => string }) {
   return (
     <div aria-hidden="true" className="relative w-full max-w-[400px] mx-auto pt-2 pb-4">
-      <div className="relative z-10 w-[90%] -rotate-2 rounded-[22px] rounded-bl-md bg-white border-2 border-[#2e1065] shadow-[4px_4px_0_#2e1065] p-4">
-        <p className="text-[14px] font-bold text-[#6b6790] mb-1.5">{t('Tin nhắn bác vừa nhận')}</p>
+      <div className="relative z-10 w-[90%] -rotate-2 rounded-[22px] rounded-bl-md kinh p-4">
+        <p className="text-[14px] font-bold text-[color:var(--color-ink-2)] mb-1.5">{t('Tin nhắn bác vừa nhận')}</p>
         <p className="text-[16px] leading-relaxed text-[#1e1b4b]">
           {t('Bác ơi con đây, điện thoại con hỏng.')}{' '}
           <mark className="bg-[#fde68a] text-[#1e1b4b] rounded px-1">{t('Bác chuyển gấp 20 triệu')}</mark>{' '}
@@ -163,8 +155,8 @@ export function GioiThieuTinhNang() {
   const t = (k: string) => dich(k, lang);
 
   return (
-    <div className="h-[100dvh] overflow-y-auto bg-[#f8f4ff] text-[#1e1b4b]">
-      <header className="sticky top-0 z-30 bg-[#f8f4ff]/90 backdrop-blur border-b border-[#e9d5ff]">
+    <div className="h-[100dvh] overflow-y-auto nen-kinh text-[#1e1b4b]">
+      <header className="sticky top-0 z-30 bg-[#fbf9ff] border-b border-[#7c3aed]/15">
         <div className="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <img src="/logo.webp" alt="" className="w-9 h-9 object-contain" />
@@ -174,7 +166,7 @@ export function GioiThieuTinhNang() {
             type="button"
             onClick={() => setLang(lang === 'vi' ? 'en' : 'vi')}
             aria-label={t('Ngôn ngữ')}
-            className="min-h-[44px] min-w-[52px] px-3 rounded-xl border-2 border-[#2e1065] bg-white font-bold text-[14px] text-[#2e1065]"
+            className="nut-trang min-w-[56px] px-3 rounded-full font-bold"
           >
             {lang === 'vi' ? 'EN' : 'VI'}
           </button>
@@ -184,8 +176,6 @@ export function GioiThieuTinhNang() {
       <main>
         {/* HERO */}
         <section className="relative isolate overflow-hidden">
-          <div className="absolute inset-0 -z-10 nen-caro" aria-hidden="true" />
-          <div className="absolute -z-10 -top-24 -right-24 w-[420px] h-[420px] rounded-full bg-[#d8b4fe] opacity-40 blur-[90px]" aria-hidden="true" />
           <div className="max-w-6xl mx-auto px-4 sm:px-8 pt-8 pb-12 sm:pt-14 sm:pb-16 grid md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-10 lg:gap-14 items-center">
             <div className="flex flex-col gap-5">
               <p className="self-start text-[14px] font-bold text-[#6d28d9] bg-white border-2 border-[#e9d5ff] rounded-full px-3.5 py-1">
@@ -194,12 +184,12 @@ export function GioiThieuTinhNang() {
               <h1 className="text-[36px] sm:text-[48px] lg:text-[56px] leading-[1.08] font-bold tracking-tight text-[#2e1065]">
                 {t('Khoảng dừng 60 giây giữa bác và kẻ lừa đảo')}
               </h1>
-              <p className="text-[18px] sm:text-[20px] leading-relaxed text-[#4c4673] max-w-[34rem]">
+              <p className="text-[18px] sm:text-[20px] leading-relaxed text-[color:var(--color-ink-2)] max-w-[34rem]">
                 {t('Đọc dấu hiệu lừa trong tin nhắn, cho bác một chạm để dừng lại, và gọi con cháu vào cuộc.')}
               </p>
               <p className="text-[16px] font-bold text-[#2e1065] mt-1">{t('Ai đang dùng máy này?')}</p>
               <NutVai t={t} />
-              <p className="text-[14px] text-[#6b6790]">{t('Đổi vai lúc nào cũng được. Vào trong có hướng dẫn và chế độ thử với tin nhắn mẫu.')}</p>
+              <p className="text-[15px] font-medium text-[color:var(--color-ink-2)]">{t('Đổi lại lúc nào cũng được')}</p>
             </div>
             <MinhHoa t={t} />
           </div>
@@ -210,15 +200,15 @@ export function GioiThieuTinhNang() {
           <h2 className="text-[26px] sm:text-[34px] font-bold text-[#2e1065] mb-8">{t('Cách Khoan Đã giúp bác')}</h2>
           <ol className="grid md:grid-cols-3 gap-5 md:gap-6">
             {BUOC.map(({ Icon, tieuDe, moTa }, i) => (
-              <li key={tieuDe} className="relative rounded-[24px] bg-white border-2 border-[#2e1065] shadow-[4px_4px_0_#2e1065] p-6 flex flex-col gap-3">
+              <li key={tieuDe} className="kinh rounded-[28px] p-6 flex flex-col gap-3">
                 <div className="flex items-center justify-between">
-                  <span className={`w-14 h-14 rounded-2xl flex items-center justify-center ${i === 2 ? 'bg-[#b91c1c] text-white' : 'bg-[#f3e8ff] text-[#6d28d9]'}`}>
+                  <span className="giot h-14 w-14" style={i === 2 ? { color: '#b91c1c' } : undefined}>
                     <Icon className="w-7 h-7" aria-hidden="true" />
                   </span>
                   <span className="text-[44px] font-bold leading-none text-[#ddd6fe] tabular-nums" aria-hidden="true">{i + 1}</span>
                 </div>
                 <h3 className="text-[20px] font-bold leading-snug text-[#1e1b4b]">{t(tieuDe)}</h3>
-                <p className="text-[16px] leading-relaxed text-[#4c4673]">{t(moTa)}</p>
+                <p className="text-[16px] leading-relaxed text-[color:var(--color-ink-2)]">{t(moTa)}</p>
               </li>
             ))}
           </ol>
@@ -228,16 +218,16 @@ export function GioiThieuTinhNang() {
         <section className="max-w-6xl mx-auto px-4 sm:px-8 pb-8 flex justify-center"><ChonGiongDoc lang={lang} /></section>
 
         {/* NGUYÊN TẮC */}
-        <section className="bg-[#2e1065] text-white">
-          <div className="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-14 grid md:grid-cols-3 gap-8">
+        <section className="max-w-6xl mx-auto px-4 sm:px-8">
+          <div className="kinh rounded-[28px] p-6 grid md:grid-cols-3 gap-6">
             {NGUYEN_TAC.map(({ Icon, tieuDe, moTa }) => (
               <div key={tieuDe} className="flex gap-4">
-                <span className="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
-                  <Icon className="w-6 h-6 text-[#d8b4fe]" aria-hidden="true" />
+                <span className="giot h-12 w-12">
+                  <Icon className="w-6 h-6" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
                   <h3 className="text-[18px] font-bold leading-snug">{t(tieuDe)}</h3>
-                  <p className="text-[15px] leading-relaxed text-purple-200 mt-1">{t(moTa)}</p>
+                  <p className="text-[15px] leading-relaxed text-[color:var(--color-ink-2)] mt-1">{t(moTa)}</p>
                 </div>
               </div>
             ))}
@@ -248,20 +238,20 @@ export function GioiThieuTinhNang() {
         <section className="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16 grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-8 lg:gap-14">
           <div>
             <h2 className="text-[26px] sm:text-[34px] font-bold text-[#2e1065] leading-tight">{t('Bác và con cháu cùng dùng')}</h2>
-            <p className="text-[17px] leading-relaxed text-[#4c4673] mt-3">{t('Con cháu ở xa vẫn kịp vào cuộc khi bác bị giục chuyển tiền.')}</p>
+            <p className="text-[17px] leading-relaxed text-[color:var(--color-ink-2)] mt-3">{t('Con cháu ở xa vẫn kịp vào cuộc khi bác bị giục chuyển tiền.')}</p>
           </div>
           <ul className="divide-y-2 divide-[#ede9fe] border-y-2 border-[#ede9fe]">
             {CON_CHAU.map(({ Icon, tieuDe, moTa, moi }) => (
               <li key={tieuDe} className="py-4 flex gap-4">
-                <span className="w-11 h-11 rounded-xl bg-[#f3e8ff] text-[#6d28d9] flex items-center justify-center shrink-0">
+                <span className="giot">
                   <Icon className="w-5 h-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
                   <h3 className="text-[17px] font-bold text-[#1e1b4b] leading-snug flex flex-wrap items-center gap-2">
                     {t(tieuDe)}
-                    {moi && <span className="text-[14px] font-bold text-sky-800 bg-sky-100 rounded-md px-2 py-0.5">{t('Mới')}</span>}
+                    {moi && <span className="text-[14px] font-bold text-[#4c1d95] bg-[#e9dcff] rounded-full px-2.5 py-0.5">{t('Mới')}</span>}
                   </h3>
-                  <p className="text-[15px] leading-relaxed text-[#4c4673] mt-0.5">{t(moTa)}</p>
+                  <p className="text-[15px] leading-relaxed text-[color:var(--color-ink-2)] mt-0.5">{t(moTa)}</p>
                 </div>
               </li>
             ))}
@@ -270,16 +260,15 @@ export function GioiThieuTinhNang() {
 
         {/* CHÂN TRANG */}
         <section className="max-w-6xl mx-auto px-4 sm:px-8 pb-12 sm:pb-16">
-          <div className="relative isolate overflow-hidden rounded-[32px] bg-[#6d28d9] text-white p-4 sm:p-10 grid lg:grid-cols-2 gap-6 items-center">
-            <div className="absolute -z-10 -bottom-20 -left-20 w-72 h-72 rounded-full bg-[#2e1065] opacity-50 blur-[70px]" aria-hidden="true" />
+          <div className="kinh rounded-[32px] p-5 sm:p-10 grid lg:grid-cols-2 gap-6 items-center">
             <div>
               <h2 className="text-[26px] sm:text-[34px] font-bold leading-tight">{t('Bắt đầu: ai đang dùng máy này?')}</h2>
-              <a href="/?trinhDien=1" className="mt-3 underline underline-offset-4 text-[15px] font-bold text-purple-100 hover:text-white min-h-[44px] inline-flex items-center">
+              <a href="/?trinhDien=1" className="mt-3 underline underline-offset-4 text-[15px] font-bold text-[#4c1d95] min-h-[44px] inline-flex items-center">
                 {t('Xem thử màn Trình diễn 2 máy (Dành cho BGK)')}
               </a>
             </div>
             <div className="w-full flex lg:justify-end">
-              <NutVai t={t} toi />
+              <NutVai t={t} />
             </div>
           </div>
         </section>

@@ -84,11 +84,11 @@ export function TraLoiHoiCon({ t, coPhien, soBoMe, api, nhipMs = 1500 }: {
       {dangCho.map((h) => the(h.hoiId, h.tenBoMe, (
         <div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={() => { void traLoi(h, 'KHONG'); }}
-            className="min-h-[64px] rounded-[18px] bg-amber-300 text-amber-950 font-black text-[18px] px-2 leading-snug">
+            className="nut-vang rounded-[28px] min-h-[64px] font-black text-[18px] px-2 leading-snug">
             {t('Không phải con')}
           </button>
           <button type="button" onClick={() => { void traLoi(h, 'CO'); }}
-            className="min-h-[64px] rounded-[18px] border-2 border-white text-white font-black text-[18px] px-2 leading-snug">
+            className="nut-toi rounded-[28px] min-h-[64px] font-black text-[18px] px-2 leading-snug">
             {t('Con đang gọi')}
           </button>
         </div>
@@ -99,11 +99,11 @@ export function TraLoiHoiCon({ t, coPhien, soBoMe, api, nhipMs = 1500 }: {
             {x.traLoi === 'KHONG' ? t('Đã báo bố mẹ: không phải anh/chị gọi.') : t('Đã báo bố mẹ: anh/chị đang gọi.')}
           </p>
           {x.traLoi === 'KHONG' && so && (a.goiBoMe ? (
-            <button type="button" onClick={a.goiBoMe} className="w-full min-h-[64px] rounded-[18px] bg-amber-300 text-amber-950 font-black text-[20px] flex items-center justify-center gap-2 px-3 leading-snug">
+            <button type="button" onClick={a.goiBoMe} className="nut-vang rounded-[28px] w-full min-h-[64px] font-black text-[20px] flex items-center justify-center gap-2 px-3 leading-snug">
               <Phone size={24} aria-hidden="true" /> {t('Gọi bố mẹ ngay')}
             </button>
           ) : (
-            <a href={`tel:${so}`} className="w-full min-h-[64px] rounded-[18px] bg-amber-300 text-amber-950 font-black text-[20px] flex items-center justify-center gap-2 px-3 leading-snug">
+            <a href={`tel:${so}`} className="nut-vang rounded-[28px] w-full min-h-[64px] font-black text-[20px] flex items-center justify-center gap-2 px-3 leading-snug">
               <Phone size={24} aria-hidden="true" /> {t('Gọi bố mẹ ngay')}
             </a>
           ))}

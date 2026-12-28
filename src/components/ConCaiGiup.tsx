@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import type { ViewState } from '../App';
 import {
   docPhien, dangKy, dangNhap, docQuyTacBao, datQuyTacBao,
@@ -12,6 +12,7 @@ import { laApk, xinQuyenGoiThang, xinQuyenGuiSms } from '../native';
 import { docVongTron } from '../lib/vong-tron-gia-dinh';
 import { sachSo } from '../lib/sms-bao-con';
 import { dongBoNhipBaoVe } from '../lib/nhip-bao-ve';
+import { DauMan } from './DauMan';
 
 /**
  * ═════ CON CHÁU CÀI GIÚP — làm trên MÁY BỐ MẸ, con ngồi cạnh ═════
@@ -132,21 +133,14 @@ export function ManConCaiGiup({ t, setView, onDangNhapXong, onDanhSachGhep, onDi
     }
   };
 
-  const o = 'w-full min-h-[56px] rounded-[18px] border-2 border-slate-300 focus:border-[#6d28d9] px-4 text-[18px] text-slate-900 outline-none';
-  const nutChinh = 'w-full min-h-[56px] rounded-[18px] bg-[#6d28d9] text-white font-black text-[17px] px-3 leading-snug disabled:opacity-60';
-  const nutPhu = 'w-full min-h-[52px] rounded-[18px] border-2 border-slate-400 text-slate-700 font-bold text-[16px] px-3 leading-snug';
+  const o = 'o-nhap w-full min-h-[56px] rounded-[22px] px-4 text-[18px]';
+  const nutChinh = 'nut-tim w-full min-h-[56px] rounded-[28px] font-black text-[17px] px-3 leading-snug';
+  const nutPhu = 'nut-trang w-full min-h-[52px] rounded-[28px] font-bold text-[16px] px-3 leading-snug';
   const soBuoc = THU_TU.indexOf(buoc) + 1;
 
   return (
     <div className="p-4 pb-24 max-w-xl mx-auto w-full overflow-y-auto">
-      <button
-        type="button"
-        onClick={() => setView('home')}
-        className="min-h-[52px] min-w-[52px] flex items-center gap-1 text-[#2e1065] font-bold text-[15px]"
-      >
-        <ChevronLeft size={22} aria-hidden="true" /> {t('Quay lại')}
-      </button>
-      <p className="text-[15px] font-bold text-[#6d28d9] mt-1">{t('Bước {i}/5').replace('{i}', String(soBuoc))}</p>
+      <DauMan ve={() => setView('home')} nhanVe={t('Quay lại')} veNha tieuDe={t('Bước {i}/5').replace('{i}', String(soBuoc))} />
 
       {buoc === 'tai_khoan' && (
         <section className="flex flex-col gap-3 mt-2">
@@ -186,7 +180,7 @@ export function ManConCaiGiup({ t, setView, onDangNhapXong, onDanhSachGhep, onDi
         <section className="flex flex-col gap-3 mt-2">
           <h1 className="text-[24px] font-black text-[#2e1065] leading-snug">{t('Báo cho con khi có chuyện')}</h1>
           <p className="text-[16px] text-slate-700 leading-relaxed">{t('Chỉ báo mức nguy hiểm và loại tình huống. Nội dung tin nhắn không gửi đi đâu.')}</p>
-          <label className="flex items-center gap-3 min-h-[56px] rounded-[18px] border-2 border-[#2e1065] px-4 py-3">
+          <label className="flex items-center gap-3 min-h-[56px] kinh rounded-[22px] px-4 py-3">
             <input
               type="checkbox"
               className="w-6 h-6 shrink-0"
@@ -199,7 +193,7 @@ export function ManConCaiGiup({ t, setView, onDangNhapXong, onDanhSachGhep, onDi
             3/10/2026 — HAI MỨC NỮA, MỖI MỨC MỘT CÔNG TẮC RIÊNG, MẶC ĐỊNH TẮT (§12). Bác (hoặc con
             ngồi cạnh bác) tự bấm; không mức nào bật kéo theo mức khác, và không có nút "bật hết".
           */}
-          <label className="flex items-center gap-3 min-h-[56px] rounded-[18px] border-2 border-[#2e1065] px-4 py-3">
+          <label className="flex items-center gap-3 min-h-[56px] kinh rounded-[22px] px-4 py-3">
             <input
               type="checkbox"
               className="w-6 h-6 shrink-0"
@@ -208,7 +202,7 @@ export function ManConCaiGiup({ t, setView, onDangNhapXong, onDanhSachGhep, onDi
             />
             <span className="text-[16px] font-bold text-[#2e1065] leading-snug">{t('Báo cho con khi có dấu hiệu đáng ngờ (cảnh báo gấp)')}</span>
           </label>
-          <label className="flex items-center gap-3 min-h-[56px] rounded-[18px] border-2 border-[#2e1065] px-4 py-3">
+          <label className="flex items-center gap-3 min-h-[56px] kinh rounded-[22px] px-4 py-3">
             <input
               type="checkbox"
               className="w-6 h-6 shrink-0"
@@ -218,7 +212,7 @@ export function ManConCaiGiup({ t, setView, onDangNhapXong, onDanhSachGhep, onDi
             <span className="text-[16px] font-bold text-[#2e1065] leading-snug">{t('Báo cho con khi Khoan Đã chưa kiểm được một thứ bác gửi (tin nhắn đơn giản)')}</span>
           </label>
           {dangChayApk && (
-            <label className="flex items-center gap-3 min-h-[56px] rounded-[18px] border-2 border-[#2e1065] px-4 py-3">
+            <label className="flex items-center gap-3 min-h-[56px] kinh rounded-[22px] px-4 py-3">
               <input
                 type="checkbox"
                 className="w-6 h-6 shrink-0"
@@ -233,7 +227,7 @@ export function ManConCaiGiup({ t, setView, onDangNhapXong, onDanhSachGhep, onDi
           )}
           {loiSms && <p role="status" className="text-[14px] font-semibold text-slate-700 leading-snug">{loiSms}</p>}
           {dangChayApk && (
-            <label className="flex items-center gap-3 min-h-[56px] rounded-[18px] border-2 border-[#2e1065] px-4 py-3">
+            <label className="flex items-center gap-3 min-h-[56px] kinh rounded-[22px] px-4 py-3">
               <input
                 type="checkbox"
                 className="w-6 h-6 shrink-0"
@@ -247,7 +241,7 @@ export function ManConCaiGiup({ t, setView, onDangNhapXong, onDanhSachGhep, onDi
             CÔNG TẮC THỨ BA (23/9/2026) — "máy bố mẹ còn được bảo vệ không?". Mặc định TẮT
             (§12). Câu phụ nói đúng thứ gì được gửi — và thứ gì KHÔNG.
           */}
-          <label className="flex items-center gap-3 min-h-[56px] rounded-[18px] border-2 border-[#2e1065] px-4 py-3">
+          <label className="flex items-center gap-3 min-h-[56px] kinh rounded-[22px] px-4 py-3">
             <input
               type="checkbox"
               className="w-6 h-6 shrink-0 accent-[#6d28d9]"
@@ -259,7 +253,7 @@ export function ManConCaiGiup({ t, setView, onDangNhapXong, onDanhSachGhep, onDi
               <span className="text-[14px] text-slate-700 leading-snug">{t('Chỉ gửi bật/tắt của các quyền bảo vệ. Không gửi tin nhắn, vị trí hay pin.')}</span>
             </span>
           </label>
-          <label className="flex items-center gap-3 min-h-[56px] rounded-[18px] border-2 border-[#2e1065] px-4 py-3">
+          <label className="flex items-center gap-3 min-h-[56px] kinh rounded-[22px] px-4 py-3">
             <input
               type="checkbox"
               className="w-6 h-6 shrink-0 accent-[#6d28d9]"

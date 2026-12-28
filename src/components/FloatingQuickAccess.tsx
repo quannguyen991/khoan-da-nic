@@ -511,7 +511,7 @@ export function FloatingQuickAccess({
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.85, y: 15 }}
                   transition={{ duration: 0.2 }}
-                  className="mb-3 w-76 sm:w-84 md:w-92 bg-white/98 backdrop-blur-2xl rounded-3xl p-4 shadow-2xl border-2 border-purple-200 flex flex-col gap-3 relative z-50 text-left"
+                  className="mb-3 w-76 sm:w-84 md:w-92 nen-kinh rounded-[28px] p-4 shadow-[0_24px_60px_-16px_rgba(30,10,70,0.55)] ring-1 ring-[#7c3aed]/30 flex flex-col gap-3 relative z-50 text-left"
                 >
                   <div className="flex items-center justify-between px-2 py-1 border-b border-purple-100 pb-2">
                     <div className="flex items-center gap-2">
@@ -528,7 +528,7 @@ export function FloatingQuickAccess({
                       </button>
                       <button aria-label={t("Đóng")}
                         onClick={() => setIsMenuOpen(false)}
-                        className="w-7 h-7 rounded-full bg-purple-50 hover:bg-purple-100 text-purple-700 flex items-center justify-center text-[14px] active:scale-95 transition-all"
+                        className="nut-trang rounded-full w-7 h-7 flex items-center justify-center text-[14px]"
                       >
                         <X size={15} />
                       </button>
@@ -542,69 +542,65 @@ export function FloatingQuickAccess({
                       setIsOutsideMode(false);
                       setView('hoi_nhanh');
                     }}
-                    className="flex items-center gap-3.5 p-3.5 bg-gradient-to-r from-purple-950 via-[#3b0764] to-indigo-950 text-white rounded-2xl active:scale-98 transition-all border-2 border-purple-400/50 shadow-md shadow-purple-950/40 group"
+                    className="flex items-center gap-3.5 p-3.5 nut-lam rounded-[28px]"
                   >
-                    <div className="w-11 h-11 rounded-2xl bg-red-600 flex items-center justify-center shrink-0 border border-red-400 animate-pulse">
-                      <PhoneCall size={22} className="text-white" />
+                    <div className="giot" style={{ color: "#1d4ed8" }}>
+                      <PhoneCall size={22} />
                     </div>
                     <div className="flex-1 text-left">
-                      <p className="font-black text-sm leading-tight text-yellow-300">{t('Đang nghe điện thoại lạ')}</p>
-                      <p className="text-[14px] text-purple-200 mt-0.5">{t('Hỏi nhanh để nhận ra bẫy')}</p>
+                      <p className="font-bold text-[1.0625rem]">{t('Đang nghe điện thoại lạ')}</p>
                     </div>
                   </button>
 
                   {/* 2. Quick Camera Scan */}
                   <button
                     onClick={triggerCameraInput}
-                    className="flex items-center gap-3.5 p-3.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white rounded-2xl active:scale-98 transition-all shadow-md shadow-purple-600/25 group"
+                    className="nut-tim flex items-center gap-3.5 p-3.5 rounded-[28px] group"
                   >
-                    <div className="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center shrink-0 border border-white/30 group-hover:scale-105 transition-transform">
-                      <Camera size={24} className="text-white" />
+                    <div className="giot">
+                      <Camera size={23} />
                     </div>
                     <div className="flex-1 text-left">
-                      <p className="font-black text-sm leading-tight">{t('Chụp ảnh để kiểm')}</p>
-                      <p className="text-[14px] text-purple-100 opacity-90 mt-0.5">{t('Chụp màn hình hoặc mã QR để kiểm')}</p>
+                      <p className="font-bold text-[1.0625rem]">{t('Chụp ảnh để kiểm')}</p>
                     </div>
                   </button>
 
                   {/* 2. Emergency 60s */}
                   <button
                     onClick={handleEmergencyClick}
-                    className="flex items-center gap-3.5 p-3 bg-red-50 hover:bg-red-100 text-red-700 rounded-2xl active:scale-98 transition-colors border-2 border-red-200"
+                    className="flex items-center gap-3.5 p-3.5 nut-do rounded-[28px]"
                   >
-                    <div className="w-10 h-10 rounded-2xl bg-red-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <div className="giot" style={{ color: "#b91c1c" }}>
                       <ShieldAlert size={20} />
                     </div>
                     <div className="flex-1 text-left">
-                      <p className="font-black text-sm leading-tight text-red-900">{t('Báo động khẩn cấp 60 giây')}</p>
-                      <p className="text-[14px] text-red-600 mt-0.5">{t('Dừng việc chuyển tiền và gọi người giúp')}</p>
+                      <p className="font-bold text-[1.0625rem]">{t('Báo động khẩn cấp 60 giây')}</p>
                     </div>
                   </button>
 
                   {/* 3. Voice Check */}
                   <button
                     onClick={handleVoiceClick}
-                    className="flex items-center gap-3.5 p-3 bg-purple-50 hover:bg-purple-100 text-[#5b21b6] rounded-2xl active:scale-98 transition-colors border-2 border-purple-100"
+                    className="flex items-center gap-3.5 p-3.5 nut-trang rounded-[28px]"
                   >
-                    <div className="w-10 h-10 rounded-2xl bg-[#7e22ce] text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <div className="giot">
                       <Mic size={20} />
                     </div>
                     <div className="flex-1 text-left">
-                      <p className="font-black text-sm leading-tight text-[#3b0764]">{t('Chạm để nói')}</p>
-                      <p className="text-[14px] text-purple-700 mt-0.5">{t('Kể lại cuộc gọi hoặc tin nhắn lạ')}</p>
+                      <p className="font-bold text-[1.0625rem]">{t('Chạm để nói')}</p>
                     </div>
                   </button>
 
                   {/* 4. Call Family */}
                   <button
                     onClick={handleCallClick}
-                    className="flex items-center gap-3.5 p-3 bg-green-50 hover:bg-green-100 text-green-800 rounded-2xl active:scale-98 transition-colors border-2 border-green-200"
+                    className="flex items-center gap-3.5 p-3.5 nut-xanh rounded-[28px]"
                   >
-                    <div className="w-10 h-10 rounded-2xl bg-green-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <div className="giot" style={{ color: "#046245" }}>
                       <PhoneCall size={20} />
                     </div>
                     <div className="flex-1 text-left">
-                      <p className="font-black text-sm leading-tight text-green-900">{t('Gọi ngay cho con cháu')}</p>
+                      <p className="font-bold text-[1.0625rem]">{t('Gọi ngay cho con cháu')}</p>
                       {/*
                         ⚠️ `?.` Ở ĐÂY KHÔNG PHẢI CHO ĐẸP. `primaryContact` là `null` khi bác
                         chưa thêm ai — tức là trạng thái MẶC ĐỊNH của app. Đọc thẳng thuộc tính
@@ -616,7 +612,7 @@ export function FloatingQuickAccess({
                         này luôn đi kèm `?.`", không ngoại lệ. Luật có ngoại lệ thì sớm muộn
                         cũng có người xếp đúng con lỗi thật vào diện ngoại lệ.
                       */}
-                      <p className="text-[14px] text-green-700 truncate mt-0.5">
+                      <p className="text-[14px] text-white mt-0.5">
                         {primaryContact
                           ? `${primaryContact?.name} (${primaryContact?.phone})`
                           : t("Chưa có ai — bấm để thêm")}
@@ -630,24 +626,21 @@ export function FloatingQuickAccess({
                       setIsMenuOpen(false);
                       tryToLaunchPip();
                     }}
-                    className={`flex items-center justify-between p-3 rounded-2xl text-[14px] font-black border transition-all active:scale-98 shadow-sm ${
-                      isPipActive 
-                        ? 'bg-emerald-50 text-emerald-900 border-emerald-300 ring-2 ring-emerald-400/40' 
-                        : 'bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 hover:from-indigo-100 hover:to-purple-100 text-indigo-950 border-indigo-200'
+                    className={`nut-trang flex items-center justify-between p-3 rounded-[28px] text-[14px] font-black ${isPipActive ? 'ring-2 ring-[#067a57]' : ''
                     }`}
                   >
                     <span className="flex items-center gap-2.5 text-[14px] text-left">
-                      <div className="w-8 h-8 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-xs">
-                        <Maximize2 size={16} className={isPipActive ? 'text-emerald-200' : 'text-white'} />
+                      <div className="nut-tim w-8 h-8 rounded-[28px] flex items-center justify-center shrink-0">
+                        <Maximize2 size={16} className={isPipActive ? 'text-[#046245]' : ''} />
                       </div>
                       <div>
                         <p className="font-black text-[14px] leading-tight">
                           {isPipActive ? '🟢 Cửa sổ nổi đang bật ngoài OS' : '🌟 Đẩy Bong Bóng Ra Ngoài Màn Hình'}
                         </p>
-                        <p className="text-[14px] text-indigo-700/80 font-medium">{t('Nổi đè lên các ứng dụng khác')}</p>
+                        <p className="text-[14px] text-[color:var(--color-ink-2)] font-medium">{t('Nổi đè lên các ứng dụng khác')}</p>
                       </div>
                     </span>
-                    <span className="text-[14px] bg-indigo-600 text-white px-2 py-0.5 rounded-full font-bold shadow-xs shrink-0">
+                    <span className="nut-tim text-[14px] px-2 py-0.5 rounded-full font-bold shrink-0">
                       {isPipActive ? 'Đang chạy' : 'Bật ngay'}
                     </span>
                   </button>
@@ -655,7 +648,7 @@ export function FloatingQuickAccess({
                   {/* 6. Dải cảnh báo THẬT đè lên màn hình — xem `moPopupThat` */}
                   <button
                     onClick={() => { void moPopupThat(); }}
-                    className="flex items-center justify-between p-2.5 bg-gray-50 hover:bg-gray-100 rounded-2xl text-gray-700 text-[14px] font-bold border border-gray-200 transition-colors"
+                    className="nut-trang rounded-[28px] flex items-center justify-between p-2.5 text-[14px] font-bold"
                   >
                     <span className="flex items-center gap-2 text-[14px] text-gray-800">
                       <Smartphone size={16} className="text-purple-600" />
@@ -687,7 +680,7 @@ export function FloatingQuickAccess({
                   {(loiPopup === 'chua_bat' || loiPopup === 'chua_co_quyen') && (
                     <button
                       onClick={() => { void xinQuyenPopup(); }}
-                      className="p-2.5 bg-amber-50 border border-amber-300 rounded-2xl text-left"
+                      className="nut-trang rounded-[28px] p-2.5 text-left"
                     >
                       <p className="text-[14px] text-amber-900 leading-snug font-medium">
                         {t('Máy chưa cho phép vẽ đè. Chạm vào đây để mở Cài đặt, tìm dòng Khoan Đã rồi gạt sang bật.')}
@@ -717,11 +710,11 @@ export function FloatingQuickAccess({
                   điều: bỏ qua chuyển động của app này. Đến lượt dải cảnh báo mức
                   CAO nhấp nháy thật, nó cũng bị bỏ qua theo (§4.6).
                 */
-                className="relative w-14 h-14 rounded-full bg-gradient-to-tr from-[#7e22ce] via-[#9333ea] to-[#c084fc] p-0.5 shadow-[0_4px_16px_rgba(126,34,206,0.4)] border-2 border-white flex items-center justify-center active:scale-90 transition-transform cursor-pointer"
+                className="relative w-14 h-14 rounded-full kinh-noi flex items-center justify-center active:scale-90 transition-transform cursor-pointer"
                 title={hasPermission ? "Nút tròn quét nhanh của Khoan Đã" : "Nút tròn quét nhanh — máy chưa cho dùng máy ảnh"}
               >
                 
-                <div className="w-full h-full rounded-full bg-gradient-to-b from-white/30 to-transparent flex items-center justify-center relative z-10 overflow-hidden">
+                <div className="w-full h-full rounded-full flex items-center justify-center relative z-10 overflow-hidden">
                   <img
                     src="/logo.webp"
                     alt={t('Phím tắt nhanh Khoan Đã')}
@@ -730,7 +723,7 @@ export function FloatingQuickAccess({
                 </div>
 
                 {/* Little Camera Badge */}
-                <div className="absolute -bottom-0.5 -left-0.5 w-5 h-5 bg-gradient-to-r from-red-500 to-amber-500 rounded-full border-2 border-white flex items-center justify-center text-white shadow-xs z-20">
+                <div className="absolute -bottom-0.5 -left-0.5 w-5 h-5 bg-[#b91c1c] rounded-full border-2 border-white flex items-center justify-center text-white shadow-xs z-20">
                   <Camera size={11} />
                 </div>
 
@@ -775,18 +768,18 @@ export function FloatingQuickAccess({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[180] bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+            className="fixed inset-0 z-[180] bg-[#1b0a45]/60 flex items-end sm:items-center justify-center p-0 sm:p-4"
           >
             <motion.div
               initial={{ y: 80, scale: 0.95 }}
               animate={{ y: 0, scale: 1 }}
               exit={{ y: 80, scale: 0.95 }}
-              className="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl flex flex-col max-h-[90vh] overflow-y-auto text-left"
+              className="nen-kinh w-full max-w-lg rounded-t-[32px] sm:rounded-[32px] p-6 shadow-2xl flex flex-col max-h-[90vh] overflow-y-auto text-left"
             >
               {/* Header */}
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-purple-100 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] flex items-center justify-center text-purple-700 shrink-0">
+                  <div className="giot">
                     <Layers size={26} />
                   </div>
                   <div>
@@ -796,7 +789,7 @@ export function FloatingQuickAccess({
                 </div>
                 <button aria-label={t("Đóng")}
                   onClick={() => setShowPermissionModal(false)}
-                  className="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center hover:bg-gray-200"
+                  className="nut-trang rounded-full w-8 h-8 flex items-center justify-center"
                 >
                   <X size={18} />
                 </button>
@@ -809,7 +802,7 @@ export function FloatingQuickAccess({
                 Facebook hay ở màn hình chính" — bốn ví dụ cho một ý mà câu trước đã
                 nói xong. Ví dụ chỉ giúp khi ý còn mơ hồ; ở đây nó chỉ dài thêm.
               */}
-              <div className="bg-purple-50/80 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] rounded-2xl p-3.5 mb-4 flex items-start gap-2">
+              <div className="kinh rounded-[22px] p-3.5 mb-4 flex items-start gap-2">
                 <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
                 <p className="text-[14px] text-purple-900 leading-relaxed font-medium">
                   {t('Gặp số lạ hay link lạ, chạm quả bóng là kiểm được ngay.')}
@@ -819,7 +812,7 @@ export function FloatingQuickAccess({
               {/* Main Action Button to Grant Permission & Activate PiP */}
               <button
                 onClick={handleRequestPermission}
-                className="w-full py-3.5 bg-gradient-to-r from-purple-700 via-purple-600 to-indigo-600 hover:from-purple-800 hover:to-indigo-700 text-white rounded-2xl font-black text-sm shadow-lg shadow-purple-600/30 flex items-center justify-center gap-2 active:scale-98 transition-all mb-4"
+                className="nut-tim w-full py-3.5 rounded-[28px] font-black text-sm flex items-center justify-center gap-2 mb-4"
               >
                 <Sparkles size={18} />
                 {hasPermission ? t('Bật bóng nổi') : t('Cho phép hiện bóng')}
@@ -838,28 +831,28 @@ export function FloatingQuickAccess({
                   />
                 </button>
                 {xemHuongDan && (<>
-                <div className="grid grid-cols-4 gap-1 p-1 bg-gray-100 rounded-2xl mb-3 text-center text-[14px] font-bold text-gray-600">
+                <div className="grid grid-cols-4 gap-1 p-1 bg-[#ece2fc] rounded-[30px] mb-3 text-center text-[14px] font-bold text-[#3b1a78]">
                   <button
                     onClick={() => setActiveTabGuide('android')}
-                    className={`py-1.5 rounded-lg transition-all ${activeTabGuide === 'android' ? 'bg-white text-purple-700 shadow-xs' : ''}`}
+                    className={`py-1.5 rounded-full ${activeTabGuide === 'android' ? 'nut-tim' : ''}`}
                   >
                     Android
                   </button>
                   <button
                     onClick={() => setActiveTabGuide('samsung')}
-                    className={`py-1.5 rounded-lg transition-all ${activeTabGuide === 'samsung' ? 'bg-white text-purple-700 shadow-xs' : ''}`}
+                    className={`py-1.5 rounded-full ${activeTabGuide === 'samsung' ? 'nut-tim' : ''}`}
                   >
                     Samsung
                   </button>
                   <button
                     onClick={() => setActiveTabGuide('ios')}
-                    className={`py-1.5 rounded-lg transition-all ${activeTabGuide === 'ios' ? 'bg-white text-purple-700 shadow-xs' : ''}`}
+                    className={`py-1.5 rounded-full ${activeTabGuide === 'ios' ? 'nut-tim' : ''}`}
                   >
                     iPhone
                   </button>
                   <button
                     onClick={() => setActiveTabGuide('pip')}
-                    className={`py-1.5 rounded-lg transition-all ${activeTabGuide === 'pip' ? 'bg-white text-purple-700 shadow-xs' : ''}`}
+                    className={`py-1.5 rounded-full ${activeTabGuide === 'pip' ? 'nut-tim' : ''}`}
                   >
                     PiP
                   </button>
@@ -887,15 +880,15 @@ export function FloatingQuickAccess({
                 {activeTabGuide === 'samsung' && (
                   <div className="bg-gray-50 rounded-2xl p-3 border border-gray-200 text-[14px] text-gray-700 space-y-2">
                     <div className="flex items-start gap-2">
-                      <span className="w-5 h-5 rounded-full bg-blue-200 text-blue-800 font-bold flex items-center justify-center shrink-0 text-[14px]">1</span>
+                      <span className="w-5 h-5 rounded-full bg-[#e3d5ff] text-[#4c1d95] font-bold flex items-center justify-center shrink-0 text-[14px]">1</span>
                       <p>{t('Mở Cài đặt của Samsung, vào Ứng dụng, rồi bấm dấu ba chấm ở góc trên.')}</p>
                     </div>
                     <div className="flex items-start gap-2">
-                      <span className="w-5 h-5 rounded-full bg-blue-200 text-blue-800 font-bold flex items-center justify-center shrink-0 text-[14px]">2</span>
+                      <span className="w-5 h-5 rounded-full bg-[#e3d5ff] text-[#4c1d95] font-bold flex items-center justify-center shrink-0 text-[14px]">2</span>
                       <p>{t('Chọn Truy cập đặc biệt, rồi chọn Xuất hiện trên cùng.')}</p>
                     </div>
                     <div className="flex items-start gap-2">
-                      <span className="w-5 h-5 rounded-full bg-blue-200 text-blue-800 font-bold flex items-center justify-center shrink-0 text-[14px]">3</span>
+                      <span className="w-5 h-5 rounded-full bg-[#e3d5ff] text-[#4c1d95] font-bold flex items-center justify-center shrink-0 text-[14px]">3</span>
                       <p>{t('Gạt bật cho ứng dụng Khoan Đã.')}</p>
                     </div>
                   </div>
@@ -905,11 +898,11 @@ export function FloatingQuickAccess({
                 {activeTabGuide === 'ios' && (
                   <div className="bg-gray-50 rounded-2xl p-3 border border-gray-200 text-[14px] text-gray-700 space-y-2">
                     <div className="flex items-start gap-2">
-                      <span className="w-5 h-5 rounded-full bg-indigo-200 text-indigo-800 font-bold flex items-center justify-center shrink-0 text-[14px]">1</span>
+                      <span className="w-5 h-5 rounded-full bg-[#e3d5ff] text-[#4c1d95] font-bold flex items-center justify-center shrink-0 text-[14px]">1</span>
                       <p>{t('Thêm vào màn hình chính: mở Safari, bấm nút Chia sẻ, rồi chọn Thêm vào màn hình chính.')}</p>
                     </div>
                     <div className="flex items-start gap-2">
-                      <span className="w-5 h-5 rounded-full bg-indigo-200 text-indigo-800 font-bold flex items-center justify-center shrink-0 text-[14px]">2</span>
+                      <span className="w-5 h-5 rounded-full bg-[#e3d5ff] text-[#4c1d95] font-bold flex items-center justify-center shrink-0 text-[14px]">2</span>
                       <p>{t('Nút AssistiveTouch: vào Cài đặt, Trợ năng, Cảm ứng, rồi bật AssistiveTouch.')}</p>
                     </div>
                   </div>
@@ -925,7 +918,7 @@ export function FloatingQuickAccess({
                         setShowPermissionModal(false);
                         tryToLaunchPip();
                       }}
-                      className="w-full py-2 bg-purple-600 text-white rounded-2xl font-bold flex items-center justify-center gap-1.5 mt-2"
+                      className="nut-tim w-full py-2 rounded-[28px] font-bold flex items-center justify-center gap-1.5 mt-2"
                     >
                       <Play size={13} /> {t('Thử mở cửa sổ PiP')}
                     </button>
@@ -939,7 +932,7 @@ export function FloatingQuickAccess({
                 <span className="text-[14px] text-gray-400">{hasPermission ? t('Đã được phép') : t('Chưa bật')}</span>
                 <button
                   onClick={() => setShowPermissionModal(false)}
-                  className="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-2xl text-[14px] font-bold"
+                  className="nut-trang rounded-[28px] px-4 py-2 text-[14px] font-bold"
                 >
                   {t('Đóng')}
                 </button>

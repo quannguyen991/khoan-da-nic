@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronLeft, Link2, ShieldAlert, UserMinus, Users } from 'lucide-react';
+import { Link2, ShieldAlert, UserMinus, Users } from 'lucide-react';
 import type { ViewState } from '../App';
 import { docPhien, docVongGhep, layMaGhep, thuHoiNguoiDaGhep, docTinhTrangBao, LoiTaiKhoan, type NguoiDaGhep } from '../tai-khoan';
+import { DauMan } from './DauMan';
 
 /**
  * ══════════ NỐI VỚI CON CHÁU — màn của BỐ MẸ (chủ tài khoản) ══════════
@@ -125,28 +126,22 @@ export function ManGhepConChau({ t, setView, nhung = false, onDanhSach }: {
     <div className={nhung ? 'w-full' : 'p-4 pb-24 max-w-xl mx-auto w-full overflow-y-auto'}>
       {!nhung && (
         <>
-          <button
-            type="button"
-            onClick={() => setView('settings')}
-            className="min-h-[52px] min-w-[52px] flex items-center gap-1 text-[#2e1065] font-bold text-[15px]"
-          >
-            <ChevronLeft size={22} aria-hidden="true" /> {t('Quay lại')}
-          </button>
-
-          <h1 className="text-[24px] font-black text-[#2e1065] mt-2 mb-1 leading-snug">{t('Nối với con cháu')}</h1>
-          <p className="text-[16px] text-slate-700 leading-relaxed mb-4">
-            {t('Con cháu sẽ thấy tên và số điện thoại của bác để gọi khi cần. Tin nhắn, vị trí, pin của máy bác không gửi đi đâu.')}
-          </p>
+          <DauMan
+            ve={() => setView('settings')}
+            nhanVe={t('Quay lại')}
+            tieuDe={t('Nối với con cháu')}
+            phu={t('Con cháu sẽ thấy tên và số điện thoại của bác để gọi khi cần. Tin nhắn, vị trí, pin của máy bác không gửi đi đâu.')}
+          />
         </>
       )}
 
       {!daDangNhap ? (
-        <div className="bg-white border-2 border-[#2e1065] rounded-[18px] p-4">
+        <div className="kinh rounded-[26px] p-4">
           <p className="text-[16px] font-semibold text-[#2e1065] leading-snug mb-3">{t('Bác cần có tài khoản để nối với con cháu.')}</p>
           <button
             type="button"
             onClick={() => setView('login')}
-            className="w-full min-h-[56px] rounded-[18px] bg-[#6d28d9] text-white font-black text-[17px]"
+            className="nut-tim w-full min-h-[56px] rounded-[28px] font-black text-[17px]"
           >
             {t('Đăng nhập hoặc tạo tài khoản')}
           </button>
@@ -162,7 +157,7 @@ export function ManGhepConChau({ t, setView, nhung = false, onDanhSach }: {
           </div>
 
           {ma ? (
-            <div className="bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] rounded-[18px] p-5 mb-3 text-center" aria-live="polite">
+            <div className="kinh rounded-[26px] p-5 mb-3 text-center" aria-live="polite">
               <p className="text-[15px] font-bold text-slate-700 mb-1">{t('Mã nối của bác')}</p>
               <p className="text-[44px] font-black text-[#2e1065] leading-tight tracking-[0.2em] tabular-nums" aria-label={ma.split('').join(' ')}>{ma}</p>
               <p className="text-[15px] font-semibold text-slate-700 mt-1">
@@ -174,7 +169,7 @@ export function ManGhepConChau({ t, setView, nhung = false, onDanhSach }: {
               type="button"
               onClick={layMa}
               disabled={dangLam}
-              className="w-full min-h-[56px] mb-3 rounded-[18px] bg-[#6d28d9] text-white font-black text-[17px] flex items-center justify-center gap-2 disabled:opacity-60"
+              className="nut-tim w-full min-h-[56px] mb-3 rounded-[28px] font-black text-[17px] flex items-center justify-center gap-2"
             >
               <Link2 size={20} aria-hidden="true" /> {t('Lấy mã để con cháu nhập')}
             </button>
@@ -192,7 +187,7 @@ export function ManGhepConChau({ t, setView, nhung = false, onDanhSach }: {
           ) : (
             <ul className="flex flex-col gap-2">
               {ds.map((n) => (
-                <li key={n.id} className="bg-white border-2 border-[#2e1065] rounded-[18px] px-4 py-3 flex items-center gap-3">
+                <li key={n.id} className="kinh rounded-[26px] px-4 py-3 flex items-center gap-3">
                   <div className="flex-1 min-w-0">
                     <p className="text-[16px] font-black text-[#2e1065] leading-snug break-words">{n.ten}</p>
                     <p className="text-[15px] font-semibold text-slate-700">{n.so}</p>
@@ -205,7 +200,7 @@ export function ManGhepConChau({ t, setView, nhung = false, onDanhSach }: {
                   <button
                     type="button"
                     onClick={() => thuHoi(n.id)}
-                    className="min-h-[52px] px-3 rounded-[14px] border-2 border-rose-700 text-rose-800 font-bold text-[15px] flex items-center gap-1.5 shrink-0"
+                    className="nut-trang text-[#a11212] rounded-[28px] min-h-[52px] px-3 font-bold text-[15px] flex items-center gap-1.5 shrink-0"
                   >
                     <UserMinus size={18} aria-hidden="true" /> {t('Gỡ nối')}
                   </button>

@@ -126,7 +126,7 @@ export function CanhBaoChinhThuc({
   if (!duocHien || ds.length === 0) return null;
 
   return (
-    <section className="w-full bg-black/30 border border-white/20 rounded-[22px] px-4 py-4 mb-2 backdrop-blur-md">
+    <section className="w-full kinh-toi rounded-[26px] px-4 py-4 mb-2">
       <div className="flex items-start gap-2 mb-3">
         <Landmark size={20} className="text-white/90 shrink-0 mt-0.5" aria-hidden="true" />
         <h3 className="text-white font-black text-[19px] leading-snug">
@@ -148,7 +148,7 @@ export function CanhBaoChinhThuc({
               )}
               {/* Nội dung dài gập lại: nguồn và ngày đã nằm trên, bác chạm khi muốn đọc. */}
               <details className="mt-3">
-                <summary className="min-h-[52px] px-4 py-2 rounded-2xl bg-white/90 text-slate-900 font-extrabold text-[17px] leading-snug flex items-center justify-center text-center cursor-pointer">
+                <summary className="nut-trang rounded-[28px] min-h-[52px] px-4 py-2 font-extrabold text-[17px] leading-snug flex items-center justify-center text-center cursor-pointer">
                   {tra(CANH_BAO_CHINH_THUC, 'XEM_NOI_DUNG', lang)}
                 </summary>
                 <p className="text-white font-semibold text-[18px] leading-relaxed mt-3">{c.tomTat}</p>
@@ -156,7 +156,7 @@ export function CanhBaoChinhThuc({
                   href={c.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 w-full min-h-[52px] px-4 py-2 rounded-2xl border-2 border-white/80 text-white font-bold text-[16px] leading-snug flex items-center justify-center gap-2 text-center active:scale-[0.98] transition-transform"
+                  className="nut-toi rounded-[28px] mt-3 w-full min-h-[52px] px-4 py-2 font-bold text-[16px] leading-snug flex items-center justify-center gap-2 text-center"
                 >
                   {/* Hiện tên miền để bác tự thấy đây là trang .gov.vn, không phải tin lời app. */}
                   <span className="[overflow-wrap:anywhere]">

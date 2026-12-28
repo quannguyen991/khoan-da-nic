@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronLeft, Users, Check, ShieldCheck, Trash2, Eye, Sparkles } from 'lucide-react';
+import { Check, ShieldCheck, Trash2, Eye, Sparkles } from 'lucide-react';
 import { tinhTinHieuNgay, taoMaGiongGiaDinh } from '../lib/tin-hieu-ngay';
 import { TOTEM_UI, tra, type Lang } from '../catalog';
+import { DauMan } from './DauMan';
 
 /**
  * MẬT KHẨU GIA ĐÌNH & TÍN HIỆU ĐỔI MỖI NGÀY — thứ deepfake không vượt qua được.
@@ -86,31 +87,20 @@ export function MatKhauGiaDinh({
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -20 }}
-      className="absolute inset-0 z-50 bg-[#f8f4ff] flex flex-col items-center justify-start overflow-y-auto [&>*]:shrink-0 px-4 sm:px-6 pt-10 pb-28"
+      className="absolute inset-0 z-50 nen-kinh flex flex-col items-center justify-start overflow-y-auto [&>*]:shrink-0 px-4 sm:px-6 pt-10 pb-28"
     >
-      <div className="w-full max-w-[420px] flex items-center justify-between mb-4">
-        <button
-          onClick={() => setView('settings')}
-          className="min-h-[52px] px-3 bg-white/80 rounded-2xl shadow-sm text-[#6d28d9] active:scale-95 transition-all flex items-center gap-1 font-bold text-[15px]"
-        >
-          <ChevronLeft size={20} />
-          <span>{t('Quay lại')}</span>
-        </button>
-      </div>
-
-      <div className="w-full max-w-[420px] flex flex-col items-center text-center mb-5">
-        <div className="w-16 h-16 rounded-3xl bg-emerald-100 border-2 border-emerald-300 flex items-center justify-center text-emerald-700 mb-3">
-          <Users size={32} />
-        </div>
-        <h2 className="text-2xl font-black text-[#3b1d7d] mb-1">{t('Mật khẩu gia đình')}</h2>
-        <p className="text-[15px] text-purple-900/80 leading-relaxed">
-          {t('Một câu chỉ nhà mình biết. Ai xưng là con cháu mà không nói được — đừng làm theo.')}
-        </p>
+      <div className="w-full max-w-[420px]">
+        <DauMan
+          ve={() => setView('settings')}
+          nhanVe={t('Quay lại')}
+          tieuDe={t('Mật khẩu gia đình')}
+          phu={t('Một câu chỉ nhà mình biết. Ai xưng là con cháu mà không nói được — đừng làm theo.')}
+        />
       </div>
 
       {buoc === 1 ? (
         <>
-          <div className="w-full max-w-[420px] bg-white rounded-[26px] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-5">
+          <div className="kinh w-full max-w-[420px] rounded-[26px] p-5 mb-5">
             <h3 className="font-black text-[17px] text-[#311068] mb-3">{t('Cách làm')}</h3>
             <ol className="flex flex-col gap-3">
               {[
@@ -119,7 +109,7 @@ export function MatKhauGiaDinh({
                 t('Nói miệng thôi. ĐỪNG nhắn qua Zalo hay tin nhắn.'),
               ].map((cau, i) => (
                 <li key={i} className="flex items-start gap-3">
-                  <span className="w-7 h-7 rounded-full bg-[#7c3aed] text-white font-black text-[15px] flex items-center justify-center shrink-0">
+                  <span className="nut-tim w-7 h-7 rounded-full font-black text-[15px] flex items-center justify-center shrink-0">
                     {i + 1}
                   </span>
                   <span className="text-[15px] text-slate-700 leading-relaxed">{cau}</span>
@@ -128,7 +118,7 @@ export function MatKhauGiaDinh({
             </ol>
           </div>
 
-          <div className="w-full max-w-[420px] bg-white rounded-[26px] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-5">
+          <div className="kinh w-full max-w-[420px] rounded-[26px] p-5 mb-5">
             <h3 className="font-black text-[17px] text-[#311068] mb-1">{t('Câu nhắc cho bác')}</h3>
             <p className="text-[14px] text-slate-600 leading-relaxed mb-3">
               {t('Khoan Đã KHÔNG giữ mật khẩu. Đây chỉ là câu nhắc cho bác.')}
@@ -138,13 +128,13 @@ export function MatKhauGiaDinh({
               onChange={(e) => setGoiY(e.target.value)}
               placeholder={t('Ví dụ: con vật nhà mình nuôi hồi ở quê')}
               maxLength={80}
-              className="w-full min-h-[52px] px-4 rounded-2xl border-2 border-purple-200 bg-purple-50/50 text-[16px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#7c3aed]"
+              className="o-nhap w-full min-h-[52px] px-4 rounded-[22px] text-[16px]"
             />
           </div>
 
           <button
             onClick={luu}
-            className="w-full max-w-[420px] min-h-[56px] px-4 bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-95 active:scale-95 text-white font-extrabold rounded-2xl text-[17px] flex items-center justify-center gap-2 shadow-md transition-all"
+            className="nut-xanh w-full max-w-[420px] min-h-[56px] px-4 font-extrabold rounded-[28px] text-[17px] flex items-center justify-center gap-2"
           >
             <Check size={20} />
             <span>{t('Cả nhà đã thống nhất xong')}</span>
@@ -168,7 +158,7 @@ export function MatKhauGiaDinh({
             )}
           </div>
 
-          <div className="w-full max-w-[420px] bg-white rounded-[26px] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-5">
+          <div className="kinh w-full max-w-[420px] rounded-[26px] p-5 mb-5">
             <h3 className="font-black text-[17px] text-[#311068] mb-2">{t('Khi nào dùng')}</h3>
             <ul className="flex flex-col gap-2 text-[15px] text-slate-700 leading-relaxed">
               <li>{t('· Có người gọi điện, xưng là con cháu, giục chuyển tiền.')}</li>
@@ -179,7 +169,7 @@ export function MatKhauGiaDinh({
 
           <button
             onClick={xoa}
-            className="w-full max-w-[420px] min-h-[52px] px-4 bg-white hover:bg-slate-50 active:scale-95 text-slate-600 font-bold rounded-2xl text-[15px] border-2 border-slate-200 flex items-center justify-center gap-2 transition-all mb-5"
+            className="nut-trang rounded-[28px] w-full max-w-[420px] min-h-[52px] px-4 font-bold text-[15px] flex items-center justify-center gap-2 mb-5"
           >
             <Trash2 size={18} />
             <span>{t('Đổi mật khẩu khác')}</span>
@@ -188,7 +178,7 @@ export function MatKhauGiaDinh({
       )}
 
       {/* Tín hiệu gia đình đổi mỗi ngày (Daily Family Totem — 11.520 tổ hợp, hỗ trợ cả bàn phím A11y) */}
-      <div className="w-full max-w-[420px] bg-white rounded-[26px] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mt-2 space-y-3">
+      <div className="kinh w-full max-w-[420px] rounded-[26px] p-5 mt-2 space-y-3">
         <div className="flex items-center gap-2">
           <Sparkles size={20} className="text-[#7c3aed] shrink-0" />
           <h3 className="font-black text-[17px] text-[#311068]">{chuTotem('TIEU_DE')}</h3>
@@ -217,13 +207,13 @@ export function MatKhauGiaDinh({
               ? { backgroundColor: totemHomNay.mau.nenHex, color: totemHomNay.mau.maHex }
               : undefined
           }
-          className="w-full min-h-[64px] px-4 py-3 rounded-2xl border-2 border-dashed border-[#7c3aed] bg-purple-50 text-[#311068] font-black text-[17px] flex items-center justify-center gap-2 select-none touch-none"
+          className="nut-trang rounded-[28px] w-full min-h-[64px] px-4 py-3 font-black text-[17px] flex items-center justify-center gap-2 select-none touch-none"
         >
           <Eye size={20} className="shrink-0" />
           <span>{dangXemTotem ? totemHomNay.chuoiHienThi : chuTotem('GIU_XEM_TOTEM')}</span>
         </button>
 
-        <div className="text-[14px] text-slate-700 bg-slate-50 rounded-xl p-3 flex items-center justify-between gap-2">
+        <div className="text-[14px] text-[color:var(--color-ink-2)] bg-[#f1e9ff] rounded-[20px] p-3 flex items-center justify-between gap-2">
           <button
             type="button"
             aria-pressed={dangXemSeed}
@@ -260,7 +250,7 @@ export function MatKhauGiaDinh({
                 // ignore
               }
             }}
-            className="min-h-[52px] px-3 rounded-xl bg-white border border-slate-300 font-bold text-slate-800 text-[14px] shrink-0"
+            className="nut-trang rounded-[28px] min-h-[52px] px-3 font-bold text-[14px] shrink-0"
           >
             {chuTotem('DOI_MA')}
           </button>
@@ -272,7 +262,7 @@ export function MatKhauGiaDinh({
             onChange={(e) => setNhapSeed(e.target.value.toUpperCase())}
             placeholder={chuTotem('NHAP_MA_PLACEHOLDER')}
             maxLength={12}
-            className="flex-1 min-h-[52px] px-3 rounded-xl border border-slate-300 text-[14px] font-mono"
+            className="o-nhap flex-1 min-h-[52px] px-3 rounded-[22px] text-[14px] font-mono"
           />
           <button
             type="button"
@@ -287,7 +277,7 @@ export function MatKhauGiaDinh({
                 // ignore
               }
             }}
-            className="min-h-[52px] px-4 rounded-xl bg-[#311068] text-white font-bold text-[14px]"
+            className="nut-tim min-h-[52px] px-4 rounded-[28px] font-bold text-[14px]"
           >
             {chuTotem('DONG_BO')}
           </button>

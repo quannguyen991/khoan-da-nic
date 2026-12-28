@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, ShieldAlert, Landmark, FileText } from 'lucide-react';
+import { ChevronRight, ShieldAlert, Landmark, FileText } from 'lucide-react';
 import { THEO_DOI_72_GIO, SO_NGAN_HANG, MAN_HO_SO, tra, type Lang } from '../catalog';
 import { docTheoDoi, ketThucTheoDoi, MOC_NHAC_GIO, type TrangThaiTheoDoi } from '../lib/theo-doi-72-gio';
 import { huyNhacTheoDoi72Gio, laApk } from '../native';
+import { DauMan } from './DauMan';
 
 /**
  * BẢO VỆ 72 GIỜ — dải nhắc trên trang chủ và màn chi tiết.
@@ -33,7 +34,7 @@ export function DaiTheoDoi72Gio({ lang, setView }: { lang: Lang; setView: (v: an
     <button
       type="button"
       onClick={() => setView('theo_doi_72h')}
-      className="mx-4 mt-2 min-h-[52px] px-3.5 py-2 rounded-2xl bg-rose-50 border-2 border-rose-700 text-rose-950 flex items-center gap-2.5 text-left active:scale-[0.98] transition-transform shrink-0"
+      className="nut-trang rounded-[28px] mx-4 mt-2 min-h-[52px] px-3.5 py-2 flex items-center gap-2.5 text-left shrink-0"
     >
       <ShieldAlert size={20} className="text-rose-700 shrink-0" aria-hidden="true" />
       <span className="flex-1 min-w-0">
@@ -71,18 +72,7 @@ export function ManTheoDoi72Gio({
 
   return (
     <div className="p-4 pb-24 max-w-xl mx-auto">
-      <button
-        type="button"
-        onClick={() => setView('home')}
-        className="min-h-[52px] min-w-[52px] flex items-center gap-1 text-[#1e1b4b] font-bold text-[15px]"
-      >
-        <ChevronLeft size={22} aria-hidden="true" />
-        {t('Quay lại')}
-      </button>
-
-      <h1 className="text-[24px] font-black text-[#1e1b4b] mt-2 mb-1 leading-snug">
-        {tra(THEO_DOI_72_GIO, 'TIEU_DE', lang)}
-      </h1>
+      <DauMan ve={() => setView('home')} nhanVe={t('Quay lại')} veNha tieuDe={tra(THEO_DOI_72_GIO, 'TIEU_DE', lang)} />
 
       {!tt && (
         <div className="flex flex-col gap-3 mt-2">
@@ -90,7 +80,7 @@ export function ManTheoDoi72Gio({
           <button
             type="button"
             onClick={() => setView('ho_so_72h_xuat')}
-            className="w-full min-h-[56px] rounded-[18px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] text-[#1e1b4b] font-black text-[17px] flex items-center justify-center gap-2"
+            className="nut-trang w-full min-h-[56px] rounded-[28px] font-black text-[17px] flex items-center justify-center gap-2"
           >
             <FileText size={20} aria-hidden="true" />
             {tra(THEO_DOI_72_GIO, 'XUAT_HO_SO_72H', lang)}
@@ -106,7 +96,7 @@ export function ManTheoDoi72Gio({
 
           <ul className="flex flex-col gap-2 mb-4">
             {['NHAC_1', 'NHAC_2', 'NHAC_3'].map((k) => (
-              <li key={k} className="bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] rounded-[18px] px-4 py-3 text-[16px] font-semibold text-[#1e1b4b] leading-snug">
+              <li key={k} className="kinh rounded-[26px] px-4 py-3 text-[16px] font-semibold text-[#1e1b4b] leading-snug">
                 {tra(THEO_DOI_72_GIO, k, lang)}
               </li>
             ))}
@@ -120,7 +110,7 @@ export function ManTheoDoi72Gio({
             <button
               type="button"
               onClick={() => setView('so_ngan_hang')}
-              className="w-full min-h-[56px] rounded-[18px] bg-[#1e1b4b] text-white font-black text-[17px] flex items-center justify-center gap-2"
+              className="nut-tim w-full min-h-[56px] rounded-[28px] font-black text-[17px] flex items-center justify-center gap-2"
             >
               <Landmark size={20} aria-hidden="true" />
               {tra(SO_NGAN_HANG, 'TIEU_DE', lang)}
@@ -128,7 +118,7 @@ export function ManTheoDoi72Gio({
             <button
               type="button"
               onClick={() => setView('ho_so_72h_xuat')}
-              className="w-full min-h-[56px] rounded-[18px] bg-[#6d28d9] text-white font-black text-[17px] flex items-center justify-center gap-2"
+              className="nut-tim w-full min-h-[56px] rounded-[28px] font-black text-[17px] flex items-center justify-center gap-2"
             >
               <FileText size={20} aria-hidden="true" />
               {tra(THEO_DOI_72_GIO, 'XUAT_HO_SO_72H', lang)}
@@ -136,7 +126,7 @@ export function ManTheoDoi72Gio({
             <button
               type="button"
               onClick={() => setView('ho_so_vu_viec')}
-              className="w-full min-h-[56px] rounded-[18px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] text-[#1e1b4b] font-black text-[17px] flex items-center justify-center gap-2"
+              className="nut-trang w-full min-h-[56px] rounded-[28px] font-black text-[17px] flex items-center justify-center gap-2"
             >
               <FileText size={20} aria-hidden="true" />
               {tra(MAN_HO_SO, 'TIEU_DE', lang)}
@@ -144,7 +134,7 @@ export function ManTheoDoi72Gio({
             <button
               type="button"
               onClick={ketThuc}
-              className="w-full min-h-[52px] rounded-[18px] border-2 border-slate-400 text-slate-700 font-bold text-[15px] mt-2"
+              className="nut-trang rounded-[28px] w-full min-h-[52px] font-bold text-[15px] mt-2"
             >
               {tra(THEO_DOI_72_GIO, 'KET_THUC', lang)}
             </button>

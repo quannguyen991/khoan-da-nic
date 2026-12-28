@@ -3,7 +3,7 @@
  * CHỤP MÀN THẬT CỦA APP cho trang giới thiệu /gioi-thieu.
  *
  *   npm run dev            (một cửa sổ khác — cần app chạy ở http://localhost:5173)
- *   node scripts/chup-man-that.mjs [--goc http://localhost:5173]
+ *   node scripts/chup-man-that.mjs [--goc http://localhost:5173] [--chi may-tinh,ket-qua]
  *
  * ⚠️ VÌ SAO KHÔNG VẼ LẠI BẰNG TAY, CŨNG KHÔNG DÙNG ẢNH CHỤP (24/9/2026).
  * Bản vẽ tay đầu tiên trông "giống giống" nhưng sai hẳn: màn Khẩn cấp thật màu đỏ,
@@ -26,6 +26,9 @@ import path from 'node:path';
 
 const doi = (ten, macDinh) => { const i = process.argv.indexOf(ten); return i > 0 ? process.argv[i + 1] : macDinh; };
 const GOC = doi('--goc', 'http://localhost:5173');
+/** `--chi a,b` ⇒ chỉ chụp lại các màn đó (CSS luôn được chụp lại). */
+const CHI = doi('--chi', '').split(',').filter(Boolean);
+const can = (...ten) => !CHI.length || ten.some((x) => CHI.includes(x));
 const THU_MUC = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..', 'backend', 'src', 'man-that');
 const TRINH_DUYET = [
   process.env.CHROME,
@@ -69,7 +72,9 @@ const bam = async (chu) => {
 };
 
 await gui('Page.enable'); await gui('Runtime.enable');
-await gui('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+const KHO = { dt: [390, 844], pc: [1280, 800] };
+const khoMan = async (loai) => { const [width, height] = KHO[loai]; await gui('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: loai === 'dt' }); await sleep(400); };
+await khoMan('dt');
 await gui('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
 
 /** Chụp DOM hiện tại: bỏ script, bỏ link bấm được, bỏ nút nổi nhỏ cố định (bóng quét nhanh). */
@@ -84,10 +89,12 @@ const CHUP_DOM = `(() => {
   const goc = document.documentElement.cloneNode(true);
   document.querySelectorAll('[data-bo-khi-chup]').forEach((e) => e.removeAttribute('data-bo-khi-chup'));
   goc.querySelectorAll('[data-bo-khi-chup], [id^="__"], script, noscript, link, style, template, iframe').forEach((e) => e.remove());
+  // Bộ lọc bẻ sáng của KinhLong đo theo cỡ khối lúc chụp; trong ảnh tĩnh thì kính mờ của .kinh-noi là đủ.
+  goc.querySelectorAll('svg').forEach((e) => { if (e.querySelector('feDisplacementMap')) { e.parentElement.style.removeProperty('backdrop-filter'); e.remove(); } });
   goc.querySelectorAll('a').forEach((a) => { a.removeAttribute('href'); a.removeAttribute('target'); });
   goc.querySelectorAll('button, a, input, textarea, select, [tabindex]').forEach((e) => e.setAttribute('tabindex', '-1'));
   goc.querySelectorAll('input, textarea').forEach((e) => e.setAttribute('readonly', ''));
-  goc.querySelector('head').innerHTML = '<meta charset="utf-8"><meta name="viewport" content="width=390">'
+  goc.querySelector('head').innerHTML = '<meta charset="utf-8"><meta name="viewport" content="width=' + innerWidth + '">'
     + '<meta name="robots" content="noindex"><link rel="stylesheet" href="/man-that/app.css">'
     + '<style>html,body{overflow:hidden!important}*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important}</style>';
   return '<!doctype html>\\n' + goc.outerHTML;
@@ -104,11 +111,17 @@ const LAY_CSS = `(() => {
 
 const CHU = {
   vi: { troLy: 'Nói cho cháu nghe', gui: 'Gửi', xong: 'Kiểm tin này ngay', cau: 'Ngân hàng bảo chuyển tiền, không thì tài khoản bị khoá.',
-    day: 'Xem đầy đủ', caiDat: 'Cài đặt', quyTac: 'Quy tắc nhà mình', mau: 'Đang nghe máy mà bị bảo chuyển tiền, nhà mình cúp máy rồi gọi cho nhau.',
-    tiep: 'Tiếp tục', quayLai: 'Quay lại', khanCap: 'Khẩn cấp', them: 'Xem thêm', lo: 'Tôi đã lỡ chuyển tiền', tiepTheo: 'Xem việc tiếp theo' },
+    day: 'Xem đầy đủ', caiDat: 'Cài đặt', quyTac: 'Quy tắc nhà mình', mau: 'Đang nghe máy, bị bảo chuyển tiền',
+    tiep: 'Tiếp tục', quayLai: 'Quay lại', khanCap: 'Khẩn cấp', them: 'Xem thêm', lo: 'Tôi đã lỡ chuyển tiền', tiepTheo: 'Xem việc tiếp theo',
+    dangGoi: 'Đang bị ai gọi?', capCuu: 'Vừa lỡ chuyển tiền?', kiem: 'Kiểm tra ngay', xongKiem: 'Nguy hiểm cao',
+    tin: 'Tôi là cán bộ công an. Tài khoản của ông liên quan đến một vụ án. Chuyển hết tiền sang tài khoản tạm giữ ngay, không được nói với ai.',
+    vuaKiem: [['Công an gọi, bảo chuyển tiền ngay', 'CAO', 'text'], ['Tuyển cộng tác viên online', 'NGHI_NGO', 'text'], ['Đơn hàng đang giao chiều nay', 'CHUA_THAY', 'text']] },
   en: { troLy: 'Talk to me', gui: 'Send', xong: 'Check this now', cau: 'The bank says transfer the money or my account gets locked.',
-    day: 'Show the full app', caiDat: 'Settings', quyTac: 'Your family rule', mau: 'If someone on a call tells us to send money, we hang up and call each other.',
-    tiep: 'Continue', quayLai: 'Back', khanCap: 'Emergency', them: 'See more', lo: 'I already sent money', tiepTheo: 'See what to do next' },
+    day: 'Show the full app', caiDat: 'Settings', quyTac: 'Your family rule', mau: 'Told to send money on a call',
+    tiep: 'Continue', quayLai: 'Back', khanCap: 'Emergency', them: 'See more', lo: 'I already sent money', tiepTheo: 'See the next steps',
+    dangGoi: 'Someone calling', capCuu: 'Just sent money', kiem: 'Check Now', xongKiem: 'High risk',
+    tin: 'This is the police. Your account is linked to a criminal case. Move all your money to a holding account now and do not tell anyone.',
+    vuaKiem: [['Police call, told to move money now', 'CAO', 'text'], ['Hiring online order helpers', 'NGHI_NGO', 'text'], ['Order out for delivery this afternoon', 'CHUA_THAY', 'text']] },
 };
 
 fs.mkdirSync(THU_MUC, { recursive: true });
@@ -120,11 +133,42 @@ for (const lang of ['vi', 'en']) {
   console.log(`— ${lang}`);
   await mo();
   await ev(`localStorage.clear(); Object.entries(${JSON.stringify({
-    lang, khoan_da_user_role: 'elder', daXemIntro: '1', khoan_da_sieu_don_gian: '1',
+    lang, khoan_da_user_role: 'elder', daXemIntro: '1', khoan_da_sieu_don_gian: '1', khoan_da_da_chuyen_man_gon: '1',
     khoan_da_da_bao_giong_ra_ngoai: '1',
+    khoan_da_history: JSON.stringify(c.vuaKiem.map(([title, risk, type], i) => ({ id: `m${i}`, title, text: title, risk, type, date: '28/12/2026', saved: false }))),
     familyMembers: JSON.stringify([{ id: 1, name: 'Lan', relation: lang === 'vi' ? 'Con gái' : 'Daughter', phone: '0900000000' }]),
   })}).forEach(([k, v]) => localStorage.setItem(k, v)); true`);
   await mo();
+
+  if (!css) css = await ev(LAY_CSS);
+  // 0. Trang chủ trên điện thoại, và màn "Đang bị ai gọi?".
+  if (can('trang-chu')) ghi(`trang-chu.${lang}.html`, await ev(CHUP_DOM));
+  if (can('dang-goi')) { await bam(c.dangGoi); ghi(`dang-goi.${lang}.html`, await ev(CHUP_DOM)); }
+
+  // 0b. Trang chủ trên máy tính; từ đó kiểm một tin thật, rồi thu về cỡ điện thoại để chụp kết quả.
+  if (can('may-tinh', 'ket-qua', 'cap-cuu')) {
+    await khoMan('pc'); await mo();
+    await ev('document.activeElement?.blur(); true');
+    if (can('may-tinh')) ghi(`may-tinh.${lang}.html`, await ev(CHUP_DOM));
+    if (can('cap-cuu')) { await bam(c.capCuu); await khoMan('dt'); ghi(`cap-cuu.${lang}.html`, await ev(CHUP_DOM)); await khoMan('pc'); await mo(); }
+    if (can('ket-qua')) {
+      await ev(`(() => {
+        const el = document.querySelector('textarea');
+        Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(el, ${JSON.stringify(c.tin)});
+        el.dispatchEvent(new Event('input', { bubbles: true })); return true;
+      })()`);
+      await sleep(300);
+      await bam(c.kiem);
+      for (let i = 0; i < 60; i++) {
+        if (await ev(`document.body.innerText.includes(${JSON.stringify(c.xongKiem)}) && !document.querySelector('textarea')`)) break;
+        await sleep(1000);
+      }
+      await khoMan('dt'); await sleep(1200);
+      ghi(`ket-qua.${lang}.html`, await ev(CHUP_DOM));
+    }
+    await khoMan('dt');
+  }
+  if (!can('tro-ly', 'quy-tac', 'khan-cap', 'phuc-hoi')) continue;
 
   // 1. Nói cho cháu nghe — một lượt thật với máy chủ đang chạy.
   await bam(c.troLy);
@@ -140,7 +184,6 @@ for (const lang of ['vi', 'en']) {
   }
   await sleep(1500);
   ghi(`tro-ly.${lang}.html`, await ev(CHUP_DOM));
-  if (!css) css = await ev(LAY_CSS);
 
   // 2. Quy tắc nhà mình — đặt một quy tắc cùng "Lan" qua đúng giao diện.
   await mo();

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, Copy, Download, Radar, FileText, Timer, ClipboardList } from 'lucide-react';
+import { Copy, Download, Radar, Timer, ClipboardList } from 'lucide-react';
 import {
   MA_LY_DO, RA_DA_LDP, MAN_HO_SO, MAN_RA_DA, MAN_DONG_HO, MAN_SO_DO, HO_KICH_BAN, tra, type Lang,
 } from '../catalog';
@@ -8,6 +8,7 @@ import { tomTat, dungGoiChiaSe, kiemTraAnToanChiaSe } from '../lib/ra-da-nha-min
 import { thongKe } from '../lib/do-thoi-gian-toi-nguoi-that';
 import { dangBat, datBat, docSong, type KetQuaSong } from '../lib/ra-da-ldp';
 import { CAC_HANH_DONG, demHanhVi, dungGoiSoDo, kiemTraGoiSoDo } from '../lib/so-do-tren-may';
+import { DauMan, GiaiThich } from './DauMan';
 
 /**
  * HAI MÀN: hồ sơ vụ việc và ra-đa thủ đoạn.
@@ -24,17 +25,6 @@ const chep = async (van: string): Promise<boolean> => {
     return false;
   }
 };
-
-const Dau = ({ ve, chu }: { ve: () => void; chu: string }) => (
-  <button
-    type="button"
-    onClick={ve}
-    className="min-h-[52px] min-w-[52px] flex items-center gap-1 text-[#1e1b4b] font-bold text-[15px]"
-  >
-    <ChevronLeft size={22} aria-hidden="true" />
-    {chu}
-  </button>
-);
 
 // ══════════════════════ HỒ SƠ VỤ VIỆC ══════════════════════
 
@@ -84,22 +74,14 @@ export function ManHoSoVuViec({
         inputMode={so ? 'numeric' : 'text'}
         value={gt}
         onChange={(e) => dat(e.target.value)}
-        className="w-full min-h-[52px] rounded-[16px] border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] px-4 text-[17px] text-[#1e1b4b]"
+        className="o-nhap w-full min-h-[52px] rounded-[22px] px-4 text-[17px]"
       />
     </label>
   );
 
   return (
     <div className="p-4 pb-24 max-w-xl mx-auto">
-      <Dau ve={() => setView('home')} chu={t('Quay lại')} />
-
-      <h1 className="text-[24px] font-black text-[#1e1b4b] mt-2 mb-1 flex items-center gap-2">
-        <FileText size={24} aria-hidden="true" />
-        {tra(MAN_HO_SO, 'TIEU_DE', lang)}
-      </h1>
-      <p className="text-[15px] text-slate-700 leading-relaxed mb-4">
-        {tra(MAN_HO_SO, 'MO_TA', lang)}
-      </p>
+      <DauMan ve={() => setView('home')} nhanVe={t('Quay lại')} veNha tieuDe={tra(MAN_HO_SO, 'TIEU_DE', lang)} phu={t('Một tờ để cầm đi ngân hàng hoặc công an')} />
 
       <O
         nhan={tra(MAN_HO_SO, 'O_SO_TIEN', lang) ?? ''}
@@ -125,21 +107,21 @@ export function ManHoSoVuViec({
       <button
         type="button"
         onClick={dungVan}
-        className="w-full min-h-[56px] rounded-[18px] bg-[#1e1b4b] text-white font-black text-[17px]"
+        className="nut-tim w-full min-h-[56px] rounded-[28px] font-black text-[17px]"
       >
         {tra(MAN_HO_SO, 'NUT_XEM', lang)}
       </button>
 
       {van && (
         <div className="mt-4">
-          <pre className="whitespace-pre-wrap break-words bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] rounded-[18px] p-4 text-[14px] leading-relaxed text-[#1e1b4b]">
+          <pre className="kinh whitespace-pre-wrap break-words rounded-[26px] p-4 text-[14px] leading-relaxed text-[#1e1b4b]">
             {van}
           </pre>
           <div className="flex gap-2 mt-3">
             <button
               type="button"
               onClick={async () => setDaChep(await chep(van))}
-              className="flex-1 min-h-[56px] rounded-[18px] bg-[#1e1b4b] text-white font-black text-[16px] flex items-center justify-center gap-2"
+              className="nut-tim flex-1 min-h-[56px] rounded-[28px] font-black text-[16px] flex items-center justify-center gap-2"
             >
               <Copy size={20} aria-hidden="true" />
               {tra(MAN_HO_SO, 'NUT_CHEP', lang)}
@@ -147,7 +129,7 @@ export function ManHoSoVuViec({
             <button
               type="button"
               onClick={taiVe}
-              className="flex-1 min-h-[56px] rounded-[18px] border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] text-[#1e1b4b] font-black text-[16px] flex items-center justify-center gap-2"
+              className="nut-trang rounded-[28px] flex-1 min-h-[56px] font-black text-[16px] flex items-center justify-center gap-2"
             >
               <Download size={20} aria-hidden="true" />
               {tra(MAN_HO_SO, 'NUT_TAI', lang)}
@@ -174,13 +156,14 @@ function GopTinHieu({ lang }: { lang: Lang }) {
 
   const doi = () => { datBat(!bat); setBat(dangBat()); };
   return (
-    <section className="mt-6 bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] rounded-[18px] px-4 py-4">
+    <section className="kinh mt-6 rounded-[26px] px-4 py-4">
       <h2 className="text-[16px] font-black text-[#1e1b4b] flex items-center gap-2 mb-2">
         <Radar size={20} aria-hidden="true" />{chu('TIEU_DE')}
       </h2>
-      <p className="text-[15px] text-slate-800 leading-relaxed">{chu('MO_TA')}</p>
+      <p className="text-[16px] text-slate-800 leading-snug">{chu('NGAN')}</p>
+      <GiaiThich nhan={chu('XEM_THEM')}><p>{chu('MO_TA')}</p></GiaiThich>
       <p className="mt-3 text-[16px] font-bold text-[#1e1b4b]" role="status">{chu(bat ? 'DANG_BAT' : 'DANG_TAT')}</p>
-      <button type="button" aria-pressed={bat} onClick={doi} className="mt-2 w-full min-h-[56px] rounded-2xl border-2 border-[#2e1065] bg-[#f3e8ff] px-4 py-3 text-[16px] font-bold text-[#4c1d95]">
+      <button type="button" aria-pressed={bat} onClick={doi} className="nut-trang rounded-[28px] mt-2 w-full min-h-[56px] px-4 py-3 text-[16px] font-bold">
         {chu(bat ? 'NUT_TAT' : 'NUT_BAT')}
       </button>
       {kq !== 'dang_doc' && (
@@ -277,18 +260,10 @@ export function ManRaDaThuDoan({
 
   return (
     <div className="p-4 pb-24 max-w-xl mx-auto">
-      <Dau ve={() => setView('home')} chu={t('Quay lại')} />
-
-      <h1 className="text-[24px] font-black text-[#1e1b4b] mt-2 mb-1 flex items-center gap-2">
-        <Radar size={24} aria-hidden="true" />
-        {tra(MAN_RA_DA, 'TIEU_DE', lang)}
-      </h1>
-      <p className="text-[15px] text-slate-700 leading-relaxed mb-4">
-        {tra(MAN_RA_DA, 'MO_TA', lang)}
-      </p>
+      <DauMan ve={() => setView('home')} nhanVe={t('Quay lại')} veNha tieuDe={tra(MAN_RA_DA, 'TIEU_DE', lang)} phu={t('Ba mươi ngày qua nhà mình gặp thủ đoạn nào')} />
 
       {tt.theoHo.length === 0 ? (
-        <p className="text-[16px] text-slate-700 bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] rounded-[18px] p-4">
+        <p className="kinh text-[16px] text-slate-700 rounded-[26px] p-4">
           {tra(MAN_RA_DA, 'KHONG_CO', lang)}
         </p>
       ) : (
@@ -296,7 +271,7 @@ export function ManRaDaThuDoan({
           {tt.theoHo.map((h) => {
             const cao = tt.theoHo[0]?.soLan || 1;
             return (
-              <div key={h.ho} className="bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] rounded-[18px] px-4 py-3">
+              <div key={h.ho} className="kinh rounded-[26px] px-4 py-3">
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="font-bold text-[16px] text-[#1e1b4b] leading-snug">
                     {tra(HO_KICH_BAN, h.ho, lang) ?? h.ho}
@@ -321,7 +296,7 @@ export function ManRaDaThuDoan({
       <GopTinHieu lang={lang} />
 
       {/* ── Đồng hồ phản ứng (vòng A) ── */}
-      <div className="mt-6 bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] rounded-[18px] px-4 py-4">
+      <div className="kinh mt-6 rounded-[26px] px-4 py-4">
         <h2 className="text-[16px] font-black text-[#1e1b4b] flex items-center gap-2 mb-2">
           <Timer size={20} aria-hidden="true" />
           {tra(MAN_DONG_HO, 'TIEU_DE', lang)}
@@ -340,13 +315,11 @@ export function ManRaDaThuDoan({
             {tra(MAN_DONG_HO, 'CHUA_DO', lang)}
           </p>
         )}
-        <p className="text-[14px] text-slate-600 mt-2 leading-snug">
-          {tra(MAN_DONG_HO, 'GIOI_HAN', lang)}
-        </p>
+        <GiaiThich nhan={t('Đo thế nào?')}><p>{tra(MAN_DONG_HO, 'GIOI_HAN', lang)}</p></GiaiThich>
       </div>
 
       {/* ── Số đo trên máy này — việc bác đã chọn sau cảnh báo, và nút tự sao chép ── */}
-      <div className="mt-6 bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] rounded-[18px] px-4 py-4">
+      <div className="kinh mt-6 rounded-[26px] px-4 py-4">
         <h2 className="text-[16px] font-black text-[#1e1b4b] flex items-center gap-2 mb-2">
           <ClipboardList size={20} aria-hidden="true" />
           {tra(MAN_SO_DO, 'TIEU_DE', lang)}
@@ -368,12 +341,12 @@ export function ManRaDaThuDoan({
         ) : (
           <p className="text-[15px] text-slate-700 leading-snug">{tra(MAN_SO_DO, 'CHUA_CO', lang)}</p>
         )}
-        <p className="text-[14px] text-slate-600 mt-2 leading-snug">{tra(MAN_SO_DO, 'GIOI_HAN', lang)}</p>
+        <GiaiThich nhan={t('Đếm những gì?')}><p>{tra(MAN_SO_DO, 'GIOI_HAN', lang)}</p></GiaiThich>
         <button
           type="button"
           onClick={chepSoDo}
           disabled={!demHv && !tkDo}
-          className="mt-3 w-full min-h-[56px] rounded-[18px] bg-white border-2 border-[#2e1065] text-[#1e1b4b] font-black text-[16px] flex items-center justify-center gap-2 disabled:opacity-40"
+          className="nut-trang mt-3 w-full min-h-[56px] rounded-[28px] font-black text-[16px] flex items-center justify-center gap-2"
         >
           <Copy size={18} aria-hidden="true" />
           {tra(MAN_SO_DO, 'NUT_CHEP', lang)}
@@ -382,7 +355,7 @@ export function ManRaDaThuDoan({
           <p role="status" className="text-[15px] font-bold text-[#1e1b4b] mt-2">{thongBaoSoDo}</p>
         )}
         {banChuSoDo && (
-          <pre className="mt-2 whitespace-pre-wrap break-words select-all bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] rounded-[18px] p-3 text-[14px] leading-relaxed text-[#1e1b4b]">
+          <pre className="kinh mt-2 whitespace-pre-wrap break-words select-all rounded-[26px] p-3 text-[14px] leading-relaxed text-[#1e1b4b]">
             {banChuSoDo}
           </pre>
         )}
@@ -394,7 +367,7 @@ export function ManRaDaThuDoan({
           type="button"
           onClick={chiaSe}
           disabled={tt.theoHo.length === 0}
-          className="w-full min-h-[56px] rounded-[18px] bg-[#1e1b4b] text-white font-black text-[17px] disabled:opacity-40"
+          className="nut-tim w-full min-h-[56px] rounded-[28px] font-black text-[17px]"
         >
           {tra(MAN_RA_DA, 'NUT_CHIA_SE', lang)}
         </button>
@@ -402,16 +375,14 @@ export function ManRaDaThuDoan({
           <p className="text-[15px] font-bold text-emerald-700 mt-2">{thongBao}</p>
         )}
         {banChu && (
-          <pre className="mt-2 whitespace-pre-wrap break-words select-all bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] rounded-[18px] p-3 text-[14px] leading-relaxed text-[#1e1b4b]">
+          <pre className="kinh mt-2 whitespace-pre-wrap break-words select-all rounded-[26px] p-3 text-[14px] leading-relaxed text-[#1e1b4b]">
             {banChu}
           </pre>
         )}
-        <p className="text-[14px] text-slate-600 mt-3 leading-snug">
-          {tra(MAN_RA_DA, 'GIAI_THICH_CHIA_SE', lang)}
-        </p>
-        <p className="text-[14px] text-slate-600 mt-2 leading-snug">
-          {tra(MAN_RA_DA, 'CHUA_CO_MAY_CHU', lang)}
-        </p>
+        <GiaiThich nhan={t('Trong bản chép có gì?')}>
+          <p>{tra(MAN_RA_DA, 'GIAI_THICH_CHIA_SE', lang)}</p>
+          <p>{tra(MAN_RA_DA, 'CHUA_CO_MAY_CHU', lang)}</p>
+        </GiaiThich>
       </div>
     </div>
   );

@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, MessageSquare, PhoneCall, Landmark, ExternalLink } from 'lucide-react';
+import { MessageSquare, PhoneCall, ExternalLink } from 'lucide-react';
 import { SO_NGAN_HANG, tra, type Lang } from '../catalog';
 import { locDanhBa, soDeGoi, type SoNganHang } from '../lib/danh-ba-ngan-hang';
+import { DauMan } from './DauMan';
 
 /**
  * SỐ TỔNG ĐÀI NGÂN HÀNG — để sẵn trong app, bác tự bấm.
@@ -30,8 +31,19 @@ const ngayHien = (iso: string): string => {
   return m ? `${m[3]}/${m[2]}/${m[1]}` : iso;
 };
 
+/** "Ngân hàng TMCP Á Châu (ACB)" → chữ to "ACB", chữ nhỏ "Á Châu". Tên lạ khuôn thì giữ nguyên cả câu. */
+export function tachTen(ten: string): { ngan: string; day: string } {
+  const m = /^(.*?)\s*\(([^()]+)\)\s*$/.exec(ten);
+  if (!m) return { ngan: ten, day: '' };
+  return { ngan: m[2] ?? ten, day: (m[1] ?? '').replace(/^Ngân hàng\s+(TMCP\s+)?/i, '') };
+}
+
+/** Bỏ dấu để gõ "a chau" vẫn ra "Á Châu". */
+const khongDau = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+
 export function DanhSachSoNganHang({ lang, kieu }: { lang: Lang; kieu: 'sang' | 'toi' }) {
   const [tt, setTt] = useState<TrangThai>({ kieu: 'dang_tai' });
+  const [tim, setTim] = useState('');
 
   useEffect(() => {
     let huy = false;
@@ -43,13 +55,24 @@ export function DanhSachSoNganHang({ lang, kieu }: { lang: Lang; kieu: 'sang' | 
   }, []);
 
   const toi = kieu === 'toi';
+  const hien = tt.kieu === 'xong' ? tt.ds.filter((nh) => khongDau(nh.ten).includes(khongDau(tim.trim()))) : [];
   const chuPhu = toi ? 'text-white/90' : 'text-slate-700';
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="ds-nh flex flex-col gap-3">
       <p className={`text-[15px] font-semibold leading-relaxed ${toi ? 'text-white' : 'text-[#1e1b4b]'}`}>
         {tra(SO_NGAN_HANG, 'HUONG_DAN', lang)}
       </p>
+
+      {tt.kieu === 'xong' && tt.ds.length > 4 && (
+        <label className="block">
+          <span className="sr-only">{tra(SO_NGAN_HANG, 'TIM', lang)}</span>
+          <input type="search" value={tim} onChange={(e) => setTim(e.target.value)} placeholder={tra(SO_NGAN_HANG, 'TIM', lang) ?? ''} className="o-nhap min-h-[52px] w-full rounded-full px-5 text-[17px]" />
+        </label>
+      )}
+      {tt.kieu === 'xong' && tt.ds.length > 0 && hien.length === 0 && (
+        <p className={`text-[16px] font-bold leading-snug ${toi ? 'text-white' : 'text-[#1e1b4b]'}`} role="status">{tra(SO_NGAN_HANG, 'KHONG_THAY', lang)}</p>
+      )}
 
       {tt.kieu === 'dang_tai' && (
         <p className={`text-[15px] ${chuPhu}`}>{tra(SO_NGAN_HANG, 'DANG_TAI', lang)}</p>
@@ -65,30 +88,31 @@ export function DanhSachSoNganHang({ lang, kieu }: { lang: Lang; kieu: 'sang' | 
         </p>
       )}
 
-      {tt.kieu === 'xong' && tt.ds.map((nh) => (
+      {hien.map((nh) => (
         <div
           key={nh.id}
           className={toi
-            ? 'rounded-2xl bg-black/35 border border-white/25 p-3.5'
-            : 'rounded-[20px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] p-3.5'}
+            ? 'kinh-toi rounded-[24px] p-3.5'
+            : 'kinh rounded-[26px] p-3.5'}
         >
-          <p className={`font-black text-[16px] leading-snug mb-2 ${toi ? 'text-white' : 'text-[#1e1b4b]'}`}>{nh.ten}</p>
-          <div className="flex flex-col gap-2">
+          <p className="mb-2 flex flex-wrap items-baseline gap-x-2 leading-snug">
+            <b className={`text-[19px] ${toi ? 'text-white' : 'text-[#1e1b4b]'}`}>{tachTen(nh.ten).ngan}</b>
+            <span className={`text-[15px] ${chuPhu}`}>{tachTen(nh.ten).day}</span>
+          </p>
+          <div className="so-nh">
             {nh.so.map((so) => (
               <a
                 key={so}
                 href={`tel:${soDeGoi(so)}`}
-                className={`w-full min-h-[56px] px-4 rounded-2xl font-black text-[17px] flex items-center justify-center gap-2 active:scale-[0.98] transition-transform ${
-                  toi ? 'bg-white text-slate-900' : 'bg-[#1e1b4b] text-white'
-                }`}
+                className={`w-full min-h-[56px] px-4 rounded-[28px] nut-trang font-bold text-[17px] flex items-center justify-center gap-2 text-[#046245]`}
               >
                 <PhoneCall size={20} className="shrink-0" aria-hidden="true" />
-                <span>{thay(tra(SO_NGAN_HANG, 'GOI', lang) ?? '', { so })}</span>
+                <span className="sr-only">{thay(tra(SO_NGAN_HANG, 'GOI', lang) ?? '', { so })}</span><span aria-hidden="true" className="tabular-nums">{so}</span>
               </a>
             ))}
             {/* Soạn sẵn, bác tự bấm gửi. Nói rõ câu nào khoá thứ gì. */}
             {nh.tinKhoa.map((k) => (
-              <a key={k.cuPhap} href={`sms:${k.guiToi}?body=${encodeURIComponent(k.cuPhap)}`} className={`w-full min-h-[56px] px-4 py-2 rounded-2xl border-2 font-bold text-[17px] leading-snug flex items-center justify-center gap-2 ${toi ? 'border-white/60 text-white' : 'border-[#1e1b4b] bg-white text-[#1e1b4b]'}`}>
+              <a key={k.cuPhap} href={`sms:${k.guiToi}?body=${encodeURIComponent(k.cuPhap)}`} className={`w-full min-h-[56px] px-4 py-2 rounded-[28px] ${toi ? 'nut-toi' : 'nut-trang'} font-bold text-[17px] leading-snug flex items-center justify-center gap-2`}>
                 <MessageSquare size={20} className="shrink-0" aria-hidden="true" />
                 <span>{thay(tra(SO_NGAN_HANG, k.khoa === 'the' ? 'TIN_KHOA_THE' : 'TIN_KHOA_SO', lang) ?? '', { cuPhap: k.cuPhap, so: k.guiToi })}</span>
               </a>
@@ -120,18 +144,7 @@ export function ManSoNganHang({
 }) {
   return (
     <div className="p-4 pb-24 max-w-xl mx-auto">
-      <button
-        type="button"
-        onClick={() => setView('family')}
-        className="min-h-[52px] min-w-[52px] flex items-center gap-1 text-[#1e1b4b] font-bold text-[15px]"
-      >
-        <ChevronLeft size={22} aria-hidden="true" />
-        {t('Quay lại')}
-      </button>
-      <h1 className="text-[24px] font-black text-[#1e1b4b] mt-2 mb-3 leading-snug flex items-center gap-2">
-        <Landmark size={24} aria-hidden="true" />
-        {tra(SO_NGAN_HANG, 'TIEU_DE', lang)}
-      </h1>
+      <DauMan ve={() => setView('family')} nhanVe={t('Quay lại')} tieuDe={tra(SO_NGAN_HANG, 'TIEU_DE', lang)} />
       <DanhSachSoNganHang lang={lang} kieu="sang" />
     </div>
   );

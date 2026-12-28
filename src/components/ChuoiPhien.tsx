@@ -6,7 +6,7 @@ import { banTomTat } from '../lib/hoi-nguoi-than';
 import { moBangChiaSe } from '../native';
 
 const THE = 'w-full mb-2 rounded-[22px] bg-white p-4 text-left text-[color:var(--color-ink)] shadow-[0_12px_28px_-14px_rgba(20,16,50,0.6)]';
-const NUT_PHU = 'w-full min-h-[56px] rounded-[18px] border-2 border-[#d9c6ff] bg-white text-[color:var(--color-ink)] font-bold text-[17px] px-4 py-3 leading-snug';
+const NUT_PHU = 'nut-trang w-full min-h-[56px] rounded-[28px] text-[color:var(--color-ink)] font-bold text-[17px] px-4 py-3 leading-snug';
 
 /** Kẻ lừa lần hai nhắm đúng người vừa mất tiền: một câu dứt khoát, đứng riêng. */
 export function CanhBaoLuaLanHai({ maLyDo, daMatTien, lang }: { maLyDo: readonly string[]; daMatTien: boolean; lang: Lang }) {
@@ -80,7 +80,7 @@ export function HoiNguoiThan({ nhan, maLyDo, vanBan, lang }: {
       <button
         type="button"
         data-vai-tro="nut-chinh"
-        className="mt-3 w-full min-h-[56px] rounded-[18px] bg-[#6d28d9] px-4 py-3 text-[17px] font-bold leading-snug text-white"
+        className="nut-tim mt-3 w-full min-h-[56px] rounded-[28px] px-4 py-3 text-[17px] font-bold leading-snug"
         onClick={() => { void moBangChiaSe(ban).then(setKq); }}
       >
         {chu('NUT_GUI')}

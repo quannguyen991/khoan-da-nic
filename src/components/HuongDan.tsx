@@ -57,7 +57,7 @@ export function HuongDanBac({
 
   return (
     <div role="dialog" aria-modal="true" aria-label={t('Hướng dẫn nhanh')} className="absolute inset-0 z-[70] bg-[#1e1b4b]/60 flex items-end sm:items-center justify-center p-3">
-      <div className="w-full max-w-md bg-white rounded-[28px] border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] p-5 flex flex-col gap-4 max-h-[92%] overflow-y-auto">
+      <div className="kinh w-full max-w-md rounded-[26px] p-5 flex flex-col gap-4 max-h-[92%] overflow-y-auto">
         <div className="flex items-center justify-between gap-2">
           <p className="text-[14px] font-bold text-[#6d28d9]">
             {cuoi ? t('Thử ngay, không cần dữ liệu thật') : `${t('Hướng dẫn nhanh')} · ${buoc + 1}/${BUOC_BAC.length}`}
@@ -81,19 +81,19 @@ export function HuongDanBac({
         })() : (
           <div className="flex flex-col gap-3">
             <button type="button" onClick={() => { ghiHuongDan(KHOA_HD_BAC, false); onThuTin(TIN_LUA.noiDung); }}
-              className="min-h-[64px] rounded-2xl bg-[#6d28d9] hover:bg-[#5b21b6] text-white text-left px-4 py-3 flex items-center gap-3">
+              className="nut-tim min-h-[64px] rounded-[28px] text-left px-4 py-3 flex items-center gap-3">
               <ScanSearch className="w-6 h-6 shrink-0" aria-hidden="true" />
               <span><span className="block text-[17px] font-black">{t('Kiểm thử một tin lừa đảo mẫu')}</span>
                 <span className="block text-[14px] text-purple-100">{t(TIN_LUA.ten)}</span></span>
             </button>
             <button type="button" onClick={() => { ghiHuongDan(KHOA_HD_BAC, false); onThuTin(TIN_LANH.noiDung); }}
-              className="min-h-[64px] rounded-2xl bg-white hover:bg-purple-50 border-2 border-[#e9d5ff] text-left px-4 py-3 flex items-center gap-3 text-[#1e1b4b]">
+              className="nut-trang rounded-[28px] min-h-[64px] text-left px-4 py-3 flex items-center gap-3">
               <MessageSquareText className="w-6 h-6 shrink-0 text-[#6d28d9]" aria-hidden="true" />
               <span><span className="block text-[17px] font-black">{t('Kiểm thử một tin bình thường')}</span>
                 <span className="block text-[14px] text-slate-600">{t(TIN_LANH.ten)}</span></span>
             </button>
             <button type="button" onClick={() => { ghiHuongDan(KHOA_HD_BAC, false); onDienTap(); }}
-              className="min-h-[64px] rounded-2xl bg-red-50 hover:bg-red-100 border-2 border-red-200 text-left px-4 py-3 flex items-center gap-3 text-red-900">
+              className="nut-trang text-[#a11212] rounded-[28px] min-h-[64px] text-left px-4 py-3 flex items-center gap-3">
               <Timer className="w-6 h-6 shrink-0 text-red-600" aria-hidden="true" />
               <span><span className="block text-[17px] font-black">{t('Diễn tập màn dừng 60 giây')}</span>
                 <span className="block text-[14px] text-red-800">{t('Chỉ là diễn tập, không báo cho ai')}</span></span>
@@ -112,11 +112,11 @@ export function HuongDanBac({
             </button>
           )}
           {!cuoi ? (
-            <button type="button" onClick={() => setBuoc(buoc + 1)} className="min-h-[52px] px-6 rounded-2xl bg-[#2e1065] text-white font-black text-[16px]">
+            <button type="button" onClick={() => setBuoc(buoc + 1)} className="nut-tim min-h-[52px] px-6 rounded-[28px] font-black text-[16px]">
               {t('Tiếp tục')}
             </button>
           ) : (
-            <button type="button" onClick={dong} className="min-h-[52px] px-6 rounded-2xl bg-[#2e1065] text-white font-black text-[16px]">
+            <button type="button" onClick={dong} className="nut-tim min-h-[52px] px-6 rounded-[28px] font-black text-[16px]">
               {t('Xong')}
             </button>
           )}
@@ -157,14 +157,14 @@ export function HuongDanConChau({
   if (!mo) {
     return (
       <button type="button" onClick={() => dat(true)}
-        className="self-start min-h-[44px] px-4 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-[14px] hover:bg-slate-50 inline-flex items-center gap-2">
-        <BookOpen className="w-4 h-4 text-sky-600" aria-hidden="true" /> {tr('Hướng dẫn & thử nghiệm')}
+        className="nut-trang rounded-[28px] self-start min-h-[44px] px-4 font-bold text-[14px] inline-flex items-center gap-2">
+        <BookOpen className="w-4 h-4 text-[#5b21b6]" aria-hidden="true" /> {tr('Hướng dẫn & thử nghiệm')}
       </button>
     );
   }
 
   return (
-    <section aria-label={tr('Hướng dẫn & thử nghiệm')} className="bg-white rounded-[28px] p-5 sm:p-6 border border-sky-200 shadow-[0_14px_35px_rgba(30,41,59,0.07)] flex flex-col gap-4">
+    <section aria-label={tr('Hướng dẫn & thử nghiệm')} className="kinh rounded-[28px] p-5 sm:p-6 flex flex-col gap-4">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-[18px] font-black text-slate-900">{tr('Bắt đầu trong 5 bước')}</h2>
@@ -178,20 +178,20 @@ export function HuongDanConChau({
         {BUOC_CON.map((b, i) => (
           <li key={b.tieuDe} className="rounded-2xl bg-slate-50 border border-slate-200 p-4 flex flex-col gap-2">
             <div className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-lg bg-sky-600 text-white font-black text-[14px] flex items-center justify-center shrink-0">{i + 1}</span>
+              <span className="nut-tim w-8 h-8 rounded-lg font-black text-[14px] flex items-center justify-center shrink-0">{i + 1}</span>
               <h3 className="text-[15px] font-black text-slate-900 leading-snug">{tr(b.tieuDe)}</h3>
             </div>
             <p className="text-[14px] text-slate-600 leading-snug flex-1">{tr(b.moTa)}</p>
             <button type="button"
               onClick={() => ('hanhDong' in b ? onNapMau() : toi(b.toi))}
-              className="self-start min-h-[44px] px-3 rounded-xl bg-white border border-slate-200 text-sky-700 font-bold text-[14px] hover:bg-sky-50">
+              className="nut-trang rounded-[28px] self-start min-h-[44px] px-3 font-bold text-[14px]">
               {tr(b.nut)} →
             </button>
           </li>
         ))}
       </ol>
       <div className="flex justify-end">
-        <button type="button" onClick={() => dat(false)} className="min-h-[44px] px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-[14px]">
+        <button type="button" onClick={() => dat(false)} className="nut-tim min-h-[44px] px-4 rounded-[28px] font-bold text-[14px]">
           {tr('Đã hiểu, ẩn đi')}
         </button>
       </div>

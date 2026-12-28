@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowLeft,
   PhoneIncoming,
   PhoneOff,
   Mic,
@@ -21,6 +20,7 @@ import {
   Copy,
 } from 'lucide-react';
 import { api } from '../api-goc';
+import { DauMan } from './DauMan';
 import { docTo, dungDocTo, laApk, ngheGiongNoi } from '../native';
 import { docPhien } from '../tai-khoan';
 import { NHAN, THU_KY_UI, TRUNG_TAM_BAO_VE, tra, type Lang } from '../catalog';
@@ -194,7 +194,7 @@ function nhanTrangThai(tt: PhienCuocGoi['trangThaiPhanLoai'], lang: Lang = 'vi')
       // §4.1 — Không dùng nền xanh lá đặc cho trạng thái chưa xác minh danh tính để tránh cảm giác "An toàn"
       return { chu: tra(THU_KY_UI, 'TT_THONG_THUONG', lang) ?? '', mau: 'bg-slate-700 text-white' };
     case 'nguoi_quen':
-      return { chu: tra(THU_KY_UI, 'TT_NGUOI_QUEN', lang) ?? '', mau: 'bg-indigo-700 text-white' };
+      return { chu: tra(THU_KY_UI, 'TT_NGUOI_QUEN', lang) ?? '', mau: 'bg-[#4c1d95] text-white' };
     case 'loi_he_thong':
       return { chu: tra(THU_KY_UI, 'TT_LOI_HE_THONG', lang) ?? '', mau: 'bg-slate-700 text-white' };
     default:
@@ -656,63 +656,52 @@ export function ThuKyNgheMay({
   });
 
   return (
-    <div className={`min-h-screen bg-slate-50 text-slate-900 ${coThanhDuoi ? 'pb-28' : 'pb-10'}`}>
-      {/* Thanh tiêu đề */}
-      <div className="sticky top-0 z-20 bg-white border-b border-slate-200 px-4 py-3 flex items-center gap-3">
-        <button
-          onClick={() => {
-            dungDocTo();
-            onVeTrangChu();
-          }}
-          className="min-h-[52px] min-w-[52px] px-3 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-800"
-          aria-label={tra(THU_KY_UI, 'QUAY_LAI', lang) ?? 'Quay lại'}
-        >
-          <ArrowLeft size={22} />
-        </button>
-        <div className="flex-1">
-          <h1 className="text-lg font-extrabold text-slate-900 leading-snug">{tra(THU_KY_UI, 'TIEU_DE', lang)}</h1>
-          <p className="text-sm text-slate-600">{tra(THU_KY_UI, 'PHU_DE', lang)}</p>
-        </div>
-        <button
-          onClick={() => {
-            if (tuDongDoc) dungDocTo();
-            setTuDongDoc(!tuDongDoc);
-          }}
-          className="min-h-[52px] px-3 rounded-xl bg-indigo-50 text-indigo-800 font-semibold text-sm flex items-center gap-1.5"
-        >
-          {tuDongDoc ? <Volume2 size={18} /> : <VolumeX size={18} />}
-          <span>{tuDongDoc ? tra(THU_KY_UI, 'DANG_BAT_TIENG', lang) : tra(THU_KY_UI, 'DANG_TAT_TIENG', lang)}</span>
-        </button>
-      </div>
+    <div className={`min-h-screen px-4 pt-4 text-[#1e1b4b] ${coThanhDuoi ? 'pb-28' : 'pb-10'}`}>
+      <DauMan
+        ve={() => { dungDocTo(); onVeTrangChu(); }}
+        nhanVe={tra(THU_KY_UI, 'QUAY_LAI', lang) ?? 'Quay lại'}
+        tieuDe={tra(THU_KY_UI, 'TIEU_DE', lang)}
+        phai={
+          <button
+            type="button"
+            aria-pressed={tuDongDoc}
+            aria-label={(tuDongDoc ? tra(THU_KY_UI, 'DANG_BAT_TIENG', lang) : tra(THU_KY_UI, 'DANG_TAT_TIENG', lang)) ?? undefined}
+            onClick={() => { if (tuDongDoc) dungDocTo(); setTuDongDoc(!tuDongDoc); }}
+            className="nut-ve kinh-noi ml-auto"
+          >
+            {tuDongDoc ? <Volume2 size={22} aria-hidden="true" /> : <VolumeX size={22} aria-hidden="true" />}
+          </button>
+        }
+      />
 
       {/* Thanh chuyển tab */}
-      <div className="px-4 pt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <div className="pt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
         <button
           onClick={() => setTab('thu')}
-          className={`min-h-[52px] px-3 rounded-xl font-bold text-sm border ${
+          className={`min-h-[52px] px-3 rounded-full font-bold text-sm ${
             tab === 'thu'
-              ? 'bg-indigo-700 text-white border-indigo-700'
-              : 'bg-white text-slate-700 border-slate-300'
+              ? 'nut-tim'
+              : 'nut-trang'
           }`}
         >
           {tra(THU_KY_UI, 'TAB_THU', lang)}
         </button>
         <button
           onClick={() => setTab('quan_ly')}
-          className={`min-h-[52px] px-3 rounded-xl font-bold text-sm border ${
+          className={`min-h-[52px] px-3 rounded-full font-bold text-sm ${
             tab === 'quan_ly'
-              ? 'bg-indigo-700 text-white border-indigo-700'
-              : 'bg-white text-slate-700 border-slate-300'
+              ? 'nut-tim'
+              : 'nut-trang'
           }`}
         >
           {tra(THU_KY_UI, 'TAB_DANH_SACH', lang)} ({danhSach.length})
         </button>
         <button
           onClick={() => setTab('bo_luat')}
-          className={`min-h-[52px] px-3 rounded-xl font-bold text-sm border flex items-center justify-center gap-1.5 ${
+          className={`min-h-[52px] px-3 rounded-full font-bold text-sm flex items-center justify-center gap-1.5 ${
             tab === 'bo_luat'
-              ? 'bg-indigo-700 text-white border-indigo-700'
-              : 'bg-white text-slate-700 border-slate-300'
+              ? 'nut-tim'
+              : 'nut-trang'
           }`}
         >
           <BookOpen size={17} />
@@ -720,10 +709,10 @@ export function ThuKyNgheMay({
         </button>
         <button
           onClick={() => setTab('cai_dat')}
-          className={`min-h-[52px] px-3 rounded-xl font-bold text-sm border flex items-center justify-center gap-1.5 ${
+          className={`min-h-[52px] px-3 rounded-full font-bold text-sm flex items-center justify-center gap-1.5 ${
             tab === 'cai_dat'
-              ? 'bg-indigo-700 text-white border-indigo-700'
-              : 'bg-white text-slate-700 border-slate-300'
+              ? 'nut-tim'
+              : 'nut-trang'
           }`}
         >
           <Settings size={17} />
@@ -732,14 +721,14 @@ export function ThuKyNgheMay({
       </div>
 
       {loi && (
-        <div className="mx-4 mt-3 p-3 rounded-xl bg-red-50 border border-red-300 text-red-900 text-sm font-medium flex items-center gap-2">
+        <div className="mt-3 p-3 rounded-xl bg-red-50 border border-red-300 text-red-900 text-sm font-medium flex items-center gap-2">
           <AlertTriangle size={18} className="shrink-0" />
           <span>{loi}</span>
         </div>
       )}
 
       {thongBaoLuu && (
-        <div className="mx-4 mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm font-semibold flex items-center gap-2">
+        <div className="mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm font-semibold flex items-center gap-2">
           <CheckCircle2 size={18} />
           <span>{thongBaoLuu}</span>
         </div>
@@ -747,16 +736,16 @@ export function ThuKyNgheMay({
 
       {/* TAB 1: THỬ CUỘC GỌI MẪU / CO-PILOT LOA NGOÀI */}
       {tab === 'thu' && (
-        <div className="p-4 space-y-4">
+        <div className="pt-4 space-y-4">
           <div className="flex gap-2">
             <button
               type="button"
               aria-pressed={cheDoThu === 'thu_ky'}
               onClick={() => setCheDoThu('thu_ky')}
-              className={`flex-1 min-h-[52px] px-3 rounded-xl font-bold text-[15px] border ${
+              className={`flex-1 min-h-[52px] px-3 rounded-full font-bold text-[15px] ${
                 cheDoThu === 'thu_ky'
-                  ? 'bg-slate-900 text-white border-slate-900'
-                  : 'bg-white text-slate-800 border-slate-300'
+                  ? 'nut-tim'
+                  : 'nut-trang'
               }`}
             >
               {tra(THU_KY_UI, 'CO_PILOT_CHE_DO_THU_KY', lang)}
@@ -765,10 +754,10 @@ export function ThuKyNgheMay({
               type="button"
               aria-pressed={cheDoThu === 'loa_ngoai_tai_cho'}
               onClick={() => setCheDoThu('loa_ngoai_tai_cho')}
-              className={`flex-1 min-h-[52px] px-3 rounded-xl font-bold text-[15px] border ${
+              className={`flex-1 min-h-[52px] px-3 rounded-full font-bold text-[15px] ${
                 cheDoThu === 'loa_ngoai_tai_cho'
-                  ? 'bg-indigo-700 text-white border-indigo-700'
-                  : 'bg-white text-slate-800 border-slate-300'
+                  ? 'nut-tim'
+                  : 'nut-trang'
               }`}
             >
               {tra(THU_KY_UI, 'CO_PILOT_CHE_DO_LOA_NGOAI', lang)}
@@ -776,7 +765,7 @@ export function ThuKyNgheMay({
           </div>
 
           {cheDoThu === 'loa_ngoai_tai_cho' && (
-            <div className="bg-white rounded-2xl border-2 border-indigo-900 p-4 space-y-4">
+            <div className="kinh rounded-[24px] p-4 space-y-4">
               <div>
                 <h2 className="font-black text-[18px] text-slate-900">{tra(THU_KY_UI, 'CO_PILOT_TIEU_DE', lang)}</h2>
                 <p className="text-[14px] text-slate-700 leading-relaxed mt-1">{tra(THU_KY_UI, 'CO_PILOT_MO_TA', lang)}</p>
@@ -789,13 +778,13 @@ export function ThuKyNgheMay({
                   onChange={(e) => setSoThuNghiem(e.target.value)}
                   aria-label={tra(THU_KY_UI, 'CO_PILOT_SO_GOI_LABEL', lang) ?? ''}
                   placeholder={tra(THU_KY_UI, 'CO_PILOT_SO_GOI_PLACEHOLDER', lang) ?? ''}
-                  className="min-h-[52px] px-3 rounded-xl border border-slate-400 text-[15px] flex-1 min-w-[180px]"
+                  className="o-nhap min-h-[52px] px-3 rounded-[22px] text-[15px] grow basis-full sm:basis-[180px]"
                 />
                 <button
                   type="button"
                   onClick={() => void batDauCoPilot(soThuNghiem.trim() || (lang === 'en' ? 'Unknown caller' : 'Số lạ'))}
                   disabled={dangGui}
-                  className="min-h-[56px] px-5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-[16px] flex items-center gap-2"
+                  className="nut-tim min-h-[56px] px-5 rounded-[28px] font-bold text-[16px] flex items-center gap-2"
                 >
                   <PhoneIncoming size={20} aria-hidden="true" />
                   <span>{tra(THU_KY_UI, 'CO_PILOT_BAT_DAU', lang)}</span>
@@ -815,14 +804,14 @@ export function ThuKyNgheMay({
                       }}
                       aria-label={tra(THU_KY_UI, 'CO_PILOT_PLACEHOLDER', lang) ?? ''}
                       placeholder={tra(THU_KY_UI, 'CO_PILOT_PLACEHOLDER', lang) ?? ''}
-                      className="flex-1 min-w-[200px] min-h-[52px] px-4 rounded-xl border border-slate-400 text-[16px]"
+                      className="o-nhap flex-1 min-w-[200px] min-h-[52px] px-4 rounded-[22px] text-[16px]"
                     />
                     <button
                       type="button"
                       onClick={() => { void batMic(); }}
                       aria-label={tra(THU_KY_UI, 'CO_PILOT_MIC', lang) ?? ''}
-                      className={`min-h-[52px] min-w-[52px] px-3 rounded-xl font-bold flex items-center justify-center ${
-                        dangNgheMic ? 'bg-red-700 text-white' : 'bg-slate-200 text-slate-900'
+                      className={`min-h-[52px] min-w-[52px] px-3 rounded-full font-bold flex items-center justify-center ${
+                        dangNgheMic ? 'nut-do' : 'nut-trang'
                       }`}
                     >
                       <Mic size={22} aria-hidden="true" />
@@ -831,7 +820,7 @@ export function ThuKyNgheMay({
                       type="button"
                       onClick={() => void guiLuotCoPilot(coPilotLoiNoi, false)}
                       disabled={dangGui || !coPilotLoiNoi.trim()}
-                      className="min-h-[52px] px-4 rounded-xl bg-indigo-700 text-white font-bold text-[15px] flex items-center gap-1.5 disabled:opacity-50"
+                      className="nut-tim min-h-[52px] px-4 rounded-[28px] font-bold text-[15px] flex items-center gap-1.5"
                     >
                       <Send size={18} aria-hidden="true" />
                       <span>{tra(THU_KY_UI, 'CO_PILOT_GUI_LUOT', lang)}</span>
@@ -841,7 +830,7 @@ export function ThuKyNgheMay({
                     type="button"
                     onClick={() => void ketThucCoPilot()}
                     disabled={dangGui}
-                    className="w-full min-h-[52px] px-4 rounded-xl bg-slate-900 text-white font-bold text-[15px] flex items-center justify-center gap-2"
+                    className="nut-tim w-full min-h-[52px] px-4 rounded-[28px] font-bold text-[15px] flex items-center justify-center gap-2"
                   >
                     <PhoneOff size={18} aria-hidden="true" />
                     <span>{tra(THU_KY_UI, 'CO_PILOT_KET_THUC', lang)}</span>
@@ -888,7 +877,7 @@ export function ThuKyNgheMay({
                             <button
                               type="button"
                               onClick={() => void phatGiong(cau, true)}
-                              className="min-h-[52px] px-4 rounded-xl bg-indigo-700 text-white font-bold text-[14px] flex items-center gap-1.5"
+                              className="nut-tim min-h-[52px] px-4 rounded-[28px] font-bold text-[14px] flex items-center gap-1.5"
                             >
                               <Volume2 size={18} aria-hidden="true" />
                               <span>{tra(THU_KY_UI, 'CO_PILOT_DOC_TO', lang)}</span>
@@ -901,7 +890,7 @@ export function ThuKyNgheMay({
                                   setCoPilotDaChep(true);
                                 } catch { /* ignore */ }
                               }}
-                              className="min-h-[52px] px-4 rounded-xl bg-white border border-slate-400 text-slate-900 font-bold text-[14px] flex items-center gap-1.5"
+                              className="nut-trang rounded-[28px] min-h-[52px] px-4 font-bold text-[14px] flex items-center gap-1.5"
                             >
                               <Copy size={18} aria-hidden="true" />
                               <span>{tra(THU_KY_UI, 'CO_PILOT_CHEP', lang)}</span>
@@ -916,8 +905,8 @@ export function ThuKyNgheMay({
                   )}
 
                   {coPilotData.tomTatChoGiaDinh && (
-                    <div className="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 space-y-1.5">
-                      <p className="text-[14px] font-black text-indigo-950">{tra(THU_KY_UI, 'CO_PILOT_TOM_TAT_GIA_DINH', lang)}</p>
+                    <div className="p-3.5 rounded-[20px] bg-[#f1e9ff] space-y-1.5">
+                      <p className="text-[14px] font-black text-[#2b1064]">{tra(THU_KY_UI, 'CO_PILOT_TOM_TAT_GIA_DINH', lang)}</p>
                       <p className="text-[15px] text-slate-900 leading-relaxed">{coPilotData.tomTatChoGiaDinh.tomTatNgan}</p>
                       {coPilotData.tomTatChoGiaDinh.soNguoiGoiDaChe && (
                         <p className="text-[14px] text-slate-700">{coPilotData.tomTatChoGiaDinh.soNguoiGoiDaChe}</p>
@@ -931,7 +920,7 @@ export function ThuKyNgheMay({
 
           {cheDoThu === 'thu_ky' && (
           <>
-          <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div className="kinh rounded-[24px] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="font-bold text-base text-slate-900">{tra(THU_KY_UI, 'PHONG_THU_TIEU_DE', lang)}</h2>
@@ -957,19 +946,19 @@ export function ThuKyNgheMay({
                 onChange={(e) => setSoThuNghiem(e.target.value)}
                 aria-label={tra(THU_KY_UI, 'CO_PILOT_SO_GOI_LABEL', lang) ?? ''}
                 placeholder={tra(THU_KY_UI, 'CO_PILOT_SO_GOI_PLACEHOLDER', lang) ?? ''}
-                className="min-h-[52px] px-3 rounded-xl border border-slate-300 text-sm flex-1 min-w-[180px]"
+                className="o-nhap min-h-[52px] px-3 rounded-[22px] text-sm grow basis-full sm:basis-[180px]"
               />
               <button
                 onClick={() => void batDauThu(soThuNghiem.trim() || (lang === 'en' ? 'Unknown caller (demo)' : 'Số lạ (Thử nghiệm)'))}
                 disabled={dangGui}
-                className="min-h-[56px] px-5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-base flex items-center gap-2"
+                className="nut-tim min-h-[56px] px-5 rounded-[28px] font-bold text-base flex items-center gap-2"
               >
                 <PhoneIncoming size={20} />
                 <span>{tra(THU_KY_UI, 'BAT_DAU_CUOC_GOI', lang)}</span>
               </button>
               <button
                 onClick={() => dungDocTo()}
-                className="min-h-[56px] px-4 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold text-sm flex items-center gap-2"
+                className="nut-vang rounded-[28px] min-h-[56px] px-4 font-bold text-sm flex items-center gap-2"
               >
                 <PhoneOff size={18} />
                 <span>{tra(THU_KY_UI, 'NGAT_LOI', lang)}</span>
@@ -979,7 +968,7 @@ export function ThuKyNgheMay({
                   const cau = tra(TRUNG_TAM_BAO_VE, 'DETERRENCE_LINE', lang) ?? '';
                   void phatGiong(cau, true);
                 }}
-                className="min-h-[56px] px-4 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-sm flex items-center gap-2"
+                className="nut-do min-h-[56px] px-4 rounded-[28px] font-bold text-sm flex items-center gap-2"
               >
                 <Volume2 size={18} />
                 <span>{tra(THU_KY_UI, 'PHAT_LOA_CANH_BAO', lang)}</span>
@@ -997,7 +986,7 @@ export function ThuKyNgheMay({
                       key={kb.id}
                       onClick={() => void chayKichBan(kb)}
                       disabled={dangGui}
-                      className="min-h-[52px] px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold text-left"
+                      className="nut-trang rounded-[28px] min-h-[52px] px-3 py-2 text-sm font-semibold text-left"
                     >
                       {kb.ten}
                     </button>
@@ -1008,7 +997,7 @@ export function ThuKyNgheMay({
           </div>
 
           {phienHienTai && (
-            <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-4">
+            <div className="kinh rounded-[24px] p-4 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <div>
                   <span className="text-sm text-slate-500">Số gọi: {phienHienTai.soNguoiGoi}</span>
@@ -1055,7 +1044,7 @@ export function ThuKyNgheMay({
                     key={idx}
                     className={`p-3 rounded-xl text-base leading-relaxed ${
                       luot.vai === 'thu_ky'
-                        ? 'bg-indigo-50 border border-indigo-200 text-indigo-950 mr-6'
+                        ? 'bg-[#f1e9ff] text-[color:var(--color-ink)] mr-6'
                         : 'bg-slate-100 border border-slate-200 text-slate-900 ml-6'
                     }`}
                   >
@@ -1079,12 +1068,12 @@ export function ThuKyNgheMay({
                       }}
                       aria-label={tra(THU_KY_UI, 'NHAP_LOI_NGUOI_GOI', lang) ?? ''}
                       placeholder="Nhập lời người gọi nói..."
-                      className="flex-1 min-h-[52px] px-4 rounded-xl border border-slate-300 text-base"
+                      className="o-nhap flex-1 min-h-[52px] px-4 rounded-[22px] text-base"
                     />
                     <button
                       onClick={batMic}
-                      className={`min-h-[52px] min-w-[52px] px-3 rounded-xl font-bold flex items-center justify-center ${
-                        dangNgheMic ? 'bg-red-600 text-white' : 'bg-slate-200 text-slate-800'
+                      className={`min-h-[52px] min-w-[52px] px-3 rounded-full font-bold flex items-center justify-center ${
+                        dangNgheMic ? 'nut-do' : 'bg-slate-200 text-slate-800'
                       }`}
                       aria-label={tra(THU_KY_UI, 'CO_PILOT_MIC', lang) ?? ''}
                     >
@@ -1093,7 +1082,7 @@ export function ThuKyNgheMay({
                     <button
                       onClick={() => void guiLuot(loiNoi, false)}
                       disabled={dangGui || !loiNoi.trim()}
-                      className="min-h-[52px] px-4 rounded-xl bg-indigo-700 text-white font-bold flex items-center gap-1.5 disabled:opacity-50"
+                      className="nut-tim min-h-[52px] px-4 rounded-[28px] font-bold flex items-center gap-1.5"
                     >
                       <Send size={18} />
                       <span>Nói</span>
@@ -1102,7 +1091,7 @@ export function ThuKyNgheMay({
                   <button
                     onClick={() => void guiLuot('', true)}
                     disabled={dangGui}
-                    className="min-h-[52px] px-3 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold"
+                    className="nut-trang rounded-[28px] min-h-[52px] px-3 text-sm font-semibold"
                   >
                     Giả lập người gọi nói không rõ / ồn
                   </button>
@@ -1157,22 +1146,22 @@ export function ThuKyNgheMay({
 
       {/* TAB 2: DANH SÁCH CUỘC GỌI & TRANG QUẢN LÝ */}
       {tab === 'quan_ly' && (
-        <div className="p-4 space-y-4">
-          <div className="bg-white rounded-2xl border border-slate-200 p-3 space-y-3">
+        <div className="pt-4 space-y-4">
+          <div className="kinh rounded-[24px] p-3 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex gap-2">
                 <button
                   onClick={() => setCheDoXem('bac')}
-                  className={`min-h-[52px] px-4 rounded-xl font-bold text-sm ${
-                    cheDoXem === 'bac' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'
+                  className={`min-h-[52px] px-4 rounded-full font-bold text-sm ${
+                    cheDoXem === 'bac' ? 'nut-tim' : 'bg-slate-100 text-slate-700'
                   }`}
                 >
                   {tra(THU_KY_UI, 'GIAO_DIEN_BAC', lang)}
                 </button>
                 <button
                   onClick={() => setCheDoXem('con')}
-                  className={`min-h-[52px] px-4 rounded-xl font-bold text-sm ${
-                    cheDoXem === 'con' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'
+                  className={`min-h-[52px] px-4 rounded-full font-bold text-sm ${
+                    cheDoXem === 'con' ? 'nut-tim' : 'bg-slate-100 text-slate-700'
                   }`}
                 >
                   {tra(THU_KY_UI, 'QUAN_LY_CON_CHAU', lang)}
@@ -1196,10 +1185,10 @@ export function ThuKyNgheMay({
                 <button
                   key={f.id}
                   onClick={() => setBoLocDanhSach(f.id as any)}
-                  className={`min-h-[52px] px-3 rounded-lg text-sm font-semibold border ${
+                  className={`min-h-[52px] px-3 rounded-[26px] text-sm font-semibold ${
                     boLocDanhSach === f.id
-                      ? 'bg-indigo-50 border-indigo-600 text-indigo-900'
-                      : 'bg-white border-slate-300 text-slate-700'
+                      ? 'nut-tim'
+                      : 'nut-trang'
                   }`}
                 >
                   {f.ten}
@@ -1209,7 +1198,7 @@ export function ThuKyNgheMay({
           </div>
 
           {danhSachLoc.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-600">
+            <div className="kinh rounded-[24px] p-8 text-center text-slate-600">
               Không có cuộc gọi nào khớp bộ lọc. Hãy vào mục <b>"Thử cuộc gọi"</b> để tạo dữ liệu mẫu.
             </div>
           ) : (
@@ -1217,7 +1206,7 @@ export function ThuKyNgheMay({
               {danhSachLoc.map((item) => {
                 const badge = nhanTrangThai(item.trangThaiPhanLoai, lang);
                 return (
-                  <div key={item.id} className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+                  <div key={item.id} className="kinh rounded-[24px] p-4 space-y-3">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
                         <span className={`inline-block px-3 py-1 rounded-full text-sm font-bold ${badge.mau}`}>
@@ -1228,7 +1217,7 @@ export function ThuKyNgheMay({
                         </div>
                       </div>
                       {item.claimedBy && (
-                        <span className="px-3 py-1 rounded-lg bg-blue-50 text-blue-900 text-sm font-bold flex items-center gap-1">
+                        <span className="px-3 py-1 rounded-lg bg-[#f1e9ff] text-[#3b1a78] text-sm font-bold flex items-center gap-1">
                           <UserCheck size={14} />
                           {item.claimedBy} đang kiểm tra
                         </span>
@@ -1245,7 +1234,7 @@ export function ThuKyNgheMay({
                         {!item.claimedBy && (
                           <button
                             onClick={() => void nhanKiemTra(item.id)}
-                            className="min-h-[52px] px-4 rounded-xl bg-blue-700 text-white font-bold text-sm flex items-center gap-1.5"
+                            className="nut-tim rounded-[28px] min-h-[52px] px-4 font-bold text-sm flex items-center gap-1.5"
                           >
                             <UserCheck size={16} />
                             <span>{tra(THU_KY_UI, 'TOI_SE_KIEM_TRA', lang)}</span>
@@ -1253,37 +1242,37 @@ export function ThuKyNgheMay({
                         )}
                         <button
                           onClick={() => void danhDau(item.id, 'hop_le')}
-                          className={`min-h-[52px] px-3 rounded-xl text-sm font-bold border ${
+                          className={`min-h-[52px] px-3 rounded-[26px] text-sm font-bold ${
                             item.danhDau === 'hop_le'
-                              ? 'bg-indigo-700 text-white border-indigo-700'
-                              : 'bg-white text-slate-700 border-slate-300'
+                              ? 'nut-tim'
+                              : 'nut-trang'
                           }`}
                         >
                           {tra(THU_KY_UI, 'DA_KIEM_CHUNG', lang)}
                         </button>
                         <button
                           onClick={() => void danhDau(item.id, 'dang_ngo')}
-                          className={`min-h-[52px] px-3 rounded-xl text-sm font-bold border ${
+                          className={`min-h-[52px] px-3 rounded-[26px] text-sm font-bold ${
                             item.danhDau === 'dang_ngo'
-                              ? 'bg-red-700 text-white border-red-700'
-                              : 'bg-white text-slate-700 border-slate-300'
+                              ? 'nut-do'
+                              : 'nut-trang'
                           }`}
                         >
                           {tra(THU_KY_UI, 'DANH_DAU_DANG_NGO', lang)}
                         </button>
                         <button
                           onClick={() => void danhDau(item.id, 'khong_ro')}
-                          className={`min-h-[52px] px-3 rounded-xl text-sm font-bold border ${
+                          className={`min-h-[52px] px-3 rounded-[26px] text-sm font-bold ${
                             item.danhDau === 'khong_ro'
-                              ? 'bg-slate-800 text-white border-slate-800'
-                              : 'bg-white text-slate-700 border-slate-300'
+                              ? 'nut-tim'
+                              : 'nut-trang'
                           }`}
                         >
                           {tra(THU_KY_UI, 'DANH_DAU_KHONG_RO', lang)}
                         </button>
                         <button
                           onClick={() => void xoaCuocGoi(item.id)}
-                          className="min-h-[52px] px-3 rounded-xl bg-red-50 text-red-700 font-bold text-sm flex items-center gap-1 ml-auto"
+                          className="nut-trang text-[#a11212] rounded-[28px] min-h-[52px] px-3 font-bold text-sm flex items-center gap-1 ml-auto"
                         >
                           <Trash2 size={16} />
                           <span>{tra(THU_KY_UI, 'XOA', lang)}</span>
@@ -1300,8 +1289,8 @@ export function ThuKyNgheMay({
 
       {/* TAB 3: BỘ LUẬT & BỘ 30 KỊCH BẢN KIỂM THỬ (§7) */}
       {tab === 'bo_luat' && (
-        <div className="p-4 space-y-4">
-          <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+        <div className="pt-4 space-y-4">
+          <div className="kinh rounded-[24px] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="font-bold text-base text-slate-900">
@@ -1314,7 +1303,7 @@ export function ThuKyNgheMay({
               </div>
               <button
                 onClick={() => void chayDanhGiaBoLuat()}
-                className="min-h-[52px] px-4 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm flex items-center gap-2"
+                className="nut-tim min-h-[52px] px-4 rounded-[28px] font-bold text-sm flex items-center gap-2"
               >
                 <Play size={18} />
                 <span>Chạy kiểm thử {boKichBan.length} kịch bản</span>
@@ -1349,7 +1338,7 @@ export function ThuKyNgheMay({
 
           {boLuat && (
             <>
-              <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5">
+              <div className="kinh rounded-[24px] p-4 space-y-2.5">
                 <h3 className="font-bold text-base text-slate-900">5 Quy tắc An toàn Cứng (§1 & §5)</h3>
                 <div className="space-y-2">
                   {boLuat.quyTacAnToan.map((qt) => (
@@ -1361,7 +1350,7 @@ export function ThuKyNgheMay({
                 </div>
               </div>
 
-              <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5">
+              <div className="kinh rounded-[24px] p-4 space-y-2.5">
                 <h3 className="font-bold text-base text-slate-900">
                   5 Tổ hợp Cộng hưởng đa tín hiệu & {boLuat.luatTinHieu.length} Luật Tín hiệu
                 </h3>
@@ -1390,7 +1379,7 @@ export function ThuKyNgheMay({
           {(['hop_le', 'dang_ngo', 'tinh_huong_kho'] as const).map((nhom) => {
             const dsNhom = boKichBan.filter((x) => x.nhom === nhom);
             return (
-              <div key={nhom} className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+              <div key={nhom} className="kinh rounded-[24px] p-4 space-y-3">
                 <h3 className="font-bold text-base text-slate-900">{tenNhomKichBan(nhom)} ({dsNhom.length})</h3>
                 <div className="space-y-2">
                   {dsNhom.map((kb) => (
@@ -1404,7 +1393,7 @@ export function ThuKyNgheMay({
                       <button
                         onClick={() => void chayKichBan(kb)}
                         disabled={dangGui}
-                        className="min-h-[52px] px-4 rounded-xl bg-indigo-700 text-white font-bold text-sm"
+                        className="nut-tim min-h-[52px] px-4 rounded-[28px] font-bold text-sm"
                       >
                         Chạy thử
                       </button>
@@ -1419,8 +1408,8 @@ export function ThuKyNgheMay({
 
       {/* TAB 4: THIẾT LẬP LẦN ĐẦU & QUYỀN KIỂM SOÁT */}
       {tab === 'cai_dat' && (
-        <div className="p-4 space-y-4">
-          <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-4">
+        <div className="pt-4 space-y-4">
+          <div className="kinh rounded-[24px] p-4 space-y-4">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <h2 className="font-bold text-base text-slate-900">{tra(THU_KY_UI, 'BAT_THU_KY_TIEU_DE', lang)}</h2>
@@ -1452,10 +1441,10 @@ export function ThuKyNgheMay({
                         cheDo: opt.id as CauHinhThuKy['cheDo'],
                       })
                     }
-                    className={`min-h-[52px] px-4 rounded-xl text-left font-semibold text-sm border ${
+                    className={`min-h-[52px] px-4 rounded-[26px] text-left font-semibold text-sm ${
                       cauHinh.cheDo === opt.id
-                        ? 'bg-indigo-50 border-indigo-600 text-indigo-950'
-                        : 'bg-white border-slate-300 text-slate-700'
+                        ? 'nut-tim'
+                        : 'nut-trang'
                     }`}
                   >
                     {opt.ten}
@@ -1480,10 +1469,10 @@ export function ThuKyNgheMay({
                         nhanLoiNhanQua: opt.id as CauHinhThuKy['nhanLoiNhanQua'],
                       })
                     }
-                    className={`min-h-[52px] px-3 rounded-xl font-semibold text-sm border ${
+                    className={`min-h-[52px] px-3 rounded-[26px] font-semibold text-sm ${
                       cauHinh.nhanLoiNhanQua === opt.id
-                        ? 'bg-indigo-50 border-indigo-600 text-indigo-950'
-                        : 'bg-white border-slate-300 text-slate-700'
+                        ? 'nut-tim'
+                        : 'nut-trang'
                     }`}
                   >
                     {opt.ten}
@@ -1499,20 +1488,20 @@ export function ThuKyNgheMay({
               <div className="grid gap-2">
                 <button
                   onClick={() => void luuCauHinh({ ...cauHinh, phamViChiaSe: 'chi_tom_tat' })}
-                  className={`min-h-[52px] px-4 rounded-xl text-left font-semibold text-sm border ${
+                  className={`min-h-[52px] px-4 rounded-[26px] text-left font-semibold text-sm ${
                     cauHinh.phamViChiaSe === 'chi_tom_tat'
-                      ? 'bg-indigo-50 border-indigo-600 text-indigo-950'
-                      : 'bg-white border-slate-300 text-slate-700'
+                      ? 'nut-tim'
+                      : 'nut-trang'
                   }`}
                 >
                   Mặc định: Chỉ chia sẻ lý do gọi và cảnh báo (không gửi toàn bộ nội dung)
                 </button>
                 <button
                   onClick={() => void luuCauHinh({ ...cauHinh, phamViChiaSe: 'tom_tat_va_ban_ghi' })}
-                  className={`min-h-[52px] px-4 rounded-xl text-left font-semibold text-sm border ${
+                  className={`min-h-[52px] px-4 rounded-[26px] text-left font-semibold text-sm ${
                     cauHinh.phamViChiaSe === 'tom_tat_va_ban_ghi'
-                      ? 'bg-indigo-50 border-indigo-600 text-indigo-950'
-                      : 'bg-white border-slate-300 text-slate-700'
+                      ? 'nut-tim'
+                      : 'nut-trang'
                   }`}
                 >
                   Chia sẻ cả tóm tắt và nội dung lời thoại
@@ -1528,7 +1517,7 @@ export function ThuKyNgheMay({
               </div>
               <div className="flex flex-wrap gap-2">
                 {cauHinh.danhSachTinCay.map((s) => (
-                  <span key={s} className="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-900 text-sm font-semibold flex items-center gap-2">
+                  <span key={s} className="px-3 py-1.5 rounded-xl bg-[#f1e9ff] text-[#3b1a78] text-sm font-semibold flex items-center gap-2">
                     {s}
                     <button
                       onClick={() =>
@@ -1550,7 +1539,7 @@ export function ThuKyNgheMay({
                   value={soTinCayMoi}
                   onChange={(e) => setSoTinCayMoi(e.target.value)}
                   placeholder="Thêm SĐT người quen (vd: 0901234567)"
-                  className="flex-1 min-h-[52px] px-3 rounded-xl border border-slate-300 text-sm"
+                  className="o-nhap flex-1 min-h-[52px] px-3 rounded-[22px] text-sm"
                 />
                 <button
                   onClick={() => {
@@ -1562,7 +1551,7 @@ export function ThuKyNgheMay({
                       danhSachTinCay: Array.from(new Set([...cauHinh.danhSachTinCay, s])),
                     });
                   }}
-                  className="min-h-[52px] px-4 rounded-xl bg-blue-700 text-white font-bold text-sm"
+                  className="nut-tim rounded-[28px] min-h-[52px] px-4 font-bold text-sm"
                 >
                   Thêm số
                 </button>
@@ -1601,14 +1590,14 @@ export function ThuKyNgheMay({
                     value={tenMoi}
                     onChange={(e) => setTenMoi(e.target.value)}
                     placeholder="Tên con/cháu"
-                    className="flex-1 min-w-[140px] min-h-[52px] px-3 rounded-xl border border-slate-300 text-sm"
+                    className="o-nhap flex-1 min-w-[140px] min-h-[52px] px-3 rounded-[22px] text-sm"
                   />
                   <input
                     type="tel"
                     value={sdtMoi}
                     onChange={(e) => setSdtMoi(e.target.value)}
                     placeholder="Số điện thoại"
-                    className="flex-1 min-w-[140px] min-h-[52px] px-3 rounded-xl border border-slate-300 text-sm"
+                    className="o-nhap flex-1 min-w-[140px] min-h-[52px] px-3 rounded-[22px] text-sm"
                   />
                   <button
                     onClick={() => {
@@ -1622,7 +1611,7 @@ export function ThuKyNgheMay({
                       setSdtMoi('');
                       void luuCauHinh({ ...cauHinh, nguoiHoTro: [...cauHinh.nguoiHoTro, moi] });
                     }}
-                    className="min-h-[52px] px-4 rounded-xl bg-slate-900 text-white font-bold text-sm"
+                    className="nut-tim min-h-[52px] px-4 rounded-[28px] font-bold text-sm"
                   >
                     Thêm
                   </button>

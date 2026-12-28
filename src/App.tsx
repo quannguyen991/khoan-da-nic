@@ -30,7 +30,6 @@ import {
   AlertTriangle,
   AlertOctagon,
   CheckCircle2,
-  Zap,
   QrCode,
   Globe,
   MessageSquare,
@@ -39,7 +38,6 @@ import {
   RotateCcw,
   FileText,
   LayoutGrid,
-  Layers,
   Smartphone,
   Sliders,
   Maximize2,
@@ -48,7 +46,10 @@ import {
   Wallet,
   Landmark,
   KeyRound,
-  Link2
+  Link2,
+  HeartHandshake,
+  Clock,
+  MessagesSquare,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { translations, Lang, t as translate } from './i18n';
@@ -149,6 +150,9 @@ import { ghiCho, guiNeuToiHan } from './lib/ra-da-ldp';
 import { trichTenMienTaiMay } from './lib/tang-0-cuc-bo';
 import { CanhBaoToanManHinh } from './components/CanhBaoToanManHinh';
 import { useCanhBaoThuDong } from './canh-bao-thu-dong';
+import { DauMan, NhomHang, HangMuc, CongTac } from './components/DauMan';
+import { KinhLong } from './components/KinhLong';
+import { ThanhMucMayTinh, NhaMayTinh, coMucLuc } from './components/MayTinh';
 import { dongBoKhungTheoVai } from './khung-dien-thoai';
 import { HuongDanBac, docHuongDan, ghiHuongDan, KHOA_HD_BAC } from './components/HuongDan';
 import { TheDauHieu } from './components/TheDauHieu';
@@ -178,13 +182,13 @@ function KhongTaiDuocBaiHoc({ t, setView }: { t: any; setView: (v: ViewState) =>
       <button
         data-vai-tro="nut-chinh"
         onClick={() => window.location.reload()}
-        className="w-full max-w-xs py-3.5 px-4 bg-[#6d28d9] text-white font-black text-[16px] rounded-2xl active:scale-95"
+        className="nut-tim w-full max-w-xs py-3.5 px-4 font-black text-[16px] rounded-[28px]"
       >
         {t('Thử lại')}
       </button>
       <button
         onClick={() => setView('home')}
- className="w-full max-w-xs py-3.5 px-4 bg-white text-[#6d28d9] border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] font-bold text-[16px] rounded-2xl active:scale-95"
+ className="nut-trang w-full max-w-xs py-3.5 px-4 text-[#6d28d9] font-bold text-[16px] rounded-[28px]"
       >
         {t('Về trang chủ')}
       </button>
@@ -798,7 +802,6 @@ export default function App() {
   const [userRole, setUserRole] = useState<'elder' | 'guardian'>(() => {
     const saved = localStorage.getItem('khoan_da_user_role');
     if (saved === 'elder' || saved === 'guardian') return saved;
-    if (beRongKhung() >= 1024) return 'guardian';
     return 'elder';
   });
 
@@ -827,6 +830,9 @@ export default function App() {
   }, []);
 
   const [isUltraZoomedOut] = useState<boolean>(false);
+  /** Thanh "Quay lại" ở đáy và việc ẩn nút lùi chỉ dành cho màn gọn TRÊN ĐIỆN THOẠI; máy tính đã có mục lục bên trái. */
+  const gonDienThoai = sieuDonGian && !isDesktopScreen;
+  const laNhaMayTinh = isDesktopScreen && (view === 'home' || view === 'search');
 
   const [showInAppBanner, setShowInAppBanner] = useState<boolean>(() => {
     return localStorage.getItem('showInAppBanner') === 'true';
@@ -1763,14 +1769,14 @@ export default function App() {
                 setConNhacKhan(null);
                 setView('family');
               }}
-              className="min-h-[48px] px-4 py-2 rounded-2xl bg-amber-300 text-amber-950 font-black text-[15px]"
+              className="nut-vang rounded-[28px] min-h-[48px] px-4 py-2 font-black text-[15px]"
             >
               {t('Gọi lại cho con')}
             </button>
             <button
               type="button"
               onClick={() => setConNhacKhan(null)}
-              className="min-h-[48px] px-4 py-2 rounded-2xl bg-white/15 border border-white/40 text-white font-bold text-[15px]"
+              className="nut-toi rounded-[28px] min-h-[48px] px-4 py-2 font-bold text-[15px]"
             >
               {t('Tôi ổn')}
             </button>
@@ -1805,7 +1811,7 @@ export default function App() {
             {(pinnedActionType === 'both' || pinnedActionType === 'app') && (
               <button
                 onClick={() => setView('home')}
-                className="bg-white/20 hover:bg-white/30 text-white px-2.5 sm:px-3 py-1 rounded-2xl font-bold text-[14px] sm:text-[14px] shadow-xs border border-white/20 flex items-center gap-1 active:scale-95 transition-transform"
+                className="nut-toi rounded-[28px] px-2.5 sm:px-3 py-1 font-bold text-[14px] sm:text-[14px] flex items-center gap-1"
                 title={t("Vào màn hình chính")}
               >
                 <Sparkles size={12} className="text-yellow-300" /> {t("Vào App")}
@@ -1815,7 +1821,7 @@ export default function App() {
             {(pinnedActionType === 'both' || pinnedActionType === 'danger') && (
               <button
                 onClick={() => triggerEmergencyAlert()}
-                className="bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white px-2.5 sm:px-3 py-1 rounded-2xl font-bold text-[14px] sm:text-[14px] shadow-sm border border-red-400 flex items-center gap-1 active:scale-95 transition-transform"
+                className="nut-do rounded-[28px] px-2.5 sm:px-3 py-1 font-bold text-[14px] sm:text-[14px] flex items-center gap-1"
                 title={t("Kích hoạt cảnh giác khẩn cấp")}
               >
                 <ShieldAlert size={12} className="text-white animate-pulse" /> {t("Nguy hiểm (SOS)")}
@@ -1890,7 +1896,7 @@ export default function App() {
                 setDenGioNhacTruocKhiDi(false);
                 setView('family');
               }}
-              className="flex-1 min-h-[52px] rounded-[16px] bg-[#1e1b4b] text-white font-black text-[15px] px-3 flex items-center justify-center gap-2"
+              className="nut-tim flex-1 min-h-[52px] rounded-[28px] font-black text-[15px] px-3 flex items-center justify-center gap-2"
             >
               <Phone size={18} aria-hidden="true" />
               {t('Gọi người thân')}
@@ -1898,7 +1904,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setDenGioNhacTruocKhiDi(false)}
-              className="flex-1 min-h-[52px] rounded-[16px] bg-white border-2 border-slate-600 text-[#1e1b4b] font-bold text-[15px] px-3"
+              className="nut-trang rounded-[28px] flex-1 min-h-[52px] font-bold text-[15px] px-3"
             >
               {tra(SHIELD_UI, 'NHAC_TOI_ON_XONG', lang)}
             </button>
@@ -1908,26 +1914,13 @@ export default function App() {
 
       {/* MOBILE & TABLET & NORMAL ELDER MODE */}
       {!((isDesktopScreen && userRole !== 'elder') || userRole === 'guardian' || isUltraZoomedOut) ? (
-        <div className="flex w-full h-[100dvh] max-h-[100dvh] flex-col relative isolate overflow-hidden bg-[#f8f4ff] select-none touch-none overscroll-none
+        <div data-man-gon={gonDienThoai || undefined} data-man={view} data-ben={(isDesktopScreen && coMucLuc(view)) || undefined} className="vo-app flex w-full h-[100dvh] max-h-[100dvh] flex-col relative isolate overflow-hidden nen-kinh select-none touch-none overscroll-none
           md:max-w-[430px] md:mx-auto md:my-auto md:h-[96vh] md:max-h-[932px] md:rounded-[3.25rem] md:shadow-[0_28px_70px_rgba(20,16,55,0.28),0_0_0_1px_rgba(255,255,255,0.7)] md:border-[7px] md:border-[#17152f]
           lg:max-w-none lg:mx-0 lg:my-0 lg:h-[100dvh] lg:max-h-[100dvh] lg:rounded-none lg:border-0 lg:shadow-none">
           {/* iPhone 17 Pro Max-style Dynamic Island and home indicator. */}
-          <div className="hidden md:block absolute top-2 left-1/2 -translate-x-1/2 w-[118px] h-[34px] rounded-full bg-[#090912] shadow-[inset_0_1px_2px_rgba(255,255,255,0.12),0_1px_3px_rgba(0,0,0,0.35)] z-[90] pointer-events-none" aria-hidden="true"></div>
-          <div className="hidden md:block absolute bottom-2 left-1/2 -translate-x-1/2 w-[132px] h-1 rounded-full bg-[#17152f]/85 z-[90] pointer-events-none" aria-hidden="true"></div>
-          {/*
-            ⚠️ HAI ĐỐM SÁNG NẰM DƯỚI NỘI DUNG, KHÔNG PHẢI TRÊN — sửa 22/9/2026.
-            Người dùng báo màn "Bảo vệ 72 giờ" chữ mờ loang: hai đốm này là `absolute`,
-            mà màn nào không tự đặt `relative` (72 giờ, sổ ngân hàng, hồ sơ…) là chữ
-            của nó bị vẽ DƯỚI lớp trắng 60% + tím nhòe. `isolate` ở khung + `-z-10` ở
-            đốm: đốm luôn nằm trên nền khung và dưới mọi màn, không cần màn nào nhớ.
-          */}
-          {/* Nền kẻ ô caro — nằm dưới hai đốm sáng, cùng lớp -z-10 (người dùng duyệt 24/9/2026). */}
-          <div className="absolute inset-0 -z-10 nen-caro pointer-events-none select-none" aria-hidden="true"></div>
-          {/* Bọc trong khung cắt riêng (23/12/2026): đốm lòi ra ngoài làm khung rộng 450px trên màn 375px, gõ chữ là trình duyệt đẩy cả màn sang trái 75px mà bác không kéo lại được. */}
-          <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10" aria-hidden="true">
-            <div className="absolute -z-10 top-[-5%] left-[-10%] w-72 h-72 bg-white opacity-60 rounded-full blur-3xl pointer-events-none select-none"></div>
-            <div className="absolute -z-10 bottom-1/4 right-[-20%] w-80 h-80 bg-[#d8b4fe] opacity-30 rounded-full blur-[80px] pointer-events-none select-none"></div>
-          </div>
+          <div className="hidden md:block lg:hidden absolute top-2 left-1/2 -translate-x-1/2 w-[118px] h-[34px] rounded-full bg-[#090912] shadow-[inset_0_1px_2px_rgba(255,255,255,0.12),0_1px_3px_rgba(0,0,0,0.35)] z-[90] pointer-events-none" aria-hidden="true"></div>
+          <div className="hidden md:block lg:hidden absolute bottom-2 left-1/2 -translate-x-1/2 w-[132px] h-1 rounded-full bg-[#17152f]/85 z-[90] pointer-events-none" aria-hidden="true"></div>
+          {/* Nền (màu loang + kẻ caro đã duyệt 24/9/2026) nằm ngay trên khung: lớp `.nen-kinh` trong src/kinh.css. */}
           
           {/*
             ⚠️ MỘT MÀN HỎNG THÌ CHỈ MÀN ĐÓ HIỆN LỖI.
@@ -1935,6 +1928,9 @@ export default function App() {
             trắng không chữ không nút — đo trên máy thật 20/8/2026, và vì màn
             hình không nói gì nên ba vòng chẩn đoán đầu đều đoán sai nguyên nhân.
           */}
+          {isDesktopScreen && coMucLuc(view) && (
+            <ThanhMucMayTinh view={view} setView={setView} t={t} lang={lang} gon={sieuDonGian} onKhanCap={triggerEmergencyAlert} />
+          )}
           {/* 29/11/2026 — hướng dẫn + chế độ thử của vai bác (components/HuongDan.tsx). */}
           {userRole === 'elder' && view === 'home' && docHuongDan(KHOA_HD_BAC) && (
             <HuongDanBac
@@ -1952,7 +1948,24 @@ export default function App() {
           >
           <AnimatePresence mode="wait">
             {view === 'intro' && <IntroView setView={setView} t={t} setUserRole={setUserRole} />}
-            {view === 'home' && sieuDonGian && (
+            {laNhaMayTinh && (
+              <NhaMayTinh
+                t={t}
+                lang={lang}
+                setView={setView}
+                onAnalyze={handleAnalyze}
+                isAnalyzing={isAnalyzing}
+                familyMembers={familyMembers}
+                lichSu={historyItems}
+                onMoLuot={(l) => { if (l.data) { setAnalyzeResult(l.data); setView('warning'); } }}
+                onNoi={() => moVaNghe(setView)}
+                anhChoKiem={anhChupSan}
+                onDaNhanAnh={() => setAnhChupSan(null)}
+                gon={sieuDonGian}
+                tren={<><DaiTheoDoi72Gio lang={lang} setView={setView} /><TinDangCho t={t} onAnalyze={handleAnalyze} /></>}
+              />
+            )}
+            {view === 'home' && !isDesktopScreen && sieuDonGian && (
               <ManSieuDonGian
                 t={t}
                 setView={setView}
@@ -1963,7 +1976,7 @@ export default function App() {
                 onTatBao={tatBaoManGon}
               />
             )}
-            {view === 'home' && !sieuDonGian && (
+            {view === 'home' && !isDesktopScreen && !sieuDonGian && (
               <HomeView
                 setView={setView}
                 t={t}
@@ -1991,7 +2004,7 @@ export default function App() {
                  * đường chấm là hai đường sẽ lệch nhau (§4.3).
                  */
                 onKiemTin={(noiDung) => handleAnalyze(noiDung)}
-                coThanhDuoi={sieuDonGian}
+                coThanhDuoi={gonDienThoai}
               />
             )}
             {view === 'thu_ky' && (
@@ -1999,11 +2012,11 @@ export default function App() {
                 <ThuKyNgheMay
                   lang={lang}
                   onVeTrangChu={() => setView('home')}
-                  coThanhDuoi={sieuDonGian}
+                  coThanhDuoi={gonDienThoai}
                 />
               </KhungTaiTre>
             )}
-            {view === 'search' && <SearchView setView={setView} t={t} lang={lang} onAnalyze={handleAnalyze} isAnalyzing={isAnalyzing} superBasic={sieuDonGian} />}
+            {view === 'search' && !isDesktopScreen && <SearchView setView={setView} t={t} lang={lang} onAnalyze={handleAnalyze} isAnalyzing={isAnalyzing} superBasic={sieuDonGian} />}
             {view === 'history' && <HistoryView setView={setView} t={t} lang={lang} isLoggedIn={isLoggedIn} historyItems={historyItems} setHistoryItems={setHistoryItems} setAnalyzeResult={setAnalyzeResult} />}
             {view === 'profile' && <ProfileView setView={setView} t={t} isLoggedIn={isLoggedIn} hoSo={hoSo} onDangXuat={dangXuat} />}
             {view === 'family' && <FamilyView setView={setView} t={t} lang={lang} isLoggedIn={isLoggedIn} familyMembers={familyMembers} setFamilyMembers={setFamilyMembers} />}
@@ -2151,20 +2164,24 @@ export default function App() {
             Mấy màn dưới đây đều tự có đường ra; thêm một đường nữa là che mất
             đường sẵn có.
           */}
-          {sieuDonGian && !['home', 'add_family', 'login', 'warning', 'hoi_nhanh', 'mat_khau_gia_dinh'].includes(view) && (
-            <div className="absolute bottom-0 left-0 w-full px-4 pb-5 pt-3 bg-gradient-to-t from-[#f8f4ff] via-[#f8f4ff] to-transparent z-50">
-              <button
-                onClick={() => setView('home')}
-                className="w-full py-4 rounded-full bg-gradient-to-r from-[#9e76ea] via-[#ad8af0] to-[#9e76ea] text-white font-black text-[18px] flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-transform"
-              >
-                <ChevronLeft size={24} strokeWidth={3} />
-                {t('Quay lại')}
-              </button>
+          {gonDienThoai && !['home', 'add_family', 'login', 'warning', 'hoi_nhanh', 'mat_khau_gia_dinh'].includes(view) && (
+            <div className="absolute bottom-0 left-0 w-full px-4 pb-5 pt-3 z-50 pointer-events-none">
+              {/* Kính không màu: màu tím để dành cho việc chính của từng màn. */}
+              <KinhLong className="rounded-full pointer-events-auto max-w-lg mx-auto">
+                <button
+                  type="button"
+                  onClick={() => setView('home')}
+                  className="w-full py-3.5 rounded-full text-[#3b1a78] font-bold flex items-center justify-center gap-2 active:scale-[0.98] transition-transform"
+                >
+                  <ChevronLeft size={26} strokeWidth={2.8} aria-hidden="true" />
+                  <span className="text-[1.125rem]">{t('Quay lại')}</span>
+                </button>
+              </KinhLong>
             </div>
           )}
 
           {/* Bottom Nav */}
-          {!sieuDonGian && (
+          {!sieuDonGian && !isDesktopScreen && (
           <AnimatePresence>
             {['home', 'search', 'history', 'family', 'profile'].includes(view) && (
               <motion.div
@@ -2194,12 +2211,11 @@ export default function App() {
                   vừa bắt mắt phải đi từ giữa màn xuống tận đáy mỗi lần đổi mục —
                   còn trên máy tính thì chỗ người ta nhìn đầu tiên là đỉnh màn.
                 */
-                className="absolute bottom-0 left-0 w-full px-[16px] pb-6 pt-10 bg-gradient-to-t from-[#cfb8f8] via-[#e2d2f9]/80 to-transparent z-50 pointer-events-none
+                className="absolute bottom-0 left-0 w-full px-[16px] pb-6 pt-10 z-50 pointer-events-none
                   lg:static lg:order-first lg:w-full lg:h-auto lg:shrink-0 lg:px-8 lg:pt-5 lg:pb-3 lg:bg-none"
               >
-                <div className="bg-gradient-to-r from-[#9e76ea] via-[#ad8af0] to-[#9e76ea] rounded-full p-[6px] px-[4px] min-[400px]:px-3 sm:px-4 flex justify-between items-center shadow-[0_15px_30px_rgba(90,30,160,0.3)] border border-white/20 h-16 sm:h-18 max-w-lg sm:max-w-xl mx-auto relative overflow-hidden pointer-events-auto
-                  lg:justify-center lg:gap-2 lg:h-[4.25rem] lg:max-w-3xl lg:rounded-full lg:px-3 lg:shadow-[0_10px_28px_rgba(90,30,160,0.22)]">
-                  <div className="absolute inset-0 bg-gradient-to-t from-white/10 to-transparent pointer-events-none"></div>
+                <KinhLong className="thanh-duoi rounded-full p-[6px] px-[4px] min-[400px]:px-3 sm:px-4 flex justify-between items-center h-16 sm:h-18 max-w-lg sm:max-w-xl mx-auto pointer-events-auto
+                  lg:justify-center lg:gap-2 lg:h-[4.25rem] lg:max-w-3xl lg:rounded-full lg:px-3">
                   
                   {[
                     { id: 'home', icon: Home, label: t("Trang chủ") },
@@ -2226,8 +2242,8 @@ export default function App() {
                         className={`relative z-10 transition-all duration-300 flex items-center justify-center rounded-full active:scale-95 shrink-0
                           lg:rounded-full lg:px-5 lg:h-[3.4rem] lg:gap-2.5 lg:w-auto ${
                           isActive
-                            ? 'bg-white/25 shadow-[0_0_20px_rgba(255,255,255,0.4)] text-white px-2.5 min-[375px]:px-[8px] min-[400px]:px-3.5 h-[52px] sm:h-[3.6rem] lg:bg-white lg:text-[#6d28d9] lg:shadow-md'
-                            : 'text-white/70 hover:text-white w-[52px] h-[52px] sm:w-[3.6rem] sm:h-[3.6rem] lg:text-white/85 lg:hover:bg-white/20 lg:w-auto'
+                            ? 'giot-chon px-2.5 min-[375px]:px-[8px] min-[400px]:px-3.5 h-[52px] sm:h-[3.6rem] '
+                            : 'text-[#24104f] w-[52px] h-[52px] sm:w-[3.6rem] sm:h-[3.6rem] lg:hover:bg-white/30 lg:w-auto'
                         }`}
                         /*
                           ⚠️ §4.4 — SÀN 52px BẰNG PX CỐ ĐỊNH, KHÔNG BẰNG rem.
@@ -2287,7 +2303,7 @@ export default function App() {
                       </button>
                     );
                   })}
-                </div>
+                </KinhLong>
               </motion.div>
             )}
           </AnimatePresence>
@@ -2302,7 +2318,7 @@ export default function App() {
           bằng cả nội dung (~4.500px), không bao giờ tràn, và cả bảng điều khiển con
           cháu KHÔNG cuộn được — kẹt ở màn đầu, trên cả điện thoại lẫn máy tính.
         */
-        <div className="flex w-full h-[100dvh] max-h-[100dvh] relative flex-col overflow-y-auto overscroll-contain touch-pan-y bg-[#f7f8fc]">
+        <div className="flex w-full h-[100dvh] max-h-[100dvh] relative flex-col overflow-y-auto overscroll-contain touch-pan-y nen-kinh">
            {/* Desktop Topbar for Guardian */}
            {/*
              27/11/2026 — MỘT HÀNG. Bản cũ hai hàng, nút Đăng nhập/Đăng xuất rộng hết
@@ -2310,14 +2326,14 @@ export default function App() {
              Thêm nút về vai bố mẹ — trước đây vào vai con cháu rồi là không có lối ra
              (chỉ màn giới thiệu và màn đăng nhập có nút đổi vai).
            */}
-           <header className="flex items-center justify-between gap-2 px-4 sm:px-8 lg:px-12 py-2.5 relative z-20 bg-white/95 border-b border-slate-200/80 sticky top-0">
+           <header className="flex items-center justify-between gap-2 px-4 sm:px-8 lg:px-12 py-2.5 relative z-20 bg-[#fbf9ff] border-b border-[#7c3aed]/15 sticky top-0">
                 <div className="flex items-center gap-2.5 min-w-0">
-                 <div className="w-9 h-9 bg-sky-600 rounded-xl flex items-center justify-center shadow-sm text-white shrink-0">
+                 <div className="nut-tim w-9 h-9 rounded-[28px] flex items-center justify-center shrink-0">
                     <ShieldCheck className="w-5 h-5" strokeWidth={2.5} />
                  </div>
                  <div className="min-w-0">
                     <h1 className="font-black text-[17px] text-slate-900 leading-tight flex items-center gap-1.5 whitespace-nowrap">
-                      Khoan Đã <span className="hidden min-[420px]:inline text-sky-700 text-[14px] font-bold bg-sky-50 px-1.5 py-0.5 rounded-md">Guardian</span>
+                      Khoan Đã <span className="hidden min-[420px]:inline text-[#5b21b6] text-[14px] font-bold bg-[#f3ecff] px-1.5 py-0.5 rounded-md">Guardian</span>
                     </h1>
                     <p className="hidden sm:block text-[14px] text-slate-500 font-medium truncate">{t("Bảng điều khiển an toàn dành cho con cháu")}</p>
                  </div>
@@ -2329,7 +2345,7 @@ export default function App() {
                    onClick={() => setLang(lang === 'vi' ? 'en' : 'vi')}
                    aria-label={t("Ngôn ngữ")}
                    title={t("Ngôn ngữ")}
-                   className="min-h-[44px] min-w-[44px] px-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-[14px] hover:bg-slate-50 transition-colors"
+                   className="nut-trang min-w-[52px] px-3 rounded-full font-bold"
                  >
                    {lang === 'vi' ? 'EN' : 'VI'}
                  </button>
@@ -2338,12 +2354,12 @@ export default function App() {
                    onClick={() => { setUserRole('elder'); setView('home'); }}
                    aria-label={t("Chuyển sang giao diện Người cao tuổi")}
                    title={t("Chuyển sang giao diện Người cao tuổi")}
-                   className="min-h-[44px] min-w-[44px] flex items-center justify-center gap-1.5 px-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 font-bold text-[14px] hover:bg-slate-50 transition-colors"
+                   className="nut-trang min-w-[52px] flex items-center justify-center gap-1.5 px-3 rounded-full font-bold"
                  >
                    <Smartphone className="w-4 h-4" /><span className="hidden sm:inline">{t("Chuyển sang vai Bác (Người già)")}</span>
                  </button>
                  {/* 29/11/2026 — dưới 400px chỉ còn biểu tượng (có aria-label), để tên "Khoan Đã" không bị cắt. */}
-                 <button onClick={() => { if (isLoggedIn) { void dangXuat(); } else { setView('login'); } }} aria-label={isLoggedIn ? t("Đăng xuất") : t("Đăng nhập")} className="min-h-[44px] min-w-[44px] flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white px-3 rounded-xl font-bold text-[14px] transition-colors active:scale-[0.98]">
+                 <button onClick={() => { if (isLoggedIn) { void dangXuat(); } else { setView('login'); } }} aria-label={isLoggedIn ? t("Đăng xuất") : t("Đăng nhập")} className="nut-tim min-h-[44px] min-w-[44px] flex items-center justify-center gap-1.5 px-3 rounded-[28px] font-bold text-[14px]">
                    {isLoggedIn ? <><LogOut className="w-4 h-4" /> <span className="hidden min-[400px]:inline text-[14px]">{t("Đăng xuất")}</span></> : <><UserCircle className="w-4 h-4" /> <span className="hidden min-[400px]:inline text-[14px]">{t("Đăng nhập")}</span></>}
                  </button>
               </div>
@@ -2505,86 +2521,34 @@ function bipGhiAm(batDau: boolean) {
 }
 
 /**
- * ══════════════ BỐN SẮC CỦA BỐN NÚT MÀN GỌN — 23/9/2026 ══════════════
+ * ══════════════ NÚT CỦA MÀN GỌN — sắc 23–24/9/2026, dựng lại bằng kính 27/12/2026 ══════════════
  *
- * Người dùng yêu cầu: "màu tím kia thì cho giống với màu thanh taskbar". Nên nút
- * "Nói" lấy ĐÚNG dải màu của thanh điều hướng dưới (`from-[#9e76ea] via-[#ad8af0]
- * to-[#9e76ea]`, xem khối `!sieuDonGian` ở trên), không pha thêm bậc nào.
- *
- * ⚠️ NHƯNG CHỮ TRÊN NÓ LÀ MỰC ĐẬM, KHÔNG PHẢI CHỮ TRẮNG. Đo: chữ trắng trên dải
- * này chỉ đạt 3,37:1 ở stop tối nhất và 2,68:1 ở giữa — dưới sàn 4.5:1 (§4.4).
- * Mực `--color-ink` đạt 5,42:1 ở stop tối nhất. Hợp đồng a11y thắng ảnh thiết kế.
- *
- * Ba nút kia giữ chữ trắng, nên nền phải đủ tối ở MỌI điểm của dải loang, kể cả
- * stop sáng ở giữa: xanh 4,93:1 · đỏ 4,83:1 · tím đêm 9,95:1. Làm sáng stop giữa
- * thêm một bậc là trượt sàn — đo lại trước khi đổi.
- *
- * ⚠️ KHÔNG PHỦ LỚP BÓNG TRẮNG LÊN NỬA TRÊN NÚT như các nút tròn ở trang chủ. Các
- * nút đó không mang chữ; ở đây lớp bóng nằm đè lên chữ và kéo tương phản xuống
- * dưới sàn. Độ bóng chỉ đi bằng một đường sáng 2px ở mép trên (inset).
- */
-const SAC_NUT_GON = {
-  noi: {
-    nen: 'bg-gradient-to-r from-[#9e76ea] via-[#ad8af0] to-[#9e76ea] text-[color:var(--color-ink)] shadow-[0_14px_28px_-12px_rgba(90,30,160,0.6),inset_0_2px_0_rgba(255,255,255,0.4)]',
-    bieuTuong: 'text-[#6d28d9]',
-  },
-  nguoiNha: {
-    nen: 'bg-gradient-to-r from-[#047857] via-[#08805d] to-[#047857] text-white shadow-[0_14px_28px_-12px_rgba(4,120,87,0.65),inset_0_2px_0_rgba(255,255,255,0.25)]',
-    bieuTuong: 'text-[#047857]',
-  },
-  khanCap: {
-    nen: 'bg-gradient-to-r from-[#c81e1e] via-[#dc2626] to-[#c81e1e] text-white shadow-[0_14px_28px_-12px_rgba(220,38,38,0.7),inset_0_2px_0_rgba(255,255,255,0.25)]',
-    bieuTuong: 'text-[#dc2626]',
-  },
-  /*
-   * 24/9/2026 — người dùng: "không thích màu này" (tím than #3d1d8f). Đổi sang xanh
-   * dương — màu người ta gắn với cuộc gọi, và khác hẳn tím / xanh lá / đỏ của ba
-   * nút kia. KHÔNG cam / vàng: trong app đó là màu của mức "Nghi ngờ".
-   * Chữ trắng: #2563eb 5,2:1 · #1d4ed8 6,7:1 — qua sàn 4,5:1 ở mọi điểm gradient.
-   */
-  cuocGoi: {
-    nen: 'bg-gradient-to-r from-[#1d4ed8] via-[#2563eb] to-[#1d4ed8] text-white shadow-[0_14px_28px_-12px_rgba(37,99,235,0.7),inset_0_2px_0_rgba(255,255,255,0.25)]',
-    bieuTuong: 'text-[#2563eb]',
-  },
-} as const;
-
-/**
- * Một nút của màn gọn: viên thuốc bo tròn hẳn, biểu tượng nằm trong một đồng xu
- * trắng ở đầu trái, nhãn canh trái — bốn biểu tượng thẳng một cột, mắt không phải
- * đi tìm chữ bắt đầu ở đâu.
- *
- * ⚠️ ĐỒNG XU ĐỒNG TÂM VỚI ĐẦU TRÒN CỦA NÚT: đệm trái = đệm dọc (`pl-4.5` = `py-4.5`),
- * nên tâm đồng xu trùng tâm nửa vòng tròn ở mọi bậc cỡ chữ — mọi số đều theo rem.
+ * Bốn sắc người dùng đã chọn: tím thanh điều hướng · xanh lá · đỏ · xanh dương (KHÔNG cam / vàng —
+ * đó là màu của mức "Nghi ngờ"). Màu và mép kính nằm ở `.nut-*` trong src/kinh.css, nơi ghi cả số
+ * đo tương phản: tím mang mực đậm, ba màu kia mang chữ trắng.
  *
  * ⚠️ CỠ CHỮ ĐẶT TRÊN <span>, KHÔNG TRÊN <button>. `public/vung-cham-san.css` khai
- * `button { font-size: max(var(--text-xs), 1em) }`, không dùng `@layer`, nên thắng
- * mọi utility Tailwind trên chính thẻ nút. Đo 23/9/2026: bản trước ghi
- * `text-[22px]` lên nút mà nhãn chỉ ra 17px. Đặt bằng rem để đi theo bậc A/A+/A++.
+ * `button { font-size: … }` không dùng `@layer`, nên thắng mọi utility trên chính thẻ nút.
  */
-function NutGon({
-  sac,
-  Icon,
-  onClick,
-  children,
-}: {
-  sac: keyof typeof SAC_NUT_GON,
+function NutGon({ sac, Icon, onClick, kieu = 'o', children }: {
+  sac: 'nut-tim' | 'nut-xanh' | 'nut-do' | 'nut-lam',
   Icon: React.ComponentType<{ size?: number, strokeWidth?: number }>,
   onClick: () => void,
+  /** `lon`: việc chính · `o`: ô vuông, hai ô một hàng · `ngang`: viên thuốc hết bề ngang. */
+  kieu?: 'lon' | 'o' | 'ngang',
   children: React.ReactNode,
 }) {
+  const co = { lon: ['h-20 w-20', 42, 'text-[1.5rem]'], o: ['h-14 w-14', 29, 'text-[1.1875rem]'], ngang: ['h-14 w-14', 29, 'text-[1.3125rem]'] }[kieu] as [string, number, string];
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`w-full flex items-center gap-4 rounded-full border border-white/35 py-4.5 pl-4.5 pr-6 text-left transition-transform duration-150 ease-out active:scale-[0.98] motion-reduce:transition-none ${SAC_NUT_GON[sac].nen}`}
+      className={`${sac} flex w-full items-center ${{ lon: 'flex-col justify-center gap-2.5 rounded-[36px] px-5 py-5', o: 'flex-col justify-center gap-2 rounded-[30px] px-3 py-4', ngang: 'gap-4 rounded-full py-3 pl-3.5 pr-6' }[kieu]}`}
     >
-      <span
-        aria-hidden="true"
-        className={`grid place-items-center w-14 h-14 shrink-0 rounded-full bg-gradient-to-b from-white to-[#f3eefc] shadow-[0_6px_14px_-4px_rgba(30,10,70,0.35),inset_0_-2px_0_rgba(46,16,101,0.08)] ${SAC_NUT_GON[sac].bieuTuong}`}
-      >
-        <Icon size={30} strokeWidth={2.4} />
+      <span aria-hidden="true" className={`giot ${co[0]} ${{ 'nut-tim': 'text-[#5b21b6]', 'nut-xanh': 'text-[#046245]', 'nut-do': 'text-[#b91c1c]', 'nut-lam': 'text-[#1d4ed8]' }[sac]}`}>
+        <Icon size={co[1]} strokeWidth={2.3} />
       </span>
-      <span className="text-[1.3125rem] font-bold">{children}</span>
+      <span className={`font-bold ${co[2]} ${kieu === 'ngang' ? 'text-left' : 'text-center'}`}>{children}</span>
     </button>
   );
 }
@@ -2624,7 +2588,7 @@ function ManSieuDonGian({
       animate={{ opacity: 1 }}
       className="flex-1 flex flex-col w-full relative z-10 px-5 pt-5 pb-5 overflow-y-auto"
     >
-      <div className="flex items-center justify-center gap-2 mb-5 shrink-0">
+      <div className="flex items-center justify-center gap-2 mb-3 shrink-0">
         <img src="/logo.webp" alt="" className="w-9 h-9 object-contain" />
         <span className="text-[22px] font-black text-[#2e1065]">Khoan Đã</span>
       </div>
@@ -2640,14 +2604,14 @@ function ManSieuDonGian({
         đọc mã phải thấy đúng thứ hiện trên màn.
       */}
       {baoDaChuyen && (
-        <div className="mb-4 shrink-0 rounded-[28px] border border-amber-200/80 bg-amber-50 p-4 shadow-[0_12px_28px_-14px_rgba(109,40,217,0.35)]">
+        <div className="kinh mb-4 shrink-0 rounded-[26px] p-4">
           <p className="text-[16px] font-bold text-[color:var(--color-ink)]">
             {t('Đã chuyển sang màn gọn. Bấm "Xem đầy đủ" để quay lại như cũ.')}
           </p>
           <button
             type="button"
             onClick={onTatBao}
-            className="mt-3 w-full rounded-full border border-amber-200 bg-white py-3 font-bold text-[color:var(--color-ink)] shadow-[0_6px_14px_-8px_rgba(120,53,15,0.35)] transition-transform duration-150 ease-out active:scale-[0.98] motion-reduce:transition-none"
+            className="nut-trang mt-3 w-full rounded-full font-bold"
           >
             {t('Đã hiểu')}
           </button>
@@ -2662,51 +2626,35 @@ function ManSieuDonGian({
         `min-h-[96px]` bị ép xuống 55px. Đệm thì không đụng vào thuộc tính đó:
         `py-4.5` hai đầu + đồng xu `h-14` = 5.75rem, tức ~98px ở gốc 17px.
       */}
+      {/*
+        ⚠️ VẪN BỐN VIỆC ("≤ 4 lựa chọn mỗi điểm quyết định", test/man-hinh-khong-trang.test.js).
+        Việc đầu là NÓI: gõ chữ, gửi ảnh và nói đều là kể cho cháu nghe chuyện gì đang xảy ra, nên
+        gộp vào trong màn trợ lý. "Đang bị ai gọi?" là lối vào duy nhất của màn hỏi nhanh ở chế độ
+        gọn (thêm 19/9/2026). "Khẩn cấp" nằm dưới cùng: gần ngón cái nhất.
+
+        Hai ô giữa tự xếp thành một cột khi bậc chữ lớn không đủ chỗ.
+      */}
       <div className="flex flex-col gap-3.5 flex-1 justify-center [&>*]:shrink-0">
-        {/*
-          ⚠️ NÚT ĐẦU LÀ NÓI, KHÔNG PHẢI GÕ — thêm 20/9/2026.
-
-          Chế độ này dựng cho người yếu nhất, nhưng trước hôm nay nó lại là chế độ
-          DUY NHẤT không có đường nói: nút đầu là "Kiểm tin nhắn", tức gõ chữ
-          hoặc gửi ảnh. Bác nào gõ được thì đã không cần màn gọn.
-
-          ⚠️ VẪN BỐN NÚT. Bản đầu thêm nút này thành năm, và hàng rào
-          `test/man-hinh-khong-trang.test.js` chặn lại ngay — trần "chỉ còn vài việc"
-          là lý do tồn tại của cả chế độ này. Nên "Kiểm tin nhắn" không bị xoá mà
-          chuyển vào TRONG màn trợ lý: gõ chữ, gửi ảnh và nói đều là một việc — kể
-          cho cháu nghe chuyện gì đang xảy ra — chỉ khác cách kể.
-        */}
-        <NutGon sac="noi" Icon={Mic} onClick={() => setView('tro_ly')}>
+        <NutGon sac="nut-tim" kieu="lon" Icon={Mic} onClick={() => setView('tro_ly')}>
           {t('Nói cho cháu nghe')}
         </NutGon>
 
-        <NutGon sac="nguoiNha" Icon={PhoneCall} onClick={goiNguoiNha}>
-          {nguoiDauTien?.name ? t('Gọi người nhà') : t('Thêm người thân')}
-        </NutGon>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(8.75rem,100%),1fr))] gap-3.5">
+          <NutGon sac="nut-xanh" Icon={PhoneCall} onClick={goiNguoiNha}>
+            {nguoiDauTien?.name ? t('Gọi người nhà') : t('Thêm người thân')}
+          </NutGon>
+          <NutGon sac="nut-lam" Icon={PhoneIncoming} onClick={() => setView('hoi_nhanh')}>
+            {t('Đang bị ai gọi?')}
+          </NutGon>
+        </div>
 
         <NutGon
-          sac="khanCap"
+          sac="nut-do"
+          kieu="ngang"
           Icon={ShieldAlert}
           onClick={() => (onTriggerEmergency ? onTriggerEmergency() : setView('warning'))}
         >
           {t('Khẩn cấp')}
-        </NutGon>
-
-        {/*
-          ⚠️ NÚT THỨ TƯ, THÊM 19/9/2026 — VÀ NÓ LÀ NÚT SỬA MỘT LỖI, KHÔNG PHẢI
-          MỘT TÍNH NĂNG MỚI.
-
-          Màn hỏi nhanh (`hoi_nhanh`) mang đúng câu §4.1 bắt buộc — "Người ta đang
-          yêu cầu bác làm gì?" — và là màn hợp nhất cho tình huống ĐANG áp điện
-          thoại vào tai. Trước đó lối vào duy nhất của nó nằm trong menu của nút
-          tròn nổi, mà chính chế độ gọn này lại ẩn nút tròn đi. Nghĩa là chế độ
-          dựng cho người yếu nhất là chế độ duy nhất không vào được màn tốt nhất
-          cho họ.
-
-          Bốn nút vẫn nằm trong ngưỡng "≤ 4 lựa chọn mỗi điểm quyết định".
-        */}
-        <NutGon sac="cuocGoi" Icon={PhoneIncoming} onClick={() => setView('hoi_nhanh')}>
-          {t('Đang bị ai gọi?')}
         </NutGon>
       </div>
 
@@ -2714,7 +2662,7 @@ function ManSieuDonGian({
       <button
         type="button"
         onClick={onTat}
-        className="w-full mt-5 shrink-0 rounded-full border-2 border-[#e4d7ff] bg-white font-bold text-[#6d28d9] shadow-[0_8px_18px_-10px_rgba(90,30,160,0.45)] transition-transform duration-150 ease-out active:scale-[0.98] motion-reduce:transition-none"
+        className="w-full mt-4 shrink-0 nut-trang rounded-full font-bold"
       >
         {t('Xem đầy đủ')}
       </button>
@@ -2864,10 +2812,10 @@ function HomeView({
       */}
       <div className="pt-2 sm:pt-4 px-4 sm:px-6 lg:px-8 z-50 flex items-center justify-between gap-3 pointer-events-auto shrink-0 select-none max-w-2xl lg:max-w-none mx-auto w-full">
         {/* Một chạm tới màn cấp cứu. Chữ là việc vừa xảy ra, không phải tên tính năng. */}
-        <button type="button" onClick={() => setView('cap_cuu_60')} className="min-h-[56px] rounded-2xl bg-[#8b0000] px-4 py-2 text-left text-[16px] font-bold leading-snug text-white shadow-sm active:scale-95 transition-transform flex items-center gap-2">
-          <ShieldAlert size={22} aria-hidden="true" className="shrink-0" /><span>{chuTienIch(CAP_CUU, 'NUT_VAO', lang)}</span>
+        <button type="button" onClick={() => setView('cap_cuu_60')} className="nut-do min-h-[56px] rounded-full px-5 py-2 text-left font-bold flex items-center gap-2">
+          <ShieldAlert size={22} aria-hidden="true" className="shrink-0" /><span className="text-[1.0625rem]">{chuTienIch(CAP_CUU, 'NUT_VAO', lang)}</span>
         </button>
-        <button aria-label={t("Cài đặt")} onClick={() => setView('settings')} className="w-14 h-14 sm:w-16 sm:h-16 p-0 flex items-center justify-center bg-white/80 hover:bg-white rounded-2xl shadow-sm backdrop-blur-md active:scale-95 transition-all text-[#6d28d9]">
+        <button aria-label={t("Cài đặt")} onClick={() => setView('settings')} className="kinh-noi w-14 h-14 sm:w-16 sm:h-16 p-0 flex items-center justify-center rounded-full active:scale-95 transition-transform text-[#4c1d95]">
           <Settings size={24} strokeWidth={2.5} />
         </button>
       </div>
@@ -2956,13 +2904,13 @@ function HomeView({
                   <p className="text-[15px] text-[#4b5563] leading-snug">{t("Cảnh báo và kiến thức giúp bác phòng tránh lừa đảo hiệu quả.")}</p>
                </div>
             </div>
-            <button onClick={() => setView('learn')} className="flex items-center gap-1 text-sm font-semibold text-[#7e22ce] bg-white px-4 py-2 rounded-full shadow-sm hover:bg-gray-50">
+            <button onClick={() => setView('learn')} className="nut-trang rounded-[28px] flex items-center gap-1 text-sm font-semibold px-4 py-2">
                {t("Xem tất cả")} <ChevronRight className="w-4 h-4" />
             </button>
          </div>
 
          <div className="grid grid-cols-3 gap-6">
-            <button type="button" className="w-full text-left bg-white rounded-[1.5rem] p-6 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] hover:shadow-[5px_5px_0_#2e1065] transition-shadow relative overflow-hidden group cursor-pointer" onClick={() => setView('learn')}>
+            <button type="button" className="kinh w-full text-left rounded-[1.5rem] p-6 relative overflow-hidden group cursor-pointer" onClick={() => setView('learn')}>
                <div className="inline-block px-3 py-1 bg-red-50 text-red-600 font-bold text-[14px] rounded-full mb-4">{t("Cảnh báo")}</div>
                <h4 className="text-lg font-bold text-[#2e1065] mb-2 leading-tight group-hover:text-[#7e22ce] transition-colors">{t("Chiêu giả danh công an yêu cầu chuyển tiền")}</h4>
                <p className="text-sm text-[#6b7280] line-clamp-3 mb-6">{t("Các đối tượng mạo danh cơ quan chức năng, gây áp lực yêu cầu chuyển tiền để 'xác minh'.")}</p>
@@ -2974,7 +2922,7 @@ function HomeView({
                </div>
             </button>
             
-            <button type="button" className="w-full text-left bg-white rounded-[1.5rem] p-6 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] hover:shadow-[5px_5px_0_#2e1065] transition-shadow relative overflow-hidden group cursor-pointer" onClick={() => setView('learn')}>
+            <button type="button" className="kinh w-full text-left rounded-[1.5rem] p-6 relative overflow-hidden group cursor-pointer" onClick={() => setView('learn')}>
                <div className="inline-block px-3 py-1 bg-orange-50 text-orange-600 font-bold text-[14px] rounded-full mb-4">{t("Thủ đoạn mới")}</div>
                <h4 className="text-lg font-bold text-[#2e1065] mb-2 leading-tight group-hover:text-[#7e22ce] transition-colors">{t("Link nhận quà khuyến mãi đánh cắp tài khoản")}</h4>
                <p className="text-sm text-[#6b7280] line-clamp-3 mb-6">{t("Đường link giả mạo trang uy tín, đánh cắp thông tin đăng nhập và chiếm quyền tài khoản.")}</p>
@@ -2986,7 +2934,7 @@ function HomeView({
                </div>
             </button>
             
-            <button type="button" className="w-full text-left bg-white rounded-[1.5rem] p-6 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] hover:shadow-[5px_5px_0_#2e1065] transition-shadow relative overflow-hidden group cursor-pointer" onClick={() => setView('learn')}>
+            <button type="button" className="kinh w-full text-left rounded-[1.5rem] p-6 relative overflow-hidden group cursor-pointer" onClick={() => setView('learn')}>
                <div className="inline-block px-3 py-1 bg-green-50 text-green-600 font-bold text-[14px] rounded-full mb-4">{t("Mới")}</div>
                <h4 className="text-lg font-bold text-[#2e1065] mb-2 leading-tight group-hover:text-[#7e22ce] transition-colors">{t("Mạo danh người thân nhắn vay gấp")}</h4>
                <p className="text-sm text-[#6b7280] line-clamp-3 mb-6">{t("Kẻ gian chiếm tài khoản mạng xã hội, nhắn tin vay tiền người thân, bạn bè.")}</p>
@@ -3012,11 +2960,10 @@ function HomeView({
             className="flex flex-col items-center gap-1.5 cursor-pointer active:scale-95 transition-transform group pointer-events-auto select-none"
             title={t("Kích hoạt cảnh giác khẩn cấp")}
           >
-            <div className="relative w-16 h-16 sm:w-20 sm:h-20 md:w-22 md:h-22 rounded-full bg-gradient-to-b from-[#f87171] via-[#ef4444] to-[#dc2626] border-[3px] border-white/90 shadow-[0_8px_20px_rgba(239,68,68,0.4),inset_0_2px_6px_rgba(255,255,255,0.7)] flex items-center justify-center text-white overflow-hidden group-hover:scale-105 transition-transform">
-              <div className="absolute top-0 inset-x-0 h-[45%] bg-gradient-to-b from-white/40 to-transparent rounded-t-full pointer-events-none"></div>
+            <div className="nut-do w-[4.5rem] h-[4.5rem] sm:w-20 sm:h-20 rounded-full flex items-center justify-center">
               <ShieldAlert size={28} className="text-white relative z-10 drop-shadow-sm group-hover:scale-110 transition-transform sm:w-8 sm:h-8" />
             </div>
-            <span className="text-[#b91c1c] font-black text-[14px] sm:text-sm md:text-base tracking-tight whitespace-nowrap drop-shadow-2xs">
+            <span className="text-[#991414] font-bold text-[15px] text-center">
               {t("Khẩn cấp")}
             </span>
           </button>
@@ -3038,9 +2985,8 @@ function HomeView({
             <button
               onClick={() => moVaNghe(setView)}
               aria-label={t('Chạm để nói')}
-              className="relative w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full bg-gradient-to-b from-[#b886f8] via-[#8c52f4] to-[#6724d5] border-[3.5px] border-white/90 shadow-[0_10px_25px_rgba(90,30,160,0.35),inset_0_4px_10px_rgba(255,255,255,0.8)] flex flex-col items-center justify-center active:scale-95 transition-transform group overflow-hidden pointer-events-auto"
+              className="qua-mic w-[6.75rem] h-[6.75rem] sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full flex items-center justify-center"
             >
-              <div className="absolute top-0 inset-x-0 h-[45%] bg-gradient-to-b from-white/45 to-transparent rounded-t-full pointer-events-none"></div>
               {/*
                 ⚠️ ĐÃ BỎ THANH SÓNG ÂM DƯỚI MICRO (20/8/2026).
                 Năm vạch nhấp nháy dưới biểu tượng micro trông như đang thu âm,
@@ -3048,8 +2994,8 @@ function HomeView({
                 ứng mô tả trạng thái không có thật thì thà bỏ.
                 Bỏ nó cũng lấy lại chỗ cho biểu tượng và chữ thở ra.
               */}
-              <div className="text-white mt-1.5 mb-0.5 relative z-10 drop-shadow-md">
-                <svg className="w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+              <div className="text-white relative z-10">
+                <svg className="w-11 h-11 md:w-12 md:h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" fill="currentColor"/>
                   <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
                   <line x1="12" x2="12" y1="19" y2="22"/>
@@ -3075,7 +3021,7 @@ function HomeView({
               "Gọi con cái"). Chỉ nút giữa làm khác — và nó là nút có chữ dài nhất.
               Để nhãn ra ngoài thì chữ có cả bề ngang của cột, và cả hàng đồng bộ.
             */}
-            <span className="mt-2 text-[#4c1d95] font-black text-[14px] sm:text-base tracking-wide text-center leading-snug">
+            <span className="mt-2 text-[#3b1a78] font-bold text-[17px] text-center">
               {t("Chạm để nói")}
             </span>
           </div>
@@ -3087,11 +3033,10 @@ function HomeView({
             className="flex flex-col items-center gap-1.5 cursor-pointer active:scale-95 transition-transform group pointer-events-auto select-none"
             title={t("Gọi điện cho con cái")}
           >
-            <div className="relative w-16 h-16 sm:w-20 sm:h-20 md:w-22 md:h-22 rounded-full bg-gradient-to-b from-[#4ade80] via-[#22c55e] to-[#16a34a] border-[3px] border-white/90 shadow-[0_8px_20px_rgba(34,197,94,0.4),inset_0_2px_6px_rgba(255,255,255,0.7)] flex items-center justify-center text-white overflow-hidden group-hover:scale-105 transition-transform">
-              <div className="absolute top-0 inset-x-0 h-[45%] bg-gradient-to-b from-white/40 to-transparent rounded-t-full pointer-events-none"></div>
+            <div className="nut-xanh w-[4.5rem] h-[4.5rem] sm:w-20 sm:h-20 rounded-full flex items-center justify-center">
               <PhoneCall size={26} className="text-white relative z-10 drop-shadow-sm group-hover:scale-110 transition-transform sm:w-7 sm:h-7" />
             </div>
-            <span className="text-[#15803d] font-black text-[14px] sm:text-sm md:text-base tracking-tight whitespace-nowrap drop-shadow-2xs">
+            <span className="text-[#03543a] font-bold text-[15px] text-center">
               {t("Gọi con cái")}
             </span>
           </button>
@@ -3108,7 +3053,7 @@ function HomeView({
               </div>
               <button aria-label={t("Đóng")} 
                 onClick={() => setSelectedImage(null)}
-                className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center bg-white rounded-full text-purple-700 shadow-sm shrink-0"
+                className="nut-trang rounded-full w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center shrink-0"
               >
                 <X size={15} />
               </button>
@@ -3127,7 +3072,7 @@ function HomeView({
           theo, cho cả cụm thở ra.
         */}
         <div className="w-full px-4 sm:px-6 mb-7 sm:mb-8 pointer-events-auto">
-          <div className="relative flex items-center bg-white/95 backdrop-blur-xl rounded-2xl sm:rounded-3xl p-1.5 sm:p-2 pl-3 pr-2 shadow-lg border border-white/60 focus-within:ring-3 ring-[#c084fc]/50 transition-all">
+          <div className="kinh-noi flex items-center rounded-full p-1.5 focus-within:ring-4 ring-[#9e76ea]/40 transition-shadow">
              {/*
                ⚠️ 56px, KHÔNG PHẢI 36px — sửa 19/9/2026.
                Đo trên trình duyệt thật: hộp cũ `w-9 h-9` ra 36,4 × 52,5px. Sàn
@@ -3139,7 +3084,7 @@ function HomeView({
              <button
                type="button"
                onClick={() => fileInputRefMobile.current?.click()}
-               className={`w-14 h-14 flex items-center justify-center rounded-2xl transition-colors shrink-0 ${selectedImage ? 'bg-[#7e22ce] text-white shadow-xs' : 'text-[#6d28d9] hover:bg-[#f3e8ff]'}`}
+               className={`w-14 h-14 flex items-center justify-center rounded-full shrink-0 ${selectedImage ? 'nut-tim' : 'text-[#5b21b6]'}`}
                aria-label={t("Chọn ảnh tình huống")}
                title={t("Chọn ảnh tình huống")}
              >
@@ -3149,8 +3094,9 @@ function HomeView({
                  type="text" 
                  value={inputText}
                  onChange={(e) => setInputText(e.target.value)}
-                 placeholder={t("Bác có thể nói hoặc gõ tin nhắn...")} 
-                 className="flex-1 bg-transparent border-none outline-none px-3 py-2 text-[#311068] placeholder:text-[#311068]/60 font-semibold text-[14px] sm:text-sm md:text-base"
+                 placeholder={t("Gõ chữ...")}
+                 aria-label={t("Bác có thể nói hoặc gõ tin nhắn...")} 
+                 className="flex-1 bg-transparent border-none outline-none px-1.5 py-2 text-[color:var(--color-ink)] placeholder:text-[color:var(--color-placeholder)] placeholder:opacity-100 font-semibold text-[16px]"
                  onKeyDown={(e) => { if(e.key === 'Enter') submitAnalysis(); }}
               />
              <button
@@ -3158,12 +3104,12 @@ function HomeView({
                disabled={isAnalyzing}
                data-vai-tro="nut-chinh"
                aria-label={t("Kiểm tra ngay")}
-               className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#7c3aed] to-[#a855f7] flex items-center justify-center text-white shadow-sm active:scale-95 transition-transform shrink-0 disabled:opacity-50"
+               className="nut-tim w-14 h-14 rounded-full flex items-center justify-center shrink-0"
              >
                 {isAnalyzing ? (
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                 ) : (
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <line x1="22" x2="11" y1="2" y2="13"/>
                     <polygon points="22 2 15 22 11 13 2 9 22 2"/>
                   </svg>
@@ -3181,7 +3127,7 @@ function HomeView({
               initial={{ scale: 0.9, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
- className="w-full max-w-sm bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] flex flex-col"
+ className="kinh w-full max-w-sm rounded-[26px] p-5 flex flex-col"
             >
               <div className="flex items-center justify-between pb-3 border-b border-gray-100 mb-3">
                 <div className="flex items-center gap-2">
@@ -3195,7 +3141,7 @@ function HomeView({
                 </div>
                 <button aria-label={t("Đóng")} 
                   onClick={() => setShowQuickCallModal(false)}
-                  className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center active:scale-95 transition-transform"
+                  className="nut-trang rounded-full w-8 h-8 flex items-center justify-center"
                 >
                   <X size={18} />
                 </button>
@@ -3207,7 +3153,7 @@ function HomeView({
                     <a
                       key={member.id}
                       href={`tel:${member.phone}`}
- className="flex items-center justify-between p-3.5 bg-gradient-to-r from-purple-50 to-green-50/50 hover:from-purple-100 hover:to-green-100/70 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] rounded-2xl active:scale-[0.98] transition-all group"
+ className="nut-trang rounded-[28px] flex items-center justify-between p-3.5 group"
                     >
                       <div className="flex items-center gap-3">
                         {/*
@@ -3247,7 +3193,7 @@ function HomeView({
                 <button
                   type="button"
                   onClick={() => { setShowQuickCallModal(false); setView('hoi_nhanh'); }}
-                  className="mt-2.5 w-full min-h-[52px] rounded-2xl bg-[#6d28d9] text-white font-black text-[15px] px-4 flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-transform"
+                  className="nut-tim mt-2.5 w-full min-h-[52px] rounded-[28px] font-black text-[15px] px-4 flex items-center justify-center gap-2"
                 >
                   <ShieldCheck size={18} aria-hidden="true" />
                   <span>{t("Kiểm tra máy của con")}</span>
@@ -3260,13 +3206,13 @@ function HomeView({
                     setShowQuickCallModal(false);
                     setView('family');
                   }}
-                  className="flex-1 py-2.5 px-3 bg-purple-100 hover:bg-purple-200 text-[#5b21b6] font-bold text-[14px] rounded-2xl transition-colors text-center"
+                  className="nut-trang rounded-[28px] flex-1 py-2.5 px-3 font-bold text-[14px] text-center"
                 >
                   {t("Quản lý danh bạ")}
                 </button>
                 <button
                   onClick={() => setShowQuickCallModal(false)}
-                  className="py-2.5 px-4 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-[14px] rounded-2xl transition-colors"
+                  className="nut-trang rounded-[28px] py-2.5 px-4 font-bold text-[14px]"
                 >
                   {t("Đóng")}
                 </button>
@@ -3877,11 +3823,11 @@ function VoiceView({
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 1.05 }}
       transition={{ duration: 0.3 }}
-      className="flex-1 flex flex-col h-full w-full relative z-10 px-4 sm:px-6 pt-3 pb-5 overflow-y-auto bg-[radial-gradient(circle_at_50%_28%,rgba(196,181,253,0.45),transparent_38%)]"
+      className="flex-1 flex flex-col h-full w-full relative z-10 px-4 sm:px-6 pt-3 pb-5 overflow-y-auto"
     >
       {/* Top Bar */}
       <div className="w-full flex items-center justify-between pt-1 sm:pt-2 mb-2">
-        <button aria-label={t("Quay lại")} onClick={() => { stopRecording(); setView('home'); }} className="w-12 h-12 rounded-full border border-white/80 bg-white/45 backdrop-blur-md flex items-center justify-center text-[#321379] shadow-[0_8px_22px_rgba(109,40,217,0.12)] active:scale-95 transition-transform shrink-0">
+        <button aria-label={t("Quay lại")} onClick={() => { stopRecording(); setView('home'); }} className="nut-ve kinh-noi rounded-full shrink-0 active:scale-95 transition-transform">
           <ArrowLeft size={24} />
         </button>
         <div className="text-center text-[#321379] font-black text-[20px]">{t('Bác kể đi')}</div>
@@ -3889,9 +3835,9 @@ function VoiceView({
           type="button"
           aria-label={t("Kích hoạt cảnh giác khẩn cấp")}
           onClick={() => { stopRecording(); onTriggerEmergency?.(); }}
-          className="w-12 h-12 rounded-full border border-white/80 bg-white/45 backdrop-blur-md flex items-center justify-center text-[#7c3aed] shadow-[0_8px_22px_rgba(109,40,217,0.12)] active:scale-95 transition-transform shrink-0"
+          className="nut-ve kinh-noi rounded-full shrink-0 active:scale-95 transition-transform"
         >
-          <ShieldAlert size={22} />
+          <ShieldAlert size={26} className="text-[#b91c1c]" />
         </button>
       </div>
 
@@ -3984,7 +3930,7 @@ function VoiceView({
             type="button"
             disabled={Boolean(isAnalyzing)}
             onClick={() => audioInputRef.current?.click()}
-            className="min-h-[48px] px-5 py-2.5 rounded-2xl bg-white/85 border border-[#c4b5fd] text-[#4c1d95] font-bold text-[15px] flex items-center gap-2 shadow-sm active:scale-95 transition-transform disabled:opacity-50"
+            className="nut-trang px-5 rounded-full font-bold flex items-center gap-2 disabled:opacity-50"
           >
             <Upload size={18} />
             <span>{t('Tải tệp ghi âm lên')}</span>
@@ -4039,7 +3985,7 @@ function VoiceView({
 
         {/* Live Audio Waveform based on real microphone volume with smooth curves */}
         {isRecording && (
-          <div className="flex items-center justify-center gap-1.5 h-10 px-5 py-1.5 bg-purple-50/90 backdrop-blur-sm rounded-full border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065]/80 shadow-inner my-1">
+          <div className="flex items-center justify-center gap-1.5 h-10 px-5 py-1.5 kinh rounded-full my-1">
             {micVolume.map((height, i) => (
               <motion.div
                 key={i}
@@ -4073,7 +4019,7 @@ function VoiceView({
           value={currentDisplayText}
           onChange={(e) => { setTranscript(e.target.value); setInterimText(''); }}
           placeholder={t('Gõ chữ...')}
-          className="min-w-0 w-full min-h-[56px] rounded-full bg-white/80 border border-white shadow-[0_10px_26px_rgba(109,40,217,0.12)] px-5 text-center text-[17px] text-[#311068] placeholder:text-[#6b5b95] outline-none focus:border-[#c084fc]"
+          className="o-nhap min-w-0 w-full min-h-[56px] rounded-full px-5 text-center text-[17px] outline-none"
         />
       </div>
 
@@ -4096,10 +4042,10 @@ function VoiceView({
         /* Máy nghe nhầm một chữ là đổi cả câu chuyện, nên hỏi lại trước khi kiểm. Muốn sửa thì gõ thẳng vào ô trên. */
         <section aria-label={t('Cháu nghe thế này đã đúng chưa?')} className="mt-auto flex w-full flex-col gap-3 pb-1" data-xac-nhan-nghe>
           <h2 className="text-center text-[22px] font-black leading-snug text-[#321379]">{t('Cháu nghe thế này đã đúng chưa?')}</h2>
-          <button type="button" data-vai-tro="nut-chinh" disabled={isAnalyzing} onClick={() => { setChoXacNhan(false); handleAnalyzeVoice(); }} className="flex min-h-[76px] w-full items-center justify-center gap-3 rounded-[22px] border-2 border-[#2e1065] bg-[#6d28d9] px-4 py-3 text-[22px] font-black leading-snug text-white disabled:opacity-60">
+          <button type="button" data-vai-tro="nut-chinh" disabled={isAnalyzing} onClick={() => { setChoXacNhan(false); handleAnalyzeVoice(); }} className="nut-tim flex min-h-[76px] w-full items-center justify-center gap-3 rounded-[28px] px-4 py-3 text-[22px] font-black leading-snug">
             <CheckCircle2 size={28} aria-hidden="true" className="shrink-0" />{t('Đúng rồi')}
           </button>
-          <button type="button" onClick={() => { transcriptRef.current = ''; setTranscript(''); setInterimText(''); setMessages((p) => p.slice(0, 1)); startRecording(); }} className="flex min-h-[76px] w-full items-center justify-center gap-3 rounded-[22px] border-2 border-[#2e1065] bg-white px-4 py-3 text-[22px] font-black leading-snug text-[#1e1b4b]">
+          <button type="button" onClick={() => { transcriptRef.current = ''; setTranscript(''); setInterimText(''); setMessages((p) => p.slice(0, 1)); startRecording(); }} className="nut-trang flex min-h-[76px] w-full items-center justify-center gap-3 rounded-[28px] px-4 py-3 text-[22px] font-black leading-snug">
             <RotateCcw size={26} aria-hidden="true" className="shrink-0" />{t('Chưa đúng, nghe lại')}
           </button>
         </section>
@@ -4107,16 +4053,9 @@ function VoiceView({
       <div className="w-full flex flex-col gap-2.5 mt-auto pb-1">
         <div className="flex gap-3">
           <button
-            onClick={handleToggle}
-            className="flex-1 min-h-[62px] rounded-full bg-white/75 border border-white shadow-[0_10px_26px_rgba(109,40,217,0.12)] text-[#321379] font-black text-[16px] flex items-center justify-center gap-2 active:scale-[0.98] transition-transform"
-          >
-            <MessageSquare size={21} className="text-[#7c3aed]" />
-            <span>{isRecording ? t("Tạm dừng mic") : t("Bắt đầu ghi âm")}</span>
-          </button>
-          <button
             onClick={() => handleAnalyzeVoice()}
             disabled={isAnalyzing}
-            className="flex-1 min-h-[62px] rounded-full bg-gradient-to-r from-[#8b5cf6] to-[#6d28d9] text-white font-black text-[16px] flex items-center justify-center gap-2 shadow-[0_12px_28px_rgba(124,58,237,0.24)] active:scale-[0.98] disabled:opacity-60 transition-transform"
+            className="nut-tim flex-1 min-h-[62px] rounded-full font-bold flex items-center justify-center gap-2"
           >
             <ShieldCheck size={21} />
             <span>{isAnalyzing ? t("Đang phân tích dữ liệu...") : t("Kiểm tra ngay")}</span>
@@ -4131,7 +4070,7 @@ function VoiceView({
             setMessages([{ id: 1, role: 'assistant', text: 'Cháu nghe đây ạ, Bác cứ kể nhé.' }]);
             messageIdRef.current = 2;
           }}
-          className="self-center text-[14px] font-bold text-[#8065ad] px-3 py-1.5 rounded-full hover:bg-white/60 active:scale-95 transition-all"
+          className="self-center font-bold text-[#4c1d95] px-4 rounded-full"
         >
           <span className="inline-flex items-center gap-1.5"><RotateCcw size={13} />{t("Nói lại từ đầu")}</span>
         </button>
@@ -4209,17 +4148,8 @@ function HistoryView({
       exit={{ opacity: 0, x: -20 }}
       className="flex-1 flex flex-col w-full relative z-10 pt-6 md:pt-16 pb-24 lg:pb-10 px-4 md:px-12 lg:px-16 overflow-y-auto"
     >
-      <div className="md:hidden flex flex-col items-center mb-4">
-         <div className="w-10 h-10 bg-white rounded-2xl flex items-center justify-center mb-1.5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065]">
-            <ShieldAlert size={22} className="text-[#6d28d9]" />
-         </div>
-         <h2 className="text-[22px] font-black text-[#1e1b4b] text-center leading-tight">{t("Lịch sử cảnh báo")}</h2>
-      </div>
+      <h1 className="dau-chinh">{t("Lịch sử")}</h1>
 
-      <div className="hidden md:flex flex-col items-center text-center mb-8 max-w-2xl mx-auto">
-         <h2 className="text-4xl font-black text-[#2e1065] tracking-tight mb-2">{t("Lịch sử cảnh báo & vụ việc")}</h2>
-         <p className="text-lg text-[#6b7280]">{t("Theo dõi các cuộc gọi, tin nhắn hoặc liên kết đáng ngờ đã được phân tích.")}</p>
-      </div>
 
       {/* Tabs */}
       {/*
@@ -4238,23 +4168,23 @@ function HistoryView({
         tiếng Việt dài hơn tiếng Anh ~30%). `flex-auto` chia theo bề rộng chữ
         thật, nên nhãn dài được nhiều chỗ hơn nhãn ngắn.
       */}
-      <div className="flex items-stretch bg-gradient-to-r from-[#9e76ea] via-[#ad8af0] to-[#9e76ea] md:w-[420px] md:mx-auto rounded-full p-[6px] mb-3 border-[2.5px] border-[#2e1065] shadow-[4px_4px_0_#2e1065]">
+      <div className="loc-lich-su kinh flex items-stretch gap-1 md:w-[420px] md:mx-auto rounded-full p-[6px] mb-3">
         <button
           onClick={() => setActiveTab('all')}
-          className={`flex-auto min-h-[44px] px-2 rounded-full font-bold text-[14px] leading-snug transition-all ${activeTab === 'all' ? 'bg-white text-[#6d28d9]' : 'text-white hover:bg-white/20'}`}
+          className={`flex-auto min-h-[44px] px-2 rounded-full font-bold text-[15px] leading-snug ${activeTab === 'all' ? 'nut-tim' : 'text-[#3b1a78]'}`}
         >
           {t("Tất cả")}{historyItems.length > 0 ? ` (${historyItems.length})` : ''}
         </button>
         <button
           onClick={() => setActiveTab('high')}
-          className={`flex-auto min-h-[44px] px-2 rounded-full font-bold text-[14px] leading-snug transition-all ${activeTab === 'high' ? 'bg-red-600 text-white' : 'text-white hover:bg-white/20'}`}
+          className={`flex-auto min-h-[44px] px-2 rounded-full font-bold text-[15px] leading-snug ${activeTab === 'high' ? 'nut-do' : 'text-[#3b1a78]'}`}
         >
           {/* Tab lọc cũng dùng đúng nhãn của catalog — cùng một mức, cùng một chữ. */}
           {tra(NHAN, 'CAO', lang)}{historyItems.filter(i => i.risk === 'CAO').length > 0 ? ` (${historyItems.filter(i => i.risk === 'CAO').length})` : ''}
         </button>
         <button
           onClick={() => setActiveTab('saved')}
-          className={`flex-auto min-h-[44px] px-2 rounded-full font-bold text-[14px] leading-snug transition-all ${activeTab === 'saved' ? 'bg-white text-[#6d28d9]' : 'text-white hover:bg-white/20'}`}
+          className={`flex-auto min-h-[44px] px-2 rounded-full font-bold text-[15px] leading-snug ${activeTab === 'saved' ? 'nut-tim' : 'text-[#3b1a78]'}`}
         >
           {t("Đã lưu")}{historyItems.filter(i => i.saved).length > 0 ? ` (${historyItems.filter(i => i.saved).length})` : ''}
         </button>
@@ -4262,17 +4192,17 @@ function HistoryView({
 
       {/* Search inside history */}
       <div className="w-full max-w-4xl mx-auto mb-3">
-        <div className="bg-white rounded-2xl px-3 py-2 flex items-center gap-2 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] ">
-          <Search size={15} className="text-gray-400" />
+        <div className="kinh rounded-[26px] pl-4 pr-2 flex items-center gap-2">
+          <Search size={22} className="text-[#5b4a86]" />
           <input 
             type="text" 
             value={searchFilter}
             onChange={(e) => setSearchFilter(e.target.value)}
             placeholder={t("Tìm trong lịch sử...")}
-            className="flex-1 bg-transparent text-[14px] text-[#1e1b4b] outline-none font-medium"
+            className="flex-1 bg-transparent text-[16px] text-[#1e1b4b] outline-none font-medium"
           />
           {searchFilter && (
-            <button aria-label={t("Đóng")} onClick={() => setSearchFilter('')} className="text-gray-400 hover:text-gray-600">
+            <button aria-label={t("Đóng")} onClick={() => setSearchFilter('')} className="text-[#5b4a86] hover:text-gray-600">
               <X size={14} />
             </button>
           )}
@@ -4280,15 +4210,15 @@ function HistoryView({
       </div>
 
       {/* History Items List */}
-      <div className="flex flex-col gap-2.5 max-w-4xl mx-auto w-full md:grid md:grid-cols-2">
+      <div className="ds-lich-su gap-2.5 max-w-4xl mx-auto w-full">
         {filteredItems.length === 0 ? (
-          <div className="col-span-2 flex flex-col items-center justify-center py-10 bg-white/70 rounded-3xl border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] text-center p-6">
+          <div className="kinh col-span-2 flex flex-col items-center justify-center py-10 rounded-[26px] text-center p-6">
             <ShieldCheck size={38} className="text-[#c084fc] mb-2 opacity-60" />
             <h4 className="font-bold text-[#1e1b4b] text-[15px] mb-1">{t("Chưa có bản ghi nào")}</h4>
-            <p className="text-[14px] text-gray-500 max-w-xs mb-3">{t("Bác bấm micro hoặc quét ảnh ở trang chủ để kiểm tra an toàn.")}</p>
+            <p className="text-[14px] text-gray-500 max-w-xs mb-3">{t("Những lượt bác kiểm sẽ nằm ở đây.")}</p>
             <button 
               onClick={() => setView('home')} 
-              className="min-h-[52px] px-6 py-2.5 bg-gradient-to-r from-[#9e76ea] via-[#ad8af0] to-[#9e76ea] text-white font-bold rounded-full text-[14px] shadow-sm active:scale-95 transition-transform"
+              className="nut-tim min-h-[52px] px-6 py-2.5 font-bold rounded-full text-[14px]"
             >
               {t("Kiểm tra ngay")}
             </button>
@@ -4301,7 +4231,7 @@ function HistoryView({
               <div 
                 key={item.id}
                 onClick={() => handleOpenItem(item)}
- className="bg-white rounded-2xl p-3 flex gap-3 items-center border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065]/70 hover: hover:border-purple-200 transition-all cursor-pointer group"
+ className="dong-lich-su kinh rounded-[26px] p-3 flex gap-3 items-center cursor-pointer group"
               >
                 <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${isHigh ? 'bg-red-50 text-red-600 border border-red-200' : isSuspicious ? 'bg-amber-50 text-amber-600 border border-amber-200' : 'bg-emerald-50 text-emerald-600 border border-emerald-200'}`}>
                   {item.type === 'call' ? (
@@ -4340,7 +4270,7 @@ function HistoryView({
                   <button 
                     onClick={(e) => toggleSave(item.id, e)}
                     title={item.saved ? t("Bỏ lưu") : t("Lưu")}
-                    className={`p-1.5 rounded-lg transition-colors ${item.saved ? 'text-amber-500 bg-amber-50' : 'text-gray-400 hover:text-purple-600'}`}
+                    className={`grid place-items-center rounded-full ${item.saved ? 'text-[#a15c00]' : 'text-[#5b4a86]'}`}
                   >
                     <Bookmark size={16} fill={item.saved ? "currentColor" : "none"} />
                   </button>
@@ -4362,7 +4292,7 @@ function HistoryView({
         <div className="max-w-4xl mx-auto w-full mt-4 flex justify-end">
           <button 
             onClick={() => setHistoryItems([])}
-            className="text-[14px] text-gray-400 hover:text-red-500 font-semibold flex items-center gap-1 py-1"
+            className="text-[14px] text-[#5b4a86] hover:text-red-500 font-semibold flex items-center gap-1 py-1"
           >
             <Trash2 size={13} /> {t("Xóa toàn bộ")}
           </button>
@@ -4421,22 +4351,12 @@ function FamilyView({
       className="flex-1 flex flex-col w-full relative z-10 pt-6 md:pt-16 pb-24 lg:pb-10 px-4 md:px-12 lg:px-16 overflow-y-auto"
     >
       {/* Mobile Header */}
-      <div className="md:hidden flex flex-col items-center mb-4">
-         <div className="w-11 h-11 bg-gradient-to-tr from-[#8b5cf6] to-[#c084fc] rounded-2xl flex items-center justify-center mb-2 border-[2.5px] border-[#2e1065] shadow-[3px_3px_0_#2e1065]">
-            <BookOpen size={20} className="text-white" fill="currentColor" />
-         </div>
-         <h2 className="text-[22px] font-black text-[#1e1b4b] text-center leading-tight">{t("Gia đình & Người thân")}</h2>
-      </div>
+      <h1 className="dau-chinh">{t("Gia đình")}</h1>
 
-      {/* Desktop Header */}
-      <div className="hidden md:flex flex-col items-center text-center mb-10 relative z-20">
-         <h2 className="text-4xl font-black text-[#2e1065] tracking-tight mb-3">{t("Người thân đồng hành cùng bác")}</h2>
-         <p className="text-lg text-[#6b7280]">{t("Lưu người thân tin cậy để gọi nhanh, nhờ xác minh và nhận hỗ trợ khi cần.")}</p>
-      </div>
 
       <div className="flex flex-col md:flex-row gap-4 md:gap-8 max-w-5xl mx-auto w-full">
         {/* Left Column - Contact List */}
-        <div className="flex-1 bg-transparent md:bg-white md:rounded-[2rem] md:p-6 md:shadow-sm md:border border-white/50">
+        <div className="flex-1 min-w-0">
           {/*
             ⚠️ XẾP DỌC KHI HẸP — ba nút từng ĐÈ LÊN TÊN người thân.
             Hàng ngang gồm tên + "Gọi" + "Báo tin" + thùng rác cần khoảng 420px
@@ -4486,7 +4406,7 @@ function FamilyView({
                 </button>
               );
               return (
-                <div key={member.id} className="bg-white rounded-[20px] p-3.5 flex flex-col sm:flex-row sm:items-center gap-3 border-[2.5px] border-[#2e1065] shadow-[4px_4px_0_#2e1065]">
+                <div key={member.id} className="kinh rounded-[26px] p-3.5 flex flex-col sm:flex-row sm:items-center gap-3">
                   <div className="flex items-start gap-2 flex-1 min-w-0">
                     <div className="flex-1 min-w-0">
                       <h3 className="font-bold text-[#1e1b4b] text-[17px] leading-snug">{member.name}</h3>
@@ -4497,7 +4417,7 @@ function FamilyView({
                   <div className="flex items-center gap-2 shrink-0">
                      <button
                        onClick={() => handleCall(member.phone)}
-                       className="flex-1 sm:flex-none min-h-[52px] px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-full font-bold text-[15px] flex items-center justify-center gap-1.5 border-[2.5px] border-[#064e3b] shadow-[2px_2px_0_#064e3b] active:scale-95 transition-transform"
+                       className="nut-xanh flex-1 sm:flex-none min-h-[52px] px-4 py-2.5 rounded-full font-bold text-[15px] flex items-center justify-center gap-1.5"
                        title={t("Gọi ngay")}
                      >
                         <Phone size={16} className="shrink-0" />
@@ -4505,7 +4425,7 @@ function FamilyView({
                      </button>
                      <button
                        onClick={() => handleSms(member)}
-                       className="flex-1 sm:flex-none min-h-[52px] px-4 py-2.5 bg-gradient-to-r from-[#9e76ea] via-[#ad8af0] to-[#9e76ea] text-white rounded-full font-bold text-[15px] flex items-center justify-center gap-1.5 border-[2.5px] border-[#2e1065] shadow-[2px_2px_0_#2e1065] active:scale-95 transition-transform"
+                       className="nut-tim flex-1 sm:flex-none min-h-[52px] px-4 py-2.5 rounded-full font-bold text-[15px] flex items-center justify-center gap-1.5"
                        title={t("Gửi tin nhắn nhờ hỗ trợ")}
                      >
                         <MessageSquare size={16} className="shrink-0" />
@@ -4517,8 +4437,9 @@ function FamilyView({
               );
             })}
 
-            <button onClick={() => setView('add_family')} className="w-full mt-1 min-h-[56px] py-3 bg-gradient-to-r from-[#9e76ea] via-[#ad8af0] to-[#9e76ea] text-white rounded-full font-bold text-[15px] border-[2.5px] border-[#2e1065] shadow-[4px_4px_0_#2e1065] flex items-center justify-center gap-1.5 active:scale-95 transition-transform">
-               <Plus size={18} strokeWidth={2.5} /> {t("Thêm người thân")}
+            <div className="luoi-o">
+            <button onClick={() => setView('add_family')} className="nut-tim o-viec flex font-bold text-[1.0625rem]">
+               <span className="giot" aria-hidden="true"><Plus size={23} strokeWidth={2.5} /></span> {t("Thêm người thân")}
             </button>
 
             {/*
@@ -4526,6 +4447,7 @@ function FamilyView({
               TỪ chính danh sách này. Thẻ nói thật nút gọi đang trỏ vào ai.
             */}
             <TheDoiPhanUng setView={setView} lang={lang} />
+            </div>
           </div>
         </div>
 
@@ -4535,33 +4457,10 @@ function FamilyView({
              SỐ TỔNG ĐÀI NGÂN HÀNG — để sẵn trong app, bác tự bấm (người dùng chốt
              17/9/2026). Đặt ĐẦU cột: sau một vụ lừa, đây là số bác cần nhất.
            */}
-           <button
-             type="button"
-             onClick={() => setView('so_ngan_hang')}
-             className="w-full min-h-[56px] bg-white rounded-[20px] p-3.5 border-[2.5px] border-[#2e1065] shadow-[4px_4px_0_#2e1065] flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
-           >
-             <span className="w-11 h-11 rounded-2xl bg-sky-100 border-2 border-[#2e1065] flex items-center justify-center text-sky-900 shrink-0">
-               <Landmark size={22} aria-hidden="true" />
-             </span>
-             <span className="flex-1 min-w-0">
-               <span className="block font-black text-[16px] text-[#1e1b4b] leading-snug">{tra(SO_NGAN_HANG, 'TIEU_DE', lang)}</span>
-               <span className="block text-[14px] text-slate-600 leading-snug mt-0.5">{tra(SO_NGAN_HANG, 'MO_TA_THE', lang)}</span>
-             </span>
-             <ChevronRight size={20} className="text-sky-800 shrink-0" aria-hidden="true" />
-           </button>
-           <div className="bg-white rounded-[20px] p-4 border-[2.5px] border-[#2e1065] shadow-[4px_4px_0_#2e1065]">
-              <div className="flex items-center justify-between mb-2.5 gap-2">
-                <h3 className="text-[15px] font-black text-[#2e1065] flex items-center gap-1.5">
-                  <Zap className="w-4 h-4 text-red-600 shrink-0" />
-                  {t("Số khẩn cấp")}
-                </h3>
-                <span className="text-[14px] font-bold text-purple-800 bg-purple-100 px-2.5 py-0.5 rounded-full border-2 border-[#2e1065] shrink-0">
-                  {lang === 'en' ? 'Global' : 'Việt Nam'}
-                </span>
-              </div>
-              
-              {/*
-                ⚠️ MỘT CỘT, KHÔNG `truncate`, VÀ CHỈ BA SỐ.
+           <NhomHang>
+             <HangMuc Icon={Landmark} nhan={tra(SO_NGAN_HANG, 'TIEU_DE', lang)} onClick={() => setView('so_ngan_hang')} />
+             {/*
+                ⚠️ KHÔNG `truncate`, VÀ CHỈ BA SỐ. (28/12/2026: mỗi số một ô, tên xuống dòng trong ô.)
 
                 Bản trước xếp 4 số thành lưới 2 cột rồi cắt cụt chữ bằng
                 `truncate`. Ảnh người dùng gửi 20/8/2026: "Emergen…",
@@ -4571,47 +4470,26 @@ function FamilyView({
                 `truncate` không phải cách bớt chữ, nó là cách GIẤU chữ. Muốn
                 bớt thì bớt SỐ MỤC, không bớt chữ của từng mục.
 
-                Ba số một cột, mỗi hàng đủ rộng để tên hiện nguyên vẹn và tự
+                Mỗi ô để tên hiện nguyên vẹn và tự
                 xuống dòng khi cần — tiếng Việt dài hơn tiếng Anh ~30% (§4.5)
                 nên phải chừa chỗ xuống dòng, không được nowrap.
               */}
-              <div className="flex flex-col gap-2">
-                 {topEmergencies.slice(0, 3).map((item) => (
-                   <button
-                     key={item.id}
-                     onClick={() => handleCall(item.phone.replace(/[^0-9+]/g, ''))}
-                     className="flex items-center gap-3 p-3 min-h-[52px] rounded-2xl bg-purple-50 hover:bg-purple-100 text-left transition-all border-2 border-[#2e1065] shadow-[2px_2px_0_#2e1065] active:scale-95 group"
-                   >
-                      <div className="w-11 h-11 bg-purple-600 text-white rounded-2xl flex items-center justify-center font-black text-[14px] shrink-0 border-2 border-[#2e1065] group-hover:bg-red-600 transition-colors">
-                         {item.phone.length > 5 ? 'SOS' : item.phone}
-                      </div>
-                      <h4 className="flex-1 font-bold text-[#1e1b4b] text-[15px] leading-snug">{item.name}</h4>
-                      <PhoneCall size={18} className="text-purple-700 shrink-0" />
-                   </button>
-                 ))}
-              </div>
-
-              {/* Link to Full Learn & Hotline View */}
-              <button
-                onClick={() => setView('learn')}
-                className="w-full mt-3 py-2.5 px-3.5 min-h-[52px] bg-amber-100 border-[2.5px] border-[#2e1065] shadow-[2px_2px_0_#2e1065] text-[#2e1065] rounded-full font-bold text-[15px] flex items-center justify-between active:scale-95 transition-all"
-              >
-                <div className="flex items-center gap-2">
-                  <BookOpen size={16} className="text-amber-600 shrink-0" />
-                  <span>{t('Xem tất cả')}</span>
-                </div>
-                <ChevronRight size={16} className="text-purple-600" />
-              </button>
-           </div>
-
-           <div className="bg-purple-50 rounded-[20px] p-3.5 border-[2.5px] border-[#2e1065] shadow-[4px_4px_0_#2e1065] flex items-center gap-2.5">
-              <ShieldCheck className="w-6 h-6 text-[#7e22ce] shrink-0" />
-              <p className="text-[14px] text-purple-900 font-semibold leading-snug">
+             {topEmergencies.slice(0, 3).map((item) => (
+               <HangMuc
+                 key={item.id}
+                 Icon={PhoneCall}
+                 sac="#a11212"
+                 nhan={item.phone.length > 5 || item.name.includes(item.phone) ? item.name : `${item.name} · ${item.phone}`}
+                 onClick={() => handleCall(item.phone.replace(/[^0-9+]/g, ''))}
+               />
+             ))}
+             <HangMuc Icon={BookOpen} nhan={t('Xem tất cả')} onClick={() => setView('learn')} />
+           </NhomHang>
+           <p className="px-4 text-center text-[14px] font-medium text-[color:var(--color-ink-2)]">
                 {/* Bỏ "bảo mật tuyệt đối" (24/9/2026): không hệ thống nào hứa được "tuyệt đối",
                     và số của con cháu đã ghép có đi qua máy chủ — chỉ nói điều có thật. */}
                 {t("Danh sách này lưu trên máy của bác.")}
               </p>
-           </div>
         </div>
       </div>
     </motion.div>
@@ -4658,18 +4536,12 @@ function AccountView({ setView, t, hoSo, onDangXuat, onLuuTen }: {
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -20 }}
-      className="absolute inset-0 z-50 bg-[#f8f4ff] flex flex-col items-center justify-start overflow-hidden px-6 pt-12"
+      className="absolute inset-0 z-50 nen-kinh flex flex-col items-center justify-start overflow-y-auto [&>*]:shrink-0 px-5 pt-5 pb-24"
     >
-      <button aria-label={t("Quay lại")} 
-        onClick={() => setView('profile')}
-        className="absolute top-6 left-6 p-2 bg-white/60 rounded-full shadow-sm text-[#6d28d9] active:scale-95 transition-all"
-      >
-        <ChevronLeft size={24} />
-      </button>
-      <h2 className="text-3xl font-black text-[#3b1d7d] mt-2 mb-10">{t("Tài khoản")}</h2>
+      <div className="w-full max-w-[360px]"><DauMan ve={() => setView('profile')} nhanVe={t("Quay lại")} tieuDe={t("Tài khoản")} /></div>
       
       <div className="w-full max-w-[360px] flex flex-col gap-4">
-         <div className="bg-white rounded-[20px] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065]">
+         <div className="kinh rounded-[26px] p-5">
             <h3 className="font-bold text-[#1e1b4b] mb-4 text-[16px]">{t("Thông tin cá nhân")}</h3>
             {/*
               ⚠️ HAI DÒNG NÀY TỪNG LÀ CHỮ CỨNG: "Bác An" và "0987 *** 321".
@@ -4684,7 +4556,7 @@ function AccountView({ setView, t, hoSo, onDangXuat, onLuuTen }: {
                 </p>
                 <button
                   onClick={() => setView('login')}
-                  className="w-full min-h-[52px] px-4 bg-gradient-to-r from-[#9e76ea] via-[#ad8af0] to-[#9e76ea] text-white rounded-full font-extrabold text-[16px] border-[2.5px] border-[#2e1065] shadow-[3px_3px_0_#2e1065] active:scale-95 transition-transform"
+                  className="nut-tim w-full min-h-[52px] px-4 rounded-full font-extrabold text-[16px]"
                 >
                   {t("Đăng nhập")}
                 </button>
@@ -4699,12 +4571,12 @@ function AccountView({ setView, t, hoSo, onDangXuat, onLuuTen }: {
                       value={ten}
                       onChange={(e) => { setTen(e.target.value); setXong(false); }}
                       maxLength={60}
-                      className="flex-1 min-h-[52px] px-3 rounded-2xl border-2 border-purple-200 bg-white text-[15px] font-bold text-[#1e1b4b] focus:outline-none focus:border-[#7c3aed]"
+                      className="o-nhap flex-1 min-h-[52px] px-3 rounded-[22px] text-[15px] font-bold"
                     />
                     <button
                       onClick={() => void luuTen()}
                       disabled={dangLuu || !ten.trim() || ten.trim() === hoSo.ten}
-                      className="min-h-[52px] px-4 bg-[#7c3aed] text-white rounded-2xl font-bold text-[15px] disabled:opacity-40 active:scale-95 transition-transform"
+                      className="nut-tim min-h-[52px] px-4 rounded-[28px] font-bold text-[15px]"
                     >
                       {dangLuu ? '…' : t("Lưu")}
                     </button>
@@ -4728,7 +4600,7 @@ function AccountView({ setView, t, hoSo, onDangXuat, onLuuTen }: {
             )}
          </div>
          
-         <button onClick={() => { void onDangXuat().then(() => setView('home')); }} className="w-full min-h-[56px] px-4 bg-white text-[#ef4444] rounded-[20px] font-bold text-[16px] border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] active:bg-[#fef2f2] transition-colors mt-4">
+         <button onClick={() => { void onDangXuat().then(() => setView('home')); }} className="nut-trang w-full min-h-[56px] px-4 text-[#ef4444] rounded-[28px] font-bold text-[16px] mt-4">
            {t("Đăng xuất")}
          </button>
       </div>
@@ -4803,7 +4675,7 @@ function BongBongNoiNative({ t }: { t: any }) {
   };
 
   return (
-    <div className="w-full max-w-[420px] bg-white rounded-[26px] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-5">
+    <div className="kinh w-full max-w-[420px] rounded-[26px] p-5 mb-5">
       <h3 className="font-black text-[16px] text-[#311068] mb-1 flex items-center gap-2">
         <Sparkles size={18} className="text-[#6d28d9]" />
         {t('Nút tròn nổi trên màn hình')}
@@ -4820,7 +4692,7 @@ function BongBongNoiNative({ t }: { t: any }) {
           </div>
           <button
             onClick={() => { void tatBongBong().then(doLai); }}
-            className="w-full min-h-[52px] py-3 px-4 bg-white hover:bg-slate-50 active:scale-95 text-slate-700 font-bold rounded-2xl text-[15px] border-2 border-slate-300 transition-all"
+            className="nut-trang rounded-[28px] w-full min-h-[52px] py-3 px-4 font-bold text-[15px]"
           >
             {t('Tắt nút tròn')}
           </button>
@@ -4829,14 +4701,14 @@ function BongBongNoiNative({ t }: { t: any }) {
         <>
           <button
             onClick={() => { void bat(); }}
-            className="w-full min-h-[56px] py-3.5 px-4 bg-[#7c3aed] hover:bg-[#6d28d9] active:scale-95 text-white font-extrabold rounded-2xl text-[16px] transition-all"
+            className="nut-tim w-full min-h-[56px] py-3.5 px-4 font-extrabold rounded-[28px] text-[16px]"
           >
             {t('Bật nút tròn')}
           </button>
           {(maHong === 'chua_co_quyen' || !coQuyen) && (
             <button
               onClick={() => { void xinQuyenPopup(); }}
-              className="w-full mt-2 p-3 bg-amber-50 border border-amber-300 rounded-2xl text-left"
+              className="nut-trang rounded-[28px] w-full mt-2 p-3 text-left"
             >
               <p className="text-[14px] text-amber-900 leading-snug font-medium">
                 {t('Máy chưa cho phép vẽ đè. Chạm vào đây để mở Cài đặt, tìm dòng Khoan Đã rồi gạt sang bật.')}
@@ -4897,30 +4769,30 @@ function CuaSoNoiNative({ t }: { t: any }) {
   };
 
   return (
-    <div className="w-full max-w-[420px] bg-gradient-to-r from-purple-900 via-indigo-900 to-purple-800 text-white rounded-[26px] p-5 shadow-lg border border-purple-400/50 mb-5 relative overflow-hidden">
+    <div className="kinh w-full max-w-[420px] rounded-[26px] p-5 mb-5">
       <div className="flex items-start gap-2.5 mb-2">
-        <div className="w-9 h-9 rounded-2xl bg-purple-500/30 border border-purple-300/40 flex items-center justify-center text-purple-200 shrink-0">
+        <div className="giot">
           <Maximize2 size={20} />
         </div>
         <div>
-          <h3 className="font-extrabold text-[15px] text-white leading-tight">
+          <h3 className="font-extrabold text-[1.0625rem] text-[color:var(--color-ink)]">
             {t("Dải cảnh báo đè lên màn hình")}
           </h3>
-          <p className="text-[14px] text-purple-200 leading-snug">
+          <p className="text-[14px] text-[color:var(--color-ink-2)] leading-snug">
             {t("Hiện được cả khi bác đang nghe điện thoại.")}
           </p>
         </div>
       </div>
 
-      <p className="text-[14px] text-purple-100/90 leading-relaxed mb-3">
+      <p className="text-[14px] text-[color:var(--color-ink-2)] leading-relaxed mb-3">
         {t("Khi Khoan Đã thấy dấu hiệu nguy hiểm cao, một dải chữ hiện đè lên màn hình bác đang dùng — kể cả màn hình cuộc gọi. Dải này luôn có nút tắt.")}
       </p>
 
       {quyen === 'da_bat' ? (
         <>
-          <div className="flex items-center gap-2 mb-3 p-3 bg-emerald-400/15 border border-emerald-300/40 rounded-2xl">
+          <div className="flex items-center gap-2 mb-3 p-3 bg-emerald-50 border border-emerald-700 rounded-2xl">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
-            <span className="text-[14px] font-extrabold text-emerald-100">{t("Máy bác đã cho phép")}</span>
+            <span className="text-[14px] font-extrabold text-emerald-950">{t("Máy bác đã cho phép")}</span>
           </div>
 
           {/*
@@ -4932,22 +4804,22 @@ function CuaSoNoiNative({ t }: { t: any }) {
             Một trạng thái đúng mà không ai đọc được thì vẫn là một trạng
             thái không dùng được.
           */}
-          <p className="text-[14px] text-purple-100/90 leading-relaxed mb-3">
+          <p className="text-[14px] text-[color:var(--color-ink-2)] leading-relaxed mb-3">
             {t("Không cần bật gì thêm. Từ giờ, mỗi khi Khoan Đã thấy dấu hiệu nguy hiểm cao, dải này tự hiện lên — kể cả khi bác đang ở app khác.")}
           </p>
-          <p className="text-[14px] text-purple-100/90 leading-relaxed mb-3">
+          <p className="text-[14px] text-[color:var(--color-ink-2)] leading-relaxed mb-3">
             {t("Bấm nút dưới đây để xem trước một lần. Khoan Đã sẽ tự thu nhỏ xuống để bác thấy dải nằm ngoài app thật, rồi nó tự tắt sau 5 giây.")}
           </p>
           <button
             onClick={thu}
             disabled={dangThu}
-            className="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 active:scale-95 disabled:opacity-60 text-white font-extrabold rounded-2xl text-[14px] flex items-center justify-center gap-2 shadow-md transition-all"
+            className="nut-xanh w-full py-2.5 font-extrabold rounded-[28px] text-[14px] flex items-center justify-center gap-2"
           >
             <Sparkles size={15} />
             <span>{dangThu ? t("Đang hiện thử…") : t("Xem thử một lần")}</span>
           </button>
           {maHong === 'rom_chan' && (
-            <p className="text-[14px] text-amber-100 bg-amber-900/40 border border-amber-300/40 rounded-2xl px-3 py-2 leading-snug mt-2">
+            <p className="text-[14px] text-amber-950 bg-amber-50 border border-amber-700 rounded-2xl px-3 py-2 leading-snug mt-2">
               {t('Máy đã cho phép vẽ đè, nhưng hệ điều hành vẫn chặn. Máy Xiaomi, Oppo, Vivo, Realme còn một công tắc nữa tên “hiện cửa sổ khi chạy nền” — bác bật luôn dòng đó giúp cháu.')}
             </p>
           )}
@@ -4958,15 +4830,15 @@ function CuaSoNoiNative({ t }: { t: any }) {
          * Gộp hai ca thành một nút "Bật ngay" là đẩy bác đi tìm một thứ không
          * tồn tại trên máy của mình, rồi tự trách là mình làm sai.
          */
-        <div className="p-3.5 bg-white/10 border border-white/20 rounded-2xl">
-          <p className="text-[14px] text-purple-100 leading-relaxed">
+        <div className="p-4 rounded-[24px] bg-[#f1e9ff]">
+          <p className="text-[14px] text-[color:var(--color-ink-2)] leading-relaxed">
             {t("Máy này chưa dùng được dải cảnh báo. Các phần khác của Khoan Đã vẫn chạy bình thường.")}
           </p>
         </div>
       ) : (
         <>
-          <div className="p-3.5 bg-amber-400/15 border border-amber-300/40 rounded-2xl mb-3">
-            <p className="text-[14px] text-amber-100 leading-relaxed">
+          <div className="p-3.5 bg-amber-50 border border-amber-700 rounded-2xl mb-3">
+            <p className="text-[14px] text-amber-950 leading-relaxed">
               {t("Chưa bật. Bấm nút dưới đây, máy sẽ mở màn Cài đặt — bác tìm dòng Khoan Đã rồi gạt sang bật, xong quay lại đây.")}
             </p>
             {/*
@@ -4978,13 +4850,13 @@ function CuaSoNoiNative({ t }: { t: any }) {
               Android không cho đọc trạng thái quyền riêng đó, nên thứ duy nhất
               làm được là NÓI RA thay vì để bác tưởng app hỏng (§4.3).
             */}
-            <p className="text-[14px] text-amber-100/90 leading-relaxed mt-2">
+            <p className="text-[14px] text-amber-950 leading-relaxed mt-2">
               {t("Máy Xiaomi, Oppo, Vivo, Realme còn một công tắc nữa tên “hiện cửa sổ khi chạy nền”. Bác bật luôn cả dòng đó giúp cháu nhé.")}
             </p>
           </div>
           <button
             onClick={() => { void xinQuyenPopup(); }}
-            className="w-full py-2.5 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 active:scale-95 text-[#3b1f00] font-extrabold rounded-2xl text-[14px] flex items-center justify-center gap-2 shadow-md transition-all"
+            className="nut-tim w-full py-2.5 font-bold rounded-[28px] flex items-center justify-center gap-2"
           >
             <Sparkles size={15} />
             <span>{t("Mở Cài đặt để bật")}</span>
@@ -5086,13 +4958,13 @@ function TinDangCho({ t, onAnalyze }: { t: any; onAnalyze?: (text: string) => vo
         <div className="flex gap-2">
           <button
             onClick={() => { const n = tin.noiDung; setTin(null); void xoaTinDaBat(); onAnalyze?.(n); }}
-            className="flex-1 min-h-[52px] py-3 px-4 bg-[#7c3aed] hover:bg-[#6d28d9] active:scale-95 text-white font-extrabold rounded-2xl text-[15px] transition-all"
+            className="nut-tim flex-1 min-h-[52px] py-3 px-4 font-extrabold rounded-[28px] text-[15px]"
           >
             {t('Kiểm tin này')}
           </button>
           <button
             onClick={() => { setTin(null); void xoaTinDaBat(); }}
-            className="min-h-[52px] py-3 px-4 bg-white hover:bg-slate-50 active:scale-95 text-slate-700 font-bold rounded-2xl text-[15px] border-2 border-slate-300 transition-all"
+            className="nut-trang rounded-[28px] min-h-[52px] py-3 px-4 font-bold text-[15px]"
           >
             {t('Bỏ qua')}
           </button>
@@ -5142,7 +5014,7 @@ function DocTinNhanNative({ t, onAnalyze }: { t: any; onAnalyze?: (text: string)
   };
 
   return (
-    <div className="w-full max-w-[420px] bg-white rounded-[26px] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-5">
+    <div className="kinh w-full max-w-[420px] rounded-[26px] p-5 mb-5">
       <h3 className="font-black text-[16px] text-[#311068] mb-1 flex items-center gap-2">
         <Bell size={18} className="text-[#6d28d9]" />
         {t("Tự bắt tin nhắn đến")}
@@ -5191,7 +5063,7 @@ function DocTinNhanNative({ t, onAnalyze }: { t: any; onAnalyze?: (text: string)
           <button
             onClick={kiemTinMoi}
             disabled={dangLay}
-            className="w-full min-h-[52px] px-4 mb-2.5 bg-gradient-to-r from-[#7c3aed] to-[#6d28d9] hover:opacity-95 active:scale-95 disabled:opacity-60 text-white font-extrabold rounded-2xl text-[15px] transition-all"
+            className="nut-tim w-full min-h-[52px] px-4 mb-2.5 font-extrabold rounded-[28px] text-[15px]"
           >
             {dangLay ? t("Đang lấy…") : t("Kiểm tin nhắn mới nhất")}
           </button>
@@ -5202,7 +5074,7 @@ function DocTinNhanNative({ t, onAnalyze }: { t: any; onAnalyze?: (text: string)
           */}
           <button
             onClick={() => { void xoaTinDaBat(); setKhongCoTin(false); }}
-            className="w-full min-h-[52px] px-4 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold rounded-2xl text-[14px] transition-all"
+            className="nut-trang rounded-[28px] w-full min-h-[52px] px-4 font-bold text-[14px]"
           >
             {t("Xoá các tin đã bắt")}
           </button>
@@ -5222,7 +5094,7 @@ function DocTinNhanNative({ t, onAnalyze }: { t: any; onAnalyze?: (text: string)
           </div>
           <button
             onClick={() => { void xinQuyenDocThongBao(); }}
-            className="w-full min-h-[52px] px-4 bg-gradient-to-r from-amber-400 to-orange-400 hover:opacity-95 active:scale-95 text-[#3b1f00] font-extrabold rounded-2xl text-[15px] transition-all"
+            className="nut-vang rounded-[28px] w-full min-h-[52px] px-4 font-extrabold text-[15px]"
           >
             {t("Mở Cài đặt để bật")}
           </button>
@@ -5291,7 +5163,7 @@ function NhacCuocGoiDai({ t, lang }: { t: any; lang: Lang }) {
   };
 
   return (
-    <div className="w-full max-w-[420px] bg-white rounded-[26px] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-5">
+    <div className="kinh w-full max-w-[420px] rounded-[26px] p-5 mb-5">
       <h3 className="font-black text-[16px] text-[#311068] mb-1 flex items-center gap-2">
         <PhoneCall size={18} className="text-[#6d28d9]" />
         {t('Nhắc khi cuộc gọi kéo dài')}
@@ -5322,23 +5194,11 @@ function NhacCuocGoiDai({ t, lang }: { t: any; lang: Lang }) {
         </div>
       )}
 
-      <div className="flex items-center justify-between p-3.5 bg-purple-50 rounded-2xl border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065]">
+      <div className="flex items-center justify-between p-3.5 kinh rounded-[24px]">
         <span className="text-[15px] font-extrabold text-[#311068]">
           {dangBat ? t('Đang trông chừng') : t('Đang tắt')}
         </span>
-        <button
-          onClick={lat}
-          aria-label={dangBat ? t('Tắt nhắc cuộc gọi dài') : t('Bật nhắc cuộc gọi dài')}
-          className={`w-16 h-9 rounded-full transition-colors relative shadow-inner p-1 ${dangBat ? 'bg-emerald-500' : 'bg-slate-300'}`}
-        >
-          <motion.div
-            className="w-7 h-7 bg-white rounded-full shadow-md flex items-center justify-center text-emerald-700"
-            animate={{ x: dangBat ? 28 : 0 }}
-            transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-          >
-            {dangBat ? <CheckCircle2 size={16} /> : null}
-          </motion.div>
-        </button>
+        <CongTac bat={dangBat} onDoi={lat} nhan={dangBat ? t('Tắt nhắc cuộc gọi dài') : t('Bật nhắc cuộc gọi dài')} />
       </div>
 
       {dangBat && !coQuyen && (
@@ -5388,7 +5248,7 @@ function BaoVeNangCaoNative({ t }: { t: any }) {
   };
 
   return (
-    <div className="w-full max-w-[420px] bg-white rounded-[26px] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-5">
+    <div className="kinh w-full max-w-[420px] rounded-[26px] p-5 mb-5">
       <h3 className="font-black text-[16px] text-[#311068] mb-1 flex items-center gap-2">
         <ShieldCheck size={18} className="text-[#6d28d9]" />
         {t('Trợ lý ngân hàng & Lọc tên miền cục bộ')}
@@ -5408,7 +5268,7 @@ function BaoVeNangCaoNative({ t }: { t: any }) {
           <button
             type="button"
             onClick={() => { void xinQuyenUsageStats(); }}
-            className="w-full min-h-[52px] px-4 bg-gradient-to-r from-amber-400 to-orange-400 hover:opacity-95 active:scale-95 text-[#3b1f00] font-extrabold rounded-2xl text-[14px] transition-all"
+            className="nut-vang rounded-[28px] w-full min-h-[52px] px-4 font-extrabold text-[14px]"
           >
             {t('Cấp quyền xem app đang mở')}
           </button>
@@ -5424,25 +5284,10 @@ function BaoVeNangCaoNative({ t }: { t: any }) {
         </div>
       )}
 
-      <div className="p-3.5 bg-purple-50 rounded-2xl border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065]">
+      <div className="p-3.5 kinh rounded-[24px]">
         <div className="flex items-center justify-between gap-3 mb-1.5">
           <span className="text-[15px] font-extrabold text-[#311068]">{t('Lọc tên miền cục bộ (Local DNS VPN)')}</span>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={vpn.dangChay}
-            aria-label={vpn.dangChay ? t('Tắt lọc tên miền cục bộ') : t('Bật lọc tên miền cục bộ')}
-            onClick={() => { void doiVpn(); }}
-            className={`w-16 h-9 rounded-full transition-colors relative shadow-inner p-1 shrink-0 ${vpn.dangChay ? 'bg-emerald-500' : 'bg-slate-300'}`}
-          >
-            <motion.div
-              className="w-7 h-7 bg-white rounded-full shadow-md flex items-center justify-center text-emerald-700"
-              animate={{ x: vpn.dangChay ? 28 : 0 }}
-              transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-            >
-              {vpn.dangChay ? <CheckCircle2 size={16} /> : null}
-            </motion.div>
-          </button>
+          <CongTac bat={vpn.dangChay} onDoi={() => { void doiVpn(); }} nhan={vpn.dangChay ? t('Tắt lọc tên miền cục bộ') : t('Bật lọc tên miền cục bộ')} />
         </div>
         <p className="text-[14px] text-slate-700 leading-snug">
           {vpn.dangChay
@@ -5474,7 +5319,7 @@ function BaoVeNangCaoNative({ t }: { t: any }) {
               if (!ok) setLoiCongLink(true);
             });
           }}
-          className="w-full min-h-[52px] px-4 rounded-2xl border-2 border-[#2e1065] bg-white text-[#2e1065] font-extrabold text-[14px] hover:bg-purple-50 active:scale-95 transition-all"
+          className="nut-trang w-full min-h-[52px] px-4 rounded-[28px] font-extrabold text-[14px]"
         >
           {t('Mở Cài đặt Ứng dụng mặc định')}
         </button>
@@ -5688,16 +5533,19 @@ function NotificationsView({
         ⚠️ ĐỪNG GỠ. Thêm thẻ mới vào màn này thì nó tự động được bảo vệ; gỡ ra
         là lỗi quay lại, và nó quay lại một cách IM LẶNG.
       */
-      className="absolute inset-0 z-50 bg-[#f8f4ff] flex flex-col items-center justify-start overflow-y-auto [&>*]:shrink-0 px-4 sm:px-6 pt-10 pb-28"
+      className="absolute inset-0 z-50 nen-kinh flex flex-col items-center justify-start overflow-y-auto [&>*]:shrink-0 px-4 sm:px-6 pt-10 pb-28"
     >
+      <div className="w-full max-w-[420px]"><DauMan ve={() => setView('profile')} nhanVe={t("Quay lại")} tieuDe={t("Thông báo")} /></div>
+
       {/*
         ⚠️ HƯỚNG DẪN ĐẶT TRƯỚC CÁC CÔNG TẮC, KHÔNG ĐẶT SAU.
         Màn này có ba công tắc và mỗi cái đòi một quyền khác nhau của máy. Không
         có thứ tự thì bác bật cái nào trước cũng được, và cái nào hỏng thì không
         biết vì sao. Ba dòng dưới đây nói đúng thứ tự nên bật, và bật để làm gì.
       */}
-      <div className="w-full max-w-[420px] bg-white rounded-3xl p-4 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-4">
-        <h3 className="text-[16px] font-black text-[#311068] mb-2">{t('Bật theo thứ tự này')}</h3>
+      <details className="kinh w-full max-w-[420px] rounded-[26px] px-4 mb-4">
+        <summary className="cursor-pointer text-[17px] font-bold text-[color:var(--color-ink)]">{t('Bật theo thứ tự này')}</summary>
+        
         <ol className="flex flex-col gap-2">
           {[
             t('Bật dòng nhắc — để mở app nhanh khi có người gọi.'),
@@ -5705,35 +5553,17 @@ function NotificationsView({
             t('Bật đọc thông báo — để kiểm tin nhắn bằng một chạm.'),
           ].map((cau, i) => (
             <li key={i} className="flex items-start gap-2.5">
-              <span className="w-7 h-7 rounded-full bg-[#7c3aed] text-white font-black text-[14px] flex items-center justify-center shrink-0">
+              <span className="nut-tim w-7 h-7 rounded-full font-black text-[14px] flex items-center justify-center shrink-0">
                 {i + 1}
               </span>
-              <span className="text-[14px] text-slate-700 leading-snug">{cau}</span>
+              <span className="text-[16px] text-[color:var(--color-ink)] leading-snug">{cau}</span>
             </li>
           ))}
         </ol>
-        <p className="text-[14px] text-slate-500 leading-snug mt-2.5">
+        <p className="text-[15px] text-[color:var(--color-ink-2)] leading-snug py-3">
           {t('Mỗi lần bật, máy sẽ hỏi một lần. Bác chọn Cho phép rồi quay lại đây.')}
         </p>
-      </div>
-
-      {/* Top Bar */}
-      <div className="w-full max-w-[420px] flex items-center justify-between mb-4">
-        <button 
-          onClick={() => setView('profile')}
-          className="p-2.5 bg-white/80 rounded-2xl shadow-sm text-[#6d28d9] active:scale-95 transition-all flex items-center gap-1 font-bold text-[14px]"
-        >
-          <ChevronLeft size={20} />
-          <span>{t("Quay lại")}</span>
-        </button>
-        <span className="text-[14px] font-extrabold text-purple-700 bg-purple-100 px-3 py-1 rounded-full border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065]">
-          {t("Cài đặt thông báo")}
-        </span>
-      </div>
-
-      <h2 className="text-2xl sm:text-3xl font-black text-[#3b1d7d] mb-1 text-center">
-        {t("Thông báo & Cửa sổ nổi")}
-      </h2>
+      </details>
 
       {/*
         ═════ THẺ NÀY ĐỨNG ĐẦU MÀN — 21/8/2026 ═════
@@ -5752,9 +5582,6 @@ function NotificationsView({
       */}
       {dangChayApk && <BongBongNoiNative t={t} />}
       {dangChayApk && <CuaSoNoiNative t={t} />}
-      <GiaiThich t={t}>
-        <p className="text-[14px] sm:text-sm text-purple-800/80 mb-5 text-center max-w-xs font-medium">{t("Ghim cố định trên khay hệ thống để truy cập tức thì hoặc kích hoạt cảnh giác khi gặp nguy hiểm")}</p>
-      </GiaiThich>
 
       {/* Toast Alert: Notification Sent */}
       <AnimatePresence>
@@ -5787,17 +5614,13 @@ function NotificationsView({
       </AnimatePresence>
       
       {/* 1. Main Ongoing Notification Feature Card */}
-      <div className="w-full max-w-[420px] bg-gradient-to-br from-purple-950 via-indigo-950 to-[#2e1065] rounded-[28px] p-5 sm:p-6 shadow-xl border border-purple-400/40 text-white mb-5 relative overflow-hidden">
-        {/* Glow decoration */}
-        <div className="absolute top-0 right-0 w-36 h-36 bg-purple-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="kinh w-full max-w-[420px] rounded-[26px] p-5 mb-5">
 
         <div className="flex items-start justify-between gap-3 mb-3 relative z-10">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-300/50 flex items-center justify-center text-amber-300 shadow-inner shrink-0">
-              <Zap size={26} className="animate-pulse" />
-            </div>
+            <span className="giot" aria-hidden="true"><Bell size={23} /></span>
             <div>
-              <h3 className="font-black text-lg text-white leading-tight">{t("Nhắc cảnh giác trên thanh thông báo")}</h3>
+              <h3 className="font-bold text-[1.0625rem] text-[color:var(--color-ink)]">{t("Nhắc cảnh giác trên thanh thông báo")}</h3>
               {/*
                 ⚠️ §11 — HAI NƠI CHẠY, HAI KHẢ NĂNG KHÁC NHAU, HAI CÂU KHÁC NHAU.
 
@@ -5811,14 +5634,15 @@ function NotificationsView({
                 nói "luôn ở đó" ở bản web là hứa một thứ không có — và cái sau
                 mới là cái nguy hiểm, vì bác tin có một lối tắt chờ sẵn.
               */}
-              <span className="inline-block text-[14px] text-amber-300 font-bold bg-amber-400/10 px-2 py-0.5 rounded-md border border-amber-300/30 mt-0.5">
+              <span className="block text-[14px] font-medium text-[color:var(--color-ink-2)]">
                 {dangChayApk ? t("Ở lại cả khi đã đóng app") : t("Chỉ hiện khi Khoan Đã còn mở")}
               </span>
             </div>
           </div>
         </div>
 
-        <p className="text-[14px] text-purple-200 leading-relaxed mb-4 relative z-10">
+        <div className="mb-3"><GiaiThich t={t}>
+        <p className="text-[15px] text-[color:var(--color-ink-2)] leading-relaxed">
           {/*
             ⚠️ §11 — NÓI ĐÚNG THỨ `new Notification()` LÀM ĐƯỢC.
             Câu cũ ghi thông báo "luôn ở nguyên trên thanh thông báo, không bị
@@ -5835,6 +5659,7 @@ function NotificationsView({
             ? t("Khi được bật, Khoan Đã giữ một dòng trên thanh thông báo để bác chạm vào là mở được app ngay. Dòng này ở lại kể cả khi app đã đóng.")
             : t("Khi được bật, Khoan Đã hiện một thông báo để bác chạm vào là mở được app ngay. Thông báo này chỉ còn khi Khoan Đã đang mở — đóng trình duyệt là nó mất.")}
         </p>
+        </GiaiThich></div>
 
         {/*
           ⚠️ §4.3 — BẬT HỤT PHẢI NÓI RA, KHÔNG ĐƯỢC IM LẶNG QUAY VỀ TẮT.
@@ -5843,7 +5668,7 @@ function NotificationsView({
           cho quyền gửi thông báo — kèm luôn đường đi tiếp (§6.7).
         */}
         {loiThongBaoNative && (
-          <div className="mt-3 p-3.5 bg-amber-400/15 border border-amber-300/40 rounded-2xl relative z-10">
+          <div className="mt-3 mb-3 p-3.5 bg-amber-50 border border-amber-700 rounded-[20px]">
             {/*
               ⚠️ HAI CA KHÁC NHAU, HAI CÂU KHÁC NHAU — §4.3.
 
@@ -5856,37 +5681,26 @@ function NotificationsView({
               của bác gây ra nó, nên nếu app im lặng gạt công tắc về TẮT thì bác
               sẽ nghĩ mình quên bật — chứ không nghĩ là có thứ gì đó đã tắt nó.
             */}
-            <p className="text-[15px] font-bold text-amber-100 leading-snug">
+            <p className="text-[15px] font-bold text-amber-950 leading-snug">
               {loiThongBaoNative === 'BI_CHAN_SAU_KHI_BAT'
                 ? t("Lối tắt đã tắt mất. Bác bật lại thì nó chưa ở trên thanh thông báo.")
                 : t("Chưa bật được: máy chưa cho Khoan Đã gửi thông báo.")}
             </p>
             <GiaiThich t={t}>
-              <p className="text-[14px] text-amber-200/90 leading-relaxed mt-1">{t("Bác vào Cài đặt của máy › Ứng dụng › Khoan Đã › Thông báo và bật lên, rồi quay lại bấm công tắc này.")}</p>
+              <p className="text-[14px] text-amber-950 leading-relaxed mt-1">{t("Bác vào Cài đặt của máy › Ứng dụng › Khoan Đã › Thông báo và bật lên, rồi quay lại bấm công tắc này.")}</p>
             </GiaiThich>
           </div>
         )}
 
         {/* Master Toggle */}
-        <div className="flex items-center justify-between p-3.5 bg-white/10 rounded-2xl border border-white/15 relative z-10">
+        <div className="flex items-center justify-between gap-3 border-t border-[#7c3aed]/15 pt-2">
           <div className="flex items-center gap-2">
-            <span className={`w-2.5 h-2.5 rounded-full ${pinnedNotification ? 'bg-emerald-400 animate-ping' : 'bg-gray-400'}`}></span>
-            <span className="text-[14px] font-extrabold text-white">
-              {pinnedNotification ? t("Đang BẬT túc trực 24/7") : t("Đang TẮT")}
+            <span className={`w-2.5 h-2.5 rounded-full ${pinnedNotification ? 'bg-emerald-700' : 'bg-slate-500'}`}></span>
+            <span className="text-[16px] font-bold text-[color:var(--color-ink)]">
+              {pinnedNotification ? t("Đang bật") : t("Đang TẮT")}
             </span>
           </div>
-          <button 
-            onClick={togglePinnedNotification}
-            className={`w-16 h-9 rounded-full transition-colors relative shadow-inner p-1 ${pinnedNotification ? 'bg-emerald-500' : 'bg-white/30'}`}
-          >
-            <motion.div 
-              className="w-7 h-7 bg-white rounded-full shadow-md flex items-center justify-center text-emerald-700"
-              animate={{ x: pinnedNotification ? 28 : 0 }}
-              transition={{ type: "spring", stiffness: 500, damping: 30 }}
-            >
-              {pinnedNotification ? <CheckCircle2 size={16} /> : null}
-            </motion.div>
-          </button>
+          <CongTac bat={!!pinnedNotification} onDoi={() => { void togglePinnedNotification?.(); }} nhan={t("Nhắc cảnh giác trên thanh thông báo")} />
         </div>
 
         {/*
@@ -5905,8 +5719,8 @@ function NotificationsView({
           không phải theo localStorage — nên "đang bật" ở đây là đang bật thật.
         */}
         {dangChayApk && pinnedNotification && !loiThongBaoNative && (
-          <div className="mt-3 p-3.5 bg-emerald-400/15 border border-emerald-300/40 rounded-2xl relative z-10">
-            <p className="text-[15px] font-bold text-emerald-100 leading-snug mb-1.5">
+          <div className="mt-3 p-3.5 bg-emerald-50 border border-emerald-700 rounded-[20px]">
+            <p className="text-[15px] font-bold text-emerald-950 leading-snug mb-1.5">
               {t("Dòng nhắc đã được ghim cố định")}
             </p>
             {/*
@@ -5916,13 +5730,13 @@ function NotificationsView({
             */}
             <GiaiThich t={t}>
               <ul className="space-y-1">
-                <li className="text-[14px] text-emerald-50/90 leading-relaxed">
+                <li className="text-[14px] text-emerald-950 leading-relaxed">
                   {t("· Không vuốt mất được, kể cả khi bác bấm Xoá tất cả thông báo.")}
                 </li>
-                <li className="text-[14px] text-emerald-50/90 leading-relaxed">
+                <li className="text-[14px] text-emerald-950 leading-relaxed">
                   {t("· Tắt máy rồi bật lại, Khoan Đã tự đặt nó về chỗ cũ.")}
                 </li>
-                <li className="text-[14px] text-emerald-50/90 leading-relaxed">
+                <li className="text-[14px] text-emerald-950 leading-relaxed">
                   {t("· Muốn bỏ thì gạt công tắc ở ngay trên — luôn tắt được.")}
                 </li>
               </ul>
@@ -5945,21 +5759,19 @@ function NotificationsView({
         người dùng điện thoại một thứ bản web không có (§11).
       */}
       {/* Bản APK: thẻ này đã đưa lên ĐẦU màn — xem chú thích ở trên. */}
-      {!dangChayApk && (
-      <div className="w-full max-w-[420px] bg-gradient-to-r from-purple-900 via-indigo-900 to-purple-800 text-white rounded-[26px] p-5 shadow-lg border border-purple-400/50 mb-5 relative overflow-hidden">
+      {/* Trình duyệt điện thoại không có cửa sổ nổi thì không bày thẻ này ra. */}
+      {!dangChayApk && 'documentPictureInPicture' in window && (
+      <div className="kinh w-full max-w-[420px] rounded-[26px] p-5 mb-5">
         <div className="flex items-start justify-between gap-3 mb-2">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-2xl bg-purple-500/30 border border-purple-300/40 flex items-center justify-center text-purple-200 shrink-0">
-              <Maximize2 size={20} />
-            </div>
+            <span className="giot" aria-hidden="true"><Maximize2 size={22} /></span>
             <div>
-              <h3 className="font-extrabold text-[15px] text-white leading-tight">{t("Cửa sổ nổi — chỉ trên máy tính")}</h3>
-              <p className="text-[14px] text-purple-200">{t("Chrome hoặc Edge trên máy tính. Điện thoại chưa có cửa sổ nổi.")}</p>
+              <h3 className="font-bold text-[1.0625rem] text-[color:var(--color-ink)]">{t("Cửa sổ nổi — chỉ trên máy tính")}</h3>
             </div>
           </div>
         </div>
 
-        <p className="text-[14px] text-purple-100/90 leading-relaxed mb-3">
+        <p className="text-[15px] text-[color:var(--color-ink-2)] leading-relaxed mb-1">
           {/*
             ⚠️ §11 — CỬA SỔ NỔI CHỈ CHẠY TRÊN MÁY TÍNH.
             `documentPictureInPicture` là API thật, và mã đã kiểm tra hỗ trợ
@@ -5984,12 +5796,12 @@ function NotificationsView({
           bố cục vỡ theo kiểu khó lần ra.
         */}
         <GiaiThich t={t}>
-          <p className="text-[14px] text-purple-200/90 leading-relaxed">{t("Trên máy tính, cửa sổ nhỏ này nổi trên các cửa sổ khác để bác bấm nhanh. Trên điện thoại, web chưa làm được việc đó — cần bản cài đặt.")}</p>
+          <p className="text-[14px] text-[color:var(--color-ink-2)] leading-relaxed">{t("Trên máy tính, cửa sổ nhỏ này nổi trên các cửa sổ khác để bác bấm nhanh. Trên điện thoại, web chưa làm được việc đó — cần bản cài đặt.")}</p>
         </GiaiThich>
 
         <button
           onClick={handleLaunchPipFromSettings}
-          className="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 active:scale-95 text-white font-extrabold rounded-2xl text-[14px] flex items-center justify-center gap-2 shadow-md transition-all"
+          className="nut-tim mt-2 w-full py-2.5 font-bold rounded-[28px] text-[14px] flex items-center justify-center gap-2"
         >
           <Sparkles size={15} />
           <span>{t("Mở cửa sổ nổi")}</span>
@@ -6012,107 +5824,37 @@ function NotificationsView({
       {dangChayApk && <BaoVeNangCaoNative t={t} />}
 
       {/* 4. Action Mode Selector */}
-      <div className="w-full max-w-[420px] bg-white rounded-[26px] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-5">
+      <div className="kinh w-full max-w-[420px] rounded-[26px] p-5 mb-5">
         <h3 className="font-black text-[16px] text-[#311068] mb-1 flex items-center gap-2">
           <Sliders size={18} className="text-[#6d28d9]" />
           {t("Chọn hành động khi bấm vào thông báo:")}
         </h3>
-        <GiaiThich t={t}>
-          <p className="text-[14px] text-slate-500 mb-4">{t("Bác có thể tùy chọn để chạm vào sẽ mở ứng dụng hoặc bật ngay cảnh giác khẩn cấp:")}</p>
-        </GiaiThich>
 
-        <div className="space-y-3">
-          {/* Option 1: Dual mode (Recommended) */}
-          <div 
-            onClick={() => setPinnedActionType?.('both')}
-            className={`p-3.5 rounded-2xl border-2 cursor-pointer transition-all flex items-start gap-3 ${
-              pinnedActionType === 'both' 
-                ? 'bg-purple-50/80 border-purple-600 shadow-sm' 
-                : 'bg-gray-50/70 border-gray-200 hover:border-purple-300'
-            }`}
-          >
-            <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center mt-0.5 shrink-0 ${
-              pinnedActionType === 'both' ? 'border-purple-600 bg-purple-600 text-white' : 'border-gray-400'
-            }`}>
-              {pinnedActionType === 'both' && <div className="w-2 h-2 bg-white rounded-full"></div>}
-            </div>
-            <div className="flex-1">
-              <div className="flex items-center gap-1.5 flex-wrap">
-                <span className="font-extrabold text-[14px] text-[#1e1b4b]">{t("Chế độ Kép thông minh")}</span>
-                <span className="text-[14px] font-bold bg-amber-100 text-amber-800 px-2 py-0.2 rounded-full border border-amber-300">{t("Khuyên dùng")}</span>
-              </div>
-              <GiaiThich t={t}>
-                <p className="text-[14px] text-slate-600 mt-1 leading-snug">{t("Trên thông báo có sẵn cả 2 nút: [🏠 Vào App] và [🚨 Báo nguy hiểm SOS] để bác chọn bất cứ lúc nào.")}</p>
-              </GiaiThich>
-            </div>
-          </div>
-
-          {/* Option 2: Quick App Access */}
-          <div 
-            onClick={() => setPinnedActionType?.('app')}
-            className={`p-3.5 rounded-2xl border-2 cursor-pointer transition-all flex items-start gap-3 ${
-              pinnedActionType === 'app' 
-                ? 'bg-purple-50/80 border-purple-600 shadow-sm' 
-                : 'bg-gray-50/70 border-gray-200 hover:border-purple-300'
-            }`}
-          >
-            <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center mt-0.5 shrink-0 ${
-              pinnedActionType === 'app' ? 'border-purple-600 bg-purple-600 text-white' : 'border-gray-400'
-            }`}>
-              {pinnedActionType === 'app' && <div className="w-2 h-2 bg-white rounded-full"></div>}
-            </div>
-            <div className="flex-1">
-              <span className="font-extrabold text-[14px] text-[#1e1b4b] block">{t("Mở ứng dụng ngay (Trang chủ)")}</span>
-              <GiaiThich t={t}>
-                <p className="text-[14px] text-slate-600 mt-1 leading-snug">{t("Chạm vào thông báo sẽ mở ngay màn hình chính Khoan Đã để hỏi trợ lý AI, chụp ảnh quét lừa đảo hoặc kiểm tra tin nhắn.")}</p>
-              </GiaiThich>
-            </div>
-          </div>
-
-          {/* Option 3: Danger / Emergency Alert */}
-          <div 
-            onClick={() => setPinnedActionType?.('danger')}
-            className={`p-3.5 rounded-2xl border-2 cursor-pointer transition-all flex items-start gap-3 ${
-              pinnedActionType === 'danger' 
-                ? 'bg-red-50/80 border-red-600 shadow-sm' 
-                : 'bg-gray-50/70 border-gray-200 hover:border-red-300'
-            }`}
-          >
-            <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center mt-0.5 shrink-0 ${
-              pinnedActionType === 'danger' ? 'border-red-600 bg-red-600 text-white' : 'border-gray-400'
-            }`}>
-              {pinnedActionType === 'danger' && <div className="w-2 h-2 bg-white rounded-full"></div>}
-            </div>
-            <div className="flex-1">
-              <span className="font-extrabold text-[14px] text-[#1e1b4b] block">{t("Mở thẳng màn khẩn cấp (Dừng 60 giây)")}</span>
-              <GiaiThich t={t}>
-                <p className="text-[14px] text-slate-600 mt-1 leading-snug">{t("Chạm vào thông báo là mở ngay màn cảnh báo: nhắc bác đừng chuyển tiền và hiện nút gọi người thân. Khoan Đã không chặn được giao dịch.")}</p>
-              </GiaiThich>
-            </div>
-          </div>
+        <div role="radiogroup" aria-label={t("Chọn hành động khi bấm vào thông báo:")} className="mt-3 luoi-o">
+          {([
+            ['both', t("Cả hai nút (khuyên dùng)")],
+            ['app', t("Mở ứng dụng ngay (Trang chủ)")],
+            ['danger', t("Mở thẳng màn khẩn cấp (Dừng 60 giây)")],
+          ] as const).map(([ma, nhan]) => (
+            <button key={ma} type="button" role="radio" aria-checked={pinnedActionType === ma} onClick={() => setPinnedActionType?.(ma)} className={`${pinnedActionType === ma ? 'nut-tim' : 'nut-trang'} o-viec flex font-bold`}>
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 border-current bg-white/70" aria-hidden="true">{pinnedActionType === ma && <span className="h-3 w-3 rounded-full bg-current" />}</span>
+              <span>{nhan}</span>
+            </button>
+          ))}
         </div>
       </div>
 
       {/* 4. In-App Banner Setting Toggle */}
       {setShowInAppBanner && (
-        <div className="w-full max-w-[420px] bg-white rounded-[24px] p-4 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-5 flex items-center justify-between">
+        <div className="kinh w-full max-w-[420px] rounded-[26px] px-5 py-2 mb-5 flex items-center justify-between">
           <div className="flex flex-col pr-2">
-            <span className="font-bold text-[#1e1b4b] text-[14px]">{t('Hiện dải ghim ở đầu trang web')}</span>
-            <span className="text-[#64748b] text-[14px]">{t('Bật thì thấy dải tím ở đầu trang. Tắt thì chỉ nhận thông báo ngoài máy.')}</span>
+            <span className="font-bold text-[color:var(--color-ink)] text-[1.0625rem]">{t('Hiện dải ghim ở đầu trang web')}</span>
           </div>
           {/* ⚠️ `role="switch"` + `aria-checked`: không có nó thì trình đọc màn hình
               đọc ra "nút" và không nói được đang bật hay tắt — một công tắc mà
               không biết trạng thái thì không dùng được. Đo 19/9/2026: cả ba công
               tắc trong app đều thiếu. */}
-          <button
-            role="switch"
-            aria-checked={!!showInAppBanner}
-            aria-label={t('Hiện dải ghim ở đầu trang web')}
-            onClick={() => setShowInAppBanner(!showInAppBanner)}
-            className={`w-12 h-7 rounded-full relative transition-colors shadow-inner shrink-0 ${showInAppBanner ? 'bg-[#8b5cf6]' : 'bg-gray-300'}`}
-          >
-            <div className={`absolute top-1 w-5 h-5 bg-white rounded-full shadow-sm transition-all ${showInAppBanner ? 'right-1' : 'left-1'}`}></div>
-          </button>
+          <CongTac bat={!!showInAppBanner} onDoi={setShowInAppBanner} nhan={t('Hiện dải ghim ở đầu trang web')} />
         </div>
       )}
 
@@ -6133,7 +5875,7 @@ function NotificationsView({
       */}
       <button
         onClick={handleTestNotification}
-        className="w-full max-w-[420px] min-h-[56px] mb-5 py-3.5 px-4 bg-white hover:bg-purple-50 active:scale-95 text-[#5b21b6] font-bold rounded-2xl text-[15px] flex items-center justify-center gap-2.5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] transition-all"
+        className="nut-trang w-full max-w-[420px] min-h-[56px] mb-5 py-3.5 px-4 text-[#5b21b6] font-bold rounded-[28px] text-[15px] flex items-center justify-center gap-2.5"
       >
         <Bell size={18} className="text-amber-500 shrink-0" />
         <span>{t('Bắn thử một thông báo ra máy')}</span>
@@ -6163,9 +5905,7 @@ function ProfileView({ setView, t, isLoggedIn, hoSo, onDangXuat }: {
       exit={{ opacity: 0, x: -20 }}
       className="flex-1 flex flex-col w-full relative z-10 pt-10 pb-24 px-5 overflow-y-auto"
     >
-      <div className="flex flex-col items-center mb-6">
-         <h2 className="text-[28px] font-black text-[#1e1b4b] text-center">{t("Hồ sơ của bác")}</h2>
-      </div>
+      <h1 className="dau-chinh">{t("Hồ sơ")}</h1>
 
       {/*
         ⚠️ NÚT "ĐĂNG NHẬP" LẤY ĐÚNG DẢI MÀU CỦA THANH ĐIỀU HƯỚNG DƯỚI
@@ -6174,17 +5914,17 @@ function ProfileView({ setView, t, isLoggedIn, hoSo, onDangXuat }: {
         không ăn nhau. Bo tròn hẳn + viền + bóng cứng theo chuẩn màn Gia đình.
       */}
       {!isLoggedIn ? (
-        <div className="flex flex-col items-center justify-center py-12 px-5 bg-white rounded-[24px] border-[2.5px] border-[#2e1065] shadow-[4px_4px_0_#2e1065] mt-4">
+        <div className="kinh flex flex-col items-center justify-center py-12 px-5 rounded-[26px] mt-4">
            <User size={48} className="text-[#a78bfa] mb-4" />
            <p className="text-[#3b1d7d] font-bold text-[18px] mb-2">{t("Chưa có dữ liệu")}</p>
            <p className="text-center text-[#6d28d9] text-[15px] font-medium px-4 mb-6 leading-snug">{t("Vui lòng đăng nhập để xem thông tin")}</p>
-           <button onClick={() => setView('login')} className="min-h-[56px] px-8 py-3 bg-gradient-to-r from-[#9e76ea] via-[#ad8af0] to-[#9e76ea] text-white font-bold text-[16px] rounded-full border-[2.5px] border-[#2e1065] shadow-[2px_2px_0_#2e1065] active:scale-95 transition-all">
+           <button onClick={() => setView('login')} className="nut-tim min-h-[56px] px-8 py-3 font-bold text-[16px] rounded-full">
              {t("Đăng nhập")}
            </button>
         </div>
       ) : (
         <>
-          <div className="bg-white rounded-[28px] p-5 flex gap-5 items-center border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6">
+          <div className="kinh rounded-[26px] p-5 flex gap-5 items-center mb-6">
             <div className="w-[84px] h-[84px] rounded-full bg-[#f3e8ff] overflow-hidden border-[3px] border-[#d8b4fe]">
                {/* Ảnh cục bộ / biểu tượng — không gọi ra máy chủ lạ. Xem CSP `img-src`. */}
                <div className="w-full h-full flex items-center justify-center text-[#7e22ce]">
@@ -6221,9 +5961,9 @@ function ProfileView({ setView, t, isLoggedIn, hoSo, onDangXuat }: {
           </div>
 
           <div className="flex flex-col gap-3">
-             <button type="button" onClick={() => setView('account')} className="w-full text-left bg-white rounded-[20px] p-4 flex items-center justify-between border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] active:bg-[#f8f4ff] cursor-pointer transition-colors">
+             <button type="button" onClick={() => setView('account')} className="kinh w-full text-left rounded-[26px] p-4 flex items-center justify-between cursor-pointer">
                <div className="flex items-center gap-4">
-                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#8b5cf6] to-[#c084fc] flex items-center justify-center text-white shadow-sm">
+                 <div className="giot">
                    <User size={24} fill="currentColor" />
                  </div>
                  <span className="font-bold text-[#1e1b4b] text-[17px]">{t("Tài khoản")}</span>
@@ -6231,9 +5971,9 @@ function ProfileView({ setView, t, isLoggedIn, hoSo, onDangXuat }: {
                <ChevronRight className="text-[#c084fc]" />
              </button>
              
-             <button type="button" onClick={() => setView('privacy')} className="w-full text-left bg-white rounded-[20px] p-4 flex items-center justify-between border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] active:bg-[#f8f4ff] cursor-pointer transition-colors">
+             <button type="button" onClick={() => setView('privacy')} className="kinh w-full text-left rounded-[26px] p-4 flex items-center justify-between cursor-pointer">
                <div className="flex items-center gap-4">
-                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#8b5cf6] to-[#c084fc] flex items-center justify-center text-white shadow-sm">
+                 <div className="giot">
                    <ShieldCheck size={24} fill="currentColor" />
                  </div>
                  <span className="font-bold text-[#1e1b4b] text-[17px]">{t("Quyền riêng tư")}</span>
@@ -6241,9 +5981,9 @@ function ProfileView({ setView, t, isLoggedIn, hoSo, onDangXuat }: {
                <ChevronRight className="text-[#c084fc]" />
              </button>
              
-             <button type="button" onClick={() => setView('notifications')} className="w-full text-left bg-white rounded-[20px] p-4 flex items-center justify-between border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] active:bg-[#f8f4ff] cursor-pointer transition-colors">
+             <button type="button" onClick={() => setView('notifications')} className="kinh w-full text-left rounded-[26px] p-4 flex items-center justify-between cursor-pointer">
                <div className="flex items-center gap-4">
-                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#8b5cf6] to-[#c084fc] flex items-center justify-center text-white shadow-sm">
+                 <div className="giot">
                    <Bell size={24} fill="currentColor" />
                  </div>
                  <span className="font-bold text-[#1e1b4b] text-[17px]">{t("Thông báo")}</span>
@@ -6251,9 +5991,9 @@ function ProfileView({ setView, t, isLoggedIn, hoSo, onDangXuat }: {
                <ChevronRight className="text-[#c084fc]" />
              </button>
              
-             <button type="button" onClick={() => setView('device_data')} className="w-full text-left bg-white rounded-[20px] p-4 flex items-center justify-between border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] active:bg-[#f8f4ff] cursor-pointer transition-colors">
+             <button type="button" onClick={() => setView('device_data')} className="kinh w-full text-left rounded-[26px] p-4 flex items-center justify-between cursor-pointer">
                <div className="flex items-center gap-4">
-                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#8b5cf6] to-[#c084fc] flex items-center justify-center text-white shadow-sm">
+                 <div className="giot">
                    <Database size={24} fill="currentColor" />
                  </div>
                  <span className="font-bold text-[#1e1b4b] text-[17px]">{t("Dữ liệu trên thiết bị")}</span>
@@ -6262,7 +6002,7 @@ function ProfileView({ setView, t, isLoggedIn, hoSo, onDangXuat }: {
              </button>
           </div>
 
-          <button type="button" onClick={() => setView('account')} className="w-full mt-6 py-4 bg-gradient-to-r from-[#8b5cf6] to-[#7c3aed] text-white rounded-[20px] font-bold text-[16px] shadow-lg shadow-[#8b5cf6]/30 flex items-center justify-center gap-2 active:scale-95 transition-transform">
+          <button type="button" onClick={() => setView('account')} className="nut-tim w-full mt-6 py-4 rounded-[28px] font-bold text-[16px] flex items-center justify-center gap-2">
              <Settings size={20} /> {t("Chỉnh sửa hồ sơ")}
           </button>
         </>
@@ -6307,484 +6047,112 @@ function SettingsView({
   sieuDonGian?: boolean,
   setSieuDonGian?: (v: boolean) => void
 }) {
+  const nutChon = (chon: boolean) => `flex-1 rounded-full py-2.5 text-[16px] font-bold ${chon ? 'nut-tim' : 'text-[#4c1d95]'}`;
+  const di = (v: ViewState) => () => setView(v);
   return (
     <motion.div 
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 50 }}
-      className="absolute inset-0 z-50 bg-[#f8f4ff] flex flex-col items-center justify-start overflow-y-auto [&>*]:shrink-0 px-6 pt-12 pb-24"
+      className="absolute inset-0 z-50 nen-kinh overflow-y-auto px-4 pt-5 pb-28"
+      data-man="cai_dat"
     >
-      <button aria-label={t("Quay lại")} 
-        onClick={() => setView('home')}
-        className="absolute top-6 left-6 p-2 bg-white/60 rounded-full shadow-sm text-[#6d28d9] active:scale-95 transition-all"
-      >
-        <ChevronLeft size={24} />
-      </button>
-
-      <h2 className="text-3xl font-black text-[#3b1d7d] mt-2 mb-8">{t("nhan_cai_dat")}</h2>
-
       {/*
-        MẬT KHẨU GIA ĐÌNH — đặt TRÊN CÙNG màn Cài đặt, không chôn xuống dưới.
-
-        Đây là tính năng rẻ nhất và mạnh nhất trong cả app: nó không cần AI,
-        không cần mạng, không xin quyền nào, và là thứ duy nhất ở đây mà một
-        cuộc gọi video giả mặt con cháu không vượt qua được. Thứ tự trên màn
-        hình là một lời phát biểu về mức quan trọng — để nó ở đáy là nói rằng
-        nó phụ.
+        27/12/2026 — 17 thẻ rời (cuộn hơn 3.100px) gộp thành bốn nhóm dòng. Nhóm đầu là thứ bác hay
+        chỉnh nhất; thứ hai là "nhà mình" vì mật khẩu gia đình là lớp chắn duy nhất mà giọng giả,
+        mặt giả không qua được. Đồ của ban giám khảo nằm cuối, gập lại.
       */}
-      <button
-        onClick={() => setView('mat_khau_gia_dinh')}
-        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
-      >
-        <div className="w-12 h-12 rounded-2xl bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-700 shrink-0">
-          <Users size={24} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{t("Mật khẩu gia đình")}</h3>
-          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">
-            {t("Câu chỉ nhà mình biết — chống giả giọng, giả mặt")}
-          </p>
-        </div>
-        <ChevronRight size={20} className="text-emerald-600 shrink-0" />
-      </button>
+      <div className="mx-auto flex w-full max-w-[420px] flex-col gap-5">
+        <DauMan ve={di('home')} nhanVe={t("Quay lại")} veNha tieuDe={t("nhan_cai_dat")} />
 
-      {/*
-        QUY TẮC GIA ĐÌNH — đặt NGAY DƯỚI mật khẩu gia đình, vì cùng một họ:
-        cả hai là thứ nhà mình thống nhất lúc bình tĩnh để dùng lúc hoảng.
-
-        Khác nhau ở chỗ: mật khẩu trả lời câu 'người gọi có đúng là con mình
-        không'; quy tắc trả lời câu 'nhà mình đã hẹn nhau làm gì trong tình
-        huống này'. Quy tắc được đọc lại trên màn cảnh báo, kèm tên người đã
-        cùng đặt — xem `KhoiQuyTac`.
-      */}
-      <button
-        onClick={() => setView('quy_tac_gia_dinh')}
-        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
-      >
-        <div className="w-12 h-12 rounded-2xl bg-indigo-100 border border-indigo-300 flex items-center justify-center text-indigo-700 shrink-0">
-          <ShieldCheck size={24} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{tra(QUY_TAC_KHUNG, 'TIEU_DE', lang)}</h3>
-          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">
-            {t('Câu nhà mình tự đặt, hiện lại đúng lúc có người thúc bác chuyển tiền')}
-          </p>
-        </div>
-        <ChevronRight size={20} className="text-indigo-600 shrink-0" />
-      </button>
-
-      {/*
-        HAI MÀN SAU SỰ CỐ — hồ sơ để cầm đi, và ra-đa để nhìn lại.
-
-        Đặt ở Cài đặt chứ không đặt ở trang chủ: đây là thứ dùng lúc bình tĩnh,
-        không phải lúc đang bị thúc. Trang chủ giữ cho đúng một việc — kiểm.
-      */}
-      <button
-        onClick={() => setView('soi_anh')}
-        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
-      >
-        <div className="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-300 flex items-center justify-center text-sky-900 shrink-0">
-          <FileText size={24} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{tra(SOI_ANH, 'TIEU_DE', lang)}</h3>
-          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">{tra(SOI_ANH, 'MO_TA_MUC', lang)}</p>
-        </div>
-        <ChevronRight size={20} className="text-slate-500 shrink-0" />
-      </button>
-
-      <button
-        onClick={() => setView('kiem_tra_truoc_khi_di')}
-        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
-      >
-        <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-300 flex items-center justify-center text-amber-800 shrink-0">
-          <ShieldAlert size={24} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{t('Kiểm tra trước khi đi & Soi hợp đồng')}</h3>
-          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">
-            {t('Rà soát trước khi đi hội thảo, gặp người lạ, ra ngân hàng hoặc soi hợp đồng giấy')}
-          </p>
-        </div>
-        <ChevronRight size={20} className="text-slate-500 shrink-0" />
-      </button>
-
-      <button
-        onClick={() => setView('ho_so_72h_xuat')}
-        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
-      >
-        <div className="w-12 h-12 rounded-2xl bg-violet-50 border border-violet-300 flex items-center justify-center text-violet-900 shrink-0">
-          <FileText size={24} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{t('Xuất hồ sơ 72 giờ (bản in & JSON)')}</h3>
-          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">
-            {t('Tạo bản in và gói JSON tổng hợp 72 giờ trình báo ngân hàng, công an')}
-          </p>
-        </div>
-        <ChevronRight size={20} className="text-slate-500 shrink-0" />
-      </button>
-
-      <button
-        onClick={() => setView('ho_so_vu_viec')}
-        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
-      >
-        <div className="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-700 shrink-0">
-          <FileText size={24} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{tra(MAN_HO_SO, 'TIEU_DE', lang)}</h3>
-          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">
-            {t('Một tờ để cầm đi ngân hàng hoặc công an')}
-          </p>
-        </div>
-        <ChevronRight size={20} className="text-slate-500 shrink-0" />
-      </button>
-
-      <button
-        onClick={() => setView('ra_da_thu_doan')}
-        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
-      >
-        <div className="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-300 flex items-center justify-center text-slate-700 shrink-0">
-          <Radar size={24} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{tra(MAN_RA_DA, 'TIEU_DE', lang)}</h3>
-          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">
-            {t('Ba mươi ngày qua nhà mình gặp thủ đoạn nào')}
-          </p>
-        </div>
-        <ChevronRight size={20} className="text-slate-500 shrink-0" />
-      </button>
-
-      <button
-        onClick={() => setView('con_cai_giup')}
-        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
-      >
-        <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-700 shrink-0">
-          <Users size={24} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{t('Con cháu cài giúp')}</h3>
-          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">{t('Nối máy, ghi lời nhắn, bật báo cho con — 3 phút')}</p>
-        </div>
-        <ChevronRight size={20} className="text-slate-500 shrink-0" />
-      </button>
-
-      {/*
-        Trang giới thiệu /gioi-thieu (24/9/2026) — viết cho con cháu. `api()` cho ra
-        địa chỉ đầy đủ trong APK (APK chạy bản web đóng gói, không có route máy chủ),
-        đường tương đối trên web. Mở ra ngoài như các link tin báo khác.
-      */}
-      <a
-        href={`${api('/gioi-thieu')}${lang === 'en' ? '' : '?lang=vi'}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
-      >
-        <div className="w-12 h-12 rounded-2xl bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-700 shrink-0">
-          <Globe size={24} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{t('Trang giới thiệu Khoan Đã')}</h3>
-          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">{t('Gửi con cháu đọc trước khi cài giúp')}</p>
-        </div>
-        <ChevronRight size={20} className="text-slate-500 shrink-0" />
-      </a>
-
-      <a
-        href="/?trinhDien=1"
-        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
-      >
-        <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-800 shrink-0">
-          <Sparkles size={24} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{t('Trình diễn 2 máy trực tiếp (BGK)')}</h3>
-          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">{t('Thử ngay 7 kịch bản lừa đảo giữa máy bố mẹ và máy con')}</p>
-        </div>
-        <ChevronRight size={20} className="text-slate-500 shrink-0" />
-      </a>
-
-      <button
-        onClick={() => setView('phong_thu_bgk')}
-        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
-      >
-        <div className="w-12 h-12 rounded-2xl bg-violet-100 border border-violet-300 flex items-center justify-center text-violet-900 shrink-0">
-          <ShieldCheck size={24} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{t('Phòng thử nghiệm BGK trên Web')}</h3>
-          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">{t('Test Server SSE 2 máy, QR + SHA-256, gọi giọng nói & Extension')}</p>
-        </div>
-        <ChevronRight size={20} className="text-slate-500 shrink-0" />
-      </button>
-
-      <button
-        onClick={() => setView('chia_khoa')}
-        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
-      >
-        <div className="w-12 h-12 rounded-2xl bg-violet-50 border border-violet-200 flex items-center justify-center text-violet-700 shrink-0">
-          <KeyRound size={24} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{t('Chìa khoá thứ hai')}</h3>
-          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">{t('Khoản chuyển lớn cần con xác nhận')}</p>
-        </div>
-        <ChevronRight size={20} className="text-slate-500 shrink-0" />
-      </button>
-
-      <button
-        onClick={() => setView('ghep_con_chau')}
-        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
-      >
-        <div className="w-12 h-12 rounded-2xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-700 shrink-0">
-          <Link2 size={24} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{t('Nối với con cháu')}</h3>
-          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">{t('Lấy mã để con cháu nối vào máy bác')}</p>
-        </div>
-        <ChevronRight size={20} className="text-slate-500 shrink-0" />
-      </button>
-
-      <button
-        onClick={() => setView('cong_dong')}
-        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border border-[#e4d4ff] shadow-[0_8px_24px_rgba(91,33,182,0.10)] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
-      >
-        <div className="w-12 h-12 rounded-2xl bg-[#f1e8ff] border border-[#dcc7ff] flex items-center justify-center text-[#7c3aed] shrink-0">
-          <Users size={24} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{t("Cộng đồng cảnh giác")}</h3>
-          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">{t("Chia sẻ ẩn danh để mọi người cùng đề phòng.")}</p>
-        </div>
-        <ChevronRight size={20} className="text-[#8b5cf6] shrink-0" />
-      </button>
-
-      <button
-        onClick={() => setView('gop_y')}
-        className="w-full max-w-[360px] bg-white rounded-3xl p-5 border border-[#e4d4ff] shadow-[0_8px_24px_rgba(91,33,182,0.10)] mb-6 flex items-center gap-3 text-left active:scale-[0.98] transition-transform"
-      >
-        <div className="w-12 h-12 rounded-2xl bg-[#f1e8ff] border border-[#dcc7ff] flex items-center justify-center text-[#7c3aed] shrink-0">
-          <MessageSquare size={24} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <h3 className="font-black text-[16px] text-[#311068] leading-snug">{t("Góp ý cho Khoan Đã")}</h3>
-          <p className="text-[14px] text-slate-600 leading-snug mt-0.5">{t("Cho biết ý kiến để sửa cho dễ dùng hơn.")}</p>
-        </div>
-        <ChevronRight size={20} className="text-[#8b5cf6] shrink-0" />
-      </button>
-
-      {/* Floating Assistive Ball & Outside Mode Card — ẩn khi tối giản. */}
-      {!sieuDonGian && (
-      <div className="w-full max-w-[360px] bg-gradient-to-br from-purple-900 to-indigo-950 rounded-3xl p-5 shadow-md border border-purple-400/30 text-white mb-6">
-        <div className="flex items-center gap-3 mb-3">
-          <div className="w-10 h-10 rounded-2xl bg-purple-500/30 border border-purple-400/40 flex items-center justify-center text-purple-200">
-            <Layers size={22} />
-          </div>
-          <div>
-            {/*
-              ⚠️ §11 — HAI CÂU NÀY TỪNG HỨA MỘT THỨ KHÔNG TỒN TẠI.
-
-              Bản trước ghi "Bóng trợ năng NỔI NGOÀI MÀN HÌNH" và "Chụp ảnh /
-              Quét tức thì KHI Ở APP KHÁC". Nút tròn đó là một phần tử React
-              trong chính trang này — `FloatingQuickAccess.tsx` không gọi một
-              lượt native nào. Đóng app là nó biến mất cùng app.
-
-              Nổi đè lên app khác cần `SYSTEM_ALERT_WINDOW` và một View của
-              Android (`PopupDeManHinh` làm đúng việc đó cho dải cảnh báo). Nút
-              này chưa đi qua đường ấy.
-
-              Hứa sai ở đây không phải lỗi thẩm mỹ: bác đọc xong tin rằng lúc
-              đang ở Zalo mà thấy tin lạ thì có sẵn một nút để chạm. Lúc cần thì
-              không có nút nào — và bác sẽ nghĩ mình bấm sai chỗ.
-            */}
-            <h3 className="font-extrabold text-[15px] text-white">{t("Nút tròn quét nhanh")}</h3>
-            <span className="text-[14px] text-purple-300 font-semibold">{t("Nổi ở góc, trong lúc dùng Khoan Đã")}</span>
-          </div>
-        </div>
-
-        <p className="text-[14px] text-purple-200 leading-relaxed mb-4">
-          {t("Chạm là quét ảnh hoặc mã QR ngay. Chỉ có khi bác đang mở Khoan Đã.")}
-        </p>
-
-        {setShowFloatingBall && (
-          <div className="flex items-center justify-between pt-3 border-t border-white/10 mb-3">
-            <span className="text-[14px] font-bold text-white">
-              {showFloatingBall ? t("Đang bật bóng trợ năng") : t("Đang tắt")}
-            </span>
-            <button
-              role="switch"
-              aria-checked={!!showFloatingBall}
-              aria-label={t('Bóng nổi Khoan Đã')}
-              onClick={() => setShowFloatingBall(!showFloatingBall)}
-              className={`w-12 h-7 rounded-full transition-colors relative p-0.5 ${showFloatingBall ? 'bg-emerald-500' : 'bg-white/30'}`}
-            >
-              <div className={`w-6 h-6 rounded-full bg-white shadow-md transition-transform ${showFloatingBall ? 'translate-x-5' : 'translate-x-0'}`} />
-            </button>
-          </div>
-        )}
-
-        {onOpenOutsideMode && (
-          <button
-            onClick={onOpenOutsideMode}
-            className="w-full py-2.5 bg-white/15 hover:bg-white/25 active:scale-95 text-white rounded-2xl text-[14px] font-bold transition-all flex items-center justify-center gap-2 border border-white/20"
-          >
-            {/*
-              ⚠️ NHÃN NGẮN LẠI. Bản trước là "Thử màn hình khóa / Màn hình ngoài"
-              — tiếng Anh dịch ra "Try Lock Screen / Outside Screen" và vỡ thành
-              hai dòng lệch nhau, thấy trong ảnh người dùng gửi 20/8/2026.
-              Dấu gạch chéo giữa hai cụm dài là chỗ xuống dòng tệ nhất: mắt đọc
-              thành hai lựa chọn, mà thật ra chỉ có một nút.
-            */}
-            <Smartphone size={15} /> {t("Xem thử ngoài app")}
-          </button>
-        )}
-      </div>
-      )}
-
-      {/*
-        ⚠️ ĐẶT NGAY TRÊN CỠ CHỮ, KHÔNG GIẤU DƯỚI ĐÁY.
-        Hai thứ này giải quyết cùng một khó khăn — nhìn không rõ, bấm không trúng
-        — nên người đang tìm cái này thường đang tìm cả cái kia.
-
-        ⚠️ MỘT CÔNG TẮC, KHÔNG PHẢI HAI. Nhánh dev từng dựng riêng "Chế độ tối
-        giản" (ẩn bóng nổi, tin tức) song song với chế độ này trên web. Hai công
-        tắc cho cùng một khó khăn là hai thứ bác phải hiểu — gộp 17/9/2026: bật
-        lên là vừa có màn ba nút to, vừa ẩn bóng nổi và tin tức.
-      */}
-      {setSieuDonGian && (
-        <div className="w-full max-w-[360px] bg-white rounded-3xl p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex-1">
-              <h3 className="text-[17px] font-black text-[#4c1d95] leading-snug">
-                {t('Chế độ siêu đơn giản')}
-              </h3>
-              <p className="text-[14px] text-slate-600 leading-snug mt-1">
-                {t('Một màn hình, ba nút to. Bấm được ngay cả khi tay run.')}
-              </p>
+        <section className="flex w-full flex-col gap-3">
+          <h2 className="-mb-1 px-4 text-[15px] font-bold text-[color:var(--color-ink-2)]">{t('Dễ nhìn, dễ bấm')}</h2>
+          <div className="kinh flex flex-col gap-2 rounded-[26px] p-4">
+            <h3 className="text-[1.0625rem] font-bold text-[color:var(--color-ink)]">{t("nhan_co_chu")}</h3>
+            <div role="group" aria-label={t("nhan_co_chu")} className="flex gap-1 rounded-full bg-[#e9ddff]/80 p-1.5">
+              {([['small', 'nhan_nho'], ['normal', 'nhan_vua'], ['large', 'nhan_lon']] as const).map(([co, nhan]) => (
+                <button key={co} type="button" aria-pressed={fontSize === co} onClick={() => setFontSize(co)} className={nutChon(fontSize === co)}>{t(nhan)}</button>
+              ))}
             </div>
-            <button
-              onClick={() => setSieuDonGian(!sieuDonGian)}
-              role="switch"
-              aria-checked={!!sieuDonGian}
-              aria-label={t('Chế độ siêu đơn giản')}
-              className={`w-14 h-8 rounded-full transition-colors relative p-0.5 shrink-0 ${sieuDonGian ? 'bg-emerald-500' : 'bg-slate-300'}`}
-            >
-              <div className={`w-7 h-7 rounded-full bg-white shadow-md transition-transform ${sieuDonGian ? 'translate-x-6' : 'translate-x-0'}`} />
-            </button>
+            <h3 className="mt-2 text-[1.0625rem] font-bold text-[color:var(--color-ink)]">{t("nhan_ngon_ngu")}</h3>
+            <div role="group" aria-label={t("nhan_ngon_ngu")} className="flex gap-1 rounded-full bg-[#e9ddff]/80 p-1.5">
+              <button type="button" aria-pressed={lang === 'vi'} onClick={() => setLang('vi')} className={nutChon(lang === 'vi')}>{t("nhan_tieng_viet")}</button>
+              <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')} className={nutChon(lang === 'en')}>{t("nhan_english")}</button>
+            </div>
           </div>
-        </div>
-      )}
+          {/*
+            ⚠️ MỘT CÔNG TẮC, KHÔNG PHẢI HAI — gộp 17/9/2026: bật lên là vừa có màn mấy nút to,
+            vừa ẩn bóng nổi và tin tức.
+          */}
+          <div className="luoi-o">
+          {setSieuDonGian && (
+            <div className="kinh o-viec flex">
+              <span className="text-[1.0625rem] font-bold text-[color:var(--color-ink)]">{t('Chế độ siêu đơn giản')}</span>
+              <CongTac bat={!!sieuDonGian} onDoi={setSieuDonGian} nhan={t('Chế độ siêu đơn giản')} />
+            </div>
+          )}
+          {/*
+            ⚠️ §11 — "trong lúc dùng Khoan Đã": bóng này là một phần tử của chính trang, đóng app là
+            mất. Không được viết như thể nó nổi trên app khác.
+          */}
+          {!sieuDonGian && setShowFloatingBall && (
+            <div className="kinh o-viec flex">
+              <span>
+                <span className="block text-[1.0625rem] font-bold text-[color:var(--color-ink)]">{t("Nút tròn quét nhanh")}</span>
+                <span className="block text-[14px] font-medium text-[color:var(--color-ink-2)]">{t("Nổi ở góc, trong lúc dùng Khoan Đã")}</span>
+              </span>
+              <CongTac bat={!!showFloatingBall} onDoi={setShowFloatingBall} nhan={t('Bóng nổi Khoan Đã')} />
+            </div>
+          )}
+          </div>
+        </section>
 
-      <ChonGiongDoc lang={lang} />
+        <ChonGiongDoc lang={lang} />
 
-      <div className="w-full max-w-[360px] bg-white rounded-3xl p-6 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6">
-        <h3 className="text-lg font-bold text-[#4c1d95] mb-3">{t("nhan_co_chu")}</h3>
-        <div className="flex justify-between items-center bg-[#f3e8ff] p-1.5 rounded-2xl">
-          <button
-            onClick={() => setFontSize('small')}
-            className={`flex-1 py-2.5 rounded-2xl font-bold text-[15px] transition-all ${fontSize === 'small' ? 'bg-[#6d28d9] text-white shadow-md' : 'text-[#6d28d9] hover:bg-[#e9d5ff]'}`}
-          >
-            {t("nhan_nho")}
-          </button>
-          <button
-            onClick={() => setFontSize('normal')}
-            className={`flex-1 py-2.5 rounded-2xl font-bold text-[15px] mx-1.5 transition-all ${fontSize === 'normal' ? 'bg-[#6d28d9] text-white shadow-md' : 'text-[#6d28d9] hover:bg-[#e9d5ff]'}`}
-          >
-            {t("nhan_vua")}
-          </button>
-          <button
-            onClick={() => setFontSize('large')}
-            className={`flex-1 py-2.5 rounded-2xl font-bold text-[15px] transition-all ${fontSize === 'large' ? 'bg-[#6d28d9] text-white shadow-md' : 'text-[#6d28d9] hover:bg-[#e9d5ff]'}`}
-          >
-            {t("nhan_lon")}
-          </button>
-        </div>
-      </div>
+        <NhomHang ten={t('Nhà mình')}>
+          <HangMuc Icon={Users} nhan={t("Mật khẩu gia đình")} onClick={di('mat_khau_gia_dinh')} />
+          <HangMuc Icon={ShieldCheck} nhan={tra(QUY_TAC_KHUNG, 'TIEU_DE', lang)} onClick={di('quy_tac_gia_dinh')} />
+          <HangMuc Icon={Link2} nhan={t('Nối với con cháu')} onClick={di('ghep_con_chau')} />
+          <HangMuc Icon={KeyRound} nhan={t('Chìa khoá thứ hai')} onClick={di('chia_khoa')} />
+          <HangMuc Icon={HeartHandshake} nhan={t('Con cháu cài giúp')} onClick={di('con_cai_giup')} />
+        </NhomHang>
 
-      <div className="w-full max-w-[360px] bg-white rounded-3xl p-6 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] mb-6">
-        <h3 className="text-lg font-bold text-[#4c1d95] mb-3">{t("nhan_ngon_ngu")}</h3>
-        <div className="flex justify-between items-center bg-[#f3e8ff] p-1.5 rounded-2xl">
-          <button
-            onClick={() => setLang('vi')}
-            className={`flex-1 py-2.5 rounded-2xl font-bold text-[15px] transition-all ${lang === 'vi' ? 'bg-[#6d28d9] text-white shadow-md' : 'text-[#6d28d9] hover:bg-[#e9d5ff]'}`}
-          >
-            {t("nhan_tieng_viet")}
-          </button>
-          <button
-            onClick={() => setLang('en')}
-            className={`flex-1 py-2.5 rounded-2xl font-bold text-[15px] ml-1.5 transition-all ${lang === 'en' ? 'bg-[#6d28d9] text-white shadow-md' : 'text-[#6d28d9] hover:bg-[#e9d5ff]'}`}
-          >
-            {t("nhan_english")}
-          </button>
-        </div>
-      </div>
+        <NhomHang ten={t('Kiểm và giấy tờ')}>
+          <HangMuc Icon={ImageIcon} nhan={tra(SOI_ANH, 'TIEU_DE', lang)} onClick={di('soi_anh')} />
+          <HangMuc Icon={ShieldAlert} nhan={t('Kiểm tra trước khi đi')} onClick={di('kiem_tra_truoc_khi_di')} />
+          <HangMuc Icon={FileText} nhan={tra(MAN_HO_SO, 'TIEU_DE', lang)} onClick={di('ho_so_vu_viec')} />
+          <HangMuc Icon={Clock} nhan={t('Hồ sơ 72 giờ')} onClick={di('ho_so_72h_xuat')} />
+          <HangMuc Icon={Radar} nhan={tra(MAN_RA_DA, 'TIEU_DE', lang)} onClick={di('ra_da_thu_doan')} />
+          <HangMuc Icon={MessagesSquare} nhan={t("Cộng đồng cảnh giác")} onClick={di('cong_dong')} />
+        </NhomHang>
 
-      {/* Đóng góp mẫu ẩn danh — mặc định TẮT (§12) */}
-      <div className="w-full max-w-[360px] mb-6">
+        <NhomHang ten={t('Ứng dụng')}>
+          <HangMuc Icon={Bell} nhan={t("Thông báo cảnh báo")} phu={pinnedNotification ? t("Đang ghim cố định") : undefined} onClick={di('notifications')} />
+          {onOpenMenu && <HangMuc Icon={LayoutGrid} nhan={t("Menu tác vụ")} onClick={onOpenMenu} />}
+          {/* 29/11/2026 — mở lại hướng dẫn + chế độ thử (components/HuongDan.tsx). */}
+          <HangMuc Icon={BookOpen} nhan={t("Xem lại hướng dẫn")} onClick={() => { ghiHuongDan(KHOA_HD_BAC, true); setView('home'); }} />
+          <HangMuc Icon={MessageSquare} nhan={t("Góp ý cho Khoan Đã")} onClick={di('gop_y')} />
+          {/*
+            Trang giới thiệu /gioi-thieu (24/9/2026) — viết cho con cháu. `api()` cho ra địa chỉ đầy đủ
+            trong APK (APK chạy bản web đóng gói, không có route máy chủ), đường tương đối trên web.
+          */}
+          <HangMuc Icon={Globe} nhan={t('Trang giới thiệu Khoan Đã')} href={`${api('/gioi-thieu')}${lang === 'en' ? '' : '?lang=vi'}`} ngoai />
+          {isLoggedIn
+            ? <HangMuc Icon={LogOut} nhan={t("Đăng xuất")} sac="#a11212" onClick={() => { void onDangXuat(); }} />
+            : <HangMuc Icon={User} nhan={t("Đăng nhập")} onClick={di('login')} />}
+        </NhomHang>
+
+        {/* Đóng góp mẫu ẩn danh — mặc định TẮT (§12) */}
         <DongGopMauAnDanh t={t} lang={lang} phanLoaiPhanHoi="dong_gop_mau" />
-      </div>
 
-      {/* 29/11/2026 — mở lại hướng dẫn + chế độ thử (components/HuongDan.tsx). */}
-      <button
-        type="button"
-        onClick={() => { ghiHuongDan(KHOA_HD_BAC, true); setView('home'); }}
-        className="w-full max-w-[360px] min-h-[56px] mb-6 bg-white rounded-3xl px-6 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] text-left text-[17px] font-bold text-[#4c1d95] flex items-center gap-3"
-      >
-        <BookOpen className="w-5 h-5 shrink-0" aria-hidden="true" />
-        {t("Xem lại hướng dẫn & thử với tin mẫu")}
-      </button>
-
-      <div className="w-full max-w-[360px] mb-6">
-        <div className="bg-white/60 backdrop-blur-sm rounded-3xl border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] flex flex-col overflow-hidden">
-           {onOpenMenu && (
-             <button
-               type="button"
-               onClick={onOpenMenu}
-               aria-label={t("Menu tác vụ")}
-               className="w-full text-left p-5 flex items-center justify-between border-b border-[#e9d5ff] cursor-pointer hover:bg-white/80 active:bg-purple-50 transition-colors"
-             >
-                <span className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-2xl bg-purple-100 flex items-center justify-center text-[#6d28d9]">
-                    <LayoutGrid size={22} />
-                  </span>
-                  <span className="font-bold text-[#311068] text-[16px]">{t("Menu tác vụ")}</span>
-                </span>
-                <ChevronRight size={20} className="text-purple-400" />
-             </button>
-           )}
-           <div 
-             onClick={() => setView('notifications')}
-             className="p-5 flex items-center justify-between border-b border-[#e9d5ff] cursor-pointer hover:bg-white/80 active:bg-purple-50 transition-colors"
-           >
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-purple-100 flex items-center justify-center text-[#6d28d9]">
-                  <Bell size={22} />
-                </div>
-                <div>
-                  <span className="font-bold text-[#311068] text-[16px] block">{t("Thông báo cảnh báo")}</span>
-                  <span className="text-[14px] text-purple-700 font-semibold">
-                    {pinnedNotification ? t("Đang ghim cố định") : t("Tùy chỉnh thông báo")}
-                  </span>
-                </div>
-              </div>
-              <ChevronRight size={20} className="text-purple-400" />
-           </div>
-           
-           {isLoggedIn ? (
-             <button type="button" onClick={() => { void onDangXuat(); }} className="w-full text-left p-5 flex items-center gap-3 cursor-pointer active:bg-red-50 transition-colors">
-                <LogOut size={22} className="text-[#ef4444]" />
-                <span className="font-bold text-[#ef4444] text-[16px]">{t("Đăng xuất")}</span>
-             </button>
-           ) : (
-             <button type="button" onClick={() => setView('login')} className="w-full text-left p-5 flex items-center gap-3 cursor-pointer active:bg-green-50 transition-colors">
-                <User size={22} className="text-[#10b981]" />
-                <span className="font-bold text-[#047857] text-[16px]">{t("Đăng nhập")}</span>
-             </button>
-           )}
-        </div>
+        <details className="kinh rounded-[26px] px-4">
+          <summary className="cursor-pointer text-[1.0625rem] font-bold text-[color:var(--color-ink)]">{t('Dành cho ban giám khảo')}</summary>
+          <div className="luoi-o pb-4">
+            <HangMuc Icon={Sparkles} nhan={t('Trình diễn 2 máy trực tiếp (BGK)')} href="/?trinhDien=1" />
+            <HangMuc Icon={ShieldCheck} nhan={t('Phòng thử nghiệm BGK trên Web')} onClick={di('phong_thu_bgk')} />
+            {onOpenOutsideMode && !sieuDonGian && <HangMuc Icon={Smartphone} nhan={t("Xem thử ngoài app")} onClick={onOpenOutsideMode} />}
+          </div>
+        </details>
       </div>
     </motion.div>
   );
@@ -6872,7 +6240,7 @@ function IntroView({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="absolute inset-0 z-50 bg-[#f8f4ff] flex flex-col justify-between overflow-hidden select-none touch-none overscroll-none"
+      className="absolute inset-0 z-50 nen-kinh flex flex-col justify-between overflow-hidden select-none touch-none overscroll-none"
     >
       {/* Initial Role Selection Dialog */}
       <AnimatePresence>
@@ -6881,13 +6249,13 @@ function IntroView({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+            className="absolute inset-0 z-50 nen-kinh flex items-center justify-center p-4"
           >
             <motion.div
               initial={{ scale: 0.92, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.92, opacity: 0 }}
- className="w-full max-w-md bg-white rounded-3xl p-6 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] flex flex-col items-center text-center"
+ className="kinh w-full max-w-md rounded-[26px] p-6 flex flex-col items-center text-center"
             >
               <div className="w-16 h-16 mb-2">
                 <img src="/logo.webp" alt="Logo" className="w-full h-full object-contain drop-shadow-md" />
@@ -6900,60 +6268,46 @@ function IntroView({
                 khó đọc nhất — và họ đọc nó trước khi thấy app làm được gì.
                 Mô tả tính năng thuộc về lúc dùng, không thuộc màn hỏi tên vai.
               */}
-              <h3 className="text-xl font-black text-[#1e1b4b] mb-5">{t("Ai đang dùng máy này?")}</h3>
+              <h3 className="text-[1.5rem] font-bold text-[#2b1064] mb-5">{t("Ai đang dùng máy này?")}</h3>
 
               <div className="w-full space-y-3 mb-4">
-                {/* Option 1: Elder */}
-                <button
-                  onClick={() => handleSelectRole('elder')}
-                  className="w-full p-4 rounded-2xl bg-gradient-to-r from-purple-50 to-indigo-50 hover:from-purple-100 hover:to-indigo-100 border-2 border-purple-200 flex items-center gap-3.5 text-left transition-all active:scale-[0.98]"
-                >
-                  <div className="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center font-bold text-2xl shrink-0 shadow-sm">
-                    👵
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-extrabold text-base text-purple-950">{t("Bác / bố mẹ")}</h4>
-                    <p className="text-[14px] text-purple-800 font-medium mt-0.5">
-                      {t("Chữ to, dễ bấm")}
-                    </p>
-                  </div>
+                <button type="button" onClick={() => handleSelectRole('elder')} data-vai-tro="nut-chinh" className="nut-tim flex w-full items-center gap-4 rounded-[30px] p-4 text-left">
+                  <span className="giot h-14 w-14" aria-hidden="true"><HeartHandshake size={28} /></span>
+                  <span className="flex-1">
+                    <span className="block text-[1.25rem] font-bold">{t("Bác / bố mẹ")}</span>
+                    <span className="block text-[15px] font-semibold">{t("Chữ to, dễ bấm")}</span>
+                  </span>
                 </button>
-
-                {/* Option 2: Guardian (Child) */}
-                <button
-                  onClick={() => handleSelectRole('guardian')}
-                  className="w-full p-4 rounded-2xl bg-gradient-to-r from-sky-50 to-blue-50 hover:from-sky-100 hover:to-blue-100 border-2 border-sky-200 flex items-center gap-3.5 text-left transition-all active:scale-[0.98]"
-                >
-                  <div className="w-12 h-12 rounded-2xl bg-sky-600 text-white flex items-center justify-center font-bold text-2xl shrink-0 shadow-sm">
-                    🛡️
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-extrabold text-base text-sky-950">{t("Con cháu")}</h4>
-                    <p className="text-[14px] text-sky-800 font-medium mt-0.5">
-                      {t("Trông chừng giúp bố mẹ")}
-                    </p>
-                  </div>
+                <button type="button" onClick={() => handleSelectRole('guardian')} data-vai-tro="nut-chinh" className="nut-trang flex w-full items-center gap-4 rounded-[30px] p-4 text-left">
+                  <span className="giot h-14 w-14" aria-hidden="true"><ShieldCheck size={28} /></span>
+                  <span className="flex-1">
+                    <span className="block text-[1.25rem] font-bold">{t("Con cháu")}</span>
+                    <span className="block text-[15px] font-semibold">{t("Trông chừng giúp bố mẹ")}</span>
+                  </span>
                 </button>
               </div>
 
-              <span className="text-[14px] text-slate-400">{t("Đổi lại lúc nào cũng được")}</span>
-              <a
-                href="/?trinhDien=1"
-                className="mt-3 inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full border-2 border-[#2e1065] bg-amber-100 text-[#2e1065] font-bold text-[14px]"
-              >
-                {t("Xem thử màn Trình diễn 2 máy (Dành cho BGK)")}
-              </a>
-              <button
-                type="button"
-                onClick={() => {
-                  if (setUserRole) setUserRole('elder');
-                  danhDauDaXem();
-                  setView('phong_thu_bgk');
-                }}
-                className="mt-2 inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full border-2 border-[#2e1065] bg-purple-100 text-[#2e1065] font-bold text-[14px]"
-              >
-                {t("Phòng thử nghiệm BGK trên Web")}
-              </button>
+              <span className="text-[15px] font-medium text-[color:var(--color-ink-2)]">{t("Đổi lại lúc nào cũng được")}</span>
+              <details className="mt-3 w-full">
+                <summary className="flex cursor-pointer items-center justify-center font-bold text-[#4c1d95]">{t("Dành cho ban giám khảo")}</summary>
+                <a
+                  href="/?trinhDien=1"
+                  className="nut-trang flex w-full items-center justify-center rounded-full px-4 py-3 font-bold"
+                >
+                  {t("Xem thử màn Trình diễn 2 máy (Dành cho BGK)")}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (setUserRole) setUserRole('elder');
+                    danhDauDaXem();
+                    setView('phong_thu_bgk');
+                  }}
+                  className="nut-trang mt-2 w-full rounded-full px-4 font-bold"
+                >
+                  {t("Phòng thử nghiệm BGK trên Web")}
+                </button>
+              </details>
             </motion.div>
           </motion.div>
         )}
@@ -6967,17 +6321,11 @@ function IntroView({
               if (setUserRole) setUserRole('elder');
               setView('home');
             }} 
- className="text-[#6d28d9] font-bold text-[14px] active:scale-95 transition-transform bg-white/70 backdrop-blur-sm px-3.5 py-1.5 rounded-full border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065]"
+ className="nut-trang font-bold px-5 rounded-full"
           >
             {t("Bỏ qua")}
           </button>
         )}
-      </div>
-
-      {/* Decorative ambient background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="absolute top-[-10%] left-[-10%] w-60 h-60 bg-white rounded-full blur-3xl pointer-events-none select-none"></div>
-        <div className="absolute bottom-[20%] right-[-20%] w-80 h-80 bg-[#d8b4fe]/25 rounded-full blur-3xl pointer-events-none select-none"></div>
       </div>
 
       {/* Slide Content */}
@@ -6995,7 +6343,7 @@ function IntroView({
               <h2 className="text-[24px] sm:text-[30px] font-black text-[#2e1065] leading-tight tracking-tight">
                 {slides[currentSlide]?.title}
               </h2>
-              <p className="text-[14px] sm:text-[14px] text-[#6b7280] font-medium mt-1 max-w-xs mx-auto leading-snug">
+              <p className="text-[16px] text-[color:var(--color-ink-2)] font-medium mt-1 max-w-xs mx-auto leading-snug">
                 {slides[currentSlide]?.desc}
               </p>
             </div>
@@ -7043,7 +6391,7 @@ function IntroView({
         {/* Continue button */}
         <button 
           onClick={handleNext} 
-          className="w-full max-w-sm bg-gradient-to-r from-[#8b5cf6] to-[#6d28d9] text-white py-3.5 rounded-2xl font-bold text-[16px] shadow-[0_8px_20px_rgba(109,40,217,0.25)] active:scale-95 transition-transform"
+          className="nut-tim w-full max-w-sm py-3.5 rounded-full font-bold"
         >
           {slides[currentSlide]?.button}
         </button>
@@ -7056,7 +6404,7 @@ function IntroView({
         {currentSlide === slides.length - 1 && (
           <button
             onClick={() => { if (setUserRole) setUserRole('elder'); danhDauDaXem(); setView('con_cai_giup'); }}
-            className="w-full max-w-sm mt-2 min-h-[52px] rounded-2xl border-2 border-[#6d28d9] text-[#4c1d95] font-bold text-[16px] bg-white/80 px-3 leading-snug active:scale-95 transition-transform"
+            className="nut-trang w-full max-w-sm mt-2 rounded-full px-3 font-bold"
           >
             {t("Con cháu cài giúp")}
           </button>
@@ -7121,27 +6469,10 @@ function TinLuaDaoGanDay({ t, lang = 'vi', onOpenCommunity }: { t: any, lang?: L
 
   return (
     <div className="w-full md:hidden mt-2">
-      <div className="flex items-center justify-between mb-2 gap-2">
-        <h3 className="font-black text-[#1e1b4b] text-[15px]">{t("Cảnh báo mới")}</h3>
-        {onOpenCommunity && (
-          <button
-            type="button"
-            onClick={onOpenCommunity}
-            className="min-h-[44px] px-3 rounded-full bg-[#f1e8ff] border border-[#dcc7ff] text-[#6d28d9] font-bold text-[14px] flex items-center gap-1.5 shrink-0"
-          >
-            <Users size={16} aria-hidden="true" />
-            {t("Cộng đồng")}
-          </button>
-        )}
-      </div>
-
-      <div className="mb-3 rounded-2xl border border-[#e4d4ff] bg-white p-3 shadow-[0_6px_18px_rgba(91,33,182,0.08)]">
+      <div className="kinh mb-3 rounded-[26px] p-4">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <Users size={18} className="text-[#7c3aed] shrink-0" aria-hidden="true" />
-            <span className="font-black text-[15px] text-[#321379]">{t("Cộng đồng cảnh giác")}</span>
-          </div>
-          <button type="button" onClick={onOpenCommunity} className="min-h-[44px] px-3 rounded-full bg-[#f1e8ff] text-[#6d28d9] font-bold text-[14px] shrink-0">
+          <h3 className="font-bold text-[1.0625rem] text-[color:var(--color-ink)]">{t("Cộng đồng cảnh giác")}</h3>
+          <button type="button" onClick={onOpenCommunity} className="nut-trang px-5 rounded-full font-bold shrink-0">
             {t("Chia sẻ")}
           </button>
         </div>
@@ -7149,13 +6480,11 @@ function TinLuaDaoGanDay({ t, lang = 'vi', onOpenCommunity }: { t: any, lang?: L
           <div className="mt-2 space-y-2">
             {baiCongDong.map((b) => <p key={b.id} className="text-[14px] text-[#51436f] leading-snug">{b.tomTat}</p>)}
           </div>
-        ) : (
-          <p className="mt-1 text-[14px] text-slate-600 leading-snug">{t("Chia sẻ ẩn danh để mọi người cùng đề phòng.")}</p>
-        )}
+        ) : null}
       </div>
 
       {dangTai ? (
-        <div className="bg-white rounded-2xl p-4 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] text-[14px] text-gray-600">
+        <div className="kinh rounded-[26px] p-4 text-[14px] text-gray-600">
           {t("Đang lấy tin từ các báo…")}
         </div>
       ) : (
@@ -7166,9 +6495,9 @@ function TinLuaDaoGanDay({ t, lang = 'vi', onOpenCommunity }: { t: any, lang?: L
               href={x.lienKet}
               target="_blank"
               rel="noopener noreferrer"
- className="bg-white rounded-2xl p-3 flex gap-2.5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] items-start"
+ className="nut-trang rounded-[28px] p-3 flex gap-2.5 items-start"
             >
-              <span className="w-10 h-10 rounded-2xl bg-purple-50 border-2 border-[#2e1065] flex items-center justify-center text-purple-700 shrink-0">
+              <span className="giot">
                 <FileText size={18} />
               </span>
               <span className="flex-1 min-w-0">
@@ -7184,7 +6513,7 @@ function TinLuaDaoGanDay({ t, lang = 'vi', onOpenCommunity }: { t: any, lang?: L
             và câu chữ ở đây phải phân biệt được hai chuyện đó.
           */}
           {(tin ?? []).length === 0 && cauChuaLayDuoc.length === 0 && (
-            <div className="bg-white rounded-2xl p-4 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] text-[14px] text-gray-700">
+            <div className="kinh rounded-[26px] p-4 text-[14px] text-gray-700">
               {t("Chưa có tin nào lấy về được lúc này.")}
             </div>
           )}
@@ -7299,17 +6628,8 @@ function SearchView({
         onChange={handleImageUpload} 
       />
 
-      <div className="md:hidden flex flex-col items-center mb-4">
-         <div className="w-10 h-10 bg-white rounded-2xl flex items-center justify-center mb-1.5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065]">
-            <Search size={22} className="text-[#6d28d9]" />
-         </div>
-         <h2 className="text-[22px] font-black text-[#1e1b4b] text-center leading-tight">{t("Kiểm tra an toàn")}</h2>
-      </div>
+      <h1 className="dau-chinh">{t("Tìm kiếm")}</h1>
 
-      <div className="hidden md:flex flex-col items-center text-center mb-10 relative z-20">
-         <h2 className="text-4xl font-black text-[#2e1065] tracking-tight mb-2">{t("Bác muốn kiểm tra điều gì?")}</h2>
-         <p className="text-lg text-[#6b7280]">{t("Nhập nội dung, đường link hoặc chọn ảnh để AI phân tích an toàn.")}</p>
-      </div>
       
       {/* Search Input Box */}
       <div className="w-full max-w-2xl mx-auto mb-4">
@@ -7322,18 +6642,18 @@ function SearchView({
               </div>
               <button aria-label={t("Đóng")} 
                 onClick={() => setSearchImage(null)}
-                className="w-7 h-7 flex items-center justify-center bg-white rounded-full text-purple-700 shadow-2xs shrink-0"
+                className="nut-trang rounded-full w-7 h-7 flex items-center justify-center shrink-0"
               >
                 <X size={14} />
               </button>
             </div>
           )}
 
-          <div className="relative flex items-center bg-white rounded-2xl p-1.5 pl-2 pr-1.5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] focus-within:ring-2 ring-[#c084fc]/50 transition-all">
+          <div className="kinh-noi flex items-center rounded-full p-1.5 focus-within:ring-4 ring-[#9e76ea]/40">
              <button 
                type="button"
                onClick={() => fileInputRef.current?.click()}
-               className={`w-14 h-14 flex items-center justify-center rounded-2xl transition-colors shrink-0 ${searchImage ? 'bg-[#7e22ce] text-white shadow-xs' : 'text-[#6d28d9] hover:bg-[#f3e8ff]'}`}
+               className={`w-14 h-14 flex items-center justify-center rounded-full shrink-0 ${searchImage ? 'nut-tim' : 'text-[#5b21b6]'}`}
                /* `title` chỉ hiện khi rê chuột — điện thoại không có chuột. */
                aria-label={t("Chọn ảnh")}
                title={t("Chọn ảnh")}
@@ -7345,7 +6665,7 @@ function SearchView({
                  value={searchInput}
                  onChange={(e) => setSearchInput(e.target.value)}
                  placeholder={t("Nhập link, số ĐT, tin nhắn...")} 
-                 className="flex-1 bg-transparent border-none outline-none px-2.5 py-2 text-[#311068] placeholder:text-[#311068]/50 font-medium text-[14px]"
+                 className="flex-1 bg-transparent border-none outline-none px-1.5 py-2 text-[color:var(--color-ink)] placeholder:text-[color:var(--color-placeholder)] font-semibold text-[16px]"
                  onKeyDown={(e) => { if(e.key === 'Enter') handleRunSearch(); }}
               />
              {/*
@@ -7358,12 +6678,12 @@ function SearchView({
                aria-label={t("Kiểm tra ngay")}
                data-vai-tro="nut-chinh"
                disabled={isAnalyzing}
-               className="w-[52px] h-[52px] rounded-2xl bg-gradient-to-tr from-[#7c3aed] to-[#6d28d9] flex items-center justify-center text-white shadow-xs active:scale-95 transition-transform shrink-0 disabled:opacity-50"
+               className="nut-tim w-[56px] h-[56px] rounded-full flex items-center justify-center shrink-0"
              >
                 {isAnalyzing ? (
                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                 ) : (
-                  <Search size={20} strokeWidth={2.5} />
+                  <Search size={24} strokeWidth={2.5} />
                 )}
              </button>
           </div>
@@ -7375,12 +6695,10 @@ function SearchView({
                  setLoiNhap(null);
                  setView('quet_qr');
                }}
- className={`flex flex-col items-center justify-center rounded-2xl p-2.5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] active:scale-95 transition-transform bg-white`}
+ className="kinh flex flex-col items-center justify-center gap-1.5 rounded-[26px] p-3"
              >
-               <div className="w-9 h-9 bg-blue-100 rounded-2xl flex items-center justify-center mb-1 text-blue-600">
-                 <QrCode size={18} />
-               </div>
-               <span className="text-[#3b1d7d] font-bold text-[14px] text-center">{t("Mã QR")}</span>
+               <span className="giot" aria-hidden="true"><QrCode size={23} /></span>
+               <span className="text-[color:var(--color-ink)] font-bold text-[15px] text-center">{t("Mã QR")}</span>
              </button>
              
              <button 
@@ -7390,12 +6708,10 @@ function SearchView({
                  setCheDoKiem((c) => (c === 'link' ? 'mac_dinh' : 'link'));
                  setTimeout(() => linkInputRef.current?.focus(), 80);
                }}
- className={`flex flex-col items-center justify-center rounded-2xl p-2.5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] active:scale-95 transition-transform ${cheDoKiem === 'link' ? 'bg-purple-50 ring-2 ring-purple-600' : 'bg-white'}`}
+ className={`kinh flex flex-col items-center justify-center gap-1.5 rounded-[26px] p-3 ${cheDoKiem === 'link' ? 'ring-[3px] ring-[#6d28d9]' : ''}`}
              >
-               <div className="w-9 h-9 bg-purple-100 rounded-2xl flex items-center justify-center mb-1 text-purple-600">
-                 <Globe size={18} />
-               </div>
-               <span className="text-[#3b1d7d] font-bold text-[14px] text-center">{t("Link web")}</span>
+               <span className="giot" aria-hidden="true"><Globe size={23} /></span>
+               <span className="text-[color:var(--color-ink)] font-bold text-[15px] text-center">{t("Link web")}</span>
              </button>
              
              <button 
@@ -7405,12 +6721,10 @@ function SearchView({
                  setThongBaoSdt(null);
                  setCheDoKiem((c) => (c === 'sdt' ? 'mac_dinh' : 'sdt'));
                }}
- className={`flex flex-col items-center justify-center rounded-2xl p-2.5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] active:scale-95 transition-transform ${cheDoKiem === 'sdt' ? 'bg-emerald-50 ring-2 ring-emerald-600' : 'bg-white'}`}
+ className={`kinh flex flex-col items-center justify-center gap-1.5 rounded-[26px] p-3 ${cheDoKiem === 'sdt' ? 'ring-[3px] ring-[#6d28d9]' : ''}`}
              >
-               <div className="w-9 h-9 bg-emerald-100 rounded-2xl flex items-center justify-center mb-1 text-emerald-600">
-                 <Phone size={18} />
-               </div>
-               <span className="text-[#3b1d7d] font-bold text-[14px] text-center">{t("Cuộc gọi")}</span>
+               <span className="giot" aria-hidden="true"><Phone size={23} /></span>
+               <span className="text-[color:var(--color-ink)] font-bold text-[15px] text-center">{t("Cuộc gọi")}</span>
              </button>
           </div>
 
@@ -7418,7 +6732,7 @@ function SearchView({
             void sdtTick;
             const kqSdt = sdtInput.trim() ? traCuuNhanSdt(sdtInput, lang) : null;
             return (
-              <div className="mt-3 rounded-[22px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] p-4 flex flex-col gap-3">
+              <div className="kinh mt-3 rounded-[26px] p-4 flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Phone size={20} className="text-emerald-700 shrink-0" />
@@ -7428,7 +6742,7 @@ function SearchView({
                     type="button"
                     aria-label={t("Đóng")}
                     onClick={() => { setCheDoKiem('mac_dinh'); setThongBaoSdt(null); }}
-                    className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-700"
+                    className="nut-trang rounded-full w-9 h-9 flex items-center justify-center"
                   >
                     <X size={18} />
                   </button>
@@ -7442,7 +6756,7 @@ function SearchView({
                   value={sdtInput}
                   onChange={(e) => { setSdtInput(e.target.value); setThongBaoSdt(null); }}
                   placeholder={t("Nhập SĐT, ví dụ: +224..., 024999..., 09...")}
-                  className="w-full min-h-[52px] rounded-2xl border-2 border-emerald-500 focus:border-[#6d28d9] outline-none px-3.5 text-[16px] font-bold text-[#1e1b4b]"
+                  className="o-nhap w-full min-h-[52px] rounded-[22px] outline-none px-3.5 text-[16px] font-bold"
                 />
                 {kqSdt && kqSdt.soChuanHoa && (
                   <div className={`rounded-2xl border-2 p-3.5 ${kqSdt.canCanhBao ? 'border-rose-600 bg-rose-50 text-rose-950' : 'border-slate-300 bg-slate-50 text-slate-900'}`}>
@@ -7460,7 +6774,7 @@ function SearchView({
                             setSdtTick((v) => v + 1);
                             setThongBaoSdt(t("Đã lưu nhãn cho số này trên máy."));
                           }}
-                          className={`min-h-[44px] px-3 py-1.5 rounded-xl border text-[14px] font-bold ${kqSdt.maNhan === item.ma ? 'bg-[#6d28d9] text-white border-[#6d28d9]' : 'bg-white text-[#2e1065] border-slate-300'}`}
+                          className={`min-h-[44px] px-3 py-1.5 rounded-xl border text-[14px] font-bold ${kqSdt.maNhan === item.ma ? 'nut-tim' : 'bg-white text-[#2e1065] border-slate-300'}`}
                         >
                           {lang === 'en' ? item.en : item.vi}
                         </button>
@@ -7482,7 +6796,7 @@ function SearchView({
                       }
                     });
                   }}
-                  className="w-full min-h-[52px] rounded-2xl border-2 border-[#2e1065] bg-emerald-50 text-[#2e1065] font-extrabold text-[15px] px-3 py-2.5 leading-snug"
+                  className="nut-trang rounded-[28px] w-full min-h-[52px] font-extrabold text-[15px] px-3 py-2.5 leading-snug"
                 >
                   {t("Bật gắn nhãn tự động khi có cuộc gọi đến (Android)")}
                 </button>
@@ -7495,7 +6809,7 @@ function SearchView({
           })()}
 
           {cheDoKiem === 'link' && (
-            <div className="mt-3 rounded-[22px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] p-4 flex flex-col gap-3">
+            <div className="kinh mt-3 rounded-[26px] p-4 flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Globe size={20} className="text-purple-700 shrink-0" />
@@ -7505,7 +6819,7 @@ function SearchView({
                   type="button"
                   aria-label={t("Đóng")}
                   onClick={() => { setCheDoKiem('mac_dinh'); setLoiNhap(null); }}
-                  className="w-9 h-9 rounded-full bg-slate-100 flex items-center justify-center text-slate-700"
+                  className="nut-trang rounded-full w-9 h-9 flex items-center justify-center"
                 >
                   <X size={18} />
                 </button>
@@ -7521,7 +6835,7 @@ function SearchView({
                   value={linkInput}
                   onChange={(e) => { setLinkInput(e.target.value); setLoiNhap(null); }}
                   placeholder={t("Dán link vào đây, ví dụ: vneid-capnhat.top")}
-                  className="flex-1 min-h-[52px] rounded-2xl border-2 border-purple-400 focus:border-[#6d28d9] outline-none px-3.5 text-[15px] text-[#1e1b4b]"
+                  className="o-nhap flex-1 min-h-[52px] rounded-[22px] outline-none px-3.5 text-[15px]"
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' && linkInput.trim()) {
                       handleRunSearch(linkInput.trim(), null);
@@ -7531,12 +6845,12 @@ function SearchView({
                 <button
                   type="button"
                   onClick={() => { void danLinkTuBoNho(); }}
-                  className="min-h-[52px] px-3.5 rounded-2xl border-2 border-[#2e1065] bg-purple-50 text-[#2e1065] font-extrabold text-[14px] shrink-0"
+                  className="nut-trang rounded-[28px] min-h-[52px] px-3.5 font-extrabold text-[14px] shrink-0"
                 >
                   {t("Dán link")}
                 </button>
               </div>
-              <button type="button" onClick={() => setView('quet_qr')} className="w-full min-h-[52px] rounded-2xl border-2 border-[#2e1065] bg-white px-4 py-2.5 text-[16px] font-extrabold text-[#2e1065] flex items-center justify-center gap-2">
+              <button type="button" onClick={() => setView('quet_qr')} className="nut-trang w-full min-h-[52px] rounded-[28px] px-4 py-2.5 text-[16px] font-extrabold flex items-center justify-center gap-2">
                 <QrCode size={20} aria-hidden="true" className="shrink-0" />{t('Quét mã QR')}
               </button>
               {loiNhap && <p role="alert" className="text-[14px] font-bold text-rose-700">{loiNhap}</p>}
@@ -7550,7 +6864,7 @@ function SearchView({
                   }
                   handleRunSearch(linkInput.trim(), null);
                 }}
-                className="w-full min-h-[56px] rounded-2xl bg-[#6d28d9] hover:bg-[#5b21b6] text-white font-black text-[17px] px-4 py-3 shadow-sm disabled:opacity-50"
+                className="nut-tim w-full min-h-[56px] rounded-[28px] font-black text-[17px] px-4 py-3"
               >
                 {isAnalyzing ? t("Đang kiểm tra...") : t("Kiểm tra link ngay")}
               </button>
@@ -7571,7 +6885,7 @@ function SearchView({
         khoảng 30%, nên đừng thiết kế hộp vừa khít chữ (§4.5).
       */}
       <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5 w-full mb-8">
-         <button type="button" onClick={() => handleRunSearch("Cuộc gọi tự xưng cơ quan chức năng hoặc công an điều tra")} className="w-full text-left bg-white rounded-[1.5rem] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] flex flex-col gap-3 hover: hover:border-purple-300 transition-all cursor-pointer group text-left min-w-0">
+         <button type="button" onClick={() => handleRunSearch("Cuộc gọi tự xưng cơ quan chức năng hoặc công an điều tra")} className="kinh w-full text-left rounded-[1.5rem] p-5 flex flex-col gap-3 hover: cursor-pointer group text-left min-w-0">
             <div className="w-14 h-14 bg-[#f3e8ff] rounded-2xl flex items-center justify-center shadow-inner relative overflow-hidden shrink-0">
                <Phone className="w-7 h-7 text-[#7e22ce] relative z-10" />
                <div className="absolute inset-0 bg-gradient-to-tr from-[#c084fc]/20 to-transparent"></div>
@@ -7582,7 +6896,7 @@ function SearchView({
             </div>
          </button>
 
-         <button type="button" onClick={() => handleRunSearch("Tin nhắn thông báo tài khoản ngân hàng bị khóa hoặc yêu cầu ấn vào link")} className="w-full text-left bg-white rounded-[1.5rem] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] flex flex-col gap-3 hover: hover:border-purple-300 transition-all cursor-pointer group text-left min-w-0">
+         <button type="button" onClick={() => handleRunSearch("Tin nhắn thông báo tài khoản ngân hàng bị khóa hoặc yêu cầu ấn vào link")} className="kinh w-full text-left rounded-[1.5rem] p-5 flex flex-col gap-3 hover: cursor-pointer group text-left min-w-0">
             <div className="w-14 h-14 bg-[#f3e8ff] rounded-2xl flex items-center justify-center shadow-inner relative overflow-hidden shrink-0">
                <MessageSquare className="w-7 h-7 text-[#7e22ce] relative z-10" />
                <div className="absolute inset-0 bg-gradient-to-tr from-[#c084fc]/20 to-transparent"></div>
@@ -7593,7 +6907,7 @@ function SearchView({
             </div>
          </button>
 
-         <button type="button" onClick={() => { setLoiNhap(null); setCheDoKiem('link'); setTimeout(() => linkInputRef.current?.focus(), 80); }} className="w-full text-left bg-white rounded-[1.5rem] p-5 border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] flex flex-col gap-3 hover: hover:border-purple-300 transition-all cursor-pointer group text-left min-w-0">
+         <button type="button" onClick={() => { setLoiNhap(null); setCheDoKiem('link'); setTimeout(() => linkInputRef.current?.focus(), 80); }} className="kinh w-full text-left rounded-[1.5rem] p-5 flex flex-col gap-3 hover: cursor-pointer group text-left min-w-0">
             <div className="w-14 h-14 bg-[#f3e8ff] rounded-2xl flex items-center justify-center shadow-inner relative overflow-hidden shrink-0">
                <Globe className="w-7 h-7 text-[#7e22ce] relative z-10" />
                <div className="absolute inset-0 bg-gradient-to-tr from-[#c084fc]/20 to-transparent"></div>
@@ -7697,19 +7011,19 @@ function LoginView({
     }
   };
 
-  const oNhap = 'w-full min-h-[52px] px-4 rounded-2xl border-2 border-purple-200 bg-white text-[16px] text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-[#7c3aed]';
+  const oNhap = 'o-nhap w-full min-h-[56px] px-5 rounded-full text-[17px] outline-none';
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 50 }}
-      className="absolute inset-0 z-50 bg-[#f8f4ff] flex flex-col items-center justify-start overflow-y-auto [&>*]:shrink-0 px-6 pt-14 pb-24"
+      className="absolute inset-0 z-50 nen-kinh flex flex-col items-center justify-start overflow-y-auto [&>*]:shrink-0 px-6 pt-14 pb-24"
     >
       <button
         aria-label={t("Quay lại")}
         onClick={() => setView(selectedRole === 'guardian' ? 'guardian' : 'home')}
-        className="absolute top-6 left-6 p-2.5 bg-white/70 rounded-full shadow-sm text-[#6d28d9] active:scale-95 transition-all"
+        className="nut-ve kinh-noi rounded-full absolute top-5 left-5 active:scale-95 transition-transform"
       >
         <ChevronLeft size={24} />
       </button>
@@ -7717,7 +7031,7 @@ function LoginView({
       <div className="w-16 h-16 mb-2">
         <img src="/logo.webp" alt="Logo" className="w-full h-full object-contain drop-shadow-md" />
       </div>
-      <h2 className="text-[26px] font-black text-[#1e1b4b] mb-1">
+      <h2 className="text-[1.75rem] font-bold text-[#2b1064] mb-1">
         {dangTao ? t("Tạo tài khoản") : t("Đăng nhập")}
       </h2>
 
@@ -7727,35 +7041,35 @@ function LoginView({
         app. Câu này trả lời trước câu hỏi đó, và nó nói đúng sự thật: nội dung
         tin nhắn vẫn nằm trong máy, tài khoản chỉ để nối với người nhà.
       */}
-      <p className="text-[15px] text-purple-900/80 font-medium mb-5 text-center max-w-sm leading-relaxed">
+      <p className="text-[16px] text-[color:var(--color-ink-2)] font-medium mb-5 text-center max-w-sm leading-relaxed">
         {t("Tài khoản để nối bác với người nhà. Bác kiểm được cả khi chưa đăng nhập.")}
       </p>
 
-      <div className="w-full max-w-sm mb-5 bg-white/70 p-1.5 rounded-[24px] border border-[#e6dcff] shadow-[0_10px_30px_rgba(109,40,217,0.12)] flex items-center gap-1.5">
+      <div className="kinh w-full max-w-sm mb-5 p-1.5 rounded-full flex items-center gap-1.5">
         <button
           type="button"
           onClick={() => setSelectedRole('elder')}
-          className={`flex-1 min-h-[52px] px-2 sm:px-3 rounded-[20px] font-bold text-[14px] sm:text-[15px] whitespace-nowrap flex items-center justify-center gap-1.5 transition-all ${
-            selectedRole === 'elder' ? 'bg-gradient-to-r from-[#b68cf5] via-[#9b6cf0] to-[#7c3aed] text-white shadow-[0_8px_18px_rgba(124,58,237,0.24)]' : 'text-[#321379] hover:bg-[#f4efff]'
+          className={`flex-1 min-h-[52px] px-2 sm:px-3 rounded-full font-bold flex items-center justify-center gap-2 ${
+            selectedRole === 'elder' ? 'nut-tim' : 'text-[#3b1a78]'
           }`}
         >
-          <span>👵</span><span>{t("Bác / bố mẹ")}</span>
+          <span>{t("Bác / bố mẹ")}</span>
         </button>
         <button
           type="button"
           onClick={() => setSelectedRole('guardian')}
-          className={`flex-1 min-h-[52px] px-2 sm:px-3 rounded-[20px] font-bold text-[14px] sm:text-[15px] whitespace-nowrap flex items-center justify-center gap-1.5 transition-all ${
-            selectedRole === 'guardian' ? 'bg-gradient-to-r from-[#b68cf5] via-[#9b6cf0] to-[#7c3aed] text-white shadow-[0_8px_18px_rgba(124,58,237,0.24)]' : 'text-[#321379] hover:bg-[#f4efff]'
+          className={`flex-1 min-h-[52px] px-2 sm:px-3 rounded-full font-bold flex items-center justify-center gap-2 ${
+            selectedRole === 'guardian' ? 'nut-tim' : 'text-[#3b1a78]'
           }`}
         >
-          <span>🛡️</span><span>{t("Con cháu")}</span>
+          <span>{t("Con cháu")}</span>
         </button>
       </div>
 
       <div className="w-full max-w-sm flex flex-col gap-3">
         {dangTao && (
           <div>
-            <label htmlFor="o-ten" className="text-[14px] font-bold text-[#6d28d9] mb-1 block">{t(selectedRole === 'guardian' ? "Tên của con cháu" : "Tên của bác")}</label>
+            <label htmlFor="o-ten" className="text-[16px] font-bold text-[color:var(--color-ink)] mb-1.5 ml-4 block">{t(selectedRole === 'guardian' ? "Tên của con cháu" : "Tên của bác")}</label>
             <input
               id="o-ten" className={oNhap} value={ten} onChange={(e) => setTen(e.target.value)}
               placeholder={t(selectedRole === 'guardian' ? "Ví dụ: Nguyễn Văn An" : "Ví dụ: Bác Tám")} maxLength={60} autoComplete="name"
@@ -7764,7 +7078,7 @@ function LoginView({
         )}
 
         <div>
-          <label htmlFor="o-so" className="text-[14px] font-bold text-[#6d28d9] mb-1 block">{t("Số điện thoại")}</label>
+          <label htmlFor="o-so" className="text-[16px] font-bold text-[color:var(--color-ink)] mb-1.5 ml-4 block">{t("Số điện thoại")}</label>
           <input
             id="o-so" className={oNhap} value={so} onChange={(e) => setSo(e.target.value)}
             type="tel" inputMode="numeric" placeholder="0912 345 678" autoComplete="tel"
@@ -7772,7 +7086,7 @@ function LoginView({
         </div>
 
         <div>
-          <label htmlFor="o-mk" className="text-[14px] font-bold text-[#6d28d9] mb-1 block">{t("Mật khẩu")}</label>
+          <label htmlFor="o-mk" className="text-[16px] font-bold text-[color:var(--color-ink)] mb-1.5 ml-4 block">{t("Mật khẩu")}</label>
           <input
             id="o-mk" className={oNhap} value={matKhau} onChange={(e) => setMatKhau(e.target.value)}
             type="password" placeholder={t("Ít nhất 6 ký tự")}
@@ -7792,9 +7106,7 @@ function LoginView({
         <button
           onClick={() => void gui()}
           disabled={loading}
-          className={`w-full min-h-[56px] px-4 text-white rounded-full font-extrabold text-[17px] shadow-md flex items-center justify-center gap-2.5 active:scale-95 disabled:opacity-60 transition-transform ${
-            'bg-gradient-to-r from-[#b68cf5] via-[#9b6cf0] to-[#7c3aed] shadow-[0_10px_24px_rgba(124,58,237,0.22)]'
-          }`}
+          className="nut-tim w-full px-4 rounded-full font-bold flex items-center justify-center gap-2.5 disabled:opacity-60"
         >
           {loading
             ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -7803,7 +7115,7 @@ function LoginView({
 
         <button
           onClick={() => { setDangTao(!dangTao); setLoi(null); }}
-          className="w-full min-h-[52px] px-4 bg-white border-2 border-purple-200 text-[#6d28d9] rounded-full font-bold text-[15px] active:scale-95 transition-transform"
+          className="nut-trang w-full px-4 rounded-full font-bold"
         >
           {dangTao ? t("Tôi đã có tài khoản") : t("Bác chưa có tài khoản? Tạo mới")}
         </button>
@@ -7848,27 +7160,19 @@ function AddFamilyView({ setView, t, setFamilyMembers }: { setView: (v: ViewStat
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -20 }}
-      className="absolute inset-0 z-50 bg-[#f8f4ff] flex flex-col pt-8 px-5 overflow-y-auto"
+      className="absolute inset-0 z-50 nen-kinh flex flex-col pt-8 px-5 overflow-y-auto"
     >
       {/*
         KIỂU CHUNG CỦA APP — LẤY MÀN "GIA ĐÌNH & NGƯỜI THÂN" LÀM CHUẨN (4/9/2026).
         Thẻ và nút mang viền 2,5px + bóng đổ cứng màu tím đậm `#2e1065`, bo góc
         lớn. Ô nhập và nút bấm đều đạt sàn vùng chạm §4.4.
       */}
-      <div className="flex items-center mb-6 relative">
-        <button aria-label={t("Quay lại")}
-          onClick={() => setView('family')}
-          className="w-[52px] h-[52px] flex items-center justify-center bg-white rounded-full border-[2.5px] border-[#2e1065] shadow-[3px_3px_0_#2e1065] text-[#6d28d9] active:scale-95 transition-all absolute left-0"
-        >
-          <ChevronLeft size={24} />
-        </button>
-        <h2 className="text-[20px] font-black text-[#1e1b4b] text-center w-full px-14 leading-snug">{t("Thêm người thân mới")}</h2>
-      </div>
+      <DauMan ve={() => setView('family')} nhanVe={t("Quay lại")} tieuDe={t("Thêm người thân mới")} />
 
-      <div className="bg-white rounded-[24px] p-5 border-[2.5px] border-[#2e1065] shadow-[4px_4px_0_#2e1065] flex flex-col gap-4 max-w-md mx-auto w-full">
+      <div className="kinh rounded-[26px] p-5 flex flex-col gap-4 max-w-md mx-auto w-full">
         <div>
-          <label className="text-[15px] font-bold text-[#6d28d9] mb-1.5 block">{t("Chọn ảnh đại diện")}</label>
-          <div className="flex gap-2.5 overflow-x-auto pb-1">
+          <label className="text-[16px] font-bold text-[color:var(--color-ink)] mb-1.5 block">{t("Chọn ảnh đại diện")}</label>
+          <div className="flex flex-wrap gap-3">
             {mauAvatar.map((mau, idx) => (
               <button
                 key={mau}
@@ -7876,36 +7180,36 @@ function AddFamilyView({ setView, t, setFamilyMembers }: { setView: (v: ViewStat
                 aria-label={`${t("Chọn ảnh đại diện")} ${idx + 1}`}
                 onClick={() => setMauDaChon(mau)}
                 style={{ backgroundColor: mau }}
-                className={`w-[52px] h-[52px] rounded-full shrink-0 transition-all ${mauDaChon === mau ? 'border-[3px] border-[#2e1065] shadow-[3px_3px_0_#2e1065] scale-105' : 'border-[2.5px] border-[#2e1065]/35 opacity-70'}`}
+                className={`w-[52px] h-[52px] rounded-full shrink-0 transition-all ${mauDaChon === mau ? 'ring-[3px] ring-[#2b1064] ring-offset-2' : 'border-[2.5px] border-[#2e1065]/35 opacity-70'}`}
               />
             ))}
           </div>
         </div>
 
         <div>
-          <label className="text-[15px] font-bold text-[#6d28d9] mb-1 block">{t("Họ và tên")}</label>
+          <label className="text-[16px] font-bold text-[color:var(--color-ink)] mb-1 block">{t("Họ và tên")}</label>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
- className="w-full min-h-[52px] bg-[#f8f4ff] rounded-2xl px-4 py-3 text-[#311068] font-bold outline-none border-[2.5px] border-[#2e1065] shadow-[3px_3px_0_#2e1065] focus:border-[#7e22ce] focus:bg-white transition-colors text-[16px]"
+ className="o-nhap w-full min-h-[52px] rounded-[22px] px-4 py-3 font-bold outline-none text-[16px]"
             placeholder={t("Ví dụ: Nguyễn Văn An")}
           />
         </div>
 
         <div>
-          <label className="text-[15px] font-bold text-[#6d28d9] mb-1 block">{t("Số điện thoại")}</label>
+          <label className="text-[16px] font-bold text-[color:var(--color-ink)] mb-1 block">{t("Số điện thoại")}</label>
           <input
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
- className="w-full min-h-[52px] bg-[#f8f4ff] rounded-2xl px-4 py-3 text-[#311068] font-bold outline-none border-[2.5px] border-[#2e1065] shadow-[3px_3px_0_#2e1065] focus:border-[#7e22ce] focus:bg-white transition-colors text-[16px]"
+ className="o-nhap w-full min-h-[52px] rounded-[22px] px-4 py-3 font-bold outline-none text-[16px]"
             placeholder={t("Ví dụ: 0988 123 456")}
           />
         </div>
 
         <div>
-          <label className="text-[15px] font-bold text-[#6d28d9] mb-1 block">{t("Mối quan hệ")}</label>
+          <label className="text-[16px] font-bold text-[color:var(--color-ink)] mb-1 block">{t("Mối quan hệ")}</label>
           {/*
             ⚠️ `min-h` CHỨ KHÔNG PHẢI `h` — "Vợ / Chồng" và "Hàng xóm" xuống hai
             dòng ở khổ hẹp (§4.5: tiếng Việt dài hơn ~30%). Đặt chiều cao cứng là
@@ -7917,7 +7221,7 @@ function AddFamilyView({ setView, t, setFamilyMembers }: { setView: (v: ViewStat
                 key={rel}
                 type="button"
                 onClick={() => setRelation(rel)}
-                className={`min-h-[52px] px-2 py-2 rounded-2xl text-[15px] font-bold border-[2.5px] border-[#2e1065] transition-all active:scale-95 ${relation === rel ? 'bg-[#7e22ce] text-white shadow-[3px_3px_0_#2e1065]' : 'bg-white text-[#4c1d95] hover:bg-purple-50'}`}
+                className={`min-h-[52px] px-2 py-2 rounded-full text-[15px] font-bold ${relation === rel ? 'nut-tim' : 'nut-trang'}`}
               >
                 {t(rel)}
               </button>
@@ -7929,14 +7233,14 @@ function AddFamilyView({ setView, t, setFamilyMembers }: { setView: (v: ViewStat
       <div className="my-6 flex gap-3 max-w-md mx-auto w-full">
         <button
           onClick={() => setView('family')}
-          className="flex-1 min-h-[56px] bg-white text-[#6d28d9] border-[2.5px] border-[#2e1065] py-3.5 rounded-full font-bold text-[16px] shadow-[4px_4px_0_#2e1065] active:scale-95 transition-transform"
+          className="nut-trang flex-1 min-h-[56px] text-[#6d28d9] py-3.5 rounded-full font-bold text-[16px]"
         >
           {t("Hủy")}
         </button>
         <button
           onClick={handleSave}
           disabled={!name.trim() || !phone.trim()}
-          className="flex-1 min-h-[56px] bg-gradient-to-r from-[#9e76ea] via-[#ad8af0] to-[#9e76ea] disabled:opacity-50 text-white py-3.5 rounded-full font-bold text-[16px] border-[2.5px] border-[#2e1065] shadow-[4px_4px_0_#2e1065] active:scale-95 transition-transform"
+          className="nut-tim flex-1 min-h-[56px] py-3.5 rounded-full font-bold text-[16px]"
         >
           {t("Lưu người thân")}
         </button>
@@ -8567,7 +7871,7 @@ export function WarningView({
     <button
       onClick={handleCallRelative}
       data-vai-tro="nut-chinh"
-      className={`w-full ${heroGap ? 'min-h-[80px] text-[20px]' : 'text-[17px]'} py-4 px-4 rounded-[22px] font-black bg-amber-300 text-amber-950 shadow-[0_10px_28px_rgba(245,158,11,0.35)] border-2 border-amber-200 flex flex-col items-center justify-center gap-0.5 active:scale-98 transition-all hover:brightness-105`}
+      className={`w-full ${heroGap ? 'min-h-[80px] text-[20px]' : 'text-[17px]'} py-4 px-4 rounded-[28px] font-black nut-vang flex flex-col items-center justify-center gap-0.5 active:scale-98 transition-all hover:brightness-105`}
     >
       <span className="flex items-center gap-2">
         {firstContact.phone ? <PhoneCall size={heroGap ? 26 : 22} /> : <UserPlus size={22} />}
@@ -8587,7 +7891,7 @@ export function WarningView({
   const nutNhanTin = firstContact.phone ? (
     <button
       onClick={handleSendSos}
-      className="w-full min-h-[56px] py-3 px-3 rounded-[22px] font-black text-[16px] bg-white text-slate-900 shadow-md border-2 border-white/60 flex items-center justify-center gap-2 active:scale-98 transition-all hover:bg-slate-50"
+      className="nut-trang rounded-[28px] w-full min-h-[56px] py-3 px-3 font-black text-[16px] flex items-center justify-center gap-2"
     >
       <MessageSquare size={18} className="text-slate-700" />
       <span>{viecAnToan === 'khong_cai_gui_nguoi_than' ? t('Gửi cho con cháu xem trước') : t('Soạn tin nhắn cho con cháu')}</span>
@@ -8610,7 +7914,7 @@ export function WarningView({
       {soCongAn && (
         <a
           href={`tel:${soCongAn.cleanPhone}`}
-          className="min-h-[56px] rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 px-3 py-3 flex items-center justify-center gap-2 active:scale-95 transition-all"
+          className="nut-toi rounded-[28px] min-h-[56px] px-3 py-3 flex items-center justify-center gap-2"
         >
           <ShieldCheck size={18} className="text-white shrink-0" />
           <span className="text-[15px] font-bold text-white leading-tight text-center">{soCongAn.name}</span>
@@ -8619,7 +7923,7 @@ export function WarningView({
       {soBaoLuaDao && (
         <a
           href={`tel:${soBaoLuaDao.cleanPhone}`}
-          className="min-h-[56px] rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 px-3 py-3 flex items-center justify-center gap-2 active:scale-95 transition-all"
+          className="nut-toi rounded-[28px] min-h-[56px] px-3 py-3 flex items-center justify-center gap-2"
         >
           <PhoneOff size={18} className="text-white shrink-0" />
           <span className="text-[15px] font-bold text-white leading-tight text-center">{soBaoLuaDao.name}</span>
@@ -8638,7 +7942,7 @@ export function WarningView({
             : 'Tôi vừa nhận được một cuộc gọi hoặc tin nhắn nghi là lừa đảo, xin được hướng dẫn.';
           window.open(`sms:156?body=${encodeURIComponent(noiDung)}`, '_self');
         }}
-        className="w-full min-h-[52px] px-4 bg-white/90 hover:bg-white active:scale-95 text-slate-900 font-extrabold rounded-2xl text-[16px] transition-all"
+        className="nut-trang rounded-[28px] w-full min-h-[52px] px-4 font-extrabold text-[16px]"
       >
         {t('Soạn tin báo cáo tới đầu số 156')}
       </button>
@@ -8646,7 +7950,7 @@ export function WarningView({
         type="button"
         aria-expanded={moSoNganHang}
         onClick={() => setMoSoNganHang((x) => !x)}
-        className="w-full min-h-[52px] px-4 bg-black/25 hover:bg-black/35 text-white font-bold rounded-2xl text-[15px] border border-white/30 flex items-center justify-center gap-2 transition-all"
+        className="nut-toi rounded-[28px] w-full min-h-[52px] px-4 font-bold text-[15px] flex items-center justify-center gap-2"
       >
         <Landmark size={18} className="shrink-0" />
         {tra(SO_NGAN_HANG, moSoNganHang ? 'DONG_DANH_SACH' : 'MO_DANH_SACH', lang)}
@@ -8659,7 +7963,7 @@ export function WarningView({
   const nutNguoiGoiTiep = nguoiGoiTiep ? (
     <button
       onClick={() => { ghiNhanBamGoi(); window.open(`tel:${nguoiGoiTiep.dienThoai}`, '_self'); }}
-      className="w-full min-h-[52px] py-3 px-3 rounded-2xl font-bold text-[15px] bg-black/30 hover:bg-black/40 text-white border border-white/25 flex items-center justify-center gap-2 active:scale-98 transition-all"
+      className="nut-toi rounded-[28px] w-full min-h-[52px] py-3 px-3 font-bold text-[15px] flex items-center justify-center gap-2"
     >
       <PhoneCall size={18} className="shrink-0" />
       <span>{(tra(DOI_PHAN_UNG, 'GOI_TIEP', lang) ?? '').split('{ten}').join(nguoiGoiTiep.ten)}</span>
@@ -8677,7 +7981,7 @@ export function WarningView({
   const nut113Phu = soCongAn ? (
     <a
       href={`tel:${soCongAn.cleanPhone}`}
-      className="w-full min-h-[64px] py-3 px-4 rounded-[22px] font-black text-[18px] bg-amber-300 text-amber-950 border-2 border-amber-200 shadow-[0_10px_28px_rgba(245,158,11,0.3)] flex items-center justify-center gap-2 active:scale-98 transition-all"
+      className="nut-vang rounded-[28px] w-full min-h-[64px] py-3 px-4 font-black text-[18px] flex items-center justify-center gap-2"
     >
       <ShieldCheck size={22} className="shrink-0" />
       <span>{t('Gọi')} {soCongAn.name}</span>
@@ -8694,7 +7998,7 @@ export function WarningView({
     <a
       href={`tel:${soCongAn.cleanPhone}`}
       data-vai-tro="nut-chinh"
-      className="w-full min-h-[80px] py-4 px-4 rounded-[22px] font-black text-[20px] bg-amber-300 text-amber-950 shadow-[0_10px_28px_rgba(245,158,11,0.35)] border-2 border-amber-200 flex items-center justify-center gap-2 active:scale-98 transition-all"
+      className="nut-vang rounded-[28px] w-full min-h-[80px] py-4 px-4 font-black text-[20px] flex items-center justify-center gap-2"
     >
       <ShieldCheck size={26} className="shrink-0" />
       <span>{t('Gọi')} {soCongAn.name}</span>
@@ -8752,11 +8056,12 @@ export function WarningView({
       role="alertdialog"
       aria-modal="true"
       aria-labelledby="khoan-da-nhan-rui-ro"
-      className={`absolute inset-0 z-[100] bg-gradient-to-b ${bgColor} flex flex-col items-center justify-between px-5 py-6 overflow-y-auto`}
+      data-gap={manGapGap || undefined}
+      className={`absolute inset-0 isolate z-[100] bg-gradient-to-b ${bgColor} flex flex-col items-center justify-between px-5 py-6 overflow-y-auto`}
     >
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[10%] left-[-20%] w-96 h-96 bg-white/10 rounded-full blur-[100px]"></div>
-        <div className="absolute bottom-[-10%] right-[-20%] w-96 h-96 bg-black/20 rounded-full blur-[100px]"></div>
+        <div className="absolute -z-10 top-[10%] left-[-20%] w-96 h-96 bg-white/10 rounded-full blur-[100px]"></div>
+        <div className="absolute -z-10 bottom-[-10%] right-[-20%] w-96 h-96 bg-black/20 rounded-full blur-[100px]"></div>
       </div>
 
       {/* Top Header */}
@@ -8770,7 +8075,7 @@ export function WarningView({
           <button
             onClick={handleToggleSpeak}
             aria-label={t('Đọc to')}
-            className={`px-3.5 py-2 rounded-full text-[14px] font-extrabold flex items-center gap-1.5 backdrop-blur-md transition-all shadow-sm ${isSpeaking ? 'bg-amber-300 text-amber-950' : 'bg-white/20 text-white hover:bg-white/30 active:scale-95'}`}
+            className={`px-3.5 py-2 rounded-full text-[14px] font-extrabold flex items-center gap-1.5 ${isSpeaking ? 'nut-vang' : 'nut-toi'}`}
           >
             <Volume2 size={16} />
             {isSpeaking ? t('Đang đọc...') : t('Đọc to')}
@@ -8873,14 +8178,14 @@ export function WarningView({
               <button
                 type="button"
                 onClick={() => onTraLoiVuViec?.(true)}
-                className="w-full min-h-[56px] rounded-full bg-[#6d28d9] text-white font-bold text-[17px] px-4"
+                className="nut-tim rounded-[28px] w-full min-h-[56px] font-bold text-[17px] px-4"
               >
                 {t('Đúng, cùng người đó')}
               </button>
               <button
                 type="button"
                 onClick={() => onTraLoiVuViec?.(false)}
-                className="w-full min-h-[52px] rounded-full border-2 border-[#d9c6ff] bg-white text-[color:var(--color-ink)] font-bold text-[16px] px-4"
+                className="nut-trang rounded-[28px] w-full min-h-[52px] text-[color:var(--color-ink)] font-bold text-[16px] px-4"
               >
                 {t('Không phải')}
               </button>
@@ -9007,7 +8312,7 @@ export function WarningView({
                     <button
                       type="button"
                       onClick={() => { void moCaiDatNfc(); }}
-                      className="w-full min-h-[52px] rounded-[18px] bg-amber-300 text-amber-950 font-black text-[16px] px-3 leading-snug shadow-md"
+                      className="nut-vang rounded-[28px] w-full min-h-[52px] font-black text-[16px] px-3 leading-snug"
                     >
                       {t('Mở Cài đặt NFC để tắt')}
                     </button>
@@ -9016,7 +8321,7 @@ export function WarningView({
                     <button
                       type="button"
                       onClick={() => { void moCaiDatTroNang(); }}
-                      className="w-full min-h-[52px] rounded-[18px] bg-amber-300 text-amber-950 font-black text-[16px] px-3 leading-snug shadow-md"
+                      className="nut-vang rounded-[28px] w-full min-h-[52px] font-black text-[16px] px-3 leading-snug"
                     >
                       {t('Kiểm tra & Tắt Trợ năng / Điều khiển máy')}
                     </button>
@@ -9024,7 +8329,7 @@ export function WarningView({
                   <button
                     type="button"
                     onClick={() => setView('chia_khoa')}
-                    className="w-full min-h-[56px] rounded-[18px] bg-white text-[#2e1065] font-black text-[17px] px-3 leading-snug shadow-md"
+                    className="nut-trang rounded-[28px] w-full min-h-[56px] font-black text-[17px] px-3 leading-snug"
                   >
                     {t('Nhờ con xác nhận khoản sắp chuyển (Chìa khóa thứ hai)')}
                   </button>
@@ -9032,7 +8337,7 @@ export function WarningView({
                     <button
                       type="button"
                       onClick={onHoiConNhanh}
-                      className="w-full min-h-[52px] rounded-[18px] bg-white/15 hover:bg-white/25 text-white border-2 border-white/40 font-black text-[16px] px-3 leading-snug"
+                      className="nut-toi rounded-[28px] w-full min-h-[52px] font-black text-[16px] px-3 leading-snug"
                     >
                       {t('Hỏi máy của con ngay')}
                     </button>
@@ -9047,7 +8352,7 @@ export function WarningView({
                 <button
                   type="button"
                   onClick={onMoThuKy}
-                  className="w-full min-h-[52px] rounded-[18px] bg-white/15 text-white border-2 border-white/40 font-bold text-[16px] px-3 leading-snug flex items-center justify-center gap-2"
+                  className="nut-toi rounded-[28px] w-full min-h-[52px] font-bold text-[16px] px-3 leading-snug flex items-center justify-center gap-2"
                 >
                   <PhoneIncoming size={18} className="shrink-0" /> {tra(TRANG_THAI_MAY, 'OPEN_THU_KY', lang)}
                 </button>
@@ -9056,7 +8361,7 @@ export function WarningView({
                 <button
                   type="button"
                   onClick={() => { ghiHanhDong('da_lo_chuyen'); setDaBamPhucHoi(true); onBaoDaChuyen?.(); }}
-                  className="w-full min-h-[56px] rounded-[18px] bg-white text-slate-900 font-black text-[17px] px-3 leading-snug"
+                  className="nut-trang rounded-[28px] w-full min-h-[56px] font-black text-[17px] px-3 leading-snug"
                 >
                   {t('Tôi vừa chuyển theo lời người gọi')}
                 </button>
@@ -9065,38 +8370,38 @@ export function WarningView({
                 <button
                   type="button"
                   onClick={() => { void new Audio(loiNhan.url as string).play().catch(() => undefined); }}
-                  className="w-full min-h-[52px] rounded-[18px] bg-white/15 text-white border-2 border-white/40 font-bold text-[16px] px-3 leading-snug flex items-center justify-center gap-2"
+                  className="nut-toi rounded-[28px] w-full min-h-[52px] font-bold text-[16px] px-3 leading-snug flex items-center justify-center gap-2"
                 >
                   <Volume2 size={18} className="shrink-0" /> {t('Nghe lại lời nhắn của con')}
                 </button>
               )}
               {daBamGoi && conBao === null && (
-                <div role="group" aria-labelledby="con-bao-sao" className="w-full bg-black/35 border-2 border-white/40 rounded-[22px] p-3 flex flex-col gap-2">
+                <div role="group" aria-labelledby="con-bao-sao" className="w-full kinh-toi rounded-[26px] p-3 flex flex-col gap-2">
                   <p id="con-bao-sao" className="text-[18px] font-black text-white text-center leading-snug">{t('Gọi xong rồi? Con bảo sao?')}</p>
                   <button
                     type="button"
                     onClick={() => { ghiHanhDong('con_bao_lua_dao'); setConBao('lua_dao'); }}
-                    className="w-full min-h-[56px] rounded-[18px] bg-white text-[#7f1d1d] font-black text-[17px] px-3 leading-snug"
+                    className="nut-trang text-[#a11212] rounded-[28px] w-full min-h-[56px] font-black text-[17px] px-3 leading-snug"
                   >
                     {t('Con bảo là lừa đảo')}
                   </button>
                   <button
                     type="button"
                     onClick={() => { ghiHanhDong('con_bao_khong_sao'); setView('home'); }}
-                    className="w-full min-h-[56px] rounded-[18px] bg-white/15 text-white border-2 border-white/40 font-bold text-[16px] px-3 leading-snug"
+                    className="nut-toi rounded-[28px] w-full min-h-[56px] font-bold text-[16px] px-3 leading-snug"
                   >
                     {t('Con bảo không sao')}
                   </button>
                 </div>
               )}
               {conBao === 'lua_dao' && (
-                <div role="status" className="w-full bg-black/35 border-2 border-white/40 rounded-[22px] p-3 flex flex-col gap-2">
+                <div role="status" className="w-full kinh-toi rounded-[26px] p-3 flex flex-col gap-2">
                   <p className="text-[22px] font-black text-white text-center leading-snug">{t('Không nghe máy số đó nữa.')}</p>
                   {!canRecovery && (
                     <button
                       type="button"
                       onClick={() => { ghiHanhDong('da_lo_chuyen'); setDaBamPhucHoi(true); onBaoDaChuyen?.(); }}
-                      className="w-full min-h-[56px] rounded-[18px] bg-white text-slate-900 font-black text-[16px] px-3 leading-snug"
+                      className="nut-trang rounded-[28px] w-full min-h-[56px] font-black text-[16px] px-3 leading-snug"
                     >
                       {t('Tôi đã lỡ chuyển tiền hoặc đọc mã rồi')}
                     </button>
@@ -9329,7 +8634,7 @@ export function WarningView({
           thì chúng vẫn hiện như cũ.
         */}
         {canThiep === 'PAUSE_60S' && !heroGap && !canRecovery && (
-          <div className="w-full bg-black/30 border border-white/20 rounded-[22px] px-4 py-3 mb-2 backdrop-blur-md">
+          <div className="w-full kinh-toi rounded-[26px] px-4 py-3 mb-2">
             <p className="text-white font-semibold text-[17px] leading-snug text-center">
               {t('Cảm giác phải làm ngay là do họ tạo ra.')}
             </p>
@@ -9373,7 +8678,7 @@ export function WarningView({
           dòng như cũ.
         */}
         {result?.vietQr && (
-          <div className="w-full rounded-[20px] bg-white/95 border-2 border-[#2e1065] p-3.5 mb-2 text-left text-[color:var(--color-ink)] shadow-sm">
+          <div className="w-full kinh rounded-[24px] p-3.5 mb-2 text-left text-[color:var(--color-ink)] shadow-sm">
             <p className="text-[14px] font-black text-[#311068] mb-1">
               {tra(
                 VIETQR_UI,
@@ -9404,7 +8709,7 @@ export function WarningView({
                   } catch { /* ignore */ }
                   setView('chia_khoa');
                 }}
-                className="mt-2.5 w-full min-h-[52px] rounded-[16px] bg-[#6d28d9] text-white font-black text-[15px] px-3 py-2 leading-snug"
+                className="nut-tim rounded-[28px] mt-2.5 w-full min-h-[52px] font-black text-[15px] px-3 py-2 leading-snug"
               >
                 {t('Nhờ con xác nhận khoản này (Chìa khóa thứ hai)')}
               </button>
@@ -9413,7 +8718,7 @@ export function WarningView({
         )}
         {lyDoHien.length > 0 && (
           laChuaThay ? (
-            <details className="w-full mb-2 rounded-2xl border border-white/20 bg-black/15 px-3 py-2 text-white/90">
+            <details className="w-full mb-2 kinh-toi rounded-[22px] px-4 py-2 text-white/90">
               <summary className="cursor-pointer text-[14px] font-bold text-center">{t('Xem dấu hiệu đã nhận diện')}</summary>
               <div className="mt-2"><TheDauHieu cau={lyDoHien} co="vua" /></div>
             </details>
@@ -9471,9 +8776,9 @@ export function WarningView({
         */}
         {/* 30/10/2026 — GẤP LẠI: chỉ còn một dòng tiêu đề, bấm mới thấy các bước họ thường làm. */}
         {canVerify && cauDuBao.length > 0 && (
-          <details className="w-full bg-sky-950/55 border-2 border-sky-300/60 rounded-[22px] backdrop-blur-md mb-2 overflow-hidden">
+          <details className="w-full kinh-toi rounded-[26px] mb-2 overflow-hidden">
             <summary className="flex items-center gap-2 px-4 py-3 cursor-pointer list-none">
-              <AlertTriangle size={20} className="text-sky-200 shrink-0" />
+              <AlertTriangle size={20} className="text-white shrink-0" />
               <h3 className="text-white font-black text-[17px] leading-snug">{KHUNG_KICH_BAN[lang]}</h3>
             </summary>
             <div>
@@ -9484,7 +8789,7 @@ export function WarningView({
                 </div>
               ))}
             </div>
-            <p className="text-sky-50 text-[14px] leading-relaxed px-4 pb-4 pt-1">{KET_KICH_BAN[lang]}</p>
+            <p className="text-white text-[14px] leading-relaxed px-4 pb-4 pt-1">{KET_KICH_BAN[lang]}</p>
           </details>
         )}
 
@@ -9498,7 +8803,7 @@ export function WarningView({
           không phải mã cứng trong giao diện.
         */}
         {canVerify && (
-          <div className="w-full bg-black/30 border border-white/20 rounded-2xl p-4 backdrop-blur-md mb-2">
+          <div className="w-full kinh-toi rounded-[26px] p-4 mb-2">
             <p className="text-white font-black text-[20px] leading-snug">
               {t('Đừng gọi lại số vừa gọi cho bác.')}
             </p>
@@ -9570,14 +8875,14 @@ export function WarningView({
             type="button"
             aria-expanded={false}
             onClick={() => setMoBuocPhucHoi(true)}
-            className="w-full min-h-[56px] mb-2 px-4 py-3 rounded-[22px] bg-rose-950/55 border-2 border-rose-300/60 text-white font-bold text-[16px] leading-snug flex items-center justify-center gap-2"
+            className="w-full min-h-[56px] mb-2 px-4 py-3 rounded-[28px] nut-toi font-bold text-[16px] leading-snug flex items-center justify-center gap-2"
           >
             <FileText size={18} className="shrink-0" />
             <span>{t('Xem việc tiếp theo')}</span>
           </button>
         )}
         {canRecovery && keHoachPhucHoi && moBuocPhucHoi && (
-          <div className="w-full bg-rose-950/55 border-2 border-rose-300/60 rounded-[22px] backdrop-blur-md mb-2 overflow-hidden">
+          <div className="w-full kinh-toi rounded-[26px] mb-2 overflow-hidden">
             <div className="flex items-start gap-2 px-4 pt-4">
               <AlertTriangle size={20} className="text-rose-200 shrink-0 mt-0.5" />
               <h3 className="text-white font-black text-[17px] leading-snug">{KHUNG_PHUC_HOI[lang]}</h3>
@@ -9628,7 +8933,7 @@ export function WarningView({
                 type="button"
                 aria-expanded={moSoNganHang}
                 onClick={() => setMoSoNganHang((x) => !x)}
-                className="w-full min-h-[52px] px-4 bg-white text-slate-900 font-extrabold rounded-2xl text-[16px] flex items-center justify-center gap-2 active:scale-95 transition-all"
+                className="nut-trang rounded-[28px] w-full min-h-[52px] px-4 font-extrabold text-[16px] flex items-center justify-center gap-2"
               >
                 <Landmark size={18} className="shrink-0" />
                 {tra(SO_NGAN_HANG, moSoNganHang ? 'DONG_DANH_SACH' : 'MO_DANH_SACH', lang)}
@@ -9637,7 +8942,7 @@ export function WarningView({
               <button
                 type="button"
                 onClick={() => setView('cap_cuu_60')}
-                className="w-full min-h-[52px] px-4 bg-black/25 hover:bg-black/35 text-white font-bold rounded-2xl text-[15px] border border-white/30 flex items-center justify-center gap-2 transition-all"
+                className="nut-toi rounded-[28px] w-full min-h-[52px] px-4 font-bold text-[15px] flex items-center justify-center gap-2"
               >
                 <ShieldAlert size={18} className="shrink-0" />
                 {chuTienIch(CAP_CUU, 'TIEU_DE', lang)}
@@ -9645,7 +8950,7 @@ export function WarningView({
               <button
                 type="button"
                 onClick={() => setView('ho_so_vu_viec')}
-                className="w-full min-h-[52px] px-4 bg-black/25 hover:bg-black/35 text-white font-bold rounded-2xl text-[15px] border border-white/30 flex items-center justify-center gap-2 transition-all"
+                className="nut-toi rounded-[28px] w-full min-h-[52px] px-4 font-bold text-[15px] flex items-center justify-center gap-2"
               >
                 <FileText size={18} className="shrink-0" />
                 {tra(MAN_HO_SO, 'TIEU_DE', lang)}
@@ -9653,7 +8958,7 @@ export function WarningView({
               <button
                 type="button"
                 onClick={() => setView('ho_so_72h_xuat')}
-                className="w-full min-h-[52px] px-4 bg-black/25 hover:bg-black/35 text-white font-bold rounded-2xl text-[15px] border border-white/30 flex items-center justify-center gap-2 transition-all"
+                className="nut-toi rounded-[28px] w-full min-h-[52px] px-4 font-bold text-[15px] flex items-center justify-center gap-2"
               >
                 <FileText size={18} className="shrink-0" />
                 {t('Xuất hồ sơ 72 giờ (bản in & JSON)')}
@@ -9688,7 +8993,7 @@ export function WarningView({
           màn — mà thứ tự đúng là: hành động trước, bản nhắc lại sau.
         */}
         {!manGapGap && !tuBamDung && khoiCachKiemTra && (
-          <details className="w-full mt-2 rounded-2xl border border-white/20 bg-black/15 px-3 py-2 text-white/90">
+          <details className="w-full mt-2 kinh-toi rounded-[22px] px-4 py-2 text-white/90">
             <summary className="cursor-pointer text-[14px] font-bold text-center">{t('Xem cách kiểm tra')}</summary>
             <div className="mt-2">{khoiCachKiemTra}</div>
           </details>
@@ -9731,7 +9036,7 @@ export function WarningView({
                   tin nằm trong "Xem thêm". Màn thường: MỘT nút chính + một dòng gấp. */}
               {!heroGap && nutGoiChinh}
               {!heroGap && gomNutPhu && !laChuaThay && (
-                <details className="w-full rounded-2xl border border-white/25 bg-black/20 px-3 py-2 text-white/95">
+                <details className="w-full kinh-toi rounded-[26px] px-3 py-2">
                   <summary className="cursor-pointer text-[16px] font-bold text-center min-h-[40px] flex items-center justify-center">
                     {t('Xem thêm cách khác')}
                   </summary>
@@ -9743,7 +9048,7 @@ export function WarningView({
             </>
           );
           return laChuaThay && !heroGap ? (
-            <details className="w-full rounded-2xl border border-white/20 bg-black/15 px-3 py-2 text-white/90">
+            <details className="w-full kinh-toi rounded-[22px] px-4 py-2 text-white/90">
               <summary className="cursor-pointer text-[14px] font-bold text-center">{t('Gọi người thân hoặc số khẩn cấp')}</summary>
               <div className="mt-2 flex flex-col items-center gap-2.5">{khoiGoi}</div>
             </details>
@@ -9816,7 +9121,7 @@ export function WarningView({
           );
           // Màn gấp: đã nằm sau nút "Xem thêm". Màn thường: gấp riêng, đừng để dài thêm màn.
           return manGapGap ? danhSach : (
-            <details className="w-full mb-2 rounded-2xl border border-white/20 bg-black/15 px-3 py-2 text-white/90">
+            <details className="w-full mb-2 kinh-toi rounded-[22px] px-4 py-2 text-white/90">
               <summary className="cursor-pointer text-[14px] font-bold text-center">{t('Xem thêm dấu hiệu')}</summary>
               <div className="mt-2">{danhSach}</div>
             </details>
@@ -9873,7 +9178,7 @@ export function WarningView({
                 </p>
                 <button
                   onClick={() => setView('mat_khau_gia_dinh')}
-                  className="w-full min-h-[52px] px-4 bg-emerald-400 hover:bg-emerald-300 active:scale-95 text-[#04301f] font-extrabold rounded-2xl text-[16px] transition-all"
+                  className="nut-xanh rounded-[28px] w-full min-h-[52px] px-4 font-extrabold text-[16px]"
                 >
                   {t('Lập mật khẩu gia đình')}
                 </button>
@@ -9925,7 +9230,7 @@ export function WarningView({
             <div className="flex flex-col gap-2">
               <button
                 onClick={() => { void moCaiDatTroNang(); }}
-                className="w-full min-h-[52px] px-4 bg-amber-400 hover:bg-amber-300 active:scale-95 text-[#3b1f00] font-extrabold rounded-2xl text-[16px] transition-all"
+                className="nut-vang rounded-[28px] w-full min-h-[52px] px-4 font-extrabold text-[16px]"
               >
                 {tra(TRANG_THAI_MAY, 'nut_cai_dat', lang)}
               </button>
@@ -9937,7 +9242,7 @@ export function WarningView({
               */}
               <button
                 onClick={boQuaNhungCaiNay}
-                className="w-full min-h-[52px] px-4 bg-white/15 hover:bg-white/25 active:scale-95 text-white font-bold rounded-2xl text-[15px] border border-white/25 transition-all"
+                className="nut-toi rounded-[28px] w-full min-h-[52px] px-4 font-bold text-[15px]"
               >
                 {tra(TRANG_THAI_MAY, 'nut_tu_cai', lang)}
               </button>
@@ -9968,7 +9273,7 @@ export function WarningView({
           <button
             type="button"
             onClick={() => setView('family')}
-            className="w-full min-h-[52px] py-3 px-3 rounded-2xl font-bold text-[15px] bg-black/30 hover:bg-black/40 text-white border border-white/25 flex items-center justify-center gap-2 active:scale-98 transition-all"
+            className="nut-toi rounded-[28px] w-full min-h-[52px] py-3 px-3 font-bold text-[15px] flex items-center justify-center gap-2"
           >
             <UserPlus size={18} className="shrink-0" />
             <span>{t('Thêm số con cháu')}</span>
@@ -9983,7 +9288,7 @@ export function WarningView({
             {soCongAn && firstContact.phone && (
               <a
                 href={`tel:${soCongAn.cleanPhone}`}
-                className="min-h-[56px] rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 backdrop-blur-md px-3 py-3 flex items-center justify-center gap-2 active:scale-95 transition-all"
+                className="nut-toi rounded-[28px] min-h-[56px] px-3 py-3 flex items-center justify-center gap-2"
               >
                 <ShieldCheck size={18} className="text-white shrink-0" />
                 <span className="text-[15px] font-bold text-white leading-tight text-center">{soCongAn.name}</span>
@@ -9992,7 +9297,7 @@ export function WarningView({
             {soBaoLuaDao && (
               <a
                 href={`tel:${soBaoLuaDao.cleanPhone}`}
-                className="min-h-[56px] rounded-2xl bg-white/15 hover:bg-white/25 border border-white/25 backdrop-blur-md px-3 py-3 flex items-center justify-center gap-2 active:scale-95 transition-all"
+                className="nut-toi rounded-[28px] min-h-[56px] px-3 py-3 flex items-center justify-center gap-2"
               >
                 <PhoneOff size={18} className="text-white shrink-0" />
                 <span className="text-[15px] font-bold text-white leading-tight text-center">{soBaoLuaDao.name}</span>
@@ -10018,7 +9323,7 @@ export function WarningView({
         {!canRecovery && (
           <button
             onClick={() => { ghiHanhDong('da_lo_chuyen'); setDaBamPhucHoi(true); onBaoDaChuyen?.(); }}
-            className="w-full min-h-[52px] py-3 px-3 rounded-2xl font-bold text-[15px] bg-black/30 hover:bg-black/40 text-white border border-white/25 flex items-center justify-center gap-2 active:scale-98 transition-all"
+            className="nut-toi rounded-[28px] w-full min-h-[52px] py-3 px-3 font-bold text-[15px] flex items-center justify-center gap-2"
           >
             <span>{t('Tôi đã lỡ chuyển tiền hoặc đọc mã rồi')}</span>
           </button>
@@ -10042,7 +9347,7 @@ export function WarningView({
         */}
         <button
           onClick={() => { ghiHanhDong(laKhanCap ? 'toi_on' : 've_trang_chu'); setView('home'); }}
-          className="w-full py-3 rounded-[22px] font-bold text-[16px] bg-white/20 hover:bg-white/30 text-white border border-white/30 shadow-sm backdrop-blur-md active:scale-98 transition-all flex items-center justify-center gap-1.5"
+          className="nut-toi rounded-[28px] w-full py-3 font-bold text-[16px] flex items-center justify-center gap-1.5"
         >
           <span>{laKhanCap ? t('Tôi ổn, không có gì nguy hiểm') : t('Về trang chủ')}</span>
         </button>

@@ -50,7 +50,7 @@ export function TheCanhBaoCon({ t, lang, tenBoMe, loaiSuKien, hanhDong, soBoMe, 
       role={donGian ? 'status' : 'alert'}
       aria-labelledby="gd-can-con"
       className={donGian
-        ? 'rounded-[24px] bg-slate-800 text-white p-5 flex flex-col gap-3'
+        ? 'rounded-[28px] bg-slate-800 text-white p-5 flex flex-col gap-3'
         : 'rounded-[24px] bg-red-700 text-white p-5 flex flex-col gap-3 shadow-[0_14px_35px_rgba(185,28,28,0.35)]'}
     >
       <h2 id="gd-can-con" className="text-[22px] font-black leading-snug">
@@ -66,7 +66,7 @@ export function TheCanhBaoCon({ t, lang, tenBoMe, loaiSuKien, hanhDong, soBoMe, 
           type="button"
           onClick={onGoiNgay}
           data-vai-tro="nut-chinh"
-          className="w-full min-h-[64px] rounded-[18px] bg-amber-300 text-amber-950 font-black text-[20px] flex items-center justify-center gap-2 px-3 leading-snug"
+          className="nut-vang rounded-[28px] w-full min-h-[64px] font-black text-[20px] flex items-center justify-center gap-2 px-3 leading-snug"
         >
           <Phone size={24} aria-hidden="true" /> {t(donGian ? 'Gọi hỏi thăm' : 'Gọi ngay')} ({soBoMe})
         </button>

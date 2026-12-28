@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { ShieldCheck, Phone, Trash2, ChevronLeft } from 'lucide-react';
-import { QUY_TAC_MAU, QUY_TAC_KHUNG, tra, type Lang } from '../catalog';
+import { ShieldCheck, Phone, Trash2, PhoneOff, Lock, CreditCard, Download, PenLine, User, UserX } from 'lucide-react';
+import { QUY_TAC_MAU, QUY_TAC_NGAN, QUY_TAC_KHUNG, tra, type Lang } from '../catalog';
 import {
   docVongTron, ghiVongTron, themQuyTac, xoaQuyTac,
   MAU_QUY_TAC, TOI_DA_KY_TU_CAU, TOI_DA_QUY_TAC,
   type QuyTacGiaDinh as QuyTac, type MaQuyTac, type NguoiThan,
 } from '../lib/vong-tron-gia-dinh';
+import { DauMan, HangMuc, NhomHang } from './DauMan';
 
 /**
  * QUY TẮC GIA ĐÌNH — `FAMILY_RULE` (§4.1).
@@ -80,7 +81,7 @@ export function KhoiQuyTac({
         <button
           type="button"
           onClick={() => onGoi(nguoi.dienThoai, nguoi.ten)}
-          className="mt-3 w-full min-h-[56px] rounded-[18px] bg-white text-[#1e1b4b] font-black text-[17px] flex items-center justify-center gap-2 active:scale-[0.98] transition-transform"
+          className="nut-trang rounded-[28px] mt-3 w-full min-h-[56px] font-black text-[17px] flex items-center justify-center gap-2"
         >
           <Phone size={20} aria-hidden="true" />
           <span>{nguoi.ten}</span>
@@ -89,6 +90,13 @@ export function KhoiQuyTac({
     </div>
   );
 }
+
+const BIEU_TUONG_MAU: Record<string, typeof Phone> = {
+  KHONG_CHUYEN_KHI_DANG_NGHE_MAY: PhoneOff,
+  KHONG_DOC_MA_OTP: Lock,
+  GOI_LAI_TRUOC_KHI_CHUYEN: CreditCard,
+  KHONG_CAI_UNG_DUNG_LA: Download,
+};
 
 /**
  * MÀN ĐẶT QUY TẮC — ba bước, mỗi bước một màn, không cuộn.
@@ -152,30 +160,15 @@ export function ManDatQuyTac({
     setVongTron(moi);
   };
 
-  const Dau = ({ ve }: { ve: () => void }) => (
-    <button
-      type="button"
-      onClick={ve}
-      className="min-h-[52px] min-w-[52px] flex items-center gap-1 text-[#1e1b4b] font-bold text-[15px]"
-    >
-      <ChevronLeft size={22} aria-hidden="true" />
-      {t('Quay lại')}
-    </button>
-  );
-
   return (
     <div className="p-4 pb-24 max-w-xl mx-auto">
-      <Dau ve={() => (buoc === 1 ? setView('home') : setBuoc(1))} />
-
-      <h1 className="text-[24px] font-black text-[#1e1b4b] mt-2 mb-1 leading-snug">
-        {tra(QUY_TAC_KHUNG, 'TIEU_DE', lang)}
-      </h1>
+      <DauMan ve={() => (buoc === 1 ? setView('home') : setBuoc(1))} nhanVe={t('Quay lại')} veNha={buoc === 1} tieuDe={tra(QUY_TAC_KHUNG, 'TIEU_DE', lang)} />
 
       {/* Quy tắc đã có — hiện trước, vì phần lớn lần vào lại là để xem lại. */}
       {vongTron.quyTac.length > 0 && buoc === 1 && (
         <div className="mb-5 mt-3 flex flex-col gap-2">
           {vongTron.quyTac.map((q) => (
-            <div key={q.id} className="bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] rounded-[18px] px-4 py-3 flex items-start gap-3">
+            <div key={q.id} className="kinh rounded-[26px] px-4 py-3 flex items-start gap-3">
               <div className="flex-1 min-w-0">
                 <p className="font-bold text-[16px] text-[#1e1b4b] leading-snug">{q.cau}</p>
                 <p className="text-[14px] text-slate-600 mt-1">
@@ -198,25 +191,12 @@ export function ManDatQuyTac({
       )}
 
       {buoc === 1 && conCho && (
-        <div className="flex flex-col gap-2 mt-2">
-          {MAU_QUY_TAC.map((m) => (
-            <button
-              key={m.ma}
-              type="button"
-              onClick={() => chonMau(m.ma)}
-              className="w-full min-h-[56px] text-left px-4 py-3 rounded-[18px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] font-bold text-[16px] text-[#1e1b4b] leading-snug active:scale-[0.99] transition-transform"
-            >
-              {tra(QUY_TAC_MAU, m.ma, lang)}
-            </button>
+        // Ô chỉ mang tên việc; câu mẫu đầy đủ hiện ở bước sau, trong ô bác sửa được.
+        <NhomHang>
+          {[...MAU_QUY_TAC.map((m) => m.ma), 'TUY_CHINH' as const].map((m) => (
+            <HangMuc key={m} Icon={BIEU_TUONG_MAU[m] ?? PenLine} nhan={tra(QUY_TAC_NGAN, m, lang)} onClick={() => chonMau(m)} />
           ))}
-          <button
-            type="button"
-            onClick={() => chonMau('TUY_CHINH')}
-            className="w-full min-h-[56px] px-4 py-3 rounded-[18px] border-2 border-dashed border-[#1e1b4b] font-bold text-[16px] text-[#1e1b4b]"
-          >
-            {tra(QUY_TAC_MAU, 'TUY_CHINH', lang)}
-          </button>
-        </div>
+        </NhomHang>
       )}
 
       {buoc === 1 && !conCho && (
@@ -231,7 +211,7 @@ export function ManDatQuyTac({
             value={cau}
             onChange={(e) => setCau(e.target.value.slice(0, TOI_DA_KY_TU_CAU))}
             rows={3}
-            className="w-full rounded-[18px] border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] p-4 text-[17px] font-semibold text-[#1e1b4b] leading-snug"
+            className="o-nhap w-full rounded-[22px] p-4 text-[17px] font-semibold leading-snug"
           />
           <p className="text-[14px] text-slate-600 mt-1 text-right tabular-nums">
             {cau.length}/{TOI_DA_KY_TU_CAU}
@@ -240,7 +220,7 @@ export function ManDatQuyTac({
             type="button"
             onClick={() => setBuoc(3)}
             disabled={cau.trim().length === 0}
-            className="mt-3 w-full min-h-[56px] rounded-[18px] bg-[#1e1b4b] text-white font-black text-[17px] disabled:opacity-40"
+            className="nut-tim mt-3 w-full min-h-[56px] rounded-[28px] font-black text-[17px]"
           >
             {t('Tiếp tục')}
           </button>
@@ -252,32 +232,19 @@ export function ManDatQuyTac({
           <p className="text-[17px] font-bold text-[#1e1b4b] mb-3 leading-snug">
             {tra(QUY_TAC_KHUNG, 'AI_CUNG_DAT', lang)}
           </p>
-          <div className="flex flex-col gap-2">
+          <NhomHang>
             {danhSach.map((n) => (
-              <button
-                key={n.id}
-                type="button"
-                onClick={() => { setNguoiCungDat(n.ten); luu(n.ten); }}
-                className="w-full min-h-[56px] text-left px-4 py-3 rounded-[18px] bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] font-bold text-[16px] text-[#1e1b4b]"
-              >
-                {n.ten}{n.quanHe ? ` · ${n.quanHe}` : ''}
-              </button>
+              <HangMuc key={n.id} Icon={User} nhan={`${n.ten}${n.quanHe ? ` · ${n.quanHe}` : ''}`} onClick={() => { setNguoiCungDat(n.ten); luu(n.ten); }} />
             ))}
-            <button
-              type="button"
-              onClick={() => { setNguoiCungDat(null); luu(null); }}
-              className="w-full min-h-[56px] px-4 py-3 rounded-[18px] border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] font-bold text-[16px] text-[#1e1b4b]"
-            >
-              {tra(QUY_TAC_KHUNG, 'BO_QUA', lang)}
-            </button>
-          </div>
+            <HangMuc Icon={UserX} nhan={tra(QUY_TAC_KHUNG, 'BO_QUA', lang)} onClick={() => { setNguoiCungDat(null); luu(null); }} />
+          </NhomHang>
           {loi && <p className="text-[15px] text-red-700 font-bold mt-3">{loi}</p>}
         </div>
       )}
 
       {buoc === 4 && (
         <div className="mt-4">
-          <div className="bg-white border-2 border-[#2e1065] shadow-[3px_3px_0_#2e1065] rounded-[22px] px-4 py-4">
+          <div className="kinh rounded-[26px] px-4 py-4">
             <p className="text-[19px] font-black text-[#1e1b4b] leading-snug">{cau}</p>
             {/*
               Đọc lại ĐÚNG thứ vừa được lưu, kèm tên người cùng đặt. Đây cũng là
@@ -296,7 +263,7 @@ export function ManDatQuyTac({
           <button
             type="button"
             onClick={() => { setCau(''); setNguoiCungDat(null); setBuoc(1); }}
-            className="mt-4 w-full min-h-[56px] rounded-[18px] bg-[#1e1b4b] text-white font-black text-[17px]"
+            className="nut-tim mt-4 w-full min-h-[56px] rounded-[28px] font-black text-[17px]"
           >
             {t('Xong')}
           </button>

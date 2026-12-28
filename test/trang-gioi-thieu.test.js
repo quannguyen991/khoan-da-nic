@@ -11,21 +11,31 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const { dungTrangGioiThieu, CHU, VAN_TAY_CHUNG_CHI } = require('../backend/src/trang-gioi-thieu');
+const { dungTrangGioiThieu, CHU, VI_DU, VAN_TAY_CHUNG_CHI } = require('../backend/src/trang-gioi-thieu');
 const { canDangNhap } = require('../backend/src/auth');
 
 const APK_GIA = { kichThuocByte: 8356959, bamTep: 'ab'.repeat(32), phienBan: '1.3' };
-const vi = dungTrangGioiThieu('vi', { apk: APK_GIA });
-const en = dungTrangGioiThieu('en', { apk: APK_GIA });
+const BAO = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'eval', 'results', 'latest.json'), 'utf8'));
+const vi = dungTrangGioiThieu('vi', { apk: APK_GIA, soDo: BAO });
+const en = dungTrangGioiThieu('en', { apk: APK_GIA, soDo: BAO });
 const chuDoc = (html) => html
   .replace(/<!--[\s\S]*?-->/g, '')
   .replace(/<style>[\s\S]*?<\/style>/, '')
   .replace(/<[^>]+>/g, ' ');
 
+/** Hai bản dịch phải cùng hình dạng tới tận chuỗi trong cùng, không chỉ cùng khoá ngoài. */
+function khopHinh(a, b, cho) {
+  assert.strictEqual(typeof a, typeof b, `kiểu lệch ở ${cho}`);
+  if (Array.isArray(a)) {
+    assert.strictEqual(a.length, b.length, `độ dài lệch ở ${cho}`);
+    a.forEach((x, i) => khopHinh(x, b[i], `${cho}[${i}]`));
+  } else if (typeof a === 'string') assert.ok(a.trim() && b.trim(), `chuỗi rỗng ở ${cho}`);
+}
+
 test('hai ngôn ngữ có đúng cùng một bộ khoá', () => {
   assert.deepStrictEqual(Object.keys(CHU.vi).sort(), Object.keys(CHU.en).sort());
   for (const k of Object.keys(CHU.vi)) {
-    if (Array.isArray(CHU.vi[k])) assert.strictEqual(CHU.vi[k].length, CHU.en[k].length, `độ dài lệch ở ${k}`);
+    khopHinh(CHU.vi[k], CHU.en[k], k);
   }
 });
 
@@ -52,10 +62,10 @@ test('§11 — không "an toàn"/"safe", không hứa, không tuyên bố quá',
   }
 });
 
-test('không bịa tính năng chưa có: quét QR, kiểm ảnh, "Đi cùng bác", số "đã xác minh"', () => {
+test('không bịa tính năng chưa có: kiểm ảnh, tiện ích trình duyệt, "Đi cùng bác", số "đã xác minh"', () => {
   for (const html of [vi, en]) {
     const chu = chuDoc(html);
-    assert.doesNotMatch(chu, /quét mã QR|scan (a|the)? ?QR/i);
+    assert.doesNotMatch(chu, /tiện ích trình duyệt|browser extension/i, 'tiện ích chưa phát hành');
     assert.doesNotMatch(chu, /ảnh chụp màn hình|screenshot/i, 'máy chủ chưa có AI đọc ảnh');
     assert.doesNotMatch(chu, /Đi cùng bác|Stay With Me/i);
     assert.doesNotMatch(chu, /đã xác minh|verified (hotline|number)/i);
@@ -71,7 +81,7 @@ test('lối vào: web, mục cài đặt, số đo công khai, chính sách quy�
 });
 
 test('nút ở phần mở đầu dẫn xuống mục cài (có cảnh báo), không trỏ thẳng vào tệp .apk', () => {
-  const moDau = vi.slice(vi.indexOf('class="mo-dau"'), vi.indexOf('class="chay"'));
+  const moDau = vi.slice(vi.indexOf('class="mo-dau"'), vi.indexOf('id="cuoc-goi"'));
   assert.ok(moDau.length > 200, 'không tìm thấy đoạn mở đầu');
   assert.doesNotMatch(moDau, /\.apk/);
   const cai = vi.slice(vi.indexOf('id="android"'));
@@ -133,23 +143,13 @@ test('màn hẹp: hiệu ứng hiện KHÔNG trượt ngang (lấn ra ngoài mà
   assert.ok(css.indexOf('[data-hien="phai"]{transform:translateX(48px)}') < css.indexOf('[data-hien="trai"],.dong [data-hien="phai"]{transform:translateY('));
 });
 
-test('ảnh cảnh có người (AI Box): dùng khi có tệp, quay về linh vật khi chưa có, tệp đủ nhẹ', () => {
-  const { ANH_AI } = require('../backend/src/trang-gioi-thieu');
-  assert.deepStrictEqual([...ANH_AI].sort(), ['con-chau', 'cuoc-goi', 'truoc'], 'chỉ cảnh có người — linh vật không vẽ lại bằng AI');
-  const co = dungTrangGioiThieu('vi', { apk: null, anh: ANH_AI });
-  const khong = dungTrangGioiThieu('vi', { apk: null, anh: [] });
-  for (const ten of ANH_AI) {
-    assert.match(co, new RegExp(`src="/anh-gioi-thieu/${ten}\\.webp"`), `thiếu ảnh ${ten} khi có tệp`);
-    assert.doesNotMatch(khong, new RegExp(`/anh-gioi-thieu/${ten}\\.webp`), `${ten}: vẫn trỏ ảnh AI khi chưa có tệp`);
-    const tep = path.join(__dirname, '..', 'public', 'anh-gioi-thieu', `${ten}.webp`);
-    assert.ok(fs.existsSync(tep), `chưa tạo ${ten}.webp — chạy scripts/tao-anh-gioi-thieu.py`);
-    assert.ok(fs.statSync(tep).size < 200 * 1024, `${ten}.webp quá nặng (>200KB)`);
-  }
-  assert.match(khong, /src="\/linh-vat\/\d\.webp"/, 'không có ảnh AI thì phải quay về linh vật');
-  // Ảnh trang trí: alt rỗng (chữ bên cạnh đã kể đủ), có kích thước để không nhảy bố cục.
-  for (const m of co.matchAll(/<img[^>]*\/anh-gioi-thieu\/[^>]*>/g)) {
-    assert.match(m[0], /alt=""/);
-    assert.match(m[0], /width="1400" height="933"/);
+test('hình là màn thật và linh vật, không dùng ảnh người vẽ 3D', () => {
+  for (const html of [vi, en]) {
+    assert.doesNotMatch(html, /anh-gioi-thieu/);
+    for (const m of html.matchAll(/<img[^>]*src="\/linh-vat\/[^>]*>/g)) {
+      assert.match(m[0], /alt=""/);
+      assert.match(m[0], /width="\d+" height="\d+"/, 'thiếu kích thước ⇒ nhảy bố cục');
+    }
   }
 });
 
@@ -186,15 +186,17 @@ test('phông chữ nạp từ chính web, không gọi Google Fonts', () => {
 });
 
 // ─── Màn THẬT của app (scripts/chup-man-that.mjs), không vẽ tay — người dùng đòi giống 100% ───
-const MAN = ['tro-ly', 'quy-tac', 'khan-cap', 'phuc-hoi'];
+const MAN = ['tro-ly', 'quy-tac', 'khan-cap', 'phuc-hoi', 'trang-chu', 'dang-goi', 'may-tinh', 'ket-qua', 'cap-cuu'];
 const THU_MUC_MAN = path.join(__dirname, '..', 'backend', 'src', 'man-that');
 const CHU_MAN = {
   // 25/9/2026: màn phục hồi bỏ dòng "Giờ vàng" rồi dòng "Bắt đầu ngay" (tối giản) — dấu nhận màn là câu khung §11.
-  vi: { 'tro-ly': 'Bác khoan', 'quy-tac': 'Quy tắc nhà mình', 'khan-cap': 'Để tôi hỏi con rồi gọi lại', 'phuc-hoi': 'làm TĂNG khả năng xử lý' },
-  en: { 'tro-ly': 'Please hold off', 'quy-tac': 'Your family rule', 'khan-cap': 'Let me ask my family', 'phuc-hoi': 'increase the chance' },
+  vi: { 'tro-ly': 'Bác khoan', 'quy-tac': 'Quy tắc nhà mình', 'khan-cap': 'Để tôi hỏi con rồi gọi lại', 'phuc-hoi': 'làm TĂNG khả năng xử lý',
+    'trang-chu': 'Nói cho cháu nghe', 'dang-goi': 'Người ta đang yêu cầu bác', 'may-tinh': 'Có gì lạ? Dán vào đây.', 'ket-qua': 'Nguy hiểm cao', 'cap-cuu': 'Cấp cứu khi vừa bị lừa' },
+  en: { 'tro-ly': 'Please hold off', 'quy-tac': 'Your family rule', 'khan-cap': 'Let me ask my family', 'phuc-hoi': 'increase the chance',
+    'trang-chu': 'Talk to me', 'dang-goi': 'What are you being asked to do?', 'may-tinh': 'Something odd? Paste it here.', 'ket-qua': 'High risk', 'cap-cuu': 'Emergency help after a scam' },
 };
 
-test('trang nhúng đủ bốn màn thật, đúng ngôn ngữ, không cho chạy script', () => {
+test('trang nhúng đủ chín màn thật, đúng ngôn ngữ, không cho chạy script', () => {
   for (const [lang, html] of [['vi', vi], ['en', en]]) {
     for (const m of MAN) {
       const khung = html.match(new RegExp(`<iframe[^>]*src="/man-that/${m}\\.${lang}\\.html"[^>]*>`));
@@ -205,7 +207,7 @@ test('trang nhúng đủ bốn màn thật, đúng ngôn ngữ, không cho chạ
   }
 });
 
-test('tệp màn thật: đủ 8 tệp, đúng trạng thái đã chụp, không script, không link bấm được', () => {
+test('tệp màn thật: đủ 18 tệp, đúng trạng thái đã chụp, không script, không link bấm được', () => {
   for (const lang of ['vi', 'en']) {
     for (const m of MAN) {
       const h = fs.readFileSync(path.join(THU_MUC_MAN, `${m}.${lang}.html`), 'utf8');
@@ -231,4 +233,94 @@ test('trang giới thiệu không đòi đăng nhập, và máy chủ có route'
   assert.strictEqual(canDangNhap('/gioi-thieu'), false);
   const sv = fs.readFileSync(path.join(__dirname, '..', 'backend', 'server.js'), 'utf8');
   assert.match(sv, /app\.get\(\['\/gioi-thieu', '\/gioi-thieu\/'\]/);
+});
+
+// ─── Mục "Thử ba tin nhắn": kết quả in trên trang phải là kết quả THẬT của bộ luật ───
+test('ba tin mẫu: nhãn, dấu hiệu và phần chưa kiểm khớp bộ luật thật, câu chữ khớp catalog', async () => {
+  const { analyze } = require('../backend/src/analysis/pipeline');
+  const catalog = fs.readFileSync(path.join(__dirname, '..', 'src', 'catalog.ts'), 'utf8');
+  for (const lang of ['vi', 'en']) {
+    assert.deepStrictEqual(VI_DU[lang].map((v) => v.nhan), ['CAO', 'NGHI_NGO', 'CHUA_THAY'], `${lang}: phải đủ ba mức`);
+    for (const v of VI_DU[lang]) {
+      const kq = await analyze({ vanBan: v.tin, ngonNgu: lang, khongAI: true });
+      assert.strictEqual(kq.aiDaChay, false);
+      assert.strictEqual(kq.nhan, v.nhan, `${lang}: "${v.tin}"`);
+      for (const [ma] of v.dauHieu) assert.ok(kq.maLyDo.includes(ma), `${lang}: bộ luật không bật ${ma}`);
+      assert.strictEqual(v.dauHieu.length === 0, kq.maLyDo.length === 0, 'giấu mất dấu hiệu bộ luật thấy');
+      assert.deepStrictEqual(v.chuaKiem.map(([ma]) => ma).sort(), [...kq.chuaKiem].sort(), `${lang}: thiếu phần chưa kiểm của "${v.tin}"`);
+      for (const [ma, cau] of [...v.dauHieu, ...v.chuaKiem]) {
+        // Một mục catalog là `MÃ: c('vi', 'en')`, có mục viết trên nhiều dòng.
+        const muc = catalog.match(new RegExp(`^\\s*${ma}:\\s*c\\(([\\s\\S]*?)\\),\\s*$`, 'm'));
+        assert.ok(muc && muc[1].includes(`'${cau}'`), `${ma}: câu "${cau}" không có trong catalog`);
+      }
+    }
+  }
+});
+
+test('§HĐ luật 3 — "Chưa kiểm được" có ở cả ba thẻ, cùng cỡ chữ với nhãn', () => {
+  for (const [html, nhan] of [[vi, CHU.vi.thuChua], [en, CHU.en.thuChua]]) {
+    assert.strictEqual(html.split(`<div class="chua"><b>${nhan}:</b><span>`).length - 1, 3);
+  }
+  const css = vi.match(/<style>([\s\S]*?)<\/style>/)[1].replace(/\/\*[\s\S]*?\*\//g, '');
+  assert.match(css, /\.kq \.chip,\.kq \.chua b,\.kq \.chua span\{font-size:[\d.]+rem/, 'ba phần phải chung MỘT luật cỡ chữ');
+  const khac = [...css.matchAll(/([^{}]+)\{[^}]*font-size:/g)].map((m) => m[1].trim())
+    .filter((bo) => /\.kq[^,]*\.(chua|chip)/.test(bo));
+  assert.strictEqual(khac.length, 1, `có luật khác đè cỡ chữ: ${khac.join(' | ')}`);
+});
+
+test('thử tin chạy được khi không có JS: radio thật, có nhãn, thẻ hiện bằng CSS', () => {
+  assert.strictEqual((vi.match(/<input type="radio" name="thu"/g) || []).length, 3);
+  for (const i of [1, 2, 3]) {
+    assert.ok(vi.includes(`for="thu-${i}"`));
+    assert.ok(vi.includes(`#thu-${i}:checked~.kq-${i}`));
+  }
+});
+
+// ─── Số đo: chỉ lấy từ eval/results/latest.json ───
+test('số chấm và số trong chú giải bằng đúng bảng nhầm lẫn của phép đo', () => {
+  const nham = BAO.chiSo.confusion;
+  const nhan = { CAO: CHU.vi.nhanCao, NGHI_NGO: CHU.vi.nhanNghiNgo, CHUA_THAY: CHU.vi.nhanChuaThay };
+  const lop = { CAO: 'm-cao', NGHI_NGO: 'm-nghi', CHUA_THAY: 'm-chua' };
+  const doan = vi.slice(vi.indexOf('id="so-do"'), vi.indexOf('aria-labelledby="h-bang-chung"'));
+  const khoi = { CAO: doan.slice(doan.indexOf('cham-to'), doan.indexOf('cham-nho')), CHUA_THAY: doan.slice(doan.indexOf('cham-nho')) };
+  for (const goc of ['CAO', 'CHUA_THAY']) {
+    let tong = 0;
+    for (const ma of Object.keys(nhan)) {
+      const n = nham[`${goc}->${ma}`] || 0;
+      tong += n;
+      assert.ok(khoi[goc].includes(`</i>${nhan[ma]}: ${n}</li>`), `${goc}->${ma}: chú giải không ghi ${n}`);
+      const duong = khoi[goc].match(new RegExp(`<path class="${lop[ma]}" d="([^"]*)"`));
+      assert.strictEqual(duong ? duong[1].split('h0').length - 1 : 0, n, `${goc}->${ma}: số chấm`);
+    }
+    assert.ok(khoi[goc].includes(`<h3>${tong} `), `${goc}: tổng ${tong}`);
+  }
+  assert.ok(doan.includes(BAO.metadata.ruleVersion), 'phải ghi phiên bản bộ luật đã đo');
+});
+
+test('không có phép đo ⇒ nói thẳng là chưa có, không hiện con số nào', () => {
+  for (const soDo of [null, {}, { chiSo: {} }]) {
+    const html = dungTrangGioiThieu('vi', { apk: null, soDo });
+    const doan = html.slice(html.indexOf('id="so-do"'), html.indexOf('aria-labelledby="h-bang-chung"'));
+    assert.ok(doan.includes(CHU.vi.sdChuaCo));
+    assert.doesNotMatch(doan, /m-cao/);
+  }
+  const sv = fs.readFileSync(path.join(__dirname, '..', 'backend', 'server.js'), 'utf8');
+  assert.match(sv, /dungTrangGioiThieu\([^;]*soDo: docKetQua\(\)/, 'máy chủ phải truyền phép đo thật');
+});
+
+test('bằng chứng bên ngoài: có nguồn https, và nói rõ không phải số đo của Khoan Đã', () => {
+  for (const [html, c, cau] of [[vi, CHU.vi, /không phải số đo của Khoan Đã/], [en, CHU.en, /not a measurement of Khoan Đã/]]) {
+    assert.match(html, /href="https:\/\/www\.nottingham\.ac\.uk\//);
+    for (const [, , , link] of c.bcKhac) assert.ok(/^https:\/\//.test(link) && html.includes(`href="${link}"`), link);
+    assert.match(c.bcGhi, cau);
+    assert.deepStrictEqual(c.bcCot.map(([v]) => v), [22, 18, 4]);
+  }
+});
+
+test('lối nhảy ở đầu trang đều trỏ tới phần có thật', () => {
+  for (const [html, c] of [[vi, CHU.vi], [en, CHU.en]]) {
+    for (const [d] of c.menu) assert.ok(html.includes(`id="${d.slice(1)}"`), d);
+    const id = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    assert.strictEqual(new Set(id).size, id.length, 'trùng id');
+  }
 });
