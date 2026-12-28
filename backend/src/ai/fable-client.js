@@ -676,7 +676,8 @@ const CON_LAI_TOI_THIEU_MS = 1500;           // dưới mức này không lượ
 const CAT_NGAN_KHONG_TINH_LOI_MS = 15_000;
 
 async function goiChatCoDuPhong(messages, opts = {}) {
-  const duong = layCacDuong(opts.env);
+  // `opts.duong`: bộ đo chỉ định đúng một đường, để số đo không lẫn câu trả lời của đường dự phòng (§11).
+  const duong = opts.duong ? [opts.duong] : layCacDuong(opts.env);
   if (duong.length === 0) throw new LoiNhaCungCap('AI_NOT_CONFIGURED');
 
   const bayGio = Date.now();

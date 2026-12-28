@@ -19,6 +19,7 @@ const { analyze, toHopDong } = require('./src/analysis/pipeline');
 const { docPdfGui } = require('./src/analysis/pdf-forensics');
 const { CAU_HOI } = require('./src/bo-hoi-nhanh');
 const { trichTinHieu } = require('./src/analysis/llm-extractor');
+const { trichCucBo } = require('./src/analysis/local-neural-extractor');
 const { layCauHinh, goiChat, layCacDuong, locDuongThiGiac, tomTatDuong } = require('./src/ai/fable-client');
 const { kiemModelSong } = require('./src/ai/kiem-model-song');
 const { dungSafetyCard, docKetQua } = require('./src/safety-card');
@@ -708,7 +709,11 @@ async function xuLyPhanTich(req, res) {
     aiError = 'AI_NOT_CONFIGURED';
   }
 
+  // Mô hình nhỏ chạy ngay trên máy chủ này, không gửi gì đi đâu. Chưa cài thì trả về ngay và bộ luật chạy như cũ.
+  const cucBo = await trichCucBo(chuChoAi);
+
   const envelope = analyze({
+    ...(cucBo.daChay ? { neuralSignals: cucBo.signals } : {}),
     vanBan: coVanBan ? vanBanHieuLuc : '', anh, pdf, qrChuoi, urlMoRong, llmSignals, aiError, aiTraLoiHong, traLoiBoHoiNhanh, trangThaiMay, caseContext,
     ocrText: chuTrongAnh,
     /*

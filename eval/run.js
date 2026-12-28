@@ -15,6 +15,7 @@
 require('dotenv').config({ quiet: true });
 
 const B = require('./lib/bo-danh-gia');
+const { chonNhaCungCap, kiemTruoc } = require('./lib/nha-cung-cap');
 
 const co = (c) => process.argv.includes(c);
 const offline = co('--offline');
@@ -109,7 +110,18 @@ const NGUONG = [
     console.log(`\n✖ Bộ "${tenBo || 'dataset'}" chưa có mẫu nào. Xem README trong thư mục đó.\n`);
     process.exit(1);
   }
-  const mau = gioiHan ? tatCa.slice(0, gioiHan) : tatCa;
+  /**
+   * `EVAL_PROVIDER=ollama|gemini_free` — đo có AI mà không tốn tiền. Xem `lib/nha-cung-cap.js`.
+   * Mẫu không phải tự soạn bị bỏ TRƯỚC khi chạy với gemini_free, và số mẫu bỏ được in ra.
+   */
+  let nha = null;
+  try { nha = dungAi ? chonNhaCungCap() : null; if (nha) await kiemTruoc(nha); } catch (e) {
+    console.log(`\n✖ ${e.message}\n`); process.exit(1);
+  }
+  if (nha && ghi && !tenBo) { console.log('\n✖ Đo bằng nhà cung cấp miễn phí thì ghi bằng --luu-lich-su, không ghi đè latest.json.\n'); process.exit(1); }
+  const dungDuoc = nha ? tatCa.filter(nha.choPhep) : tatCa;
+  if (dungDuoc.length < tatCa.length) console.log(`\n   ${nha.ten}: bỏ ${tatCa.length - dungDuoc.length} mẫu không phải tự soạn, không gửi ra ngoài.`);
+  const mau = gioiHan ? dungDuoc.slice(0, gioiHan) : dungDuoc;
 
   console.log(`\n📊 KHOAN ĐÃ — ĐÁNH GIÁ ${dungAi ? 'BỘ LUẬT + AI' : 'CHỈ BỘ LUẬT'}${tenBo ? ` · BỘ RIÊNG "${tenBo}"` : ''}`);
   if (tenBo === 'doi-chung') {
@@ -120,13 +132,21 @@ const NGUONG = [
   const batDau = Date.now();
   const kq = await B.chayTatCa(mau, {
     dungAi,
-    songSong,
+    songSong: nha ? nha.songSong : songSong,
+    nha,
     dungCache: !boCache,
     moiMau: (i, n) => {
       if (dungAi && (i % 25 === 0 || i === n)) process.stdout.write(`\r   …${i}/${n}`);
     },
   });
   if (dungAi) process.stdout.write('\r');
+  if (nha && kq.filter(Boolean).length < mau.length) {
+    const xong = kq.filter((r) => r && !r.hong).length;
+    const l = kq.find((r) => r?.hetHanMuc) || kq.find((r) => r?.hong);
+    console.log(`\n⏸ Dừng giữa chừng: xong ${xong}/${mau.length} mẫu (${l?.loiAi} ${l?.providerStatus ?? ''}). Phần đã xong nằm trong đệm, chạy lại đúng lệnh này để đi tiếp.`);
+    console.log('   Chưa đủ mẫu nên không in số (§4.3).\n');
+    process.exit(2);
+  }
   const giay = ((Date.now() - batDau) / 1000).toFixed(1);
 
   const tranHong = B.kiemTranLuotHong(kq);
@@ -134,7 +154,7 @@ const NGUONG = [
   const parity = B.tinhParity(kq);
   const mauThat = B.thongKeMauThat(kq);
   const latCatDanXuat = B.tinhLatCatDanXuat(kq);
-  const metadata = B.dungMetadata({ mau, dungAi });
+  const metadata = B.dungMetadata({ mau, dungAi, nha });
   const moRong = B.tinhChiSoMoRong(kq);
   const bao = { metadata: { ...metadata, offline }, chiSo, ...moRong, parity, mauThat, latCatDanXuat, tranHong, thoiGianGiay: Number(giay) };
 
@@ -254,6 +274,12 @@ const NGUONG = [
   if (ghi) {
     const duong = B.ghiKetQua({ ...bao, bo: tenBo || 'chinh' }, tenBo ? `${tenBo}.json` : undefined);
     console.log(`\n  đã ghi ${duong}`);
+  }
+
+  if (co('--luu-lich-su') && dungAi) {
+    const v = metadata;
+    const ten = `${v.ruleVersion}-loi-nhac-${v.promptVersion}-${String(v.model).replace(/[^\w.-]+/g, '_')}-${mau.length}-mau.json`;
+    console.log(`\n  đã ghi ${B.ghiKetQua({ ...bao, bo: tenBo || 'chinh', soMauKhongGui: tatCa.length - dungDuoc.length }, `lich-su/${ten}`)}`);
   }
 
   // Chi tiết TỪNG MẪU. Không có bảng này thì mọi bước sửa tiếp theo đều là đoán —

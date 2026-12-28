@@ -21,7 +21,7 @@ const { chiLaLinkHoacSo, chiCoLinkChinhThuc, linkNhaiDungMotMinh } = require('./
 const { phanTichChuoiQr } = require('./vietqr-analyzer');
 const { tinHieuTuPdf, MA_CHUA_KIEM_PDF } = require('./pdf-forensics');
 const { phanTichLienHe } = require('./contact-indicator-analyzer');
-const { laTinHieu } = require('./signal-registry');
+const { laTinHieu, SIGNAL_IDS_CHO_AI } = require('./signal-registry');
 const { coDinhCuocGoi } = require('./co-dinh-cuoc-goi');
 const { doNeLoc, tinHieuNeLoc } = require('./ba-luong');
 const { nhanHopDong } = require('../risk-labels');
@@ -322,6 +322,11 @@ function nhanTinHieuLLM(llmSignals = []) {
   return ra;
 }
 
+/** Tín hiệu của mô hình nhỏ trên máy (`local-neural-extractor.js`). Ngưỡng từng nút đã so ở đó, ở đây chỉ kiểm hình dạng. */
+const nhanTinHieuCucBo = (ds) => ds
+  .filter((s) => s && s.state === 'present' && SIGNAL_IDS_CHO_AI.includes(s.id) && Array.isArray(s.evidence) && s.evidence.length > 0)
+  .map((s) => ({ id: s.id, state: 'present', source: 'local_onnx', confidence: s.confidence, evidence: s.evidence.slice(0, 3) }));
+
 /** §6.1 bước 8 — merge theo ID, direct thắng, provenance giữ nguyên. */
 function ghepTinHieu(direct, llm) {
   const theoId = new Map();
@@ -524,11 +529,15 @@ function analyze(input = {}, nguCanhTinCay = {}) {
    * Nay chỉ hỏi: tầng AI có chạy xong mà không lỗi không? `aiError` đã phân biệt
    * mọi ca không chạy được (chưa cấu hình khoá, timeout, mạng, khoá hết hạn).
    */
-  const aiDaChay = Array.isArray(input.llmSignals) && !input.aiError;
+  const aiLonDaChay = Array.isArray(input.llmSignals) && !input.aiError;
+  const aiNhoDaChay = Array.isArray(input.neuralSignals);
+  const aiDaChay = aiLonDaChay || aiNhoDaChay;
   // §6.1 bước 7 — validate evidence TRƯỚC khi merge. Trích bịa thì loại tín hiệu.
   // Hai hàng rào, cùng thứ tự §6.1 bước 7: evidence phải có thật, RỒI scope/
   // speech act phải cho phép. Bỏ hàng rào thứ hai là để AI đi vòng qua Phụ lục C.
-  const sauEvidence = aiDaChay ? locTheoEvidence(nhanTinHieuLLM(input.llmSignals), ctx) : [];
+  // Mô hình nhỏ đứng trước để tín hiệu cùng mã của AI lớn ghi đè nó; hai bên chỉ CỘNG thêm cờ, không bên nào gỡ cờ của bên kia.
+  const nhanAi = [...(aiNhoDaChay ? nhanTinHieuCucBo(input.neuralSignals) : []), ...(aiLonDaChay ? nhanTinHieuLLM(input.llmSignals).filter((s) => s.state === 'present' || !aiNhoDaChay) : [])];
+  const sauEvidence = locTheoEvidence(nhanAi, ctx);
   const scope = locTheoScopeChiTiet(sauEvidence, ctx);
   /**
    * HÀNG RÀO THỨ BA — bằng chứng phải mang dấu hiệu của CHÍNH tín hiệu đó.

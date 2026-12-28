@@ -28,7 +28,19 @@
     return phien;
   }
 
+  /** Bản chép của `anhXa` trong backend/src/analysis/local-neural-extractor.js: chỉ `present` hoặc `unknown`. */
+  function anhXa(logits, { nhan, nguong }) {
+    if (!logits || logits.length !== nhan.length) throw new Error('DAU_RA_HONG');
+    return nhan.map((id, i) => {
+      const z = Number(logits[i]);
+      if (!Number.isFinite(z)) throw new Error('DAU_RA_HONG');
+      const p = 1 / (1 + Math.exp(-z));
+      return { id, state: p > nguong[i] ? 'present' : 'unknown', confidence: p };
+    });
+  }
+
   globalThis.KD_KHUNG = {
+    anhXa,
     trangThai: () => (du() ? { sanSang: true } : { sanSang: false, lyDo: 'CHUA_DONG_GOI_MO_HINH' }),
     moPhien,
   };
