@@ -16,6 +16,7 @@ const {
 const { layPack } = require('./locale-pack-registry');
 const { laTinHieu } = require('./signal-registry');
 const { danToiLinkLa, chiCoLinkChinhThuc } = require('./link-la');
+const { soiTiengNuocNgoai } = require('./tieng-nuoc-ngoai');
 const { chuRoi } = require('./chu-roi');
 const { khopNham, nhanBangSoanTin } = require('./khop-nham');
 const { docDungDau, traDauChac, banChac } = require('./doc-dung-dau');
@@ -605,6 +606,9 @@ function directPrecheck(ctx, opts = {}) {
   // Chữ viết rối kèm link lạ: đọc hình dạng, không đọc nghĩa (3.5.0).
   const roi = chuRoi(ctx.original);
   if (roi) ra.set('WEB_OBFUSCATED_TEXT', { id: 'WEB_OBFUSCATED_TEXT', state: 'present', source: 'direct', confidence: 1.0, evidence: [{ ...roi, sourceId: ctx.sourceId, segmentIndex: 0 }] });
+
+  // Tin tiếng nước ngoài: đọc theo bảng ý, chỉ THÊM tín hiệu (3.7.0).
+  for (const t of soiTiengNuocNgoai(ctx.original, coLinkLa).tinHieu) if (!ra.has(t.id)) ra.set(t.id, { id: t.id, state: 'present', source: 'direct', confidence: 1.0, evidence: [{ quote: t.quote, start: t.start, end: t.end, sourceId: ctx.sourceId, segmentIndex: 0 }] });
 
   return [...ra.values()];
 }

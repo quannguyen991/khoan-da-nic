@@ -41,6 +41,7 @@ const GIOI_HAN = Object.freeze({
   khong_mo_duoc_link: 'ten_mien_khong_phan_giai',
   ai_khong_phan_hoi: 'chi_chay_bang_bo_luat',
   ai_khong_chay: 'chi_chay_bang_bo_luat',
+  tin_tieng_nuoc_ngoai: 'chi_chay_bang_bo_luat',
   khong_nghe_duoc_ghi_am: 'ghi_am_khong_giai_ma_duoc',
   noi_dung_qua_dai: 'chi_doc_duoc_phan_dau',
   /**

@@ -12,6 +12,7 @@ const { traMienLua, nghiNgoMienLua } = require('../detect/mien-lua-da-biet');
 
 const { buildContext, laDoanDoiBiMat } = require('./context-builder');
 const { directPrecheck } = require('./direct-precheck');
+const { laTinNuocNgoai } = require('./tieng-nuoc-ngoai');
 const { decide } = require('./decision-engine');
 const { hopMuc, giaiThichHop } = require('./hop-muc');
 const { evaluateOverrides } = require('./critical-overrides');
@@ -881,6 +882,12 @@ function analyze(input = {}, nguCanhTinCay = {}) {
    * hai đường nói cùng một sự thật thì không được lệch nhau.
    */
   if (!aiDaChay && !chuaKiem.includes('ai_khong_chay')) chuaKiem.push('ai_khong_chay');
+
+  /*
+   * §4.3 — TIN TIẾNG NƯỚC NGOÀI MÀ KHÔNG CÓ AI ĐỌC (28/12/2026). Bộ luật viết cho tiếng Việt, tiếng Anh; với tiếng khác
+   * nó chỉ có bảng ý sơ lược. Trước đó tin tiếng Trung ra "Chưa thấy dấu hiệu" y như đã đọc hết.
+   */
+  if (!aiDaChay && laTinNuocNgoai(ctx.original)) chuaKiem.push('tin_tieng_nuoc_ngoai');
 
   const envelope = {
     nhan: nhanHopDong(riskLabel),

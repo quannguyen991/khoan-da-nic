@@ -46,7 +46,9 @@ const MA_DA_KIEM = [
 
 const MA_CHUA_KIEM = [
   'chua_nghe_duoc_cuoc_goi', 'khong_doc_duoc_anh', 'khong_mo_duoc_link',
-  'ai_khong_phan_hoi', 'ai_khong_chay', 'khong_nghe_duoc_ghi_am', 'noi_dung_qua_dai',
+  'ai_khong_phan_hoi', 'ai_khong_chay',
+  'tin_tieng_nuoc_ngoai',   // 28/12/2026, tin không phải tiếng Việt, tiếng Anh mà lượt đó không có AI
+  'khong_nghe_duoc_ghi_am', 'noi_dung_qua_dai',
   /**
    * §4.3 — ĐỐI XỨNG VỚI `noi_dung_qua_dai`. Thêm vào hợp đồng 2/9/2026.
    *

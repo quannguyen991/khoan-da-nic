@@ -2476,7 +2476,7 @@ for (const khoi of [EXPANSIONS_2026_W12]) for (const [id, list] of Object.entrie
 }
 
 // Khối W13 (rule 2.0.0): tin mồi, mẫu ghép ý. Nằm ở tệp riêng cho dễ đọc.
-for (const tep of [require('./vi-VN-moi-nhu'), require('./vi-VN-ba-phan'), require('./vi-VN-loi-doi-thuong'), require('./vi-VN-kich-ban-2026'), require('./vi-VN-kich-ban-2027'), require('./vi-VN-ba-nam')]) for (const [id, list] of Object.entries(tep.DIRECT)) {
+for (const tep of [require('./vi-VN-moi-nhu'), require('./vi-VN-ba-phan'), require('./vi-VN-loi-doi-thuong'), require('./vi-VN-kich-ban-2026'), require('./vi-VN-kich-ban-2027'), require('./vi-VN-ba-nam'), require('./vi-VN-bo-sot')]) for (const [id, list] of Object.entries(tep.DIRECT)) {
   pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
 }
 

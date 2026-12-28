@@ -248,7 +248,7 @@ export const MA_LY_DO: Record<string, Cap> = {
   FIN_FRIEND_LOAN: c('Hỏi vay tiền nhưng không cho gọi lại', 'Asks to borrow money but avoids a call'),
   CRED_WALLET_SEED: c('Xin 12 hoặc 24 chữ khôi phục ví', 'Asks for your 12 or 24 word wallet phrase'),
   MAN_DEBT_SHAMING: c('Đòi nợ bằng cách doạ bêu xấu, làm phiền người thân', 'Threatens to shame you or bother your family over a debt'),
-  MAN_REMOTE_OFFICIAL: c('Hẹn làm giấy tờ qua Zalo hoặc gọi video', 'Wants to handle official paperwork over chat or video'),
+  MAN_REMOTE_OFFICIAL: c('Xưng nơi chính thức mà bảo làm việc qua số riêng, Zalo hoặc gọi video', 'Claims to be official but wants to use a private number, chat or video'),
   MAN_CANCEL_CHARGE_LURE: c('Báo sắp trừ tiền, bảo bấm vào để huỷ', 'Says you will be charged unless you act to cancel'),
   FIN_DEPOSIT_UNSEEN: c('Đòi trả tiền trước khi được xem tận nơi', 'Wants payment before you can see it in person'),
   MAN_DISCOURAGE_CHECK: c('Dặn bác đừng hỏi lại nơi chính thức', 'Tells you not to check with the real office'),
@@ -346,6 +346,11 @@ export const CHUA_KIEM: Record<string, Cap> = {
   ai_khong_chay: c(
     'Lượt này không có AI đọc nội dung',
     'No AI read the content this time',
+  ),
+  // Bộ luật viết cho tiếng Việt, tiếng Anh. Tiếng khác mà không có AI thì mới đọc được sơ sơ, phải nói ra.
+  tin_tieng_nuoc_ngoai: c(
+    'Tin này viết bằng tiếng nước ngoài, cháu mới đọc được một phần',
+    'This message is in another language, so only part of it was checked',
   ),
   khong_nghe_duoc_ghi_am: c(
     'Cháu nghe chưa rõ đoạn bác vừa nói',

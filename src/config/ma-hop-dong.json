@@ -32,7 +32,7 @@
   "phienBan": {
     "analysis": "1.0.0",
     "registry": "1.6.0",
-    "rule": "3.6.0",
+    "rule": "3.7.0",
     "prompt": "1.5.0"
   },
   "truongHopDong": [
@@ -182,6 +182,7 @@
     "khong_mo_duoc_link",
     "ai_khong_phan_hoi",
     "ai_khong_chay",
+    "tin_tieng_nuoc_ngoai",
     "khong_nghe_duoc_ghi_am",
     "noi_dung_qua_dai",
     "noi_dung_qua_ngan",

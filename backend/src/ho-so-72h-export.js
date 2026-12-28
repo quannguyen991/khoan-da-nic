@@ -62,6 +62,10 @@ const CHUA_KIEM_NHAN = Object.freeze({
     vi: 'Lượt này không có AI đọc, chỉ dùng bộ luật cố định',
     en: 'AI did not run on this check; fixed safety rules only',
   },
+  tin_tieng_nuoc_ngoai: {
+    vi: 'Tin viết bằng tiếng nước ngoài, bộ luật cố định chỉ đọc được một phần',
+    en: 'Message in another language; the fixed safety rules read only part of it',
+  },
   ai_khong_phan_hoi: {
     vi: 'AI không phản hồi kịp, chỉ dùng bộ luật cố định',
     en: 'AI did not respond in time; fixed safety rules only',

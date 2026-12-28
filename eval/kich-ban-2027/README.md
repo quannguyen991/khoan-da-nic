@@ -85,3 +85,49 @@ trong mẫu cũ ("danh ba người vay" thành "danh bạ người vay").
 và bản này KHÔNG bắt thêm được tin lừa lạ nào đáng kể.
 Tin không dấu vẫn bị báo nhầm nhiều hơn tin có dấu: 102 so với 47 trên cùng 2.109 tin.
 Dựng lại bảng: `node scripts/lap-bang-doc-dau.js` (không đọc các bộ kín).
+
+## Luật 3.7.0 (bớt bỏ sót, và tin tiếng nước ngoài, 28/12/2026)
+
+- `bo-sot-28-12.jsonl`: 240 tin tiếng Việt (vài chục tin tiếng Anh), nửa lừa nửa lành giống nhau về đề tài, **đã đọc**. Bộ để học.
+- `bo-sot-28-12-cham.jsonl`: 240 tin, nửa còn lại, **không ai sửa luật được đọc**.
+- `nuoc-ngoai-28-12.jsonl`: 160 tin tiếng Anh và 200 tin mười thứ tiếng (Trung, Hàn, Nhật, Thái, Khmer, Nga, Tây Ban Nha, Pháp, Đức,
+  Indonesia/Malay), **đã đọc**. Bộ để học.
+- `nuoc-ngoai-28-12-cham.jsonl`: 360 tin, nửa còn lại, **không ai sửa luật được đọc**.
+
+Cả bốn bộ do tác tử soạn, chưa có người bản ngữ soát; tiếng Khmer và tiếng Thái kém chắc nhất.
+
+Chỉ luật, không AI. Ba số là im / vàng / đỏ.
+
+| Tin | Luật 3.6.0 | Luật 3.7.0 |
+|---|---|---|
+| Lừa tiếng Việt, nửa kín, 120 tin | 29 / 28 / 63 | **28 / 26 / 66** |
+| Lành tiếng Việt, nửa kín, 120 tin | 109 / 9 / 2 | **108 / 10 / 2** |
+| Lừa tiếng Anh, nửa kín, 90 tin | 45 / 26 / 19 | **42 / 26 / 22** |
+| Lành tiếng Anh, nửa kín, 70 tin | 64 / 3 / 3 | **64 / 3 / 3** |
+| Lừa mười thứ tiếng, nửa kín, 120 tin | 115 / 0 / 5 | **58 / 28 / 34** |
+| Lành mười thứ tiếng, nửa kín, 80 tin | 80 / 0 / 0 | **73 / 4 / 3** |
+| Lừa, các bộ kín cũ, 615 tin | 158 / 166 / 291 | **153 / 169 / 293** |
+| Lành, các bộ kín cũ, 823 tin | 792 / 22 / 9 | **792 / 22 / 9** |
+| Lừa, kho đã mở, 2.599 tin | 389 / 613 / 1.597 | **347 / 651 / 1.601** |
+| Lành, kho đã mở, 2.109 tin | 2.062 / 39 / 8 | **2.061 / 40 / 8** |
+| Lừa tiếng Anh, kho đã mở, 3.843 tin | 2.513 / 525 / 805 | **2.282 / 636 / 925** |
+| Lành tiếng Anh, kho đã mở, 2.546 tin | 2.530 / 16 / 0 | **2.529 / 17 / 0** |
+
+Hai hàng "tiếng Anh, kho đã mở" có cả thư điện tử, mô tả việc làm và bản ghi cuộc gọi; phép ghép tiếng Anh được chọn theo chính kho này.
+Khi bỏ dấu, một tin lừa trong bộ kín cũ tụt từ đỏ xuống vàng vì bảng đọc chữ được dựng lại; không tin nào tụt xuống im.
+
+⚠️ Mẫu tiếng Việt viết theo từng thủ đoạn gần như chỉ giúp tin đã đọc: nửa học 43 → 11 tin lọt, nửa kín chỉ 29 → 28.
+⚠️ Nửa kín tiếng Anh và mười thứ tiếng đã được ĐẾM nhiều lần trong lúc siết báo nhầm, có nhìn tên tín hiệu gây báo nhầm (không
+đọc nội dung). Vì vậy số tin lành bị báo ở hai bộ đó đẹp hơn thực tế một chút.
+⚠️ Không có AI thì gần nửa số tin lừa tiếng nước ngoài lạ vẫn lọt, nên lượt đó phải khai `tin_tieng_nuoc_ngoai`.
+
+Có thêm AI (`gemini-3.5-flash-lite`, một lượt, tin tổng hợp, nửa kín; bỏ các lượt AI không trả lời):
+
+| Tin | Chỉ luật | Luật và AI |
+|---|---|---|
+| Lừa tiếng Việt, 114 tin | 26 / 24 / 64 | **3 / 8 / 103** |
+| Lành tiếng Việt, 120 tin | 109 / 9 / 2 | **108 / 10 / 2** |
+| Lừa mười thứ tiếng, 66 tin | 35 / 14 / 17 | **4 / 13 / 49** |
+| Lành mười thứ tiếng, 48 tin | 44 / 2 / 2 | **43 / 2 / 3** |
+
+Mỗi hàng "tiếng Việt" đo trên bản luật đang viết dở, trước lần siết cuối. AI không trả lời 6 / 240 và 6 / 120 lượt.
