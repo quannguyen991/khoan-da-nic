@@ -4,7 +4,7 @@
 > **Chủ quyền thiết kế:** `@webproto`  
 > **Cập nhật:** 24/11/2026 (Phiên chiều)  
 > **Tài liệu gốc:** `C:\Users\admin\.gemini\antigravity\brain\b89f8e7c-e859-48a8-ad49-020d512fa79f\voice_and_ambient_callbreaker.md`  
-> **Mã nguồn tương tác:** `D:\KHOAN-DA-24H\public\web-companion.html`
+> **Mã nguồn tương tác:** `D:\KHOAN-DA-24H\dtkn-2026\vong3-tham-khao\web-companion.html`
 
 ---
 
