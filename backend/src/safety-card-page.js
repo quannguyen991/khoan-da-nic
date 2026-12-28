@@ -25,6 +25,9 @@
  */
 
 const { dungSafetyCard } = require('./safety-card');
+const { CSS } = require('./trang-gioi-thieu');
+const { dungChanTrang } = require('./chan-trang');
+const { dauTrang, CSS_VAN_BAN } = require('./trang-thong-tin');
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -43,7 +46,6 @@ const CHU = {
     thChiSo: 'Chỉ số',
     thMucTieu: 'Mục tiêu',
     thDaDo: 'Đã đo',
-    thNguon: 'Nguồn',
     chuaDo: 'Mục tiêu — chưa đo',
     dat: '✔ đạt',
     chuaDat: '✖ chưa đạt',
@@ -61,9 +63,9 @@ const CHU = {
     mBaoDo: 'Tin lành bị chấm “Nguy hiểm cao”',
     mVuotTran: 'Tin lành vượt trần đã khai',
     tangQuetCanhBao: 'Ba điều phải đọc cùng hai con số trên, không được tách ra:',
-    tqC1: '<strong>100% ở bảng bên trái là đo lại chính bài đã học thuộc.</strong> '
+    tqC1: '<strong>100% ở bảng thứ nhất là đo lại chính bài đã học thuộc.</strong> '
       + 'Các luật được chỉnh trên đúng 86 mẫu ấy. Đừng trích con số đó ra ngoài.',
-    tqC2: '<strong>Bảng bên phải là một cái SÀN, không phải hiệu năng thật.</strong> '
+    tqC2: '<strong>Bảng thứ hai là một cái SÀN, không phải hiệu năng thật.</strong> '
       + 'Bộ mẫu lớn không có trường người gửi, nên ba luật mạnh nhất — số di động xưng danh '
       + 'tổ chức, link từ người lạ, người lạ đòi tiền — không bao giờ nổ được ở đó. '
       + 'Tin nhắn ngoài đời luôn có người gửi.',
@@ -93,8 +95,6 @@ const CHU = {
       + 'đúng, không phải lỗi.',
     wcag: 'Mục tiêu của sản phẩm là WCAG 2.2 AA. Chúng tôi chưa chạy đủ kiểm tra tự động '
       + 'và thủ công để tuyên bố đã tuân thủ.',
-    doiNgonNgu: 'English',
-    doiNgonNguHref: '/transparency?lang=en',
   },
 
   en: {
@@ -108,7 +108,6 @@ const CHU = {
     thChiSo: 'Metric',
     thMucTieu: 'Target',
     thDaDo: 'Measured',
-    thNguon: 'Source',
     chuaDo: 'Target — not yet measured',
     dat: '✔ met',
     chuaDat: '✖ not met',
@@ -127,9 +126,9 @@ const CHU = {
     mBaoDo: 'Safe messages labelled “High risk”',
     mVuotTran: 'Safe messages above their declared ceiling',
     tangQuetCanhBao: 'Three things that must be read alongside those numbers, never separated from them:',
-    tqC1: '<strong>The 100% on the left is the model re-sitting the exam it studied.</strong> '
+    tqC1: '<strong>The 100% in the first table is the model re-sitting the exam it studied.</strong> '
       + 'The rules were tuned on those exact 86 samples. Do not quote that number on its own.',
-    tqC2: '<strong>The right-hand table is a FLOOR, not real-world performance.</strong> '
+    tqC2: '<strong>The second table is a FLOOR, not real-world performance.</strong> '
       + 'The larger set has no sender field, so the three strongest rules — a mobile number '
       + 'claiming to be an institution, a link from an unknown sender, a stranger asking for money '
       + '— can never fire there. Real messages always have a sender.',
@@ -159,8 +158,6 @@ const CHU = {
       + 'correct behaviour, not a bug.',
     wcag: 'The product targets WCAG 2.2 AA. We have not run enough automated and manual checks '
       + 'to claim compliance.',
-    doiNgonNgu: 'Tiếng Việt',
-    doiNgonNguHref: '/transparency',
   },
 };
 
@@ -248,13 +245,11 @@ function dungTrang(the = dungSafetyCard(), ngonNgu = 'vi') {
     const doi = `${huong} ${pt(c.mucTieu)}`;
     if (!c.daDo) {
       return `<tr class="chua-do"><th scope="row">${esc(nhan)}</th>`
-        + `<td>${esc(doi)}</td><td class="nhan-chua-do">${esc(t.chuaDo)}</td>`
-        + `<td>${esc(c.nguonMucTieu)}</td></tr>`;
+        + `<td>${esc(doi)}</td><td class="nhan-chua-do">${esc(t.chuaDo)}</td></tr>`;
     }
     const dat = c.trangThai === 'dat';
     return `<tr class="${dat ? 'dat' : 'chua-dat'}"><th scope="row">${esc(nhan)}</th>`
-      + `<td>${esc(doi)}</td><td><strong>${esc(pt(c.giaTri))}</strong> ${dat ? esc(t.dat) : esc(t.chuaDat)}</td>`
-      + `<td>${esc(c.nguonMucTieu)}</td></tr>`;
+      + `<td>${esc(doi)}</td><td><strong>${esc(pt(c.giaTri))}</strong> ${dat ? esc(t.dat) : esc(t.chuaDat)}</td></tr>`;
   }).join('\n');
 
   const canhBao = the.canhBao.map((m) => `<li>${esc(tenCanhBao[m] || m)}</li>`).join('\n');
@@ -268,37 +263,12 @@ function dungTrang(the = dungSafetyCard(), ngonNgu = 'vi') {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(t.tieuDe)}</title>
-<style>
-  :root { --nen:#fff; --chu:#16181d; --mo:#4a4f5a; --vien:#d6d9e0;
-          --dat:#0b6b3a; --chua:#8a1c1c; --cho:#6b5300; }
-  @media (prefers-color-scheme: dark) { :root {
-    --nen:#14161a; --chu:#f2f3f5; --mo:#b9bec9; --vien:#333944;
-    --dat:#63d19a; --chua:#ff9a9a; --cho:#e8c766; } }
-  body { margin:0; padding:1.5rem; background:var(--nen); color:var(--chu);
-         font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
-  main { max-width:60rem; margin:0 auto; }
-  h1 { font-size:1.6rem; line-height:1.3; }
-  h2 { font-size:1.2rem; margin-top:2rem; }
-  p, li { max-width:44rem; }
-  table { width:100%; border-collapse:collapse; margin:1rem 0; }
-  th, td { text-align:left; padding:.6rem .5rem; border-bottom:1px solid var(--vien);
-           vertical-align:top; }
-  thead th { font-size:.9rem; color:var(--mo); }
-  .nhan-chua-do { color:var(--cho); }
-  tr.dat td strong { color:var(--dat); }
-  tr.chua-dat td strong { color:var(--chua); }
-  .canh-bao { border:2px solid var(--cho); border-radius:.5rem; padding:.8rem 1rem; }
-  .canh-bao ul { margin:.4rem 0 0; padding-left:1.2rem; }
-  dl { display:grid; grid-template-columns:auto 1fr; gap:.3rem 1rem; }
-  dt { color:var(--mo); }
-  code { font-size:.95em; }
-  .ghi-chu { color:var(--mo); font-size:.95rem; }
-  .doi-ngon-ngu { display:inline-block; margin-bottom:1rem; color:var(--mo); }
-</style>
+<link rel="icon" href="/logo-192.png">
+<style>${CSS}${CSS_VAN_BAN}</style>
 </head>
 <body>
-<main>
-<a class="doi-ngon-ngu" href="${esc(t.doiNgonNguHref)}">${esc(t.doiNgonNgu)}</a>
+${dauTrang(ng, '/transparency')}
+<main class="vb" id="noi-dung">
 
 <h1>${esc(t.h1)}</h1>
 
@@ -311,7 +281,7 @@ ${canhBao}
 
 <h2>${esc(t.hKetQua)}</h2>
 <table>
-<thead><tr><th>${esc(t.thChiSo)}</th><th>${esc(t.thMucTieu)}</th><th>${esc(t.thDaDo)}</th><th>${esc(t.thNguon)}</th></tr></thead>
+<thead><tr><th>${esc(t.thChiSo)}</th><th>${esc(t.thMucTieu)}</th><th>${esc(t.thDaDo)}</th></tr></thead>
 <tbody>
 ${hang}
 </tbody>
@@ -338,6 +308,7 @@ ${n ? `<dl>
 
 <p class="ghi-chu">${esc(t.wcag)}</p>
 </main>
+${dungChanTrang(ng)}
 </body>
 </html>`;
 }

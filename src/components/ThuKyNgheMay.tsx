@@ -1298,7 +1298,7 @@ export function ThuKyNgheMay({
                 </h2>
                 <p className="text-sm text-slate-600">
                   {boLuat?.quyTacAnToan.length || 5} quy tắc cứng · {boLuat?.luatTinHieu.length || 21} luật tín hiệu ·{' '}
-                  {boLuat?.congHuong.length || 5} tổ hợp cộng hưởng · {boKichBan.length} kịch bản chuẩn (§7).
+                  {boLuat?.congHuong.length || 5} tổ hợp cộng hưởng · {boKichBan.length} kịch bản chuẩn.
                 </p>
               </div>
               <button
@@ -1339,7 +1339,7 @@ export function ThuKyNgheMay({
           {boLuat && (
             <>
               <div className="kinh rounded-[24px] p-4 space-y-2.5">
-                <h3 className="font-bold text-base text-slate-900">5 Quy tắc An toàn Cứng (§1 & §5)</h3>
+                <h3 className="font-bold text-base text-slate-900">5 quy tắc cứng</h3>
                 <div className="space-y-2">
                   {boLuat.quyTacAnToan.map((qt) => (
                     <div key={qt.ma} className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-sm">
@@ -1483,7 +1483,7 @@ export function ThuKyNgheMay({
 
             <div className="space-y-2">
               <label className="block font-bold text-sm text-slate-800">
-                Phạm vi chia sẻ với người hỗ trợ (§2.1)
+                Phạm vi chia sẻ với người hỗ trợ
               </label>
               <div className="grid gap-2">
                 <button

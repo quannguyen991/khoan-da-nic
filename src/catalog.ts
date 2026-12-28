@@ -1970,7 +1970,7 @@ export const THU_KY_UI: Record<string, Cap> = {
   TT_NGUOI_QUEN: c('Số tin cậy theo cấu hình', 'Configured trusted number'),
   TT_LOI_HE_THONG: c('Gián đoạn — Đã lưu lời nhắn dự phòng', 'Interrupted — Fallback message saved'),
   TT_CHUA_RO: c('Chưa đủ thông tin — Cần kiểm tra', 'Insufficient info — Needs review'),
-  PHONG_THU_TIEU_DE: c('Phòng thử nghiệm cuộc gọi (§12)', 'Call screening lab (§12)'),
+  PHONG_THU_TIEU_DE: c('Phòng thử nghiệm cuộc gọi', 'Call screening lab'),
   PHONG_THU_MO_TA: c('Nghe cách trợ lý hỏi tối đa 1 câu, trích xuất thực thể và đẩy tóm tắt sang gia đình.', 'Hear how the assistant asks at most 1 clarifying question, extracts entities, and prepares a family summary.'),
   THU_LOI_AI: c('Thử tình huống AI lỗi', 'Simulate AI outage'),
   CHAY_NHANH_KICH_BAN: c('Chạy nhanh kịch bản tiêu biểu:', 'Quick-run sample scenarios:'),

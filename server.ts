@@ -47,17 +47,29 @@ async function startServer() {
     }]);
   });
 
+  /**
+   * ⚠️ ĐỊA CHỈ KHÔNG CÓ THÌ TRẢ 404 THẬT — 28/12/2026. Trước đó khoanda.com/bat-ky-gi cũng trả 200 kèm app, nên máy
+   * tìm kiếm thấy vô số trang trùng nhau, còn người gõ sai địa chỉ thì không biết mình gõ sai.
+   * Đường của app: `/` và `/nhanh/*` (NFC, QR, chia sẻ). Thêm đường mới cho app thì thêm vào `laDuongCuaApp`.
+   */
+  const { traLoi404, laDuongCuaApp } = backendModule;
+
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
     });
+    // Vite tự phục vụ mã nguồn (có đuôi tệp hoặc bắt đầu bằng /@); chỉ chặn địa chỉ trông như một trang.
+    app.use((req, res, next) => (
+      req.method !== 'GET' || laDuongCuaApp(req.path) || /\.[a-z0-9]+$|^\/(?:@|src\/|node_modules\/)/i.test(req.path)
+        ? next() : traLoi404(req, res)));
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));
     app.get('*', (req, res) => {
+      if (!laDuongCuaApp(req.path)) return traLoi404(req, res);
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }

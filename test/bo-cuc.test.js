@@ -105,3 +105,24 @@ test('ô chọn quy tắc có tên ngắn đủ cho mọi mẫu, và câu đầy
 test('lịch sử: nhãn mức đứng dòng riêng, không chen cùng hàng với nút lưu', () => {
   assert.match(ngoaiMedia, /\.dong-lich-su > div:nth-child\(2\) \{ order: 3; flex: 1 0 100%; \}/, 'ở 375px nhãn sẽ gãy ba dòng, ngày đè nút lưu');
 });
+
+test('màn khẩn cấp do bác tự bấm: việc cần làm bên trái, đồng hồ lớn bên phải, không bỏ trống nửa màn', () => {
+  assert.match(app, /data-tu-dung=\{\(heroGap && tuBamDung\) \|\| undefined\}/);
+  assert.match(css, /\[data-tu-dung\] > :nth-child\(3\) > \.viec-gap[^{]*\{ display: grid;/);
+  assert.match(css, /\[data-tu-dung\] \.viec-gap > :is\(\[role="timer"\], \.het-gio\) \{ grid-column: 2;/);
+  assert.ok(!/viec-gap|data-tu-dung/.test(ngoaiMedia), 'luật này chỉ dành cho máy tính, điện thoại giữ một cột');
+});
+
+test('cột "Bác nên biết": màn nào cũng có thật, đủ hai ngôn ngữ, không câu cấm', () => {
+  const tep = doc('src/catalog-cot-phu.ts');
+  const views = /export type ViewState = ([^;]+);/.exec(app)[1];
+  const man = [...tep.matchAll(/^ {2}([a-z0-9_]+): \[$/gm)].map((m) => m[1]);
+  assert.ok(man.length >= 15);
+  for (const v of man) assert.ok(views.includes(`'${v}'`), `${v} không phải một màn`);
+  const cap = [...tep.matchAll(/^ {4}c\((.+)\),$/gm)].map((m) => m[1]);
+  assert.strictEqual(cap.length, man.length * 3, 'mỗi màn đúng ba điều');
+  for (const x of cap) {
+    assert.match(x, /^'[^']+', '[^']+'$/, x);
+    assert.doesNotMatch(x, /an toàn|\bsafe\b|100%/i);
+  }
+});

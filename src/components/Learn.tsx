@@ -169,6 +169,7 @@ export function LearnView({ setView, t, lang = 'vi', onTriggerEmergency }: Learn
       {/* TAB 1: SCAM LESSONS */}
       {activeTab === 'lessons' && (
         <div className="w-full space-y-4">
+          <div className="loc-bai space-y-4">
           {/* Search bar */}
           <div className="thanh-gon kinh relative flex items-center rounded-full p-1.5 pl-4 pr-2 focus-within:ring-4 ring-[#9e76ea]/40">
             <Search size={18} className="text-purple-500 mr-2 shrink-0" />
@@ -207,6 +208,8 @@ export function LearnView({ setView, t, lang = 'vi', onTriggerEmergency }: Learn
                 </button>
               );
             })}
+          </div>
+
           </div>
 
           {/* Lesson Cards Grid */}

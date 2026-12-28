@@ -48,6 +48,7 @@ const TV = require('./src/tu-vung-dong');
 const crypto = require('node:crypto');
 const { moKho } = require('./src/vault-store');
 const { canDangNhap } = require('./src/auth');
+const { ganTrangThongTin, traLoi404, laDuongCuaApp } = require('./src/trang-thong-tin');
 const {
   layCauHinhVapid, layCauHinhFcm, chanDoanFcm, chuanHoaDangKy, chuanHoaDangKyNative, LOAI_DANG_KY,
 } = require('./src/push');
@@ -2386,6 +2387,13 @@ app.get(['/gioi-thieu', '/gioi-thieu/'], (req, res) => {
   res.send(dungTrangGioiThieu(ngonNgu, { apk: coApk ? docThongTinApk(DUONG_APK, gradle) : null, soDo: docKetQua() }));
 });
 
+/** Các trang thông tin, robots.txt, sitemap.xml, security.txt (28/12/2026). Trang 404 nằm ở server.ts, sau tệp tĩnh. */
+ganTrangThongTin(app, {
+  layChinhSach: () => { try { return fs.readFileSync(path.join(GOC_REPO, 'public', 'chinh-sach-rieng-tu.html'), 'utf8'); } catch { return null; } },
+  layApk: () => (fs.existsSync(DUONG_APK) && process.env.KHOAN_DA_KHONG_PHAT_APK !== '1'
+    ? docThongTinApk(DUONG_APK, path.join(GOC_REPO, 'android', 'app', 'build.gradle')) : null),
+});
+
 // §6.7 — mọi lỗi còn lại vẫn ra JSON có cấu trúc, không bao giờ trắng trang.
 app.use((err, req, res, next) => {   // eslint-disable-line no-unused-vars
   console.error('[server]', err?.name, err?.message);
@@ -2426,4 +2434,4 @@ if (require.main === module) taoServer();
  * dist/server.cjs, lệnh `npm start` trên Render) gắn `app` này vào một app ngoài
  * rồi tự `listen`. Nên `khoiPhucLeoThang` phải được xuất ra để nó gọi.
  */
-module.exports = { app, taoServer, CONG, khoiPhucLeoThang, khoiDongTuVung };
+module.exports = { app, taoServer, CONG, khoiPhucLeoThang, khoiDongTuVung, traLoi404, laDuongCuaApp };

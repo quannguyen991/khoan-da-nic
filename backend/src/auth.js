@@ -22,6 +22,9 @@ const KHONG_CAN_DANG_NHAP = Object.freeze([
   '/api/safety-card',
   '/transparency',
   '/gioi-thieu',   // trang giới thiệu — người chưa có tài khoản là đúng người cần đọc nó
+  // Trang thông tin công khai (trang-thong-tin.js): đọc điều khoản hay tìm chỗ liên hệ thì không cần tài khoản.
+  '/ve-chung-toi', '/kieu-lua', '/dieu-khoan', '/lien-he', '/cap-nhat',
+  '/robots.txt', '/sitemap.xml', '/security.txt', '/.well-known/security.txt',
   '/healthz',      // dịch vụ "gõ cửa" giữ máy chủ không ngủ — không có tài khoản nào để đăng nhập
 ]);
 

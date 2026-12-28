@@ -33,6 +33,7 @@
  */
 const fs = require('node:fs');
 const crypto = require('node:crypto');
+const { dungChanTrang, CSS_CHAN, GOC_WEB } = require('./chan-trang');
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -155,9 +156,6 @@ const CHU = {
     dongTieuDe: 'Khoan Đã đang trong giai đoạn thử nghiệm.',
     dongDoan: 'Dự án dự thi NextGen 2026. Chúng tôi chưa thử rộng với người cao tuổi ngoài gia đình. Nếu nhà bạn muốn dùng thử và góp ý, hãy viết cho chúng tôi.',
     dongNutThu: 'Viết thư góp ý',
-    chanSoDo: 'Số đo công khai',
-    chanRiengTu: 'Chính sách quyền riêng tư',
-    chanMoApp: 'Mở ứng dụng',
     menuNhan: 'Các phần của trang',
     menu: [
       ['#tinh-nang', 'Tính năng'],
@@ -433,9 +431,6 @@ const CHU = {
     dongTieuDe: 'Khoan Đã is in its testing stage.',
     dongDoan: 'A NextGen 2026 entry. We have not yet tested widely with older people outside our own families. If your family would like to try it and tell us what works, write to us.',
     dongNutThu: 'Write to us',
-    chanSoDo: 'Published measurements',
-    chanRiengTu: 'Privacy policy',
-    chanMoApp: 'Open the app',
     menuNhan: 'Sections of this page',
     menu: [
       ['#tinh-nang', 'Features'],
@@ -1082,11 +1077,7 @@ summary{cursor:pointer;min-height:var(--cham);display:flex;align-items:center;fo
 .dong-trang .hang-nut{margin-top:30px}
 .dong-trang .nut-phu{box-shadow:inset 0 0 0 2px var(--muc-dam)}
 
-.chan{padding:36px 0 52px;color:var(--muc-phu);font-size:.95rem;background:var(--tim-nen)}
-.chan-trong{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
-.chan a{display:inline-flex;align-items:center;min-height:var(--cham);font-weight:700}
-.chan strong{color:var(--muc-dam);font-size:1.1rem}
-
+${CSS_CHAN}
 /* ── ĐIỆN THOẠI (< 720px) ── */
 @media (max-width:719px){
   .mo-dau{padding-top:120px}
@@ -1203,7 +1194,7 @@ function dungTrangGioiThieu(ngonNgu = 'vi', { apk = null, soDo = null } = {}) {
   /** Tiêu đề lớn: tên "Khoan Đã" không bị ngắt đôi ở cuối dòng. */
   const td = (k) => t(k).replace(/Khoan Đã/g, 'Khoan&nbsp;Đã');
   const khac = l === 'vi' ? 'en' : 'vi';
-  const goc = 'https://khoan-da.onrender.com';
+  const goc = GOC_WEB;
   const duongTrang = l === 'en' ? '/gioi-thieu' : '/gioi-thieu?lang=vi';
   const duongMinhBach = l === 'en' ? '/transparency?lang=en' : '/transparency';
   const NHAN = { CAO: ['chip-cao', t('nhanCao')], NGHI_NGO: ['chip-nghi', t('nhanNghiNgo')], CHUA_THAY: ['chip-chua', t('nhanChuaThay')] };
@@ -1234,7 +1225,7 @@ function dungTrangGioiThieu(ngonNgu = 'vi', { apk = null, soDo = null } = {}) {
 
   const hopTai = apk ? `
         <div class="hop-tai">
-          <div class="dia-chi"><p>${t('caiDiaChiNhan')}</p><p class="dia-chi-lon"><span>khoan-da.onrender.com</span><span>/gioi-thieu</span></p></div>
+          <div class="dia-chi"><p>${t('caiDiaChiNhan')}</p><p class="dia-chi-lon"><span>khoanda.com</span><span>/gioi-thieu</span></p></div>
           <a class="nut nut-chinh" href="/khoan-da.apk" download>${BT.tai}<span>${t('caiNut')}</span></a>
           <p class="phien-ban">${esc(c.caiPhienBan.replace('{v}', apk.phienBan || '').replace('{kt}', dinhDangMb(apk.kichThuocByte, l)))}</p>
           <p class="phu">${t('caiMayCu')}</p>
@@ -1269,7 +1260,8 @@ function dungTrangGioiThieu(ngonNgu = 'vi', { apk = null, soDo = null } = {}) {
 <meta property="og:title" content="${t('tieuDeTrang')}">
 <meta property="og:description" content="${t('moTa')}">
 <meta property="og:url" content="${goc}${duongTrang}">
-<meta property="og:image" content="${goc}/logo-512.png">
+<meta property="og:image" content="${goc}/anh-chia-se.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="${l === 'vi' ? 'vi_VN' : 'en_US'}">
 <link rel="preload" href="/phong-chu/quicksand-vietnamese-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>${CSS}</style>
@@ -1479,7 +1471,7 @@ function dungTrangGioiThieu(ngonNgu = 'vi', { apk = null, soDo = null } = {}) {
     <div class="khung">
       <h2 id="h-khong-lam" class="vua">${td('kkTieuDe')}</h2>
       <ul>${c.kk.map((k, i) => `<li><span class="vong">${BT[['quangCao', 'chuoi', 'matNham', 'danhBa', 'goi'][i]]}</span>${esc(k)}</li>`).join('')}</ul>
-      <a class="link-lon" href="/chinh-sach-rieng-tu.html${l === 'en' ? '#en' : ''}">${t('kkLink')} ${BT.mui}</a>
+      <a class="link-lon" href="/chinh-sach-rieng-tu.html${l === 'en' ? '?lang=en' : ''}">${t('kkLink')} ${BT.mui}</a>
     </div>
   </section>
 
@@ -1505,18 +1497,10 @@ function dungTrangGioiThieu(ngonNgu = 'vi', { apk = null, soDo = null } = {}) {
   </section>
 </main>
 
-<footer class="chan">
-  <div class="khung chan-trong">
-    <strong>Khoan Đã</strong><span>${t('khauHieu')}</span>
-    <a href="/">${t('chanMoApp')}</a>
-    <a href="${duongMinhBach}">${t('chanSoDo')}</a>
-    <a href="/chinh-sach-rieng-tu.html${l === 'en' ? '#en' : ''}">${t('chanRiengTu')}</a>
-    <a href="mailto:${EMAIL_LIEN_HE}">${esc(EMAIL_LIEN_HE)}</a>
-  </div>
-</footer>
+${dungChanTrang(l)}
 <script src="/gioi-thieu.js" defer></script>
 </body>
 </html>`;
 }
 
-module.exports = { dungTrangGioiThieu, docThongTinApk, CHU, VI_DU, VAN_TAY_CHUNG_CHI, EMAIL_LIEN_HE };
+module.exports = { CSS, BT, dungTrangGioiThieu, docThongTinApk, CHU, VI_DU, VAN_TAY_CHUNG_CHI, EMAIL_LIEN_HE };

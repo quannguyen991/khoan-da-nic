@@ -15,18 +15,21 @@ import React, { useEffect, useRef, useState } from 'react';
 import { XemTep } from './XemTep';
 import { CHAP_NHAN, docTep, laPdf, laTepNhan } from '../lib/tep-gui';
 import {
-  ArrowUp, BookOpen, ChevronRight, ClipboardCheck, HeartHandshake, History, Home, Image as ImageIcon, Landmark,
+  ArrowUp, BookOpen, Check, ChevronRight, ClipboardCheck, HeartHandshake, History, Home, Image as ImageIcon, Landmark,
   Mic, PhoneCall, QrCode, ReceiptText, Settings, ShieldAlert, ShieldCheck, Timer, User, UserPlus, Users, Wrench, X,
 } from 'lucide-react';
 import { NHAN, SU_THAT_THEO_HO, tra } from '../catalog';
 import { KIEU_LUA, O_KIEU_LUA, doc } from '../catalog-huong-dan';
 import { TINH_HUONG_THU } from '../data/tinh-huong-thu';
+import { COT_PHU, COT_PHU_TEN, docCotPhu } from '../catalog-cot-phu';
 import type { Lang } from '../i18n';
 import { CAP_CUU, chuTienIch } from '../catalog-tien-ich';
 
 /** Màn nào không có mục lục: đang khẩn cấp (§4.6 — bỏ hết điều hướng) hoặc chưa vào app. */
 const KHONG_MUC_LUC = new Set(['warning', 'intro', 'login']);
 export const coMucLuc = (view: string): boolean => !KHONG_MUC_LUC.has(view);
+/** Màn ngắn có cột "Bác nên biết" bên phải, từ 1200px. */
+export const coCotPhu = (view: string): boolean => view in COT_PHU;
 
 /** Màn con sáng mục nào ở thanh bên, để người dùng luôn biết mình đang ở đâu. */
 const THUOC: Record<string, string> = {
@@ -63,7 +66,15 @@ export function ThanhMucMayTinh({ view, setView, t, lang, gon, onKhanCap }: {
   ];
   return (
     <>
-    <img src="/minh-hoa-1.webp" alt="" draggable={false} className="mt-linh-vat" />
+    {coCotPhu(view) && (
+      <section className="mt-phu" aria-labelledby="mt-phu-ten">
+        <img src="/minh-hoa-1.webp" alt="" draggable={false} />
+        <div className="kinh">
+          <h2 id="mt-phu-ten">{docCotPhu(COT_PHU_TEN, lang)}</h2>
+          <ul>{(COT_PHU[view] ?? []).map((x) => <li key={x.vi}><Check size={20} strokeWidth={2.6} aria-hidden="true" /><span>{docCotPhu(x, lang)}</span></li>)}</ul>
+        </div>
+      </section>
+    )}
     <aside className="mt-ben" aria-label={t('Mục lục')}>
       <button type="button" onClick={() => setView('home')} className="mt-hieu">
         <img src="/logo.webp" alt="" draggable={false} />

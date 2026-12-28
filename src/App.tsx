@@ -32,6 +32,7 @@ import {
   CheckCircle2,
   QrCode,
   Globe,
+  Mail,
   MessageSquare,
   Volume2,
   Bookmark,
@@ -163,7 +164,7 @@ import { CanhBaoToanManHinh } from './components/CanhBaoToanManHinh';
 import { useCanhBaoThuDong } from './canh-bao-thu-dong';
 import { DauMan, NhomHang, HangMuc, CongTac } from './components/DauMan';
 import { KinhLong } from './components/KinhLong';
-import { ThanhMucMayTinh, NhaMayTinh, coMucLuc } from './components/MayTinh';
+import { ThanhMucMayTinh, NhaMayTinh, coMucLuc, coCotPhu } from './components/MayTinh';
 import { dongBoKhungTheoVai } from './khung-dien-thoai';
 import { HuongDanBac, docHuongDan, ghiHuongDan, KHOA_HD_BAC } from './components/HuongDan';
 import { TheDauHieu } from './components/TheDauHieu';
@@ -1952,7 +1953,7 @@ export default function App() {
 
       {/* MOBILE & TABLET & NORMAL ELDER MODE */}
       {!((isDesktopScreen && userRole !== 'elder') || userRole === 'guardian' || isUltraZoomedOut) ? (
-        <div data-man-gon={gonDienThoai || undefined} data-man={view} data-ben={(isDesktopScreen && coMucLuc(view)) || undefined} className="vo-app flex w-full h-[100dvh] max-h-[100dvh] flex-col relative isolate overflow-hidden nen-kinh select-none touch-none overscroll-none
+        <div data-man-gon={gonDienThoai || undefined} data-man={view} data-ben={(isDesktopScreen && coMucLuc(view)) || undefined} data-phu={coCotPhu(view) || undefined} className="vo-app flex w-full h-[100dvh] max-h-[100dvh] flex-col relative isolate overflow-hidden nen-kinh select-none touch-none overscroll-none
           md:max-w-[430px] md:mx-auto md:my-auto md:h-[96vh] md:max-h-[932px] md:rounded-[3.25rem] md:shadow-[0_28px_70px_rgba(20,16,55,0.28),0_0_0_1px_rgba(255,255,255,0.7)] md:border-[7px] md:border-[#17152f]
           lg:max-w-none lg:mx-0 lg:my-0 lg:h-[100dvh] lg:max-h-[100dvh] lg:rounded-none lg:border-0 lg:shadow-none">
           {/* iPhone 17 Pro Max-style Dynamic Island and home indicator. */}
@@ -6191,6 +6192,9 @@ function SettingsView({
             trong APK (APK chạy bản web đóng gói, không có route máy chủ), đường tương đối trên web.
           */}
           <HangMuc Icon={Globe} nhan={t('Trang giới thiệu Khoan Đã')} href={`${api('/gioi-thieu')}${lang === 'en' ? '' : '?lang=vi'}`} ngoai />
+          {/* Các trang thông tin dựng ở máy chủ (backend/src/trang-thong-tin.js), 29/12/2026. */}
+          <HangMuc Icon={Mail} nhan={t('Liên hệ')} href={`${api('/lien-he')}${lang === 'en' ? '?lang=en' : ''}`} ngoai />
+          <HangMuc Icon={FileText} nhan={t('Điều khoản sử dụng')} href={`${api('/dieu-khoan')}${lang === 'en' ? '?lang=en' : ''}`} ngoai />
           {isLoggedIn
             ? <HangMuc Icon={LogOut} nhan={t("Đăng xuất")} sac="#a11212" onClick={() => { void onDangXuat(); }} />
             : <HangMuc Icon={User} nhan={t("Đăng nhập")} onClick={di('login')} />}
@@ -8128,6 +8132,9 @@ export function WarningView({
       aria-modal="true"
       aria-labelledby="khoan-da-nhan-rui-ro"
       data-gap={manGapGap || undefined}
+      data-tu-dung={(heroGap && tuBamDung) || undefined}
+      data-lanh={(laChuaThay && !manGapGap) || undefined}
+      data-nen={(laCao || (tuBamDung && !nhan)) ? 'do' : laNghiNgo ? 'cam' : undefined}
       className={`absolute inset-0 isolate z-[100] bg-gradient-to-b ${bgColor} flex flex-col items-center justify-between px-5 py-6 overflow-y-auto`}
     >
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -8288,7 +8295,7 @@ export function WarningView({
             <p data-vai-tro="cau-lenh" className="text-[30px] leading-tight font-black text-white text-center mb-4 max-w-sm">
               <CauTungDong chu={t(cauLenh)} />
             </p>
-            <div className="w-full flex flex-col gap-3 mb-3">
+            <div className="viec-gap w-full flex flex-col gap-3 mb-3">
               {nutHanhDongGap}
               {laCao && !laDienTap && theHoiCon}
               {/*
@@ -8487,7 +8494,7 @@ export function WarningView({
                 </div>
               )}
               {leoThang && (
-                <div role="status" aria-live="polite" className="w-full bg-black/35 rounded-[18px] px-3 py-2 text-center">
+                <div role="status" aria-live="polite" className="het-gio w-full bg-black/35 rounded-[18px] px-3 py-2 text-center">
                   <p className="text-[17px] font-black text-white leading-snug">{t('Đã qua 60 giây.')}</p>
                   <p className="text-[16px] font-bold text-white/95 leading-snug">
                     {firstContact.phone ? t('Trước khi làm gì tiếp, bác gọi con cháu một câu đã.') : t('Trước khi làm gì tiếp, bác gọi hỏi thật đã.')}
