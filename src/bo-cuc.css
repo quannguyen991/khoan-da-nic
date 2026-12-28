@@ -171,7 +171,7 @@
   .mt-viec p { flex: 1 1 9rem; min-width: 9rem; padding: 0 0.375rem; font-size: 0.9375rem; line-height: 1.35; color: var(--color-ink-2); }
   .mt-viec p[data-loi] { font-weight: 700; color: #a11212; }
   .mt-viec .nut-tim { margin-left: auto; padding: 0 1.5rem; }
-  .mt-congcu { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.875rem; }
+  .mt-congcu { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.875rem; }
   .mt-congcu button { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; border-radius: 24px; padding: 1rem; font-weight: 700; text-align: left; color: var(--color-ink); transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1); }
   .mt-congcu button:hover { transform: translateY(-3px); }
   .mt-the { display: flex; flex-direction: column; gap: 0.625rem; border-radius: 28px; padding: 1.125rem; }

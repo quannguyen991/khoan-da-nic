@@ -12,7 +12,7 @@
   ⚠️ NGUỒN SỰ THẬT là code + PERMISSIONS-AND-POLICY.md. Đổi luồng dữ liệu nào
   (thêm quyền, thêm nơi gửi, thêm bảng lưu) thì PHẢI sửa trang này cùng commit —
   một chính sách nói sai là lời hứa sai với người dùng lẫn với chợ ứng dụng.
-  Đối chiếu lần cuối: 29/12/2026, sau khi có đóng góp mẫu, Cộng đồng cảnh giác và chìa khoá thứ hai.
+  Đối chiếu lần cuối: 29/12/2026, sau khi có đóng góp mẫu, Cộng đồng cảnh giác và chìa khoá thứ hai, soi đường link.
   Trên web, máy chủ bọc nội dung này vào khung chung (trang-thong-tin.js, bocChinhSach).
 -->
 <style>
@@ -92,6 +92,11 @@
   <li><strong>Khi nào gửi đi:</strong> chỉ khi bạn bấm kiểm hoặc bấm gửi. Không có gì được gửi tự động.</li>
   <li><strong>Gửi tới đâu:</strong> máy chủ Khoan Đã, và một dịch vụ AI bên thứ ba để trích các dấu hiệu lừa đảo. Mức rủi ro cuối cùng do bộ luật cố định của Khoan Đã quyết định, không do AI.</li>
   <li><strong>Lưu lại không:</strong> máy chủ Khoan Đã <strong>không lưu</strong> nội dung thô: mã nguồn chặn việc ghi nội dung tin nhắn, ảnh, mã OTP, mật khẩu hay số tài khoản vào kho lưu trữ. Dịch vụ AI xử lý nội dung theo điều khoản của nhà cung cấp đó.</li>
+</ul>
+<h3>Khi bạn soi một đường link</h3>
+<ul>
+  <li><strong>Hỏi về tên miền:</strong> máy chủ gửi <strong>riêng tên miền</strong> (ví dụ ten-trang.com) tới bộ lọc của Cloudflare và Quad9, sổ đăng ký tên miền, và Internet Archive; gửi địa chỉ IP của trang tới RIPE NCC. Các nơi này không nhận phần còn lại của đường link và không biết bạn là ai. Câu trả lời nằm tạm trong bộ nhớ máy chủ vài giờ để khỏi hỏi lại, không gắn với bạn và không ghi vào kho lưu trữ.</li>
+  <li><strong>Chụp trang</strong> (chỉ khi bạn bấm đồng ý): Cloudflare mở trang trong máy cách ly và chụp lại. Địa chỉ trang, đã bỏ phần sau dấu ? và #, sẽ <strong>hiện công khai</strong> ở trang tra cứu của Cloudflare. Bạn thấy đúng địa chỉ sẽ gửi trước khi bấm.</li>
 </ul>
 <h3>Hai mục chỉ chạy khi bạn tự gửi</h3>
 <ul>
@@ -178,6 +183,11 @@
   <li><strong>When it is sent:</strong> only when you tap check or send. Nothing is sent automatically.</li>
   <li><strong>Where it goes:</strong> the Khoan Đã server, and a third-party AI service that extracts scam signals. The final risk level is set by Khoan Đã’s fixed safety rules, not by the AI.</li>
   <li><strong>Is it stored:</strong> the Khoan Đã server <strong>does not store</strong> raw content: the code refuses to write message text, images, one-time codes, passwords or account numbers to storage. The AI provider processes content under its own terms.</li>
+</ul>
+<h3>When you check a link</h3>
+<ul>
+  <li><strong>Asking about the domain:</strong> the server sends <strong>only the domain name</strong> (such as site-name.com) to Cloudflare’s and Quad9’s filters, the domain registries and the Internet Archive, and the site’s IP address to RIPE NCC. They do not receive the rest of the link and are not told who you are. The answers stay in the server’s temporary memory for a few hours to avoid asking again. They are not linked to you and not written to storage.</li>
+  <li><strong>Page capture</strong> (only if you press agree): Cloudflare opens the page in an isolated machine and takes a picture. The page address, without anything after ? or #, becomes <strong>publicly visible</strong> in Cloudflare’s scan listing. You see the exact address before you agree.</li>
 </ul>
 <h3>Two features that run only when you submit</h3>
 <ul>

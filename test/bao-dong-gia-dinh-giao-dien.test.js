@@ -40,7 +40,8 @@ test('câu trạng thái gửi: đúng bốn loại, không bao giờ "đã th�
 
 test('máy bố mẹ: gửi báo động đúng MỘT lần, không khi diễn tập hay mất mạng', () => {
   const APP = doc('src', 'App.tsx');
-  const i = APP.indexOf('guiBaoDong({');
+  // Màn Soi đường link cũng gửi (29/12/2026, có bài riêng ở soi-link-giao-dien.test.js); ở đây xét WarningView.
+  const i = APP.indexOf('guiBaoDong({', APP.indexOf('export function WarningView('));
   assert.ok(i > 0, 'WarningView chưa gửi báo động');
   const khoi = APP.slice(APP.lastIndexOf('useEffect(() => {', i), i);
   // 3/10/2026: loại báo do `chonLoaiBaoCon` chọn (CAO, NGHI_NGO, chưa kiểm được, hoặc sự kiện máy tự bật).

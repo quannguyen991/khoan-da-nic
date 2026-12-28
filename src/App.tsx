@@ -25,6 +25,7 @@ import {
   Upload,
   Trash2,
   Image as ImageIcon,
+  ScanSearch,
   X,
   Sparkles,
   AlertTriangle,
@@ -164,6 +165,9 @@ import { CanhBaoToanManHinh } from './components/CanhBaoToanManHinh';
 import { useCanhBaoThuDong } from './canh-bao-thu-dong';
 import { DauMan, NhomHang, HangMuc, CongTac } from './components/DauMan';
 import { KinhLong } from './components/KinhLong';
+import { SoiLink } from './components/SoiLink';
+import { docSoi } from './catalog-soi-link';
+import { linkTrongTin, mucCaoHon, type KetLuanLink } from './lib/soi-link';
 import { ThanhMucMayTinh, NhaMayTinh, coMucLuc, coCotPhu } from './components/MayTinh';
 import { dongBoKhungTheoVai } from './khung-dien-thoai';
 import { HuongDanBac, docHuongDan, ghiHuongDan, KHOA_HD_BAC } from './components/HuongDan';
@@ -291,7 +295,7 @@ import { EMERGENCY_NUMBERS } from './data/so-khan-cap';
 import { CapCuu60Phut } from './components/CapCuu60Phut';
 import { CAP_CUU, chuTienIch } from './catalog-tien-ich';
 
-export type ViewState = 'intro' | 'home' | 'voice' | 'learn' | 'profile' | 'settings' | 'history' | 'family' | 'search' | 'login' | 'add_family' | 'warning' | 'guardian' | 'account' | 'privacy' | 'notifications' | 'device_data' | 'hoi_nhanh' | 'mat_khau_gia_dinh' | 'quy_tac_gia_dinh' | 'ho_so_vu_viec' | 'ho_so_72h_xuat' | 'kiem_tra_truoc_khi_di' | 'ra_da_thu_doan' | 'cong_dong' | 'doi_phan_ung' | 'so_ngan_hang' | 'theo_doi_72h' | 'tro_ly' | 'ghep_con_chau' | 'con_cai_giup' | 'chia_khoa' | 'ngan_hang_mo_phong' | 'trung_tam_bao_ve' | 'cuu_giu' | 'thoat_an_toan' | 'ban_phim' | 'gop_y' | 'thu_ky' | 'phong_thu_bgk' | 'the_binh_tinh' | 'soi_anh' | 'cap_cuu_60' | 'quet_qr' | 'tien_ich' | 'so_tin_cay' | 'the_nhanh';
+export type ViewState = 'intro' | 'home' | 'voice' | 'learn' | 'profile' | 'settings' | 'history' | 'family' | 'search' | 'login' | 'add_family' | 'warning' | 'guardian' | 'account' | 'privacy' | 'notifications' | 'device_data' | 'hoi_nhanh' | 'mat_khau_gia_dinh' | 'quy_tac_gia_dinh' | 'ho_so_vu_viec' | 'ho_so_72h_xuat' | 'kiem_tra_truoc_khi_di' | 'ra_da_thu_doan' | 'cong_dong' | 'doi_phan_ung' | 'so_ngan_hang' | 'theo_doi_72h' | 'tro_ly' | 'ghep_con_chau' | 'con_cai_giup' | 'chia_khoa' | 'ngan_hang_mo_phong' | 'trung_tam_bao_ve' | 'cuu_giu' | 'thoat_an_toan' | 'ban_phim' | 'gop_y' | 'thu_ky' | 'phong_thu_bgk' | 'the_binh_tinh' | 'soi_anh' | 'cap_cuu_60' | 'quet_qr' | 'tien_ich' | 'so_tin_cay' | 'the_nhanh' | 'soi_link';
 
 /**
  * MỘT NGƯỜI THÂN TRONG VÒNG TRÒN GIA ĐÌNH.
@@ -1176,24 +1180,7 @@ export default function App() {
         }
         // Luồng hai phía ở bản web: chỉ gửi về dashboard Guardian một bản tóm
         // tắt, không lưu nguyên văn nội dung Bác đã nói hoặc ảnh đã quét.
-        if (userRole === 'elder') {
-          try {
-            const raw = localStorage.getItem('khoan_da_guardian_events');
-            const events = raw ? JSON.parse(raw) as Array<Record<string, unknown>> : [];
-            const nhan = typeof finalResult.nhan === 'string' ? finalResult.nhan : null;
-            events.unshift({
-              id: Date.now(),
-              kind: nhan === 'CAO' ? 'warning' : 'scan',
-              title: nhan === 'CAO' ? 'Bố mẹ vừa nhận cảnh báo cần chú ý' : 'Bố mẹ vừa kiểm tra một tình huống',
-              detail: nhan ? `Kết quả kiểm tra: ${nhan}. Nội dung gốc không được gửi về máy con.` : 'Chưa có kết luận từ máy chủ.',
-              time: 'Vừa xong',
-            });
-            localStorage.setItem('khoan_da_guardian_events', JSON.stringify(events.slice(0, 10)));
-            window.dispatchEvent(new Event('khoan-da-guardian-event'));
-          } catch {
-            // Không làm hỏng lượt kiểm tra chính nếu bộ nhớ máy bị chặn.
-          }
-        }
+        ghiSuKienGuardian(typeof finalResult.nhan === 'string' ? finalResult.nhan : null);
         /**
          * ⚠️ CHỈ MỨC `CAO` MỚI ĐƯỢC ĐÈ RA NGOÀI APP — và đây là ràng buộc an
          * toàn, không phải lựa chọn thẩm mỹ.
@@ -1251,6 +1238,73 @@ export default function App() {
       setIsAnalyzing(false);
     }
   };
+
+  /** Link bác vừa bấm kiểm ở bàn kiểm tra, chờ màn Soi đường link nhận. */
+  const [linkSoi, setLinkSoi] = useState<string | null>(null);
+  /** Tóm tắt một lượt kiểm cho bảng của con trên cùng máy này: chỉ có mức, không có nội dung. */
+  const ghiSuKienGuardian = (nhan: string | null) => {
+    if (userRole !== 'elder') return;
+    try {
+      const raw = localStorage.getItem('khoan_da_guardian_events');
+      const events = raw ? JSON.parse(raw) as Array<Record<string, unknown>> : [];
+      events.unshift({
+        id: Date.now(),
+        kind: nhan === 'CAO' ? 'warning' : 'scan',
+        title: nhan === 'CAO' ? 'Bố mẹ vừa nhận cảnh báo cần chú ý' : 'Bố mẹ vừa kiểm tra một tình huống',
+        detail: nhan ? `Kết quả kiểm tra: ${nhan}. Nội dung gốc không được gửi về máy con.` : 'Chưa có kết luận từ máy chủ.',
+        time: 'Vừa xong',
+      });
+      localStorage.setItem('khoan_da_guardian_events', JSON.stringify(events.slice(0, 10)));
+      window.dispatchEvent(new Event('khoan-da-guardian-event'));
+    } catch {
+      // Không làm hỏng lượt kiểm tra chính nếu bộ nhớ máy bị chặn.
+    }
+  };
+
+  /** Mức mà bác (và con) đã biết trước khi sang màn soi link: tin vừa kiểm ra Nghi ngờ thì soi link Nghi ngờ không báo con lần hai. */
+  const mucDaBao = useRef<string>('CHUA_THAY');
+  /**
+   * MỘT LƯỢT SOI LINK PHẢI LÀM ĐỦ VIỆC CỦA MỘT LƯỢT KIỂM TIN: ghi lịch sử, ra-đa, báo cho con. Thiếu phần báo con thì dán link
+   * nguy hiểm ở máy tính sẽ im, trong khi dán cùng link đó ở điện thoại thì con nhận được (thấy lúc soát lại 29/12/2026).
+   * Máy chủ vẫn là bên quyết có gửi hay không, theo công tắc của bố mẹ (§12). Trả về câu trạng thái để màn nói thật.
+   */
+  const xongLuotSoiLink = async (kl: KetLuanLink, link: string): Promise<string> => {
+    const luc = Date.now();
+    const ketQua = { ...kl, queryText: link } as unknown as KetQuaPhanTich;
+    // Mở trang chụp thêm thì cập nhật đúng dòng lịch sử đó, không đẻ dòng mới.
+    setHistoryItems((truoc) => {
+      const cu = truoc.find((x) => x.type === 'link' && x.data?.queryText === link && luc - (x.luc ?? 0) < 10 * 60_000);
+      const moi: HistoryRecord = {
+        id: cu?.id ?? luc,
+        title: link.length > 55 ? `${link.slice(0, 55)}...` : link,
+        type: 'link',
+        risk: kl.nhan,
+        date: new Date(luc).toLocaleDateString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }),
+        luc,
+        saved: cu?.saved ?? false,
+        data: ketQua,
+      };
+      return [moi, ...truoc.filter((x) => x.id !== moi.id)];
+    });
+    if (!mucCaoHon(kl.nhan, mucDaBao.current)) return '';
+    mucDaBao.current = kl.nhan;
+    ghiCho(kl.maLyDo, kl.nhan === 'CAO' ? trichTenMienTaiMay(link).map((x) => x.host) : []);
+    ghiSuKienGuardian(kl.nhan);
+    if (kl.nhan === 'CAO') {
+      try { localStorage.setItem('khoan_da_canh_bao_cao', JSON.stringify(ketQua)); } catch { /* hết chỗ lưu */ }
+      void canhBaoRaNgoaiApp();
+    }
+    const quyetDinh = chonLoaiBaoCon(kl);
+    if (!quyetDinh || !docPhienTaiKhoan()) return '';
+    const phanHoi = await guiBaoDong({ loaiSuKien: quyetDinh.loaiSuKien, nhan: quyetDinh.nhan, hoKichBan: kl.hoKichBan }).catch(() => null);
+    const sms = await nhanSmsDuPhong({
+      loaiSuKien: quyetDinh.loaiSuKien, tenBoMe: docPhienTaiKhoan()?.hoSo?.ten ?? '', lang,
+      lienHe: familyMembers.map((m: any) => ({ ten: m.name, phone: m.phone })),
+      quyTac: docQuyTacDem(), phanHoi, guiSms,
+    }).catch(() => null);
+    return [phanHoi?.gui && phanHoi.ketQua ? cauTrangThaiBao(phanHoi.ketQua, t) : '', sms ? cauTrangThaiSms(sms, lang) : ''].filter(Boolean).join(' ');
+  };
+  const moSoiLink = (link: string, daBao = 'CHUA_THAY') => { mucDaBao.current = daBao; setLinkSoi(link); setView('soi_link'); };
 
   /**
    * ĐƯỜNG VÀO TỪ ANDROID: nút Chia sẻ, lối tắt giữ biểu tượng, và deep link của
@@ -2001,6 +2055,7 @@ export default function App() {
                 onNoi={() => moVaNghe(setView)}
                 anhChoKiem={anhChupSan}
                 onDaNhanAnh={() => setAnhChupSan(null)}
+                onSoiLink={(l) => moSoiLink(l)}
                 onHuongDan={userRole === 'elder' ? () => { ghiHuongDan(KHOA_HD_BAC, true); setLanVeHuongDan((n) => n + 1); } : undefined}
                 tren={<><DaiTheoDoi72Gio lang={lang} setView={setView} /><TinDangCho t={t} onAnalyze={handleAnalyze} /></>}
               />
@@ -2098,6 +2153,18 @@ export default function App() {
             {view === 'learn' && <KhungTaiTre t={t}><LearnView setView={setView} t={t} lang={lang} onTriggerEmergency={triggerEmergencyAlert} /></KhungTaiTre>}
             {view === 'login' && <LoginView setView={setView} t={t} lang={lang} onDangNhapXong={setHoSo} userRole={userRole} setUserRole={setUserRole} />}
             {view === 'add_family' && <AddFamilyView setView={setView} t={t} setFamilyMembers={setFamilyMembers} />}
+            {view === 'soi_link' && (
+              <SoiLink
+                setView={setView}
+                lang={lang}
+                san={linkSoi}
+                onDaLay={() => setLinkSoi(null)}
+                onXong={xongLuotSoiLink}
+                onLuotMoi={() => { mucDaBao.current = 'CHUA_THAY'; }}
+                nguoiThan={familyMembers.find((m: any) => m.phone)}
+                onGoi={goiDienThoai}
+              />
+            )}
             {view === 'soi_anh' && <SoiAnh setView={setView} lang={lang} san={anhSoi} onDaLay={() => setAnhSoi(null)} />}
             {/* Nằm trong gói chính, KHÔNG tải trễ: mở đúng lúc mất mạng. */}
             {view === 'cap_cuu_60' && <CapCuu60Phut setView={setView} lang={lang} familyMembers={familyMembers} />}
@@ -2135,6 +2202,7 @@ export default function App() {
               cauHoiVuViec={cauHoiVuViec}
               onTraLoiVuViec={(dung) => { void traLoiVuViec(dung); }}
               onMoThuKy={() => setView('thu_ky')}
+              onSoiLink={(l) => moSoiLink(l, analyzeResult?.nhan)}
               onHoiConNhanh={() => { setTuDongHoiCon(true); setView('hoi_nhanh'); }}
               onBaoDaChuyen={() => {
                 // Không có chữ hay ảnh (bác tự bấm "Khẩn cấp") thì không có gì để gửi lại —
@@ -6173,6 +6241,7 @@ function SettingsView({
         </NhomHang>
 
         <NhomHang ten={t('Kiểm và giấy tờ')}>
+          <HangMuc Icon={ScanSearch} nhan={docSoi('TIEU_DE', lang)} onClick={di('soi_link')} />
           <HangMuc Icon={ImageIcon} nhan={tra(SOI_ANH, 'TIEU_DE', lang)} onClick={di('soi_anh')} />
           <HangMuc Icon={ShieldAlert} nhan={t('Kiểm tra trước khi đi')} onClick={di('kiem_tra_truoc_khi_di')} />
           <HangMuc Icon={FileText} nhan={tra(MAN_HO_SO, 'TIEU_DE', lang)} onClick={di('ho_so_vu_viec')} />
@@ -7356,6 +7425,7 @@ export function WarningView({
   onHanhDongMoPhong,
   onMoThuKy,
   onHoiConNhanh,
+  onSoiLink,
   cauHoiVuViec,
   onTraLoiVuViec,
 }: {
@@ -7363,6 +7433,8 @@ export function WarningView({
   t: any,
   lang?: Lang,
   result?: KetQuaPhanTich | null,
+  /** Mở màn Soi đường link với link nằm trong tin. Không có nút này ở màn khẩn cấp. */
+  onSoiLink?: (link: string) => void,
   /** §6.11 — tin này trùng số / tài khoản / trang web với một vụ bác kiểm trước đó. */
   cauHoiVuViec?: CauHoiGopVuViec | null,
   onTraLoiVuViec?: (dung: boolean) => void,
@@ -7660,6 +7732,7 @@ export function WarningView({
 
   const dsNguoiThan = useMemo(() => (familyMembers ?? []).map((n) => ({ name: n.name, phone: n.phone })), [familyMembers]);
   /** So số trong tin với sổ tin cậy, ngay trên máy. Không đụng tới `nhan`. */
+  const linkTin = result?.moPhong || result?.dienTap ? null : linkTrongTin(result?.queryText || result?.chuDaDoc || '');
   const lechSo = useLechSo({ vanBan: result?.queryText || result?.chuDaDoc || '', stkQr: result?.vietQr?.soTaiKhoan ?? null, nguoiThan: dsNguoiThan, bat: !result?.moPhong && !result?.dienTap });
   /**
    * §HĐ luật 3 + `aiDaChay`.
@@ -9141,6 +9214,12 @@ export function WarningView({
             </details>
           ) : khoiGoi;
         })()}
+        {/* 29/12/2026: tin có link thì có thêm một lối soi kỹ. Màn gấp không có, vì ở đó chỉ còn một việc: gọi con. */}
+        {onSoiLink && linkTin && !manGapGap && !heroGap && !tuBamDung && (
+          <button type="button" onClick={() => onSoiLink(linkTin)} className={`${NUT_PHU_TOI} flex items-center justify-center gap-2`}>
+            <ScanSearch size={20} aria-hidden="true" /><span>{docSoi('SOI_TU_TIN', lang)}</span>
+          </button>
+        )}
 
         {/*
           MẬT KHẨU GIA ĐÌNH — CHỐNG DEEPFAKE BẰNG THỨ KHÔNG CẦN AI.

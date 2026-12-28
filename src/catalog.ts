@@ -335,6 +335,9 @@ export const CHUA_KIEM: Record<string, Cap> = {
   pdf_chi_doc_mot_phan: c('Cháu chưa đọc hết tệp PDF này', 'I have not read all of this PDF'),
   pdf_chua_kiem_chu_ky: c('Tệp có chữ ký số, cháu chưa kiểm được chữ ký đó là của ai', 'The file has a digital signature; I could not check whose it is'),
   qr_khong_ghi_ten_nguoi_nhan: c('Mã QR không ghi tên người nhận, cháu chưa đối được với nơi bác được bảo', 'The QR code does not name the receiver, so I could not match it with who they claim to be'),
+  // Hai mã của màn Soi đường link (29/12/2026).
+  chua_xem_ben_trong_trang: c('Bên trong trang có gì', 'What is inside the page'),
+  nguon_chua_doi_chieu: c('Có danh sách trang lừa chưa đối chiếu được', 'One of the scam-site lists could not be checked'),
   khong_mo_duoc_link: c(
     'Khoan Đã chưa mở được đường dẫn',
     'Khoan Đã could not open the link',

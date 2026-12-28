@@ -59,6 +59,7 @@ const { goBangAmThanh } = require('./src/go-bang-am-thanh');
 const { taoRouterThuKy } = require('./src/routes/thu-ky-routes');
 const { taoQuanLyStoreThuKy } = require('./src/thu-ky-nghe-may');
 const { taoRouterIntel } = require('./src/routes/intel-routes');
+const { taoRouterSoiLink } = require('./src/soi-link');
 const { taoRouterShield } = require('./src/routes/shield-routes');
 const { taoRouterB2bCognitive, taoGioiHanB2b } = require('./src/routes/b2b-cognitive-routes');
 const { submitOptInFeedbackSample } = require('./src/mau-that-anonymizer');
@@ -2178,6 +2179,20 @@ app.use('/api/intel', taoRouterIntel({
   chanDoc,
   chanPhanTich,
   congDong: CONG_DONG,
+}));
+
+/**
+ * ─────────────────── SOI ĐƯỜNG LINK NHIỀU PHÍA (/api/soi-link) ───────────────────
+ * Chế độ kiểm thử không gọi AI thì cũng không gọi nguồn ngoài: từng nguồn khai "không kiểm được".
+ */
+app.use('/api/soi-link', taoRouterSoiLink({
+  chanDoc,
+  chanPhanTich,
+  traCuuRdap: (h) => require('./src/rdap-domain-intel').traCuuTenMienRdap(h),
+  bocLink: (link) => bocLinkRutGonAnToan(link, { khongGoiMang: KHONG_GOI_AI }),
+  khongGoiMang: KHONG_GOI_AI,
+  docAi: KHONG_GOI_AI || !layCauHinh().daCauHinh ? null
+    : (chu, tranMs) => trichTinHieu(chu, { sourceId: 'van_ban', hanChot: Date.now() + tranMs }),
 }));
 
 /**

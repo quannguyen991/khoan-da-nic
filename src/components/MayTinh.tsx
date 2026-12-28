@@ -8,15 +8,18 @@
  *   · bên phải luôn thấy số người nhà và những lượt vừa kiểm.
  * Bố cục từng màn khác nằm ở `src/may-tinh.css`.
  *
- * ⚠️ KHÔNG CÓ ĐƯỜNG CHẤM RIÊNG. "Kiểm tra ngay" gọi đúng `onAnalyze` mà bản điện thoại gọi (§4.3).
+ * ⚠️ KHÔNG CÓ ĐƯỜNG CHẤM RIÊNG. "Kiểm tra ngay" gọi đúng `onAnalyze` mà bản điện thoại gọi (§4.3). Ô chỉ có một đường
+ *    link thì mở màn Soi đường link; mức ở đó cũng do `analyze()` của máy chủ ra.
  * ⚠️ §4.4 — sàn 52px / 14px vẫn giữ nguyên trên máy tính: người dùng vẫn là các bác.
  */
 import React, { useEffect, useRef, useState } from 'react';
 import { XemTep } from './XemTep';
+import { chiMotLink } from '../lib/soi-link';
+import { docSoi } from '../catalog-soi-link';
 import { CHAP_NHAN, docTep, laPdf, laTepNhan } from '../lib/tep-gui';
 import {
   ArrowUp, BookOpen, Check, ChevronRight, ClipboardCheck, HeartHandshake, History, Home, Image as ImageIcon, Landmark,
-  Mic, PhoneCall, QrCode, ReceiptText, Settings, ShieldAlert, ShieldCheck, Timer, User, UserPlus, Users, Wrench, X,
+  Mic, PhoneCall, QrCode, ReceiptText, ScanSearch, Settings, ShieldAlert, ShieldCheck, Timer, User, UserPlus, Users, Wrench, X,
 } from 'lucide-react';
 import { NHAN, SU_THAT_THEO_HO, tra } from '../catalog';
 import { KIEU_LUA, O_KIEU_LUA, doc } from '../catalog-huong-dan';
@@ -33,7 +36,7 @@ export const coCotPhu = (view: string): boolean => view in COT_PHU;
 
 /** Màn con sáng mục nào ở thanh bên, để người dùng luôn biết mình đang ở đâu. */
 const THUOC: Record<string, string> = {
-  voice: 'home', tro_ly: 'home', search: 'home', quet_qr: 'home', soi_anh: 'home', kiem_tra_truoc_khi_di: 'home', so_ngan_hang: 'home',
+  soi_link: 'home', voice: 'home', tro_ly: 'home', search: 'home', quet_qr: 'home', soi_anh: 'home', kiem_tra_truoc_khi_di: 'home', so_ngan_hang: 'home',
   ho_so_vu_viec: 'history', ho_so_72h_xuat: 'history', ra_da_thu_doan: 'history', theo_doi_72h: 'history',
   add_family: 'family', ghep_con_chau: 'family', mat_khau_gia_dinh: 'family', quy_tac_gia_dinh: 'family', doi_phan_ung: 'family', chia_khoa: 'family', con_cai_giup: 'family', so_tin_cay: 'family', the_nhanh: 'settings',
   cong_dong: 'learn', the_binh_tinh: 'tien_ich', thu_ky: 'trung_tam_bao_ve', ban_phim: 'trung_tam_bao_ve', thoat_an_toan: 'trung_tam_bao_ve',
@@ -103,7 +106,7 @@ export function ThanhMucMayTinh({ view, setView, t, lang, gon, onKhanCap }: {
 
 interface LuotKiem { id: number; title: string; risk: string; date: string; data?: any }
 
-export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMembers, lichSu, onMoLuot, onNoi, anhChoKiem, onDaNhanAnh, onHuongDan, tren }: {
+export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMembers, lichSu, onMoLuot, onNoi, anhChoKiem, onDaNhanAnh, onHuongDan, onSoiLink, tren }: {
   t: (k: string) => string;
   lang: Lang;
   setView: DiToi;
@@ -117,6 +120,8 @@ export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMem
   onDaNhanAnh?: () => void;
   /** Mở lại hộp hướng dẫn; chỉ vai bác có hộp này. */
   onHuongDan?: () => void;
+  /** Trong ô chỉ có một đường link: mở màn soi nhiều phía thay cho màn kết quả tin nhắn. */
+  onSoiLink: (link: string) => void;
   /** Dải nhắc 72 giờ, tin đang chờ… — dùng lại đúng khối của bản điện thoại. */
   tren?: React.ReactNode;
 }) {
@@ -170,7 +175,8 @@ export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMem
   const kiem = () => {
     if (isAnalyzing) return;
     if (!chu.trim() && !anh) { setLoi(true); oChu.current?.focus(); return; }
-    onAnalyze(chu, anh);
+    const link = anh ? null : chiMotLink(chu);
+    if (link) onSoiLink(link); else onAnalyze(chu, anh);
   };
 
   const dienMau = (tin: string) => {
@@ -182,6 +188,7 @@ export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMem
   };
 
   const congCu = [
+    { id: 'soi_link', Icon: ScanSearch, nhan: docSoi('TIEU_DE', lang) },
     { id: 'quet_qr', Icon: QrCode, nhan: t('Quét mã QR') },
     { id: 'soi_anh', Icon: ReceiptText, nhan: t('Soi ảnh biên lai') },
     { id: 'kiem_tra_truoc_khi_di', Icon: ClipboardCheck, nhan: t('Kiểm tra trước khi đi') },

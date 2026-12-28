@@ -18,6 +18,7 @@ const crypto = require('node:crypto');
 const KHONG_CAN_DANG_NHAP = Object.freeze([
   '/api/analyze',
   '/api/phan-tich',
+  '/api/soi-link', '/api/soi-link/chup',   // soi đường link nhiều phía: cùng hạng với /api/analyze
   '/api/suc-khoe',
   '/api/safety-card',
   '/transparency',
@@ -41,6 +42,7 @@ const KHONG_CAN_DANG_NHAP = Object.freeze([
  */
 const KHONG_CAN_DANG_NHAP_TIEN_TO = Object.freeze([
   '/api/kich-ban/',
+  '/api/soi-link/chup/',   // GET kết quả và ảnh của một lượt quét, theo mã ngẫu nhiên; lượt quét vốn công khai
 ]);
 
 const HAN_MA_GHEP_MS = 10 * 60 * 1000;   // 10 phút

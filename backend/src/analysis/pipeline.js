@@ -516,6 +516,15 @@ function analyze(input = {}, nguCanhTinCay = {}) {
    * nhưng chỉ 16 điểm, nên bác dán link để hỏi lại nhận "Chưa thấy dấu hiệu". Cả tin chỉ có cái link thì
    * cái link chính là câu hỏi: thêm WEB_LINK_LURE, đủ tới Nghi ngờ (trần nhóm web 20, không tới Cao).
    */
+  /*
+   * TRANG WEB ĐÃ ĐƯỢC MÁY CÁCH LY MỞ HỘ (29/12/2026, backend/src/soi-link). `trangWeb` là sự thật đọc từ mã nguồn trang, chỉ
+   * route /api/soi-link truyền vào. Dùng lại hai mã đã có, không thêm mã mới.
+   */
+  const trangWeb = input.trangWeb && typeof input.trangWeb === 'object' ? input.trangWeb : null;
+  const trangThu = trangWeb?.oNhap || [];
+  const tinTrang = (id, quote) => ({ id, state: 'present', source: 'deterministic', confidence: 1, evidence: [{ quote, start: 0, end: quote.length, sourceId: 'trang_web' }] });
+  if (trangWeb?.xung && trangThu.length > 0 && !web.some((s) => s.id === 'WEB_BRAND_DOMAIN_MISMATCH')) web.push(tinTrang('WEB_BRAND_DOMAIN_MISMATCH', trangWeb.xung.ten));
+  if (trangWeb?.tepCai?.length > 0 && !web.some((s) => s.id === 'WEB_NONOFFICIAL_APP_SOURCE')) web.push(tinTrang('WEB_NONOFFICIAL_APP_SOURCE', trangWeb.tepCai[0]));
   const chiLink = chiLaLinkHoacSo(vanBan);
   if (chiLink && !web.some((s) => s.id === 'WEB_LINK_LURE')) {
     const nhai = linkNhaiDungMotMinh(web);
@@ -823,6 +832,20 @@ function analyze(input = {}, nguCanhTinCay = {}) {
   if (riskLabel === 'NO_SIGNS_FOUND' && urlList.some((u) => traMienLua(u).khop || nghiNgoMienLua(u))) {
     riskLabel = 'SUSPICIOUS';
   }
+
+  /*
+   * ══════ HAI SÀN CỦA LƯỢT SOI ĐƯỜNG LINK NHIỀU PHÍA — thêm 29/12/2026 ══════
+   *
+   * ① `soPhiaChan`: số phía ĐỘC LẬP đang chặn tên miền (kho của Khoan Đã, Cloudflare, Quad9). Một phía thì Nghi ngờ như
+   *    sàn ngay trên; từ hai phía không quen nhau trở lên thì không còn là nhầm lẫn của một danh sách: CAO.
+   * ② Trang tự xưng một thương hiệu ở tên miền khác mà lại có ô nhập. Đòi mã OTP hay số thẻ là CAO; ô nhập khác là Nghi ngờ.
+   *
+   * Là SÀN, không phải override thứ 11 (§12). Chỉ nâng, không hạ (§4.2). Cả hai trường chỉ do máy chủ tự điền.
+   */
+  const soPhiaChan = Number.isInteger(input.soPhiaChan) ? input.soPhiaChan : 0;
+  const trangGia = Boolean(trangWeb?.xung) && trangThu.length > 0;
+  if (soPhiaChan >= 2 || (trangGia && trangThu.some((o) => o === 'ma_otp' || o === 'so_the'))) riskLabel = 'HIGH';
+  else if (riskLabel === 'NO_SIGNS_FOUND' && (soPhiaChan === 1 || trangGia || trangWeb?.tepCai?.length > 0)) riskLabel = 'SUSPICIOUS';
 
   /*
    * ══════ SÀN "MÃ QR MỞ RA TÊN MIỀN GIẢ THƯƠNG HIỆU" — thêm 29/11/2026 ══════
