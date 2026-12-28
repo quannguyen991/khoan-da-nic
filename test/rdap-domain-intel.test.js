@@ -419,3 +419,42 @@ test('chặn cổng khác 443 và wildcard tên miền phụ không phải RDAP 
     assert.strictEqual(kq.rdapChecked, false);
   }
 });
+
+// ── Pha 3 (28/12/2026) ──
+const R3 = require('../backend/src/rdap-domain-intel');
+const traLoiRdap = (ngay) => async () => ({ ok: true, status: 200, headers: { get: () => 'application/rdap+json' }, text: async () => JSON.stringify({ events: [{ eventAction: 'registration', eventDate: new Date(Date.now() - ngay * DAY_MS).toISOString() }] }) });
+const khongCo = async () => { throw Object.assign(new Error('x'), { code: 'ENODATA' }); };
+const boThu = (o) => taoBoTraCuuRdap({ lookupFn: async () => [{ address: '93.184.216.34' }], fetchFn: traLoiRdap(5), resolveMxFn: khongCo, resolveTxtFn: khongCo, ...o });
+
+test('bảng RDAP có .vn và các đuôi rủi ro cao; mọi máy chủ trong bảng đều qua danh sách cho phép', () => {
+  for (const t of ['vn', 'click', 'icu', 'vip', 'cc', 'buzz', 'sbs', 'cfd', 'loan', 'cyou', 'rest']) assert.ok(R3.RDAP_BY_TLD[t], t);
+  assert.strictEqual(R3.RDAP_BY_TLD.vn, 'https://rdap.vnnic.vn/domain/');
+  for (const [t, u] of Object.entries(R3.RDAP_BY_TLD)) assert.ok(R3.laMayChuRdapHopLe(`${u}a.${t}`), `${t} ${u}`);
+});
+
+test('DNS thụ động: chỉ hỏi MX/TXT, tên giả ngân hàng mới đăng ký thì có bối cảnh, mức không đổi', async () => {
+  const hoi = [];
+  const kq = await boThu({ resolveMxFn: async (d) => { hoi.push(`mx ${d}`); return khongCo(); }, resolveTxtFn: async (d) => { hoi.push(`txt ${d}`); return khongCo(); } }).traCuuTenMienRdap('dangnhap.vietcombank-xacthuc.top');
+  assert.deepStrictEqual(hoi.sort(), ['mx vietcombank-xacthuc.top', 'txt _dmarc.vietcombank-xacthuc.top', 'txt vietcombank-xacthuc.top']);
+  assert.deepStrictEqual(kq.banGhiThu, { coMx: false, coSpf: false, coDmarc: false });
+  assert.deepStrictEqual(kq.nguCanh, ['GIA_DANH_TEN_MIEN_MOI', 'GIA_DANH_THIEU_SPF_DMARC']);
+  assert.strictEqual(kq.anhHuongMuc, false); assert.deepStrictEqual(kq.chuaKiem, []);
+});
+
+test('DNS thụ động: trang bình thường và trang ngân hàng thật không bị gắn bối cảnh giả danh; đọc đúng SPF/DMARC cắt khúc', async () => {
+  for (const d of ['quanao-lan.shop', 'vietcombank.com.vn']) assert.deepStrictEqual((await boThu().traCuuTenMienRdap(d)).nguCanh, [], d);
+  const kq = await boThu({ resolveMxFn: async () => [{ exchange: 'mx.a.vn', priority: 1 }], resolveTxtFn: async (d) => (d.startsWith('_dmarc.') ? [['v=DMARC1; p=re', 'ject']] : [['google-site=1'], ['v=spf1 ', '-all']]) }).traCuuTenMienRdap('vietcombank-xacthuc.top');
+  assert.deepStrictEqual(kq.banGhiThu, { coMx: true, coSpf: true, coDmarc: true });
+  assert.deepStrictEqual(kq.nguCanh, ['GIA_DANH_TEN_MIEN_MOI']);
+});
+
+test('§4.3 — DNS lỗi mạng hoặc treo thì ra chuaKiem, không ghi thành "không có bản ghi" và không nhớ lâu', async () => {
+  let gio = Date.now(); let lan = 0;
+  const bo = boThu({ timeoutMs: 40, nowFn: () => gio, resolveMxFn: async () => { lan += 1; throw Object.assign(new Error('x'), { code: 'ESERVFAIL' }); }, resolveTxtFn: () => new Promise(() => {}) });
+  const giuSong = setTimeout(() => {}, 5000);
+  const kq = await bo.traCuuTenMienRdap('vietcombank-xacthuc.top');
+  assert.deepStrictEqual(kq.banGhiThu, { coMx: null, coSpf: null, coDmarc: null });
+  assert.ok(kq.chuaKiem.includes('khong_kiem_duoc_ban_ghi_thu')); assert.ok(!kq.nguCanh.includes('GIA_DANH_THIEU_SPF_DMARC'));
+  gio += 3 * 60 * 1000; await bo.traCuuTenMienRdap('vietcombank-xacthuc.top'); assert.strictEqual(lan, 2);
+  clearTimeout(giuSong);
+});

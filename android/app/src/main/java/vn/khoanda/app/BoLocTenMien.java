@@ -2288,7 +2288,42 @@ public final class BoLocTenMien {
             if (hashJson != null && !hashJson.isEmpty()) {
                 apDungTapHashJson(hashJson);
             }
+            taiKhoNen(ctx, sp);
         } catch (Throwable ignored) { }
+    }
+
+    /** Kho nén đi kèm bản cài, cộng gói cập nhật đã nhận. Gói lưu trên máy vẫn phải qua kiểm chữ ký mỗi lần nạp. */
+    private static void taiKhoNen(Context ctx, SharedPreferences sp) {
+        if (BoLocFuse.daNap()) return;
+        try (java.io.InputStream in = ctx.getApplicationContext().getAssets().open("mien-lua-goc.kdff")) {
+            java.io.ByteArrayOutputStream ra = new java.io.ByteArrayOutputStream();
+            byte[] dem = new byte[16_384];
+            for (int n = in.read(dem); n > 0; n = in.read(dem)) ra.write(dem, 0, n);
+            if (BoLocFuse.nap(ra.toByteArray())) {
+                String delta = sp.getString("mien_lua_delta", null);
+                if (delta != null) BoLocFuse.napDelta(delta);
+            }
+        } catch (Throwable ignored) { }
+    }
+
+    /** @return `null` khi nhận gói, ngược lại là mã lý do từ chối. Gói bị từ chối thì không được lưu. */
+    public static String nhanDelta(Context ctx, String chu) {
+        taiTuKho(ctx);
+        String loi = BoLocFuse.napDelta(chu);
+        if (loi == null && ctx != null) {
+            ctx.getApplicationContext().getSharedPreferences("khoanda_tang0", Context.MODE_PRIVATE).edit().putString("mien_lua_delta", chu).apply();
+        }
+        return loi;
+    }
+
+    /** Trúng kho nén ⇒ nên mở màn kiểm link. KHÔNG dùng để chặn: kho có thể trúng nhầm khoảng 1/65.000. */
+    public static boolean canXemLai(String domain) {
+        String d = chuanHoa(domain);
+        if (d.isEmpty() || laAllowlist(d) || d.endsWith(".gov.vn") || d.endsWith(".edu.vn")) return false;
+        for (String ungVien : cacMienUngVien(d)) {
+            if (!laAllowlist(ungVien) && BoLocFuse.trung(sha256(ungVien))) return true;
+        }
+        return false;
     }
 
     public static void dongBoTuJson(Context ctx, String json) {

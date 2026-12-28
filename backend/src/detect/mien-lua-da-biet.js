@@ -23,6 +23,10 @@
 const {
   BO_LOC_HASH_MAC_DINH, taoBoKhopHash, chuanHoaTenMien, laAllowlist, cacMienUngVien,
 } = require('./blocklist-bloom');
+const fs = require('node:fs');
+const path = require('node:path');
+const { moGoi, taoBoKhopFuse } = require('./binary-fuse');
+const { moDelta } = require('./goi-delta');
 
 let boNho = null;
 
@@ -76,6 +80,31 @@ function traMienLua(urlHoacHost) {
   return { khop: false, mien: null, nguon: null };
 }
 
+let khoNen; // undefined: chưa nạp · null: không mở được
+function napKhoNen() {
+  if (khoNen !== undefined) return khoNen;
+  khoNen = null;
+  const tm = path.join(__dirname, '..', '..', 'data', 'mien-lua');
+  try {
+    const f = moGoi(fs.readFileSync(path.join(tm, 'goc.kdff')));
+    let delta = {};
+    const moi = fs.readdirSync(tm).filter((t) => /^delta-\d{4}-\d{2}-\d{2}\.json$/.test(t)).sort().pop();
+    if (moi) {
+      const chu = fs.readFileSync(path.join(tm, moi), 'utf8');
+      try { delta = { ...moDelta(chu, { goc: f.ma }), chu }; } catch (e) { console.error(`[mien-lua] bỏ ${moi}: ${e?.ma || e?.message}`); }
+    }
+    khoNen = { ...taoBoKhopFuse(f, delta), ma: f.ma, chuDelta: delta.chu || null };
+  } catch (e) {
+    console.error('[mien-lua] không mở được kho nén goc.kdff:', e?.message);
+  }
+  return khoNen;
+}
+
+/** Trúng kho nén. Có thể trúng nhầm (khoảng 1/65.000), nên chỉ được dùng để nâng lên NGHI_NGO, không lên CAO. */
+const nghiNgoMienLua = (u) => napKhoNen()?.kiemTra(u).loai === 'fuse_nghi_ngo';
+/** Gói cập nhật đã qua kiểm chữ ký, để gửi xuống app; `null` khi không có. */
+const deltaHienTai = () => napKhoNen()?.chuDelta || null;
+
 /** Số tên miền đã nạp — cho /api/version, /transparency và test. */
 function thongKeMienLua() {
   const { goc, hostChiDung, soTheoNguon, hash } = napMotLan();
@@ -84,7 +113,8 @@ function thongKeMienLua() {
     ...soTheoNguon,
     phienBanHash: hash.phienBan,
     soHash: hash.soLuongPrefix,
+    khoNen: napKhoNen()?.soMuc ?? null,
   };
 }
 
-module.exports = { traMienLua, thongKeMienLua };
+module.exports = { traMienLua, thongKeMienLua, nghiNgoMienLua, deltaHienTai };

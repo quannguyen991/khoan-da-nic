@@ -57,7 +57,9 @@ public class KiemLinkActivity extends Activity {
             boolean laRutGon = TEN_MIEN_RUT_GON.contains(host);
             boolean biChanTang0 = !host.isEmpty() && BoLocTenMien.nenChan(host);
 
-            if (biChanTang0 || laApk || laIpThuan || laPunycode || laRutGon) {
+            boolean canXemLai = !host.isEmpty() && BoLocTenMien.canXemLai(host);
+
+            if (biChanTang0 || canXemLai || laApk || laIpThuan || laPunycode || laRutGon) {
                 Intent moApp = new Intent(
                         Intent.ACTION_VIEW,
                         Uri.parse("khoanda://loi-tat/kiem-link?u=" + Uri.encode(url)),

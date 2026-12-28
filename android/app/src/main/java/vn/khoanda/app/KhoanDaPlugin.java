@@ -1792,6 +1792,16 @@ public class KhoanDaPlugin extends Plugin {
         call.resolve(r);
     }
 
+    /** Gói thêm/bớt tên miền lừa đảo. Chữ ký kiểm ngay trên máy; gói bị từ chối thì kho giữ nguyên. */
+    @PluginMethod
+    public void napDeltaMienLua(PluginCall call) {
+        String loi = BoLocTenMien.nhanDelta(getContext(), call.getString("goi"));
+        JSObject r = new JSObject();
+        r.put("ok", loi == null);
+        r.put("lyDo", loi == null ? "" : loi);
+        call.resolve(r);
+    }
+
     @PluginMethod
     public void moCaiDatNfc(PluginCall call) {
         chayTrenUi(null, "KHONG_MO_DUOC_NFC", () -> {

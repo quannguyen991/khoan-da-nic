@@ -24,7 +24,7 @@
 const dns = require('node:dns').promises;
 const https = require('node:https');
 const { kiemUrl, laIpNoiBo, laIpv6NoiBo, SO_HOP_TOI_DA } = require('./link-shield');
-const { docHostname, layRegistrableDomain } = require('./analysis/url-analyzer');
+const { docHostname, layRegistrableDomain, phanTichUrl, TEN_MIEN_CHINH_CHU } = require('./analysis/url-analyzer');
 
 const TIMEOUT_MAC_DINH_MS = 4000;
 const CACHE_TTL_MAC_DINH_MS = 6 * 60 * 60 * 1000;       // 6 giờ cho kết quả hợp lệ
@@ -36,7 +36,12 @@ const MAX_RDAP_BYTES = 512 * 1024;
 const RE_DOMAIN_HOP_LE = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
 const RE_IPV4 = /^\d{1,3}(?:\.\d{1,3}){3}$/;
 
-/** Bản đồ máy chủ RDAP chính thức theo TLD (tránh gửi thẳng truy vấn về tên miền lạ). */
+/**
+ * Bản đồ máy chủ RDAP theo TLD (tránh gửi thẳng truy vấn về tên miền lạ).
+ * Đối chiếu bảng IANA `data.iana.org/rdap/dns.json` ngày 28/12/2026. Hai chỗ KHÔNG có trong bảng đó:
+ * `io` (tổ chức quản lý tên miền tự công bố) và `vn` (VNNIC chưa đăng ký với IANA; thử ngày 28/12/2026 thì máy chủ
+ * không trả lời HTTPS). Hỏi `.vn` mà không được thì phải ra `khong_kiem_duoc_rdap`, không phải "không thấy gì" (§4.3).
+ */
 const RDAP_BY_TLD = Object.freeze({
   com: 'https://rdap.verisign.com/com/v1/domain/',
   net: 'https://rdap.verisign.com/net/v1/domain/',
@@ -49,15 +54,27 @@ const RDAP_BY_TLD = Object.freeze({
   page: 'https://pubapi.registry.google/rdap/domain/',
   top: 'https://rdap.zdnsgtld.com/top/domain/',
   xyz: 'https://rdap.centralnic.com/xyz/domain/',
-  online: 'https://rdap.centralnic.com/online/domain/',
-  site: 'https://rdap.centralnic.com/site/domain/',
-  store: 'https://rdap.centralnic.com/store/domain/',
+  online: 'https://rdap.radix.host/rdap/domain/',
+  site: 'https://rdap.radix.host/rdap/domain/',
+  store: 'https://rdap.radix.host/rdap/domain/',
   tech: 'https://rdap.centralnic.com/tech/domain/',
-  space: 'https://rdap.centralnic.com/space/domain/',
-  fun: 'https://rdap.centralnic.com/fun/domain/',
-  website: 'https://rdap.centralnic.com/website/domain/',
+  space: 'https://rdap.radix.host/rdap/domain/',
+  fun: 'https://rdap.radix.host/rdap/domain/',
+  website: 'https://rdap.radix.host/rdap/domain/',
   shop: 'https://rdap.gmoregistry.net/rdap/domain/',
+  pw: 'https://rdap.radix.host/rdap/domain/',
   club: 'https://rdap.nic.club/domain/',
+  click: 'https://rdap.registry.click/rdap/domain/',
+  icu: 'https://rdap.centralnic.com/icu/domain/',
+  vip: 'https://rdap.nic.vip/domain/',
+  cc: 'https://tld-rdap.verisign.com/cc/v1/domain/',
+  buzz: 'https://rdap.nic.buzz/domain/',
+  sbs: 'https://rdap.centralnic.com/sbs/domain/',
+  cfd: 'https://rdap.centralnic.com/cfd/domain/',
+  cyou: 'https://rdap.centralnic.com/cyou/domain/',
+  loan: 'https://rdap.nic.loan/domain/',
+  rest: 'https://rdap.registry.bar/rdap/domain/',
+  vn: 'https://rdap.vnnic.vn/domain/',
   uk: 'https://rdap.nominet.uk/uk/domain/',
   au: 'https://rdap.auda.org.au/domain/',
   sg: 'https://rdap.sgnic.sg/rdap/domain/',
@@ -78,6 +95,10 @@ const RDAP_VERIFIED_HOSTS = new Set([
   'rdap.centralnic.com',
   'rdap.gmoregistry.net',
   'rdap.nic.club',
+  'rdap.radix.host',
+  'rdap.registry.click',
+  'rdap.registry.bar',
+  'tld-rdap.verisign.com',
   'rdap.nominet.uk',
   'rdap.auda.org.au',
   'rdap.sgnic.sg',
@@ -521,9 +542,33 @@ async function hoiRdapAnToan(urlBanDau, { fetchFn, lookupFn, timeoutMs, allowedR
   return { ok: false, biChanSsrf: false, lyDo: 'rdap_qua_nhieu_hop', data: null };
 }
 
+/** Ba mã này là câu trả lời thật của DNS ("không có bản ghi"); mọi mã khác nghĩa là chưa hỏi được. */
+const DNS_KHONG_CO = new Set(['ENODATA', 'ENOTFOUND', 'NXDOMAIN']);
+
+/** Hỏi MX, SPF, DMARC qua DNS công khai. Không kết nối tới máy chủ nào của tên miền đang kiểm (§6.8). */
+async function hoiBanGhiThu(mien, { resolveMxFn, resolveTxtFn, timeoutMs }) {
+  const hoi = (hua) => voiTimeout(hua, timeoutMs, 'dns_het_gio').then((v) => ({ ok: true, v: Array.isArray(v) ? v : [] }), (e) => ({ ok: DNS_KHONG_CO.has(e?.code), v: [] }));
+  const [mx, txt, dmarc] = await Promise.all([hoi(resolveMxFn(mien)), hoi(resolveTxtFn(mien)), hoi(resolveTxtFn(`_dmarc.${mien}`))]);
+  const co = (r, re) => (r.ok ? r.v.some((dong) => re.test([].concat(dong).join(''))) : null);
+  return { coMx: mx.ok ? mx.v.some((m) => m && m.exchange) : null, coSpf: co(txt, /^v=spf1(?:\s|$)/i), coDmarc: co(dmarc, /^v=DMARC1\s*(?:;|$)/i) };
+}
+
+/** Bối cảnh cho người đọc kết quả: chỉ gắn khi TÊN đang giống ngân hàng/cơ quan. Không đổi mức (`anhHuongMuc: false`). */
+function nguCanhGiaDanh(kq) {
+  const chinhChu = TEN_MIEN_CHINH_CHU.includes(kq.registrableDomain);
+  if (!kq.domain || kq.biChanSsrf || chinhChu || !phanTichUrl(`https://${kq.domain}`).some((t) => t.id === 'WEB_BRAND_DOMAIN_MISMATCH')) return [];
+  const ra = [];
+  if (typeof kq.domainAgeDays === 'number' && kq.domainAgeDays < NGAY_MOI_DANG_KY_MAC_DINH) ra.push('GIA_DANH_TEN_MIEN_MOI');
+  if (kq.banGhiThu && (kq.banGhiThu.coSpf === false || kq.banGhiThu.coDmarc === false)) ra.push('GIA_DANH_THIEU_SPF_DMARC');
+  return ra;
+}
+
 function taoBoTraCuuRdap({
   fetchFn = null,
   lookupFn = dns.lookup,
+  // Thay `lookupFn` (bộ kiểm) mà không thay hai hàm này thì bỏ hẳn bước hỏi thư, để không ra mạng thật.
+  resolveMxFn = lookupFn === dns.lookup ? dns.resolveMx.bind(dns) : null,
+  resolveTxtFn = lookupFn === dns.lookup ? dns.resolveTxt.bind(dns) : null,
   timeoutMs = TIMEOUT_MAC_DINH_MS,
   cacheTtlMs = CACHE_TTL_MAC_DINH_MS,
   errorCacheTtlMs = CACHE_LOI_TTL_MAC_DINH_MS,
@@ -544,6 +589,11 @@ function taoBoTraCuuRdap({
   };
 
   async function traCuuTenMienRdap(dauVao, tuyChon = {}) {
+    const kq = await traGoc(dauVao, tuyChon);
+    return { ...kq, banGhiThu: kq.banGhiThu || null, nguCanh: nguCanhGiaDanh(kq) };
+  }
+
+  async function traGoc(dauVao, tuyChon) {
     const now = Number.isFinite(tuyChon?.now) ? tuyChon.now : nowFn();
     const kt = kiemTraAnToanTenMien(dauVao);
     if (!kt.hopLe) {
@@ -657,12 +707,11 @@ function taoBoTraCuuRdap({
     if (!dnsChecked) chuaKiem.push('khong_phan_giai_duoc_dns');
 
     const rdapUrl = chonRdapUrl(kt.registrableDomain);
-    const rdapRes = await hoiRdapAnToan(rdapUrl, {
-      fetchFn,
-      lookupFn,
-      timeoutMs,
-      allowedRdapHosts: extraHosts,
-    });
+    const [rdapRes, banGhiThu] = await Promise.all([
+      hoiRdapAnToan(rdapUrl, { fetchFn, lookupFn, timeoutMs, allowedRdapHosts: extraHosts }),
+      resolveMxFn && resolveTxtFn ? hoiBanGhiThu(kt.registrableDomain, { resolveMxFn, resolveTxtFn, timeoutMs }) : null,
+    ]);
+    if (banGhiThu && Object.values(banGhiThu).includes(null)) chuaKiem.push('khong_kiem_duoc_ban_ghi_thu');
 
     if (!rdapRes.ok) {
       chuaKiem.push(rdapRes.biChanSsrf ? 'ten_mien_noi_bo_bi_chan' : 'khong_kiem_duoc_rdap');
@@ -681,6 +730,7 @@ function taoBoTraCuuRdap({
         hasDnsRecord,
         biChanSsrf: rdapRes.biChanSsrf === true,
         lyDoLoi: rdapRes.lyDo,
+        banGhiThu,
         chuaKiem: [...new Set(chuaKiem)],
         tuCache: false,
         checkedAt: now,
@@ -708,6 +758,7 @@ function taoBoTraCuuRdap({
         hasDnsRecord,
         biChanSsrf: false,
         lyDoLoi: 'rdap_du_lieu_khong_hop_le',
+        banGhiThu,
         chuaKiem: [...new Set(chuaKiem)],
         tuCache: false,
         checkedAt: now,
@@ -736,13 +787,14 @@ function taoBoTraCuuRdap({
       hasDnsRecord,
       biChanSsrf: false,
       lyDoLoi: null,
+      banGhiThu,
       chuaKiem: [...new Set(chuaKiem)],
       tuCache: false,
       checkedAt: now,
       anhHuongMuc: false,
     };
 
-    ghiCache(posKey, kq, cacheTtlMs);
+    ghiCache(posKey, kq, kq.chuaKiem.length ? Math.min(cacheTtlMs, errorCacheTtlMs) : cacheTtlMs);
     return kq;
   }
 

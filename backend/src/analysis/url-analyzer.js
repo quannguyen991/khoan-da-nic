@@ -640,5 +640,6 @@ module.exports = {
   THUONG_HIEU,
   RUT_GON,
   TEN_MIEN_CHINH_CHU,
+  PAAS_SHARED_ROOTS,
   gocDungChung,
 };

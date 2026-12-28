@@ -86,6 +86,7 @@ interface CauNoi {
     bat?: boolean; tieuDe: string; nutKiemTra: string; nutOn: string;
   }): Promise<void>;
   napBoLuatTang0(o: { json: string }): Promise<{ ok: boolean }>;
+  napDeltaMienLua(o: { goi: string }): Promise<{ ok: boolean; lyDo: string }>;
   moCaiDatNfc(): Promise<{ daMo: boolean }>;
   henNhacTheoDoi72Gio(o: { batDau: number; tieuDe: string; noiDungJson: string }): Promise<{ soMocDaHen: number }>;
   huyNhacTheoDoi72Gio(): Promise<void>;
@@ -981,6 +982,17 @@ export async function napBoLuatTang0(json: string): Promise<boolean> {
   try {
     const r = await hanGio(c.napBoLuatTang0({ json }), { ok: false });
     return r?.ok === true;
+  } catch {
+    return false;
+  }
+}
+
+/** Đưa gói cập nhật tên miền xuống máy. Android tự kiểm chữ ký; sai thì bỏ gói và giữ kho cũ. */
+export async function napDeltaMienLua(goi: string): Promise<boolean> {
+  const c = (await cauHoacNull())?.cau;
+  if (!c || typeof c.napDeltaMienLua !== 'function') return false;
+  try {
+    return (await hanGio(c.napDeltaMienLua({ goi }), { ok: false, lyDo: '' }))?.ok === true;
   } catch {
     return false;
   }

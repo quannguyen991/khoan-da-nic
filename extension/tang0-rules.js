@@ -2319,6 +2319,45 @@
     return { khop: false, nghiNgo: false, khopChacChan: false, mienKhop: null, loai: null, prefix: null };
   }
 
+  // ── KHO NÉN BINARY FUSE (.kdff) — bản chép của backend/src/detect/binary-fuse.js, đọc `kho-fuse.js` nằm trong tiện ích ──
+  let khoFuse; // undefined: chưa nạp · null: không có hoặc hỏng
+
+  function napKhoFuse(b64) {
+    khoFuse = null;
+    const b = giaiMaBase64(b64);
+    if (!b || b.length < 40 || b[0] !== 0x4b || b[1] !== 0x44 || b[2] !== 0x46 || b[3] !== 0x46 || b[4] !== 1 || b[5] !== 16) return false;
+    const so = (i) => ((b[i] << 24) | (b[i + 1] << 16) | (b[i + 2] << 8) | b[i + 3]) >>> 0;
+    const than = b.length - 8;
+    const [seed, daiDoan, soODau, soO] = [so(8), so(12), so(16), so(20)];
+    if (!daiDoan || (daiDoan & (daiDoan - 1)) !== 0 || !soODau || soO !== soODau + 2 * daiDoan || soO > 2097152 || than !== 32 + soO * 2) return false;
+    const bang = new Uint16Array(soO);
+    for (let i = 0; i < soO; i += 1) bang[i] = (b[32 + i * 2] << 8) | b[33 + i * 2];
+    khoFuse = { seed, daiDoan, soODau, bang };
+    return true;
+  }
+
+  function trungKhoFuse(d) {
+    const { seed, daiDoan, soODau, bang } = khoFuse;
+    const cao = (d[0] << 24) | (d[1] << 16) | (d[2] << 8) | d[3];
+    const thap = (d[4] << 24) | (d[5] << 16) | (d[6] << 8) | d[7];
+    let a = Math.imul(cao ^ seed, 0x9e3779b1); a ^= a >>> 15;
+    a = Math.imul(a ^ thap, 0x85ebca77); a ^= a >>> 13; a = Math.imul(a, 0xc2b2ae3d); a ^= a >>> 16;
+    let b = Math.imul(thap ^ ((seed << 16) | (seed >>> 16)), 0xc2b2ae3d); b ^= b >>> 15;
+    b = Math.imul(b ^ a, 0x27d4eb2f); b ^= b >>> 13; b = Math.imul(b, 0x165667b1); b ^= b >>> 16;
+    let f = Math.imul(a ^ ((b << 13) | (b >>> 19)), 0x9e3779b1); f ^= f >>> 16;
+    const p = Math.floor(((a >>> 0) * soODau) / 4294967296);
+    const mat = daiDoan - 1;
+    return (bang[p] ^ bang[(p + daiDoan) ^ (b & mat)] ^ bang[(p + 2 * daiDoan) ^ ((b >>> 16) & mat)]) === (f & 0xffff);
+  }
+
+  /** Trả tên miền trúng kho, hoặc null. Trúng kho là "nên xem lại", không phải "chắc chắn lừa đảo". */
+  function traKhoFuse(hostOrUrl) {
+    if (khoFuse === undefined) napKhoFuse(root.KHOAN_DA_KHO_FUSE || '');
+    const clean = chuanHoaTenMien(hostOrUrl);
+    if (!khoFuse || !clean || laAllowlist(clean) || /(?:^|\.)(?:gov|edu)\.vn$/.test(clean)) return null;
+    return cacMienUngVien(clean).find((c) => !laAllowlist(c) && trungKhoFuse(sha256Bytes(c))) || null;
+  }
+
   function boDau(s) {
     return String(s || '')
       .normalize('NFD')
@@ -2411,6 +2450,16 @@
           );
         }
       }
+    }
+    const mienKho = traKhoFuse(h);
+    if (mienKho) {
+      return ketQuaTenMien(
+        true,
+        'DOMAIN_FUSE_SUSPICIOUS',
+        'Tên miền trùng kho tên miền từng bị báo lừa đảo',
+        'Domain matches the offline list of reported scam domains',
+        { nguon: 'kho_offline', mienKhop: mienKho },
+      );
     }
     if (kqHash.nghiNgo && kqHash.loai === 'bloom_nghi_ngo') {
       return ketQuaTenMien(
@@ -2785,6 +2834,8 @@
     napBoLocHash,
     datLaiBoLocHash,
     kiemTraTenMienHash,
+    napKhoFuse,
+    traKhoFuse,
     kiemTraTenMien,
     kiemTraVanBan,
     kiemTraMoTaForm,

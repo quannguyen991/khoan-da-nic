@@ -156,6 +156,18 @@ export async function dongBoBoLuatTang0(): Promise<boolean> {
   }
 }
 
+/** Tải gói thêm/bớt tên miền lừa đảo. Đang dùng mạng di động thì chờ lần sau. `null` khi chưa có gói. */
+export async function taiDeltaMienLua(): Promise<string | null> {
+  const mang = (navigator as { connection?: { type?: string } }).connection;
+  if (mang?.type === 'cellular') return null;
+  try {
+    const r = await fetch(api('/api/detect/mien-lua-delta'));
+    return r.status === 200 ? await r.text() : null;
+  } catch {
+    return null;
+  }
+}
+
 export function trichTenMienTaiMay(vanBan: string): Array<{ url: string; host: string; laApk: boolean }> {
   const sachChe = String(vanBan || '')
     .replace(/\bhxxps:\/\//gi, 'https://')

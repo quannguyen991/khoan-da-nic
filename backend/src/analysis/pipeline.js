@@ -1,6 +1,6 @@
 'use strict';
 
-const { traMienLua } = require('../detect/mien-lua-da-biet');
+const { traMienLua, nghiNgoMienLua } = require('../detect/mien-lua-da-biet');
 /**
  * §6.1 — THỨ TỰ PIPELINE, KHÔNG ĐƯỢC ĐẢO.
  * §4.3 — SÀN ĐẦU VÀO KHÔNG ĐỌC ĐƯỢC: unreadableInputFloor().
@@ -801,7 +801,7 @@ function analyze(input = {}, nguCanhTinCay = {}) {
    * ⚠️ LÀ MỘT SÀN, KHÔNG PHẢI OVERRIDE. Không đụng trọng số, ngưỡng 20/45, cap 69 hay CO-01…CO-10
    * (§12). Chỉ NÂNG lên NGHI_NGO, không bao giờ hạ (§4.2). Lên CAO vẫn phải do bộ luật quyết.
    */
-  if (riskLabel === 'NO_SIGNS_FOUND' && urlList.some((u) => traMienLua(u).khop)) {
+  if (riskLabel === 'NO_SIGNS_FOUND' && urlList.some((u) => traMienLua(u).khop || nghiNgoMienLua(u))) {
     riskLabel = 'SUSPICIOUS';
   }
 

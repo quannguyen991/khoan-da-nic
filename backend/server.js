@@ -1718,6 +1718,13 @@ app.post('/api/detect/verify', chanDoc, (req, res) => {
   res.json({ ...doiChieu, nhanSauTang2: tinhChinh.nhan, tang2: tinhChinh.tang2 });
 });
 
+/** GET /api/detect/mien-lua-delta — gói thêm/bớt tên miền đã ký, app tự kiểm lại chữ ký trên máy. 204 khi chưa có. */
+app.get('/api/detect/mien-lua-delta', chanDoc, (req, res) => {
+  const chu = require('./src/detect/mien-lua-da-biet').deltaHienTai();
+  if (!chu) return res.status(204).end();
+  return res.type('application/json').send(chu);
+});
+
 /**
  * GET /api/detect/bo-luat — bộ luật đang hiệu lực, để client tải về và cache.
  * Chiêu lừa đổi hằng tuần; không được bắt người dùng cập nhật app mới sửa được luật.

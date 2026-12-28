@@ -75,7 +75,7 @@ import {
   ngheGiongNoi, dungNghe as dungNgheNative, coBoNghe,
   quyenDocThongBao, xinQuyenDocThongBao, tinMoiNhat, xoaTinDaBat,
   trangThaiThuongTruc, trangThaiMay, tomTatChoMayChu, moCaiDatTroNang,
-  napChuCuocGoi, napChuKiemTraCon, napBoLuatTang0, trangThaiTheoDoiCuocGoi, datTheoDoiCuocGoi, docTo, dungDocTo, dayAppXuong,
+  napChuCuocGoi, napChuKiemTraCon, napBoLuatTang0, napDeltaMienLua, trangThaiTheoDoiCuocGoi, datTheoDoiCuocGoi, docTo, dungDocTo, dayAppXuong,
   goiDienThoai, guiSms,
   batBongBong, tatBongBong, trangThaiBongBong,
   ngheCuChiCuuGiu, ocrAnhTaiMay,
@@ -85,7 +85,7 @@ import {
   trangThaiCongKiemLink, moCaiDatTrinhDuyetMacDinh,
   type QuyenNative, type TrangThaiMay, type TrangThaiSmsMacDinh,
 } from './native';
-import { sangLocTinDenTaiMay, dongBoBoLuatTang0, layGoiLuatCucBo } from './lib/tang-0-cuc-bo';
+import { sangLocTinDenTaiMay, dongBoBoLuatTang0, layGoiLuatCucBo, taiDeltaMienLua } from './lib/tang-0-cuc-bo';
 import { TrungTamBaoVe, ManCuuGiu } from './components/TrungTamBaoVe';
 import { BanPhimKhoanDa } from './components/BanPhimKhoanDa';
 import { GuardianIntroView, GuardianAuthView, GuardianView } from './components/Guardian';
@@ -1514,6 +1514,8 @@ export default function App() {
   useEffect(() => {
     void dongBoBoLuatTang0()
       .then(() => napBoLuatTang0(JSON.stringify(layGoiLuatCucBo())))
+      .then(taiDeltaMienLua)
+      .then((goi) => (goi ? napDeltaMienLua(goi) : false))
       .catch(() => undefined);
   }, []);
 

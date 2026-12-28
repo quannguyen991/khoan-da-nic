@@ -1,0 +1,14 @@
+{
+  "ma": "42d2b8792372cee3",
+  "dungNgay": "2026-12-28",
+  "soTenMien": 11590,
+  "byte": 30760,
+  "daLoaiTrangSach": 0,
+  "nguon": [
+    {
+      "loai": "noi-bo",
+      "tep": "backend/data",
+      "them": 11490
+    }
+  ]
+}
