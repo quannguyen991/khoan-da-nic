@@ -47,6 +47,7 @@ import {
   Landmark,
   KeyRound,
   Link2,
+  ScrollText,
   HeartHandshake,
   Clock,
   MessagesSquare, BookUser
@@ -105,6 +106,7 @@ import { khoaCham, useAntiTremorClick } from './lib/cham-mot-lan';
 import { cauDocNgan, cauDocTranAn, docTuDocHet, luuTuDocHet, TOC_DO_TRAN_AN } from './lib/tu-doc';
 import { docLoiVao } from './lib/loi-tat-nhanh';
 import { DOC_TO, SO_TIN_CAY, THE_NHANH } from './catalog-tien-ich';
+import { BUOC_HD, CHUAN_BI, doc as docHd } from './catalog-huong-dan';
 import { ghiLuot as ghiChuoiPhien } from './lib/chuoi-phien';
 import { BaHinh, NhipTho } from './components/BaHinh';
 import { KHUNG_TOI, NUT_PHU_TOI } from './components/kieu-man-canh-bao';
@@ -1971,6 +1973,7 @@ export default function App() {
           {userRole === 'elder' && view === 'home' && docHuongDan(KHOA_HD_BAC) && (
             <HuongDanBac
               t={t}
+              lang={lang}
               onThuTin={(vb) => { void handleAnalyze(vb); }}
               onDienTap={triggerDienTap}
               onDong={() => setLanVeHuongDan((n) => n + 1)}
@@ -1997,7 +2000,7 @@ export default function App() {
                 onNoi={() => moVaNghe(setView)}
                 anhChoKiem={anhChupSan}
                 onDaNhanAnh={() => setAnhChupSan(null)}
-                gon={sieuDonGian}
+                onHuongDan={userRole === 'elder' ? () => { ghiHuongDan(KHOA_HD_BAC, true); setLanVeHuongDan((n) => n + 1); } : undefined}
                 tren={<><DaiTheoDoi72Gio lang={lang} setView={setView} /><TinDangCho t={t} onAnalyze={handleAnalyze} /></>}
               />
             )}
@@ -4481,6 +4484,23 @@ function FamilyView({
             <TheDoiPhanUng setView={setView} lang={lang} />
             </div>
           </div>
+
+          {/* Chỉ máy tính: chỗ này vốn trống. Điện thoại đã có ba việc này trong Cài đặt. */}
+          <section className="chuan-bi" aria-labelledby="chuan-bi-ten">
+            <h2 id="chuan-bi-ten">{docHd(BUOC_HD.find((b) => b.ma === 'NHA')!.ten, lang)}</h2>
+            <div>
+              {CHUAN_BI.map(({ view, ten, mo }) => {
+                const Icon = { ghep_con_chau: Link2, mat_khau_gia_dinh: KeyRound, quy_tac_gia_dinh: ScrollText }[view];
+                return (
+                  <button key={view} type="button" onClick={() => setView(view)} className="kinh">
+                    <span className="giot" aria-hidden="true"><Icon size={22} /></span>
+                    <b>{docHd(ten, lang)}</b>
+                    <span>{docHd(mo, lang)}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
         </div>
 
         {/* Right Column - Quick Support Cards */}

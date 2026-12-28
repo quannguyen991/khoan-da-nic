@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { t as dich, type Lang } from '../i18n';
-import { KHOA_HD_BAC, KHOA_HD_CON } from './HuongDan';
+import { KHOA_HD_BAC, KHOA_HD_CON, OMuc, TinLuaMau } from './HuongDan';
+import { BUOC_HD, GT, GT_HOI_DAP, GT_KHONG_LAM, GT_NHOM, doc } from '../catalog-huong-dan';
 import {
   Timer, ShieldCheck, PhoneCall, BellRing, KeyRound, Monitor, ScanText, WifiOff, ArrowRight, HelpCircle,
-  MessageSquareWarning, Languages, HeartHandshake,
+  MessageSquareWarning, Languages, HeartHandshake, ScrollText, ClipboardCheck, BookOpen, PhoneIncoming, QrCode, LifeBuoy,
+  Landmark, Printer, Megaphone, EyeOff, HandHeart,
 } from 'lucide-react';
 
 /**
@@ -67,6 +69,15 @@ const NGUYEN_TAC = [
   { Icon: Languages, tieuDe: 'Đọc dấu hiệu lừa, cả tin viết không dấu', moTa: 'Hiểu cả tin nhắn gõ không dấu.' },
   { Icon: WifiOff, tieuDe: 'Mất mạng vẫn kiểm được', moTa: 'Bộ luật chạy ngay trên máy.' },
 ] as const;
+
+const ICON_GT: Record<string, typeof Timer> = {
+  'quy-tac': ScrollText, 'mat-khau': KeyRound, di: ClipboardCheck, bai: BookOpen,
+  tin: ScanText, goi: PhoneIncoming, qr: QrCode, dung: Timer,
+  cuu: LifeBuoy, nh: Landmark, nhac: BellRing, 'ho-so': Printer,
+  'quang-cao': Megaphone, 'doc-len': EyeOff, hua: HandHeart,
+};
+
+const H2 = 'text-[1.6rem] sm:text-[2.05rem] font-bold text-[#2e1065] leading-tight text-balance';
 
 const CON_CHAU = [
   { Icon: PhoneCall, tieuDe: 'Gọi con cháu một chạm', moTa: 'Nút gọi người thân luôn ở màn chính và màn dừng 60 giây.', moi: false },
@@ -214,48 +225,96 @@ export function GioiThieuTinhNang() {
           </ol>
         </section>
 
-        {/* GIỌNG ĐỌC — chọn được ngay từ lần đầu, trước khi vào app. */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-8 pb-8 flex justify-center"><ChonGiongDoc lang={lang} /></section>
+        {/* BA MỨC — nhãn và màu lấy từ catalog (§4.1). */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-8 pb-12 sm:pb-16 grid lg:grid-cols-2 gap-x-14 gap-y-6 items-center">
+          <div className="flex flex-col gap-4">
+            <h2 className={H2}>{doc(GT.BA_MUC, lang)}</h2>
+            <p className="text-[1.0625rem] leading-relaxed text-[color:var(--color-ink-2)]">{doc(GT.BA_MUC_Y, lang)}</p>
+          </div>
+          <TinLuaMau t={t} lang={lang} />
+          <ul className="lg:col-span-2 grid sm:grid-cols-3 gap-4 [&>.o-muc]:flex-col">
+            {BUOC_HD.find((b) => b.ma === 'DOC')!.diem.map((d) => <OMuc key={d.ma} ma={d.ma} mo={doc(d.mo, lang)} lang={lang} />)}
+            <li className="sm:col-span-3 font-bold text-[#3b1a78]">{doc(BUOC_HD.find((b) => b.ma === 'DOC')!.nhac!, lang)}</li>
+          </ul>
+        </section>
 
-        {/* NGUYÊN TẮC */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-8">
-          <div className="kinh rounded-[28px] p-6 grid md:grid-cols-3 gap-6">
-            {NGUYEN_TAC.map(({ Icon, tieuDe, moTa }) => (
-              <div key={tieuDe} className="flex gap-4">
-                <span className="giot h-12 w-12">
-                  <Icon className="w-6 h-6" aria-hidden="true" />
-                </span>
+        {/* CÓ SẴN NHỮNG GÌ — ba cột theo lúc cần dùng. */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-8 pb-12 sm:pb-16">
+          <h2 className={`${H2} mb-8`}>{doc(GT.CO_GI, lang)}</h2>
+          <div className="grid lg:grid-cols-3 gap-5 lg:gap-6">
+            {GT_NHOM.map((n) => (
+              <div key={n.ma} className="kinh rounded-[30px] p-6">
+                <h3 className="text-[1.25rem] font-bold text-[#2e1065] mb-4">{doc(n.ten, lang)}</h3>
+                <ul className="flex flex-col gap-4">
+                  {n.muc.map((x) => {
+                    const Icon = ICON_GT[x.ma]!;
+                    return (
+                      <li key={x.ma} className="flex gap-3.5">
+                        <span className="giot"><Icon className="w-5 h-5" aria-hidden="true" /></span>
+                        <div className="min-w-0">
+                          <h4 className="text-[1.0625rem] font-bold leading-snug">{doc(x.ten, lang)}</h4>
+                          <p className="text-[1rem] leading-normal text-[color:var(--color-ink-2)]">{doc(x.mo, lang)}</p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* CON CHÁU — lưới ô, ô đầu là lời dẫn. Không kẻ ngang giữa các mục. */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-8 pb-12 sm:pb-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="self-center sm:pr-4">
+            <h2 className={H2}>{t('Bác và con cháu cùng dùng')}</h2>
+            <p className="text-[1.0625rem] leading-relaxed text-[color:var(--color-ink-2)] mt-3">{t('Con cháu ở xa vẫn kịp vào cuộc khi bác bị giục chuyển tiền.')}</p>
+          </div>
+          {CON_CHAU.map(({ Icon, tieuDe, moTa, moi }) => (
+            <div key={tieuDe} className="kinh rounded-[28px] p-5 flex flex-col gap-3">
+              <span className="giot"><Icon className="w-5 h-5" aria-hidden="true" /></span>
+              <h3 className="text-[1.0625rem] font-bold leading-snug flex flex-wrap items-center gap-2">
+                {t(tieuDe)}
+                {moi && <span className="text-[0.875rem] font-bold text-[#4c1d95] bg-[#e9dcff] rounded-full px-2.5 py-0.5">{t('Mới')}</span>}
+              </h3>
+              <p className="text-[1rem] leading-normal text-[color:var(--color-ink-2)]">{t(moTa)}</p>
+            </div>
+          ))}
+        </section>
+
+        {/* NGUYÊN TẮC và những điều không làm */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-8 pb-12 sm:pb-16">
+          <h2 className={`${H2} mb-8`}>{doc(GT.CACH_LAM, lang)}</h2>
+          <div className="kinh rounded-[30px] p-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7">
+            {[
+              ...GT_KHONG_LAM.map((x) => ({ Icon: ICON_GT[x.ma]!, ten: doc(x.ten, lang), mo: doc(x.mo, lang) })),
+              ...NGUYEN_TAC.map((x) => ({ Icon: x.Icon, ten: t(x.tieuDe), mo: t(x.moTa) })),
+            ].map(({ Icon, ten, mo }) => (
+              <div key={ten} className="flex gap-4">
+                <span className="giot"><Icon className="w-5 h-5" aria-hidden="true" /></span>
                 <div className="min-w-0">
-                  <h3 className="text-[18px] font-bold leading-snug">{t(tieuDe)}</h3>
-                  <p className="text-[15px] leading-relaxed text-[color:var(--color-ink-2)] mt-1">{t(moTa)}</p>
+                  <h3 className="text-[1.0625rem] font-bold leading-snug">{ten}</h3>
+                  <p className="text-[1rem] leading-normal text-[color:var(--color-ink-2)] mt-0.5">{mo}</p>
                 </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* CON CHÁU */}
-        <section className="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16 grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-8 lg:gap-14">
+        {/* HỎI ĐÁP + GIỌNG ĐỌC (chọn được ngay từ lần đầu, trước khi vào app) */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-8 pb-12 sm:pb-16 grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-8 items-start">
           <div>
-            <h2 className="text-[26px] sm:text-[34px] font-bold text-[#2e1065] leading-tight">{t('Bác và con cháu cùng dùng')}</h2>
-            <p className="text-[17px] leading-relaxed text-[color:var(--color-ink-2)] mt-3">{t('Con cháu ở xa vẫn kịp vào cuộc khi bác bị giục chuyển tiền.')}</p>
-          </div>
-          <ul className="divide-y-2 divide-[#ede9fe] border-y-2 border-[#ede9fe]">
-            {CON_CHAU.map(({ Icon, tieuDe, moTa, moi }) => (
-              <li key={tieuDe} className="py-4 flex gap-4">
-                <span className="giot">
-                  <Icon className="w-5 h-5" aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <h3 className="text-[17px] font-bold text-[#1e1b4b] leading-snug flex flex-wrap items-center gap-2">
-                    {t(tieuDe)}
-                    {moi && <span className="text-[14px] font-bold text-[#4c1d95] bg-[#e9dcff] rounded-full px-2.5 py-0.5">{t('Mới')}</span>}
-                  </h3>
-                  <p className="text-[15px] leading-relaxed text-[color:var(--color-ink-2)] mt-0.5">{t(moTa)}</p>
+            <h2 className={`${H2} mb-6`}>{doc(GT.HOI_DAP, lang)}</h2>
+            <dl className="grid sm:grid-cols-2 gap-4">
+              {GT_HOI_DAP.map((x) => (
+                <div key={x.hoi.vi} className="the-con">
+                  <dt className="text-[1.0625rem] font-bold leading-snug">{doc(x.hoi, lang)}</dt>
+                  <dd className="text-[1rem] leading-relaxed text-[color:var(--color-ink-2)] mt-1.5">{doc(x.dap, lang)}</dd>
                 </div>
-              </li>
-            ))}
-          </ul>
+              ))}
+            </dl>
+          </div>
+          <ChonGiongDoc lang={lang} />
         </section>
 
         {/* CHÂN TRANG */}

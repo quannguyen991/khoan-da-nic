@@ -166,7 +166,7 @@ for (const lang of ['vi', 'en']) {
       await khoMan('dt'); await sleep(1200);
       ghi(`ket-qua.${lang}.html`, await ev(CHUP_DOM));
     }
-    await khoMan('dt');
+    await khoMan('dt'); await mo();   // về trang chủ: lượt sau bấm nút từ đó
   }
   if (!can('tro-ly', 'quy-tac', 'khan-cap', 'phuc-hoi')) continue;
 

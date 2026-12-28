@@ -210,7 +210,7 @@ export function LearnView({ setView, t, lang = 'vi', onTriggerEmergency }: Learn
           </div>
 
           {/* Lesson Cards Grid */}
-          <div className="luoi-o pt-1">
+          <div className="luoi-o luoi-bai pt-1">
             {filteredLessons.map((lesson) => {
               const hasCompletedQuiz = quizState[lesson.id] !== undefined && quizState[lesson.id] !== null;
               const isDangerHigh = lesson.dangerLevel === 'CAO';
@@ -228,6 +228,7 @@ export function LearnView({ setView, t, lang = 'vi', onTriggerEmergency }: Learn
                   <span className="giot" aria-hidden="true">{getLessonIcon(lesson.iconType)}</span>
                   <span className="min-w-0">
                     <span className="block text-[1.0625rem] font-bold text-[color:var(--color-ink)]">{lesson.title}</span>
+                    <span className="bai-tom-tat">{lesson.shortDesc}</span>
                     {/*
                       ⚠️ §4.1 — NHÃN NGUYÊN VĂN, TRA TỪ CATALOG. Bài học dùng chung ba enum với
                       đường phân tích; chữ ở đây khác chữ ở màn kết quả thì bác học hai bộ từ.
@@ -533,7 +534,7 @@ export function LearnView({ setView, t, lang = 'vi', onTriggerEmergency }: Learn
                     stopSpeaking();
                     setSelectedLesson(null);
                   }}
-                  className="nut-tim w-full py-3 rounded-[28px] font-bold text-[16px] text-center"
+                  className="nut-tim block mx-auto w-full py-3 rounded-[28px] font-bold text-[16px] text-center"
                 >
                   {lang === 'en' ? 'Done & Return' : 'Bác đã hiểu và nắm rõ'}
                 </button>

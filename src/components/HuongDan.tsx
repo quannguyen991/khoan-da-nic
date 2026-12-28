@@ -1,5 +1,10 @@
-import { useState } from 'react';
-import { MessageSquareText, ScanSearch, Timer, PhoneCall, Link2, PlayCircle, Search, ShieldAlert, X, BookOpen } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  BookOpen, ClipboardPaste, Eye, EyeOff, Hand, Image as ImageIcon, KeyRound, Landmark, Link2, MessageSquareText, Mic, OctagonAlert,
+  PhoneCall, PlayCircle, ScanSearch, Search, SearchCheck, ShieldAlert, Timer, TriangleAlert, UserPlus, Users, X,
+} from 'lucide-react';
+import { MAU_NHAN, NHAN, tra, type Lang } from '../catalog';
+import { BUOC_HD, CON_KHONG_THAY, CON_THAY, DAU_HIEU_LA, HD, doc, type MaBuoc } from '../catalog-huong-dan';
 import { TINH_HUONG_THU } from '../data/tinh-huong-thu';
 
 /**
@@ -29,101 +34,195 @@ export function ghiHuongDan(khoa: string, mo: boolean) {
 const TIN_LUA = TINH_HUONG_THU.find((x) => x.nhom === 'lua_dao')!;
 const TIN_LANH = TINH_HUONG_THU.find((x) => x.nhom === 'lanh')!;
 
-const BUOC_BAC = [
-  { Icon: MessageSquareText, tieuDe: 'Nhận tin hay cuộc gọi lạ?', moTa: 'Bấm "Nói cho cháu nghe" rồi kể, hoặc dán tin nhắn, gửi ảnh chụp màn hình.' },
-  { Icon: ScanSearch, tieuDe: 'Khoan Đã đọc dấu hiệu', moTa: 'Bác thấy mức rủi ro, lý do, và cả những điều chưa kiểm được.' },
-  { Icon: Timer, tieuDe: 'Bị giục chuyển tiền? Bấm Khẩn cấp', moTa: 'Màn đỏ đếm ngược 60 giây. Trong lúc đó đừng chuyển tiền, đừng đọc mã.' },
-  { Icon: PhoneCall, tieuDe: 'Gọi con cháu một chạm', moTa: 'Nút gọi người thân có sẵn ở màn chính và màn đỏ.' },
-] as const;
+const HINH_BUOC: Record<MaBuoc, { Icon: typeof X; anh: string }> = {
+  DUA: { Icon: MessageSquareText, anh: '/minh-hoa-3.webp' },
+  DOC: { Icon: ScanSearch, anh: '/minh-hoa-2.webp' },
+  DUNG: { Icon: Timer, anh: '/minh-hoa-5.webp' },
+  NHA: { Icon: Users, anh: '/minh-hoa-4.webp' },
+  THU: { Icon: PlayCircle, anh: '/minh-hoa-1.webp' },
+};
+
+const ICON_DIEM: Record<string, typeof X> = {
+  dan: ClipboardPaste, anh: ImageIcon, noi: Mic,
+  khoan: Hand, goi: PhoneCall, lo: Landmark,
+  so: UserPlus, 'noi-may': Link2, 'mat-khau': KeyRound,
+};
 
 /**
- * Hướng dẫn của vai BÁC: một thẻ phủ màn hình, mỗi bước một ý, chữ to.
- * Bước cuối là chế độ thử: kiểm tin mẫu, hoặc diễn tập màn 60 giây.
+ * Hướng dẫn của vai BÁC — làm lại 28/12/2026 (người dùng: hộp cũ trên máy tính "quá xấu, quá ít thông tin").
+ * Điện thoại: tấm trượt từ đáy, mỗi bước một màn. Máy tính: hộp giữa màn, mục lục năm bước ở bên trái.
+ * Chữ ở `catalog-huong-dan.ts`, bố cục ở `bo-cuc.css` (`.hop-phu`, `.hd-*`). Bước cuối là chế độ thử.
+ *
+ * ⚠️ Lớp phủ dùng `.hop-phu`, KHÔNG dùng `absolute inset-0`: trên máy tính cặp lớp đó nghĩa là "một màn",
+ * bị kéo rộng hết khung và chừa mục lục ra — đúng lỗi của bản cũ. Canh bởi test/huong-dan-day-du.test.js.
  */
 export function HuongDanBac({
   t,
+  lang,
   onThuTin,
   onDienTap,
   onDong,
 }: {
   t: (k: string) => string;
+  lang: Lang;
   onThuTin: (vanBan: string) => void;
   onDienTap: () => void;
   onDong: () => void;
 }) {
-  const [buoc, setBuoc] = useState(0);
-  const cuoi = buoc === BUOC_BAC.length;
-  const dong = () => { ghiHuongDan(KHOA_HD_BAC, false); onDong(); };
+  const [so, setSo] = useState(0);
+  const hop = useRef<HTMLDivElement>(null);
+  const tieuDe = useRef<HTMLHeadingElement>(null);
+  const buoc = BUOC_HD[so]!;
+  const cuoi = so === BUOC_HD.length - 1;
+  const xong = () => ghiHuongDan(KHOA_HD_BAC, false);
+  const dong = () => { xong(); onDong(); };
+
+  // Tiêu đề nhận focus ở mỗi bước: trình đọc màn hình đọc đúng bước, và ô dán phía sau không giữ con trỏ.
+  useEffect(() => { tieuDe.current?.focus(); }, [so]);
+
+  const khiBam = (e: React.KeyboardEvent) => {
+    if (e.key === 'Escape') { e.stopPropagation(); dong(); return; }
+    if (e.key !== 'Tab') return;
+    const nut = [...(hop.current?.querySelectorAll<HTMLElement>('button') ?? [])].filter((x) => x.offsetParent);
+    const dau = nut[0];
+    const duoi = nut[nut.length - 1];
+    if (e.shiftKey && (document.activeElement === dau || document.activeElement === tieuDe.current)) { e.preventDefault(); duoi?.focus(); }
+    else if (!e.shiftKey && document.activeElement === duoi) { e.preventDefault(); dau?.focus(); }
+  };
+
+  const thu = [
+    { Icon: ScanSearch, ten: t('Kiểm thử một tin lừa đảo mẫu'), mo: t(TIN_LUA.ten), lam: () => onThuTin(TIN_LUA.noiDung) },
+    { Icon: MessageSquareText, ten: t('Kiểm thử một tin bình thường'), mo: t(TIN_LANH.ten), lam: () => onThuTin(TIN_LANH.noiDung) },
+    { Icon: Timer, ten: t('Diễn tập màn dừng 60 giây'), mo: t('Chỉ là diễn tập, không báo cho ai'), lam: onDienTap },
+  ];
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={t('Hướng dẫn nhanh')} className="absolute inset-0 z-[70] bg-[#1e1b4b]/60 flex items-end sm:items-center justify-center p-3">
-      <div className="kinh w-full max-w-md rounded-[26px] p-5 flex flex-col gap-4 max-h-[92%] overflow-y-auto">
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-[14px] font-bold text-[#6d28d9]">
-            {cuoi ? t('Thử ngay, không cần dữ liệu thật') : `${t('Hướng dẫn nhanh')} · ${buoc + 1}/${BUOC_BAC.length}`}
-          </p>
-          <button type="button" onClick={dong} aria-label={t('Bỏ qua')} className="min-h-[44px] min-w-[44px] -mr-2 flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-100">
-            <X className="w-5 h-5" />
-          </button>
-        </div>
+    <div role="dialog" aria-modal="true" aria-label={t('Hướng dẫn nhanh')} className="hop-phu" onKeyDown={khiBam}>
+      <div ref={hop} className="hd-hop">
+        <aside className="hd-muc">
+          <p>{doc(HD.TIEU_DE, lang)}</p>
+          <nav aria-label={doc(HD.MUC_LUC, lang)}>
+            {BUOC_HD.map((b, i) => {
+              const { Icon } = HINH_BUOC[b.ma];
+              return (
+                <button key={b.ma} type="button" onClick={() => setSo(i)} aria-current={i === so ? 'step' : undefined}>
+                  <Icon size={21} aria-hidden="true" /><span>{doc(b.ngan, lang)}</span>
+                </button>
+              );
+            })}
+          </nav>
+          <small>{t('Mở lại hướng dẫn trong Cài đặt.')}</small>
+        </aside>
 
-        {!cuoi ? (() => {
-          const { Icon, tieuDe, moTa } = BUOC_BAC[buoc]!;
-          return (
-            <div className="flex flex-col items-center text-center gap-3 py-2">
-              <div className="w-20 h-20 rounded-3xl bg-[#f3e8ff] text-[#6d28d9] flex items-center justify-center">
-                <Icon className="w-10 h-10" aria-hidden="true" />
+        <div className="hd-trang">
+          <header className="hd-dau">
+            <p>{doc(HD.BUOC, lang).replace('{so}', String(so + 1)).replace('{tong}', String(BUOC_HD.length))}</p>
+            <button type="button" onClick={dong} aria-label={t('Bỏ qua')} title={t('Bỏ qua')} className="nut-trang rounded-full"><X size={21} aria-hidden="true" /></button>
+          </header>
+
+          <div className="hd-than" key={buoc.ma}>
+            <div className="hd-ten">
+              <img src={HINH_BUOC[buoc.ma].anh} alt="" draggable={false} />
+              <div>
+                <h2 ref={tieuDe} tabIndex={-1}>{doc(buoc.ten, lang)}</h2>
+                <p>{doc(buoc.mo, lang)}</p>
               </div>
-              <h2 className="text-[22px] font-black leading-snug text-[#1e1b4b]">{t(tieuDe)}</h2>
-              <p className="text-[17px] leading-relaxed text-[#4c4673]">{t(moTa)}</p>
             </div>
-          );
-        })() : (
-          <div className="flex flex-col gap-3">
-            <button type="button" onClick={() => { ghiHuongDan(KHOA_HD_BAC, false); onThuTin(TIN_LUA.noiDung); }}
-              className="nut-tim min-h-[64px] rounded-[28px] text-left px-4 py-3 flex items-center gap-3">
-              <ScanSearch className="w-6 h-6 shrink-0" aria-hidden="true" />
-              <span><span className="block text-[17px] font-black">{t('Kiểm thử một tin lừa đảo mẫu')}</span>
-                <span className="block text-[14px] text-purple-100">{t(TIN_LUA.ten)}</span></span>
-            </button>
-            <button type="button" onClick={() => { ghiHuongDan(KHOA_HD_BAC, false); onThuTin(TIN_LANH.noiDung); }}
-              className="nut-trang rounded-[28px] min-h-[64px] text-left px-4 py-3 flex items-center gap-3">
-              <MessageSquareText className="w-6 h-6 shrink-0 text-[#6d28d9]" aria-hidden="true" />
-              <span><span className="block text-[17px] font-black">{t('Kiểm thử một tin bình thường')}</span>
-                <span className="block text-[14px] text-slate-600">{t(TIN_LANH.ten)}</span></span>
-            </button>
-            <button type="button" onClick={() => { ghiHuongDan(KHOA_HD_BAC, false); onDienTap(); }}
-              className="nut-trang text-[#a11212] rounded-[28px] min-h-[64px] text-left px-4 py-3 flex items-center gap-3">
-              <Timer className="w-6 h-6 shrink-0 text-red-600" aria-hidden="true" />
-              <span><span className="block text-[17px] font-black">{t('Diễn tập màn dừng 60 giây')}</span>
-                <span className="block text-[14px] text-red-800">{t('Chỉ là diễn tập, không báo cho ai')}</span></span>
-            </button>
-          </div>
-        )}
 
-        <div className="flex items-center justify-between gap-3 pt-1">
-          {buoc > 0 ? (
-            <button type="button" onClick={() => setBuoc(buoc - 1)} className="min-h-[52px] px-4 rounded-2xl font-bold text-[16px] text-[#6d28d9] hover:bg-purple-50">
-              {t('Quay lại')}
+            {buoc.ma === 'DUA' && (
+              <div className="tin-mau hd-dau-hieu">
+                <p>{doc(HD.DAU_HIEU, lang)}</p>
+                <ul>{DAU_HIEU_LA.map((x) => <li key={x.vi}>{doc(x, lang)}</li>)}</ul>
+              </div>
+            )}
+            {buoc.ma === 'DOC' && <TinLuaMau t={t} lang={lang} />}
+            {buoc.ma === 'DUNG' && (
+              <div className="hd-60">
+                <span aria-hidden="true">60</span>
+                <p><b>{doc(HD.CAU_CUP_MAY, lang)}</b>{doc(HD.CAU_CUP_MAY_Y, lang)}</p>
+              </div>
+            )}
+
+            {buoc.ma === 'NHA' && (
+              <div className="hd-thay">
+                {([[Eye, HD.CON_THAY, CON_THAY], [EyeOff, HD.CON_KHONG_THAY, CON_KHONG_THAY]] as const).map(([Icon, ten, ds]) => (
+                  <div key={ten.vi}>
+                    <b><Icon size={21} aria-hidden="true" />{doc(ten, lang)}</b>
+                    <ul>{ds.map((x) => <li key={x.vi}>{doc(x, lang)}</li>)}</ul>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {cuoi ? (
+              <div className="hd-diem">
+                {thu.map(({ Icon, ten, mo, lam }) => (
+                  <button key={ten} type="button" onClick={() => { xong(); lam(); }} className="nut-trang hd-thu">
+                    <span className="giot" aria-hidden="true"><Icon size={22} /></span>
+                    <span><b>{ten}</b><span>{mo}</span></span>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <ul className="hd-diem">
+                {buoc.diem.map((d) => {
+                  const Icon = ICON_DIEM[d.ma];
+                  return Icon ? (
+                    <li key={d.ma}>
+                      <span className="giot" aria-hidden="true"><Icon size={22} /></span>
+                      <span><b>{doc(d.ten, lang)}</b><span>{doc(d.mo, lang)}</span></span>
+                    </li>
+                  ) : <OMuc key={d.ma} ma={d.ma} mo={doc(d.mo, lang)} lang={lang} />;
+                })}
+              </ul>
+            )}
+
+            <p className="hd-nhac">{doc(buoc.nhac ?? HD.RIENG_TU, lang)}</p>
+            {cuoi && <p className="hd-nhac">{doc(HD.DU_MUC, lang)}</p>}
+          </div>
+
+          <footer className="hd-chan">
+            <button type="button" onClick={() => (so > 0 ? setSo(so - 1) : dong())} className="nut-trang rounded-full">
+              {so > 0 ? t('Quay lại') : t('Để sau')}
             </button>
-          ) : (
-            <button type="button" onClick={dong} className="min-h-[52px] px-4 rounded-2xl font-bold text-[16px] text-slate-600 hover:bg-slate-100">
-              {t('Để sau')}
+            <button type="button" onClick={() => (cuoi ? dong() : setSo(so + 1))} data-vai-tro="nut-chinh" className="nut-tim rounded-full">
+              {cuoi ? t('Xong') : t('Tiếp tục')}
             </button>
-          )}
-          {!cuoi ? (
-            <button type="button" onClick={() => setBuoc(buoc + 1)} className="nut-tim min-h-[52px] px-6 rounded-[28px] font-black text-[16px]">
-              {t('Tiếp tục')}
-            </button>
-          ) : (
-            <button type="button" onClick={dong} className="nut-tim min-h-[52px] px-6 rounded-[28px] font-black text-[16px]">
-              {t('Xong')}
-            </button>
-          )}
+          </footer>
         </div>
-        <p className="text-[14px] text-slate-500 text-center">{t('Mở lại hướng dẫn trong Cài đặt.')}</p>
       </div>
     </div>
+  );
+}
+
+/** Một mức trong ba mức (§4.1): tên và màu lấy từ catalog, không viết tay. */
+export function OMuc({ ma, mo, lang }: { ma: string; mo: string; lang: Lang }) {
+  const mau = MAU_NHAN[ma]!;
+  const { Icon } = { CAO: { Icon: OctagonAlert }, NGHI_NGO: { Icon: TriangleAlert } }[ma] ?? { Icon: SearchCheck };
+  return (
+    <li className="o-muc" style={{ background: mau.nen, color: mau.chu, boxShadow: `inset 0 0 0 2px ${mau.vien}` }}>
+      <Icon size={26} aria-hidden="true" />
+      <span><b>{tra(NHAN, ma, lang)}</b><span>{mo}</span></span>
+    </li>
+  );
+}
+
+/** Một tin lừa mẫu có tô đúng chỗ đáng ngờ. Dùng ở hộp hướng dẫn và trang giới thiệu. */
+export function TinLuaMau({ t, lang }: { t: (k: string) => string; lang: Lang }) {
+  return (
+    <figure className="tin-mau">
+      <figcaption>{doc(HD.TIN_MAU, lang)}</figcaption>
+      <p>
+        {t('Bác ơi con đây, điện thoại con hỏng.')}{' '}
+        <mark>{t('Bác chuyển gấp 20 triệu')}</mark>{' '}
+        {t('vào số này giúp con nhé!')}
+      </p>
+      <div>
+        <span>{doc(HD.THAY, lang)}</span>
+        <b>{t('Giả danh người thân')}</b>
+        <b>{t('Giục chuyển tiền gấp')}</b>
+      </div>
+    </figure>
   );
 }
 

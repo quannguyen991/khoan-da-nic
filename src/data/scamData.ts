@@ -58,7 +58,7 @@ export const SCAM_LESSONS: Record<'vi' | 'en', ScamLesson[]> = {
       id: 'vi-bank-otp-phishing',
       category: 'bank',
       title: 'Tin nhắn giả ngân hàng kèm đường link',
-      shortDesc: 'Tin nhắn mạo danh brandname ngân hàng, dọa tài khoản bị trừ tiền hoặc lỗi sinh trắc học để trộm mã OTP.',
+      shortDesc: 'Tin nhắn mang tên ngân hàng nhưng là giả, dọa tài khoản bị trừ tiền hoặc lỗi sinh trắc học để trộm mã OTP.',
       dangerLevel: 'CAO',
       iconType: 'landmark',
       tags: ['SMS Brandname', 'Mã OTP', 'Sinh trắc học'],

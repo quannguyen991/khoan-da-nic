@@ -15,10 +15,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { XemTep } from './XemTep';
 import { CHAP_NHAN, docTep, laPdf, laTepNhan } from '../lib/tep-gui';
 import {
-  BookOpen, ChevronRight, ClipboardCheck, HeartHandshake, History, Home, Image as ImageIcon, Landmark,
+  ArrowUp, BookOpen, ChevronRight, ClipboardCheck, HeartHandshake, History, Home, Image as ImageIcon, Landmark,
   Mic, PhoneCall, QrCode, ReceiptText, Settings, ShieldAlert, ShieldCheck, Timer, User, UserPlus, Users, Wrench, X,
 } from 'lucide-react';
-import { NHAN, tra } from '../catalog';
+import { NHAN, SU_THAT_THEO_HO, tra } from '../catalog';
+import { KIEU_LUA, O_KIEU_LUA, doc } from '../catalog-huong-dan';
+import { TINH_HUONG_THU } from '../data/tinh-huong-thu';
 import type { Lang } from '../i18n';
 import { CAP_CUU, chuTienIch } from '../catalog-tien-ich';
 
@@ -90,7 +92,7 @@ export function ThanhMucMayTinh({ view, setView, t, lang, gon, onKhanCap }: {
 
 interface LuotKiem { id: number; title: string; risk: string; date: string; data?: any }
 
-export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMembers, lichSu, onMoLuot, onNoi, anhChoKiem, onDaNhanAnh, gon, tren }: {
+export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMembers, lichSu, onMoLuot, onNoi, anhChoKiem, onDaNhanAnh, onHuongDan, tren }: {
   t: (k: string) => string;
   lang: Lang;
   setView: DiToi;
@@ -102,7 +104,8 @@ export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMem
   onNoi: () => void;
   anhChoKiem?: string | null;
   onDaNhanAnh?: () => void;
-  gon: boolean;
+  /** Mở lại hộp hướng dẫn; chỉ vai bác có hộp này. */
+  onHuongDan?: () => void;
   /** Dải nhắc 72 giờ, tin đang chờ… — dùng lại đúng khối của bản điện thoại. */
   tren?: React.ReactNode;
 }) {
@@ -159,6 +162,14 @@ export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMem
     onAnalyze(chu, anh);
   };
 
+  const dienMau = (tin: string) => {
+    setChu(tin);
+    setAnh(null);
+    setLoi(false);
+    oChu.current?.focus({ preventScroll: true });
+    oChu.current?.closest('.mt-nha')?.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+
   const congCu = [
     { id: 'quet_qr', Icon: QrCode, nhan: t('Quét mã QR') },
     { id: 'soi_anh', Icon: ReceiptText, nhan: t('Soi ảnh biên lai') },
@@ -170,7 +181,13 @@ export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMem
     <main className="mt-nha">
       {tren}
       <header className="mt-chao">
-        <h1>{t('Có gì lạ? Dán vào đây.')}</h1>
+        <div>
+          <h1>{t('Có gì lạ? Dán vào đây.')}</h1>
+          <p>{doc(KIEU_LUA.LOI_CHAO, lang)}</p>
+        </div>
+        {onHuongDan && (
+          <button type="button" onClick={onHuongDan} className="nut-trang rounded-full"><BookOpen size={20} aria-hidden="true" /><span>{doc(KIEU_LUA.CACH_DUNG, lang)}</span></button>
+        )}
         <img src="/minh-hoa-1.webp" alt="" draggable={false} />
       </header>
 
@@ -218,16 +235,15 @@ export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMem
             </div>
           </section>
 
-          {!gon && (
-            <div className="mt-congcu">
-              {congCu.map(({ id, Icon, nhan }) => (
-                <button key={id} type="button" onClick={() => setView(id)} className="kinh">
-                  <span className="giot" aria-hidden="true"><Icon size={23} strokeWidth={2.2} /></span>
-                  <span>{nhan}</span>
-                </button>
-              ))}
-            </div>
-          )}
+          {/* Có mặt cả ở chế độ siêu đơn giản: máy tính thừa chỗ, bỏ đi thì nửa dưới trang trống trơn. */}
+          <div className="mt-congcu">
+            {congCu.map(({ id, Icon, nhan }) => (
+              <button key={id} type="button" onClick={() => setView(id)} className="kinh">
+                <span className="giot" aria-hidden="true"><Icon size={23} strokeWidth={2.2} /></span>
+                <span>{nhan}</span>
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="mt-phai">
@@ -262,6 +278,24 @@ export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMem
           </section>
         </div>
       </div>
+
+      {/* Kiểu lừa hay gặp: đọc lướt là học được một điều, bấm vào thì điền tin mẫu — KHÔNG tự gửi. */}
+      <section className="mt-kieu" aria-labelledby="mt-kieu-ten">
+        <header><h2 id="mt-kieu-ten">{doc(KIEU_LUA.TIEU_DE, lang)}</h2><p>{doc(KIEU_LUA.Y, lang)}</p></header>
+        <div>
+          {O_KIEU_LUA.map(({ ma, ho, ten }) => {
+            const tin = TINH_HUONG_THU.find((x) => x.ma === ma)!;
+            return (
+              <button key={ma} type="button" className="kinh" onClick={() => dienMau(tin.noiDung)}>
+                <b>{doc(ten, lang)}</b>
+                <q lang="vi"><span>{tin.noiDung}</span></q>
+                <span>{SU_THAT_THEO_HO[ho]![lang]}</span>
+                <em><ArrowUp size={18} aria-hidden="true" />{doc(KIEU_LUA.THU, lang)}</em>
+              </button>
+            );
+          })}
+        </div>
+      </section>
     </main>
   );
 }
