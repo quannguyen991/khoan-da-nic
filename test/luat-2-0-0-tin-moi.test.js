@@ -138,5 +138,10 @@ test('đốm trang trí lòi ra ngoài phải nằm trong khung cắt riêng, kh
     const cha = dong.slice(Math.max(0, i - 2), i).join(' ');
     assert.match(cha, /absolute inset-0 overflow-hidden pointer-events-none/, `App.tsx:${i + 1}`);
   });
-  assert.ok(dem >= 6, 'không tìm thấy đốm trang trí để kiểm');
+  // 27/12/2026: đốm màu đã thành ảnh nền (`.nen-kinh`), không còn phần tử nào để lòi ra ngoài.
+  // Không thấy đốm chỉ được coi là đạt khi vỏ app thật sự vẽ nền bằng lớp đó.
+  if (dem === 0) {
+    assert.match(dong.join('\n'), /\bnen-kinh\b/, 'không tìm thấy đốm trang trí để kiểm');
+    assert.match(fs.readFileSync(path.join(GOC, 'src/kinh.css'), 'utf8'), /\.nen-kinh \{\s*background:/);
+  }
 });

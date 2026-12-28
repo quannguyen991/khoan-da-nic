@@ -10,7 +10,7 @@
  */
 module.exports = {
   ANALYSIS_VERSION: '1.0.0',
-  REGISTRY_VERSION: '1.4.0',   // 58 tín hiệu Phụ lục A + MAN_ANALYZER_INJECTION (5/9)
+  REGISTRY_VERSION: '1.5.0',   // 58 tín hiệu Phụ lục A + MAN_ANALYZER_INJECTION (5/9)
                                // 1.1.0 (24/9/2026): 63 — thêm FIN_MISTAKEN_TRANSFER_REDIRECT,
                                //   FIN_ACCOUNT_OPENING_FOR_OTHERS, CRED_ID_BIOMETRIC_DOCS,
                                //   DEV_SIM_SWAP_ESIM (người dùng duyệt)
@@ -19,7 +19,13 @@ module.exports = {
                                //   OFF_SPIRITUAL_FEE; cả ba `direct-only`, KHÔNG vào lời nhắc AI
                                // 1.4.0 (23/12/2026): 73 — thêm sáu tín hiệu mồi (WEB_LINK_LURE, MAN_TOO_GOOD_OFFER,
                                //   MAN_COLD_APPROACH, FIN_UNORDERED_PARCEL, FIN_RECEIPT_SCREENSHOT, FIN_CHARITY_PLEA)
-  RULE_VERSION: '2.4.0',       // cap nhóm + 38 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+                               // 1.5.0 (28/12/2026): 77 — thêm DEV_NFC_CARD_TAP, FIN_SPLIT_TRANSFER_EVASION,
+                               //   WEB_BITB_OR_OAUTH_SPOOF, ID_FORGED_LEGAL_DOC; cả bốn `direct-only`, lời nhắc AI không đổi
+  RULE_VERSION: '3.0.0',       // cap nhóm + 38 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+                               // 3.0.0 (28/12/2026): năm thủ đoạn 2027 (`vi-VN-kich-ban-2027.js`, `en-US-kich-ban-2027.js`): áp thẻ NFC,
+                               //   chia nhỏ né chờ 24 giờ, điều khiển từ xa, lệnh bắt giả, ví tiền mã hoá; nối bong bóng Zalo bị xé.
+                               //   Mở rộng ĐIỀU KIỆN của CO-02 và CO-08, vẫn đúng 10 chốt chặn; trọng số cũ, ngưỡng, cap không đổi.
+                               //   14.710 tin: 0 tin lên mức, 1 tin nhà mạng thật hết bị báo oan. Bộ 50 tin mới: 32 → 48 đạt.
                                // 2.4.0 (28/12/2026): ba luồng đọc (`ba-luong.js`): chữ giấu, chữ đọc ngược, chữ giả hình;
                                //   mười kịch bản 2025–2026 (`vi-VN-kich-ban-2026.js`); dòng ngắt mềm của ảnh chụp không còn
                                //   cắt đôi câu "đừng / đọc mã"; AI trả lời sai lược đồ thì tối thiểu Nghi ngờ. Không đổi

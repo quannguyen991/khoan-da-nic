@@ -275,6 +275,27 @@ function trichUrl(text = '') {
   return [...docDuoc, ...khongDocDuoc];
 }
 
+/**
+ * LINK ĐĂNG NHẬP TRẢ MÃ VỀ TÊN MIỀN LẠ (28/12/2026). Trang đăng nhập là thật (Google, Zalo…) nên mọi lưới
+ * soi tên miền đều im, còn `redirect_uri` mới là nơi nhận mã đăng nhập. Rất nhiều trang thật cũng dùng
+ * nút "Đăng nhập bằng Google", nên chỉ bật khi nơi nhận tự nó đã đáng ngờ.
+ */
+const NOI_NHAN_DANG_NGO = new Set(['top', 'xyz', 'icu', 'cc', 'buzz', 'click', 'tk', 'ml', 'ga', 'cf', 'gq', 'vip', 'loan', 'rest', 'cyou', 'sbs', 'cfd', 'bond', 'monster', 'quest', 'pw', 'win', 'bid', 'lol']);
+function noiNhanOauthLa(url) {
+  let u;
+  try { u = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(url) ? url : `http://${url}`); } catch { return null; }
+  const nhan = u.searchParams.get('redirect_uri') || u.searchParams.get('redirect_url');
+  if (!nhan || !(/oauth|authorize|signin|login/i.test(u.pathname) || u.searchParams.has('client_id') || u.searchParams.has('response_type'))) return null;
+  const host = docHostname(nhan);
+  if (!host) return null;
+  const reg = layRegistrableDomain(host);
+  if (TEN_MIEN_CHINH_CHU.includes(reg) || reg === layRegistrableDomain(u.hostname)) return null;
+  const la = RE_IP.test(host) || /(?:^|\.)xn--/.test(host) || NOI_NHAN_DANG_NGO.has(host.split('.').pop())
+    || PAAS_SHARED_ROOTS.has(reg) || RUT_GON.has(reg)
+    || THUONG_HIEU.some((t) => t.ten.length >= 4 && host.includes(t.ten) && !t.domains.includes(reg));
+  return la ? host : null;
+}
+
 function phanTichUrl(text = '') {
   const ra = new Map();
   const them = (id, quote) => {
@@ -302,6 +323,8 @@ function phanTichUrl(text = '') {
     if (RUT_GON.has(reg)) {
       them('WEB_SHORTENER_REDIRECT', host);
     }
+    const noiNhan = noiNhanOauthLa(url);
+    if (noiNhan) them('WEB_BITB_OR_OAUTH_SPOOF', noiNhan);
 
     let daBatNhai = false;
     for (const th of THUONG_HIEU) {

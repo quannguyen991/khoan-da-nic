@@ -171,6 +171,37 @@ function goNgatMem(goc) {
   return so >= 2 ? goc.replace(RE_NGAT_MEM, ' ') : goc;
 }
 
+/**
+ * TIN XÉ THÀNH NHIỀU BONG BÓNG (rule 3.0.0, 28/12/2026).
+ *
+ * Chép vài tin Zalo liền nhau thì giữa các mảnh có giờ, "Đã xem", tên người gửi:
+ *   "bác đọc ⏎ 09:13 ⏎ Cán Bộ Tuấn ⏎ mã OTP ⏎ 09:13 ⏎ cho tôi"   → từng ra "Chưa thấy dấu hiệu".
+ * Bỏ các dòng đó rồi nối các mảnh thành một câu. Trả `null` khi tin không mang dấu vết nào của việc
+ * chép từ khung chat, tức gần như mọi tin. Là lượt đọc THÊM, bản gốc vẫn được khớp trước (§4.2).
+ */
+const GIO = '\\d{1,2}\\s?[:h]\\s?\\d{2}(?:\\s?(?:am|pm|sa|ch))?';
+const NGAY = '(?:hôm nay|hôm qua|thứ (?:hai|ba|tư|năm|sáu|bảy)|chủ nhật|t[2-7]|cn|\\d{1,2}[/.-]\\d{1,2}(?:[/.-]\\d{2,4})?)';
+const DONG_RAC = new RegExp(`^(?:${GIO}|${NGAY}|(?:${NGAY},?\\s+${GIO})|(?:${GIO},?\\s+${NGAY})|(?:đã|đang) (?:xem|nhận|gửi)|vừa xong|\\d+ (?:phút|giờ) trước)[.\\s]*$`, 'iu');
+const DAU_DONG_CHEP = /^\[[^\]\n]{4,30}\]\s*[^:\n]{1,40}:\s*/u;
+const RE_TEN_NGUOI = /^(?:\p{Lu}[\p{L}\d.]*)(?:\s+[\p{Lu}\d][\p{L}\d.]*){0,4}$/u;
+
+function noiBongBong(goc) {
+  const dong = String(goc).split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+  if (dong.length < 3) return null;
+  const dem = new Map();
+  for (const d of dong) dem.set(d, (dem.get(d) || 0) + 1);
+  const laTen = (d) => d.length <= 30 && dem.get(d) >= 2 && RE_TEN_NGUOI.test(d);
+  let boDi = 0;
+  const con = [];
+  for (const d of dong) {
+    if (DONG_RAC.test(d) || laTen(d)) { boDi += 1; continue; }
+    const g = d.replace(DAU_DONG_CHEP, '');
+    if (g !== d) boDi += 1;
+    if (g) con.push(g);
+  }
+  return boDi && con.length >= 2 ? con.join(' ') : null;
+}
+
 function docLien(goc) {
   const dau = String(goc);
   let t = dau.replace(/\r\n?/g, '\n');
@@ -784,11 +815,23 @@ const KHUNG_MENH_LENH = new RegExp([
  * Bỏ dấu giữ nguyên ĐỘ DÀI chuỗi (chỉ gỡ dấu tổ hợp và đổi đ→d), nên chỉ số trả
  * về ở cả hai nhánh đều so được với vị trí động từ rủi ro tính trên `n`.
  */
+/**
+ * CHỮ KHÔNG DẤU TRÙNG KHUÔN (28/12/2026): "ứng dụng" bỏ dấu cũng mang chữ "dung" như "đừng".
+ * "ap the vao mat lung dien thoai va nhap PIN tren ung dung" từng khớp mẫu "(hễ) … (đừng)" — "t|he" và
+ * "ung |dung" — nên cả câu bị coi là lời dặn và im.
+ *
+ * ⚠️ CHỈ LOẠI ĐÚNG CHỖ DỪNG Ở "ung dung". Đã thử che cả "tin dung", "su dung" và chặn "he" giữa từ: ba tin
+ * LÀNH có thật bị nâng mức (một tin OTP của VIB lên CAO), vì vài mẫu khác đang dựa vào khung này.
+ */
 function viTriKhungGiaoDuc(n) {
-  const coDau = CO_DAU.test(n);
-  const re = coDau ? KHUNG_GIAO_DUC : KHUNG_GIAO_DUC_KHONG_DAU;
-  re.lastIndex = 0;
-  const m = re.exec(coDau ? n : boDau(n));
+  const tim = (re, chu) => { re.lastIndex = 0; return re.exec(chu); };
+  let m;
+  if (CO_DAU.test(n)) m = tim(KHUNG_GIAO_DUC, n);
+  else {
+    const chu = boDau(n);
+    m = tim(KHUNG_GIAO_DUC_KHONG_DAU, chu);
+    if (m && /\bung dung$/.test(chu.slice(0, m.index + m[0].length))) m = tim(KHUNG_GIAO_DUC_KHONG_DAU, chu.replace(/\bung dung\b/g, 'ung d_ng'));
+  }
   return m ? m.index : viTriThongBaoNgoiThuBa(n);
 }
 
@@ -1072,6 +1115,7 @@ function buildContext(raw = '', opts = {}) {
   const language = detectLanguage(original);
 
   const lien = docLien(original);
+  const bongBong = noiBongBong(original);
 
   return {
     original,
@@ -1087,6 +1131,9 @@ function buildContext(raw = '', opts = {}) {
     // Lượt thứ ba: teencode, ký tự thay chữ, giọng ba miền — xem `vn-canon.js`.
     segmentsVnCanon: dungDoanVnCanon(lien === null ? original : lien),
     // Lượt thứ tư: chữ giấu trong khối thẻ, chữ đọc ngược, 5/7 thay chữ — xem `ba-luong.js`.
+    // Lượt thứ năm: tin chép từ khung chat, xé thành nhiều mảnh — xem `noiBongBong`.
+    segmentsBongBong: bongBong === null ? null : dungDoan(bongBong),
+    segmentsBongBongCanon: bongBong === null ? null : dungDoanVnCanon(bongBong),
     segmentsBaLuong: (() => { const t = banDocThem(original); return t === null ? null : dungDoan(t); })(),
   };
 }

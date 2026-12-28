@@ -52,6 +52,13 @@ const BANG = {
     ['FIN_RECEIPT_SCREENSHOT', 20, 'direct-only', null],
     ['FIN_CHARITY_PLEA', 20, 'direct-only', null],
     ['FIN_ACCOUNT_OPENING_FOR_OTHERS', 18, 'hybrid', null],
+    /**
+     * ══ BỐN TÍN HIỆU THÊM 28/12/2026 (registry 1.5.0) ══ theo tệp yêu cầu v4 của người dùng.
+     * Ở đây: xúi chia nhỏ khoản chuyển để né cơ chế chờ 24 giờ. Ba mã còn lại: DEV_NFC_CARD_TAP,
+     * WEB_BITB_OR_OAUTH_SPOOF, ID_FORGED_LEGAL_DOC. Cả bốn `direct-only`, nên lời nhắc AI không đổi.
+     * ⚠️ Thêm mã là phải dựng lại `backend/src/ldp/tham-so.json` và tăng `phienBan` của nó.
+     */
+    ['FIN_SPLIT_TRANSFER_EVASION', 20, 'direct-only', null],
   ],
   // ── A.2 CREDENTIAL — cap 25 ───────────────────────────────────────────
   credential: [
@@ -82,6 +89,7 @@ const BANG = {
      * "chuẩn hoá thuê bao" là cớ mở đầu. Không bắt buộc qua CO nào (§6.3 giữ 10).
      */
     ['DEV_SIM_SWAP_ESIM', 20, 'hybrid', null],
+    ['DEV_NFC_CARD_TAP', 26, 'direct-only', null],   // áp thẻ vào lưng máy + PIN / app gửi kèm (1.5.0)
   ],
   // ── A.4 MANIPULATION — cap 24 ─────────────────────────────────────────
   manipulation: [
@@ -159,6 +167,7 @@ const BANG = {
     ['ID_EMPLOYER_JOB_IMPERSONATION', 8, 'llm', null],
     ['ID_UTILITY_IMPERSONATION', 8, 'llm', 'mao_danh_dich_vu_thiet_yeu_hoac_thue'],
     ['ID_DELIVERY_IMPERSONATION', 6, 'llm', null],
+    ['ID_FORGED_LEGAL_DOC', 12, 'direct-only', null],   // lệnh bắt / giấy triệu tập gửi qua mạng (1.5.0)
   ],
   // ── A.6 OFFER — cap 12 ────────────────────────────────────────────────
   offer: [
@@ -181,6 +190,7 @@ const BANG = {
     ['WEB_POPUP_SUPPORT_NUMBER', 10, 'deterministic+context', null],
     ['WEB_QR_TO_LOGIN_PAYMENT', 8, 'hybrid', null],
     ['WEB_SHORTENER_REDIRECT', 4, 'deterministic', null],
+    ['WEB_BITB_OR_OAUTH_SPOOF', 18, 'direct-only', null],   // khung đăng nhập giả, OAuth trả về tên miền lạ (1.5.0)
   ],
   // ── A.8 CASE — cap 12 · chỉ chạy SAU KHI người dùng xác nhận gộp vụ việc ──
   case: [

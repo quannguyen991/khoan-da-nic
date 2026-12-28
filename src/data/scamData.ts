@@ -12,7 +12,7 @@ export const SCAM_LESSONS: Record<'vi' | 'en', ScamLesson[]> = {
     {
       id: 'vi-police-impersonation',
       category: 'impersonation',
-      title: 'Chiêu giả danh Công an / Viện kiểm sát dọa phong tỏa tài sản',
+      title: 'Giả danh công an dọa phong tỏa tài sản',
       shortDesc: 'Kẻ lừa đảo xưng là cán bộ công an, đọc đúng tên và CCCD, dọa bắt giam và ép chuyển tiền bảo lãnh.',
       dangerLevel: 'CAO',
       iconType: 'shield-alert',
@@ -57,7 +57,7 @@ export const SCAM_LESSONS: Record<'vi' | 'en', ScamLesson[]> = {
     {
       id: 'vi-bank-otp-phishing',
       category: 'bank',
-      title: 'Tin nhắn giả mạo Ngân hàng kèm link nâng cấp sinh trắc học / khóa thẻ',
+      title: 'Tin nhắn giả ngân hàng kèm đường link',
       shortDesc: 'Tin nhắn mạo danh brandname ngân hàng, dọa tài khoản bị trừ tiền hoặc lỗi sinh trắc học để trộm mã OTP.',
       dangerLevel: 'CAO',
       iconType: 'landmark',
@@ -96,7 +96,7 @@ export const SCAM_LESSONS: Record<'vi' | 'en', ScamLesson[]> = {
     {
       id: 'vi-deepfake-voice-emergency',
       category: 'family',
-      title: 'Deepfake AI giả giọng nói & Video người thân gặp nạn cần tiền mổ gấp',
+      title: 'Giả giọng, giả mặt người thân xin tiền gấp',
       shortDesc: 'Kẻ lừa đảo dùng công nghệ trí tuệ nhân tạo ghép giọng nói và khuôn mặt người thân giục chuyển tiền cấp cứu.',
       dangerLevel: 'CAO',
       iconType: 'users',
@@ -135,7 +135,7 @@ export const SCAM_LESSONS: Record<'vi' | 'en', ScamLesson[]> = {
     {
       id: 'vi-malware-fake-vneid',
       category: 'tech',
-      title: 'Lừa cài app Dịch vụ công / VNeID giả mạo chứa mã độc chiếm quyền máy',
+      title: 'Lừa cài app dịch vụ công, VNeID giả',
       shortDesc: 'Kẻ gian hướng dẫn tải file .apk lạ để "cập nhật định danh mức 2", sau đó mã độc tự động đọc mã OTP và chuyển sạch tiền.',
       dangerLevel: 'CAO',
       iconType: 'laptop',
@@ -174,7 +174,7 @@ export const SCAM_LESSONS: Record<'vi' | 'en', ScamLesson[]> = {
     {
       id: 'vi-fake-job-investment',
       category: 'job_reward',
-      title: 'Bẫy làm cộng tác viên TikTok/Shopee & Sàn đầu tư lãi suất cao 50%/tháng',
+      title: 'Việc nhẹ lương cao, đầu tư lãi khủng',
       shortDesc: 'Mời tham gia làm nhiệm vụ xem video, nạp tiền cọc ban đầu được trả hoa hồng nhỏ, sau đó bị giam toàn bộ vốn lớn.',
       dangerLevel: 'CAO',
       iconType: 'gift',
@@ -215,7 +215,7 @@ export const SCAM_LESSONS: Record<'vi' | 'en', ScamLesson[]> = {
     {
       id: 'en-irs-arrest-scam',
       category: 'impersonation',
-      title: 'IRS & Law Enforcement Arrest Threat Scam',
+      title: 'Fake police or tax arrest threats',
       shortDesc: 'Scammers pose as IRS agents or US Marshals threatening immediate arrest over unpaid taxes unless paid via gift cards or crypto.',
       dangerLevel: 'CAO',
       iconType: 'shield-alert',
@@ -255,7 +255,7 @@ export const SCAM_LESSONS: Record<'vi' | 'en', ScamLesson[]> = {
     {
       id: 'en-pig-butchering-crypto',
       category: 'bank',
-      title: 'Pig Butchering & Fake Cryptocurrency Investment Scam',
+      title: 'Fake crypto investment',
       shortDesc: 'Scammers build weeks of friendly trust or romance online, show manipulated high-yield profits, and lock your entire life savings.',
       dangerLevel: 'CAO',
       iconType: 'landmark',
@@ -295,7 +295,7 @@ export const SCAM_LESSONS: Record<'vi' | 'en', ScamLesson[]> = {
     {
       id: 'en-tech-support-remote-desktop',
       category: 'tech',
-      title: 'Microsoft / Apple Tech Support Remote Desktop Scam',
+      title: 'Fake Microsoft or Apple support',
       shortDesc: 'Fake browser popups with loud beeping alarms urge victims to call a toll-free number, granting hackers remote access to bank accounts.',
       dangerLevel: 'CAO',
       iconType: 'laptop',
@@ -334,7 +334,7 @@ export const SCAM_LESSONS: Record<'vi' | 'en', ScamLesson[]> = {
     {
       id: 'en-grandchild-bail-scam',
       category: 'family',
-      title: 'Grandparent & Family Emergency AI Voice Cloning Scam',
+      title: 'Cloned voice of a relative in trouble',
       shortDesc: 'Scammers use AI voice synthesis to mimic your grandchild crying that they caused a fatal car wreck and need urgent bail money.',
       dangerLevel: 'CAO',
       iconType: 'users',
@@ -373,7 +373,7 @@ export const SCAM_LESSONS: Record<'vi' | 'en', ScamLesson[]> = {
     {
       id: 'en-bank-fraud-zelle-phishing',
       category: 'bank',
-      title: 'Bank Fraud Department & Zelle / Wire Transfer Scam',
+      title: 'Fake bank fraud department',
       shortDesc: 'Fake text alerts asking if you authorized a large Zelle transfer, followed by a spoofed bank call instructing you to send money to a "safe account".',
       dangerLevel: 'CAO',
       iconType: 'mail-warning',
@@ -412,7 +412,7 @@ export const SCAM_LESSONS: Record<'vi' | 'en', ScamLesson[]> = {
     {
       id: 'en-usps-delivery-smishing',
       category: 'job_reward',
-      title: 'USPS / FedEx / DHL Package Delivery Smishing Scam',
+      title: 'Fake parcel delivery texts',
       shortDesc: 'Fake delivery notification texts claiming an address error, luring victims into entering credit card credentials on spoofed phishing portals.',
       dangerLevel: 'NGHI_NGO',
       iconType: 'gift',

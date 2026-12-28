@@ -92,6 +92,11 @@ module.exports = Object.freeze({
   // Ba mã 23/12/2026 chỉ luật bật (`direct-only`), không vào lời nhắc.
   MAN_STRANGER_DEMAND: 'người dùng kể lại: một người lạ gọi / nhắn đòi mình chuyển tiền, đọc mã, gửi giấy tờ, cài ứng dụng hoặc quét mã',
   FIN_PROXY_PURCHASE: 'đặt đơn hàng lớn rồi nhờ người bán ứng tiền mua hộ mặt hàng khác từ một đại lý do họ chỉ định',
+  // Bốn mã 28/12/2026 (registry 1.5.0): `direct-only`, KHÔNG vào lời nhắc AI. Ghi để người đọc hiểu mã.
+  DEV_NFC_CARD_TAP: 'dụ áp thẻ ngân hàng (hoặc căn cước kèm tệp cài đặt) vào mặt lưng điện thoại, bật NFC rồi nhập PIN để đọc trộm chip thẻ',
+  FIN_SPLIT_TRANSFER_EVASION: 'xúi chia nhỏ khoản chuyển, tách nhiều lần hoặc rút tiền mặt, mua vàng để né cơ chế chờ 24 giờ của ngân hàng',
+  WEB_BITB_OR_OAUTH_SPOOF: 'cửa sổ đăng nhập giả vẽ bên trong trang web, hoặc link đăng nhập trả mã về một tên miền không chính chủ',
+  ID_FORGED_LEGAL_DOC: 'lệnh bắt, quyết định khởi tố, giấy triệu tập gửi qua mạng xã hội hoặc tệp đính kèm, kèm lời ép giữ kín hoặc nộp tiền',
   WEB_LINK_LURE: 'báo tài khoản / thuê bao / phạt / hoàn tiền / quà có vấn đề rồi dẫn tới một đường link không chính thức',
   MAN_TOO_GOOD_OFFER: 'lời mời tốt bất thường: việc nhẹ lương cao, vay không giấy tờ, lãi cao, giá rẻ khó tin, quà miễn phí để lấy thông tin',
   MAN_COLD_APPROACH: 'người lạ bắt chuyện: báo đổi số, nhầm số rồi làm quen, tán tỉnh, dò hỏi nhà cửa',

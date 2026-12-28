@@ -321,6 +321,7 @@ function ghepTinHieu(direct, llm) {
 /** Bảng TĨNH: tín hiệu danh tính → họ kịch bản, để tra mẫu "Nói gì với bố mẹ". */
 const HO_KICH_BAN = [
   ['ID_AUTHORITY_IMPERSONATION', 'gia_danh_cong_an'],
+  ['ID_FORGED_LEGAL_DOC', 'gia_danh_cong_an'],
   ['ID_TAX_BENEFIT_IMPERSONATION', 'gia_danh_co_quan_thue'],
   ['ID_BANK_IMPERSONATION', 'gia_danh_ngan_hang'],
   ['ID_TECH_SUPPORT_IMPERSONATION', 'gia_danh_ho_tro_ky_thuat'],
@@ -333,6 +334,7 @@ const HO_KICH_BAN = [
   ['ID_EMPLOYER_JOB_IMPERSONATION', 'gia_danh_tuyen_dung'],
   ['FIN_RECOVERY_FEE', 'lua_lay_lai_tien'],
   ['DEV_REMOTE_CONTROL_APP', 'chiem_quyen_thiet_bi'],
+  ['DEV_NFC_CARD_TAP', 'chiem_quyen_thiet_bi'],
   ['DEV_INSTALL_APK_UNKNOWN', 'chiem_quyen_thiet_bi'],
   ['DEV_SCREEN_SHARE_BANKING', 'chiem_quyen_thiet_bi'],
   ['OFF_INVESTMENT_GUARANTEE', 'du_dau_tu_loi_nhuan_cao'],
@@ -370,6 +372,7 @@ const HO_THEO_THU_DOAN = [
   ['OFF_SPIRITUAL_FEE', 'doi_tien_cung_giai_han'],
   ['OFF_ADVANCE_FEE', 'doi_tien_truoc'],
   ['WEB_BRAND_DOMAIN_MISMATCH', 'duong_dan_mao_ten'],
+  ['WEB_BITB_OR_OAUTH_SPOOF', 'duong_dan_mao_ten'],
   ['MAN_HEALTH_MIRACLE_CLAIM', 'quang_cao_chua_benh'],
   // Tin mồi (2.0.0): đứng cuối, chỉ gọi tên khi không có thủ đoạn nào rõ hơn.
   ['FIN_UNORDERED_PARCEL', 'hang_khong_dat'],
@@ -680,7 +683,7 @@ function analyze(input = {}, nguCanhTinCay = {}) {
   const coBiMat = signals.some((s) => s.state === 'present' && TIN_HIEU_BI_MAT.has(s.id));
   const yeuCauDuaBiMat = coBiMat && (
     signals.some((s) => s.state === 'present' && TIN_HIEU_BI_MAT.has(s.id) && s.source === 'user_confirmed')
-    || ctx.segments.some(laDoanDoiBiMat)
+    || [...ctx.segments, ...(ctx.segmentsBongBong || [])].some(laDoanDoiBiMat)
   );
   const overrides = evaluateOverrides(nhanDuoc, {
     caseContext: input.caseContext,

@@ -24,6 +24,8 @@ const NGAN_SACH_MS = TS.nganSachNgay * 86_400_000;
 const RONG = 'rong';
 
 interface TrangThai {
+  /** phiên bản bảng tín hiệu của `ghiNho`; khác `TS.phienBan` thì dãy bit cũ trỏ nhầm ô */
+  v?: number;
   bat: boolean;
   lanCuoi: number;
   soChuKy: number;
@@ -86,7 +88,7 @@ export function maHoaMien(o: number | null): { hat: number; y: number } {
   return { hat, y: x >= dung ? x + 1 : x };
 }
 
-const moi = (gio: number): TrangThai => ({ bat: true, lanCuoi: 0, soChuKy: 0, moNganSach: gio, ghiNho: {} });
+const moi = (gio: number): TrangThai => ({ v: TS.phienBan, bat: true, lanCuoi: 0, soChuKy: 0, moNganSach: gio, ghiNho: {} });
 
 export const dangBat = (): boolean => docJson<TrangThai>(KHOA_LDP)?.bat === true;
 
@@ -117,7 +119,8 @@ export function ghiCho(maLyDo: string[], tenMien: string[] = []): void {
 export function dungBaoCao(gio = Date.now()): BaoCao | null {
   const tt = docJson<TrangThai>(KHOA_LDP);
   if (!tt?.bat || gio - tt.lanCuoi < CHU_KY_MS) return null;
-  if (gio - tt.moNganSach >= NGAN_SACH_MS) { tt.moNganSach = gio; tt.ghiNho = {}; }
+  // Đổi bảng tín hiệu là đổi nghĩa từng bit: giữ dãy cũ thì máy chủ đếm nhầm tín hiệu.
+  if (tt.v !== TS.phienBan || gio - tt.moNganSach >= NGAN_SACH_MS) { tt.v = TS.phienBan; tt.moNganSach = gio; tt.ghiNho = {}; }
   const cho = docJson<Cho>(KHOA_LDP_CHO) ?? { tinHieu: [], oMien: [] };
 
   let gt = cho.tinHieu.length ? cho.tinHieu[deu(cho.tinHieu.length)]! : RONG;

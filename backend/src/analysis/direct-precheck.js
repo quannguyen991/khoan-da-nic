@@ -373,7 +373,7 @@ function directPrecheck(ctx, opts = {}) {
   const coLinkLa = danToiLinkLa(ctx.original, toanVanFolded);
   const khoeNapThe = laKhoeNapThe(toanVanFolded, coLinkLa);
   const tinMa = laTinMa(toanVanFolded, coLinkLa);
-  const luotDoc = [ctx, ...[ctx.segmentsDocLien, ctx.segmentsVnCanon, ctx.segmentsBaLuong].filter(Boolean).map((segments) => ({ ...ctx, segments }))];
+  const luotDoc = [ctx, ...[ctx.segmentsDocLien, ctx.segmentsVnCanon, ctx.segmentsBaLuong, ctx.segmentsBongBong, ctx.segmentsBongBongCanon].filter(Boolean).map((segments) => ({ ...ctx, segments }))];
 
   for (const ctxGoc of luotDoc) for (const tenPack of ctx.activePacks) {
     // Câu kể lành (rule 2.2.0): bỏ ĐÚNG câu đó, câu khác vẫn soi. Tin dẫn tới link lạ thì không bỏ câu nào. Xem điều kiện ở `loi-ke-lanh.js`.
@@ -426,7 +426,7 @@ function directPrecheck(ctx, opts = {}) {
           // Hàng rào ngữ pháp cho SMS cảnh báo OTP ngân hàng/Zalo thật (không có lệnh đòi mã hay URL ở BẤT KỲ đoạn nào)
           if (signalId === 'CRED_OTP_SHARE' && coCanhBaoOtpToanVan && !coLenhDoiOtpToanVan) continue;
           // Hàng rào ngữ pháp cho câu cảnh báo/tuyên truyền chính thức (phủ cả trường hợp tách câu tại ".apk", không tắt nếu bất kỳ đoạn nào có lệnh hành động hay URL)
-          if (/^(DEV_INSTALL_APK_UNKNOWN|DEV_REMOTE_CONTROL_APP|FIN_RECOVERY_FEE|ID_RECOVERY_SUPPORT_IMPERSONATION|FIN_GIFT_CARD_PAYMENT|FIN_CRYPTO_TRANSFER)$/.test(signalId) && coKhuyenCaoToanVan && !coLenhTuVanToanVan) continue;
+          if (/^(DEV_INSTALL_APK_UNKNOWN|DEV_REMOTE_CONTROL_APP|FIN_RECOVERY_FEE|ID_RECOVERY_SUPPORT_IMPERSONATION|FIN_GIFT_CARD_PAYMENT|FIN_CRYPTO_TRANSFER)$/.test(signalId) && !mau.quaKhuyenCao && coKhuyenCaoToanVan && !coLenhTuVanToanVan) continue;
 
           // Khớp trên bản chuẩn hoá trước; nếu trượt thì thử các biến thể OCR.
           const ungVien = [

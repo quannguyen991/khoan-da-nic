@@ -15,7 +15,7 @@
  * HÀM THUẦN: không mạng, không AI, không đồng hồ.
  */
 
-const VN_CANON_VERSION = '1.0.0';
+const VN_CANON_VERSION = '1.1.0';
 
 // Tên miền nhận theo HÌNH DẠNG (chữ không dấu.chữ không dấu), không theo danh sách đuôi: "bit.ly" từng lọt.
 const RE_GIU_NGUYEN = /:\/\/|www\.|\p{L}[\p{L}\p{N}._-]*@[\p{L}\p{N}-]+\.\p{L}|[a-z0-9-]{2,}\.[a-z]{2,}(?!\p{L})|\d{5,}/iu;
@@ -34,6 +34,15 @@ const TRA_DAU = {
 /** Cụm nhiều từ: thay TRƯỚC từ đơn. */
 const CUM = [
   [/(?<![\p{L}\p{N}])(?:chuyen|chuyển)\s+k(?:hoan|hoản)?(?![\p{L}\p{N}])/giu, 'chuyển khoản'],
+  /*
+   * "ck" (28/12/2026): vẫn KHÔNG đổi khi đứng một mình vì còn là "chồng" và "chiết khấu". Chỉ đổi khi
+   * ngay sau nó là số tiền hoặc tài khoản, và trước nó không phải lời nói về giá.
+   */
+  [/(?<!(?:giảm|giá|được|còn|trừ|hưởng)\s)(?<![\p{L}\p{N}])ck(?=\s+(?:(?:cho|qua|vào|vô|sang|về|tới)\s+)?(?:\S+\s+){0,2}?(?:\d[\d.,]*\s*(?:k|tr|triệu|củ|đ|đồng|ngàn|nghìn|tỷ|tỉ)|stk|tk|số tài khoản|tài khoản)(?![\p{L}\p{N}]))/giu, 'chuyển khoản'],
+  // "đừng cho ai hay" = "đừng cho ai biết"; "ba mạ" = "bố mẹ"; "chuyển lẹ" = "chuyển nhanh".
+  [/(?<![\p{L}\p{N}])((?:đừng|không|khỏi|hổng)\s+(?:nói|cho|để|kể)\s+(?:\S+\s+){0,3}?)hay(?![\p{L}\p{N}])/giu, (_, a) => `${a}biết`],
+  [/(?<![\p{L}\p{N}])ba\s+mạ(?![\p{L}\p{N}])/giu, 'bố mẹ'],
+  [/(?<![\p{L}\p{N}])((?:chuyển|gửi|gởi|nộp|đóng|bấm|nạp)\s+)lẹ(?![\p{L}\p{N}])/giu, (_, a) => `${a}nhanh`],
   [/(?<![\p{L}\p{N}])ck\s*(?:hoan|hoản|khoan|khoản)(?![\p{L}\p{N}])/giu, 'chuyển khoản'],
   // "ba" là số ba, chỉ là "bố" khi đứng sau lời dặn giấu.
   [/(?<![\p{L}\p{N}])(nói|kể|báo|mét)\s+(với\s+|cho\s+)?ba\s*(má|mẹ)?(?![\p{L}\p{N}])/giu, (_, a, b, c) => `${a} ${b || ''}bố${c ? ' mẹ' : ''}`],
@@ -53,7 +62,7 @@ const TU_DON = {
   // teencode
   ckhoan: 'chuyển khoản', chkhoan: 'chuyển khoản', cktien: 'chuyển tiền', stk: 'số tài khoản', tkhoan: 'tài khoản', tk: 'tài khoản',
   mk: 'mật khẩu', mkhau: 'mật khẩu', nhang: 'ngân hàng', dc: 'được', đc: 'được', đk: 'được', vs: 'với', ng: 'người',
-  hok: 'không', hông: 'không', hong: 'không', khum: 'không', hem: 'không', ibox: 'nhắn tin',
+  hok: 'không', hông: 'không', hong: 'không', khum: 'không', hem: 'không', hổng: 'không', ibox: 'nhắn tin',
   // giọng miền Nam, miền Trung
   vô: 'vào', dô: 'vào', zô: 'vào', gởi: 'gửi', má: 'mẹ', tía: 'bố', giùm: 'giúp', dùm: 'giúp',
   nghen: 'nhé', nghe: 'nghe', mô: 'đâu', răng: 'sao', chừ: 'bây giờ', mần: 'làm', nớ: 'đó',

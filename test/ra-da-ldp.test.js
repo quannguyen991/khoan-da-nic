@@ -41,7 +41,8 @@ const ln = Math.log;
 
 test('danh sách tín hiệu khớp sổ đăng ký, đúng thứ tự (lệch là đếm nhầm tín hiệu)', () => {
   assert.deepStrictEqual(TS.tinHieu, [...SIGNAL_IDS], 'đổi sổ tín hiệu thì phải dựng lại tham-so.json và TĂNG phienBan');
-  assert.strictEqual(D, 73);
+  assert.strictEqual(D, 77);
+  assert.strictEqual(TS.phienBan, 2, 'bảng 77 tín hiệu là phiên bản 2');
 });
 
 test('ε thực của ngưỡng nguyên không vượt ε khai — cả lớp vĩnh viễn, một lượt, và kênh tên miền', () => {
@@ -153,7 +154,7 @@ test('sóng 5% MỚI bị phát hiện, đúng tín hiệu, và chu kỳ yên �
   const { r, dh } = raDa(100 * R.CHU_KY_MS + 1);
   const gui = async (n, vs) => {
     for (let i = 0; i < n; i += 1) {
-      const kq = await r.nhan({ v: 1, a: b64(K.lopHai(K.lopMot(vs(i)))) }, ipNgau(i));
+      const kq = await r.nhan({ v: TS.phienBan, a: b64(K.lopHai(K.lopMot(vs(i)))) }, ipNgau(i));
       // 6 sigma: thi thoảng một báo cáo thật cũng bị loại, nhưng phải rất hiếm.
       if (!kq.ok) assert.strictEqual(kq.maLoi, 'BAO_CAO_SAI_DANG');
     }
@@ -192,7 +193,7 @@ test('ngưỡng 4 sigma: ở đúng cỡ mẫu lý thuyết, sóng 5% vượt ng
 test('ít máy ⇒ warmupMode, KHÔNG báo sóng dù mọi máy cùng gặp một tín hiệu', async () => {
   const { r, dh } = raDa(100 * R.CHU_KY_MS + 1);
   for (let t = 0; t < 2; t += 1) {
-    for (let i = 0; i < 300; i += 1) await r.nhan({ v: 1, a: b64(K.lopHai(K.lopMot(t ? 9 : null))) }, ipNgau(i));
+    for (let i = 0; i < 300; i += 1) await r.nhan({ v: TS.phienBan, a: b64(K.lopHai(K.lopMot(t ? 9 : null))) }, ipNgau(i));
     dh.t += R.CHU_KY_MS;
   }
   const kq = await r.docSong();
@@ -205,12 +206,12 @@ test('ít máy ⇒ warmupMode, KHÔNG báo sóng dù mọi máy cùng gặp mộ
 
 test('từ chối: sai phiên bản, sai dạng, vector toàn 1, bit thừa, và một mạng góp quá phần', async () => {
   const { r } = raDa(1e12);
-  const tot = () => ({ v: 1, a: b64(K.lopHai(K.lopMot(null))) });
-  assert.strictEqual((await r.nhan({ ...tot(), v: 2 }, '1.1.1.1')).maLoi, 'PHIEN_BAN_KHONG_KHOP');
+  const tot = () => ({ v: TS.phienBan, a: b64(K.lopHai(K.lopMot(null))) });
+  assert.strictEqual((await r.nhan({ ...tot(), v: TS.phienBan - 1 }, '1.1.1.1')).maLoi, 'PHIEN_BAN_KHONG_KHOP');
   const day = Buffer.alloc(10, 255); day[9] = 1;
   // Vector toàn 0 KHÔNG bị loại: báo cáo thật vẫn ra như vậy, xác suất cỡ vài phần triệu.
   for (const a of [b64(day), b64(Buffer.alloc(9)), 'x', null, `${'/'.repeat(14)}==`]) {
-    assert.strictEqual((await r.nhan({ v: 1, a }, '1.1.1.1')).maLoi, 'BAO_CAO_SAI_DANG', String(a));
+    assert.strictEqual((await r.nhan({ v: TS.phienBan, a }, '1.1.1.1')).maLoi, 'BAO_CAO_SAI_DANG', String(a));
   }
   for (const b of [{ hat: -1, y: 0 }, { hat: 1.5, y: 0 }, { hat: 1, y: TS.g }, {}]) {
     assert.strictEqual((await r.nhan({ ...tot(), b }, '1.1.1.1')).maLoi, 'BAO_CAO_SAI_DANG');
@@ -226,7 +227,7 @@ test('từ chối: sai phiên bản, sai dạng, vector toàn 1, bit thừa, và
 
 test('kho chỉ giữ bộ đếm: không IP, không báo cáo lẻ, qua được hàng rào trường cấm', async () => {
   const { r, k } = raDa(1e12);
-  await r.nhan({ v: 1, a: b64(K.lopHai(K.lopMot(1))), b: K.maHoaMien(K.oCuaMien('vi-du.top')) }, '203.0.113.7');
+  await r.nhan({ v: TS.phienBan, a: b64(K.lopHai(K.lopMot(1))), b: K.maHoaMien(K.oCuaMien('vi-du.top')) }, '203.0.113.7');
   const [o] = await k.liet(R.BANG);
   assert.deepStrictEqual(Object.keys(o).sort(), ['demA', 'demB', 'id', 'nA', 'nB', 'phienBan']);
   assert.ok(!JSON.stringify(o).includes('203.0'));
@@ -243,6 +244,23 @@ test('MẶC ĐỊNH TẮT: chưa bật thì không ghi tạm, không dựng báo
   K.ghiCho(['FIN_SAFE_ACCOUNT'], ['x.top']);
   assert.strictEqual(kho.size, 0);
   assert.strictEqual(K.dungBaoCao(GIO), null);
+});
+
+test('bảng tín hiệu lên phiên bản mới: lớp nhiễu ghi nhớ của bảng cũ bị bỏ, không gửi lệch ô', () => {
+  kho.clear(); K.datBat(true, GIO);
+  K.ghiCho([TS.tinHieu[4]], []);
+  assert.ok(K.dungBaoCao(GIO + CK));
+  const [khoa] = [...kho.keys()].filter((k) => /"ghiNho"/.test(kho.get(k)));
+  const cu = JSON.parse(kho.get(khoa));
+  assert.strictEqual(cu.v, TS.phienBan);
+  const nhanCu = 'AAAAAAAAAAAAAA==';
+  kho.set(khoa, JSON.stringify({ ...cu, v: TS.phienBan - 1, ghiNho: Object.fromEntries(Object.keys(cu.ghiNho).map((k) => [k, nhanCu])) }));
+  K.ghiCho([TS.tinHieu[4]], []);
+  const bc = K.dungBaoCao(GIO + 2 * CK);
+  assert.strictEqual(bc.v, TS.phienBan);
+  const sau = JSON.parse(kho.get(khoa));
+  assert.strictEqual(sau.v, TS.phienBan);
+  assert.ok(!Object.values(sau.ghiNho).includes(nhanCu), 'lớp nhiễu của bảng cũ còn sót');
 });
 
 test('mỗi chu kỳ đúng một báo cáo, có cả khi không gặp gì, và máy chủ đọc được', () => {

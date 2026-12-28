@@ -1194,7 +1194,7 @@ for (const [id, list] of Object.entries(EXPANSIONS_2026_W11)) {
 }
 
 // Khối W13 (rule 2.0.0): tin mồi, mẫu ghép ý. Nằm ở tệp riêng cho dễ đọc.
-for (const tep of [require('./en-US-moi-nhu'), require('./en-US-ba-phan'), require('./en-US-loi-doi-thuong')]) for (const [id, list] of Object.entries(tep.DIRECT)) {
+for (const tep of [require('./en-US-moi-nhu'), require('./en-US-ba-phan'), require('./en-US-loi-doi-thuong'), require('./en-US-kich-ban-2027')]) for (const [id, list] of Object.entries(tep.DIRECT)) {
   pack.directPatterns[id] = [...(pack.directPatterns[id] || []), ...list];
 }
 

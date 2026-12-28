@@ -31,6 +31,7 @@ const coMotTrong = (tap, ids) => ids.some((id) => tap.has(id));
 const FIN_CHUYEN_MANH = [
   'FIN_TRANSFER_REQUEST', 'FIN_CRYPTO_TRANSFER', 'FIN_CASH_COURIER',
   'FIN_PRECIOUS_METAL_PURCHASE', 'FIN_SAFE_ACCOUNT', 'FIN_GIFT_CARD_PAYMENT', 'FIN_PROXY_PURCHASE',
+  'FIN_SPLIT_TRANSFER_EVASION',   // 3.0.0: xúi chia nhỏ để né chờ 24 giờ vẫn là đòi chuyển tiền
 ];
 
 /**

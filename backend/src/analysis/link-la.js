@@ -13,7 +13,7 @@ const { trichUrl, docHostname, THUONG_HIEU } = require('./url-analyzer');
 const CHINH_THUC = [
   ...THUONG_HIEU.flatMap((t) => t.domains),
   'gov.vn', 'edu.vn', 'gov', 'gov.uk', 'nhs.uk', 'gov.au', 'gc.ca', 'canada.ca', 'gov.sg', 'edu',
-  'viettel.vn', 'vietteltelecom.vn', 'vtmoney.vn', 'myvt.page.link', 'viettelmoney.go.link', 'myviettel.go.link', 'vtmoney.onelink.me', 'vnptmoney.vn', 'mymobifone.page.link', 'ncovi.vn', 'tokhaiyte.vn', 'vinaphone.com.vn', 'vnpt.com.vn', 'vnpt.vn', 'mobifone.vn', 'fpt.vn', 'fpt.com.vn',
+  'viettel.vn', 'vietteltelecom.vn', 'vtmoney.vn', 'myvt.page.link', 'viettelmoney.go.link', 'myviettel.go.link', 'vtmoney.onelink.me', 'vnptmoney.vn', 'mymobifone.page.link', 'ncovi.vn', 'tokhaiyte.vn', 'vinaphone.com.vn', 'vietnamobile.com.vn', 'vnpt.com.vn', 'vnpt.vn', 'mobifone.vn', 'fpt.vn', 'fpt.com.vn',
   'vnpost.vn', 'vietnampost.vn', 'ghn.vn', 'ghtk.vn', 'viettelpost.vn', 'shopee.vn', 'lazada.vn', 'tiki.vn',
   'play.google.com', 'apps.apple.com', 'google.com', 'apple.com', 'microsoft.com', 'amazon.com', 'amazon.co.uk',
   'usps.com', 'ups.com', 'fedex.com', 'dhl.com', 'royalmail.com', 'auspost.com.au', 'canadapost.ca',

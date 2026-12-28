@@ -20,9 +20,9 @@ const { CAU_HOI } = require('./src/bo-hoi-nhanh');
 const { trichTinHieu } = require('./src/analysis/llm-extractor');
 const { layCauHinh, goiChat, layCacDuong, locDuongThiGiac, tomTatDuong } = require('./src/ai/fable-client');
 const { kiemModelSong } = require('./src/ai/kiem-model-song');
-const { dungSafetyCard } = require('./src/safety-card');
+const { dungSafetyCard, docKetQua } = require('./src/safety-card');
 const { dungTrang } = require('./src/safety-card-page');
-const { dungTrangGioiThieu, docThongTinApk, ANH_AI } = require('./src/trang-gioi-thieu');
+const { dungTrangGioiThieu, docThongTinApk } = require('./src/trang-gioi-thieu');
 const { layKeHoachPhucHoi } = require('./src/analysis/recovery-adapters');
 const {
   taoSuKien, timHoSoCoTheGop, dungCauHoiGop, tinHieuCase, baLop, GIAI_DOAN, tinHieuMangTheo, locHoSo,
@@ -2341,7 +2341,7 @@ if (fs.existsSync(DUONG_APK) && process.env.KHOAN_DA_KHONG_PHAT_APK !== '1') {
  */
 const GOC_REPO = path.join(__dirname, '..');
 const THU_MUC_MAN_THAT = path.join(GOC_REPO, 'backend', 'src', 'man-that');
-const TEP_MAN_THAT = /^(?:(?:tro-ly|quy-tac|khan-cap|phuc-hoi)\.(?:vi|en)\.html|app\.css)$/;
+const TEP_MAN_THAT = /^(?:(?:tro-ly|quy-tac|khan-cap|phuc-hoi|trang-chu|dang-goi|may-tinh|ket-qua|cap-cuu)\.(?:vi|en)\.html|app\.css)$/;
 app.get('/man-that/:ten', (req, res) => {
   const ten = String(req.params.ten || '');
   const duong = path.join(THU_MUC_MAN_THAT, ten);
@@ -2359,9 +2359,8 @@ app.get(['/gioi-thieu', '/gioi-thieu/'], (req, res) => {
   res.setHeader('content-type', 'text/html; charset=utf-8');
   res.setHeader('content-language', ngonNgu);
   const gradle = path.join(GOC_REPO, 'android', 'app', 'build.gradle');
-  // Ảnh AI (scripts/tao-anh-gioi-thieu.py) — có tệp thì trang dùng, chưa có thì dùng linh vật.
-  const anh = ANH_AI.filter((ten) => fs.existsSync(path.join(GOC_REPO, 'public', 'anh-gioi-thieu', `${ten}.webp`)));
-  res.send(dungTrangGioiThieu(ngonNgu, { apk: coApk ? docThongTinApk(DUONG_APK, gradle) : null, anh }));
+  // Số đo lấy từ eval/results/latest.json, cùng nguồn với /transparency. Không có tệp thì trang nói "chưa có phép đo".
+  res.send(dungTrangGioiThieu(ngonNgu, { apk: coApk ? docThongTinApk(DUONG_APK, gradle) : null, soDo: docKetQua() }));
 });
 
 // §6.7 — mọi lỗi còn lại vẫn ra JSON có cấu trúc, không bao giờ trắng trang.

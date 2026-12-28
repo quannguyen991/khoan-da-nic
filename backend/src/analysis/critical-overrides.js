@@ -54,8 +54,10 @@ const CRITICAL_OVERRIDES = Object.freeze([
   },
   {
     id: 'CO-02',
-    mo: 'DEV_INSTALL_APK_UNKNOWN OR DEV_REMOTE_CONTROL_APP',
-    test: (s) => s.has('DEV_INSTALL_APK_UNKNOWN') || s.has('DEV_REMOTE_CONTROL_APP'),
+    // 28/12/2026 (rule 3.0.0): thêm vế áp thẻ NFC. Chip thẻ bị đọc rồi chuyển tiếp là mất quyền dùng thẻ, cùng hạng
+    // với mất quyền điều khiển máy. Số chốt chặn vẫn là 10.
+    mo: 'DEV_INSTALL_APK_UNKNOWN OR DEV_REMOTE_CONTROL_APP OR DEV_NFC_CARD_TAP',
+    test: (s) => s.has('DEV_INSTALL_APK_UNKNOWN') || s.has('DEV_REMOTE_CONTROL_APP') || s.has('DEV_NFC_CARD_TAP'),
   },
   {
     id: 'CO-03',
@@ -85,10 +87,12 @@ const CRITICAL_OVERRIDES = Object.freeze([
   },
   {
     id: 'CO-08',
-    mo: 'FIN_CASH_COURIER + (cơ quan OR hỗ trợ kỹ thuật OR đầu tư OR kim loại quý)',
-    test: (s) => s.has('FIN_CASH_COURIER')
+    // 28/12/2026 (rule 3.0.0): cơ quan hoặc lời đe doạ mà bảo mua vàng là đã đủ, chưa cần thấy người tới lấy.
+    mo: '(FIN_CASH_COURIER + (cơ quan OR hỗ trợ kỹ thuật OR đầu tư OR kim loại quý)) OR (FIN_PRECIOUS_METAL_PURCHASE + (cơ quan OR đe doạ))',
+    test: (s) => (s.has('FIN_CASH_COURIER')
       && (coMot(s, HO_CO_QUAN) || coMot(s, HO_HO_TRO_KY_THUAT)
-        || s.has('OFF_INVESTMENT_GUARANTEE') || s.has('FIN_PRECIOUS_METAL_PURCHASE')),
+        || s.has('OFF_INVESTMENT_GUARANTEE') || s.has('FIN_PRECIOUS_METAL_PURCHASE')))
+      || (s.has('FIN_PRECIOUS_METAL_PURCHASE') && (coMot(s, HO_CO_QUAN) || s.has('MAN_FEAR_THREAT'))),
   },
   {
     id: 'CO-09',

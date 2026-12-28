@@ -1007,13 +1007,10 @@ test('§6.9 · ngưỡng đóng khung iframe trùng mốc md: của vỏ máy CS
  */
 test('§4.4 · đốm sáng trang trí nằm dưới nội dung, không đè lên chữ', () => {
   const app = readFileSync(path.join(GOC, 'src', 'App.tsx'), 'utf8');
-  assert.match(app, /flex-col relative isolate overflow-hidden bg-\[#f8f4ff\]/,
-    'khung app phải `isolate` để đốm -z-10 nằm trên nền khung mà dưới nội dung');
-  for (const dom of ['bg-white opacity-60 rounded-full blur-3xl', 'bg-[#d8b4fe] opacity-30 rounded-full blur-[80px]']) {
-    const i = app.indexOf(dom);
-    assert.ok(i > 0, `không tìm thấy đốm "${dom}"`);
-    const lop = app.slice(app.lastIndexOf('className="', i), i);
-    assert.match(lop, /-z-10/, `đốm "${dom}" thiếu -z-10 — nó sẽ phủ lớp mờ lên chữ của màn bên dưới`);
+  // 27/12/2026: màu nền vẽ thẳng vào khung (`.nen-kinh`), không còn đốm nào là phần tử riêng để đè lên chữ.
+  assert.match(app, /flex-col relative isolate overflow-hidden nen-kinh/, 'khung app phải `isolate` và tự vẽ nền bằng .nen-kinh');
+  for (const m of app.matchAll(/className="([^"]*\babsolute\b[^"]*\bblur-(?:3xl|\[\d+px\])[^"]*)"/g)) {
+    assert.match(m[1], /-z-10/, `đốm "${m[1]}" thiếu -z-10 — nó sẽ phủ lớp mờ lên chữ của màn bên dưới`);
   }
 });
 
