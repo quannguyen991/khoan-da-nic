@@ -460,6 +460,28 @@ function layCacDuong(env = process.env) {
   return ds;
 }
 
+/**
+ * ĐƯỜNG GEMINI NHANH, đứng ngay trước các đường Gemini thường và CHỈ cho tin chữ (28/12/2026).
+ *
+ * Đo bằng đúng lời nhắc của app: `gemini-3.6-flash` có lượt chạm trần 28 giây, `gemini-3.5-flash-lite` 1–5 giây.
+ * Hạn mức miễn phí tính riêng từng model, nên thêm đường này không ăn vào lượt của đường cũ.
+ * `coThiGiac: false` là cố ý: chưa đo bản nhẹ đọc ảnh, nên ảnh vẫn đi model cũ (§4.3).
+ * `GEMINI_MODEL_NHANH=tat` để tắt. Đã đặt `GEMINI_MODEL` thì theo lựa chọn đó, trừ khi đặt cả hai.
+ */
+const TIMEOUT_DUONG_NHANH = 8_000;
+/** Đo 72 lượt 28/12/2026: giữa 1,3 giây, 95% dưới 2,4 giây. Quá mốc này coi như kẹt: gọi thêm khoá kế, ai xong trước thì lấy. */
+const CHAY_DUA_SAU_MS = 2_500;
+
+function chuoiDuong(env = process.env) {
+  const duong = layCacDuong(env);
+  const model = env.GEMINI_MODEL_NHANH || (env.GEMINI_MODEL ? 'tat' : 'gemini-3.5-flash-lite');
+  const dau = duong.findIndex((d) => d.noiChay === 'gemini');
+  if (dau < 0 || model === 'tat') return duong;
+  const nhanh = duong.filter((d) => d.noiChay === 'gemini' && d.model !== model)
+    .map((d) => ({ ...d, model, nhanh: true, coThiGiac: false, timeout: Math.min(d.timeout, TIMEOUT_DUONG_NHANH) }));
+  return [...duong.slice(0, dau), ...nhanh, ...duong.slice(dau)];
+}
+
 function duongGemini(env, key, i) {
   return {
       daCauHinh: true,
@@ -599,7 +621,7 @@ function ghiChay(c) {
  * KHÔNG được đọc thành "đang chạy tốt" (§4.3).
  */
 function tomTatDuong(env = process.env) {
-  const duong = layCacDuong(env).map((c, i) => {
+  const duong = chuoiDuong(env).map((c, i) => {
     const t = trangThai.get(khoaDuong(c));
     const nghi = soHong.get(khoaDuong(c))?.ngatToi;
     return { ten: `${i}:${c.noiChay}`, model: c.model, chay: t ? t.chay : null, lyDo: t?.lyDo ?? null, luc: t ? new Date(t.luc).toISOString() : null, nghiToi: nghi > Date.now() ? new Date(nghi).toISOString() : null };
@@ -677,7 +699,7 @@ const CAT_NGAN_KHONG_TINH_LOI_MS = 15_000;
 
 async function goiChatCoDuPhong(messages, opts = {}) {
   // `opts.duong`: bộ đo chỉ định đúng một đường, để số đo không lẫn câu trả lời của đường dự phòng (§11).
-  const duong = opts.duong ? [opts.duong] : layCacDuong(opts.env);
+  const duong = opts.duong ? [opts.duong] : chuoiDuong(opts.env);
   if (duong.length === 0) throw new LoiNhaCungCap('AI_NOT_CONFIGURED');
 
   const bayGio = Date.now();
@@ -704,7 +726,8 @@ async function goiChatCoDuPhong(messages, opts = {}) {
   }
 
   let loiCuoi;
-  for (const c of thuTu) {
+  for (let i = 0; i < thuTu.length; i += 1) {
+    const c = thuTu[i];
     /*
      * TRẦN CHỜ CHUNG (`opts.hanChot`, 23/12/2026). Trần của từng đường cộng lại dài hơn nhiều so với lúc app
      * còn chờ; gọi tiếp sau đó chỉ tốn lượt cho một câu trả lời không ai đọc.
@@ -717,9 +740,22 @@ async function goiChatCoDuPhong(messages, opts = {}) {
       if (con < c.timeout) { duongGoi = { ...c, timeout: con }; biCat = con < CAT_NGAN_KHONG_TINH_LOI_MS; }
     }
     try {
-      const noiDung = await goiMotDuong(messages, duongGoi, opts);
-      ghiChay(c);
-      return { noiDung, cauHinh: c };
+      const ke = c.nhanh && thuTu[i + 1]?.nhanh ? thuTu[i + 1] : null;
+      if (!ke) {
+        const noiDung = await goiMotDuong(messages, duongGoi, opts);
+        ghiChay(c);
+        return { noiDung, cauHinh: c };
+      }
+      const dau = goiMotDuong(messages, duongGoi, opts).then((noiDung) => { ghiChay(c); return { noiDung, cauHinh: c }; });
+      let dongHo;
+      const som = await Promise.race([dau, new Promise((r) => { dongHo = setTimeout(() => r(null), CHAY_DUA_SAU_MS); })]).finally(() => clearTimeout(dongHo));
+      if (som) return som;
+      i += 1;
+      const con = opts.hanChot ? opts.hanChot - Date.now() : Infinity;
+      const phu = goiMotDuong(messages, { ...ke, timeout: Math.min(ke.timeout, con) }, opts)
+        .then((noiDung) => { ghiChay(ke); return { noiDung, cauHinh: ke }; }, (e) => { if (e.ma !== 'AI_TIMEOUT') ghiHong(ke, bayGio, e); throw e; });
+      // Cả hai cùng hỏng thì ném lỗi của khoá đầu, để phần dưới ghi sổ như mọi đường khác.
+      return await Promise.any([dau, phu]).catch(() => dau);
     } catch (e) {
       loiCuoi = e;
       /*
@@ -856,7 +892,7 @@ async function goiMotDuong(messages, cauHinh, opts = {}) {
 }
 
 module.exports = {
-  goiChat: goiChatCoDuPhong, goiMotDuong, layCauHinh, layCacDuong, nenTatSuyNghi, xoaCauDao, locDuongConSong, locDuongThiGiac, coThiGiacTheoTen, ghiHong, ghiChay,
+  goiChat: goiChatCoDuPhong, goiMotDuong, layCauHinh, layCacDuong, chuoiDuong, nenTatSuyNghi, xoaCauDao, locDuongConSong, locDuongThiGiac, coThiGiacTheoTen, ghiHong, ghiChay,
   tomTatDuong, lyDoHong,
   LoiNhaCungCap, TIMEOUT_MAC_DINH,
   laThongBaoDichVu, MAU_THONG_BAO_DICH_VU,
