@@ -27,6 +27,8 @@ import { TINH_HUONG_THU } from '../data/tinh-huong-thu';
 import { COT_PHU, COT_PHU_TEN, docCotPhu } from '../catalog-cot-phu';
 import type { Lang } from '../i18n';
 import { CAP_CUU, chuTienIch } from '../catalog-tien-ich';
+import { tTieuDe } from '../i18n';
+import { VuaLenBao } from './VuaLenBao';
 
 /** Màn nào không có mục lục: đang khẩn cấp (§4.6 — bỏ hết điều hướng) hoặc chưa vào app. */
 const KHONG_MUC_LUC = new Set(['warning', 'intro', 'login']);
@@ -286,7 +288,7 @@ export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMem
             {lichSu.slice(0, 3).map((l) => (
               <button key={l.id} type="button" onClick={() => onMoLuot(l)} className="mt-luot">
                 <span>
-                  <b>{t(l.title) || l.title}</b>
+                  <b>{tTieuDe(l.title, lang)}</b>
                   {/* §4.1 — nhãn tra từ catalog, không viết tay. */}
                   <span data-muc={l.risk}>{tra(NHAN, l.risk, lang) ?? l.risk}</span>
                 </span>
@@ -314,6 +316,14 @@ export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMem
           })}
         </div>
       </section>
+
+      <VuaLenBao t={t} lang={lang} />
+
+      <nav className="mt-lien-ket" aria-label={t('Các trang thông tin')}>
+        {([['/gioi-thieu', 'Giới thiệu'], ['/so-lieu', 'Số liệu thật'], ['/tro-giup', 'Trợ giúp'], ['/tinh-trang', 'Tình trạng hệ thống'], ['/dieu-khoan', 'Điều khoản sử dụng'], ['/chinh-sach-rieng-tu.html', 'Quyền riêng tư'], ['/lien-he', 'Liên hệ']] as const).map(([duong, nhan]) => (
+          <a key={duong} href={`${duong}?lang=${lang}`} target="_blank" rel="noopener">{t(nhan)}</a>
+        ))}
+      </nav>
     </main>
   );
 }

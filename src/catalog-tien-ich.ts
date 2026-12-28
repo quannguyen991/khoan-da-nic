@@ -9,9 +9,10 @@
  * và `docs/KIEM-NGUON-LUAT-KY-THUAT-28-12-2026.md`. Sửa số thì sửa ở đó trước.
  */
 import type { Lang } from './catalog';
+import { xungHo } from './lib/xung-ho';
 
 type Cap = { vi: string; en: string };
-const c = (vi: string, en: string): Cap => ({ vi, en });
+const c = (vi: string, en: string): Cap => ({ vi: xungHo(vi), en });
 
 export const chuTienIch = (bang: Record<string, Cap>, ma: string, lang: Lang): string => bang[ma]?.[lang] ?? '';
 

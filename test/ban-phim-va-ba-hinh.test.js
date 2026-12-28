@@ -95,7 +95,7 @@ test('nhịp thở 4 giây vào, 6 giây ra; Java không rung khi không chỉnh
 });
 
 test('không ghi vùng miền cho giọng đọc: máy không cho biết', () => {
-  const { code } = require('esbuild').transformSync(doc('src/catalog.ts'), { loader: 'ts', format: 'cjs' });
+  const { text: code } = require('esbuild').buildSync({ entryPoints: [path.join(__dirname, '..', 'src', 'catalog.ts')], bundle: true, format: 'cjs', write: false }).outputFiles[0]
   const m = { exports: {} }; new Function('module', 'exports', 'require', code)(m, m.exports, require);
   assert.doesNotMatch(JSON.stringify(m.exports.GIONG_DOC), /miền|giọng (Bắc|Trung|Nam)|Northern|Southern/i);
   for (const b of [m.exports.GIONG_DOC, m.exports.BA_HINH]) for (const [k, c] of Object.entries(b)) assert.ok(c.vi && c.en, k);

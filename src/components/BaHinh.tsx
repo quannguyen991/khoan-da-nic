@@ -4,6 +4,7 @@ import { BA_HINH, GIONG_DOC, tra, type Lang } from '../catalog';
 import { docChonGiong } from '../lib/giong-doc';
 import { docTo, rungTho } from '../native';
 import { KHUNG_TOI, NUT_PHU_TOI } from './kieu-man-canh-bao';
+import { docXungHo } from '../lib/xung-ho';
 
 /**
  * BA HÌNH + NHỊP THỞ cho màn CAO / NGHI_NGO (27/12/2026).
@@ -27,7 +28,7 @@ export function BaHinh({ lang }: { lang: Lang }) {
   const [hong, setHong] = useState(false);
   const chu = (ma: string) => tra(BA_HINH, ma, lang) ?? '';
   const doc = () => {
-    const goi = tra(GIONG_DOC, `GOI_${docChonGiong().loiGoi}`, lang) ?? '';
+    const goi = tra(GIONG_DOC, `GOI_${docXungHo() === 'ban' ? 'ban' : docChonGiong().loiGoi}`, lang) ?? '';
     void docTo([goi, ...HINH.map((h) => `${chu(h.ma)}.`)].join(' '), lang === 'en' ? 'en-US' : 'vi-VN').then((k) => setHong(!k.ok));
   };
   return (

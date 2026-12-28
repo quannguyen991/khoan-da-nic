@@ -32,12 +32,15 @@ const CHU_CHAN = {
     moApp: 'Mở Khoan Đã',
     gioiThieu: 'Giới thiệu',
     android: 'Bản Android',
-    hoiDap: 'Hỏi đáp',
     cotTimHieu: 'Tìm hiểu',
     kieuLua: 'Kiểu lừa hay gặp',
     veChungToi: 'Về Khoan Đã',
     capNhat: 'Có gì mới',
     soDo: 'Số đo công khai',
+    soLieu: 'Số liệu thật',
+    troGiup: 'Trợ giúp',
+    tinhTrang: 'Tình trạng hệ thống',
+    tiepCan: 'Dùng được cho nhiều người',
     cotPhapLy: 'Quy định và liên hệ',
     riengTu: 'Chính sách quyền riêng tư',
     dieuKhoan: 'Điều khoản sử dụng',
@@ -55,12 +58,15 @@ const CHU_CHAN = {
     moApp: 'Open Khoan Đã',
     gioiThieu: 'Introduction',
     android: 'Android version',
-    hoiDap: 'Questions',
     cotTimHieu: 'Learn',
     kieuLua: 'Common scams',
     veChungToi: 'About Khoan Đã',
     capNhat: 'What is new',
     soDo: 'Published measurements',
+    soLieu: 'Real figures',
+    troGiup: 'Help',
+    tinhTrang: 'System status',
+    tiepCan: 'Accessibility',
     cotPhapLy: 'Policies and contact',
     riengTu: 'Privacy policy',
     dieuKhoan: 'Terms of use',
@@ -104,9 +110,9 @@ function dungChanTrang(ngonNgu) {
       <p class="chan-khau">${esc(c.khauHieu)}</p>
       <p>${esc(c.luuY)}</p>
     </div>
-    ${cot(c.cotUngDung, [['/', c.moApp], [duong('/gioi-thieu', l), c.gioiThieu], [duongNeo('/gioi-thieu', l, 'android'), c.android], [duongNeo('/gioi-thieu', l, 'hoi-dap'), c.hoiDap]])}
-    ${cot(c.cotTimHieu, [[duong('/kieu-lua', l), c.kieuLua], [duong('/ve-chung-toi', l), c.veChungToi], [duong('/cap-nhat', l), c.capNhat], [duong('/transparency', l), c.soDo]])}
-    ${cot(c.cotPhapLy, [[duong('/chinh-sach-rieng-tu.html', l), c.riengTu], [duong('/dieu-khoan', l), c.dieuKhoan], [duong('/lien-he', l), c.lienHe], [duongNeo('/lien-he', l, 'bao-mat'), c.baoMat]])}
+    ${cot(c.cotUngDung, [['/', c.moApp], [duong('/gioi-thieu', l), c.gioiThieu], [duongNeo('/gioi-thieu', l, 'android'), c.android], [duong('/tro-giup', l), c.troGiup], [duong('/tinh-trang', l), c.tinhTrang]])}
+    ${cot(c.cotTimHieu, [[duong('/kieu-lua', l), c.kieuLua], [duong('/so-lieu', l), c.soLieu], [duong('/transparency', l), c.soDo], [duong('/cap-nhat', l), c.capNhat], [duong('/ve-chung-toi', l), c.veChungToi]])}
+    ${cot(c.cotPhapLy, [[duong('/chinh-sach-rieng-tu.html', l), c.riengTu], [duong('/dieu-khoan', l), c.dieuKhoan], [duong('/lien-he', l), c.lienHe], [duong('/tiep-can', l), c.tiepCan], [duongNeo('/lien-he', l, 'bao-mat'), c.baoMat]])}
     <div class="chan-goi"><h2>${esc(c.cotGoi)}</h2><ul>${c.goi.map(([so, ten]) => `<li><a href="tel:${so}"><b>${so}</b><span>${esc(ten)}</span></a></li>`).join('')}</ul></div>
     <p class="chan-cuoi">${esc(c.banQuyen)}</p>
   </div>

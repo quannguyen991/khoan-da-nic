@@ -48,7 +48,8 @@ const TV = require('./src/tu-vung-dong');
 const crypto = require('node:crypto');
 const { moKho } = require('./src/vault-store');
 const { canDangNhap } = require('./src/auth');
-const { ganTrangThongTin, traLoi404, laDuongCuaApp } = require('./src/trang-thong-tin');
+const { ganTrangThongTin, traLoi404, laDuongCuaApp, dungMenuNho } = require('./src/trang-thong-tin');
+const { thuSoLieu, thuTinhTrang, thuDang } = require('./src/thu-so-lieu');
 const {
   layCauHinhVapid, layCauHinhFcm, chanDoanFcm, chuanHoaDangKy, chuanHoaDangKyNative, LOAI_DANG_KY,
 } = require('./src/push');
@@ -2399,11 +2400,18 @@ app.get(['/gioi-thieu', '/gioi-thieu/'], (req, res) => {
   res.setHeader('content-language', ngonNgu);
   const gradle = path.join(GOC_REPO, 'android', 'app', 'build.gradle');
   // Số đo lấy từ eval/results/latest.json, cùng nguồn với /transparency. Không có tệp thì trang nói "chưa có phép đo".
-  res.send(dungTrangGioiThieu(ngonNgu, { apk: coApk ? docThongTinApk(DUONG_APK, gradle) : null, soDo: docKetQua() }));
+  res.send(dungTrangGioiThieu(ngonNgu, { apk: coApk ? docThongTinApk(DUONG_APK, gradle) : null, soDo: docKetQua(), dang: thuDang(), menuNho: dungMenuNho(ngonNgu, '/gioi-thieu') }));
 });
 
 /** Các trang thông tin, robots.txt, sitemap.xml, security.txt (28/12/2026). Trang 404 nằm ở server.ts, sau tệp tĩnh. */
 ganTrangThongTin(app, {
+  laySoLieu: (l) => thuSoLieu(l, { layDoLuong: docKetQua }),
+  layTinhTrang: async () => {
+    const coAi = layCauHinh().daCauHinh && !KHONG_GOI_AI;
+    let khoGiuDuoc = false;
+    try { const k = await KP.khoChung(); khoGiuDuoc = k.loai === 'postgres' || (k.loai === 'sqlite' && !process.env.RENDER); } catch { /* trang ghi là đang nghỉ */ }
+    return thuTinhTrang({ ai: coAi ? tomTatDuong() : null, khoGiuDuoc, baoDuoc: layCauHinhVapid().daCauHinh || layCauHinhFcm().daCauHinh });
+  },
   layChinhSach: () => { try { return fs.readFileSync(path.join(GOC_REPO, 'public', 'chinh-sach-rieng-tu.html'), 'utf8'); } catch { return null; } },
   layApk: () => (fs.existsSync(DUONG_APK) && process.env.KHOAN_DA_KHONG_PHAT_APK !== '1'
     ? docThongTinApk(DUONG_APK, path.join(GOC_REPO, 'android', 'app', 'build.gradle')) : null),

@@ -22,6 +22,7 @@ import type { PhanHoiBaoDong } from '../tai-khoan';
 import type { KetQuaGuiSms } from '../native';
 import type { BanSaoQuyTac } from './quy-tac-bao-dem';
 import type { LoaiBaoCon } from './loai-bao-con';
+import { xungHo } from './xung-ho';
 
 /** Loại nào do công tắc nào quyết định — PHẢI khớp `QUY_TAC_THEO_LOAI` ở máy chủ (có test đối chiếu). */
 export const QUY_TAC_THEO_LOAI: Record<LoaiBaoCon, keyof BanSaoQuyTac> = {
@@ -165,7 +166,7 @@ export async function nhanSmsDuPhong(vao: {
  */
 export function cauTrangThaiSms(kq: KetQuaNhanSms, lang: Lang): string | null {
   const t = (khoa: string, ten: string[] = []) =>
-    (tra(TRANG_THAI_SMS, khoa, lang) ?? '').split('{ten}').join(ten.join(' · ') || (lang === 'en' ? 'your family' : 'con cháu'));
+    (tra(TRANG_THAI_SMS, khoa, lang) ?? '').split('{ten}').join(ten.join(' · ') || (lang === 'en' ? 'your family' : xungHo('con cháu')));
   switch (kq.trangThai) {
     case 'khong_can': case 'khong_phai_apk': case 'dung_tran': return null;
     case 'khong_co_so': return t('KHONG_CO_SO');

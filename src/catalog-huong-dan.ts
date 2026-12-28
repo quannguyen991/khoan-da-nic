@@ -6,9 +6,10 @@
  * lấy lại tiền hay chặn cuộc gọi, không trách ai (§4.1, §11). Canh bởi test/huong-dan-day-du.test.js.
  */
 import type { Lang } from './catalog';
+import { xungHo } from './lib/xung-ho';
 
 type Cap = { vi: string; en: string };
-const c = (vi: string, en: string): Cap => ({ vi, en });
+const c = (vi: string, en: string): Cap => ({ vi: xungHo(vi), en });
 
 export type Muc = { ma: string; ten: Cap; mo: Cap };
 const m = (ma: string, ten: Cap, mo: Cap): Muc => ({ ma, ten, mo });

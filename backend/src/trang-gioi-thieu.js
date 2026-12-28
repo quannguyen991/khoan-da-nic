@@ -33,7 +33,7 @@
  */
 const fs = require('node:fs');
 const crypto = require('node:crypto');
-const { dungChanTrang, CSS_CHAN, GOC_WEB } = require('./chan-trang');
+const { dungChanTrang, CSS_CHAN, GOC_WEB, duong, duongNeo } = require('./chan-trang');
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -51,25 +51,39 @@ const KICH_LINH_VAT = { 1: [407, 425], 2: [358, 440], 3: [323, 448], 4: [371, 40
 
 const CHU = {
   vi: {
-    tieuDeTrang: 'Khoan Đã — giúp bố mẹ dừng lại trước cuộc gọi lừa đảo',
-    moTa: 'Ứng dụng cho cả nhà: bố mẹ kể lại hoặc dán tin nhắn lạ, Khoan Đã chỉ ra dấu hiệu lừa đảo, giữ bố mẹ lại 60 giây và kéo con cháu vào cuộc.',
+    tieuDeTrang: 'Khoan Đã — dừng lại trước cuộc gọi và tin nhắn lừa đảo',
+    moTa: 'Dán tin nhắn lạ hoặc kể lại cuộc gọi. Khoan Đã chỉ ra dấu hiệu lừa đảo, giữ bạn lại 60 giây và nhắc gọi một người tin cậy. Dùng cho mọi lứa tuổi.',
     khauHieu: 'Dừng lại. Kiểm tra. Bảo vệ.',
     nhayNoiDung: 'Bỏ qua, tới nội dung chính',
     doiNgonNgu: 'English',
     doiNgonNguNhan: 'Xem trang này bằng tiếng Anh',
     veDau: 'Khoan Đã — về đầu trang giới thiệu',
-    h1a: 'Kẻ lừa đảo cần bố mẹ bạn vội.',
-    h1b: 'Khoan Đã giúp bố mẹ dừng lại.',
-    dan: 'Khi cuộc gọi đang ép, Khoan Đã giữ bố mẹ lại 60 giây, chỉ ra dấu hiệu lừa đảo và kéo bạn vào cuộc.',
+    h1a: 'Kẻ lừa đảo cần bạn vội.',
+    h1b: 'Khoan Đã giúp bạn dừng lại.',
+    dan: 'Dán tin nhắn lạ hoặc kể lại cuộc gọi. Khoan Đã chỉ ra dấu hiệu lừa đảo, giữ bạn lại 60 giây và nhắc gọi một người tin cậy.',
     nutWeb: 'Mở Khoan Đã trên web',
-    nutAndroid: 'Cài bản Android cho bố mẹ',
+    nutAndroid: 'Cài bản Android',
     ghiNho: 'Miễn phí · Không quảng cáo · Tiếng Việt và tiếng Anh',
-    c1TieuDe: 'Chín giờ sáng, điện thoại của bố reo.',
+    aiTieuDe: 'Kẻ lừa đảo đánh vào đúng thứ bạn đang cần.',
+    aiDan: 'Người đi học, người đi làm, người bán hàng, người có tuổi: mỗi người gặp một kiểu khác nhau.',
+    ai: [
+      ['sach', 'Học sinh, sinh viên', 'Có người xưng công an, bắt giữ máy và giấu gia đình.', 'co-quan'],
+      ['nh', 'Người đang tìm việc', 'Việc nhẹ lương cao, nhưng phải nạp tiền trước mới được làm.', 'tien'],
+      ['giay', 'Người bán hàng, làm tự do', 'Khách gửi biên lai giả, hoặc bảo bấm link để nhận tiền.', 'tien'],
+      ['nha', 'Người đang thuê nhà, đi xa', 'Phòng đẹp giá rẻ, vé giờ chót, và lời giục đặt cọc ngay.', 'tien'],
+      ['chuoi', 'Người hẹn hò qua mạng', 'Quen chưa gặp mặt mà đã hỏi tiền, rủ đầu tư hoặc doạ tung ảnh.', 'nguoi-quen'],
+      ['khien', 'Bố mẹ, ông bà', 'Cuộc gọi doạ khoá tài khoản, hay giọng giống hệt con cháu.', 'nguoi-quen'],
+    ],
+    aiXem: 'Xem kiểu lừa này',
+    dai: { khoNen: 'tên miền từng bị báo lừa đảo', dauHieu: 'dấu hiệu bộ luật nhận ra', kieu: 'kiểu lừa có câu mẫu', nganHang: 'ngân hàng có số tổng đài' },
+    daiNhan: 'Khoan Đã đang có gì',
+    daiXem: 'Xem số liệu thật và tin mới trên báo',
+    c1TieuDe: 'Chín giờ sáng, một số lạ gọi tới.',
     c1Loi: [
       '“Tôi là cán bộ công an.”',
-      '“Tài khoản của ông liên quan đến một vụ án.”',
+      '“Tài khoản của anh chị liên quan đến một vụ án.”',
       '“Chuyển hết tiền sang tài khoản tạm giữ, ngay bây giờ.”',
-      '“Không được nói với ai, kể cả con cái.”',
+      '“Không được nói với ai, kể cả người nhà.”',
     ],
     c1Ket: 'Gấp gáp và cô lập. Kẻ lừa đảo chỉ cần hai thứ đó.',
     c1Ghi: 'Kịch bản dựng lại để minh hoạ.',
@@ -79,23 +93,23 @@ const CHU = {
     giay: 'giây',
     c3Diem: [
       'Một nút ở màn chính là tới màn Khẩn cấp.',
-      'Gọi ngay cho bạn, hoặc gọi 113.',
-      'Một câu nói sẵn: “Để tôi hỏi con rồi gọi lại.”',
+      'Gọi ngay cho người nhà, hoặc gọi 113.',
+      'Một câu nói sẵn để cúp máy cho lịch sự.',
     ],
-    c4TieuDe: 'Và bạn biết kịp.',
+    c4TieuDe: 'Lo cho bố mẹ? Bạn biết kịp.',
     c4Doan: 'Khi bố mẹ bật “báo cho con”, gặp tình huống nguy hiểm cao là bạn nhận cảnh báo trên Chrome. Không ai phản ứng sau 60 giây thì báo lần hai.',
     c4Phu: 'Bạn chỉ nhận mức cảnh báo, không đọc được tin nhắn của bố mẹ. Báo cho con tắt sẵn, và chỉ bố mẹ bật được, trên chính máy của mình.',
-    c5TieuDe: 'Chuẩn bị một lần, cùng bố mẹ.',
+    c5TieuDe: 'Chuẩn bị một lần, cả nhà cùng làm.',
     c5Dan: 'Trước khi có cuộc gọi nào:',
     c5Viec: [
-      ['Lưu số của bạn', 'Nút “Gọi người nhà” gọi thẳng cho bạn.'],
-      ['Nối máy bằng mã 6 số', 'Bố mẹ lấy mã trong Cài đặt, bạn nhập trên máy mình.'],
+      ['Lưu số một người tin cậy', 'Nút “Gọi người nhà” gọi thẳng cho người đó.'],
+      ['Nối máy bằng mã 6 số', 'Một máy lấy mã trong Cài đặt, máy kia nhập vào.'],
       ['Đặt quy tắc nhà mình', 'Tối đa ba câu, Khoan Đã nhắc lại đúng lúc cần.'],
-      ['Đặt mật khẩu gia đình', 'Ai xưng là con cháu mà không nói được thì dừng lại.'],
+      ['Đặt mật khẩu gia đình', 'Ai xưng là người nhà mà không nói được thì dừng lại.'],
       ['Học năm bài ngắn', 'Các kiểu lừa hay gặp, mỗi bài có câu đố.'],
     ],
     capQuyTac: 'Màn “Quy tắc nhà mình” thật, sau khi đặt một quy tắc cùng con.',
-    c6TieuDe: 'Lỡ chuyển rồi? Bố mẹ không phải một mình.',
+    c6TieuDe: 'Lỡ chuyển rồi? Bạn không phải một mình.',
     c6Doan: 'App nhắc dừng cuộc gọi và không chuyển thêm, rồi chỉ từng bước làm tăng khả năng xử lý: câu đọc cho tổng đài, số của 11 ngân hàng, bằng chứng cần giữ.',
     c6Phu: 'Kẻ gian hay quay lại lần hai, kiểu “nộp phí để lấy lại tiền”. App nhắc ở các mốc sau sự cố; bản Android nhắc cả khi app đã đóng.',
     c6Moc: ['2 giờ', '24 giờ', '48 giờ', '72 giờ'],
@@ -109,7 +123,7 @@ const CHU = {
     nhanCao: 'Nguy hiểm cao',
     nhanNghiNgo: 'Nghi ngờ',
     nhanChuaThay: 'Chưa thấy dấu hiệu rủi ro',
-    qdKhongHua: 'Không mức nào hứa rằng bố mẹ đã hết nguy hiểm. Phần nào chưa kiểm được, app ghi ngay dưới kết luận, cùng cỡ chữ.',
+    qdKhongHua: 'Không mức nào hứa rằng bạn đã hết nguy hiểm. Phần nào chưa kiểm được, app ghi ngay dưới kết luận, cùng cỡ chữ.',
     qdLink: 'Xem số đo công khai của bộ luật',
     ssTieuDe: 'Bản web hay bản Android?',
     ssWebTen: 'Bản web, mở trên mọi máy, kể cả iPhone',
@@ -125,17 +139,17 @@ const CHU = {
       ['Nhắc khi cuộc gọi kéo dài', false, true],
       ['Nhắc 72 giờ cả khi app đã đóng', false, true],
     ],
-    caiTieuDe: 'Cài bản Android cho bố mẹ',
+    caiTieuDe: 'Cài bản Android',
     caiCanhBaoTieuDe: 'Chỉ tải ở đúng trang này',
-    caiCanhBao: 'Khoan Đã chưa có trên CH Play. Khoan Đã không bao giờ gửi link tải ứng dụng qua tin nhắn, Zalo hay cuộc gọi. Ai gửi cho bố mẹ bạn một link “Khoan Đã” là giả.',
+    caiCanhBao: 'Khoan Đã chưa có trên CH Play. Khoan Đã không bao giờ gửi link tải ứng dụng qua tin nhắn, Zalo hay cuộc gọi. Ai gửi cho bạn một link “Khoan Đã” là giả.',
     caiBuoc: [
-      'Trên điện thoại của bố mẹ, mở trang này bằng Chrome rồi bấm “Tải tệp APK”.',
+      'Trên điện thoại Android, mở trang này bằng Chrome rồi bấm “Tải tệp APK”.',
       'Mở tệp vừa tải. Máy hỏi có cho Chrome cài ứng dụng không: bấm cho phép.',
       'Cài xong, tắt lại quyền đó: Cài đặt → Ứng dụng → Chrome → Cài ứng dụng không rõ nguồn. Tên mục có thể khác tuỳ máy.',
-      'Mở Khoan Đã, chọn “Bác / bố mẹ”, rồi lưu số của bạn.',
-      'Muốn app tự xem tin nhắn đến: Android 13 trở lên có thể báo “cài đặt bị hạn chế”. Vào Thông tin ứng dụng của Khoan Đã, bấm dấu ba chấm ở góc trên, chọn cho phép cài đặt bị hạn chế, rồi bật lại. Bạn làm giúp bố mẹ bước này, đừng hướng dẫn bố mẹ tự làm với ứng dụng khác.',
+      'Mở Khoan Đã, rồi lưu số một người bạn tin. Cài giúp bố mẹ thì lưu số của bạn.',
+      'Muốn app tự xem tin nhắn đến: Android 13 trở lên có thể báo “cài đặt bị hạn chế”. Vào Thông tin ứng dụng của Khoan Đã, bấm dấu ba chấm ở góc trên, chọn cho phép cài đặt bị hạn chế, rồi bật lại. Chỉ làm bước này với Khoan Đã, đừng làm theo khi người lạ bảo bật cho ứng dụng khác.',
     ],
-    caiDiaChiNhan: 'Đang đọc trên máy tính? Gõ địa chỉ này vào Chrome trên điện thoại của bố mẹ:',
+    caiDiaChiNhan: 'Đang đọc trên máy tính? Gõ địa chỉ này vào Chrome trên điện thoại:',
     caiNut: 'Tải tệp APK',
     caiPhienBan: 'Khoan Đã {v} · {kt}',
     caiMayCu: 'Máy đã cài bản thử trước đây thì gỡ bản cũ ra rồi mới cài bản này.',
@@ -143,21 +157,22 @@ const CHU = {
     caiKiemTep: 'Kiểm tệp (cho người rành kỹ thuật)',
     caiVanTay: 'Dấu vân tay chứng chỉ ký (SHA-256)',
     caiBamTep: 'Mã băm tệp (SHA-256)',
-    caiChuaCo: 'Tệp cài đặt đang được cập nhật. Tạm thời bố mẹ dùng bản web nhé.',
+    caiChuaCo: 'Tệp cài đặt đang được cập nhật. Tạm thời bạn dùng bản web nhé.',
     kkTieuDe: 'Những điều Khoan Đã cố ý không làm',
     kk: [
       'Không quảng cáo, không bán dữ liệu.',
-      'Không điểm thưởng, không chuỗi ngày. Một ứng dụng phòng lừa đảo tốt không cần bố mẹ mở mỗi ngày.',
-      'Con cháu không xem được nội dung tin nhắn của bố mẹ, chỉ nhận mức cảnh báo.',
+      'Không điểm thưởng, không chuỗi ngày. Một ứng dụng phòng lừa đảo tốt không cần bạn mở mỗi ngày.',
+      'Người nhà không xem được nội dung tin nhắn của bạn, chỉ nhận mức cảnh báo.',
       'Không đọc SMS, nhật ký cuộc gọi hay danh bạ. Không theo dõi vị trí.',
       'Không hứa chặn cuộc gọi hay chặn giao dịch.',
     ],
     kkLink: 'Đọc chính sách quyền riêng tư',
     dongTieuDe: 'Khoan Đã đang trong giai đoạn thử nghiệm.',
-    dongDoan: 'Dự án dự thi NextGen 2026. Chúng tôi chưa thử rộng với người cao tuổi ngoài gia đình. Nếu nhà bạn muốn dùng thử và góp ý, hãy viết cho chúng tôi.',
+    dongDoan: 'Dự án dự thi NextGen 2026. Chúng tôi chưa thử rộng với người dùng ngoài gia đình. Nếu bạn muốn dùng thử và góp ý, hãy viết cho chúng tôi.',
     dongNutThu: 'Viết thư góp ý',
     menuNhan: 'Các phần của trang',
     menu: [
+      ['#cho-ai', 'Dùng cho ai'],
       ['#tinh-nang', 'Tính năng'],
       ['#thu', 'Thử một tin'],
       ['#so-do', 'Số đo'],
@@ -175,7 +190,7 @@ const CHU = {
       [
         'tro-ly',
         'Nói cho cháu nghe',
-        'Bố mẹ kể bằng giọng nói. Có dấu hiệu, câu đầu tiên là lời nhắc dừng lại. Lời nhắc này do bộ luật cố định thêm vào, không chờ AI.',
+        'Kể bằng giọng nói. Có dấu hiệu, câu đầu tiên là lời nhắc dừng lại. Lời nhắc này do bộ luật cố định thêm vào, không chờ AI.',
       ],
       [
         'dang-goi',
@@ -185,26 +200,26 @@ const CHU = {
       [
         'khan-cap',
         'Khẩn cấp',
-        'Gọi cho bạn, gọi 113, hoặc đọc sẵn một câu để cúp máy. Luôn có nút về trang chủ để thoát ra.',
+        'Gọi người nhà, gọi 113, hoặc đọc sẵn một câu để cúp máy. Luôn có nút về trang chủ để thoát ra.',
       ],
     ],
     thuTieuDe: 'Thử ba tin nhắn',
     thuDan: 'Bấm vào một tin để xem Khoan Đã trả lời gì.',
     thuNhom: 'Chọn một tin nhắn',
     thuThay: 'Dấu hiệu thấy được',
-    thuKhongThay: 'Không thấy dấu hiệu nào trong lời nhắn này. Điều đó không có nghĩa là hết nguy hiểm: nếu người gửi lạ, bố mẹ vẫn nên hỏi bạn.',
+    thuKhongThay: 'Không thấy dấu hiệu nào trong lời nhắn này. Điều đó không có nghĩa là hết nguy hiểm: nếu người gửi lạ, bạn vẫn nên hỏi thêm một người tin cậy.',
     thuChua: 'Chưa kiểm được',
     thuGhi: 'Tin do đội tự soạn. Kết quả lấy từ bộ luật thật của app, lượt chạy không có AI.',
     thuNut: 'Kiểm tin của bạn trong app',
     tnTieuDe: 'Trước, trong và sau cuộc gọi',
-    tnDan: 'Bố mẹ không phải nhớ hết. Màn chính chỉ có bốn nút lớn, phần còn lại nằm sẵn bên trong.',
+    tnDan: 'Bạn không phải nhớ hết. Màn chính trên điện thoại chỉ có bốn nút lớn, phần còn lại nằm sẵn bên trong.',
     tn: [
       [
         'truoc',
         'Trước khi có chuyện',
         [
           ['nha', 'Quy tắc nhà mình', 'Tối đa ba câu cả nhà cùng đặt, app nhắc lại đúng lúc cần.'],
-          ['khoa', 'Mật khẩu gia đình', 'Ai xưng là con cháu mà không nói được thì dừng lại.'],
+          ['khoa', 'Mật khẩu gia đình', 'Ai xưng là người nhà mà không nói được thì dừng lại.'],
           ['di', 'Kiểm tra trước khi đi', 'Bốn câu hỏi trước khi đi hội thảo, gặp người mới quen, ra ngân hàng.'],
           ['sach', 'Năm bài học ngắn', 'Năm kiểu lừa hay gặp, mỗi bài có một câu đố.'],
         ],
@@ -215,7 +230,7 @@ const CHU = {
         [
           ['tin', 'Kiểm tin nhắn, đường link', 'Dán vào là thấy dấu hiệu, kèm phần chưa kiểm được.'],
           ['qr', 'Quét mã QR', 'Đọc ngay trong máy, không tự mở link, không tự chuyển tiền.'],
-          ['hinh', 'Thử bình tĩnh 5 giây', 'Việc nhỏ để nhờ người gọi video làm thử, khi họ trông giống con cháu.'],
+          ['hinh', 'Thử bình tĩnh 5 giây', 'Việc nhỏ để nhờ người gọi video làm thử, khi họ trông giống người quen.'],
           ['dong-ho', 'Dừng 60 giây', 'Màn lớn, ít chữ, có câu nói sẵn để cúp máy.'],
         ],
       ],
@@ -231,7 +246,7 @@ const CHU = {
       ],
       [
         'con',
-        'Việc của con cháu',
+        'Khi bạn lo cho bố mẹ',
         [
           ['chuong', 'Nhận cảnh báo', 'Bố mẹ bật thì bạn được báo khi có chuyện.'],
           ['hoi', 'Trả lời “có phải con không?”', 'Có người xưng là bạn, bố mẹ hỏi thẳng tới máy của bạn.'],
@@ -286,20 +301,24 @@ const CHU = {
         'https://www.cpf.gov.sg/member/infohub/news/news-releases/cpfb-launches-tc-notification-service-and-cpf-safety-switch1',
       ],
     ],
-    capTrangChu: 'Màn chính của bố mẹ: bốn nút lớn.',
+    capTrangChu: 'Màn chính trên điện thoại: bốn nút lớn.',
     hdTieuDe: 'Hỏi đáp',
     hd: [
+      [
+        'Tôi còn trẻ, có cần không?',
+        'Có lúc cần. Việc làm thêm, thuê trọ, mua vé, mua bán qua mạng đều có kiểu lừa riêng. Khoan Đã xét lời lẽ trong tin, không xét tuổi của bạn.',
+      ],
       [
         'Bố mẹ không rành điện thoại thì sao?',
         'Màn chính có bốn nút lớn, và bố mẹ có thể nói thay vì gõ. Bạn cài giúp một lần, lưu số của mình vào là dùng được.',
       ],
       [
-        'Tin nhắn của bố mẹ đi đâu?',
-        'Chỉ rời máy khi bố mẹ bấm kiểm hoặc bấm gửi. Máy chủ không lưu nội dung. Máy chủ và dịch vụ AI đặt ngoài Việt Nam.',
+        'Tin nhắn tôi kiểm đi đâu?',
+        'Chỉ rời máy khi bạn bấm kiểm hoặc bấm gửi. Máy chủ không lưu nội dung. Máy chủ và dịch vụ AI đặt ngoài Việt Nam.',
       ],
       [
         '“Chưa thấy dấu hiệu rủi ro” nghĩa là gì?',
-        'Là chưa thấy gì trong phần bố mẹ đưa vào. Nó không phải lời bảo đảm. Phần nào chưa kiểm được, app ghi ngay bên dưới.',
+        'Là chưa thấy gì trong phần bạn đưa vào. Nó không phải lời bảo đảm. Phần nào chưa kiểm được, app ghi ngay bên dưới.',
       ],
       [
         'App báo nhầm thì sao?',
@@ -307,7 +326,7 @@ const CHU = {
       ],
       [
         'Có chặn được cuộc gọi hay giao dịch không?',
-        'Không. Khoan Đã giúp bố mẹ dừng lại và gọi cho bạn. Việc khoá thẻ, khoá tài khoản là của ngân hàng.',
+        'Không. Khoan Đã giúp bạn dừng lại và gọi một người tin cậy. Việc khoá thẻ, khoá tài khoản là của ngân hàng.',
       ],
       [
         'Mất mạng có dùng được không?',
@@ -320,31 +339,45 @@ const CHU = {
       ['Có mất tiền không?', 'Không. Bản thử nghiệm miễn phí và không có quảng cáo.'],
       [
         'Ai lấy được mã nối máy thì sao?',
-        'Mã chỉ hiện khi bố mẹ bấm lấy. Chỉ đọc mã khi bạn ở cạnh, hoặc khi bố mẹ tự gọi cho bạn. Lỡ nối nhầm thì gỡ được ngay.',
+        'Mã chỉ hiện khi bấm lấy. Chỉ đọc mã khi hai người ở cạnh nhau, hoặc khi chính người lấy mã gọi đi. Lỡ nối nhầm thì gỡ được ngay.',
       ],
     ],
   },
 
   en: {
-    tieuDeTrang: 'Khoan Đã — helps your parents pause before a scam call wins',
-    moTa: 'An app for the whole family: your parents describe what happened or paste a strange message, Khoan Đã points out scam signals, holds them for 60 seconds and pulls you in.',
+    tieuDeTrang: 'Khoan Đã — pause before a scam call or message wins',
+    moTa: 'Paste a strange message or describe a call. Khoan Đã points out scam signals, holds you for 60 seconds and prompts you to call someone you trust. For any age.',
     khauHieu: 'Pause. Verify. Protect.',
     nhayNoiDung: 'Skip to main content',
     doiNgonNgu: 'Tiếng Việt',
     doiNgonNguNhan: 'View this page in Vietnamese',
     veDau: 'Khoan Đã — back to the top of the page',
-    h1a: 'Scammers need your parents to hurry.',
-    h1b: 'Khoan Đã helps them pause.',
-    dan: 'While the call is pushing them, Khoan Đã holds your parents back for 60 seconds, points out the scam signals and pulls you in.',
+    h1a: 'Scammers need you to hurry.',
+    h1b: 'Khoan Đã helps you pause.',
+    dan: 'Paste a strange message or describe the call. Khoan Đã points out the scam signals, holds you for 60 seconds and prompts you to call someone you trust.',
     nutWeb: 'Open Khoan Đã on the web',
-    nutAndroid: 'Install the Android app for them',
+    nutAndroid: 'Install the Android app',
     ghiNho: 'Free · No ads · Vietnamese and English',
-    c1TieuDe: 'Nine in the morning, your dad’s phone rings.',
+    aiTieuDe: 'Scams find people where they need something.',
+    aiDan: 'Students, job seekers, sellers, older parents: each group meets a different trick.',
+    ai: [
+      ['sach', 'Students', 'A caller posing as police keeps them on the line and tells them to hide it from family.', 'co-quan'],
+      ['nh', 'Job seekers', 'Easy work, high pay, but you have to put money in first.', 'tien'],
+      ['giay', 'Sellers and freelancers', 'A buyer sends a fake receipt, or a link to tap to receive the money.', 'tien'],
+      ['nha', 'Renters and travellers', 'A lovely cheap room, a last-minute ticket, and pressure to pay a deposit now.', 'tien'],
+      ['chuoi', 'People dating online', 'Someone never met in person asks for money, pushes an investment or threatens to share photos.', 'nguoi-quen'],
+      ['khien', 'Parents and grandparents', 'A call threatening to lock the account, or a voice just like a grandchild’s.', 'nguoi-quen'],
+    ],
+    aiXem: 'See this kind of scam',
+    dai: { khoNen: 'domains reported for scams', dauHieu: 'signals the rules look for', kieu: 'kinds of scam with sample lines', nganHang: 'banks with a hotline number' },
+    daiNhan: 'What Khoan Đã has today',
+    daiXem: 'See real figures and fresh headlines',
+    c1TieuDe: 'Nine in the morning, an unknown number calls.',
     c1Loi: [
       '“This is the police.”',
       '“Your account is linked to a criminal case.”',
       '“Move all your money to a holding account, right now.”',
-      '“Do not tell anyone, not even your children.”',
+      '“Do not tell anyone, not even your family.”',
     ],
     c1Ket: 'Urgency and isolation. That is all a scammer needs.',
     c1Ghi: 'A re-enacted scenario, for illustration.',
@@ -354,23 +387,23 @@ const CHU = {
     giay: 'sec',
     c3Diem: [
       'One tap on the main screen opens Emergency.',
-      'Call you right away, or call the police.',
+      'Call family right away, or call the police.',
       'A ready-made line: “Let me ask my family and call you back.”',
     ],
-    c4TieuDe: 'And you find out in time.',
+    c4TieuDe: 'Worried about your parents? You find out in time.',
     c4Doan: 'When your parents switch on “alert my family”, you get an alert in Chrome whenever they hit a high-risk situation. If nobody responds within 60 seconds, it alerts again.',
     c4Phu: 'You receive the alert level only, never their messages. Alerts are off by default, and only your parents can switch them on, on their own phone.',
     c5TieuDe: 'Set it up once, together.',
     c5Dan: 'Before any call comes:',
     c5Viec: [
-      ['Save your number', 'The “Call family” button rings you directly.'],
-      ['Link phones with a 6-digit code', 'Your parents get the code in Settings; you enter it on yours.'],
+      ['Save the number of someone you trust', 'The “Call family” button rings them directly.'],
+      ['Link phones with a 6-digit code', 'One phone shows the code in Settings; the other types it in.'],
       ['Write your family rules', 'Up to three sentences, shown again exactly when needed.'],
       ['Set a family password', 'Anyone calling as a relative who cannot say it gets a pause.'],
       ['Five short lessons', 'The common scam patterns, each with a quiz.'],
     ],
     capQuyTac: 'The real family rules screen, after setting one rule together with a child.',
-    c6TieuDe: 'Money already gone? They are not alone.',
+    c6TieuDe: 'Money already gone? You are not alone.',
     c6Doan: 'The app says hang up and send nothing more, then walks through the steps that improve the chance of resolving it: what to tell the hotline, numbers for 11 banks, the evidence to keep.',
     c6Phu: 'Scammers often come back a second time, as in “pay a fee to get your money back”. The app reminds at set points after the incident; the Android app reminds even when closed.',
     c6Moc: ['2 hours', '24 hours', '48 hours', '72 hours'],
@@ -384,7 +417,7 @@ const CHU = {
     nhanCao: 'High risk',
     nhanNghiNgo: 'Suspicious',
     nhanChuaThay: 'No clear risk signals found',
-    qdKhongHua: 'No level promises your parents are out of danger. Whatever could not be checked is listed right under the result, in the same size.',
+    qdKhongHua: 'No level promises you are out of danger. Whatever could not be checked is listed right under the result, in the same size.',
     qdLink: 'See the published measurements of the rules',
     ssTieuDe: 'Web app or Android app?',
     ssWebTen: 'The web app, on any phone, iPhone included',
@@ -400,17 +433,17 @@ const CHU = {
       ['Long-call reminder', false, true],
       ['72-hour reminders even when the app is closed', false, true],
     ],
-    caiTieuDe: 'Install the Android app for your parents',
+    caiTieuDe: 'Install the Android app',
     caiCanhBaoTieuDe: 'Download only from this page',
-    caiCanhBao: 'Khoan Đã is not on Google Play yet. Khoan Đã never sends app download links by message, Zalo or phone call. Anyone who sends your parents a “Khoan Đã” link is not us.',
+    caiCanhBao: 'Khoan Đã is not on Google Play yet. Khoan Đã never sends app download links by message, Zalo or phone call. Anyone who sends you a “Khoan Đã” link is not us.',
     caiBuoc: [
-      'On your parent’s phone, open this page in Chrome and tap “Download the APK”.',
+      'On an Android phone, open this page in Chrome and tap “Download the APK”.',
       'Open the downloaded file. When the phone asks whether Chrome may install apps, allow it.',
       'After installing, switch that permission off again: Settings → Apps → Chrome → Install unknown apps. Menu names vary by phone.',
-      'Open Khoan Đã, choose “Parent / grandparent”, then save your number.',
-      'To screen incoming messages: Android 13 and later may say “restricted setting”. Open Khoan Đã’s App info, tap the three dots at the top, allow restricted settings, then switch it on again. Do this step for your parents; do not teach them to do it for other apps.',
+      'Open Khoan Đã, then save the number of someone you trust. Setting it up for a parent? Save your own.',
+      'To screen incoming messages: Android 13 and later may say “restricted setting”. Open Khoan Đã’s App info, tap the three dots at the top, allow restricted settings, then switch it on again. Only do this for Khoan Đã, never when a stranger asks you to do it for another app.',
     ],
-    caiDiaChiNhan: 'Reading this on a computer? Type this address into Chrome on your parent’s phone:',
+    caiDiaChiNhan: 'Reading this on a computer? Type this address into Chrome on the phone:',
     caiNut: 'Download the APK',
     caiPhienBan: 'Khoan Đã {v} · {kt}',
     caiMayCu: 'If a test version was installed before, uninstall it first.',
@@ -422,19 +455,20 @@ const CHU = {
     kkTieuDe: 'What Khoan Đã deliberately does not do',
     kk: [
       'No ads, no selling data.',
-      'No points, no streaks. A good anti-scam app does not need your parents to open it every day.',
-      'Family members cannot read your parents’ messages; they only receive the alert level.',
+      'No points, no streaks. A good anti-scam app does not need you to open it every day.',
+      'Family members cannot read your messages; they only receive the alert level.',
       'No reading SMS, call logs or contacts. No location tracking.',
       'No promise to block calls or stop transactions.',
     ],
     kkLink: 'Read the privacy policy',
     dongTieuDe: 'Khoan Đã is in its testing stage.',
-    dongDoan: 'A NextGen 2026 entry. We have not yet tested widely with older people outside our own families. If your family would like to try it and tell us what works, write to us.',
+    dongDoan: 'A NextGen 2026 entry. We have not yet tested widely outside our own families. If you would like to try it and tell us what works, write to us.',
     dongNutThu: 'Write to us',
     menuNhan: 'Sections of this page',
     menu: [
+      ['#cho-ai', 'Audience'],
       ['#tinh-nang', 'Features'],
-      ['#thu', 'Try a message'],
+      ['#thu', 'Try it'],
       ['#so-do', 'Measurements'],
       ['#hoi-dap', 'Questions'],
       ['#android', 'Install'],
@@ -450,7 +484,7 @@ const CHU = {
       [
         'tro-ly',
         'Talk to me',
-        'Your parents describe it by voice. If there is a signal, the first sentence is a reminder to hold off. Fixed rules add that reminder, without waiting for the AI.',
+        'Describe it by voice. If there is a signal, the first sentence is a reminder to hold off. Fixed rules add that reminder, without waiting for the AI.',
       ],
       [
         'dang-goi',
@@ -460,19 +494,19 @@ const CHU = {
       [
         'khan-cap',
         'Emergency',
-        'Call you, call the police, or read out a ready-made line and hang up. There is always a way back to the home screen.',
+        'Call family, call the police, or read out a ready-made line and hang up. There is always a way back to the home screen.',
       ],
     ],
     thuTieuDe: 'Try three messages',
     thuDan: 'Pick a message to see what Khoan Đã answers.',
     thuNhom: 'Pick a message',
     thuThay: 'Signals found',
-    thuKhongThay: 'No signals were found in this text. That does not mean the danger is over: if the sender is a stranger, your parents should still ask you.',
+    thuKhongThay: 'No signals were found in this text. That does not mean the danger is over: if the sender is a stranger, still ask someone you trust.',
     thuChua: 'Not checked',
     thuGhi: 'Messages written by our team. Results come from the app’s real fixed rules, run without AI.',
     thuNut: 'Check your own message in the app',
     tnTieuDe: 'Before, during and after the call',
-    tnDan: 'Your parents do not have to remember it all. The home screen has four big buttons; the rest is already inside.',
+    tnDan: 'You do not have to remember it all. The phone home screen has four big buttons; the rest is already inside.',
     tn: [
       [
         'truoc',
@@ -506,7 +540,7 @@ const CHU = {
       ],
       [
         'con',
-        'Your part',
+        'When you look out for your parents',
         [
           ['chuong', 'Get alerts', 'If your parents switch it on, you hear when something happens.'],
           [
@@ -565,20 +599,24 @@ const CHU = {
         'https://www.cpf.gov.sg/member/infohub/news/news-releases/cpfb-launches-tc-notification-service-and-cpf-safety-switch1',
       ],
     ],
-    capTrangChu: 'Your parents’ home screen: four big buttons.',
+    capTrangChu: 'The phone home screen: four big buttons.',
     hdTieuDe: 'Questions',
     hd: [
+      [
+        'I am young. Do I need this?',
+        'Sometimes. Part-time jobs, rentals, tickets and online sales each have their own scams. Khoan Đã looks at the words in the message, not at your age.',
+      ],
       [
         'What if my parents are not good with phones?',
         'The home screen has four big buttons, and they can talk instead of typing. You set it up once and save your number.',
       ],
       [
-        'Where do their messages go?',
-        'They leave the phone only when your parents tap check or send. Our server does not store the content. The server and the AI service are outside Vietnam.',
+        'Where do my messages go?',
+        'They leave your device only when you tap check or send. Our server does not store the content. The server and the AI service are outside Vietnam.',
       ],
       [
         'What does “No clear risk signals found” mean?',
-        'That nothing was found in what they gave the app. It is not a guarantee. Whatever could not be checked is listed right below.',
+        'That nothing was found in what you gave the app. It is not a guarantee. Whatever could not be checked is listed right below.',
       ],
       [
         'What if it raises a false alarm?',
@@ -586,7 +624,7 @@ const CHU = {
       ],
       [
         'Can it block calls or transfers?',
-        'No. Khoan Đã helps your parents pause and call you. Locking a card or an account is up to the bank.',
+        'No. Khoan Đã helps you pause and call someone you trust. Locking a card or an account is up to the bank.',
       ],
       [
         'Does it work without internet?',
@@ -599,7 +637,7 @@ const CHU = {
       ['Does it cost anything?', 'No. The test version is free and has no ads.'],
       [
         'What if someone else gets the linking code?',
-        'The code appears only when your parents ask for it. They should read it out only when you are beside them, or when they called you themselves. A wrong link can be removed at once.',
+        'The code appears only on request. Read it out only when you are together, or when the person holding the code made the call. A wrong link can be removed at once.',
       ],
     ],
   },
@@ -773,13 +811,23 @@ figure{margin:0}
 .thuong-hieu{display:inline-flex;align-items:center;gap:10px;min-height:var(--cham);text-decoration:none;font-weight:700;font-size:1.15rem;color:var(--muc-dam);margin-right:auto}
 .thuong-hieu img{border-radius:12px}
 .menu{display:none}
-.menu a{display:inline-flex;align-items:center;min-height:var(--cham);padding:0 14px;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;color:var(--muc);transition:background .25s var(--ra)}
+/* flex:none: mục menu và nút không bị ép hẹp nên chữ không gãy dòng. Không đủ chỗ thì chuyển sang nút menu gọn, đừng bóp chữ. */
+.menu{flex:none}
+.menu a{flex:none;display:inline-flex;align-items:center;min-height:var(--cham);padding:0 14px;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;color:var(--muc);transition:background .25s var(--ra)}
 .menu a:hover{background:var(--tim-nhat)}
 @media (min-width:1160px){.menu{display:flex;margin-right:auto}}
-.nut-nho{display:inline-flex;align-items:center;justify-content:center;min-height:var(--cham);padding:0 20px;border-radius:999px;background:var(--giay);box-shadow:inset 0 0 0 2px var(--tim-1);font-weight:700;font-size:.95rem;text-decoration:none;color:var(--muc);text-align:center;line-height:1.3}
+.nut-nho{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:var(--cham);padding:0 20px;border-radius:999px;background:var(--giay);box-shadow:inset 0 0 0 2px var(--tim-1);font-weight:700;font-size:.95rem;text-decoration:none;color:var(--muc);text-align:center;line-height:1.3}
 .nut-nho.dam{background:var(--muc-dam);color:#fff;box-shadow:none}
 @media (max-width:599px){.nut-nho.dam{display:none}}
 @media (max-width:359px){.thuong-hieu{font-size:1rem;gap:8px}.nut-nho{padding:0 14px}}
+.menu a[aria-current]{background:var(--tim-nhat);color:var(--muc-dam)}
+.menu-nho{position:relative;flex:none;height:var(--cham);align-self:center;margin:0}
+.menu-nho summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:var(--cham);height:var(--cham);border-radius:50%;background:var(--giay);box-shadow:inset 0 0 0 2px var(--tim-1)}
+.menu-nho summary::-webkit-details-marker{display:none}
+.menu-nho nav{position:absolute;right:0;top:calc(100% + 14px);width:min(19rem,calc(100vw - 32px));padding:12px;border-radius:28px;background:var(--giay);box-shadow:var(--bong);display:grid}
+.menu-nho nav a{display:flex;align-items:center;min-height:var(--cham);padding:8px 18px;border-radius:18px;font-weight:700;text-decoration:none;color:var(--muc)}
+.menu-nho nav a:hover,.menu-nho nav a[aria-current]{background:var(--tim-nhat)}
+@media (min-width:1160px){.menu-nho{display:none}}
 
 /* nút */
 .nut{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--cham-chinh);padding:14px 28px;border-radius:999px;font-weight:700;font-size:1.05rem;line-height:1.3;text-decoration:none;text-align:center;transition:transform .25s var(--ra),box-shadow .25s var(--ra)}
@@ -856,6 +904,21 @@ figure{margin:0}
 .loi-lua li{font-size:clamp(1.1rem,2.2vw,1.45rem);font-weight:700;line-height:1.4;color:#fff;padding:14px 22px;border-radius:26px 26px 26px 8px;background:var(--dem-2);max-width:30ch}
 .ket-loi{margin-top:28px;font-size:clamp(1.2rem,2.4vw,1.6rem);font-weight:700;color:var(--vang);max-width:26ch}
 .ghi-kich-ban{margin-top:14px;font-size:.88rem;color:var(--dem-phu)}
+
+/* ── 1b. dùng cho ai, và dải con số thật ── */
+.cho-ai{padding-top:clamp(44px,5vw,64px)}
+.dai-so{list-style:none;margin:0 0 clamp(56px,7vw,88px);padding:clamp(20px,3vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:24px 16px;border-radius:var(--bo);background:var(--giay);box-shadow:var(--bong)}
+@media (min-width:900px){.dai-so{grid-template-columns:1.35fr 1fr 1fr 1fr;gap:32px}}
+.dai-so b{display:block;font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.25;color:var(--muc-dam);font-variant-numeric:tabular-nums}
+.dai-so span{color:var(--muc-phu);font-weight:700;line-height:1.4;display:block}
+.ai-luoi{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:18px}
+@media (min-width:640px){.ai-luoi{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.ai-luoi{grid-template-columns:repeat(3,1fr)}}
+.ai-luoi a{display:flex;flex-direction:column;gap:10px;height:100%;padding:26px;border-radius:var(--bo);background:var(--giay);box-shadow:var(--bong-nho);text-decoration:none;color:var(--muc);transition:transform .25s var(--ra)}
+.ai-luoi a:hover{transform:translateY(-4px)}
+.ai-luoi .vong{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--tim-nhat);color:var(--tim);font-size:1.1rem}
+.ai-luoi h3{font-size:1.25rem;color:var(--muc-dam);margin-top:4px}
+.ai-luoi .ai-xem{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px;font-weight:700;color:var(--tim)}
 
 /* ── 3. Khoan đã: ba màn, xếp bậc thang ── */
 .khoan-dau{display:grid;gap:12px;align-items:end}
@@ -1187,7 +1250,14 @@ function khoiSoDo(bao, c, l) {
       <p class="phu">${esc(c.sdGhi.replace('{ver}', bao.metadata.ruleVersion))}</p>`;
 }
 
-function dungTrangGioiThieu(ngonNgu = 'vi', { apk = null, soDo = null } = {}) {
+/** Dải con số ở đầu trang: đọc từ kho đang nạp (thu-so-lieu.js). Thiếu số nào thì bỏ ô đó, thiếu hết thì bỏ cả dải. */
+function daiSo(dang, c, l) {
+  const o = Object.entries(c.dai).filter(([k]) => dang && Number.isFinite(dang[k]) && dang[k] > 0)
+    .map(([k, ten]) => `<li><b>${dang[k].toLocaleString(l === 'vi' ? 'vi-VN' : 'en-US')}</b><span>${esc(ten)}</span></li>`);
+  return o.length ? `<ul class="dai-so" aria-label="${esc(c.daiNhan)}">${o.join('')}</ul>` : '';
+}
+
+function dungTrangGioiThieu(ngonNgu = 'vi', { apk = null, soDo = null, dang = null, menuNho = '' } = {}) {
   const l = ngonNgu === 'en' ? 'en' : 'vi';
   const c = CHU[l];
   const t = (k) => esc(c[k]);
@@ -1276,6 +1346,7 @@ function dungTrangGioiThieu(ngonNgu = 'vi', { apk = null, soDo = null } = {}) {
       <nav class="menu" aria-label="${t('menuNhan')}">${c.menu.map(([d, ten]) => `<a href="${d}">${esc(ten)}</a>`).join('')}</nav>
       <a class="nut-nho" href="${khac === 'en' ? '/gioi-thieu' : '/gioi-thieu?lang=vi'}" hreflang="${khac}" lang="${khac}" aria-label="${t('doiNgonNgu')} — ${t('doiNgonNguNhan')}">${t('doiNgonNgu')}</a>
       <a class="nut-nho dam" href="/">${td('nutMoApp')}</a>
+      ${menuNho}
     </div>
   </div>
 </header>
@@ -1296,6 +1367,16 @@ function dungTrangGioiThieu(ngonNgu = 'vi', { apk = null, soDo = null } = {}) {
         <div class="cua-so">${khungMan('may-tinh', c.capMayTinh, 'eager', [1280, 800])}</div>
         <div class="may-dau"><div class="vo-may">${khungMan('ket-qua', c.capKetQua, 'eager')}</div></div>
       </div>
+    </div>
+  </section>
+
+  <section class="chuong cho-ai" id="cho-ai" aria-labelledby="h-cho-ai">
+    <div class="khung">
+      ${daiSo(dang, c, l)}
+      <h2 id="h-cho-ai" class="vua">${t('aiTieuDe')}</h2>
+      <p class="lon">${t('aiDan')}</p>
+      <ul class="ai-luoi">${c.ai.map(([bt, ten, mo, neo]) => `<li><a href="${duongNeo('/kieu-lua', l, neo)}"><span class="vong">${BT[bt]}</span><h3>${esc(ten)}</h3><p>${esc(mo)}</p><span class="ai-xem">${t('aiXem')} ${BT.mui}</span></a></li>`).join('')}</ul>
+      <a class="link-lon" href="${duong('/so-lieu', l)}">${t('daiXem')} ${BT.mui}</a>
     </div>
   </section>
 

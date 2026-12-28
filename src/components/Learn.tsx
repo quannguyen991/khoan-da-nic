@@ -28,6 +28,7 @@ import { EMERGENCY_NUMBERS, SCAM_LESSONS, ScamLesson } from '../data/scamData';
 import { NHAN, tra } from '../catalog';
 import { ViewState } from '../App';
 import { docTo, dungDocTo } from '../native';
+import { xungHo } from '../lib/xung-ho';
 
 interface LearnProps {
   setView: (v: ViewState) => void;
@@ -256,7 +257,7 @@ export function LearnView({ setView, t, lang = 'vi', onTriggerEmergency }: Learn
                 {lang === 'en' ? 'No lessons matching your search' : 'Không tìm thấy bài học phù hợp'}
               </h4>
               <p className="text-[14px] text-slate-500 mt-1">
-                {lang === 'en' ? 'Try searching for other keywords like "bank", "IRS", or "crypto".' : 'Bác hãy thử tìm từ khóa khác như "công an", "mã OTP", hoặc "Zalo".'}
+                {lang === 'en' ? 'Try searching for other keywords like "bank", "IRS", or "crypto".' : xungHo('Bác hãy thử tìm từ khóa khác như "công an", "mã OTP", hoặc "Zalo".')}
               </p>
             </div>
           )}
@@ -267,7 +268,7 @@ export function LearnView({ setView, t, lang = 'vi', onTriggerEmergency }: Learn
       {activeTab === 'emergency' && (
         <div className="w-full space-y-4">
           <p className="px-2 text-[16px] font-semibold text-[color:var(--color-ink)]">
-            {lang === 'en' ? 'If someone threatens you or demands money, hang up and call one of these numbers.' : 'Bị đe dọa hay đòi tiền: bác cúp máy rồi gọi các số này.'}
+            {lang === 'en' ? 'If someone threatens you or demands money, hang up and call one of these numbers.' : xungHo('Bị đe dọa hay đòi tiền: bác cúp máy rồi gọi các số này.')}
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -330,7 +331,7 @@ export function LearnView({ setView, t, lang = 'vi', onTriggerEmergency }: Learn
               <div className="flex items-center gap-2.5">
                 <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
                 <span className="text-[14px] font-bold text-amber-900">
-                  {lang === 'en' ? 'Need to stop an ongoing transaction right now?' : 'Bác đang bị thúc ép chuyển tiền và cần báo động khẩn cấp?'}
+                  {lang === 'en' ? 'Need to stop an ongoing transaction right now?' : xungHo('Bác đang bị thúc ép chuyển tiền và cần báo động khẩn cấp?')}
                 </span>
               </div>
               <button
@@ -442,7 +443,7 @@ export function LearnView({ setView, t, lang = 'vi', onTriggerEmergency }: Learn
                 <div className="kinh rounded-[26px] p-4 sm:p-5">
                   <h4 className="font-bold text-[14px] text-emerald-800 mb-2.5 flex items-center gap-1.5">
                     <ShieldCheck size={15} />
-                    {lang === 'en' ? 'Khoan Đã Defense Actions' : 'Bác làm gì'}
+                    {lang === 'en' ? 'Khoan Đã Defense Actions' : xungHo('Bác làm gì')}
                   </h4>
                   <ul className="space-y-2">
                     {selectedLesson.goldenRules.map((rule, idx) => (
@@ -515,7 +516,7 @@ export function LearnView({ setView, t, lang = 'vi', onTriggerEmergency }: Learn
                     <div className="mt-3 pt-3 border-t border-purple-50 flex items-center justify-between">
                       <span className="text-[14px] font-bold text-emerald-700 flex items-center gap-1">
                         <Award size={15} />
-                        {lang === 'en' ? 'Reflex practice recorded!' : 'Bác đã làm xong!'}
+                        {lang === 'en' ? 'Reflex practice recorded!' : xungHo('Bác đã làm xong!')}
                       </span>
                       <button
                         onClick={() => {
@@ -539,7 +540,7 @@ export function LearnView({ setView, t, lang = 'vi', onTriggerEmergency }: Learn
                   }}
                   className="nut-tim block mx-auto w-full py-3 rounded-[28px] font-bold text-[16px] text-center"
                 >
-                  {lang === 'en' ? 'Done & Return' : 'Bác đã hiểu và nắm rõ'}
+                  {lang === 'en' ? 'Done & Return' : xungHo('Bác đã hiểu và nắm rõ')}
                 </button>
               </div>
             </motion.div>

@@ -4,6 +4,7 @@ import { GIONG_DOC, tra, type Lang } from '../catalog';
 import { docChonGiong, luuChonGiong, type ChonGiong, type LoiGoi } from '../lib/giong-doc';
 import { docTo, dungDocTo, dsGiongDoc } from '../native';
 import { DOC_TO, chuTienIch } from '../catalog-tien-ich';
+import { docXungHo } from '../lib/xung-ho';
 import { docTuDocHet, luuTuDocHet } from '../lib/tu-doc';
 import { CongTac } from './DauMan';
 
@@ -26,7 +27,7 @@ export function ChonGiongDoc({ lang }: { lang: Lang }) {
 
   const dat = (moi: ChonGiong) => {
     setChon(moi); luuChonGiong(moi); setHong(false);
-    void docTo(`${chu(`GOI_${moi.loiGoi}`)} ${chu('CAU_THU')}`, ngon).then((k) => setHong(!k.ok));
+    void docTo(`${chu(`GOI_${docXungHo() === 'ban' ? 'ban' : moi.loiGoi}`)} ${chu('CAU_THU')}`, ngon).then((k) => setHong(!k.ok));
   };
   return (
     <section aria-labelledby="chon-giong" className="kinh w-full rounded-[26px] p-4">
@@ -39,13 +40,14 @@ export function ChonGiongDoc({ lang }: { lang: Lang }) {
         <CongTac bat={tuDoc} nhan={chuTienIch(DOC_TO, 'CONG_TAC', lang)} onDoi={(b) => { setTuDoc(b); luuTuDocHet(b); }} />
       </div>
       <p className="text-[16px] leading-relaxed mb-3">{chu('HUONG_DAN')}</p>
-      <div role="group" aria-label={chu('NHAN_LOI_GOI')} className="luoi-o mb-4">
+      {/* Đã chọn xưng "bạn" thì lời gọi theo luôn, không hỏi lại "bác" hay "cô chú". */}
+      {docXungHo() === 'bac' && <div role="group" aria-label={chu('NHAN_LOI_GOI')} className="luoi-o mb-4">
         {(['bac', 'co_chu'] as LoiGoi[]).map((g) => (
           <button key={g} type="button" aria-pressed={chon.loiGoi === g} onClick={() => dat({ ...chon, loiGoi: g })} className={`${NUT} ${mau(chon.loiGoi === g)}`}>
             <Volume2 size={22} aria-hidden="true" className="shrink-0" />{chu(`GOI_${g}`)}
           </button>
         ))}
-      </div>
+      </div>}
       {ds && ds.length > 1 && (
         <div role="group" aria-label={chu('NHAN_GIONG')} className="luoi-o">
           {ds.map((g, i) => {

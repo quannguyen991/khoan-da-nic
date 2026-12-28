@@ -55,7 +55,7 @@ import {
   MessagesSquare, BookUser
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { translations, Lang, t as translate } from './i18n';
+import { translations, Lang, t as translate, tTieuDe } from './i18n';
 /**
  * §HĐ luật 1 và 2 — MÃ → CHỮ chỉ đi qua tệp này.
  * Backend trả ENUM và MÃ; chữ tiếng Việt / tiếng Anh nằm ở `catalog.ts`, và
@@ -294,6 +294,7 @@ function KhungTaiTre({ t, children }: { t: any; children: React.ReactNode }) {
 import { EMERGENCY_NUMBERS } from './data/so-khan-cap';
 import { CapCuu60Phut } from './components/CapCuu60Phut';
 import { CAP_CUU, chuTienIch } from './catalog-tien-ich';
+import { xungHo, docXungHo, luuXungHo, type KieuXungHo } from './lib/xung-ho';
 
 export type ViewState = 'intro' | 'home' | 'voice' | 'learn' | 'profile' | 'settings' | 'history' | 'family' | 'search' | 'login' | 'add_family' | 'warning' | 'guardian' | 'account' | 'privacy' | 'notifications' | 'device_data' | 'hoi_nhanh' | 'mat_khau_gia_dinh' | 'quy_tac_gia_dinh' | 'ho_so_vu_viec' | 'ho_so_72h_xuat' | 'kiem_tra_truoc_khi_di' | 'ra_da_thu_doan' | 'cong_dong' | 'doi_phan_ung' | 'so_ngan_hang' | 'theo_doi_72h' | 'tro_ly' | 'ghep_con_chau' | 'con_cai_giup' | 'chia_khoa' | 'ngan_hang_mo_phong' | 'trung_tam_bao_ve' | 'cuu_giu' | 'thoat_an_toan' | 'ban_phim' | 'gop_y' | 'thu_ky' | 'phong_thu_bgk' | 'the_binh_tinh' | 'soi_anh' | 'cap_cuu_60' | 'quet_qr' | 'tien_ich' | 'so_tin_cay' | 'the_nhanh' | 'soi_link';
 
@@ -891,7 +892,7 @@ export default function App() {
               ? '🛡️ Khoan Đã: Chạm để vào ứng dụng kiểm tra'
               : '🛡️ Khoan Đã: Trợ lý an toàn luôn túc trực';
           const body = type === 'danger'
-            ? 'Bác nghi ngờ cuộc gọi hoặc bị giục chuyển tiền? Chạm vào đây để vào Cảnh giác an toàn 60s ngay!'
+            ? xungHo('Bác nghi ngờ cuộc gọi hoặc bị giục chuyển tiền? Chạm vào đây để vào Cảnh giác an toàn 60s ngay!')
             : type === 'app'
               ? 'Chạm để mở ứng dụng Khoan Đã: quét ảnh, kiểm tra cuộc gọi và hỏi trợ lý AI.'
               : 'Thông báo thường trực: Chạm để vào ứng dụng kiểm tra hoặc kích hoạt cảnh giác khẩn cấp.';
@@ -3997,7 +3998,7 @@ function VoiceView({
                 : message.role === 'user'
                 ? 'bg-[#ede9fe] border-[#c4b5fd] text-[#321379] rounded-br-md'
                 : 'bg-white/85 border-white text-[#321379] rounded-bl-md'}`}>
-                {message.role === 'assistant' && message.text === 'Cháu nghe đây ạ, Bác cứ kể nhé.' ? t(message.text) : message.text}
+                {message.role === 'assistant' && message.text === 'Cháu nghe đây ạ, Bác cứ kể nhé.' ? t(message.text) : message.role === 'assistant' ? xungHo(message.text) : message.text}
               </div>
             </div>
           ))}
@@ -4351,7 +4352,7 @@ function HistoryView({
 
                 <div className="flex-1 min-w-0">
                   <h3 className="font-bold text-[#1e1b4b] text-[14px] leading-snug truncate mb-1 group-hover:text-[#7e22ce] transition-colors">
-                    {t(item.title) || item.title}
+                    {tTieuDe(item.title, lang)}
                   </h3>
                   <div className="flex items-center gap-1.5">
                     {/*
@@ -4510,11 +4511,11 @@ function FamilyView({
                 </button>
               );
               return (
-                <div key={member.id} className="kinh rounded-[26px] p-3.5 flex flex-col sm:flex-row sm:items-center gap-3">
-                  <div className="flex items-start gap-2 flex-1 min-w-0">
+                <div key={member.id} className="kinh rounded-[26px] p-3.5 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
+                  <div className="flex items-start gap-2 flex-1 min-w-0 sm:basis-[12.5rem]">
                     <div className="flex-1 min-w-0">
                       <h3 className="font-bold text-[#1e1b4b] text-[17px] leading-snug">{member.name}</h3>
-                      <p className="text-purple-700 font-semibold text-[14px] mt-0.5">{t(member.relation) || member.relation} • {member.phone || '0988 *** 888'}</p>
+                      <p className="text-purple-700 font-semibold text-[14px] mt-0.5">{t(member.relation) || member.relation} • {member.phone || t('Chưa có số')}</p>
                     </div>
                     {nutXoa('flex sm:hidden -mt-1 -mr-1')}
                   </div>
@@ -6200,6 +6201,17 @@ function SettingsView({
               <button type="button" aria-pressed={lang === 'vi'} onClick={() => setLang('vi')} className={nutChon(lang === 'vi')}>{t("nhan_tieng_viet")}</button>
               <button type="button" aria-pressed={lang === 'en'} onClick={() => setLang('en')} className={nutChon(lang === 'en')}>{t("nhan_english")}</button>
             </div>
+            {/* Cách xưng hô chỉ có nghĩa trong tiếng Việt. Bảng chữ dựng lúc nạp trang nên chọn xong thì nạp lại. */}
+            {lang === 'vi' && (
+              <>
+                <h3 className="mt-2 text-[1.0625rem] font-bold text-[color:var(--color-ink)]">{t('Cách xưng hô')}</h3>
+                <div role="group" aria-label={t('Cách xưng hô')} className="flex gap-1 rounded-full bg-[#e9ddff]/80 p-1.5">
+                  {([['bac', 'Bác – cháu'], ['ban', 'Bạn – Khoan Đã']] as const).map(([kieu, nhan]) => (
+                    <button key={kieu} type="button" aria-pressed={docXungHo() === kieu} onClick={() => { if (docXungHo() !== kieu) { luuXungHo(kieu); window.location.reload(); } }} className={nutChon(docXungHo() === kieu)}>{t(nhan)}</button>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
           {/*
             ⚠️ MỘT CÔNG TẮC, KHÔNG PHẢI HAI — gộp 17/9/2026: bật lên là vừa có màn mấy nút to,
@@ -6353,10 +6365,17 @@ function IntroView({
     }
   };
 
-  const handleSelectRole = (role: 'elder' | 'guardian') => {
+  const handleSelectRole = (role: 'elder' | 'guardian', kieu: KieuXungHo = 'bac') => {
     if (setUserRole) setUserRole(role);
     setShowRoleModal(false);
     danhDauDaXem();
+    if (kieu !== docXungHo()) {
+      // Chữ dựng lúc nạp trang, nên đổi cách xưng hô thì vào lại từ đầu với vai vừa chọn.
+      try { localStorage.setItem('khoan_da_user_role', role); } catch { /* bị chặn thì chỉ không nhớ */ }
+      luuXungHo(kieu);
+      window.location.replace('/');
+      return;
+    }
     if (role === 'guardian') {
       setView('guardian');
     }
@@ -6398,17 +6417,24 @@ function IntroView({
               <h3 className="text-[1.5rem] font-bold text-[#2b1064] mb-5">{t("Ai đang dùng máy này?")}</h3>
 
               <div className="w-full space-y-3 mb-4">
+                <button type="button" onClick={() => handleSelectRole('elder', 'ban')} data-vai-tro="nut-chinh" className="nut-trang flex w-full items-center gap-4 rounded-[30px] p-4 text-left">
+                  <span className="giot h-14 w-14" aria-hidden="true"><User size={28} /></span>
+                  <span className="flex-1">
+                    <span className="block text-[1.25rem] font-bold">{t('Dùng cho mình')}</span>
+                    <span className="block text-[15px] font-semibold">{t('Kiểm tin nhắn, cuộc gọi, đường link lạ')}</span>
+                  </span>
+                </button>
                 <button type="button" onClick={() => handleSelectRole('elder')} data-vai-tro="nut-chinh" className="nut-tim flex w-full items-center gap-4 rounded-[30px] p-4 text-left">
                   <span className="giot h-14 w-14" aria-hidden="true"><HeartHandshake size={28} /></span>
                   <span className="flex-1">
-                    <span className="block text-[1.25rem] font-bold">{t("Bác / bố mẹ")}</span>
-                    <span className="block text-[15px] font-semibold">{t("Chữ to, dễ bấm")}</span>
+                    <span className="block text-[1.25rem] font-bold">{t('Ông bà, bố mẹ')}</span>
+                    <span className="block text-[15px] font-semibold">{t('Chữ to, xưng bác cháu')}</span>
                   </span>
                 </button>
                 <button type="button" onClick={() => handleSelectRole('guardian')} data-vai-tro="nut-chinh" className="nut-trang flex w-full items-center gap-4 rounded-[30px] p-4 text-left">
                   <span className="giot h-14 w-14" aria-hidden="true"><ShieldCheck size={28} /></span>
                   <span className="flex-1">
-                    <span className="block text-[1.25rem] font-bold">{t("Con cháu")}</span>
+                    <span className="block text-[1.25rem] font-bold">{t('Tôi lo cho bố mẹ')}</span>
                     <span className="block text-[15px] font-semibold">{t("Trông chừng giúp bố mẹ")}</span>
                   </span>
                 </button>
@@ -7176,7 +7202,7 @@ function LoginView({
             selectedRole === 'elder' ? 'nut-tim' : 'text-[#3b1a78]'
           }`}
         >
-          <span>{t("Bác / bố mẹ")}</span>
+          <span>{t('Dùng cho mình')}</span>
         </button>
         <button
           type="button"
@@ -7757,18 +7783,18 @@ export function WarningView({
     ? (isEn ? 'This could not be sent for checking.' : 'Nội dung này chưa gửi đi kiểm được.')
     : nhanChu
       ? `${isEn ? 'Result' : 'Kết quả'}: ${nhanChu}.`
-      : (isEn ? 'Pause for sixty seconds.' : 'Bác dừng lại sáu mươi giây.');
+      : (isEn ? 'Pause for sixty seconds.' : xungHo('Bác dừng lại sáu mươi giây.'));
 
   const phanKhuyen = laChuaThay
     ? (isEn
       ? 'Please still do not read out any code and do not transfer money.'
-      : 'Bác vẫn đừng đọc mã nào và đừng chuyển tiền.')
+      : xungHo('Bác vẫn đừng đọc mã nào và đừng chuyển tiền.'))
     : (isEn
       ? 'Do not transfer money and do not read out any code. Please call your family.'
-      : 'Bác đừng chuyển tiền và đừng đọc mã nào. Bác gọi cho con cháu nhé.');
+      : xungHo('Bác đừng chuyển tiền và đừng đọc mã nào. Bác gọi cho con cháu nhé.'));
 
   const phanChuaKiem = chuaKiem.length > 0
-    ? ` ${isEn ? 'What I could not check' : 'Những thứ cháu chưa kiểm được'}: ${chuaKiem.join('. ')}.`
+    ? ` ${isEn ? 'What I could not check' : xungHo('Những thứ cháu chưa kiểm được')}: ${chuaKiem.join('. ')}.`
     : '';
   const phanLech = lechSo.lech.length ? ` ${cauDocLech(lechSo.lech, lang)} ${chuTienIch(SO_TIN_CAY, 'LECH_VIEC', lang)}` : '';
   const cauDayDu = `${phanDau}${phanLech} ${phanKhuyen}${phanChuaKiem}`;

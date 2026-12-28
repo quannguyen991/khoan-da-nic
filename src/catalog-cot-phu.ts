@@ -6,9 +6,10 @@
  * Luật như `catalog.ts`: đủ hai ngôn ngữ, không nhãn "an toàn", không hứa, không trách.
  */
 import type { Lang } from './i18n';
+import { xungHo } from './lib/xung-ho';
 
 type Cap = { vi: string; en: string };
-const c = (vi: string, en: string): Cap => ({ vi, en });
+const c = (vi: string, en: string): Cap => ({ vi: xungHo(vi), en });
 
 export const COT_PHU_TEN = c('Bác nên biết', 'Good to know');
 

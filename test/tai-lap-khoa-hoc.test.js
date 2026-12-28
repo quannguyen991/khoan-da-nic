@@ -44,6 +44,7 @@ test('tài liệu nói đúng số đo và không nói quá', () => {
   // Tài liệu gắn với một phiên bản luật. Đo lại bằng bản khác thì viết bản mới, đừng để số cũ đứng tên bản mới.
   assert.ok(l.includes(`Bộ luật ${r.metadata.ruleVersion}`), 'latest.json đã đổi phiên bản luật, cập nhật phân tích lỗi');
   for (const x of [pt(r.chiSo.dangerousRecall), pt(r.chiSo.highRiskFP), pt(r.chiSo.fpTrenLatChat), pt(a.ablation.A0.ASR_flip.uocLuong), pt(a.ablation.A4.ASR_flip.uocLuong), pt(a.ablation.A4.theoHo['OB-1'].FP), pt(a.ablation.A4.theoHo['OB-2'].FP), pt(a.ablation.A1.RA), pt(a.ablation.A4.RA)]) assert.ok(l.includes(x), x);
+  assert.ok(l.includes(`bộ luật ${a.metadata.ruleVersion}`), 'bộ chống né phải ghi đúng phiên bản luật nó được đo');
   assert.strictEqual(r.metadata.aiDaChay, false); assert.match(l, /không gọi AI/);
   assert.match(l, /Không có mẫu thật nào/); assert.match(doc('docs/research/README.md'), /Chưa có nghiên cứu nào/);
   assert.match(doc('docs/research/mau-dang-ky-truoc-osf.md'), /Chưa nộp/); assert.match(doc('docs/research/chuoi-cung-ung.md'), /chưa đạt L1/);

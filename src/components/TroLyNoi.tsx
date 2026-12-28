@@ -26,6 +26,7 @@ import { motion } from 'framer-motion';
 import { Mic, ArrowLeft, ShieldAlert, Loader2, Send, Image as ImageIcon } from 'lucide-react';
 import { api } from '../api-goc';
 import { docTo, dungDocTo } from '../native';
+import { xungHo } from '../lib/xung-ho';
 import { QuaCauNoi } from './QuaCauNoi';
 
 type Luot = { vai: 'bac' | 'chau'; noiDung: string };
@@ -144,7 +145,7 @@ export function TroLyNoi({
       const data = await res.json();
       if (!conSong.current) return;
 
-      const loiDap = String(data?.loiDap || '').trim();
+      const loiDap = xungHo(String(data?.loiDap || '').trim());
       if (!loiDap) throw new Error('rong');
 
       setLichSu((cu) => [...cu, { vai: 'chau', noiDung: loiDap }]);

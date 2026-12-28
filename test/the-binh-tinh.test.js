@@ -11,7 +11,7 @@ const GOC = path.join(__dirname, '..');
 const doc = (p) => fs.readFileSync(path.join(GOC, p), 'utf8');
 
 function napTs(tep) {
-  const { code } = require('esbuild').transformSync(doc(tep), { loader: 'ts', format: 'cjs' });
+  const { text: code } = require('esbuild').buildSync({ entryPoints: [path.join(GOC, tep)], bundle: true, format: 'cjs', write: false }).outputFiles[0];
   const m = { exports: {} };
   new Function('module', 'exports', 'require', code)(m, m.exports, require);
   return m.exports;

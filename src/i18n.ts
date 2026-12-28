@@ -1,3 +1,5 @@
+import { xungHo } from './lib/xung-ho';
+
 export type Lang = 'vi' | 'en';
 
 export const translations: Record<Lang, Record<string, string>> = {
@@ -1480,6 +1482,22 @@ export const translations: Record<Lang, Record<string, string>> = {
     "Ẩn hướng dẫn": "Ẩn hướng dẫn",
     "Đã hiểu, ẩn đi": "Đã hiểu, ẩn đi",
     "Tôi là bác / bố mẹ": "Tôi là bác / bố mẹ",
+    "Tôi dùng cho mình": "Tôi dùng cho mình",
+    "Dùng cho mình": "Dùng cho mình",
+    "Kiểm tin nhắn, cuộc gọi, đường link lạ": "Kiểm tin nhắn, cuộc gọi, đường link lạ",
+    "Ông bà, bố mẹ": "Ông bà, bố mẹ",
+    "Chữ to, xưng bác cháu": "Chữ to, xưng bác cháu",
+    "Các trang thông tin": "Các trang thông tin",
+    "Giới thiệu": "Giới thiệu",
+    "Số liệu thật": "Số liệu thật",
+    "Trợ giúp": "Trợ giúp",
+    "Tình trạng hệ thống": "Tình trạng hệ thống",
+    "Vừa lên báo": "Vừa lên báo",
+    "Tin thật, bấm để đọc bài gốc.": "Tin thật, bấm để đọc bài gốc.",
+    "Tôi lo cho bố mẹ": "Tôi lo cho bố mẹ",
+    "Cách xưng hô": "Cách xưng hô",
+    "Bác – cháu": "Bác – cháu",
+    "Bạn – Khoan Đã": "Bạn – Khoan Đã",
     "Tôi là con cháu": "Tôi là con cháu",
     "Pause. Verify. Protect.": "Pause. Verify. Protect.",
     "Khoảng dừng 60 giây giữa bác và kẻ lừa đảo": "Khoảng dừng 60 giây giữa bác và kẻ lừa đảo",
@@ -3163,6 +3181,22 @@ export const translations: Record<Lang, Record<string, string>> = {
     "Ẩn hướng dẫn": "Hide guide",
     "Đã hiểu, ẩn đi": "Got it, hide",
     "Tôi là bác / bố mẹ": "I'm the parent",
+    "Tôi dùng cho mình": "It's for me",
+    "Dùng cho mình": "For me",
+    "Kiểm tin nhắn, cuộc gọi, đường link lạ": "Check strange messages, calls and links",
+    "Ông bà, bố mẹ": "Parent or grandparent",
+    "Chữ to, xưng bác cháu": "Large text, easy to tap",
+    "Các trang thông tin": "Information pages",
+    "Giới thiệu": "About",
+    "Số liệu thật": "Real figures",
+    "Trợ giúp": "Help",
+    "Tình trạng hệ thống": "System status",
+    "Vừa lên báo": "In the news",
+    "Tin thật, bấm để đọc bài gốc.": "Real headlines. Click to read the original.",
+    "Tôi lo cho bố mẹ": "I look out for my parents",
+    "Cách xưng hô": "How Khoan Đã addresses you",
+    "Bác – cháu": "Bác – cháu",
+    "Bạn – Khoan Đã": "Bạn – Khoan Đã",
     "Tôi là con cháu": "I'm their child or grandchild",
     "Pause. Verify. Protect.": "Pause. Verify. Protect.",
     "Khoảng dừng 60 giây giữa bác và kẻ lừa đảo": "A 60-second pause between your parent and a scammer",
@@ -3315,11 +3349,14 @@ export const t = (key: string, lang: Lang = 'vi'): string => {
   if (!key) return '';
   const langDict = translations[lang] || translations.vi;
   if (langDict && langDict[key]) {
-    return langDict[key];
+    return lang === 'en' ? langDict[key] : xungHo(langDict[key]);
   }
   if (lang === 'en' && translations.en[key]) {
     return translations.en[key];
   }
 
-  return key;
+  return lang === 'en' ? key : xungHo(key);
 };
+
+/** Tiêu đề một lượt kiểm có thể là tin người dùng dán vào: chỉ dịch khi nó là câu có sẵn của app. */
+export const tTieuDe = (s: string, lang: Lang = 'vi'): string => (translations[lang]?.[s] ? t(s, lang) : s);

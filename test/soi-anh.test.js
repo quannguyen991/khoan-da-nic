@@ -5,10 +5,10 @@ const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
-const { transformSync } = require('esbuild');
+const { buildSync } = require('esbuild');
 
 const doc = (p) => fs.readFileSync(path.join(__dirname, '..', p), 'utf8').replace(/\r\n/g, '\n');
-const nap = (p) => { const m = { exports: {} }; new Function('module', 'exports', 'require', transformSync(doc(p), { loader: 'ts', format: 'cjs' }).code)(m, m.exports, require); return m.exports; };
+const nap = (p) => { const m = { exports: {} }; new Function('module', 'exports', 'require', buildSync({ entryPoints: [require('node:path').join(__dirname, '..', p)], bundle: true, format: 'cjs', write: false }).outputFiles[0].text)(m, m.exports, require); return m.exports; };
 const K = nap('src/lib/kiem-anh.ts');
 const LUC = new Date(2026, 11, 27, 15, 0);          // Chủ nhật
 const ma = (...dong) => K.kiemChu(dong, LUC).mauThuan.map((x) => x.ma);

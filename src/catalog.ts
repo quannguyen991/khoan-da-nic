@@ -23,11 +23,13 @@
  * ⚠️ Tên thương hiệu "Khoan Đã" giữ nguyên tiếng Việt ở MỌI locale.
  */
 
+import { xungHo } from './lib/xung-ho';
+
 export type Lang = 'vi' | 'en';
 
 type Cap = { vi: string; en: string };
 
-const c = (vi: string, en: string): Cap => ({ vi, en });
+const c = (vi: string, en: string): Cap => ({ vi: xungHo(vi), en });
 
 // ═══════════════ Ba nhãn rủi ro — §4.1, nguyên văn ═══════════════
 
@@ -1400,6 +1402,7 @@ export const GIONG_DOC: Record<string, Cap> = {
   NHAN_LOI_GOI: c('Cháu gọi bác thế nào', 'How to greet you'),
   NHAN_GIONG: c('Giọng đọc của máy', 'Voices on this phone'),
   GOI_bac: c('Bác ơi, khoan đã.', 'Hold on a moment.'),
+  GOI_ban: c('Bạn ơi, khoan đã.', 'Hold on a moment.'),
   GOI_co_chu: c('Cô chú ơi, khoan đã.', 'Please wait, just a moment.'),
   CAU_THU: c('Mình gọi người thân hỏi trước rồi hãy làm nhé.', 'Let us call someone you trust before doing anything.'),
   GIONG_SO: c('Giọng {so}', 'Voice {so}'),

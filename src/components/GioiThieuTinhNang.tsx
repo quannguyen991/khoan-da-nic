@@ -5,8 +5,7 @@ import { BUOC_HD, GT, GT_HOI_DAP, GT_KHONG_LAM, GT_NHOM, doc } from '../catalog-
 import {
   Timer, ShieldCheck, PhoneCall, BellRing, KeyRound, Monitor, ScanText, WifiOff, ArrowRight, HelpCircle,
   MessageSquareWarning, Languages, HeartHandshake, ScrollText, ClipboardCheck, BookOpen, PhoneIncoming, QrCode, LifeBuoy,
-  Landmark, Printer, Megaphone, EyeOff, HandHeart,
-} from 'lucide-react';
+  Landmark, Printer, Megaphone, EyeOff, HandHeart, User } from 'lucide-react';
 
 /**
  * ══════ TRANG GIỚI THIỆU LẦN ĐẦU VÀO LINK — 29/11/2026 ══════
@@ -29,6 +28,7 @@ import {
  */
 
 import { ChonGiongDoc } from './ChonGiongDoc';
+import { doiSangBan, luuXungHo, type KieuXungHo } from '../lib/xung-ho';
 
 /** Lần đầu vào link: chưa chọn vai, chưa đăng nhập, không mở bằng lối tắt nào. */
 export function laLanDauVao(): boolean {
@@ -49,7 +49,8 @@ export function laLanDauVao(): boolean {
   }
 }
 
-function chonVai(vai: 'elder' | 'guardian') {
+function chonVai(vai: 'elder' | 'guardian', kieu: KieuXungHo = 'bac') {
+  luuXungHo(kieu);
   try {
     localStorage.setItem('khoan_da_user_role', vai);
     localStorage.setItem('daXemIntro', '1');
@@ -93,15 +94,29 @@ function NutVai({ t }: { t: (k: string) => string }) {
     <div className="flex flex-col gap-3 w-full max-w-[460px]">
       <button
         type="button"
-        onClick={() => chonVai('elder')}
+        onClick={() => chonVai('elder', 'ban')}
         className="nut-tim group w-full px-4 py-3.5 rounded-[30px] text-left flex items-center gap-4"
+      >
+        <span className="giot h-14 w-14">
+          <User className="w-6 h-6" aria-hidden="true" />
+        </span>
+        <span className="flex-1 min-w-0">
+          <span className="block text-[1.1875rem] font-bold">{t('Tôi dùng cho mình')}</span>
+          <span className="block text-[15px] font-semibold">{t('Kiểm tin nhắn, cuộc gọi, đường link lạ')}</span>
+        </span>
+        <ArrowRight className="w-6 h-6 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        onClick={() => chonVai('elder')}
+        className="nut-trang group w-full px-4 py-3.5 rounded-[30px] text-left flex items-center gap-4"
       >
         <span className="giot h-14 w-14">
           <HeartHandshake className="w-6 h-6" aria-hidden="true" />
         </span>
         <span className="flex-1 min-w-0">
-          <span className="block text-[1.1875rem] font-bold">{t('Tôi là bác / bố mẹ')}</span>
-          <span className="block text-[15px] font-semibold">{t('Chữ to, dễ bấm')}</span>
+          <span className="block text-[1.1875rem] font-bold">{t('Ông bà, bố mẹ')}</span>
+          <span className="block text-[15px] font-semibold">{t('Chữ to, xưng bác cháu')}</span>
         </span>
         <ArrowRight className="w-6 h-6 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
       </button>
@@ -114,7 +129,7 @@ function NutVai({ t }: { t: (k: string) => string }) {
           <Monitor className="w-6 h-6" aria-hidden="true" />
         </span>
         <span className="flex-1 min-w-0">
-          <span className="block text-[1.1875rem] font-bold">{t('Tôi là con cháu')}</span>
+          <span className="block text-[1.1875rem] font-bold">{t('Tôi lo cho bố mẹ')}</span>
           <span className="block text-[15px] font-semibold">{t('Trông chừng giúp bố mẹ')}</span>
         </span>
         <ArrowRight className="w-6 h-6 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
@@ -163,7 +178,8 @@ export function GioiThieuTinhNang() {
     try { localStorage.setItem('lang', lang); } catch { /* không sao */ }
     document.documentElement.lang = lang;
   }, [lang]);
-  const t = (k: string) => dich(k, lang);
+  // Lúc này app chưa biết ai đang đọc, nên nói với "bạn"; chọn xong ở dưới mới xưng theo người dùng.
+  const t = (k: string) => (lang === 'vi' ? doiSangBan(dich(k, lang)) : dich(k, lang));
 
   return (
     <div className="h-[100dvh] overflow-y-auto nen-kinh text-[#1e1b4b]">

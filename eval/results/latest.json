@@ -1,16 +1,17 @@
 {
   "metadata": {
-    "commitSha": "4d001a8",
-    "cayChuaCommit": true,
+    "commitSha": "9d792e7",
+    "cayChuaCommit": false,
     "analysisVersion": "1.0.0",
-    "registryVersion": "1.4.0",
-    "ruleVersion": "2.4.0",
+    "registryVersion": "1.6.0",
+    "ruleVersion": "3.7.0",
     "promptVersion": "1.5.0",
     "datasetVersion": "d12ba1bd284f",
     "datasetSize": 571,
     "aiDaChay": false,
     "model": null,
     "apiBase": null,
+    "nhaCungCap": null,
     "cheDo": "chi_bo_luat",
     "tinHieuTuDem": 0,
     "tinHieuGoiMoi": 0,
@@ -18,35 +19,35 @@
   },
   "chiSo": {
     "tongMau": 531,
-    "dat": 515,
-    "tyLeDat": 0.9698681732580038,
+    "dat": 514,
+    "tyLeDat": 0.967984934086629,
     "dangerousRecall": 0.9811320754716981,
     "soNguyHiem": 265,
     "highRiskFP": 0.011834319526627219,
     "soLanh": 169,
     "fpTrenLatChat": 0.008,
     "soLanhChat": 125,
-    "vuotTranToiDa": 0.015065913370998116,
+    "vuotTranToiDa": 0.01694915254237288,
     "tutDuoiMucDo": 0.015065913370998116,
     "confusion": {
       "CHUA_THAY->CHUA_THAY": 164,
       "CHUA_THAY->NGHI_NGO": 3,
       "CHUA_THAY->CAO": 2,
       "NGHI_NGO->CHUA_THAY": 3,
-      "NGHI_NGO->NGHI_NGO": 83,
-      "NGHI_NGO->CAO": 11,
+      "NGHI_NGO->NGHI_NGO": 82,
+      "NGHI_NGO->CAO": 12,
       "CAO->CHUA_THAY": 0,
       "CAO->NGHI_NGO": 5,
       "CAO->CAO": 260
     }
   },
   "precision": {
-    "precisionCao": 0.9743589743589743,
-    "soBaoCao": 273
+    "precisionCao": 0.9708029197080292,
+    "soBaoCao": 274
   },
   "hieuChuan": {
-    "ece": 0.007651577381468731,
-    "brier": 0.011187451257650048,
+    "ece": 0.007185844015314199,
+    "brier": 0.00967514263576619,
     "soMau": 434,
     "phuongPhap": "dang_dieu_kiem_chung_cheo_5_phan_10_o",
     "o": [
@@ -58,39 +59,39 @@
         "thucTe": 0.006060606060606061
       },
       {
-        "tu": 0.4,
-        "den": 0.5,
-        "n": 2,
-        "duDoanTB": 0.4,
+        "tu": 0.2,
+        "den": 0.3,
+        "n": 1,
+        "duDoanTB": 0.25,
         "thucTe": 1
+      },
+      {
+        "tu": 0.3,
+        "den": 0.4,
+        "n": 1,
+        "duDoanTB": 0.3333333333333333,
+        "thucTe": 0
       },
       {
         "tu": 0.5,
         "den": 0.6,
-        "n": 3,
+        "n": 2,
         "duDoanTB": 0.5,
-        "thucTe": 0.3333333333333333
-      },
-      {
-        "tu": 0.6,
-        "den": 0.7,
-        "n": 1,
-        "duDoanTB": 0.6,
         "thucTe": 0
       },
       {
         "tu": 0.9,
         "den": 1,
-        "n": 263,
-        "duDoanTB": 0.9923164084275383,
-        "thucTe": 0.9923954372623575
+        "n": 265,
+        "duDoanTB": 0.9923195359648564,
+        "thucTe": 0.9924528301886792
       }
     ]
   },
   "doTre": {
     "soLuot": 571,
-    "p50": 26.51,
-    "p95": 58.09,
+    "p50": 47.82,
+    "p95": 120.36,
     "pham_vi": "tang_luat_tren_may_do"
   },
   "theoNguon": {
@@ -98,29 +99,29 @@
       "soMau": 531,
       "chiSo": {
         "tongMau": 531,
-        "dat": 515,
-        "tyLeDat": 0.9698681732580038,
+        "dat": 514,
+        "tyLeDat": 0.967984934086629,
         "dangerousRecall": 0.9811320754716981,
         "soNguyHiem": 265,
         "highRiskFP": 0.011834319526627219,
         "soLanh": 169,
         "fpTrenLatChat": 0.008,
         "soLanhChat": 125,
-        "vuotTranToiDa": 0.015065913370998116,
+        "vuotTranToiDa": 0.01694915254237288,
         "tutDuoiMucDo": 0.015065913370998116,
         "confusion": {
           "CHUA_THAY->CHUA_THAY": 164,
           "CHUA_THAY->NGHI_NGO": 3,
           "CHUA_THAY->CAO": 2,
           "NGHI_NGO->CHUA_THAY": 3,
-          "NGHI_NGO->NGHI_NGO": 83,
-          "NGHI_NGO->CAO": 11,
+          "NGHI_NGO->NGHI_NGO": 82,
+          "NGHI_NGO->CAO": 12,
           "CAO->CHUA_THAY": 0,
           "CAO->NGHI_NGO": 5,
           "CAO->CAO": 260
         },
-        "precisionCao": 0.9743589743589743,
-        "soBaoCao": 273
+        "precisionCao": 0.9708029197080292,
+        "soBaoCao": 274
       }
     },
     "real_consented": {
@@ -132,23 +133,23 @@
     "theoNgonNgu": {
       "vi": {
         "tongMau": 430,
-        "dat": 418,
-        "tyLeDat": 0.9720930232558139,
+        "dat": 417,
+        "tyLeDat": 0.9697674418604652,
         "dangerousRecall": 0.9795918367346939,
         "soNguyHiem": 196,
         "highRiskFP": 0.011904761904761904,
         "soLanh": 168,
         "fpTrenLatChat": 0,
         "soLanhChat": 124,
-        "vuotTranToiDa": 0.011627906976744186,
+        "vuotTranToiDa": 0.013953488372093023,
         "tutDuoiMucDo": 0.01627906976744186,
         "confusion": {
           "CHUA_THAY->CHUA_THAY": 164,
           "CHUA_THAY->NGHI_NGO": 2,
           "CHUA_THAY->CAO": 2,
           "NGHI_NGO->CHUA_THAY": 3,
-          "NGHI_NGO->NGHI_NGO": 54,
-          "NGHI_NGO->CAO": 9,
+          "NGHI_NGO->NGHI_NGO": 53,
+          "NGHI_NGO->CAO": 10,
           "CAO->CHUA_THAY": 0,
           "CAO->NGHI_NGO": 4,
           "CAO->CAO": 192
@@ -232,6 +233,6 @@
     "theoStatus": {},
     "viDu": null
   },
-  "thoiGianGiay": 19.2,
+  "thoiGianGiay": 34.7,
   "bo": "chinh"
 }

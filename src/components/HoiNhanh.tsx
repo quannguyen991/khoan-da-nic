@@ -28,6 +28,7 @@ import { useDocToMotLan } from '../lib/doc-to-mot-lan';
 import { chonViecAnToan, cauLenhNgan } from '../lib/viec-an-toan-tiep-theo';
 import { goiDienThoai } from '../native';
 import { HoiCon, type ApiHoiCon } from './HoiCon';
+import { xungHo } from '../lib/xung-ho';
 
 /**
  * §15.11.1 — BỘ HỎI NHANH LÚC ĐANG BỊ GỌI.
@@ -338,7 +339,7 @@ export function HoiNhanhView({ setView, t, lang = 'vi', onTriggerEmergency, fami
           >
             {khongGoiDuoc
               ? tra(
-                { MAT_KET_NOI: { vi: 'Cháu chưa gửi đi kiểm được', en: 'I could not send this to be checked' } },
+                { MAT_KET_NOI: { vi: xungHo('Cháu chưa gửi đi kiểm được'), en: 'I could not send this to be checked' } },
                 'MAT_KET_NOI',
                 lang,
               )
@@ -349,7 +350,7 @@ export function HoiNhanhView({ setView, t, lang = 'vi', onTriggerEmergency, fami
             <p className="text-[16px] text-white leading-relaxed font-medium">
               {lang === 'en'
                 ? 'The network did not go through, so nothing was checked. While it is unclear, please hang up and call your family yourself.'
-                : 'Mạng không đi được nên chưa có gì được kiểm cả. Trong lúc chưa rõ, bác cúp máy rồi tự gọi cho con cháu nhé.'}
+                : xungHo('Mạng không đi được nên chưa có gì được kiểm cả. Trong lúc chưa rõ, bác cúp máy rồi tự gọi cho con cháu nhé.')}
             </p>
           ) : (
             /*
@@ -359,13 +360,13 @@ export function HoiNhanhView({ setView, t, lang = 'vi', onTriggerEmergency, fami
             */
             laCao ? (
               <p className="text-[22px] font-black text-white leading-snug">
-                {lang === 'en' ? 'Please hang up now.' : 'Bác cúp máy ngay nhé.'}
+                {lang === 'en' ? 'Please hang up now.' : xungHo('Bác cúp máy ngay nhé.')}
               </p>
             ) : (
               <p className="text-[16px] text-white/95 leading-relaxed font-medium">
                 {lang === 'en'
                   ? 'Do not transfer money and do not read out any code. Hang up and call your family yourself.'
-                  : 'Bác đừng chuyển tiền và đừng đọc mã nào. Cúp máy rồi tự gọi cho con cháu.'}
+                  : xungHo('Bác đừng chuyển tiền và đừng đọc mã nào. Cúp máy rồi tự gọi cho con cháu.')}
               </p>
             )
           )}
@@ -435,7 +436,7 @@ export function HoiNhanhView({ setView, t, lang = 'vi', onTriggerEmergency, fami
             <div className="flex items-center gap-2 mb-2">
               <EyeOff size={24} aria-hidden="true" className="shrink-0" />
               <span className="text-[25px] font-black leading-tight">
-                {lang === 'en' ? 'What I could NOT check' : 'Những thứ cháu CHƯA kiểm được'}
+                {lang === 'en' ? 'What I could NOT check' : xungHo('Những thứ cháu CHƯA kiểm được')}
               </span>
             </div>
             <ul className="flex flex-col gap-1.5">

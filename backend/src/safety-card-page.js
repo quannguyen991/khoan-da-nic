@@ -42,7 +42,7 @@ const CHU = {
       + 'Chỗ nào chưa chạy phép đo, chúng tôi ghi thẳng là chưa đo — không điền con số '
       + 'mục tiêu vào cho đẹp.',
     canDocTruoc: 'Cần đọc trước:',
-    hKetQua: 'Kết quả — đường “bác dán nội dung vào ô kiểm tra”',
+    hKetQua: 'Khi bạn dán nội dung vào ô kiểm tra',
     thChiSo: 'Chỉ số',
     thMucTieu: 'Mục tiêu',
     thDaDo: 'Đã đo',
@@ -52,7 +52,7 @@ const CHU = {
 
     hTangQuet: 'Kết quả — đường “tự quét tin nhắn đến”',
     tangQuetMoDau: 'Đây là nửa thứ hai của sản phẩm: máy đọc thông báo tin nhắn đến và '
-      + 'tự cảnh báo, bác không phải bấm gì. Nó chạy bằng luật cứng, <strong>không gọi AI '
+      + 'tự cảnh báo, bạn không phải bấm gì. Nó chạy bằng luật cứng, <strong>không gọi AI '
       + 'và không cần mạng</strong>. Hai bảng dưới đây đo cùng một bộ luật trên hai bộ mẫu '
       + 'khác nhau, và khoảng cách giữa chúng mới là điều đáng đọc.',
     thBoMau: 'Bộ mẫu',
@@ -84,8 +84,9 @@ const CHU = {
     dPhienBan: 'Phiên bản bộ luật',
 
     hNguonDo: 'Phép đo này lấy từ đâu',
-    dCommit: 'Commit',
-    dBoDuLieu: 'Bộ dữ liệu',
+    dCommit: 'Mã nguồn lúc đo',
+    cheDo: { chi_bo_luat: 'chỉ chạy bộ luật' },
+    dBoDuLieu: 'Bộ mẫu',
     dMau: 'mẫu',
     dCheDo: 'Chế độ',
     dModel: 'Model',
@@ -147,7 +148,8 @@ const CHU = {
     dPhienBan: 'Rule engine version',
 
     hNguonDo: 'Where this measurement came from',
-    dCommit: 'Commit',
+    dCommit: 'Source version',
+    cheDo: { chi_bo_luat: 'rules only' },
     dBoDuLieu: 'Dataset',
     dMau: 'samples',
     dCheDo: 'Mode',
@@ -223,8 +225,7 @@ function khoiTangQuet(t, tq) {
   return `
 <h2>${esc(t.hTangQuet)}</h2>
 <p>${t.tangQuetMoDau}</p>
-${bangTangQuet(t, nho, nhanNho)}
-${lon ? bangTangQuet(t, lon, nhanLon) : ''}
+<div class="hai-bang"><div>${bangTangQuet(t, nho, nhanNho)}</div>${lon ? `<div>${bangTangQuet(t, lon, nhanLon)}</div>` : ''}</div>
 <section class="canh-bao"><strong>${esc(t.tangQuetCanhBao)}</strong>
 <ul>
 <li>${t.tqC1}</li>
@@ -302,7 +303,7 @@ ${khoiTangQuet(t, the.tangQuet)}
 ${n ? `<dl>
   <dt>${esc(t.dCommit)}</dt><dd><code>${esc(n.commitSha)}</code></dd>
   <dt>${esc(t.dBoDuLieu)}</dt><dd><code>${esc(n.datasetVersion)}</code> · ${n.datasetSize} ${esc(t.dMau)}</dd>
-  <dt>${esc(t.dCheDo)}</dt><dd>${esc(n.cheDo)}</dd>
+  <dt>${esc(t.dCheDo)}</dt><dd>${esc(t.cheDo[n.cheDo] || n.cheDo)}</dd>
   <dt>${esc(t.dModel)}</dt><dd>${n.model ? `<code>${esc(n.model)}</code>` : esc(t.khongGoiAi)}</dd>
 </dl>` : `<p class="ghi-chu">${t.chuaCoPhepDo}</p>`}
 

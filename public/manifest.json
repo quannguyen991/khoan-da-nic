@@ -27,7 +27,7 @@
   "display": "standalone",
   "orientation": "portrait",
   "scope": "/",
-  "description": "Ứng dụng trợ lý AI bảo vệ người cao tuổi và gia đình khỏi các cuộc gọi, tin nhắn và bẫy lừa đảo trên mạng.",
+  "description": "Dán tin nhắn lạ hoặc kể lại cuộc gọi, Khoan Đã chỉ ra dấu hiệu lừa đảo và nhắc dừng lại. Dùng cho mọi lứa tuổi.",
   "share_target": {
     "action": "/nhanh/chia-se",
     "method": "GET",

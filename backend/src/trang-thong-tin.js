@@ -19,6 +19,7 @@
 const { CSS, BT, EMAIL_LIEN_HE } = require('./trang-gioi-thieu');
 const { dungChanTrang, GOC_WEB, duong, duongNeo } = require('./chan-trang');
 const { RULE_VERSION } = require('./version');
+const { CHU_DU_LIEU, THAN_DU_LIEU, CSS_DU_LIEU, TEN_TRANG_DU_LIEU } = require('./trang-du-lieu');
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -29,7 +30,8 @@ const CHU = {
   vi: {
     nhayNoiDung: 'Bỏ qua, tới nội dung chính',
     menuNhan: 'Các trang',
-    menu: [['/gioi-thieu', 'Giới thiệu'], ['/kieu-lua', 'Kiểu lừa hay gặp'], ['/ve-chung-toi', 'Về Khoan Đã'], ['/cap-nhat', 'Có gì mới'], ['/lien-he', 'Liên hệ']],
+    menu: [['/gioi-thieu', 'Giới thiệu'], ['/kieu-lua', 'Kiểu lừa hay gặp'], ['/so-lieu', 'Số liệu'], ['/tro-giup', 'Trợ giúp'], ['/ve-chung-toi', 'Về Khoan Đã'], ['/lien-he', 'Liên hệ']],
+    menuMo: 'Mở danh sách trang',
     doiNgonNgu: 'English',
     doiNgonNguNhan: 'Xem trang này bằng tiếng Anh',
     veDau: 'Khoan Đã, về trang giới thiệu',
@@ -38,7 +40,7 @@ const CHU = {
       've-chung-toi': {
         ten: 'Về Khoan Đã',
         moTa: 'Khoan Đã do ai làm, làm vì điều gì, đã có gì và chưa có gì.',
-        dan: 'Kẻ lừa đảo qua điện thoại cần bố mẹ vội, và cần bố mẹ một mình. Khoan Đã giữ bố mẹ lại 60 giây và nhắc gọi một người nhà.',
+        dan: 'Kẻ lừa đảo cần bạn vội, và cần bạn một mình. Khoan Đã giữ bạn lại 60 giây và nhắc gọi một người tin cậy. Dự án bắt đầu từ chuyện bố mẹ bị gọi lừa, và nay làm cho mọi lứa tuổi.',
         linhVat: 2,
         aiTieuDe: 'Ai làm',
         ai: [
@@ -49,7 +51,7 @@ const CHU = {
         giu: [
           ['khien', 'Luật cố định chọn mức', 'AI chỉ chỉ ra dấu hiệu trong tin. Mức cảnh báo do một bộ luật viết sẵn quyết định, và AI không hạ được mức đó.'],
           ['mat', 'Nói cả phần chưa kiểm được', 'Ảnh không đọc được thì màn kết quả ghi rõ là chưa đọc được, bằng cỡ chữ của kết luận.'],
-          ['di', 'Luôn có lối ra', 'Màn cảnh báo nào cũng có nút để bố mẹ nói mình ổn và quay về.'],
+          ['di', 'Luôn có lối ra', 'Màn cảnh báo nào cũng có nút để bạn nói mình ổn và quay về.'],
           ['quangCao', 'Không quảng cáo', 'Không bán dữ liệu, không bảng điểm, không trò chơi để giữ người dùng.'],
         ],
         dauTieuDe: 'Dự án đang ở đâu',
@@ -62,7 +64,7 @@ const CHU = {
       'kieu-lua': {
         ten: 'Kiểu lừa hay gặp',
         moTa: 'Mười tám kiểu lừa đảo qua điện thoại và tin nhắn: câu kẻ gian hay nói, và điều đúng cần nhớ.',
-        dan: 'Bác đọc cùng con cháu một lần lúc thong thả. Mỗi ô có một câu kẻ gian hay nói và một điều đúng để nhớ.',
+        dan: 'Bạn đọc một lần lúc thong thả, rồi kể lại cho người nhà. Mỗi ô có một câu kẻ gian hay nói và một điều đúng để nhớ.',
         linhVat: 3,
         ghiMau: 'Câu mẫu do nhóm tự soạn, không chép từ tin của ai.',
         nhoTen: 'Điều đúng',
@@ -92,10 +94,10 @@ const CHU = {
             ['gia_danh_ho_tro_lay_lai_tien', 'Hứa lấy lại tiền đã mất', 'Bên em lấy lại được tiền bác bị lừa, bác đóng phí hồ sơ trước.'],
           ]],
         ],
-        baTen: 'Thấy giống, bác làm ba việc',
+        baTen: 'Thấy giống, bạn làm ba việc',
         ba: ['Cúp máy, hoặc thôi trả lời tin.', 'Khoan chuyển tiền, khoan đọc mã, khoan cài ứng dụng.', 'Gọi cho một người nhà bằng số đã lưu từ trước.'],
         roiTen: 'Lỡ chuyển tiền rồi',
-        roi: ['Gọi ngân hàng bằng số in sau thẻ, nhờ khoá thẻ, khoá ngân hàng số và tra soát.', 'Giữ lại tin nhắn, biên lai, số tài khoản bên nhận.', 'Báo công an nơi bác ở, hoặc gọi 113.', 'Ai hứa lấy lại tiền rồi đòi phí trước là đang lừa thêm lần nữa.'],
+        roi: ['Gọi ngân hàng bằng số in sau thẻ, nhờ khoá thẻ, khoá ngân hàng số và tra soát.', 'Giữ lại tin nhắn, biên lai, số tài khoản bên nhận.', 'Báo công an nơi bạn ở, hoặc gọi 113.', 'Ai hứa lấy lại tiền rồi đòi phí trước là đang lừa thêm lần nữa.'],
         roiGhi: 'Làm sớm thì ngân hàng và công an dễ xử lý hơn. Không ai hứa chắc lấy lại được tiền.',
         goiTen: 'Số để gọi',
         goi: [
@@ -159,6 +161,7 @@ const CHU = {
         hienApk: 'Bản Android đang phát',
         hienSo: 'Xem số đo của bộ luật',
         moc: [
+          ['29/12/2026', 'Dùng cho mọi lứa tuổi, có số liệu thật', '', ['Chọn được cách xưng hô: bác và cháu, hoặc bạn và Khoan Đã.', 'Trang Số liệu thật có nguồn, kèm tin mới trên báo.', 'Thêm trang Trợ giúp, Tình trạng hệ thống và Dùng được cho nhiều người.']],
           ['29/12/2026', 'Soi đường link, giao diện máy tính', '', ['Soi đường link: hỏi ba nơi giữ danh sách trang lừa, xem tuổi tên miền và chủ thật của địa chỉ.', 'Trang chủ, màn cảnh báo và các màn khác xếp lại cho màn hình lớn.', 'Thêm trang Kiểu lừa hay gặp, Về Khoan Đã, Điều khoản, Liên hệ.']],
           ['28/12/2026', 'Nhận ra tin lừa nước ngoài', '3.7.0', ['Bộ luật đọc sơ lược mười thứ tiếng, trong đó có tiếng Trung, Hàn, Nhật, Thái và Khmer.', 'Tin tiếng Việt gõ không dấu được đọc đúng nghĩa hơn.', 'Thêm mười hai dấu hiệu, bớt báo nhầm tin lành.']],
           ['27/12/2026', 'Quét mã QR và cấp cứu khi vừa bị lừa', '2.4.0', ['Đọc mã QR ngay trên máy, không tự mở đường dẫn.', 'Các bước cần làm trong giờ đầu sau khi lỡ chuyển tiền.', 'Soi ảnh biên lai để tìm chỗ mâu thuẫn.']],
@@ -183,7 +186,8 @@ const CHU = {
   en: {
     nhayNoiDung: 'Skip to main content',
     menuNhan: 'Pages',
-    menu: [['/gioi-thieu', 'Introduction'], ['/kieu-lua', 'Common scams'], ['/ve-chung-toi', 'About'], ['/cap-nhat', 'What is new'], ['/lien-he', 'Contact']],
+    menu: [['/gioi-thieu', 'Introduction'], ['/kieu-lua', 'Common scams'], ['/so-lieu', 'Figures'], ['/tro-giup', 'Help'], ['/ve-chung-toi', 'About'], ['/lien-he', 'Contact']],
+    menuMo: 'Open the list of pages',
     doiNgonNgu: 'Tiếng Việt',
     doiNgonNguNhan: 'Read this page in Vietnamese',
     veDau: 'Khoan Đã, go to the introduction',
@@ -192,7 +196,7 @@ const CHU = {
       've-chung-toi': {
         ten: 'About Khoan Đã',
         moTa: 'Who makes Khoan Đã, why, what exists today and what does not.',
-        dan: 'Phone scammers need your parents rushed, and they need them alone. Khoan Đã holds them for 60 seconds and prompts them to call family.',
+        dan: 'Scammers need you rushed, and they need you alone. Khoan Đã holds you for 60 seconds and prompts you to call someone you trust. It began with calls to our parents and is now for every age.',
         linhVat: 2,
         aiTieuDe: 'Who makes it',
         ai: [
@@ -203,7 +207,7 @@ const CHU = {
         giu: [
           ['khien', 'Fixed rules set the level', 'The AI only points out signals in a message. A written rule set decides the warning level, and the AI cannot lower it.'],
           ['mat', 'We say what was not checked', 'If a picture cannot be read, the result says so in the same text size as the verdict.'],
-          ['di', 'There is always a way out', 'Every warning screen has a button for your parents to say they are fine and go back.'],
+          ['di', 'There is always a way out', 'Every warning screen has a button to say you are fine and go back.'],
           ['quangCao', 'No ads', 'No data sales, no scores, no games to keep people coming back.'],
         ],
         dauTieuDe: 'Where the project stands',
@@ -313,6 +317,7 @@ const CHU = {
         hienApk: 'Android version available',
         hienSo: 'See how the rules measure',
         moc: [
+          ['29/12/2026', 'For every age, with real figures', '', ['In Vietnamese you can choose how Khoan Đã addresses you.', 'A Real figures page with sources and fresh headlines.', 'New pages: Help, System status and Accessibility.']],
           ['29/12/2026', 'Link checks and a computer layout', '', ['Check a link: three scam-site lists are asked, with the domain’s age and the real owner of the address.', 'Home, the warning screen and the rest are arranged for large screens.', 'New pages: Common scams, About, Terms and Contact.']],
           ['28/12/2026', 'Scam messages in other languages', '3.7.0', ['The rules take a first look at ten languages, including Chinese, Korean, Japanese, Thai and Khmer.', 'Vietnamese typed without accents is read more accurately.', 'Twelve new signals and fewer false alarms on harmless messages.']],
           ['27/12/2026', 'QR codes and first aid after a scam', '2.4.0', ['QR codes are read on the device and links are never opened.', 'Steps to take in the first hour after sending money.', 'Receipt pictures are checked for contradictions.']],
@@ -399,17 +404,22 @@ a.tt-so{display:inline-flex;align-items:center;min-height:var(--cham-chinh);text
 .tt-thu{font-weight:700;overflow-wrap:anywhere}
 `;
 
-const TEN_TRANG = ['kieu-lua', 've-chung-toi', 'cap-nhat', 'lien-he', 'dieu-khoan'];
+for (const l of ['vi', 'en']) Object.assign(CHU[l].trang, CHU_DU_LIEU[l]);
+
+const TEN_TRANG = ['kieu-lua', 've-chung-toi', 'cap-nhat', 'lien-he', 'dieu-khoan', ...TEN_TRANG_DU_LIEU];
 
 const o = (trong, lop = '') => `<div class="tt-o${lop}">${trong}</div>`;
 const ds = (muc, the = 'ul') => `<${the}>${muc.map((m) => `<li>${esc(m)}</li>`).join('')}</${the}>`;
-const khoi = (ten, trong) => `<section class="tt"><div class="khung">${ten ? `<h2>${esc(ten)}</h2>` : ''}${trong}</div></section>`;
+const khoi = (ten, trong, neo = '') => `<section class="tt"${neo ? ` id="${neo}"` : ''}><div class="khung">${ten ? `<h2>${esc(ten)}</h2>` : ''}${trong}</div></section>`;
+
+/** Điểm nhảy tới ba nhóm kiểu lừa; mục "Dùng cho ai" ở trang giới thiệu trỏ vào đây. */
+const NEO_NHOM_LUA = ['co-quan', 'nguoi-quen', 'tien'];
 
 const THAN = {
   've-chung-toi': (p) => khoi(p.giuTieuDe, `<div class="tt-luoi bon">${p.giu.map(([bt, ten, mo]) => o(`<span class="vong">${BT[bt]}</span><h3>${esc(ten)}</h3><p>${esc(mo)}</p>`)).join('')}</div>`)
     + khoi(p.dauTieuDe, `<div class="tt-luoi">${o(`<h3>${esc(p.coTen)}</h3>${ds(p.co.map((x) => x.replace('{luat}', RULE_VERSION)))}`)}${o(`<h3>${esc(p.chuaTen)}</h3>${ds(p.chua)}`)}${o(`<h3>${esc(p.aiTieuDe)}</h3>${p.ai.map((x) => `<p>${esc(x)}</p>`).join('')}`, ' tt-dam')}</div>`),
 
-  'kieu-lua': (p, l) => p.nhom.map(([ten, muc], i) => khoi(ten, `<div class="tt-luoi">${muc.map(([ho, dau, loi]) => o(`<h3>${esc(dau)}</h3><p class="loi">${esc(loi)}</p><p class="dung"><b>${esc(p.nhoTen)}</b>${esc(SU_THAT[ho][l === 'en' ? 1 : 0])}</p>`)).join('')}</div>${i === p.nhom.length - 1 ? `<p class="tt-ghi">${esc(p.ghiMau)}</p>` : ''}`)).join('')
+  'kieu-lua': (p, l) => p.nhom.map(([ten, muc], i) => khoi(ten, `<div class="tt-luoi">${muc.map(([ho, dau, loi]) => o(`<h3>${esc(dau)}</h3><p class="loi">${esc(loi)}</p><p class="dung"><b>${esc(p.nhoTen)}</b>${esc(SU_THAT[ho][l === 'en' ? 1 : 0])}</p>`)).join('')}</div>${i === p.nhom.length - 1 ? `<p class="tt-ghi">${esc(p.ghiMau)}</p>` : ''}`, NEO_NHOM_LUA[i])).join('')
     + `<section class="tt" id="lam-gi"><div class="khung"><div class="tt-luoi hai">${o(`<h2>${esc(p.baTen)}</h2>${ds(p.ba, 'ol')}`)}${o(`<h2>${esc(p.roiTen)}</h2>${ds(p.roi, 'ol')}<p>${esc(p.roiGhi)}</p>`, ' tt-dam')}</div></div></section>`
     + khoi(p.goiTen, `<div class="tt-luoi bon">${p.goi.map(([so, mo, tel]) => o(`${tel ? `<a class="tt-so" href="tel:${tel}">${so}</a>` : `<span class="tt-so">${so}</span>`}<p>${esc(mo)}</p>`)).join('')}</div><p class="tt-ghi">${esc(p.goiGhi)}</p>`),
 
@@ -422,12 +432,14 @@ const THAN = {
     + khoi('', `<div class="tt-luoi hai tt-moc">${p.moc.map(([ngay, ten, luat, muc]) => o(`<div class="hang"><time datetime="${ngay.split('/').reverse().join('-')}">${esc(ngay)}</time>${luat ? `<span class="luat">${esc(p.luatNhan)} ${esc(luat)}</span>` : ''}</div><h2 style="font-size:1.25rem;margin:0">${esc(ten)}</h2>${ds(muc)}`)).join('')}</div>`),
 
   404: () => '',
+  ...THAN_DU_LIEU,
 };
 
 /** Dữ liệu cho máy tìm kiếm. Là khối dữ liệu, không phải script chạy, nên CSP `script-src 'self'` không chặn. */
 const duLieuMayTim = (ten, p, l) => JSON.stringify({
   '@context': 'https://schema.org',
-  '@type': { 've-chung-toi': 'AboutPage', 'lien-he': 'ContactPage' }[ten] || 'WebPage',
+  '@type': { 've-chung-toi': 'AboutPage', 'lien-he': 'ContactPage', 'tro-giup': 'FAQPage' }[ten] || 'WebPage',
+  ...(ten === 'tro-giup' ? { mainEntity: p.nhom.flatMap(([, , , hoi]) => hoi.map(([h, d]) => ({ '@type': 'Question', name: h, acceptedAnswer: { '@type': 'Answer', text: d } }))) } : {}),
   name: p.ten,
   description: p.moTa,
   url: GOC_WEB + duong(`/${ten}`, l),
@@ -436,6 +448,12 @@ const duLieuMayTim = (ten, p, l) => JSON.stringify({
 }).replace(/</g, '\\u003c');
 
 /** Đầu trang dùng chung. `duongNay` là null ở trang 404: không có bản dịch nào để chuyển sang. */
+/** Danh sách trang cho màn hẹp: `<details>` thật nên mở được cả khi không có JS. Trang giới thiệu dùng chung. */
+function dungMenuNho(l, duongNay) {
+  const c = CHU[l];
+  return `<details class="menu-nho"><summary aria-label="${esc(c.menuMo)}"><svg class="bt" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><nav aria-label="${esc(c.menuNhan)}">${[['/', c.moApp], ...c.menu].map(([d, chu]) => `<a href="${d === '/' ? '/' : duong(d, l)}"${d === duongNay ? ' aria-current="page"' : ''}>${esc(chu)}</a>`).join('')}</nav></details>`;
+}
+
 function dauTrang(ngonNgu, duongNay) {
   const l = ngonNgu === 'en' ? 'en' : 'vi';
   const khac = l === 'vi' ? 'en' : 'vi';
@@ -448,6 +466,7 @@ function dauTrang(ngonNgu, duongNay) {
       <nav class="menu" aria-label="${esc(c.menuNhan)}">${c.menu.map(([d, chu]) => `<a href="${duong(d, l)}"${d === duongNay ? ' aria-current="page"' : ''}>${esc(chu)}</a>`).join('')}</nav>
       ${!duongNay ? '' : `<a class="nut-nho" href="${duong(duongNay, khac)}" hreflang="${khac}" lang="${khac}" aria-label="${esc(c.doiNgonNgu)}, ${esc(c.doiNgonNguNhan)}">${esc(c.doiNgonNgu)}</a>`}
       <a class="nut-nho dam" href="/">${esc(c.moApp)}</a>
+      ${dungMenuNho(l, duongNay)}
     </div>
   </div>
 </header>`;
@@ -485,6 +504,9 @@ const CSS_VAN_BAN = `${CSS_DAU}
 .vb nav.ngon-ngu{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
 .vb nav.ngon-ngu a{display:inline-flex;align-items:center;min-height:var(--cham);padding:0 22px;border-radius:999px;box-shadow:inset 0 0 0 2px var(--tim-1);font-weight:700;text-decoration:none}
 .vb hr{border:0;margin:56px 0 0}
+.vb .hai-bang{display:grid;gap:0 36px}
+@media (min-width:860px){.vb .hai-bang{grid-template-columns:1fr 1fr}}
+.vb td{font-variant-numeric:tabular-nums}
 `;
 
 function dungTrangThongTin(ten, ngonNgu = 'vi', them = {}) {
@@ -515,7 +537,7 @@ ${la404 ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href
 <meta property="og:locale" content="${l === 'vi' ? 'vi_VN' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${duLieuMayTim(ten, p, l)}</script>`}
-<style>${CSS}${CSS_DAU}${CSS_RIENG}</style>
+<style>${CSS}${CSS_DAU}${CSS_RIENG}${CSS_DU_LIEU}</style>
 </head>
 <body>
 ${dauTrang(l, la404 ? null : duongNay)}
@@ -531,7 +553,7 @@ ${dauTrang(l, la404 ? null : duongNay)}
       <img src="/linh-vat/${p.linhVat}.webp" alt="" width="${kich[0]}" height="${kich[1]}">
     </div>
   </section>
-  ${THAN[ten](p, l, them)}
+  ${THAN[ten](p, l, them, { duong, BT })}
 </main>
 ${dungChanTrang(l)}
 </body>
@@ -587,7 +609,13 @@ function bocChinhSach(html, lang) {
 }
 
 /** Gắn các route vào máy chủ. `layApk` trả thông tin APK hoặc null; `layChinhSach` trả nội dung tệp chính sách hoặc null. */
-function ganTrangThongTin(app, { layApk = () => null, layChinhSach = () => null } = {}) {
+function ganTrangThongTin(app, { layApk = () => null, layChinhSach = () => null, laySoLieu = async () => ({}), layTinhTrang = async () => ({}) } = {}) {
+  /** Dữ liệu riêng của từng trang, đọc lúc mở. */
+  const THEM = {
+    'cap-nhat': async () => ({ phienBanApk: layApk()?.phienBan }),
+    'so-lieu': async (l) => ({ soLieu: await laySoLieu(l) }),
+    'tinh-trang': async () => ({ tinhTrang: await layTinhTrang() }),
+  };
   app.get('/chinh-sach-rieng-tu.html', (req, res, next) => {
     const html = layChinhSach();
     if (!html) return next();
@@ -596,11 +624,15 @@ function ganTrangThongTin(app, { layApk = () => null, layChinhSach = () => null 
     return res.send(bocChinhSach(html, lang));
   });
   for (const ten of TEN_TRANG) {
-    app.get([`/${ten}`, `/${ten}/`], (req, res) => {
+    app.get([`/${ten}`, `/${ten}/`], async (req, res) => {
       const l = String(req.query.lang || '').toLowerCase() === 'en' ? 'en' : 'vi';
       res.setHeader('content-type', 'text/html; charset=utf-8');
       res.setHeader('content-language', l);
-      res.send(dungTrangThongTin(ten, l, ten === 'cap-nhat' ? { phienBanApk: layApk()?.phienBan } : {}));
+      let them = {};
+      // Thu dữ liệu hỏng thì vẫn ra trang, các ô tự ghi "chưa đọc được".
+      try { them = await THEM[ten]?.(l) ?? {}; } catch (e) { console.error('[trang]', ten, e?.message); }
+      if (ten === 'tinh-trang') res.setHeader('cache-control', 'no-store');
+      res.send(dungTrangThongTin(ten, l, them));
     });
   }
   app.get('/robots.txt', (req, res) => res.type('text/plain; charset=utf-8').send(ROBOTS));
@@ -618,5 +650,5 @@ function traLoi404(req, res) {
 
 module.exports = {
   dungTrangThongTin, ganTrangThongTin, traLoi404, laDuongCuaApp, chonNgonNgu,
-  dauTrang, bocChinhSach, CSS_VAN_BAN, dungSitemap, dungSecurityTxt, ROBOTS, TEN_TRANG, CHU, SU_THAT,
+  dauTrang, dungMenuNho, bocChinhSach, CSS_VAN_BAN, dungSitemap, dungSecurityTxt, ROBOTS, TEN_TRANG, CHU, SU_THAT,
 };
