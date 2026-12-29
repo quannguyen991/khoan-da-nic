@@ -60,10 +60,13 @@ function dacTrung(chu) {
   return { o, g, soTu: tu.length };
 }
 
-/** @returns {{w: Int8Array, thang: number, chan: number, nguong: number, nguongKhuc: number}|null} */
-function napTrongSo(tep = TEP) {
+/**
+ * Mặc định nạp bằng `require` để esbuild gói tệp vào `dist/server.cjs`. Đọc theo `__dirname` thì trên web tìm không thấy tệp và
+ * lớp quét đứng yên mà không ai biết (bắt được 29/12/2026 khi hỏi thử bản đóng gói).
+ * @returns {{w: Int8Array, thang: number, chan: number, nguong: number, nguongKhuc: number}|null} */
+function napTrongSo(tep) {
   try {
-    const t = JSON.parse(fs.readFileSync(tep, 'utf8'));
+    const t = tep ? JSON.parse(fs.readFileSync(tep, 'utf8')) : require('./quet-lan-hai.json');
     const w = new Int8Array(Buffer.from(t.w, 'base64'));
     const so = [t.thang, t.chan, t.nguong, t.nguongKhuc];
     if (t.bit !== BIT || w.length !== SO_O || !so.every(Number.isFinite) || t.thang <= 0) return null;

@@ -106,3 +106,12 @@ test('học phí: tin con xin bố mẹ thì im, có dấu hiệu lạ thì vẫ
   for (const t of ['Mẹ ơi con đổi số mới, mẹ chuyển cho con 5 triệu đóng học phí nhé', 'Bố chuyển cho con 2 triệu đóng học phí gấp vào tài khoản 0123456789',
     'Con bị mất điện thoại, mẹ chuyển cho con 8 triệu đóng học phí nhé', 'Mẹ chuyển cho con 5 triệu đóng học phí, đừng gọi lại nhé']) assert.strictEqual(analyze({ vanBan: t }).nhan, 'CAO', t);
 });
+
+test('bản đóng gói cho web mang theo tệp trọng số và lớp quét vẫn chạy', () => {
+  const tm = fs.mkdtempSync(path.join(os.tmpdir(), 'kd-quet-goi-'));
+  try {
+    const ra = path.join(tm, 'goi.cjs');
+    require('esbuild').buildSync({ entryPoints: [require.resolve('../backend/src/analysis/quet-lan-hai')], bundle: true, platform: 'node', format: 'cjs', packages: 'external', outfile: ra });
+    assert.strictEqual(require(ra).quetLanHai(LUA[0])?.id, Q.MA);
+  } finally { fs.rmSync(tm, { recursive: true, force: true }); }
+});
