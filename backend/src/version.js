@@ -25,7 +25,8 @@ module.exports = {
                                //   FIN_DEPOSIT_UNSEEN, CRED_WALLET_SEED, MAN_DEBT_SHAMING, MAN_REMOTE_OFFICIAL,
                                //   MAN_CANCEL_CHARGE_LURE, MAN_DISCOURAGE_CHECK, MAN_SPIRITUAL_PRESSURE,
                                //   WEB_GAMBLING_LURE, WEB_OBFUSCATED_TEXT; tất cả `direct-only`, lời nhắc AI không đổi
-  RULE_VERSION: '3.8.0',       // cap nhóm + 38 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+  RULE_VERSION: '3.9.0',       // cap nhóm + 38 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+                               // 3.9.0 (29/12/2026): bảng ý thêm 13 nhóm ý và 24 dòng ghép: vay đòi phí, làm chui, doạ tung ảnh, đa cấp, mẫu nhí, chuyển nhầm…
                                // 3.8.0 (29/12/2026): `bang-y-viet.js` ghép các Ý đứng gần nhau trong tin tiếng Việt thay vì dò câu.
                                //   Chỉ THÊM tín hiệu; danh sách 89 mã, trọng số, ngưỡng, tổ hợp, chốt chặn không đổi.
                                // 3.7.0 (28/12/2026): bớt bỏ sót. `vi-VN-bo-sot.js` thêm mẫu cho tin lừa tiếng Việt còn im; `tieng-nuoc-ngoai.js`

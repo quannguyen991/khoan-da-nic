@@ -3,7 +3,7 @@
 /**
  * LỜI / LỖ CỦA TỪNG DÒNG `GHEP` trên kho ĐÃ MỞ: dòng này kéo được mấy tin lừa đang im, đổi lại đánh nhầm mấy tin lành.
  *   node scripts/cham-dong-ghep.js --so <cây luật cũ> [--xem 7] [--lanh]
- * --xem n in tin của dòng n; --lanh in mọi tin lành bị kéo lên. Không đọc bộ kín.
+ * --phan i/n chỉ chấm phần thứ i, để chạy n phần song song. --xem n in tin của dòng n; --lanh in mọi tin lành bị kéo lên. Không đọc bộ kín.
  */
 const path = require('node:path');
 const { timTep, docTep, laBoKin, cham, chamCu } = require('../eval/do-bo-mau');
@@ -12,6 +12,8 @@ const { GHEP, soiBangY } = require('../backend/src/analysis/bang-y-viet');
 (async () => {
   const thay = new Set(); const tin = [];
   for (const f of timTep().filter((t) => !laBoKin(t))) for (const x of docTep(f)) if (!thay.has(x.t)) { thay.add(x.t); tin.push({ ...x, bo: path.basename(f) }); }
+  const p = process.argv.indexOf('--phan');
+  if (p > 0) { const [i, n] = process.argv[p + 1].split('/').map(Number); for (let k = tin.length - 1; k >= 0; k -= 1) if (k % n !== i) tin.splice(k, 1); }
   const cay = process.argv[process.argv.indexOf('--so') + 1];
   const vb = tin.map((x) => x.t);
   const [cu, moi] = [await chamCu(vb, path.resolve(cay)), await cham(vb, path.join(__dirname, '..'))];

@@ -160,3 +160,39 @@ Không tin nào tụt mức.
 
 Thêm hay sửa dòng trong `GHEP`: chạy `node scripts/cham-cap-y.js` (cặp ý nào đáng ghép), rồi
 `node scripts/cham-dong-ghep.js --so <cây luật cũ>` (lời và lỗ của từng dòng), cuối cùng mới đo bộ kín.
+
+## Luật 3.9.0 (13 nhóm ý mới, 29/12/2026)
+
+- `k-29-12.jsonl`: 320 tin lừa (40 thủ đoạn) và 320 tin lành dễ nhầm, **đã đọc**. Bộ để học.
+- `k-29-12-cham.jsonl`: 160 tin lừa và 160 tin lành, **không ai sửa luật được đọc**.
+
+Hai tác tử không đọc bộ luật soạn hai bộ này. Tin khó hơn các bộ trước. Mỗi loại do một lượt viết cả hai nửa, nên nửa kín chưa độc lập hoàn toàn.
+
+Chỉ luật, không AI. Ba số là im / vàng / đỏ. Đo bằng `node eval/do-bo-mau.js --khong-dau --so <cây luật 3.8.0>`.
+
+| Tin | Luật 3.8.0 | Luật 3.9.0 |
+|---|---|---|
+| Lừa, bộ kín mới, 156 tin | 83 / 39 / 34 | **76 / 45 / 35** |
+| Lành, bộ kín mới, 158 tin | 145 / 11 / 2 | **145 / 11 / 2** |
+| Lừa, mọi bộ kín, 1.135 tin | 334 / 313 / 488 | **309 / 320 / 506** |
+| Lành, mọi bộ kín, 1.315 tin | 1.238 / 58 / 19 | **1.232 / 61 / 22** |
+| Lừa, tin nhắn thật đã mở, 686 tin | 97 / 312 / 277 | **95 / 314 / 277** |
+| Lành, tin nhắn thật đã mở, 658 tin | 631 / 25 / 2 | **629 / 27 / 2** |
+
+Không tin lừa nào tụt mức. Tổng số các bộ kín được đếm thêm bốn lần trong lúc sửa.
+
+⚠️ Nửa đã đọc lọt 122 xuống 45, nửa kín chỉ 83 xuống 76: phần lớn cái được ở nửa đã đọc là học tủ. Riêng bộ luật đã gần chạm trần với tin lạ.
+
+### Luật cộng AI
+
+`npm run eval:kem-ai -- --tep <tệp>` gọi `gemini-3.5-flash-lite`, model đang trả lời trên web, chỉ với tin tự soạn, chạy cùng luật 3.9.0.
+Lượt AI không trả lời bị loại khỏi tỉ lệ và đếm riêng.
+
+| Bộ kín | Chỉ luật | Luật cộng AI | AI không trả lời |
+|---|---|---|---|
+| `k-29-12-cham`, 160 tin lừa | lọt 76 | **lọt 19** (11,9%) | 0 |
+| `y-29-12-cham`, 127 tin lừa | lọt 46 | **lọt 12** (9,4%) | 33 |
+| Hai bộ, 142 tin lành | báo nhầm 14 | **báo nhầm 14** | 218 |
+
+⚠️ Tin lành mới hỏi được 142/360 vì chạm hạn mức miễn phí. Chạy lại lệnh trên vào hôm khác thì chỉ hỏi tiếp phần còn thiếu.
+⚠️ Hai bộ này do AI soạn; tin thật có thể khác.
