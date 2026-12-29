@@ -57,7 +57,7 @@ const Y = {
   diNuoc: 'xuất khẩu lao động|đi xuất khẩu|đi (?:hàn|nhật|đức|úc|đài)|đơn (?:hàn|nhật|đức)|sang (?:hàn|nhật|đức|úc|campuchia)|(?:làm|xin|lo) visa|visa của|lãnh sự|du học|học bổng|campuchia|đợt bay',
   nhamTien: '(?:gửi|chuyển|bắn|ck) (?:lộn|nhầm|"nhầm")|tiền lạ|(?:triệu|khoản|nghìn) lạ|tiền đó (?:của|là)',
   cocEp: 'xem sau|không hoàn|người (?:đang )?hỏi|mất chỗ|không lấy được|không cọc|ai cọc trước|gửi nhà người',
-  xongMat: 'mất tăm|không thấy (?:đâu|đồng nào)|(?:họ|nó|kia|đó|người ta|shop|rồi) chặn|bị chặn|biến mất|rời nhóm|xoá (?:sạch|nhóm|hết)|xóa (?:sạch|nhóm|hết)|không liên lạc được|hẹn mãi|không hề (?:nhận|có)|tài khoản giả|chưa thấy (?:đồng|gì|tiền)|không có đồng nào',
+  xongMat: 'mất tăm|không thấy (?:đâu|đồng nào)|(?:họ|nó|kia|đó|người ta|shop|rồi) chặn|bị chặn|biến mất|rời nhóm|xoá (?:sạch|nhóm|hết)|xóa (?:sạch|nhóm|hết)|không liên lạc được|hẹn mãi|không hề (?:nhận|có)|tài khoản giả|chưa thấy đồng nào|không có đồng nào',
   dangNhap: 'đăng nhập|liên kết thẻ|khôi phục|xác minh|quét sinh trắc',
   amDoa: 'phần âm|làm phép|khai quang|phong thu(?:ỷ|y)|đặt lễ|đá thiên thạch|vong (?:theo|ám|nhập)|giải hạn|bùa|trấn yểm|giải nghiệp',
   benhDoa: 'đột quỵ|máu[^.]{0,8}đông|(?:là|bị) liệt|nguy (?:kịch|lắm)|đủ liều|bỏ giữa chừng|từ trường|bệnh vật|dứt điểm',
