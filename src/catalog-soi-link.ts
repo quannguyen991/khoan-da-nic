@@ -3,9 +3,10 @@
  * không trách. Nhãn mức KHÔNG nằm ở đây: lấy từ `NHAN` trong catalog.ts (§4.1).
  */
 import type { Lang } from './i18n';
+import { xungHo } from './lib/xung-ho';
 
 type Cap = { vi: string; en: string };
-const c = (vi: string, en: string): Cap => ({ vi, en });
+const c = (vi: string, en: string): Cap => ({ vi: xungHo(vi), en });
 
 export const SOI_LINK = {
   TIEU_DE: c('Soi đường link', 'Check a link'),

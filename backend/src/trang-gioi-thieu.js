@@ -815,8 +815,9 @@ figure{margin:0}
 .menu{flex:none}
 .menu a{flex:none;display:inline-flex;align-items:center;min-height:var(--cham);padding:0 14px;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;color:var(--muc);transition:background .25s var(--ra)}
 .menu a:hover{background:var(--tim-nhat)}
-@media (min-width:1160px){.menu{display:flex;margin-right:auto}}
-.nut-nho{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:var(--cham);padding:0 20px;border-radius:999px;background:var(--giay);box-shadow:inset 0 0 0 2px var(--tim-1);font-weight:700;font-size:.95rem;text-decoration:none;color:var(--muc);text-align:center;line-height:1.3}
+@media (min-width:1280px){.menu{display:flex;margin-right:auto}}
+.dau .nut-nho{flex:none}
+.nut-nho{display:inline-flex;align-items:center;justify-content:center;min-height:var(--cham);padding:0 20px;border-radius:999px;background:var(--giay);box-shadow:inset 0 0 0 2px var(--tim-1);font-weight:700;font-size:.95rem;text-decoration:none;color:var(--muc);text-align:center;line-height:1.3}
 .nut-nho.dam{background:var(--muc-dam);color:#fff;box-shadow:none}
 @media (max-width:599px){.nut-nho.dam{display:none}}
 @media (max-width:359px){.thuong-hieu{font-size:1rem;gap:8px}.nut-nho{padding:0 14px}}
@@ -827,7 +828,7 @@ figure{margin:0}
 .menu-nho nav{position:absolute;right:0;top:calc(100% + 14px);width:min(19rem,calc(100vw - 32px));padding:12px;border-radius:28px;background:var(--giay);box-shadow:var(--bong);display:grid}
 .menu-nho nav a{display:flex;align-items:center;min-height:var(--cham);padding:8px 18px;border-radius:18px;font-weight:700;text-decoration:none;color:var(--muc)}
 .menu-nho nav a:hover,.menu-nho nav a[aria-current]{background:var(--tim-nhat)}
-@media (min-width:1160px){.menu-nho{display:none}}
+@media (min-width:1280px){.menu-nho{display:none}}
 
 /* nút */
 .nut{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--cham-chinh);padding:14px 28px;border-radius:999px;font-weight:700;font-size:1.05rem;line-height:1.3;text-decoration:none;text-align:center;transition:transform .25s var(--ra),box-shadow .25s var(--ra)}

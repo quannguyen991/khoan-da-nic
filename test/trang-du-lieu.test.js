@@ -89,3 +89,17 @@ test('app: hàng người thân không bịa số điện thoại; khối tin b�
   assert.doesNotMatch(doc('src/App.tsx').replace(/\/\*[\s\S]*?\*\//g, ''), /0988 \*\*\* 888/);
   assert.match(doc('src/components/VuaLenBao.tsx'), /if \(tin\.length === 0\) return null;/);
 });
+
+test('thanh menu đầu trang: chữ không bị ép xuống dòng, hẹp quá thì đổi hẳn sang nút menu gọn', () => {
+  const css = doc('backend/src/trang-gioi-thieu.js');
+  for (const s of ['.menu{flex:none}', '.menu a{flex:none;', '.dau .nut-nho{flex:none}']) assert.ok(css.includes(s), s);
+  const moc = [...css.matchAll(/@media \(min-width:(\d+)px\)\{\.menu(?:-nho)?\{display/g)].map((m) => Number(m[1]));
+  assert.strictEqual(moc.length, 2);
+  assert.strictEqual(moc[0], moc[1], 'hai mốc lệch nhau thì có bề rộng mất cả hai menu');
+  assert.ok(moc[0] >= 1220, 'dưới 1220px thanh đủ mục bị tràn (đã đo)');
+  for (const l of ['vi', 'en']) {
+    const nav = /<nav class="menu"[^>]*>(.*?)<\/nav>/s.exec(dungTrangGioiThieu(l))[1];
+    const chu = [...nav.matchAll(/>([^<]+)<\/a>/g)].map((m) => m[1]);
+    assert.ok(chu.length >= 5 && chu.join('').length <= 52, `${l}: ${chu.join(' | ')}`);
+  }
+});
