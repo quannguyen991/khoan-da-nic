@@ -33,7 +33,7 @@ async function moMayChu() {
 const TIN_1 = 'Tôi là cán bộ công an quận, số 0912345678. Bác liên quan vụ án rửa tiền, không được nói với ai.';
 const TIN_2 = 'Bác chuyển 50 triệu vào tài khoản này để xác minh, gọi lại số 0912345678 khi xong.';
 
-test('kịch bản hai tin: TÁCH RIÊNG thì tin sau "chưa thấy", GỘP (đã xác nhận) thì CAO', async () => {
+test('kịch bản hai tin: TÁCH RIÊNG thì tin sau chưa tới mức cao, GỘP (đã xác nhận) thì CAO', async () => {
   const { sv, goi } = await moMayChu();
   try {
     const a1 = (await goi('/api/analyze/so-bo', { vanBan: TIN_1 })).j;
@@ -41,7 +41,8 @@ test('kịch bản hai tin: TÁCH RIÊNG thì tin sau "chưa thấy", GỘP (đ�
     const hoSo = { id: 'hs-1', capNhatLuc: Date.now(), thucThe: u1.suKien.thucThe, suKien: [u1.suKien] };
 
     const a2 = (await goi('/api/analyze/so-bo', { vanBan: TIN_2 })).j;
-    assert.strictEqual(a2.nhan, 'CHUA_THAY', 'tiền đề: tin sau một mình không đủ');
+    // Từ luật 4.0.0 lớp quét thứ hai thấy tin này giống tin lừa nên ra Nghi ngờ; vẫn chưa đủ để lên cao.
+    assert.notStrictEqual(a2.nhan, 'CAO', 'tiền đề: tin sau một mình không đủ');
 
     const u2 = (await goi('/api/vu-viec/ung-vien', { vanBan: TIN_2, maLyDo: a2.maLyDo, hoSoDangMo: [hoSo] })).j;
     assert.strictEqual(u2.cauHoiGop.canHoi, true);

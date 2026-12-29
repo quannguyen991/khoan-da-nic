@@ -199,32 +199,45 @@ Lượt AI không trả lời bị loại khỏi tỉ lệ và đếm riêng.
 
 ## Luật 4.0.0 (lớp quét thứ hai, 29/12/2026)
 
-`backend/src/analysis/quet-lan-hai.js` là mô hình thống kê nhỏ (hồi quy logistic trên cụm từ và cụm chữ, tệp 175 KB), học 6.803 tin **đã mở**
-bằng `scripts/hoc-quet-lan-hai.js --ghi`. Nó chỉ được hỏi khi mọi lớp khác im, chỉ bật một tín hiệu, chỉ nâng lên Nghi ngờ.
+`backend/src/analysis/quet-lan-hai.js` là mô hình thống kê nhỏ (hồi quy logistic trên cụm từ và cụm chữ, tệp 175 KB), học 8.138 tin **đã mở**
+bằng `node scripts/hoc-quet-lan-hai.js --ghi`. Nó chỉ được hỏi khi mọi lớp khác im, chỉ bật một tín hiệu, chỉ nâng lên Nghi ngờ.
+Trợ lý nghe máy không dùng lớp này, vì nó nghe từng câu nói dở.
 
-Chỉ luật, không AI. Ba số là im / vàng / đỏ. Tin trùng giữa các tệp chỉ đếm một lần, nên tổng khác bảng 3.9.0.
+- `lanh-29-12.jsonl`: 236 tin lành, **để học**. 180 tin do tác tử độc lập soạn; 56 tin (`chu_de: bu_cho_thieu`) do người viết luật soạn sau khi
+  bản học đầu làm đỏ các test tin lành, nên những test đó không còn là phép thử độc lập cho lớp này.
+- `lanh-29-12-cham.jsonl`: 180 tin lành cùng tác tử, **không ai sửa luật được đọc**.
 
-| Tin mô hình không được học | Luật 3.9.0 | Luật 4.0.0 |
+Chỉ luật, không AI, trên tin mô hình **không được học**. Tin trùng giữa các tệp chỉ đếm một lần, nên tổng khác bảng 3.9.0.
+
+| Tin lừa bị lọt | Luật 3.9.0 | Luật 4.0.0 |
 |---|---|---|
-| Lừa, mọi bộ kín, 1.355 tin | 347 / 386 / 622 | **183 / 550 / 622** |
-| Lành, mọi bộ kín, 1.594 tin | 1.504 / 67 / 23 | **1.493 / 78 / 23** |
-| Lừa, tin nhắn thật (dòng lẻ), 330 tin | 48 / 155 / 127 | **29 / 174 / 127** |
-| Lành, tin nhắn thật (dòng lẻ), 318 tin | 296 / 22 / 0 | **296 / 22 / 0** |
+| Mọi bộ kín tiếng Việt, 1.355 tin | 347 | **205** |
+| Tin nhắn thật tiếng Việt (dòng lẻ), 328 tin | 47 | **31** |
+| Tiếng Anh, tin rác và cuộc gọi lừa (dòng lẻ), 411 tin | 317 | **81** |
+| Bộ kín tiếng nước ngoài, 143 tin | 64 | **52** |
 
-Không tin nào tụt mức. Trên tin đã học thì 155 xuống 4, con số đó không chứng minh gì.
+| Tin lành bị báo | Luật 3.9.0 | Luật 4.0.0 |
+|---|---|---|
+| Mọi bộ kín tiếng Việt, 1.594 tin | 90 | **100** |
+| `lanh-29-12-cham`, 180 tin | 12 | **13** |
+| Tin nhắn thật tiếng Việt (dòng lẻ), 318 tin | 22 | **22** |
+| Tiếng Anh (dòng lẻ), 424 tin | 1 | **8** |
+| Bộ kín tiếng nước ngoài, 106 tin | 8 | **10** |
 
-**Giấu nguồn** (`npm run eval:quet`): khi chấm một nguồn thì mọi tin của nguồn đó bị bỏ khỏi phần học. Gộp mọi nguồn: vớt được 240 trong 550 tin lọt,
-báo nhầm thêm 122 trên 5.152 tin lành. Gần nửa số báo nhầm (57) là tin nhắn thật khi mô hình chưa từng thấy tin nhắn thật nào.
-Khi được học một phần tin thật, chấm chéo năm phần chỉ thêm 3 trên 636.
+Không tin nào tụt mức. Số trên tin đã học không ghi ở đây vì không chứng minh gì.
 
-**Né tránh**: trong 183 tin chỉ lớp này bắt được, thêm câu lành vào trước, sau hoặc cả hai đầu thì còn 146 đến 147; bỏ dấu và viết hoa vẫn đủ 183; bỏ hết dấu câu còn 168.
+**Giấu nguồn** (`npm run eval:quet`): khi chấm một nguồn thì mọi tin của nguồn đó bị bỏ khỏi phần học. Đây là con số khắt khe nhất: vớt được 377 trong
+1.263 tin lọt, và báo nhầm thêm 261 trên 6.633 tin lành. Lớp này đọc kém kiểu tin nó chưa từng thấy, nên phải học lại khi có thêm mẫu.
+
+**Né tránh**: trong 406 tin chỉ lớp này bắt được, chèn câu lành vào đầu hoặc cuối còn 363; bỏ dấu và viết hoa vẫn đủ 406; bỏ hết dấu câu còn 356.
 
 | Luật cộng AI (`gemini-3.5-flash-lite`, câu trả lời đã lưu) | Luật 3.9.0 | Luật 4.0.0 |
 |---|---|---|
-| Hai bộ kín, 287 tin lừa | lọt 31 | **lọt 21** (7,3%) |
-| Hai bộ kín, 142 tin lành | báo nhầm 14 | **báo nhầm 16** |
+| Hai bộ kín, 287 tin lừa | lọt 31 | **lọt 25** (8,7%) |
+| Hai bộ kín, 142 tin lành | báo nhầm 14 | **báo nhầm 14** |
 
-Tin nhắn thật dùng để học: `trannguyenthaituan/vietnamese_sms_dataset`, giấy phép CC BY 4.0. Tin người dùng gửi (`eval/mau-that`) không được đọc.
+Nguồn mở dùng để học: `trannguyenthaituan/vietnamese_sms_dataset` (CC BY 4.0), UCI SMS Spam Collection (CC BY 4.0), `BothBosu/scam-dialogue`
+(Apache 2.0). Mỗi kho chỉ học dòng chẵn. Tin người dùng gửi (`eval/mau-that`) không được đọc.
 
-⚠️ Mô hình học cách nói, nên khi kẻ lừa đổi hẳn cách nói thì nó cũng cũ đi. Phải học lại khi có thêm mẫu.
-⚠️ Nửa kín và nửa mở của một bộ do cùng một lượt soạn. Con số giấu nguồn khắt khe hơn và đáng tin hơn cho tin lạ.
+⚠️ Tổng số các bộ kín được xem khoảng mười lần trong lúc chọn ngưỡng và bù tin lành, nên con số có thể hơi đẹp hơn thực tế.
+⚠️ Nửa kín và nửa mở của một bộ do cùng một lượt soạn, chưa độc lập hoàn toàn.

@@ -620,8 +620,10 @@ function trichTinHieuThuKy(vanBan = '') {
     }
   }
 
+  // Trợ lý nghe từng câu nói dở; lớp quét thứ hai học trên tin viết trọn vẹn nên không dùng ở đây (29/12/2026: bật vào thì
+  // cuộc báo người nhà cấp cứu bị xếp thành đáng ngờ).
   const phanTichLuatChinh = goc.trim().length > 0
-    ? analyze({ vanBan: goc, tinHieuVuViec: tinHieuChuanTuThoai })
+    ? analyze({ vanBan: goc, tinHieuVuViec: tinHieuChuanTuThoai, khongQuetLanHai: true })
     : null;
 
   const nhanHopNhat = nangNhan(phanTichLuatChinh?.nhan || 'CHUA_THAY', sanThuKy);

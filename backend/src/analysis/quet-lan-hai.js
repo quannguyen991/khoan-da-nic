@@ -22,7 +22,7 @@ const BIT = 17;
 const SO_O = 1 << BIT;
 const DAI_NHAT = 4000;
 /** Quá ngắn thì không đủ chữ để so. */
-const IT_TU_NHAT = 6;
+const IT_TU_NHAT = 8;
 
 /** Bỏ dấu, gộp số, link và số điện thoại: mô hình học cách nói, không học tên miền hay con số cụ thể. */
 function rutGon(s) {
