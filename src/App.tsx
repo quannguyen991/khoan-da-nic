@@ -52,7 +52,7 @@ import {
   ScrollText,
   HeartHandshake,
   Clock,
-  MessagesSquare, BookUser
+  MessagesSquare, BookUser, Newspaper
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { translations, Lang, t as translate, tTieuDe } from './i18n';
@@ -256,6 +256,14 @@ const TienIchHangNgay = lazy<React.ComponentType<PropsTienIch>>(() => import('./
       <KhongTaiDuocBaiHoc t={(s: string) => s} setView={setView} />
     )) as React.ComponentType<PropsTienIch>,
   })));
+type PropsBanTin = { setView: (v: ViewState) => void; lang?: Lang };
+const BanTin = lazy<React.ComponentType<PropsBanTin>>(() => import('./components/BanTin')
+  .then((m) => ({ default: m.BanTin as React.ComponentType<PropsBanTin> }))
+  .catch(() => ({
+    default: (({ setView }: PropsBanTin) => (
+      <KhongTaiDuocBaiHoc t={(s: string) => s} setView={setView} />
+    )) as React.ComponentType<PropsBanTin>,
+  })));
 const QuetQR = lazy<React.ComponentType<PropsTienIch>>(() => import('./components/QuetQR')
   .then((m) => ({ default: m.QuetQR as React.ComponentType<PropsTienIch> }))
   .catch(() => ({
@@ -292,11 +300,14 @@ function KhungTaiTre({ t, children }: { t: any; children: React.ReactNode }) {
   );
 }
 import { EMERGENCY_NUMBERS } from './data/so-khan-cap';
+import { NenBiet } from './components/OThaAnh';
+import { TheCaiVaoMay } from './components/CaiVaoMay';
+import { chuBanTin } from './catalog-ban-tin';
 import { CapCuu60Phut } from './components/CapCuu60Phut';
 import { CAP_CUU, chuTienIch } from './catalog-tien-ich';
 import { xungHo, docXungHo, luuXungHo, type KieuXungHo } from './lib/xung-ho';
 
-export type ViewState = 'intro' | 'home' | 'voice' | 'learn' | 'profile' | 'settings' | 'history' | 'family' | 'search' | 'login' | 'add_family' | 'warning' | 'guardian' | 'account' | 'privacy' | 'notifications' | 'device_data' | 'hoi_nhanh' | 'mat_khau_gia_dinh' | 'quy_tac_gia_dinh' | 'ho_so_vu_viec' | 'ho_so_72h_xuat' | 'kiem_tra_truoc_khi_di' | 'ra_da_thu_doan' | 'cong_dong' | 'doi_phan_ung' | 'so_ngan_hang' | 'theo_doi_72h' | 'tro_ly' | 'ghep_con_chau' | 'con_cai_giup' | 'chia_khoa' | 'ngan_hang_mo_phong' | 'trung_tam_bao_ve' | 'cuu_giu' | 'thoat_an_toan' | 'ban_phim' | 'gop_y' | 'thu_ky' | 'phong_thu_bgk' | 'the_binh_tinh' | 'soi_anh' | 'cap_cuu_60' | 'quet_qr' | 'tien_ich' | 'so_tin_cay' | 'the_nhanh' | 'soi_link';
+export type ViewState = 'intro' | 'home' | 'voice' | 'learn' | 'profile' | 'settings' | 'history' | 'family' | 'search' | 'login' | 'add_family' | 'warning' | 'guardian' | 'account' | 'privacy' | 'notifications' | 'device_data' | 'hoi_nhanh' | 'mat_khau_gia_dinh' | 'quy_tac_gia_dinh' | 'ho_so_vu_viec' | 'ho_so_72h_xuat' | 'kiem_tra_truoc_khi_di' | 'ra_da_thu_doan' | 'cong_dong' | 'doi_phan_ung' | 'so_ngan_hang' | 'theo_doi_72h' | 'tro_ly' | 'ghep_con_chau' | 'con_cai_giup' | 'chia_khoa' | 'ngan_hang_mo_phong' | 'trung_tam_bao_ve' | 'cuu_giu' | 'thoat_an_toan' | 'ban_phim' | 'gop_y' | 'thu_ky' | 'phong_thu_bgk' | 'the_binh_tinh' | 'soi_anh' | 'cap_cuu_60' | 'quet_qr' | 'tien_ich' | 'so_tin_cay' | 'the_nhanh' | 'soi_link' | 'ban_tin';
 
 /**
  * MỘT NGƯỜI THÂN TRONG VÒNG TRÒN GIA ĐÌNH.
@@ -2114,7 +2125,7 @@ export default function App() {
             )}
             {view === 'search' && !isDesktopScreen && <SearchView setView={setView} t={t} lang={lang} onAnalyze={handleAnalyze} isAnalyzing={isAnalyzing} superBasic={sieuDonGian} />}
             {view === 'history' && <HistoryView setView={setView} t={t} lang={lang} isLoggedIn={isLoggedIn} historyItems={historyItems} setHistoryItems={setHistoryItems} setAnalyzeResult={setAnalyzeResult} />}
-            {view === 'profile' && <ProfileView setView={setView} t={t} isLoggedIn={isLoggedIn} hoSo={hoSo} onDangXuat={dangXuat} />}
+            {view === 'profile' && <ProfileView setView={setView} t={t} lang={lang} isLoggedIn={isLoggedIn} hoSo={hoSo} onDangXuat={dangXuat} />}
             {view === 'family' && <FamilyView setView={setView} t={t} lang={lang} isLoggedIn={isLoggedIn} familyMembers={familyMembers} setFamilyMembers={setFamilyMembers} />}
             {view === 'trung_tam_bao_ve' && (
               <TrungTamBaoVe
@@ -2153,7 +2164,7 @@ export default function App() {
             {view === 'thoat_an_toan' && <TrungTamBaoVe setView={setView} lang={lang} onTriggerEmergency={triggerEmergencyAlert} initialSafeExit />}
             {view === 'learn' && <KhungTaiTre t={t}><LearnView setView={setView} t={t} lang={lang} onTriggerEmergency={triggerEmergencyAlert} /></KhungTaiTre>}
             {view === 'login' && <LoginView setView={setView} t={t} lang={lang} onDangNhapXong={setHoSo} userRole={userRole} setUserRole={setUserRole} />}
-            {view === 'add_family' && <AddFamilyView setView={setView} t={t} setFamilyMembers={setFamilyMembers} />}
+            {view === 'add_family' && <AddFamilyView setView={setView} t={t} lang={lang} setFamilyMembers={setFamilyMembers} />}
             {view === 'soi_link' && (
               <SoiLink
                 setView={setView}
@@ -2169,6 +2180,7 @@ export default function App() {
             {view === 'soi_anh' && <SoiAnh setView={setView} lang={lang} san={anhSoi} onDaLay={() => setAnhSoi(null)} />}
             {/* Nằm trong gói chính, KHÔNG tải trễ: mở đúng lúc mất mạng. */}
             {view === 'cap_cuu_60' && <CapCuu60Phut setView={setView} lang={lang} familyMembers={familyMembers} />}
+            {view === 'ban_tin' && <KhungTaiTre t={t}><BanTin setView={setView} lang={lang} /></KhungTaiTre>}
             {view === 'quet_qr' && <KhungTaiTre t={t}><QuetQR setView={setView} lang={lang} onKiem={(s) => handleAnalyze(s)} /></KhungTaiTre>}
             {view === 'tien_ich' && <KhungTaiTre t={t}><TienIchHangNgay setView={setView} lang={lang} onKiem={(s) => handleAnalyze(s)} /></KhungTaiTre>}
             {view === 'so_tin_cay' && <ManSoTinCay setView={setView} lang={lang} />}
@@ -2193,8 +2205,8 @@ export default function App() {
             {view === 'ra_da_thu_doan' && <ManRaDaThuDoan setView={setView} t={t} lang={lang} lichSu={historyItems} />}
             {view === 'cong_dong' && <KhungTaiTre t={t}><CongDongCanhGiac t={t} lang={lang} setView={setView} /></KhungTaiTre>}
             {view === 'gop_y' && <KhungTaiTre t={t}><GopY t={t} setView={setView} /></KhungTaiTre>}
-            {view === 'ghep_con_chau' && <ManGhepConChau t={t} setView={setView} onDanhSach={hopNhatDaGhep} />}
-            {view === 'chia_khoa' && <ManChiaKhoa t={t} setView={setView} />}
+            {view === 'ghep_con_chau' && <ManGhepConChau t={t} lang={lang} setView={setView} onDanhSach={hopNhatDaGhep} />}
+            {view === 'chia_khoa' && <ManChiaKhoa t={t} lang={lang} setView={setView} />}
             {view === 'ngan_hang_mo_phong' && <KhungTaiTre t={t}><ManNganHangMoPhong t={t} setView={setView} /></KhungTaiTre>}
             {view === 'con_cai_giup' && (
               <ManConCaiGiup t={t} setView={setView} onDangNhapXong={setHoSo} onDanhSachGhep={hopNhatDaGhep} onDienTap={triggerDienTap} />
@@ -2213,7 +2225,7 @@ export default function App() {
                 if (vb.trim() || anh) void handleAnalyze(vb, anh, 'da_chuyen_hoac_doc_ma');
               }} />}
             {view === 'guardian' && <GuardianView setView={setView} t={t} lang={lang} setUserRole={setUserRole} isDesktop={false} isLoggedIn={isLoggedIn} onAnalyze={handleAnalyze} familyMembers={familyMembers} onTriggerEmergency={triggerEmergencyAlert} />}
-            {view === 'account' && <AccountView setView={setView} t={t} hoSo={hoSo} onDangXuat={dangXuat} onLuuTen={async (ten) => setHoSo(await suaHoSoTaiKhoan({ ten }))} />}
+            {view === 'account' && <AccountView setView={setView} t={t} lang={lang} hoSo={hoSo} onDangXuat={dangXuat} onLuuTen={async (ten) => setHoSo(await suaHoSoTaiKhoan({ ten }))} />}
             {view === 'privacy' && <ManQuyenRiengTu t={t} lang={lang} quayLai={() => setView('profile')} xoaLichSu={() => setHistoryItems([])} />}
             {view === 'notifications' && (
               <NotificationsView 
@@ -2233,7 +2245,7 @@ export default function App() {
                 setShowInAppBanner={setShowInAppBanner}
               />
             )}
-            {view === 'device_data' && <ManDuLieuThietBi t={t} quayLai={() => setView('profile')} moQuyenRiengTu={() => setView('privacy')} />}
+            {view === 'device_data' && <ManDuLieuThietBi t={t} lang={lang} quayLai={() => setView('profile')} moQuyenRiengTu={() => setView('privacy')} />}
             {view === 'hoi_nhanh' && <HoiNhanhView setView={(v) => { if (v !== 'hoi_nhanh') setTuDongHoiCon(false); setView(v); }} t={t} lang={lang} onTriggerEmergency={triggerEmergencyAlert} familyMembers={familyMembers} tuDongHoiCon={tuDongHoiCon} />}
             {view === 'settings' && (
               <SettingsView
@@ -4601,7 +4613,8 @@ function FamilyView({
 
 
 // --- Account View ---
-function AccountView({ setView, t, hoSo, onDangXuat, onLuuTen }: {
+function AccountView({ setView, t, hoSo, onDangXuat, onLuuTen, lang }: {
+  lang: Lang,
   setView: (v: ViewState) => void,
   t: any,
   hoSo: HoSoTaiKhoan | null,
@@ -4706,6 +4719,7 @@ function AccountView({ setView, t, hoSo, onDangXuat, onLuuTen }: {
          <button onClick={() => { void onDangXuat().then(() => setView('home')); }} className="nut-trang w-full min-h-[56px] px-4 text-[#ef4444] rounded-[28px] font-bold text-[16px] mt-4">
            {t("Đăng xuất")}
          </button>
+         <NenBiet man="account" lang={lang} />
       </div>
     </motion.div>
   );
@@ -5993,7 +6007,8 @@ function NotificationsView({
 }
 
 // --- Profile View ---
-function ProfileView({ setView, t, isLoggedIn, hoSo, onDangXuat }: {
+function ProfileView({ setView, t, isLoggedIn, hoSo, onDangXuat, lang }: {
+  lang: Lang,
   setView: (v: ViewState) => void,
   t: any,
   isLoggedIn: boolean,
@@ -6017,8 +6032,8 @@ function ProfileView({ setView, t, isLoggedIn, hoSo, onDangXuat }: {
         không ăn nhau. Bo tròn hẳn + viền + bóng cứng theo chuẩn màn Gia đình.
       */}
       {!isLoggedIn ? (
-        <div className="kinh flex flex-col items-center justify-center py-12 px-5 rounded-[26px] mt-4">
-           <User size={48} className="text-[#a78bfa] mb-4" />
+        <div className="kinh flex flex-col items-center justify-center py-6 px-5 rounded-[26px] mt-4 mb-3">
+           <User size={40} className="text-[#a78bfa] mb-2" />
            <p className="text-[#3b1d7d] font-bold text-[18px] mb-2">{t("Chưa có dữ liệu")}</p>
            <p className="text-center text-[#6d28d9] text-[15px] font-medium px-4 mb-6 leading-snug">{t("Vui lòng đăng nhập để xem thông tin")}</p>
            <button onClick={() => setView('login')} className="nut-tim min-h-[56px] px-8 py-3 font-bold text-[16px] rounded-full">
@@ -6027,7 +6042,7 @@ function ProfileView({ setView, t, isLoggedIn, hoSo, onDangXuat }: {
         </div>
       ) : (
         <>
-          <div className="kinh rounded-[26px] p-5 flex gap-5 items-center mb-6">
+          <div className="kinh rounded-[26px] p-5 flex gap-5 items-center mb-3">
             <div className="w-[84px] h-[84px] rounded-full bg-[#f3e8ff] overflow-hidden border-[3px] border-[#d8b4fe]">
                {/* Ảnh cục bộ / biểu tượng — không gọi ra máy chủ lạ. Xem CSP `img-src`. */}
                <div className="w-full h-full flex items-center justify-center text-[#7e22ce]">
@@ -6063,53 +6078,18 @@ function ProfileView({ setView, t, isLoggedIn, hoSo, onDangXuat }: {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3">
-             <button type="button" onClick={() => setView('account')} className="kinh w-full text-left rounded-[26px] p-4 flex items-center justify-between cursor-pointer">
-               <div className="flex items-center gap-4">
-                 <div className="giot">
-                   <User size={24} fill="currentColor" />
-                 </div>
-                 <span className="font-bold text-[#1e1b4b] text-[17px]">{t("Tài khoản")}</span>
-               </div>
-               <ChevronRight className="text-[#c084fc]" />
-             </button>
-             
-             <button type="button" onClick={() => setView('privacy')} className="kinh w-full text-left rounded-[26px] p-4 flex items-center justify-between cursor-pointer">
-               <div className="flex items-center gap-4">
-                 <div className="giot">
-                   <ShieldCheck size={24} fill="currentColor" />
-                 </div>
-                 <span className="font-bold text-[#1e1b4b] text-[17px]">{t("Quyền riêng tư")}</span>
-               </div>
-               <ChevronRight className="text-[#c084fc]" />
-             </button>
-             
-             <button type="button" onClick={() => setView('notifications')} className="kinh w-full text-left rounded-[26px] p-4 flex items-center justify-between cursor-pointer">
-               <div className="flex items-center gap-4">
-                 <div className="giot">
-                   <Bell size={24} fill="currentColor" />
-                 </div>
-                 <span className="font-bold text-[#1e1b4b] text-[17px]">{t("Thông báo")}</span>
-               </div>
-               <ChevronRight className="text-[#c084fc]" />
-             </button>
-             
-             <button type="button" onClick={() => setView('device_data')} className="kinh w-full text-left rounded-[26px] p-4 flex items-center justify-between cursor-pointer">
-               <div className="flex items-center gap-4">
-                 <div className="giot">
-                   <Database size={24} fill="currentColor" />
-                 </div>
-                 <span className="font-bold text-[#1e1b4b] text-[17px]">{t("Dữ liệu trên thiết bị")}</span>
-               </div>
-               <ChevronRight className="text-[#c084fc]" />
-             </button>
-          </div>
-
-          <button type="button" onClick={() => setView('account')} className="nut-tim w-full mt-6 py-4 rounded-[28px] font-bold text-[16px] flex items-center justify-center gap-2">
-             <Settings size={20} /> {t("Chỉnh sửa hồ sơ")}
-          </button>
         </>
       )}
+
+      {/* Một lưới ô cho cả khi chưa đăng nhập: quyền riêng tư và dữ liệu trên máy không cần tài khoản. */}
+      <NhomHang>
+        {isLoggedIn && <HangMuc Icon={User} nhan={t("Tài khoản")} onClick={() => setView('account')} />}
+        <HangMuc Icon={ShieldCheck} nhan={t("Quyền riêng tư")} onClick={() => setView('privacy')} />
+        <HangMuc Icon={Bell} nhan={t("Thông báo")} onClick={() => setView('notifications')} />
+        <HangMuc Icon={Database} nhan={t("Dữ liệu trên thiết bị")} onClick={() => setView('device_data')} />
+        <HangMuc Icon={Settings} nhan={t("Cài đặt")} onClick={() => setView('settings')} />
+      </NhomHang>
+      <NenBiet man="profile" lang={lang} />
     </motion.div>
   );
 }
@@ -6235,6 +6215,7 @@ function SettingsView({
 
         <NhomHang ten={t('Kiểm và giấy tờ')}>
           <HangMuc Icon={ScanSearch} nhan={docSoi('TIEU_DE', lang)} onClick={di('soi_link')} />
+          <HangMuc Icon={Newspaper} nhan={chuBanTin('TIEU_DE', lang)} onClick={di('ban_tin')} />
           <HangMuc Icon={ImageIcon} nhan={tra(SOI_ANH, 'TIEU_DE', lang)} onClick={di('soi_anh')} />
           <HangMuc Icon={ShieldAlert} nhan={t('Kiểm tra trước khi đi')} onClick={di('kiem_tra_truoc_khi_di')} />
           <HangMuc Icon={FileText} nhan={tra(MAN_HO_SO, 'TIEU_DE', lang)} onClick={di('ho_so_vu_viec')} />
@@ -6261,6 +6242,8 @@ function SettingsView({
             ? <HangMuc Icon={LogOut} nhan={t("Đăng xuất")} sac="#a11212" onClick={() => { void onDangXuat(); }} />
             : <HangMuc Icon={User} nhan={t("Đăng nhập")} onClick={di('login')} />}
         </NhomHang>
+
+        <TheCaiVaoMay lang={lang} />
 
         {/* Đóng góp mẫu ẩn danh — mặc định TẮT (§12) */}
         <DongGopMauAnDanh t={t} lang={lang} phanLoaiPhanHoi="dong_gop_mau" />
@@ -6561,7 +6544,7 @@ function IntroView({
  *  · §12 — không tóm tắt lại, không quy kết cá nhân. Ai muốn biết thì bấm sang
  *    báo đọc.
  */
-function TinLuaDaoGanDay({ t, lang = 'vi', onOpenCommunity }: { t: any, lang?: Lang, onOpenCommunity?: () => void }) {
+function TinLuaDaoGanDay({ t, lang = 'vi', onOpenCommunity, onOpenNews }: { t: any, lang?: Lang, onOpenCommunity?: () => void, onOpenNews?: () => void }) {
   const [tin, setTin] = useState<any[] | null>(null);
   const [chuaLayDuoc, setChuaLayDuoc] = useState<string[]>([]);
   const [baiCongDong, setBaiCongDong] = useState<Array<{ id: string; tomTat: string; luc: number }>>([]);
@@ -6623,24 +6606,17 @@ function TinLuaDaoGanDay({ t, lang = 'vi', onOpenCommunity }: { t: any, lang?: L
         </div>
       ) : (
         <div className="flex flex-col gap-2">
-          {(tin ?? []).map((x: any) => (
-            <a
-              key={x.lienKet}
-              href={x.lienKet}
-              target="_blank"
-              rel="noopener noreferrer"
- className="nut-trang rounded-[28px] p-3 flex gap-2.5 items-start"
-            >
-              <span className="giot">
-                <FileText size={18} />
-              </span>
-              <span className="flex-1 min-w-0">
-                <span className="block font-bold text-[#1e1b4b] text-[14px] leading-snug">{x.tieuDe}</span>
-                {/* Nguồn luôn đi kèm — §11. */}
-                <span className="block text-gray-600 text-[14px] font-semibold mt-0.5">{x.nguon}</span>
-              </span>
-            </a>
-          ))}
+          {(tin ?? []).length > 0 && (
+            <div className="grid grid-cols-2 gap-2.5">
+              {(tin ?? []).slice(0, 4).map((x: any) => (
+                <a key={x.lienKet} href={x.lienKet} target="_blank" rel="noopener noreferrer" className="kinh flex flex-col gap-1.5 rounded-[22px] p-3">
+                  <span className="line-clamp-5 font-bold text-[color:var(--color-ink)] text-[14px] leading-snug">{x.tieuDe}</span>
+                  {/* Nguồn luôn đi kèm — §11. */}
+                  <span className="mt-auto text-[#5b21b6] text-[14px] font-bold leading-snug">{x.nguon}</span>
+                </a>
+              ))}
+            </div>
+          )}
 
           {/*
             §4.3 — nói ra chỗ mù. Rỗng vì chưa lấy được KHÁC rỗng vì không có tin,
@@ -6651,6 +6627,10 @@ function TinLuaDaoGanDay({ t, lang = 'vi', onOpenCommunity }: { t: any, lang?: L
               {t("Chưa có tin nào lấy về được lúc này.")}
             </div>
           )}
+
+          <button type="button" onClick={onOpenNews} className="nut-trang w-full rounded-full px-5 py-3 font-bold">
+            {chuBanTin('XEM_TAT_CA', lang)}
+          </button>
 
           {cauChuaLayDuoc.length > 0 && (
             <div className="bg-slate-100 border-2 border-slate-300 rounded-2xl p-3.5">
@@ -6818,14 +6798,14 @@ function SearchView({
              </button>
           </div>
           
-          <div className="grid grid-cols-3 gap-2 mt-3 md:hidden">
+          <div className="grid grid-cols-4 gap-2 mt-3 md:hidden">
              <button 
                type="button"
                onClick={() => {
                  setLoiNhap(null);
                  setView('quet_qr');
                }}
- className="kinh flex flex-col items-center justify-center gap-1.5 rounded-[26px] p-3"
+ className="kinh flex flex-col items-center justify-center gap-1.5 rounded-[26px] px-1 py-3"
              >
                <span className="giot" aria-hidden="true"><QrCode size={23} /></span>
                <span className="text-[color:var(--color-ink)] font-bold text-[15px] text-center">{t("Mã QR")}</span>
@@ -6838,7 +6818,7 @@ function SearchView({
                  setCheDoKiem((c) => (c === 'link' ? 'mac_dinh' : 'link'));
                  setTimeout(() => linkInputRef.current?.focus(), 80);
                }}
- className={`kinh flex flex-col items-center justify-center gap-1.5 rounded-[26px] p-3 ${cheDoKiem === 'link' ? 'ring-[3px] ring-[#6d28d9]' : ''}`}
+ className={`kinh flex flex-col items-center justify-center gap-1.5 rounded-[26px] px-1 py-3 ${cheDoKiem === 'link' ? 'ring-[3px] ring-[#6d28d9]' : ''}`}
              >
                <span className="giot" aria-hidden="true"><Globe size={23} /></span>
                <span className="text-[color:var(--color-ink)] font-bold text-[15px] text-center">{t("Link web")}</span>
@@ -6851,12 +6831,18 @@ function SearchView({
                  setThongBaoSdt(null);
                  setCheDoKiem((c) => (c === 'sdt' ? 'mac_dinh' : 'sdt'));
                }}
- className={`kinh flex flex-col items-center justify-center gap-1.5 rounded-[26px] p-3 ${cheDoKiem === 'sdt' ? 'ring-[3px] ring-[#6d28d9]' : ''}`}
+ className={`kinh flex flex-col items-center justify-center gap-1.5 rounded-[26px] px-1 py-3 ${cheDoKiem === 'sdt' ? 'ring-[3px] ring-[#6d28d9]' : ''}`}
              >
                <span className="giot" aria-hidden="true"><Phone size={23} /></span>
                <span className="text-[color:var(--color-ink)] font-bold text-[15px] text-center">{t("Cuộc gọi")}</span>
              </button>
+
+            <button type="button" onClick={() => setView('ban_tin')} className="kinh flex flex-col items-center justify-center gap-1.5 rounded-[26px] px-1 py-3">
+              <span className="giot" aria-hidden="true"><Newspaper size={23} /></span>
+              <span className="text-[color:var(--color-ink)] font-bold text-[15px] text-center">{chuBanTin('O_NGAN', lang)}</span>
+            </button>
           </div>
+          <TheCaiVaoMay lang={lang} />
 
           {cheDoKiem === 'sdt' && (() => {
             void sdtTick;
@@ -7062,7 +7048,7 @@ function SearchView({
         thì phong bì mang `chuaLayDuoc` — vì §4.3: "không lấy được tin" KHÁC
         "hôm nay không có vụ lừa đảo nào".
       */}
-      {!superBasic && <TinLuaDaoGanDay t={t} lang={lang} onOpenCommunity={() => setView('cong_dong')} />}
+      {!superBasic && <TinLuaDaoGanDay t={t} lang={lang} onOpenCommunity={() => setView('cong_dong')} onOpenNews={() => setView('ban_tin')} />}
     </motion.div>
   );
 }
@@ -7255,7 +7241,7 @@ function LoginView({
 }
 
 // --- Add Family View ---
-function AddFamilyView({ setView, t, setFamilyMembers }: { setView: (v: ViewState) => void, t: any, setFamilyMembers: any }) {
+function AddFamilyView({ setView, t, setFamilyMembers, lang }: { setView: (v: ViewState) => void, t: any, setFamilyMembers: any, lang: Lang }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [relation, setRelation] = useState('Con trai');
@@ -7302,7 +7288,7 @@ function AddFamilyView({ setView, t, setFamilyMembers }: { setView: (v: ViewStat
       <div className="kinh rounded-[26px] p-5 flex flex-col gap-4 max-w-md mx-auto w-full">
         <div>
           <label className="text-[16px] font-bold text-[color:var(--color-ink)] mb-1.5 block">{t("Chọn ảnh đại diện")}</label>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2">
             {mauAvatar.map((mau, idx) => (
               <button
                 key={mau}
@@ -7375,6 +7361,7 @@ function AddFamilyView({ setView, t, setFamilyMembers }: { setView: (v: ViewStat
           {t("Lưu người thân")}
         </button>
       </div>
+      <NenBiet man="add_family" lang={lang} />
     </motion.div>
   );
 }
@@ -8215,7 +8202,7 @@ export function WarningView({
       data-tu-dung={(heroGap && tuBamDung) || undefined}
       data-lanh={(laChuaThay && !manGapGap) || undefined}
       data-nen={(laCao || (tuBamDung && !nhan)) ? 'do' : laNghiNgo ? 'cam' : undefined}
-      className={`absolute inset-0 isolate z-[100] bg-gradient-to-b ${bgColor} flex flex-col items-center justify-between px-5 py-6 overflow-y-auto`}
+      className={`absolute inset-0 isolate z-[100] bg-gradient-to-b ${bgColor} flex flex-col items-center justify-between px-5 py-3 md:py-6 overflow-y-auto`}
     >
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -z-10 top-[10%] left-[-20%] w-96 h-96 bg-white/10 rounded-full blur-[100px]"></div>
@@ -8600,10 +8587,10 @@ export function WarningView({
                   // Có số người thân thì màn có THÊM nút 113 phụ (~64px) — vòng nhỏ lại
                   // để "Về trang chủ" (lối ra §4.6) vẫn nằm trong màn không phải cuộn.
                   className={`self-center relative mt-2 aspect-square flex items-center justify-center ${
-                    firstContact.phone ? 'w-[min(36vw,16vh,150px)]' : 'w-[min(40vw,22vh,176px)]'
+                    firstContact.phone ? 'w-[clamp(116px,14vh,150px)]' : 'w-[min(40vw,22vh,176px)]'
                   }`}
                 >
-                  <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+                  <svg className="absolute inset-0 w-full h-full -rotate-90 overflow-visible" viewBox="0 0 120 120" aria-hidden="true">
                     <circle cx="60" cy="60" r="52" fill="rgba(0,0,0,0.18)" stroke="rgba(255,255,255,0.22)" strokeWidth="8" />
                     <circle
                       cx="60" cy="60" r="52" fill="none" stroke="#fcd34d" strokeWidth="8" strokeLinecap="round"
@@ -8613,8 +8600,8 @@ export function WarningView({
                     />
                   </svg>
                   <div className="relative flex flex-col items-center" aria-hidden="true">
-                    <span className="text-[length:clamp(38px,6vh,52px)] font-black text-white leading-none tabular-nums">{timeLeft}</span>
-                    <span className="text-[15px] font-bold text-white/85 mt-1">{t('giây')}</span>
+                    <span className="text-[length:clamp(36px,5vh,52px)] font-black text-white leading-none tabular-nums">{timeLeft}</span>
+                    <span className="text-[15px] font-bold text-white/85 leading-tight">{t('giây')}</span>
                   </div>
                 </div>
               )}
@@ -9168,7 +9155,7 @@ export function WarningView({
       </div>
 
       {/* Action Buttons Optimized for Elderly */}
-      <div className="w-full max-w-md z-10 flex flex-col items-center gap-2.5 mt-auto pt-2">
+      <div className="khoi-loi-ra w-full max-w-md z-10 flex flex-col items-center gap-2.5 mt-auto pt-2">
         {/*
           ══════ NÚT CHÍNH — MỘT VIỆC, VÀ NÓ PHẢI LÀM ĐÚNG THỨ NÓ HỨA ══════
 

@@ -951,14 +951,14 @@ export function ThuKyNgheMay({
               <button
                 onClick={() => void batDauThu(soThuNghiem.trim() || (lang === 'en' ? 'Unknown caller (demo)' : 'Số lạ (Thử nghiệm)'))}
                 disabled={dangGui}
-                className="nut-tim min-h-[56px] px-5 rounded-[28px] font-bold text-base flex items-center gap-2"
+                className="nut-tim grow justify-center min-h-[56px] px-5 rounded-[28px] font-bold text-base flex items-center gap-2"
               >
                 <PhoneIncoming size={20} />
                 <span>{tra(THU_KY_UI, 'BAT_DAU_CUOC_GOI', lang)}</span>
               </button>
               <button
                 onClick={() => dungDocTo()}
-                className="nut-vang rounded-[28px] min-h-[56px] px-4 font-bold text-sm flex items-center gap-2"
+                className="nut-vang grow justify-center rounded-[28px] min-h-[56px] px-4 font-bold text-sm flex items-center gap-2"
               >
                 <PhoneOff size={18} />
                 <span>{tra(THU_KY_UI, 'NGAT_LOI', lang)}</span>
@@ -968,7 +968,7 @@ export function ThuKyNgheMay({
                   const cau = tra(TRUNG_TAM_BAO_VE, 'DETERRENCE_LINE', lang) ?? '';
                   void phatGiong(cau, true);
                 }}
-                className="nut-do min-h-[56px] px-4 rounded-[28px] font-bold text-sm flex items-center gap-2"
+                className="nut-do grow justify-center min-h-[56px] px-4 rounded-[28px] font-bold text-sm flex items-center gap-2"
               >
                 <Volume2 size={18} />
                 <span>{tra(THU_KY_UI, 'PHAT_LOA_CANH_BAO', lang)}</span>

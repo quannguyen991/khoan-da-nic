@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Landmark } from 'lucide-react';
+import { NenBiet } from './OThaAnh';
 import type { ViewState } from '../App';
 import {
   docPhien, docChiaKhoa, datChiaKhoa, nhoConXacNhan, docTrangThaiYeuCau, TRANG_THAI_KY,
@@ -86,7 +87,7 @@ export function ChoConXacNhan({ t, yeuCauId, hetHan, onXong }: {
   );
 }
 
-export function ManChiaKhoa({ t, setView }: { t: (s: string) => string; setView: (v: ViewState) => void }) {
+export function ManChiaKhoa({ t, setView, lang = 'vi' }: { t: (s: string) => string; setView: (v: ViewState) => void; lang?: 'vi' | 'en' }) {
   const daDangNhap = docPhien() !== null;
   const [caiDat, setCaiDat] = useState<CaiDatChiaKhoa | null>(null);
   const [loi, setLoi] = useState<string | null>(null);
@@ -192,6 +193,7 @@ export function ManChiaKhoa({ t, setView }: { t: (s: string) => string; setView:
           </button>
         </div>
       )}
+      <NenBiet man="chia_khoa" lang={lang} />
     </div>
   );
 }

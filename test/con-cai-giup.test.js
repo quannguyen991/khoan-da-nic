@@ -61,7 +61,7 @@ test('luồng "Con cháu cài giúp" có đủ 5 bước, quy tắc báo mặc �
 
 test('ghép xong ở MỌI lối vào: người con vào danh sách gọi khẩn cấp', () => {
   const APP = doc('src', 'App.tsx');
-  assert.match(APP, /<ManGhepConChau t=\{t\} setView=\{setView\} onDanhSach=\{hopNhatDaGhep\} \/>/);
+  assert.match(APP, /<ManGhepConChau t=\{t\} (lang=\{lang\} )?setView=\{setView\} onDanhSach=\{hopNhatDaGhep\} \/>/);
   assert.match(APP, /const hopNhatDaGhep = /);
   const G = doc('src', 'components', 'GhepConChau.tsx');
   assert.match(G, /onDanhSachRef\.current\?\.\(v\)/, 'màn ghép phải báo danh sách ra ngoài mỗi lần tải');

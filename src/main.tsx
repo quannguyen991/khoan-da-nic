@@ -5,6 +5,7 @@ import {dungKhungDienThoai} from './khung-dien-thoai.ts';
 import {ManTrinhDien, MayTrinhDien} from './components/TrinhDien.tsx';
 import {GioiThieuTinhNang, laLanDauVao} from './components/GioiThieuTinhNang.tsx';
 import {langNgheThongBaoApk} from './lib/nhan-canh-bao.ts';
+import {ngheLoiMoiCai} from './lib/cai-vao-may.ts';
 import './index.css';
 
 /**
@@ -54,6 +55,8 @@ if (!vaiTrinhDien && laLanDauVao()) {
       <App />
     </StrictMode>,
   );
+  // Trình duyệt mời cài rất sớm, nên nghe ngay từ lúc khởi động (lib/cai-vao-may.ts).
+  ngheLoiMoiCai(window);
   /*
    * APK (24/9/2026): bấm thông báo báo động của bố mẹ ⇒ mở thẳng thẻ báo động.
    * Đăng ký ngay lúc khởi động — app đang tắt mà được mở TỪ thông báo thì sự kiện

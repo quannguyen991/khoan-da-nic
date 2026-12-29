@@ -171,7 +171,7 @@
   .mt-viec p { flex: 1 1 9rem; min-width: 9rem; padding: 0 0.375rem; font-size: 0.9375rem; line-height: 1.35; color: var(--color-ink-2); }
   .mt-viec p[data-loi] { font-weight: 700; color: #a11212; }
   .mt-viec .nut-tim { margin-left: auto; padding: 0 1.5rem; }
-  .mt-congcu { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.875rem; }
+  .mt-congcu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.875rem; }
   .mt-congcu button { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; border-radius: 24px; padding: 1rem; font-weight: 700; text-align: left; color: var(--color-ink); transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1); }
   .mt-congcu button:hover { transform: translateY(-3px); }
   .mt-the { display: flex; flex-direction: column; gap: 0.625rem; border-radius: 28px; padding: 1.125rem; }
@@ -331,9 +331,9 @@
   .vo-app[data-man="hoi_nhanh"] .hoi-buoc > div { width: 100%; max-width: 44rem; margin-inline: auto; }
   .vo-app[data-man="hoi_nhanh"] .tra-loi { display: grid; grid-template-columns: 1fr 1fr; }
   .vo-app[data-ben][data-man="hoi_nhanh"] .nut-do.w-full { max-width: 33rem; }
-  .vo-app[data-ben]:is([data-man="cuu_giu"], [data-man="family"], [data-man="settings"], [data-man="notifications"]) .luoi-o { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vo-app[data-ben]:is([data-man="cuu_giu"], [data-man="family"], [data-man="settings"], [data-man="notifications"], [data-man="profile"]) .luoi-o { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Số ô lẻ thì ô cuối trải hết hàng, không để một góc trống. */
-  .vo-app[data-ben]:is([data-man="family"], [data-man="settings"]) .luoi-o > :last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; }
+  .vo-app[data-ben]:is([data-man="family"], [data-man="settings"], [data-man="profile"]) .luoi-o > :last-child:nth-child(odd):not(:only-child) { grid-column: 1 / -1; }
   /* Bài học ba cột: hàng cuối còn hai bài thì hai bài chia đôi hàng. */
   .vo-app[data-ben] .luoi-bai { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .vo-app[data-ben] .luoi-bai > * { grid-column: span 2; }
@@ -447,7 +447,7 @@
 .o-tha[data-keo] { outline-color: #6d28d9; outline-style: solid; background: #f1e8ff; }
 .o-tha-giot { display: grid; place-items: center; align-self: center; width: 6rem; height: 6rem; border-radius: 999px; color: #5b21b6; background: radial-gradient(120% 90% at 30% 12%, #fff 0 18%, #efe5ff 60%, #dcc9ff); box-shadow: inset 0 1px 1px #fff, inset 0 -5px 10px rgb(124 58 237 / 0.2), 0 14px 22px -14px rgb(76 29 149 / 0.55); }
 .o-tha-goi-y { display: none; text-align: center; font-size: 0.9375rem; font-weight: 500; line-height: 1.45; color: var(--color-ink-2); }
-.nen-biet h2 { margin: 0.25rem 0 0.625rem 0.25rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; color: #2b1064; }
+.nen-biet h2 { margin: 1rem 0 0.625rem 0.25rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; color: #2b1064; }
 .nen-biet ul { display: flex; flex-direction: column; gap: 0.625rem; }
 .nen-biet li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1rem; font-weight: 500; line-height: 1.5; color: var(--color-ink); }
 .nen-biet li .giot { width: 2rem; height: 2rem; margin-top: 0.1rem; }
@@ -477,3 +477,43 @@
 @media (max-width: 1023px) {
   .vo-app[data-man="warning"] > [data-lanh] > :nth-child(3) > div:has(> div > div > svg[aria-hidden]) { order: -1; border: 0; background: none !important; box-shadow: none; padding-block: 0; min-height: 0; }
 }
+
+/* Bản tin lừa đảo: ô lọc theo thủ đoạn rồi lưới thẻ tin. */
+.ban-tin > * { width: 100%; max-width: 72rem; margin-inline: auto; }
+.loc-tin { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 0.875rem; flex-shrink: 0; }
+@media (min-width: 700px) { .loc-tin { grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); } }
+.o-loc-tin { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 0.375rem; min-height: 4.75rem; border-radius: 20px; padding: 0.625rem 0.5rem; text-align: left; }
+.o-loc-tin-dau { display: flex; width: 100%; align-items: center; justify-content: space-between; color: #6d28d9; }
+.o-loc-tin-dau b { font-size: 1.125rem; line-height: 1.25; color: var(--color-ink); }
+.o-loc-tin-ten { font-size: 0.875rem; font-weight: 700; line-height: 1.35; }
+.o-loc-tin[aria-pressed="true"] { background: linear-gradient(160deg, #b79cf3, #ad8af0); box-shadow: inset 0 0 0 2px #4c1d95; }
+.o-loc-tin[aria-pressed="true"] :is(.o-loc-tin-dau, .o-loc-tin-dau b, .o-loc-tin-ten) { color: #1e0a3c; }
+.luoi-tin { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 0.75rem; }
+.the-tin { gap: 0.5rem; border-radius: 24px; padding: 1rem; color: var(--color-ink); }
+.the-tin-doc { gap: 0.5rem; color: var(--color-ink); }
+.the-tin-doc > b { font-size: 1.0625rem; line-height: 1.4; }
+.the-tin-duoi { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: auto; }
+.the-tin-duoi > .the-tin-chia { display: grid; place-items: center; flex-shrink: 0; width: var(--touch-target, 52px); height: var(--touch-target, 52px); }
+.o-tim-tin { display: flex; align-items: center; gap: 0.625rem; min-height: 56px; border-radius: 999px; padding: 0 1.125rem; margin-bottom: 0.75rem; flex-shrink: 0; color: #6d28d9; }
+.o-tim-tin input { flex: 1; min-width: 0; min-height: 52px; border: 0; background: transparent; font-size: 1rem; color: var(--color-ink); }
+.o-tim-tin:focus-within { box-shadow: 0 0 0 3px #6d28d9; }
+.ban-tin-bao { margin-top: 0.625rem; font-size: 1rem; font-weight: 700; line-height: 1.4; color: var(--color-ink); }
+.ban-tin-bao:empty { display: none; }
+.the-tin-tom { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 0.9375rem; line-height: 1.5; color: var(--color-ink-2); }
+.the-tin-nguon { display: flex; align-items: center; gap: 0.375rem; font-size: 0.875rem; font-weight: 700; line-height: 1.35; color: #5b21b6; }
+.ban-tin > .ban-tin-them { display: flex; align-items: center; gap: 0.5rem; width: fit-content; margin-top: 0.875rem; }
+
+/* Màn gấp trên điện thoại: lối ra "Về trang chủ" luôn nằm trong tầm bấm, máy thấp đến đâu cũng vậy (§4.6). */
+@media (max-width: 767px) {
+  [data-gap] > .khoi-loi-ra { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; align-items: stretch; position: sticky; bottom: 0; flex-shrink: 0; border-radius: 34px; padding: 0.5rem; background: rgba(60, 8, 8, 0.74); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  [data-gap] > .khoi-loi-ra > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+.the-cai { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; width: 100%; margin-top: 0.875rem; border-radius: 26px; padding: 1rem; flex-shrink: 0; }
+.the-cai > div { flex: 1; min-width: 12rem; }
+.the-cai b { display: block; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; color: var(--color-ink); }
+.the-cai p { font-size: 0.9375rem; line-height: 1.5; color: var(--color-ink-2); }
+.the-cai > button { min-height: var(--touch-target-primary, 56px); margin-left: auto; }
+.the-tin-duoi > .the-tin-nguon { margin-right: auto; min-width: 0; }
+.the-tin-moi { align-self: flex-start; border-radius: 999px; padding: 0.125rem 0.625rem; background: #4c1d95; color: #fff; font-size: 0.875rem; font-weight: 700; line-height: 1.5; }
+.the-tin-chia[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #4c1d95; }

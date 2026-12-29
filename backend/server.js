@@ -61,6 +61,7 @@ const { taoRouterThuKy } = require('./src/routes/thu-ky-routes');
 const { taoQuanLyStoreThuKy } = require('./src/thu-ky-nghe-may');
 const { taoRouterIntel } = require('./src/routes/intel-routes');
 const { taoRouterSoiLink } = require('./src/soi-link');
+const { batDauNghe } = require('./src/khoi-dong');
 const { taoRouterShield } = require('./src/routes/shield-routes');
 const { taoRouterB2bCognitive, taoGioiHanB2b } = require('./src/routes/b2b-cognitive-routes');
 const { submitOptInFeedbackSample } = require('./src/mau-that-anonymizer');
@@ -1383,6 +1384,8 @@ app.get('/api/tin-lua-dao', chanDoc, async (req, res) => {
   const d = await tinLuaDao({ lang });
   return res.json({
     tin: d.tin,
+    soNguon: d.soNguon,
+    soNguonDoc: d.soNguonDoc,
     luc: d.luc,
     chuaLayDuoc: d.chuaLayDuoc,
     tuDem: d.tuDem,
@@ -2424,7 +2427,7 @@ app.use((err, req, res, next) => {   // eslint-disable-line no-unused-vars
 });
 
 function taoServer(cong = CONG) {
-  return app.listen(cong, () => {
+  return batDauNghe(app, { cong }, () => {
     console.log(`Khoan Đã — máy chủ chạy ở cổng ${cong}`);
     void khoiPhucLeoThang();
     void khoiDongTuVung();
@@ -2455,6 +2458,6 @@ if (require.main === module) taoServer();
 /*
  * ⚠️ BẢN CHẠY THẬT KHÔNG ĐI QUA `taoServer`: `server.ts` (đóng gói thành
  * dist/server.cjs, lệnh `npm start` trên Render) gắn `app` này vào một app ngoài
- * rồi tự `listen`. Nên `khoiPhucLeoThang` phải được xuất ra để nó gọi.
+ * rồi mở cổng qua `batDauNghe` (src/khoi-dong.js). Nên `khoiPhucLeoThang` phải được xuất ra để nó gọi.
  */
 module.exports = { app, taoServer, CONG, khoiPhucLeoThang, khoiDongTuVung, traLoi404, laDuongCuaApp };

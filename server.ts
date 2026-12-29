@@ -2,6 +2,7 @@ import express from "express";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import backendModule from "./backend/server.js";
+import khoiDong from "./backend/src/khoi-dong.js";
 
 async function startServer() {
   const app = express();
@@ -74,7 +75,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
+  khoiDong.batDauNghe(app, { cong: PORT, host: "0.0.0.0" }, () => {
     console.log(`Server running on http://localhost:${PORT}`);
     // Báo động chưa ai phản ứng từ trước lần khởi động này: hẹn lại leo thang
     // (sự kiện nằm trong kho chung, hẹn giờ thì không sống qua khởi động lại).
