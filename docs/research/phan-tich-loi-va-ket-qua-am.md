@@ -22,7 +22,7 @@ Lát tiếng Anh có 49 mẫu trên sàn 90. Mức recall tiếng Anh vì vậy 
 - Năm mẫu nguy hiểm bị bỏ sót đều ra "Nghi ngờ", không mẫu nào ra "Chưa thấy dấu hiệu".
 - Ba mẫu đáng nghi ra "Chưa thấy dấu hiệu". Đây là loại sai nguy hiểm hơn, vì người dùng không được nhắc gì.
 - Mười ba mẫu đáng nghi bị đẩy lên mức cao, thêm hai mẫu so với bản 2.4.0.
-- Từ 2.4.0 đến 3.9.0, ba con số trong bảng không đổi. Các tín hiệu mới giúp ở tin lạ, không giúp ở bộ mẫu này.
+- Từ 2.4.0 đến 4.0.0, ba con số trong bảng không đổi. Các tín hiệu mới giúp ở tin lạ, không giúp ở bộ mẫu này.
 
 ## Bộ chống né, 200 tin gốc, 1.800 biến thể (bộ luật 2.4.0)
 

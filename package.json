@@ -19,6 +19,7 @@
     "check": "node scripts/kiem-cu-phap.js",
     "eval": "node eval/run.js",
     "eval:ghi": "node eval/run.js --ghi",
+    "eval:quet": "node scripts/hoc-quet-lan-hai.js",
     "eval:kem-ai": "node eval/do-kem-ai.js",
     "eval:ci": "node eval/run.js --offline --so-moc",
     "eval:quocte": "node eval/khoanbench.js",

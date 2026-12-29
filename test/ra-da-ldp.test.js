@@ -40,7 +40,8 @@ const ln = Math.log;
 // ── Riêng tư: tính từ NGƯỠNG NGUYÊN, không từ công thức ──
 
 test('danh sách tín hiệu khớp sổ đăng ký, đúng thứ tự (lệch là đếm nhầm tín hiệu)', () => {
-  assert.deepStrictEqual(TS.tinHieu, [...SIGNAL_IDS], 'đổi sổ tín hiệu thì phải dựng lại tham-so.json và TĂNG phienBan');
+  // Ra-đa đếm THỦ ĐOẠN. `MAN_SCAM_LIKE_WORDING` chỉ nói "cách viết giống", không phải thủ đoạn, nên cố ý không vào (29/12/2026).
+  assert.deepStrictEqual(TS.tinHieu, SIGNAL_IDS.filter((id) => id !== 'MAN_SCAM_LIKE_WORDING'), 'đổi sổ tín hiệu thì phải dựng lại tham-so.json và TĂNG phienBan');
   assert.strictEqual(D, 89);
   assert.strictEqual(TS.phienBan, 3, 'bảng 89 tín hiệu là phiên bản 3');
 });

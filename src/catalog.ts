@@ -254,6 +254,7 @@ export const MA_LY_DO: Record<string, Cap> = {
   MAN_CANCEL_CHARGE_LURE: c('Báo sắp trừ tiền, bảo bấm vào để huỷ', 'Says you will be charged unless you act to cancel'),
   FIN_DEPOSIT_UNSEEN: c('Đòi trả tiền trước khi được xem tận nơi', 'Wants payment before you can see it in person'),
   MAN_DISCOURAGE_CHECK: c('Dặn bác đừng hỏi lại nơi chính thức', 'Tells you not to check with the real office'),
+  MAN_SCAM_LIKE_WORDING: c('Cách viết giống nhiều tin lừa đảo đã biết', 'Worded like many known scam messages'),
   MAN_SPIRITUAL_PRESSURE: c('Lấy điềm xấu ra để đòi tiền làm lễ', 'Uses bad omens to ask for ritual money'),
   WEB_GAMBLING_LURE: c('Mời chơi cờ bạc trên mạng', 'Invites you to gamble online'),
   WEB_OBFUSCATED_TEXT: c('Chữ viết rối để qua mặt bộ lọc tin rác', 'Text is scrambled to slip past spam filters'),

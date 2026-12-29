@@ -196,3 +196,35 @@ Lượt AI không trả lời bị loại khỏi tỉ lệ và đếm riêng.
 
 ⚠️ Tin lành mới hỏi được 142/360 vì chạm hạn mức miễn phí. Chạy lại lệnh trên vào hôm khác thì chỉ hỏi tiếp phần còn thiếu.
 ⚠️ Hai bộ này do AI soạn; tin thật có thể khác.
+
+## Luật 4.0.0 (lớp quét thứ hai, 29/12/2026)
+
+`backend/src/analysis/quet-lan-hai.js` là mô hình thống kê nhỏ (hồi quy logistic trên cụm từ và cụm chữ, tệp 175 KB), học 6.803 tin **đã mở**
+bằng `scripts/hoc-quet-lan-hai.js --ghi`. Nó chỉ được hỏi khi mọi lớp khác im, chỉ bật một tín hiệu, chỉ nâng lên Nghi ngờ.
+
+Chỉ luật, không AI. Ba số là im / vàng / đỏ. Tin trùng giữa các tệp chỉ đếm một lần, nên tổng khác bảng 3.9.0.
+
+| Tin mô hình không được học | Luật 3.9.0 | Luật 4.0.0 |
+|---|---|---|
+| Lừa, mọi bộ kín, 1.355 tin | 347 / 386 / 622 | **183 / 550 / 622** |
+| Lành, mọi bộ kín, 1.594 tin | 1.504 / 67 / 23 | **1.493 / 78 / 23** |
+| Lừa, tin nhắn thật (dòng lẻ), 330 tin | 48 / 155 / 127 | **29 / 174 / 127** |
+| Lành, tin nhắn thật (dòng lẻ), 318 tin | 296 / 22 / 0 | **296 / 22 / 0** |
+
+Không tin nào tụt mức. Trên tin đã học thì 155 xuống 4, con số đó không chứng minh gì.
+
+**Giấu nguồn** (`npm run eval:quet`): khi chấm một nguồn thì mọi tin của nguồn đó bị bỏ khỏi phần học. Gộp mọi nguồn: vớt được 240 trong 550 tin lọt,
+báo nhầm thêm 122 trên 5.152 tin lành. Gần nửa số báo nhầm (57) là tin nhắn thật khi mô hình chưa từng thấy tin nhắn thật nào.
+Khi được học một phần tin thật, chấm chéo năm phần chỉ thêm 3 trên 636.
+
+**Né tránh**: trong 183 tin chỉ lớp này bắt được, thêm câu lành vào trước, sau hoặc cả hai đầu thì còn 146 đến 147; bỏ dấu và viết hoa vẫn đủ 183; bỏ hết dấu câu còn 168.
+
+| Luật cộng AI (`gemini-3.5-flash-lite`, câu trả lời đã lưu) | Luật 3.9.0 | Luật 4.0.0 |
+|---|---|---|
+| Hai bộ kín, 287 tin lừa | lọt 31 | **lọt 21** (7,3%) |
+| Hai bộ kín, 142 tin lành | báo nhầm 14 | **báo nhầm 16** |
+
+Tin nhắn thật dùng để học: `trannguyenthaituan/vietnamese_sms_dataset`, giấy phép CC BY 4.0. Tin người dùng gửi (`eval/mau-that`) không được đọc.
+
+⚠️ Mô hình học cách nói, nên khi kẻ lừa đổi hẳn cách nói thì nó cũng cũ đi. Phải học lại khi có thêm mẫu.
+⚠️ Nửa kín và nửa mở của một bộ do cùng một lượt soạn. Con số giấu nguồn khắt khe hơn và đáng tin hơn cho tin lạ.

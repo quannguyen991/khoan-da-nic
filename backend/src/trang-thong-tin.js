@@ -161,6 +161,7 @@ const CHU = {
         hienApk: 'Bản Android đang phát',
         hienSo: 'Xem số đo của bộ luật',
         moc: [
+          ['29/12/2026', 'Thêm lớp quét thứ hai', '4.0.0', ['Khi bộ luật và AI đều chưa thấy gì, máy so thêm cách viết với các tin lừa đã biết.', 'Lớp này chỉ thêm cảnh báo ở mức Nghi ngờ, không bao giờ hạ mức.', 'Bớt được nhiều tin lừa bị lọt. Đổi lại, tin lành bị báo nhầm nhiều hơn một chút.']],
           ['29/12/2026', 'Nhận thêm nhiều kiểu lừa mới', '3.9.0', ['Bộ luật nhận thêm: vay phải đóng phí trước, làm giấy tờ chui, doạ tung ảnh, đa cấp, mẫu nhí, đi làm nước ngoài, chuyển nhầm tiền.', 'Tin lành bị báo nhầm nhiều hơn một chút.']],
           ['29/12/2026', 'Đọc tin theo ý, chấm nhanh hơn', '3.8.0', ['Bộ luật xét các ý đứng gần nhau, nên kẻ lừa đổi câu chữ thì khó lọt hơn.', 'Bắt thêm tin lừa. Đổi lại, tin lành bị báo nhầm nhiều hơn một chút.', 'Tin dài được chấm nhanh gần gấp đôi.']],
           ['29/12/2026', 'Dùng cho mọi lứa tuổi, có số liệu thật', '', ['Chọn được cách xưng hô: bác và cháu, hoặc bạn và Khoan Đã.', 'Trang Số liệu thật có nguồn, kèm tin mới trên báo.', 'Thêm trang Trợ giúp, Tình trạng hệ thống và Dùng được cho nhiều người.']],
@@ -319,6 +320,7 @@ const CHU = {
         hienApk: 'Android version available',
         hienSo: 'See how the rules measure',
         moc: [
+          ['29/12/2026', 'A second scan', '4.0.0', ['When neither the rules nor the AI see anything, the wording is compared with known scam messages.', 'This scan can only add a Suspicious warning. It never lowers a result.', 'Far fewer scams slip through. In exchange, slightly more harmless messages are flagged.']],
           ['29/12/2026', 'Recognises more kinds of scams', '3.9.0', ['New patterns: loans that ask for a fee first, off-the-books paperwork, threats to leak photos, pyramid schemes, child casting, jobs abroad, mistaken transfers.', 'Slightly more harmless messages are flagged.']],
           ['29/12/2026', 'Reads ideas, not just phrases', '3.8.0', ['The rules look at ideas that appear close together, so rewording a scam helps it less.', 'More scams are caught. In exchange, slightly more harmless messages are flagged.', 'Long messages are checked almost twice as fast.']],
           ['29/12/2026', 'For every age, with real figures', '', ['In Vietnamese you can choose how Khoan Đã addresses you.', 'A Real figures page with sources and fresh headlines.', 'New pages: Help, System status and Accessibility.']],

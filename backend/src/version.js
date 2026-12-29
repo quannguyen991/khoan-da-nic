@@ -10,7 +10,7 @@
  */
 module.exports = {
   ANALYSIS_VERSION: '1.0.0',
-  REGISTRY_VERSION: '1.6.0',   // 58 tín hiệu Phụ lục A + MAN_ANALYZER_INJECTION (5/9)
+  REGISTRY_VERSION: '1.7.0',   // 58 tín hiệu Phụ lục A + MAN_ANALYZER_INJECTION (5/9)
                                // 1.1.0 (24/9/2026): 63 — thêm FIN_MISTAKEN_TRANSFER_REDIRECT,
                                //   FIN_ACCOUNT_OPENING_FOR_OTHERS, CRED_ID_BIOMETRIC_DOCS,
                                //   DEV_SIM_SWAP_ESIM (người dùng duyệt)
@@ -25,7 +25,10 @@ module.exports = {
                                //   FIN_DEPOSIT_UNSEEN, CRED_WALLET_SEED, MAN_DEBT_SHAMING, MAN_REMOTE_OFFICIAL,
                                //   MAN_CANCEL_CHARGE_LURE, MAN_DISCOURAGE_CHECK, MAN_SPIRITUAL_PRESSURE,
                                //   WEB_GAMBLING_LURE, WEB_OBFUSCATED_TEXT; tất cả `direct-only`, lời nhắc AI không đổi
-  RULE_VERSION: '3.9.0',       // cap nhóm + 38 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+                               // 1.7.0 (29/12/2026): 90 — thêm MAN_SCAM_LIKE_WORDING, chỉ `quet-lan-hai.js` bật, không vào ra-đa cộng đồng
+  RULE_VERSION: '4.0.0',       // cap nhóm + 38 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+                               // 4.0.0 (29/12/2026): lớp quét thứ hai, `quet-lan-hai.js`: mô hình thống kê nhỏ học từ kho mẫu đã mở, chỉ được hỏi khi mọi lớp
+                               //   khác im, chỉ nâng lên Nghi ngờ. Ngưỡng 20/45, trần 69, 10 chốt chặn, trọng số cũ không đổi.
                                // 3.9.0 (29/12/2026): bảng ý thêm 13 nhóm ý và 24 dòng ghép: vay đòi phí, làm chui, doạ tung ảnh, đa cấp, mẫu nhí, chuyển nhầm…
                                // 3.8.0 (29/12/2026): `bang-y-viet.js` ghép các Ý đứng gần nhau trong tin tiếng Việt thay vì dò câu.
                                //   Chỉ THÊM tín hiệu; danh sách 89 mã, trọng số, ngưỡng, tổ hợp, chốt chặn không đổi.

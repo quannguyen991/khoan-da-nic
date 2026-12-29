@@ -22,7 +22,7 @@ const {
 const ROOT = path.join(__dirname, '..');
 
 test('signal-descriptions.js phủ 100% SIGNAL_IDS (64 mã), bao gồm thủ đoạn 2025-2026 và không lộ điểm/ngưỡng (§4.2)', () => {
-  assert.equal(SIGNAL_IDS.length, 89);   // 64 cho AI chọn + 25 mã chỉ luật bật (28/12/2026)
+  assert.equal(SIGNAL_IDS.length, 90);   // 64 cho AI chọn + 26 mã chỉ máy tự bật (29/12/2026)
 
   const keys = Object.keys(SIGNAL_DESCRIPTIONS);
   for (const id of SIGNAL_IDS) {

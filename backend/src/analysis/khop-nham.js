@@ -43,6 +43,14 @@ const DA_XONG_SAU = /^[^,.;!?]{0,30}\b(?:roi|xong)(?: (?:a|nha|nhe|do|day|ne|em|
 const CO_NGUOI_DOI = /\b(?:bao(?! hiem| nhieu| lau| gio| cao)|keu|biet dieu|yeu cau|doi|bat(?! dau| tien)|ep|de nghi|xin(?! chao| loi| cam on)|nho(?! hon| nhat)|giuc|huong dan|ho|no|nguoi la|nguoi ta|ben kia|chuyen lai|hoan|gui lai|tra lai|nham|gap(?! nhau| lai| mat)|lap tuc|phai|de (?:duoc )?(?:nhan|rut|mo|giai|lay|giu|xac)|giup|dum|gium|can bo|cong an|toa an|vien kiem|vui long|bam|link|stk|so tai khoan|dau tu|loi nhuan|lai suat|lai cao|app|ung dung|san|nhom|telegram|zalo|trung|thuong|qua|vay|coc truoc|them \d|them tien|chua|neu|thieu|online|mang|(?:gui|giao|xuat|nhan) (?:hang|do|xe)|bien lai|tien se ve|moi)\b/;
 const keXong = (truoc, sau, toanVan) => (DA_XONG_TRUOC.test(truoc) || DA_XONG_SAU.test(sau)) && !CO_NGUOI_DOI.test(toanVan);
 
+/**
+ * "Bố chuyển cho con 2 triệu đóng học phí nhé" (29/12/2026): học phí là khoản nhà nào cũng có, không phải phí đòi trước để nhận
+ * một món lời. Chỉ bỏ khi người nhắn xin cho CHÍNH MÌNH trong nhà, và tin không có lời giục, người thứ ba, số tài khoản, link,
+ * số mới hay chuyện cấp cứu. Lời xin chuyển tiền vẫn được tính như thường.
+ */
+const HOC_PHI_NHA = /\bcho (?:con|em|chau)\b[^.,;!?]{0,30}\b(?:dong|nop) (?:tien )?hoc(?: phi)?$/;
+const HOC_PHI_LA = /\d{6}|https?:|www\.|\.(?:com|vn|net|top|xyz)\b|\bso (?:moi|nay|dien thoai)|doi so|mat (?:may|dien thoai)|hong may|tai khoan|\bstk\b|\bqr\b|ma quet|benh vien|cap cuu|tai nan|ngay\b(?! mai)|lien\b|khan|dung (?:noi|goi|bao)|dung goi|bi mat|nha truong|phong dao tao|hoc bong/;
+
 function khopNham(signalId, chuoi, k, { boDauRoi = false, coChoKeo = false, toanVan = '' } = {}) {
   const cum = boDau(k[0]);
   const cuoi = k.index + k[0].length;
@@ -64,7 +72,7 @@ function khopNham(signalId, chuoi, k, { boDauRoi = false, coChoKeo = false, toan
       || DA_DU.test(tiep);
   }
   if (signalId === 'MAN_URGENCY') return (/^today$/.test(cum) && /\b(?:open|close|closing|closed|here)\b[^.!?]{0,24}$/.test(truoc)) || /\b(?:khong|chua|chang|ko) (?:can )?(?:gap|voi)$/.test(cum);
-  if (signalId === 'OFF_ADVANCE_FEE') return !coChoKeo && (/\bda nhan\b/.test(cum) || keXong(truoc, boDau(chuoi.slice(cuoi, cuoi + 40)), toanVan));
+  if (signalId === 'OFF_ADVANCE_FEE') return !coChoKeo && (/\bda nhan\b/.test(cum) || (HOC_PHI_NHA.test(cum) && !HOC_PHI_LA.test(toanVan) && !CO_NGUOI_DOI.test(toanVan)) || keXong(truoc, boDau(chuoi.slice(cuoi, cuoi + 40)), toanVan));
   if (signalId === 'MAN_COVER_STORY') return boDauRoi && cum === 'hoa giai' && !/\b(?:han|nghiep|bua|cung|van xui|ta ma|thay|vong|le)\b/.test(boDau(chuoi));
   return false;
 }

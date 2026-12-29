@@ -13,7 +13,7 @@ const { traMienLua, nghiNgoMienLua } = require('../detect/mien-lua-da-biet');
 const { buildContext, laDoanDoiBiMat } = require('./context-builder');
 const { directPrecheck } = require('./direct-precheck');
 const { laTinNuocNgoai } = require('./tieng-nuoc-ngoai');
-const { decide } = require('./decision-engine');
+const { decide, THRESHOLD_HIGH } = require('./decision-engine');
 const { hopMuc, giaiThichHop } = require('./hop-muc');
 const { evaluateOverrides } = require('./critical-overrides');
 const { locTheoEvidence, locTheoScopeChiTiet } = require('./evidence-validator');
@@ -25,6 +25,7 @@ const { phanTichLienHe } = require('./contact-indicator-analyzer');
 const { laTinHieu, SIGNAL_IDS_CHO_AI } = require('./signal-registry');
 const { coDinhCuocGoi } = require('./co-dinh-cuoc-goi');
 const { doNeLoc, tinHieuNeLoc } = require('./ba-luong');
+const { quetLanHai } = require('./quet-lan-hai');
 const { nhanHopDong } = require('../risk-labels');
 const { chonMuc } = require('../intervention-ladder');
 const { tinHieuTuTraLoi } = require('../bo-hoi-nhanh');
@@ -716,7 +717,7 @@ function analyze(input = {}, nguCanhTinCay = {}) {
   const signals = ghepTinHieu(tinHieuLuat, llm);
   const nhanDuoc = signals.filter((s) => s.state === 'present').map((s) => s.id);
 
-  const kq = decide(signals);
+  let kq = decide(signals);
   /**
    * CO-01 mở rộng (25/9/2026) — cờ "có lời đòi đưa mã / PIN / thẻ cho người khác".
    * Chốt chặn chỉ được nhận tín hiệu + ngữ cảnh đã làm sạch (§6.3), nên cờ tính
@@ -737,8 +738,21 @@ function analyze(input = {}, nguCanhTinCay = {}) {
   // §4.3 — sàn: KHÔNG nguồn nào đọc được thì nhãn KHÔNG được là "chưa thấy".
   // Sàn chỉ LÀM TĂNG cảnh giác, không bao giờ giảm (§4.2).
   // Mức cuối không bao giờ thấp hơn mức của riêng bộ luật — xem `hop-muc.js`.
-  const mucLuat = llm.length ? decide(ghepTinHieu(tinHieuLuat, [])).riskLabel : kq.riskLabel;
+  let mucLuat = llm.length ? decide(ghepTinHieu(tinHieuLuat, [])).riskLabel : kq.riskLabel;
   let riskLabel = hopMuc(mucLuat, kq.riskLabel);
+  /*
+   * LỚP QUÉT THỨ HAI (29/12/2026) — chỉ hỏi khi luật, link và AI đều đã ra "chưa thấy dấu hiệu". Nó bật một tín hiệu rồi
+   * `decide()` tính lại như với mọi tín hiệu khác. Một mình nó không bao giờ đủ để báo đỏ: điểm bị chặn dưới ngưỡng cao.
+   */
+  if (riskLabel === 'NO_SIGNS_FOUND' && overrides.length === 0 && !input.khongQuetLanHai) {
+    const giong = quetLanHai(vanBan);
+    if (giong) {
+      tinHieuLuat.push(giong); signals.push(giong);
+      kq = decide(signals);
+      if (kq.score >= THRESHOLD_HIGH) kq = { ...kq, score: THRESHOLD_HIGH - 1, riskLabel: 'SUSPICIOUS' };
+      mucLuat = 'SUSPICIOUS'; riskLabel = hopMuc(mucLuat, kq.riskLabel);
+    }
+  }
   /*
    * ⚠️ `trang_thai_may` KHÔNG PHẢI NỘI DUNG. Đo 30/10/2026 trên APK: một ảnh chụp màn hình mà máy chủ
    * KHÔNG đọc được chữ nào (`khong_doc_duoc_anh`, AI không chạy) vẫn ra "Chưa thấy dấu hiệu rủi ro",

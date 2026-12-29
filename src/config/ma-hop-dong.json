@@ -31,8 +31,8 @@
   ],
   "phienBan": {
     "analysis": "1.0.0",
-    "registry": "1.6.0",
-    "rule": "3.9.0",
+    "registry": "1.7.0",
+    "rule": "4.0.0",
     "prompt": "1.5.0"
   },
   "truongHopDong": [
@@ -121,6 +121,7 @@
     "MAN_CANCEL_CHARGE_LURE",
     "MAN_DISCOURAGE_CHECK",
     "MAN_SPIRITUAL_PRESSURE",
+    "MAN_SCAM_LIKE_WORDING",
     "ID_FAMILY_EMERGENCY_THIRD_PARTY",
     "ID_RECOVERY_SUPPORT_IMPERSONATION",
     "ID_KHOAN_DA_IMPERSONATION",

@@ -167,6 +167,8 @@ const BANG = {
     ['MAN_CANCEL_CHARGE_LURE', 20, 'direct-only', null],
     ['MAN_DISCOURAGE_CHECK', 20, 'direct-only', null],
     ['MAN_SPIRITUAL_PRESSURE', 20, 'direct-only', null],
+    // 29/12/2026 (registry 1.7.0): lớp quét thứ hai, xem `quet-lan-hai.js`. Không vào ra-đa cộng đồng vì nó không nói được thủ đoạn nào.
+    ['MAN_SCAM_LIKE_WORDING', 20, 'direct-only', null],
   ],
   // ── A.5 IDENTITY — cap 16 ─────────────────────────────────────────────
   identity: [

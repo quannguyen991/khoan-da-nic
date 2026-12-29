@@ -104,6 +104,7 @@ module.exports = Object.freeze({
   MAN_CANCEL_CHARGE_LURE: 'báo sắp bị trừ tiền một gói không đăng ký, giục bấm link hoặc gọi số lạ để huỷ',
   FIN_DEPOSIT_UNSEEN: 'đòi cọc hoặc trả đủ trước khi được xem hàng, xem nhà, có văn phòng hay giấy tờ',
   MAN_DISCOURAGE_CHECK: 'dặn đừng hỏi lại bệnh viện, ngân hàng, khách sạn, công ty; hoặc nói trước rằng họ sẽ không xác nhận',
+  MAN_SCAM_LIKE_WORDING: 'cách viết giống các tin lừa đảo đã biết, chưa chỉ ra được thủ đoạn cụ thể',
   MAN_SPIRITUAL_PRESSURE: 'lấy điềm xấu, vong, sao hạn để đòi tiền làm lễ từ xa',
   WEB_GAMBLING_LURE: 'mời cờ bạc, cá cược trực tuyến, nạp đầu tặng tiền',
   WEB_OBFUSCATED_TEXT: 'chữ viết rối, chen dấu, dính liền kèm link lạ để né bộ lọc tin rác',
