@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ChevronRight, ShieldAlert, Landmark, FileText } from 'lucide-react';
+import { NenBiet } from './OThaAnh';
 import { THEO_DOI_72_GIO, SO_NGAN_HANG, MAN_HO_SO, tra, type Lang } from '../catalog';
 import { docTheoDoi, ketThucTheoDoi, MOC_NHAC_GIO, type TrangThaiTheoDoi } from '../lib/theo-doi-72-gio';
 import { huyNhacTheoDoi72Gio, laApk } from '../native';
@@ -141,6 +142,7 @@ export function ManTheoDoi72Gio({
           </div>
         </>
       )}
+      <NenBiet man="theo_doi_72h" lang={lang} />
     </div>
   );
 }

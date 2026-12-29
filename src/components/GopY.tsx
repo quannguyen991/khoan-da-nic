@@ -108,7 +108,7 @@ export function GopY({ t, setView }: { t: (s: string) => string; setView: (v: Vi
 
         <fieldset>
           <legend className="text-[15px] font-black text-[#321379] mb-2">{t('Dễ dùng đến mức nào?')}</legend>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-5 gap-2">
             {[1, 2, 3, 4, 5].map((n) => (
               <button
                 key={n}

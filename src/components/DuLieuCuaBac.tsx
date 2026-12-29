@@ -160,7 +160,7 @@ export function ManQuyenRiengTu({ t, quayLai, xoaLichSu, lang = 'vi' }: { t: T; 
   );
 }
 
-export function ManDuLieuThietBi({ t, quayLai, moQuyenRiengTu }: { t: T; quayLai: () => void; moQuyenRiengTu: () => void }) {
+export function ManDuLieuThietBi({ t, quayLai, moQuyenRiengTu, lang = 'vi' }: { t: T; quayLai: () => void; moQuyenRiengTu: () => void; lang?: Lang }) {
   const daKiem = soByte(KHOA_DA_KIEM);
   const tong = soByte(tatCaKhoa());
   const dong: Array<[string, string]> = [
@@ -192,6 +192,7 @@ export function ManDuLieuThietBi({ t, quayLai, moQuyenRiengTu }: { t: T; quayLai
       <button type="button" onClick={moQuyenRiengTu} className={`${NUT} max-w-[420px] nut-trang`}>
         {t('Lưu ra tệp hoặc xóa')}
       </button>
+      <NenBiet man="device_data" lang={lang} />
     </Khung>
   );
 }

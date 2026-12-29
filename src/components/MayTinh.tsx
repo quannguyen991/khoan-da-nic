@@ -19,7 +19,7 @@ import { docSoi } from '../catalog-soi-link';
 import { CHAP_NHAN, docTep, laPdf, laTepNhan } from '../lib/tep-gui';
 import {
   ArrowUp, BookOpen, Check, ChevronRight, ClipboardCheck, HeartHandshake, History, Home, Image as ImageIcon, Landmark,
-  Mic, PhoneCall, QrCode, ReceiptText, ScanSearch, Settings, ShieldAlert, ShieldCheck, Timer, User, UserPlus, Users, Wrench, X,
+  Mic, Newspaper, PhoneCall, QrCode, ReceiptText, ScanSearch, Settings, ShieldAlert, ShieldCheck, Timer, User, UserPlus, Users, Wrench, X,
 } from 'lucide-react';
 import { NHAN, SU_THAT_THEO_HO, tra } from '../catalog';
 import { KIEU_LUA, O_KIEU_LUA, doc } from '../catalog-huong-dan';
@@ -29,6 +29,8 @@ import type { Lang } from '../i18n';
 import { CAP_CUU, chuTienIch } from '../catalog-tien-ich';
 import { tTieuDe } from '../i18n';
 import { VuaLenBao } from './VuaLenBao';
+import { TheCaiVaoMay } from './CaiVaoMay';
+import { chuBanTin } from '../catalog-ban-tin';
 
 /** Màn nào không có mục lục: đang khẩn cấp (§4.6 — bỏ hết điều hướng) hoặc chưa vào app. */
 const KHONG_MUC_LUC = new Set(['warning', 'intro', 'login']);
@@ -41,7 +43,7 @@ const THUOC: Record<string, string> = {
   soi_link: 'home', voice: 'home', tro_ly: 'home', search: 'home', quet_qr: 'home', soi_anh: 'home', kiem_tra_truoc_khi_di: 'home', so_ngan_hang: 'home',
   ho_so_vu_viec: 'history', ho_so_72h_xuat: 'history', ra_da_thu_doan: 'history', theo_doi_72h: 'history',
   add_family: 'family', ghep_con_chau: 'family', mat_khau_gia_dinh: 'family', quy_tac_gia_dinh: 'family', doi_phan_ung: 'family', chia_khoa: 'family', con_cai_giup: 'family', so_tin_cay: 'family', the_nhanh: 'settings',
-  cong_dong: 'learn', the_binh_tinh: 'tien_ich', thu_ky: 'trung_tam_bao_ve', ban_phim: 'trung_tam_bao_ve', thoat_an_toan: 'trung_tam_bao_ve',
+  cong_dong: 'learn', ban_tin: 'home', the_binh_tinh: 'tien_ich', thu_ky: 'trung_tam_bao_ve', ban_phim: 'trung_tam_bao_ve', thoat_an_toan: 'trung_tam_bao_ve',
   notifications: 'settings', privacy: 'settings', device_data: 'settings', gop_y: 'settings', account: 'profile',
 };
 
@@ -192,6 +194,7 @@ export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMem
   const congCu = [
     { id: 'soi_link', Icon: ScanSearch, nhan: docSoi('TIEU_DE', lang) },
     { id: 'quet_qr', Icon: QrCode, nhan: t('Quét mã QR') },
+    { id: 'ban_tin', Icon: Newspaper, nhan: chuBanTin('TIEU_DE', lang) },
     { id: 'soi_anh', Icon: ReceiptText, nhan: t('Soi ảnh biên lai') },
     { id: 'kiem_tra_truoc_khi_di', Icon: ClipboardCheck, nhan: t('Kiểm tra trước khi đi') },
     { id: 'so_ngan_hang', Icon: Landmark, nhan: t('Số tổng đài ngân hàng') },
@@ -264,6 +267,7 @@ export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMem
               </button>
             ))}
           </div>
+          <TheCaiVaoMay lang={lang} />
         </div>
 
         <div className="mt-phai">
@@ -317,7 +321,7 @@ export function NhaMayTinh({ t, lang, setView, onAnalyze, isAnalyzing, familyMem
         </div>
       </section>
 
-      <VuaLenBao t={t} lang={lang} />
+      <VuaLenBao t={t} lang={lang} onXemTat={() => setView('ban_tin')} />
 
       <nav className="mt-lien-ket" aria-label={t('Các trang thông tin')}>
         {([['/gioi-thieu', 'Giới thiệu'], ['/so-lieu', 'Số liệu thật'], ['/tro-giup', 'Trợ giúp'], ['/tinh-trang', 'Tình trạng hệ thống'], ['/dieu-khoan', 'Điều khoản sử dụng'], ['/chinh-sach-rieng-tu.html', 'Quyền riêng tư'], ['/lien-he', 'Liên hệ']] as const).map(([duong, nhan]) => (

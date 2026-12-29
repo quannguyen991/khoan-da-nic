@@ -28,6 +28,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const { boDau } = require('./analysis/context-builder');
+const { locBanTin } = require('./ban-tin');
 
 /**
  * Nguồn RSS tiếng Việt — đã dò sống (HTTP 200, RSS hợp lệ).
@@ -63,6 +64,24 @@ const NGUON = Object.freeze([
   { ten: 'Sài Gòn Giải Phóng', rss: 'https://www.sggp.org.vn/rss/phapluat-114.rss', sourceUrl: 'https://www.sggp.org.vn/phapluat/', loai: 'bao_chi' },
   { ten: 'Tiền Phong', rss: 'https://tienphong.vn/rss/phap-luat-12.rss', sourceUrl: 'https://tienphong.vn/phap-luat/', loai: 'bao_chi' },
   { ten: 'ChongLuaDao.vn', rss: 'https://chongluadao.vn/blog/feed/', sourceUrl: 'https://chongluadao.vn/blog/', loai: 'ncsc_cert' },
+  { ten: 'VTV', rss: 'https://vtv.vn/rss/phap-luat.rss', sourceUrl: 'https://vtv.vn/phap-luat.htm', loai: 'co_quan_nha_nuoc' },
+  { ten: 'VOV', rss: 'https://vov.vn/rss/phap-luat.rss', sourceUrl: 'https://vov.vn/phap-luat', loai: 'co_quan_nha_nuoc' },
+  { ten: 'Công an Nhân dân', rss: 'https://cand.vn/rss/home.rss', sourceUrl: 'https://cand.vn', loai: 'co_quan_nha_nuoc' },
+  { ten: 'An ninh Thủ đô', rss: 'https://anninhthudo.vn/rss/home.rss', sourceUrl: 'https://anninhthudo.vn', loai: 'bao_chi' },
+  { ten: 'Hà Nội Mới', rss: 'https://hanoimoi.vn/rss/phap-luat', sourceUrl: 'https://hanoimoi.vn/phap-luat', loai: 'co_quan_nha_nuoc' },
+  { ten: 'Báo Chính phủ Xã hội', rss: 'https://baochinhphu.vn/xa-hoi.rss', sourceUrl: 'https://baochinhphu.vn/xa-hoi.htm', loai: 'co_quan_nha_nuoc' },
+  { ten: 'Thanh Niên Pháp luật', rss: 'https://thanhnien.vn/rss/thoi-su/phap-luat.rss', sourceUrl: 'https://thanhnien.vn/thoi-su/phap-luat.htm', loai: 'bao_chi' },
+  { ten: 'Thanh Niên Chống tin giả', rss: 'https://thanhnien.vn/rss/thoi-su/chong-tin-gia.rss', sourceUrl: 'https://thanhnien.vn/thoi-su/chong-tin-gia.htm', loai: 'bao_chi' },
+  { ten: 'Tuổi Trẻ Công nghệ', rss: 'https://tuoitre.vn/rss/cong-nghe.rss', sourceUrl: 'https://tuoitre.vn/cong-nghe.htm', loai: 'bao_chi' },
+  { ten: 'Znews', rss: 'https://znews.vn/rss/phap-luat.rss', sourceUrl: 'https://znews.vn/phap-luat.html', loai: 'bao_chi' },
+  { ten: 'VTC News', rss: 'https://vtcnews.vn/rss/phap-luat.rss', sourceUrl: 'https://vtcnews.vn/phap-luat-32.html', loai: 'bao_chi' },
+  { ten: 'Soha', rss: 'https://soha.vn/rss/phap-luat.rss', sourceUrl: 'https://soha.vn/phap-luat.htm', loai: 'bao_chi' },
+  { ten: 'Sức khoẻ & Đời sống', rss: 'https://suckhoedoisong.vn/phap-luat.rss', sourceUrl: 'https://suckhoedoisong.vn/phap-luat.htm', loai: 'bao_chi' },
+  { ten: 'Người Đưa Tin', rss: 'https://www.nguoiduatin.vn/rss/phap-luat.rss', sourceUrl: 'https://www.nguoiduatin.vn/phap-luat.html', loai: 'bao_chi' },
+  { ten: 'Đời sống & Pháp luật', rss: 'https://doisongphapluat.com.vn/rss/phap-luat.rss', sourceUrl: 'https://doisongphapluat.com.vn/phap-luat', loai: 'bao_chi' },
+  { ten: 'Báo Xây dựng', rss: 'https://baoxaydung.vn/rss/phap-luat.rss', sourceUrl: 'https://baoxaydung.vn/phap-luat.htm', loai: 'bao_chi' },
+  { ten: 'Báo Nghệ An', rss: 'https://baonghean.vn/rss/phap-luat', sourceUrl: 'https://baonghean.vn/phap-luat', loai: 'bao_chi' },
+  { ten: 'Báo Hải Phòng', rss: 'https://baohaiphong.vn/rss/phap-luat', sourceUrl: 'https://baohaiphong.vn/phap-luat', loai: 'bao_chi' },
 ]);
 
 /**
@@ -123,6 +142,11 @@ const NGUON_EN = Object.freeze([
   { ten: 'Troy Hunt', rss: 'https://www.troyhunt.com/rss/', sourceUrl: 'https://www.troyhunt.com', loai: 'bao_chi' },
   { ten: 'KnowBe4 Blog', rss: 'https://blog.knowbe4.com/rss.xml', sourceUrl: 'https://blog.knowbe4.com', loai: 'bao_chi' },
   { ten: 'Malwarebytes Labs', rss: 'https://www.malwarebytes.com/blog/feed/index.xml', sourceUrl: 'https://www.malwarebytes.com/blog', loai: 'bao_chi' },
+  { ten: 'Fraud.org', rss: 'https://fraud.org/feed/', sourceUrl: 'https://fraud.org', loai: 'bao_chi' },
+  { ten: 'Graham Cluley', rss: 'https://grahamcluley.com/feed/', sourceUrl: 'https://grahamcluley.com', loai: 'bao_chi' },
+  { ten: 'Help Net Security', rss: 'https://www.helpnetsecurity.com/feed/', sourceUrl: 'https://www.helpnetsecurity.com', loai: 'bao_chi' },
+  { ten: 'Kaspersky Blog', rss: 'https://www.kaspersky.com/blog/feed/', sourceUrl: 'https://www.kaspersky.com/blog/', loai: 'bao_chi' },
+  { ten: 'CyberScoop', rss: 'https://cyberscoop.com/feed/', sourceUrl: 'https://cyberscoop.com', loai: 'bao_chi' },
 ]);
 
 /**
@@ -164,7 +188,7 @@ const tepDem = (lang) => path.join(
 const HAN_DEM_MS = 30 * 60 * 1000;        // 30 phút
 const HAN_GOI_MS = 8000;                  // mỗi nguồn tối đa 8 giây
 const MAX_FEED_BYTES = 2 * 1024 * 1024;   // giới hạn 2MB mỗi feed để chống phình RAM
-const SO_TIN = 15;
+const SO_TIN = 90;                       // màn Bản tin xem hết; các khối nhỏ tự cắt bớt
 
 // ═══════════ Phân tích RSS / Atom / NCSC JSON ═══════════
 
@@ -462,7 +486,9 @@ async function layTinMoi(lang = 'vi', tuyChon = {}) {
 
   const hongToanBo = nguon.length > 0 && nguonHong.length === nguon.length;
   return {
-    tin: rieng.slice(0, SO_TIN),
+    tin: locBanTin(rieng, { lang }).slice(0, SO_TIN),
+    soNguon: nguon.length,
+    soNguonDoc: nguon.length - nguonHong.length,
     luc: Date.now(),
     /*
      * ⚠️ §4.3 — MẤT NGUỒN PHẢI NÓI RA.

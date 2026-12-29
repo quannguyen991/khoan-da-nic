@@ -213,6 +213,8 @@ function taoRouterIntel({
     const d = await tinLuaDaoFn({ lang });
     return res.json({
       tin: d.tin,
+      soNguon: d.soNguon,
+      soNguonDoc: d.soNguonDoc,
       luc: d.luc,
       chuaLayDuoc: d.chuaLayDuoc,
       tuDem: d.tuDem,

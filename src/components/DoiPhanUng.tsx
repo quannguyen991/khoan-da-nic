@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ChevronUp, ChevronDown, UserMinus, UserPlus, Users, Check } from 'lucide-react';
+import { NenBiet } from './OThaAnh';
 import { DOI_PHAN_UNG, tra, type Lang } from '../catalog';
 import {
   docVongTron, ghiVongTron, themVaoDoi, boKhoiDoi, doiVaiTro, doiThuTu,
@@ -191,6 +192,7 @@ export function ManDoiPhanUng({
       {vt.doi.length >= TOI_DA_DOI && ngoaiDoi.length > 0 && !loi && (
         <p className="text-[14px] text-slate-600 mt-3 leading-snug">{tra(DOI_PHAN_UNG, 'DAY', lang)}</p>
       )}
+      <NenBiet man="doi_phan_ung" lang={lang} />
     </div>
   );
 }

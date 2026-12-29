@@ -383,3 +383,10 @@ export const CHIEU: Record<string, Cap> = {
   XEM_CHU: c('Xem chữ', 'Show the text'),
   TU_VIET: c('Chuyện do Khoan Đã tự viết để cả nhà cùng nghe. Tuần sau có chuyện khác.', 'Written by Khoan Đã for the family, not a real case. A new one next week.'),
 };
+
+/** Thẻ cài bản web vào máy (components/CaiVaoMay.tsx). Chỉ hiện khi trình duyệt cho cài. */
+export const CAI_MAY = {
+  TIEU_DE: c('Cài Khoan Đã vào máy', 'Install Khoan Đã on this device'),
+  GIAI_THICH: c('Mở nhanh như một ứng dụng. Trên điện thoại Android, bác còn chia sẻ tin thẳng vào đây được.', 'Opens like an app. On Android phones you can also share a message straight into it.'),
+  NUT: c('Cài', 'Install'),
+};

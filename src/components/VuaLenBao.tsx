@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import type { Lang } from '../catalog';
 import { api } from '../api-goc';
+import { chuBanTin } from '../catalog-ban-tin';
 
 /** Tiêu đề phải nói thẳng chuyện lừa đảo; nguồn tin trả cả tin công an chung chung. */
 const NOI_LUA_DAO = /lừa|giả danh|giả mạo|mạo danh|chiếm đoạt|scam|fraud|phish/i;
 type TinBao = { tieuDe: string; lienKet: string; nguon: string; luc?: number };
 
 /** Ba tin thật từ `/api/tin-lua-dao`. Không lấy được thì cả khối không hiện, không thay bằng tin mẫu (§11). */
-export function VuaLenBao({ t, lang }: { t: (k: string) => string; lang: Lang }) {
+export function VuaLenBao({ t, lang, onXemTat }: { t: (k: string) => string; lang: Lang; onXemTat?: () => void }) {
   const [tin, setTin] = useState<TinBao[]>([]);
   useEffect(() => {
     let con = true;
@@ -32,6 +33,7 @@ export function VuaLenBao({ t, lang }: { t: (k: string) => string; lang: Lang })
           </a>
         ))}
       </div>
+      {onXemTat && <button type="button" onClick={onXemTat} className="nut-trang mt-3 rounded-full px-6 py-3 font-bold">{chuBanTin('XEM_TAT_CA', lang)}</button>}
     </section>
   );
 }

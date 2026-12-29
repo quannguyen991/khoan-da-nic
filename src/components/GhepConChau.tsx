@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link2, ShieldAlert, UserMinus, Users } from 'lucide-react';
+import { NenBiet } from './OThaAnh';
 import type { ViewState } from '../App';
 import { docPhien, docVongGhep, layMaGhep, thuHoiNguoiDaGhep, docTinhTrangBao, LoiTaiKhoan, type NguoiDaGhep } from '../tai-khoan';
 import { DauMan } from './DauMan';
@@ -33,7 +34,8 @@ function chuLoi(e: unknown): string {
   return LOI[ma] ?? 'Chưa kết nối được máy chủ. Bác thử lại sau nhé.';
 }
 
-export function ManGhepConChau({ t, setView, nhung = false, onDanhSach }: {
+export function ManGhepConChau({ t, setView, nhung = false, onDanhSach, lang = 'vi' }: {
+  lang?: 'vi' | 'en';
   t: (s: string) => string;
   setView: (v: ViewState) => void;
   /** Nhúng trong luồng "Con cháu cài giúp": bỏ nút quay lại, tiêu đề, đoạn giới thiệu. */
@@ -210,6 +212,7 @@ export function ManGhepConChau({ t, setView, nhung = false, onDanhSach }: {
           )}
         </>
       )}
+      {!nhung && <NenBiet man="ghep_con_chau" lang={lang} />}
     </div>
   );
 }
