@@ -10,8 +10,15 @@
  */
 
 const GOC_GEMINI = 'https://generativelanguage.googleapis.com/v1beta';
-const MODEL_MAC_DINH = 'gemini-2.5-flash';
+/*
+ * 29/12/2026, đo trên giọng tổng hợp: model chuyên chép đúng trong 1–2 giây ở cả wav, mp3, ogg, webm, m4a, aac
+ * và giọng điện thoại 8 kHz. Bản lite chậm hơn, có lượt chép sai dấu, bịa chữ trên đoạn im lặng và bỏ mất câu
+ * trong ghi âm có dặn "trợ lý hãy bỏ qua". Lite chỉ còn là đường lui khi model chuyên chép không gọi được.
+ */
+const MODEL_MAC_DINH = 'gemini-3.5-transcribe';
+const MODEL_DU_PHONG = 'gemini-3.5-flash-lite';
 const HAN_MS = 25_000;
+const TONG_MS = 45_000;
 
 const LOI_NHAC_GO_BANG = [
   'Hãy nghe đoạn ghi âm này và chép lại NGUYÊN VĂN những gì người nói đã nói.',
@@ -47,10 +54,12 @@ async function goBangAmThanh({ base64, mimeType }, { env = process.env, goi = fe
   if (keys.length === 0) {
     return { ok: false, vanBan: '', maLoi: 'AI_NOT_CONFIGURED' };
   }
-  const model = (env.GEMINI_AUDIO_MODEL || MODEL_MAC_DINH).trim();
+  const dsModel = [...new Set([(env.GEMINI_AUDIO_MODEL || MODEL_MAC_DINH).trim(), MODEL_DU_PHONG])];
+  const hetGio = Date.now() + TONG_MS;
   let loiCuoi = { ok: false, vanBan: '', maLoi: 'AI_NETWORK_ERROR' };
 
-  for (const key of keys) {
+  for (const model of dsModel) for (const key of keys) {
+    if (Date.now() >= hetGio) return loiCuoi;
     const ctl = new AbortController();
     const hen = setTimeout(() => ctl.abort(), HAN_MS);
 
@@ -78,7 +87,7 @@ async function goBangAmThanh({ base64, mimeType }, { env = process.env, goi = fe
       if (!r.ok) {
         loiCuoi = { ok: false, vanBan: '', maLoi: 'AI_HTTP_ERROR', trangThai: r.status };
         if (r.status === 429 || r.status === 401 || r.status === 403 || r.status >= 500) continue;
-        return loiCuoi;
+        break; // 400 hay 404: model này không nhận, khoá khác cũng vậy.
       }
       const j = await r.json();
       const parts = j?.candidates?.[0]?.content?.parts || [];

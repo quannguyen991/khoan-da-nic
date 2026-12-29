@@ -124,3 +124,13 @@ test('§4.3 — ocrFailed tự nó đủ để khai, không đòi phải có ả
   assert.ok(docDuoc.daKiem.includes('anh_ocr'));
   assert.ok(!docDuoc.chuaKiem.includes('khong_doc_duoc_anh'));
 });
+
+test('§4.3 — lời nhắn điện thoại KHÔNG chép được thì không là "chưa thấy dấu hiệu"', async () => {
+  const { taoStoreThuKy } = require('../backend/src/thu-ky-nghe-may');
+  for (const loiNoi of ['', '  ', 'a']) {
+    const kq = await taoStoreThuKy().nhanLoiNhanGhiAm({ soNguoiGoi: '0911222333', loiNoi });
+    assert.strictEqual(kq.ngheDuoc, false);
+    assert.notStrictEqual(kq.phien.nhanRuiRo, 'CHUA_THAY');
+    assert.match(kq.phien.summary, /chưa nghe được/);
+  }
+});

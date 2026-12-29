@@ -21,12 +21,16 @@ const TONG_QUAT_THONG_BAO = Object.freeze({
     caoNoiDung: '{ten} vừa nhận một nội dung có dấu hiệu rủi ro cao. Hãy gọi kiểm tra ngay.',
     nghiNgoTieuDe: 'Khoan Đã · Cần theo dõi',
     nghiNgoNoiDung: '{ten} vừa gặp một tình huống nghi ngờ cần lưu ý.',
+    chuaKiemTieuDe: 'Khoan Đã · Lời nhắn chưa nghe được',
+    chuaKiemNoiDung: '{ten} có một lời nhắn điện thoại Khoan Đã chưa kiểm được. Hãy gọi hỏi thăm.',
   },
   en: {
     caoTieuDe: 'Khoan Đã · High-risk alert',
     caoNoiDung: '{ten} just encountered high-risk scam indicators. Call to check right away.',
     nghiNgoTieuDe: 'Khoan Đã · Needs attention',
     nghiNgoNoiDung: '{ten} just encountered a suspicious request.',
+    chuaKiemTieuDe: 'Khoan Đã · Message not heard',
+    chuaKiemNoiDung: '{ten} has a phone message Khoan Đã could not check. Please call them.',
   },
 });
 
@@ -35,9 +39,10 @@ function soanThongBaoHaiPhia(payloadNguoiThan, lang = 'vi') {
   const ten = payloadNguoiThan?.tenNguoiCaoTuoi || (lang === 'en' ? 'Your family member' : 'Người thân');
   const laCao = payloadNguoiThan?.nhan === 'CAO';
   const id = payloadNguoiThan?.canhBaoId || 'moi';
+  const muc = laCao ? 'cao' : (payloadNguoiThan?.nhan === 'CHUA_KIEM' ? 'chuaKiem' : 'nghiNgo');
   return {
-    tieuDe: laCao ? b.caoTieuDe : b.nghiNgoTieuDe,
-    noiDung: (laCao ? b.caoNoiDung : b.nghiNgoNoiDung).replace('{ten}', ten),
+    tieuDe: b[`${muc}TieuDe`],
+    noiDung: b[`${muc}NoiDung`].replace('{ten}', ten),
     khan: laCao,
     ma: `hai-phia-${id}`,
     duong: `/?view=guardian&canhBao=${encodeURIComponent(id)}`,

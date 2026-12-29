@@ -152,6 +152,14 @@ function nenTatSuyNghi(model, env) {
   return typeof model === 'string' && HO_VUA_NGHI_VUA_TRA_LOI.test(model.replace(/^.*\//, ''));
 }
 
+/*
+ * 30/12/2026, đo bằng đúng lời nhắc của app: `gemini-3.6-flash` hỏng 8/8 lượt chữ và quá 30 giây ở 5/5 lượt ảnh, nên ảnh chụp
+ * tin nhắn không có AI đọc. `gemini-3-flash-preview` chạy 7/8 lượt chữ, đọc đúng ảnh 5/5 trong khoảng 3 giây. Bản preview có
+ * thể bị gỡ bất cứ lúc nào, nên 3.6 đứng làm đường chót.
+ */
+const MODEL_GEMINI = 'gemini-3-flash-preview';
+const MODEL_GEMINI_CHOT = 'gemini-3.6-flash';
+
 function layCauHinh(env = process.env) {
   let base = env.LLM_API_BASE || env.LLM_BASE_URL;
   let key = env.LLM_API_KEY;
@@ -224,7 +232,7 @@ function layCauHinh(env = process.env) {
      * đổi tên model.
      */
     model = (env.GEMINI_MODEL || (model && /^gemini/i.test(model) ? model : null))
-      || 'gemini-3.6-flash';
+      || MODEL_GEMINI;
     /**
      * ⚠️ HẠ MỨC SUY LUẬN — CÙNG BÀI HỌC ĐÃ ĐO TRÊN GATEWAY, LẶP LẠI Ở GEMINI.
      *
@@ -473,11 +481,15 @@ const TIMEOUT_DUONG_NHANH = 8_000;
 const CHAY_DUA_SAU_MS = 2_500;
 
 function chuoiDuong(env = process.env) {
-  const duong = layCacDuong(env);
+  const goc = layCacDuong(env);
+  // Đã đặt `GEMINI_MODEL` thì chỉ dùng model đó.
+  const chot = env.GEMINI_MODEL ? [] : goc.filter((d) => d.noiChay === 'gemini' && d.model !== MODEL_GEMINI_CHOT)
+    .map((d) => ({ ...d, model: MODEL_GEMINI_CHOT, laDuPhong: true }));
+  const duong = [...goc, ...chot];
   const model = env.GEMINI_MODEL_NHANH || (env.GEMINI_MODEL ? 'tat' : 'gemini-3.5-flash-lite');
   const dau = duong.findIndex((d) => d.noiChay === 'gemini');
   if (dau < 0 || model === 'tat') return duong;
-  const nhanh = duong.filter((d) => d.noiChay === 'gemini' && d.model !== model)
+  const nhanh = goc.filter((d) => d.noiChay === 'gemini' && d.model !== model)
     .map((d) => ({ ...d, model, nhanh: true, coThiGiac: false, timeout: Math.min(d.timeout, TIMEOUT_DUONG_NHANH) }));
   return [...duong.slice(0, dau), ...nhanh, ...duong.slice(dau)];
 }
@@ -488,7 +500,7 @@ function duongGemini(env, key, i) {
       base: GEMINI_BASE,
       key,
       nhanKhoa: `gemini#${i}`,
-      model: env.GEMINI_MODEL || 'gemini-3.6-flash',
+      model: env.GEMINI_MODEL || MODEL_GEMINI,
       mucSuyLuan: env.LLM_REASONING_EFFORT || 'low',
       noiChay: 'gemini',
       coThiGiac: env.LLM_KHONG_CO_THI_GIAC !== '1',

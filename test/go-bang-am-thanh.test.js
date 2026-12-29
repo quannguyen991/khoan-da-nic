@@ -164,3 +164,50 @@ test('VoiceView có nút Tải tệp ghi âm lên với accept="audio/*"', () =>
   assert.match(appTsx, /accept="audio\/\*"/);
   assert.match(appTsx, /Tải tệp ghi âm lên/);
 });
+
+/*
+ * 29/12/2026: đo trên giọng tổng hợp, `gemini-3.5-transcribe` chép đúng hơn bản lite, không bịa chữ khi im lặng.
+ * Model mới có thể hết hạn mức hay bị gỡ, nên phải còn đường lui.
+ */
+function giaGemini(traLoi) {
+  const daGoi = [];
+  const goi = async (url) => {
+    const model = /models\/([^:]+):/.exec(url)[1];
+    daGoi.push(model);
+    const r = traLoi(model);
+    return r.status
+      ? { ok: false, status: r.status, json: async () => ({}) }
+      : { ok: true, status: 200, json: async () => ({ candidates: [{ content: { parts: r.chu ? [{ text: r.chu }] : [] } }] }) };
+  };
+  return { goi, daGoi };
+}
+const HAI_KHOA = { GEMINI_API_KEY: 'a', GEMINI_API_KEY_2: 'b' };
+const TEP = { base64: 'UklGRg==', mimeType: 'audio/wav' };
+
+test('chép lời dùng model chuyên chép trước', async () => {
+  const { goi, daGoi } = giaGemini(() => ({ chu: 'alo' }));
+  const r = await goBangAmThanh(TEP, { env: HAI_KHOA, goi });
+  assert.equal(r.vanBan, 'alo');
+  assert.deepEqual(daGoi, ['gemini-3.5-transcribe']);
+});
+
+test('model chuyên chép bị gỡ (404) thì sang ngay model lite, không thử lại từng khoá', async () => {
+  const { goi, daGoi } = giaGemini((m) => (m === 'gemini-3.5-transcribe' ? { status: 404 } : { chu: 'alo' }));
+  const r = await goBangAmThanh(TEP, { env: HAI_KHOA, goi });
+  assert.equal(r.ok, true);
+  assert.deepEqual(daGoi, ['gemini-3.5-transcribe', 'gemini-3.5-flash-lite']);
+});
+
+test('model chuyên chép quá tải ở mọi khoá thì sang model lite', async () => {
+  const { goi, daGoi } = giaGemini((m) => (m === 'gemini-3.5-transcribe' ? { status: 503 } : { chu: 'alo' }));
+  const r = await goBangAmThanh(TEP, { env: HAI_KHOA, goi });
+  assert.equal(r.ok, true);
+  assert.deepEqual(daGoi, ['gemini-3.5-transcribe', 'gemini-3.5-transcribe', 'gemini-3.5-flash-lite']);
+});
+
+test('im lặng thì nói là không có tiếng nói, không đem hỏi model khác', async () => {
+  const { goi, daGoi } = giaGemini(() => ({ chu: '' }));
+  const r = await goBangAmThanh(TEP, { env: HAI_KHOA, goi });
+  assert.equal(r.maLoi, 'KHONG_CO_TIENG_NOI');
+  assert.deepEqual(daGoi, ['gemini-3.5-transcribe']);
+});

@@ -23,7 +23,9 @@ const {
   layKichBanCupMayLichSu,
   taoTomTatGiaDinh,
   trichTinHieuThuKy,
+  nangNhan,
 } = require('./thu-ky-bo-luat');
+const { analyze } = require('./analysis/pipeline');
 
 const TRANG_THAI_CUOC_GOI = new Set([
   'nguoi_quen',
@@ -72,6 +74,9 @@ function cheSoLuuKho(so = '') {
   return `${chiSo.slice(0, 4)}***${chiSo.slice(-3)}`;
 }
 
+// §6.9 — số tài khoản, số điện thoại, mã đơn đọc trong lời nhắn không được lưu nguyên.
+const cheDaySo = (s) => String(s || '').replace(/\d(?:[ .-]?\d){5,}/g, '******');
+
 function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
   let khoHienTai = kho;
   let daTaiKho = false;
@@ -104,6 +109,9 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
     } = muc;
     return {
       ...phanAnToan,
+      // Tóm tắt lời nhắn thường trích nguyên văn người gọi trong ngoặc kép. Kho chỉ giữ phần do máy viết: chính sách
+      // riêng tư nói máy chủ không lưu nội dung thô. Bản trong bộ nhớ đang chạy vẫn giữ đoạn trích.
+      summary: String(phanAnToan.summary || '').replace(/:\s*"[\s\S]*"/g, ''),
       soNguoiGoi: cheSoLuuKho(soNguoiGoi),
       tomTatChoGiaDinh: muc.tomTatChoGiaDinh || taoTomTatGiaDinh(muc),
     };
@@ -358,10 +366,12 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
       hoKichBan: phien.hoKichBan || null,
       thucThe: phien.thucThe || { tenTuXung: null, donViTuXung: null, soTienDeCap: null, duongDanDeCap: null },
       giaiThichChoBac: phien.giaiThichChoBac || '',
-      summary: phien.summary,
+      summary: apDungQuyenChiaSe ? cheDaySo(phien.summary) : phien.summary,
       recommended_action: phien.recommendedAction,
       coPilot: phien.coPilot || null,
-      tomTatChoGiaDinh,
+      tomTatChoGiaDinh: apDungQuyenChiaSe && typeof tomTatChoGiaDinh?.tomTatNgan === 'string'
+        ? { ...tomTatChoGiaDinh, tomTatNgan: cheDaySo(tomTatChoGiaDinh.tomTatNgan) }
+        : tomTatChoGiaDinh,
       claimedBy: phien.claimedBy,
       claimedAt: phien.claimedAt,
       danhDau: phien.danhDau,
@@ -562,6 +572,35 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
     };
   }
 
+  /**
+   * MỘT lời nhắn đã ghi âm (qua Stringee): người gọi đã cúp, không có lượt hỏi lại nên chấm ngay.
+   * Số trong danh bạ tin cậy VẪN được chấm: số hiện trên máy giả được.
+   * `loiNoi` rỗng nghĩa là chưa nghe được — không bao giờ thành "chưa thấy dấu hiệu" (§4.3).
+   */
+  async function nhanLoiNhanGhiAm({ soNguoiGoi = 'Số lạ', loiNoi = '' } = {}) {
+    const { id } = batDauCuocGoi({ soNguoiGoi });
+    const phien = phienDangChay.get(id);
+    Object.assign(phien, {
+      cheDo: 'so_la_qua_thu_ky', coPilot: null, trangThaiPhien: 'dang_hoat_dong', daHoiLamRo: true, soLuotHoiLaiKhongRo: 1,
+    });
+    const chu = String(loiNoi || '').trim();
+    const ngheDuoc = chu.length >= 3;
+    await xuLyLuotNguoiGoi(id, { loiNoi: chu, khongNgheRo: !ngheDuoc });
+    // Lời nhắn đã ghi là lời trọn vẹn, nên đọc thêm một lượt như đọc tin nhắn (có lớp quét thứ hai). Chỉ nâng, không hạ.
+    if (ngheDuoc) phien.nhanRuiRo = nangNhan(phien.nhanRuiRo, analyze({ vanBan: chu }).nhan);
+    if (!ngheDuoc) {
+      Object.assign(phien, {
+        purpose: 'Không chép được lời nhắn',
+        summary: 'Khoan Đã chưa nghe được lời nhắn này. Hãy gọi bố mẹ để hỏi xem ai đã gọi.',
+        giaiThichChoBac: 'Khoan Đã chưa nghe được lời nhắn này, nên chưa kiểm được gì.',
+      });
+    }
+    phien.trangThaiPhien = 'ket_thuc';
+    phien.tomTatChoGiaDinh = taoTomTatGiaDinh(phien, { lang: 'vi' });
+    luuHoanTat(phien);
+    return { phien: dinhDangPhien(phien, true), ngheDuoc };
+  }
+
   function ketThucCuocGoi(id, tuyChon = {}) {
     const phien = phienDangChay.get(id);
     if (!phien) return null;
@@ -658,6 +697,7 @@ function taoStoreThuKy({ khoaPhien = 'mac_dinh', kho = null } = {}) {
     capNhatCauHinh,
     batDauCuocGoi,
     xuLyLuotNguoiGoi,
+    nhanLoiNhanGhiAm,
     ketThucCuocGoi,
     layTomTatGiaDinh,
     layDanhSachCuocGoi,

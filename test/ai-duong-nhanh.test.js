@@ -29,10 +29,19 @@ test('gateway hết ví: tin chữ đi đường nhanh trước, không đợi m
   });
 });
 
-test('đường nhanh hỏng cả hai khoá thì vẫn còn model cũ đỡ', async () => {
-  await voi((m) => (m === 'gemini-3.6-flash' ? TOT : HET_VI), async (goi) => {
+test('đường nhanh hỏng cả hai khoá thì vẫn còn model lớn hơn đỡ', async () => {
+  await voi((m) => (m === 'gemini-3-flash-preview' ? TOT : HET_VI), async (goi) => {
     const r = await F.goiChat(HOI, { env: ENV });
-    assert.deepStrictEqual(goi, ['qwen-thu', 'gemini-3.5-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.6-flash']);
+    assert.deepStrictEqual(goi, ['qwen-thu', 'gemini-3.5-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3-flash-preview']);
+    assert.strictEqual(r.cauHinh.model, 'gemini-3-flash-preview');
+  });
+});
+
+/* 30/12/2026: `3.6-flash` hỏng 8/8 lượt chữ, 5/5 lượt ảnh. Nó chỉ còn là đường chót, phòng khi bản preview bị gỡ. */
+test('bản preview bị gỡ ở mọi khoá thì còn 3.6-flash', async () => {
+  await voi((m) => (m === 'gemini-3.6-flash' ? TOT : HET_VI), async (goi) => {
+    const r = await F.goiChat(HOI, { env: ENV, canThiGiac: true });
+    assert.deepStrictEqual(goi, ['gemini-3-flash-preview', 'gemini-3-flash-preview', 'gemini-3.6-flash']);
     assert.strictEqual(r.cauHinh.model, 'gemini-3.6-flash');
   });
 });
@@ -40,7 +49,7 @@ test('đường nhanh hỏng cả hai khoá thì vẫn còn model cũ đỡ', as
 test('tin có ảnh KHÔNG đi đường nhanh: chưa đo bản nhẹ đọc ảnh', async () => {
   await voi(() => TOT, async (goi) => {
     await F.goiChat(HOI, { env: ENV, canThiGiac: true });
-    assert.deepStrictEqual(goi, ['gemini-3.6-flash']);
+    assert.deepStrictEqual(goi, ['gemini-3-flash-preview']);
   });
 });
 
@@ -49,7 +58,7 @@ test('đường nhanh bỏ cuộc sớm để còn giờ cho đường sau, và 
   assert.strictEqual(nhanh.length, 2);
   for (const d of nhanh) { assert.ok(d.timeout <= 8000); assert.strictEqual(d.coThiGiac, false); }
   assert.ok(!F.chuoiDuong({ ...ENV, GEMINI_MODEL_NHANH: 'tat' }).some((d) => /lite/.test(d.model)));
-  assert.ok(!F.chuoiDuong({ ...ENV, GEMINI_MODEL: 'gemini-tu-chon' }).some((d) => /lite/.test(d.model)), 'người vận hành đã chọn model thì theo họ');
+  assert.ok(!F.chuoiDuong({ ...ENV, GEMINI_MODEL: 'gemini-tu-chon' }).some((d) => /lite|3\.6|preview/.test(d.model)), 'người vận hành đã chọn model thì theo họ');
   assert.ok(!F.chuoiDuong({ LLM_API_BASE: ENV.LLM_API_BASE, LLM_API_KEY: 'k' }).some((d) => d.noiChay === 'gemini'), 'không có khoá thì không dựng đường');
 });
 
@@ -67,8 +76,8 @@ test('khoá đầu kẹt thì khoá thứ hai chạy đua, không bắt bác ch�
 
 test('khoá đầu kẹt rồi cả hai cùng hỏng thì vẫn xuống model cũ', async () => {
   const cham = () => new Promise((r) => { setTimeout(() => r(HET_VI), 2700); });
-  await voi((m) => (m === 'gemini-3.6-flash' ? TOT : m === 'qwen-thu' ? HET_VI : cham()), async () => {
-    assert.strictEqual((await F.goiChat(HOI, { env: ENV })).cauHinh.model, 'gemini-3.6-flash');
+  await voi((m) => (m === 'gemini-3-flash-preview' ? TOT : m === 'qwen-thu' ? HET_VI : cham()), async () => {
+    assert.strictEqual((await F.goiChat(HOI, { env: ENV })).cauHinh.model, 'gemini-3-flash-preview');
   });
 });
 

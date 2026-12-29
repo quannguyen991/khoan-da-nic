@@ -58,6 +58,7 @@ const { docToMayChu, chuanHoaYeuCau, LoiDocTo } = require('./src/doc-to-may-chu'
 const { kiemTepAmThanh } = require('./src/media-validation');
 const { goBangAmThanh } = require('./src/go-bang-am-thanh');
 const { taoRouterThuKy } = require('./src/routes/thu-ky-routes');
+const { taoRouterStringee } = require('./src/routes/stringee-routes');
 const { taoQuanLyStoreThuKy } = require('./src/thu-ky-nghe-may');
 const { taoRouterIntel } = require('./src/routes/intel-routes');
 const { taoRouterSoiLink } = require('./src/soi-link');
@@ -2173,6 +2174,15 @@ app.use('/api/thu-ky', taoRouterThuKy({
   guiPushHaiPhia,
   guiThatFcmV1,
   quanLyThuKy,
+}));
+
+// Thư ký nhận cuộc gọi qua Stringee. Tắt sẵn: xem src/routes/stringee-routes.js.
+app.use('/api/stringee', taoRouterStringee({
+  KP,
+  quanLyThuKy,
+  guiPushHaiPhia,
+  guiThatFcmV1,
+  khongGoiAi: KHONG_GOI_AI,
 }));
 
 /**

@@ -964,6 +964,39 @@ const LENH_TRUC_TIEP_KHONG_DAU = new RegExp(boDau(LENH_TRUC_TIEP.source), 'g');
 const LENH_GOI_CHA_ME = /[,:;]\s*(mẹ|má|bố|ba|dì|cậu|thím|ngoại|nội)\s+(hãy\s+|cứ\s+|nhớ\s+|mau\s+|giúp con\s+)?(chuyển|gửi|đọc|cài|tải|bấm|nhấn|nộp|cho con (?:mượn|vay|xin)|ck)/g;
 const LENH_GOI_CHA_ME_KHONG_DAU = new RegExp(boDau(LENH_GOI_CHA_ME.source), 'g');
 
+/*
+ * NGƯỜI NÓI XIN MÃ VỀ CHO MÌNH (4.1.0, 30/12/2026). "Công an cảnh báo lừa đảo xin mã OTP nên anh cho em xin mã" và "Kẻ lừa đảo
+ * thường hỏi mã OTP, còn bên em cần mã OTP" từng ra Chưa thấy dấu hiệu: lời cảnh báo mượn làm vỏ, còn lời xin không theo dạng
+ * "bác đọc…" ở trên. Bài cảnh báo thật KỂ lại lời xin ("kẻ gian yêu cầu bác đọc mã cho em"), nên đứng sau chữ kể lại hay chữ
+ * phủ định trong cùng vế thì không tính; nằm trong ngoặc kép cũng không tính.
+ */
+const BI_MAT_XIN = '(mã\\s+(otp|xác\\s+(nhận|thực|minh)|vừa|pin)|otp|mật\\s+khẩu|số\\s+thẻ)';
+const LENH_XIN_BI_MAT = new RegExp(
+  '(?<![\\p{L}])(cho\\s+(em|cháu|con|mình|tôi)\\s+xin|(bên\\s+(em|mình)|em|cháu)\\s+(đang\\s+)?(cần|xin))\\s+(cái\\s+|lại\\s+|dãy\\s+)?' + BI_MAT_XIN
+  + '|(?<![\\p{L}])(bác|cô|chú|anh|chị|ông|bà|bạn|quý khách)\\s+(đọc|gửi|nhắn|chụp|cung cấp|báo)\\s+[^,.;:!?]{0,30}?' + BI_MAT_XIN
+  + '[^,.;:!?]{0,20}?\\s(cho|qua)\\s+(em|cháu|con|mình|tôi|bên\\s+em)(?![\\p{L}])',
+  'gu',
+);
+const LENH_XIN_BI_MAT_KHONG_DAU = new RegExp(boDau(LENH_XIN_BI_MAT.source), 'gu');
+const KE_LAI_HOAC_CHAN = '(?<![\\p{L}])(bảo(?!\\s+(vệ|hiểm|mật|đảm))|nói|kêu|yêu cầu|đề nghị|dụ|đòi|hỏi|xin|rằng|là|đừng|không|chớ|chẳng)(?![\\p{L}])';
+const KE_LAI_CO_DAU = new RegExp(KE_LAI_HOAC_CHAN, 'u');
+const KE_LAI_KHONG_DAU = new RegExp(boDau(KE_LAI_HOAC_CHAN), 'u');
+const DAU_VE = /[,.;:!?]|\s(?:nên|thì|còn|để|nen|thi|con lai|de)\s/;
+
+function viTriXinBiMat(chu, coDau) {
+  const re = coDau ? LENH_XIN_BI_MAT : LENH_XIN_BI_MAT_KHONG_DAU;
+  const keLai = coDau ? KE_LAI_CO_DAU : KE_LAI_KHONG_DAU;
+  const ra = [];
+  re.lastIndex = 0;
+  for (let k = re.exec(chu); k; k = re.exec(chu)) {
+    const truoc = chu.slice(0, k.index);
+    if ((truoc.match(/["“”«»]/g) || []).length % 2) continue;
+    // Vế đang đứng: cắt ở dấu câu và ở chữ nối, để "…xin mã OTP nên anh cho em xin mã" không bị chữ "xin" ở vế trước chặn.
+    if (!keLai.test(` ${truoc} `.split(DAU_VE).pop())) ra.push(k.index);
+  }
+  return ra;
+}
+
 function viTriLenhTrucTiep(n) {
   const re = CO_DAU.test(n) ? LENH_TRUC_TIEP : LENH_TRUC_TIEP_KHONG_DAU;
   const chu = CO_DAU.test(n) ? n : boDau(n);
@@ -981,6 +1014,7 @@ function viTriLenhTrucTiep(n) {
   for (let k = reNha.exec(chu); k; k = reNha.exec(chu)) {
     if ((chu.slice(0, k.index).match(/["“”«»]/g) || []).length % 2 === 0) ra.push(k.index);
   }
+  ra.push(...viTriXinBiMat(chu, CO_DAU.test(n)));
   return ra;
 }
 

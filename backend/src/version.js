@@ -26,7 +26,10 @@ module.exports = {
                                //   MAN_CANCEL_CHARGE_LURE, MAN_DISCOURAGE_CHECK, MAN_SPIRITUAL_PRESSURE,
                                //   WEB_GAMBLING_LURE, WEB_OBFUSCATED_TEXT; tất cả `direct-only`, lời nhắc AI không đổi
                                // 1.7.0 (29/12/2026): 90 — thêm MAN_SCAM_LIKE_WORDING, chỉ `quet-lan-hai.js` bật, không vào ra-đa cộng đồng
-  RULE_VERSION: '4.0.0',       // cap nhóm + 38 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+  RULE_VERSION: '4.1.0',       // cap nhóm + 38 cộng hưởng + 1 suy ra + 20/45/69, Phụ lục B
+                               // 4.1.0 (30/12/2026): bảng ý thêm chín ý và bảy dòng ghép cho kiểu dẫn dắt qua điện thoại. Chỉ THÊM tín hiệu;
+                               //   danh sách 90 mã, trọng số, ngưỡng, trần, tổ hợp, chốt chặn không đổi. Câu xin mã mượn lời cảnh báo
+                               //   làm mở đầu không còn được coi là bài cảnh báo (`context-builder.js`, `viTriXinBiMat`).
                                // 4.0.0 (29/12/2026): lớp quét thứ hai, `quet-lan-hai.js`: mô hình thống kê nhỏ học từ kho mẫu đã mở, chỉ được hỏi khi mọi lớp
                                //   khác im, chỉ nâng lên Nghi ngờ. Ngưỡng 20/45, trần 69, 10 chốt chặn, trọng số cũ không đổi.
                                // 3.9.0 (29/12/2026): bảng ý thêm 13 nhóm ý và 24 dòng ghép: vay đòi phí, làm chui, doạ tung ảnh, đa cấp, mẫu nhí, chuyển nhầm…

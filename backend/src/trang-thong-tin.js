@@ -161,6 +161,7 @@ const CHU = {
         hienApk: 'Bản Android đang phát',
         hienSo: 'Xem số đo của bộ luật',
         moc: [
+          ['30/12/2026', 'Nhận ra thêm cách dẫn dắt qua điện thoại', '4.1.0', ['Bộ luật nhận thêm: chỉ từng nút trong ứng dụng ngân hàng, bảo quay mặt trước máy, cử người đến nhà lấy tiền, trúng suất phải đặt cọc, bảo bấm mã chuyển cuộc gọi, dạy cách trả lời ngân hàng.', 'Chép lời ghi âm nhanh và đúng hơn.', 'Bắt thêm câu mượn lời cảnh báo để xin mã, ví dụ “công an cảnh báo lừa đảo nên anh cho em xin mã OTP”.', 'Đổi AI dự phòng để ảnh chụp tin nhắn vẫn có AI đọc.', 'Trên tin nhắn chữ, số tin lừa bắt được gần như không đổi.']],
           ['29/12/2026', 'Thêm lớp quét thứ hai', '4.0.0', ['Khi bộ luật và AI đều chưa thấy gì, máy so thêm cách viết với các tin lừa đã biết.', 'Lớp này chỉ thêm cảnh báo ở mức Nghi ngờ, không bao giờ hạ mức.', 'Bớt được nhiều tin lừa bị lọt. Đổi lại, tin lành bị báo nhầm nhiều hơn một chút.']],
           ['29/12/2026', 'Nhận thêm nhiều kiểu lừa mới', '3.9.0', ['Bộ luật nhận thêm: vay phải đóng phí trước, làm giấy tờ chui, doạ tung ảnh, đa cấp, mẫu nhí, đi làm nước ngoài, chuyển nhầm tiền.', 'Tin lành bị báo nhầm nhiều hơn một chút.']],
           ['29/12/2026', 'Đọc tin theo ý, chấm nhanh hơn', '3.8.0', ['Bộ luật xét các ý đứng gần nhau, nên kẻ lừa đổi câu chữ thì khó lọt hơn.', 'Bắt thêm tin lừa. Đổi lại, tin lành bị báo nhầm nhiều hơn một chút.', 'Tin dài được chấm nhanh gần gấp đôi.']],
@@ -320,6 +321,7 @@ const CHU = {
         hienApk: 'Android version available',
         hienSo: 'See how the rules measure',
         moc: [
+          ['30/12/2026', 'Recognises more phone-call tactics', '4.1.0', ['New patterns in Vietnamese: being walked through a banking app button by button, turning your face to the camera, a courier collecting cash, a prize that needs a deposit, dialling a call-forwarding code, and being told what to say to the bank.', 'Recordings are written out faster and more accurately.', 'Catches requests for a code that borrow the wording of a scam warning.', 'A new backup AI model, so screenshots are still read by AI.', 'On text messages, the number of scams caught is almost unchanged.']],
           ['29/12/2026', 'A second scan', '4.0.0', ['When neither the rules nor the AI see anything, the wording is compared with known scam messages.', 'This scan can only add a Suspicious warning. It never lowers a result.', 'Far fewer scams slip through. In exchange, slightly more harmless messages are flagged.']],
           ['29/12/2026', 'Recognises more kinds of scams', '3.9.0', ['New patterns: loans that ask for a fee first, off-the-books paperwork, threats to leak photos, pyramid schemes, child casting, jobs abroad, mistaken transfers.', 'Slightly more harmless messages are flagged.']],
           ['29/12/2026', 'Reads ideas, not just phrases', '3.8.0', ['The rules look at ideas that appear close together, so rewording a scam helps it less.', 'More scams are caught. In exchange, slightly more harmless messages are flagged.', 'Long messages are checked almost twice as fast.']],

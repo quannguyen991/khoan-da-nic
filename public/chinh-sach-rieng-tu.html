@@ -12,7 +12,7 @@
   ⚠️ NGUỒN SỰ THẬT là code + PERMISSIONS-AND-POLICY.md. Đổi luồng dữ liệu nào
   (thêm quyền, thêm nơi gửi, thêm bảng lưu) thì PHẢI sửa trang này cùng commit —
   một chính sách nói sai là lời hứa sai với người dùng lẫn với chợ ứng dụng.
-  Đối chiếu lần cuối: 29/12/2026, sau khi có đóng góp mẫu, Cộng đồng cảnh giác và chìa khoá thứ hai, soi đường link.
+  Đối chiếu lần cuối: 30/12/2026, sau khi có đóng góp mẫu, Cộng đồng cảnh giác, chìa khoá thứ hai, soi đường link và trợ lý nhận cuộc gọi.
   Trên web, máy chủ bọc nội dung này vào khung chung (trang-thong-tin.js, bocChinhSach).
 -->
 <style>
@@ -73,7 +73,7 @@
 <header>
   <div class="ten">Khoan Đã</div>
   <h1>Chính sách quyền riêng tư</h1>
-  <p class="phu">Có hiệu lực từ 29/12/2026 · áp dụng cho ứng dụng Android và trang web khoanda.com (cũng chạy ở khoan-da.onrender.com)</p>
+  <p class="phu">Có hiệu lực từ 30/12/2026 · áp dụng cho ứng dụng Android và trang web khoanda.com (cũng chạy ở khoan-da.onrender.com)</p>
   <nav class="ngon-ngu" aria-label="Ngôn ngữ / Language">
     <a href="#vi" lang="vi">Tiếng Việt</a>
     <a href="#en" lang="en">English</a>
@@ -102,6 +102,14 @@
 <ul>
   <li><strong>Đóng góp mẫu ẩn danh</strong> (tắt sẵn): nếu bạn đồng ý và bấm gửi, máy chủ che số điện thoại, số tài khoản, số giấy tờ, đường dẫn, mã và tên nhận ra được, rồi <strong>lưu phần chữ còn lại</strong> chờ người duyệt. Mẫu dùng để chỉnh bộ luật. Việc che có thể sót, nên bạn xoá thông tin riêng trước khi gửi.</li>
   <li><strong>Kể trên Cộng đồng cảnh giác:</strong> máy chủ đọc lời kể, chỉ giữ bản tóm tắt cách lừa và trạng thái duyệt, không giữ lời kể gốc, tên hay số điện thoại.</li>
+</ul>
+<h3>Trợ lý nhận cuộc gọi (đang thử, tắt sẵn)</h3>
+<p>Đây là một số tổng đài riêng. Ứng dụng trên điện thoại vẫn không ghi âm cuộc gọi của bạn.</p>
+<ul>
+  <li><strong>Khi nào chạy:</strong> chỉ khi chủ máy bật trợ lý và chuyển cuộc gọi tới số tổng đài. Đầu cuộc, người gọi được báo rằng đây là trợ lý tự động, cuộc gọi được ghi âm và chép thành chữ, và có thể cúp máy nếu không muốn.</li>
+  <li><strong>Đi đâu:</strong> lời nhắn dài tối đa 30 giây do tổng đài Stringee ghi âm. Máy chủ Khoan Đã tải về, gửi tới dịch vụ AI của Google để chép thành chữ, rồi bộ luật của Khoan Đã chấm mức.</li>
+  <li><strong>Lưu gì:</strong> máy chủ Khoan Đã không lưu tệp âm thanh và không ghi nguyên văn lời nhắn vào kho. Kho giữ tối đa 100 cuộc gọi gần nhất: mức cảnh báo, tóm tắt do máy viết, số người gọi đã che bớt và thời gian. Nguyên văn nằm trong bộ nhớ máy chủ tới lần khởi động lại. Theo tài liệu của Stringee, họ giữ bản ghi âm 30 ngày.</li>
+  <li><strong>Báo người thân:</strong> người đã ghép nhận thông báo mức cảnh báo, theo công tắc bạn bật.</li>
 </ul>
 
 <h2>2. Giọng nói và đọc to</h2>
@@ -171,7 +179,7 @@
 
 <section id="en" lang="en">
 <h1>Privacy policy</h1>
-<p class="phu">Effective 29 December 2026 · covers the Android app and the website khoanda.com (also served at khoan-da.onrender.com)</p>
+<p class="phu">Effective 30 December 2026 · covers the Android app and the website khoanda.com (also served at khoan-da.onrender.com)</p>
 
 <div class="ghi-chu">
   <p><strong>In short:</strong> content you give the app to check leaves your phone only when you tap check, and our server does not store it. What the app can see on your phone (notifications, call state) is evaluated on the phone. Khoan Đã does not sell data, shows no ads, and does not use your content to train AI.</p>
@@ -193,6 +201,14 @@
 <ul>
   <li><strong>Anonymous sample contribution</strong> (off by default): if you agree and press send, the server masks the phone numbers, account numbers, ID numbers, links, codes and names it recognises, then <strong>stores the remaining text</strong> for a person to review. Samples are used to adjust the rules. Masking can miss things, so remove private details before sending.</li>
   <li><strong>Posting to the Community:</strong> the server reads your account of the scam and keeps only a summary of the method and its review status, not your original words, names or phone numbers.</li>
+</ul>
+<h3>Call answering assistant (in testing, off by default)</h3>
+<p>This is a separate phone-system number. The app on your phone still does not record your calls.</p>
+<ul>
+  <li><strong>When it runs:</strong> only when the owner turns the assistant on and forwards calls to that number. At the start, the caller is told that this is an automated assistant, that the call is recorded and turned into text, and that they can hang up if they do not agree.</li>
+  <li><strong>Where it goes:</strong> the message, up to 30 seconds, is recorded by the Stringee phone service. The Khoan Đã server downloads it, sends it to Google’s AI service to turn it into text, and Khoan Đã’s rules set the warning level.</li>
+  <li><strong>What is stored:</strong> the Khoan Đã server does not store the audio file and does not write the exact words to storage. Storage keeps at most the 100 latest calls: warning level, a machine-written summary, the partly hidden caller number and the time. The exact words stay in server memory until the next restart. According to Stringee’s documentation, Stringee keeps recordings for 30 days.</li>
+  <li><strong>Telling family:</strong> paired family members get a notice with the warning level, according to the switches you turn on.</li>
 </ul>
 
 <h2>2. Voice and read-aloud</h2>

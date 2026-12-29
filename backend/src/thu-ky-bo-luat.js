@@ -1481,6 +1481,7 @@ function danhGiaLuotCoPilot({
 
 module.exports = {
   PHIEN_BAN_LUAT_THU_KY,
+  nangNhan,
   CHE_DO_LOA_NGOAI,
   BO_QUY_TAC_AN_TOAN,
   BO_LUAT_TIN_HIEU,

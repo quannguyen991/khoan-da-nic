@@ -135,6 +135,8 @@ module.exports = {
     ],
     CRED_OTP_SHARE: [
       Y(w('(?:cho|gửi|đọc|nhắn)(?: \\S+){0,2}? (?:em|cháu|con|anh|chị|tôi)(?: \\S+)?? (?:xin |biết )?(?:cái |dãy )?mã(?: \\S+){0,2}? (?:hiện|vừa|trên|về|sáu số|6 số)'), [], [w('mã (?:đơn|vận đơn|đặt chỗ|vé|wifi|cửa|bưu|khách hàng|hồ sơ)')]),
+      // 4.1.0: người nói xin mã về cho mình mà không dùng chữ "đọc" hay "gửi": "bên em cần mã OTP".
+      Y(w('(?:bên (?:em|mình)|em|cháu|con) (?:đang )?(?:cần|xin) (?:cái |lại |dãy )?(?:mã (?:otp|xác (?:nhận|thực|minh))|otp)'), [], [w('mã (?:đơn|vận đơn|đặt chỗ|vé|wifi|cửa|bưu|khách hàng|hồ sơ)')]),
     ],
     MAN_REMOTE_OFFICIAL: [
       Y(w('nhóm zalo|zalo(?: \\S+){0,3}? (?:tổ|khu phố|phường)'), [w('công an|cảnh sát khu vực'), w('bấm|điền|link|phiếu|khai'), w('mới về|thay|em là|con là|cháu là')]),

@@ -61,6 +61,16 @@ const Y = {
   dangNhap: 'đăng nhập|liên kết thẻ|khôi phục|xác minh|quét sinh trắc',
   amDoa: 'phần âm|làm phép|khai quang|phong thu(?:ỷ|y)|đặt lễ|đá thiên thạch|vong (?:theo|ám|nhập)|giải hạn|bùa|trấn yểm|giải nghiệp',
   benhDoa: 'đột quỵ|máu[^.]{0,8}đông|(?:là|bị) liệt|nguy (?:kịch|lắm)|đủ liều|bỏ giữa chừng|từ trường|bệnh vật|dứt điểm',
+  // ── thêm ở 4.1.0: cách dẫn dắt qua điện thoại, thấy khi đo trợ lý nghe máy
+  moNganHang: '(?:mở|vào|đăng nhập)(?: vào)?(?: cái)? (?:ứng dụng|app)(?: của)? ngân hàng',
+  chiNut: 'chỉ (?:cho )?(?:[^.,]{0,8} )?(?:từng )?(?:nút|bước)|(?:con|cháu|em) (?:hướng dẫn|đọc)[^.,]{0,18}(?:bấm|thao tác)|(?:cứ )?giữ máy|đừng (?:tắt|cúp) máy',
+  quayMat: 'chớp (?:cái )?mắt|quay (?:mặt )?(?:sang )?(?:trái|phải)[, ]+quay (?:sang )?(?:trái|phải)|(?:đưa|giơ|cầm|để) (?:cái )?(?:điện thoại|máy)[^.,]{0,14}(?:sát|ngang|trước) mặt',
+  denNhan: '(?:đến|tới|qua)(?: tận)? nhà(?: (?:bác|cô|chú|anh|chị|ông|bà))? (?:nhận|lấy)|(?:đến|tới|qua) (?:tận nhà )?(?:để )?(?:nhận|lấy) (?:mang )?về',
+  cuaQuy: 'tiền mặt|(?:thỏi|miếng|cây|chỉ) vàng|vàng (?:miếng|nhẫn)|sổ (?:tiết kiệm|đỏ)|thẻ (?:ngân hàng|atm)|phong bì',
+  thamTra: 'thẩm tra|thẩm định|niêm phong|kiểm tra nguồn tiền|xác minh (?:nguồn|số) tiền',
+  trungSuat: 'trúng (?:được )?(?:một )?suất|(?:đặt )?cọc giữ (?:chỗ|suất)|chắc suất',
+  chuyenCuoc: '(?:bấm|gọi|nhập)[^.,]{0,10}sao (?:hai mốt|hai mươi mốt|sáu mươi bảy|sáu mốt|21|61|62|67)(?: sao|[^.,]{0,12}(?:dãy số|số))|(?:bấm|gọi|nhập)[^.,]{0,10}\\*\\*?(?:21|61|62|67)\\*',
+  baoCo: '(?:ai hỏi|(?:ngân hàng|nhân viên)(?: (?:ngân hàng|ở đó))?(?: có)? hỏi)[^.]{0,20}(?:bảo|nói|trả lời|khai)',
   // ── lời dặn, lời cảnh báo (câu có nó thì không tính là lời đòi)
   canhGiac: 'cảnh (?:giác|báo)|(?:vụ|trò|chiêu) giả danh|thủ đoạn|chiêu (?:trò|thức)|đừng (?:tin|chuyển|bấm|nghe|làm theo|bao giờ|cài|nạp)|không (?:bao giờ|yêu cầu|cung cấp|chia sẻ|tiết lộ|thu|gọi|gửi|truy cập|quét|cài|cho thuê|nhận tiền|phải nộp|có dịch vụ)|hãy (?:báo|trình báo|đến|tới|từ chối)|tuyệt đối|kẻ (?:gian|xấu|lừa)|lừa đảo|đối tượng|may (?:mà|quá)|cúp máy|không phải (?:chuyển|nộp|trả)|bỏ qua (?:tin|nếu)|ai nói (?:vậy|thế)|đọc báo|nghe ai',
   // ── người kể đã tự gạt đi: chỉ xét với các dòng kể lại chuyện người lạ
@@ -203,6 +213,14 @@ const GHEP = [
   [['MAN_COLD_APPROACH', 'OFF_ROMANCE_EMERGENCY'], ['tinh'], ['tien', 'keNguoiLa', 'giau']],
   [['ID_EMPLOYER_JOB_IMPERSONATION', 'FIN_TRANSFER_REQUEST'], ['soMoi', 'doiTien'], ['giau', 'sep']],
   [['MAN_REMOTE_OFFICIAL'], ['coQuan', 'gap'], ['caiApp', 'matMat']],
+  // ══ 4.1.0 — dẫn dắt qua điện thoại ══
+  [['MAN_REMOTE_OFFICIAL', 'MAN_KEEP_CALL_ACTIVE'], ['moNganHang', 'chiNut'], []],
+  [['CRED_ID_BIOMETRIC_DOCS', 'MAN_KEEP_CALL_ACTIVE'], ['quayMat'], ['giau', 'lienHe', 'keNguoiLa', 'coQuan', 'nganHang', 'dichVu', 'chiNut']],
+  [['FIN_CASH_COURIER'], ['denNhan', 'cuaQuy'], ['thamTra', 'biMat', 'giau']],
+  [['MAN_REMOTE_OFFICIAL'], ['denNhan', 'thamTra'], []],
+  [['MAN_TOO_GOOD_OFFER', 'OFF_ADVANCE_FEE'], ['trungSuat', 'doiTien', 'qua'], []],
+  [['DEV_CALL_FORWARD', 'MAN_STRANGER_DEMAND'], ['chuyenCuoc'], []],
+  [['MAN_COVER_STORY', 'FIN_CASH_COURIER'], ['baoCo', 'cuaQuy'], []],
 ];
 
 /** Mọi ý trong `ds` có mặt trong cùng một khoảng TAM chữ. */
