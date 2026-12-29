@@ -203,6 +203,7 @@ export const QUET_QR: Record<string, Cap> = {
   QUAY_LAI: c('Quay lại', 'Back'),
   TIEU_DE: c('Quét mã QR', 'Check a QR code'),
   GIOI_THIEU: c('Cháu đọc mã ngay trong máy, không gửi ảnh đi đâu và không tự mở gì cả.', 'The code is read on this phone. Nothing is sent and nothing opens by itself.'),
+  THA: c('Kéo ảnh thả vào đây cũng được', 'You can also drop a picture here'),
   CHUP: c('Chụp mã QR', 'Take a photo of the code'),
   CHON: c('Chọn ảnh có mã QR', 'Choose a photo with a code'),
   DAN: c('Dán chữ của mã', 'Paste the code text'),

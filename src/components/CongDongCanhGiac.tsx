@@ -3,6 +3,8 @@ import { ShieldCheck, Send, Sparkles } from 'lucide-react';
 import { api } from '../api-goc';
 import type { ViewState } from '../App';
 import { DauMan } from './DauMan';
+import { NenBiet } from './OThaAnh';
+import type { Lang } from '../i18n';
 
 type BaiViet = {
   id: string;
@@ -18,7 +20,7 @@ type BaiViet = {
  * thích ở kiểu `NguoiThan` trong `App.tsx`): gõ `setView('conf_dong')` sai
  * chính tả sẽ biên dịch xanh và im lặng không điều hướng đi đâu cả.
  */
-export function CongDongCanhGiac({ t, setView }: { t: (s: string) => string; setView: (v: ViewState) => void }) {
+export function CongDongCanhGiac({ t, setView, lang = 'vi' }: { t: (s: string) => string; setView: (v: ViewState) => void; lang?: Lang }) {
   const [baiViet, setBaiViet] = useState<BaiViet[]>([]);
   const [noiDung, setNoiDung] = useState('');
   const [dangGui, setDangGui] = useState(false);
@@ -101,6 +103,7 @@ export function CongDongCanhGiac({ t, setView }: { t: (s: string) => string; set
           ))}
         </div>
       )}
+      <div className="mt-4"><NenBiet man="cong_dong" lang={lang} /></div>
     </div>
   );
 }

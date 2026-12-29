@@ -1,3 +1,5 @@
+import { NenBiet } from './OThaAnh';
+import type { Lang } from '../i18n';
 import { useState } from 'react';
 import { Copy, Database, Download, Trash2 } from 'lucide-react';
 import { DauMan } from './DauMan';
@@ -83,7 +85,7 @@ function Khung({ t, tieuDe, quayLai, children }: { t: T; tieuDe: string; quayLai
   );
 }
 
-export function ManQuyenRiengTu({ t, quayLai, xoaLichSu }: { t: T; quayLai: () => void; xoaLichSu: () => void }) {
+export function ManQuyenRiengTu({ t, quayLai, xoaLichSu, lang = 'vi' }: { t: T; quayLai: () => void; xoaLichSu: () => void; lang?: Lang }) {
   const [hoiLai, setHoiLai] = useState(false);
   const [bao, setBao] = useState<string | null>(null);
   const [daXuat, setDaXuat] = useState(false);
@@ -153,6 +155,7 @@ export function ManQuyenRiengTu({ t, quayLai, xoaLichSu }: { t: T; quayLai: () =
         )}
       </section>
       <p role="status" className="w-full max-w-[420px] text-[16px] font-bold text-[#3b1d7d] text-center">{bao}</p>
+      <NenBiet man="privacy" lang={lang} />
     </Khung>
   );
 }

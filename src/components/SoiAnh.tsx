@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { BadgeCheck, ImageUp, PhoneCall, TriangleAlert, Info } from 'lucide-react';
+import { BadgeCheck, ImageUp, PhoneCall, TriangleAlert, Info, ReceiptText } from 'lucide-react';
 import type { ViewState } from '../App';
 import { SOI_ANH, tra, type Lang } from '../catalog';
 import { soiAnh, type DiemAnh, type DongChu, type HopChu, type KetQuaAnh, type MauManHinh } from '../lib/kiem-anh';
@@ -7,6 +7,7 @@ import { xemNguonGoc, type NguonGoc } from '../lib/c2pa';
 import khoMau from '../config/mau-man-hinh.json';
 import { ocrBoCuc } from '../native';
 import { DauMan } from './DauMan';
+import { NenBiet, OThaAnh } from './OThaAnh';
 
 /** Ảnh nhận qua lối "Soi biên lai" của bảng chia sẻ Android. Ảnh KHÔNG đi qua `/api/analyze`. */
 export interface AnhSoi { anh: string; dauTep?: string; rong?: number; cao?: number }
@@ -65,8 +66,10 @@ export function SoiAnh({ setView, lang, san, onDaLay }: { setView: (v: ViewState
     <div className="flex-1 flex flex-col gap-4 w-full max-w-[520px] mx-auto px-5 pt-5 pb-8 overflow-y-auto [&>*]:shrink-0 text-[#1e1b4b]" data-man="soi_anh">
       <DauMan ve={() => setView('home')} nhanVe={chu('QUAY_LAI')} veNha tieuDe={chu('TIEU_DE')} phu={chu('GIOI_THIEU')} />
       <input ref={oTep} type="file" accept="image/*" style={{ display: 'none' }} onChange={(e) => { void chon(e.target.files?.[0]); e.target.value = ''; }} />
-      <button type="button" onClick={() => oTep.current?.click()} className={`${NUT} nut-tim`}><ImageUp size={24} aria-hidden="true" />{chu(anh ? 'CHON_KHAC' : 'CHON_ANH')}</button>
-      {anh && <img src={anh} alt={chu('ANH_DA_CHON')} className="self-center max-h-[220px] rounded-2xl border-2 border-[#d9c6ff]" />}
+      <OThaAnh Icon={ReceiptText} goiY={chu('THA')} gon={anh !== null} onTep={(f) => { void chon(f); }}>
+        {anh && <img src={anh} alt={chu('ANH_DA_CHON')} className="self-center max-h-[220px] rounded-2xl border-2 border-[#d9c6ff]" />}
+        <button type="button" onClick={() => oTep.current?.click()} data-vai-tro="nut-chinh" className={`${NUT} nut-tim`}><ImageUp size={24} aria-hidden="true" />{chu(anh ? 'CHON_KHAC' : 'CHON_ANH')}</button>
+      </OThaAnh>
       <div role="status" className="flex flex-col gap-3">
         {dang && <p className="text-[18px] font-bold">{chu('DANG_SOI')}</p>}
         {loi && <p className="text-[18px] font-bold">{chu('KHONG_MO_DUOC')}</p>}
@@ -101,6 +104,7 @@ export function SoiAnh({ setView, lang, san, onDaLay }: { setView: (v: ViewState
           </>
         )}
       </div>
+      {!anh && <NenBiet man="soi_anh" lang={lang} />}
     </div>
   );
 }

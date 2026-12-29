@@ -10,6 +10,7 @@ import { khoangTuSo } from '../lib/chia-khoa';
 import { moCaiDatNguonLa, trangThaiMay, type TrangThaiMay } from '../native';
 import { ThanhTruotXacNhan } from './ThanhTruotXacNhan';
 import { DauMan } from './DauMan';
+import { NenBiet, OThaAnh } from './OThaAnh';
 
 /**
  * QUÉT MÃ QR — đọc trong máy, không gọi mạng, không tự mở gì.
@@ -111,8 +112,8 @@ export function QuetQR({ setView, lang, onKiem }: { setView: (v: ViewState) => v
       <input ref={oChon} type="file" accept="image/*" style={{ display: 'none' }} onChange={(e) => { void nhanAnh(e.target.files?.[0]); e.target.value = ''; }} />
 
       {!kq && (
-        <section className={`${KHUNG} flex flex-col gap-3 p-4`}>
-          <p className={CHU}>{chu('GIOI_THIEU')}</p>
+        <OThaAnh Icon={QrCode} goiY={chu('THA')} onTep={(f) => { void nhanAnh(f); }}>
+          <p className={`${CHU} text-center`}>{chu('GIOI_THIEU')}</p>
           <button type="button" onClick={() => oChup.current?.click()} data-vai-tro="nut-chinh" className={`${TIM} min-h-[64px]`}><Camera size={26} aria-hidden="true" className="shrink-0" />{chu('CHUP')}</button>
           <button type="button" onClick={() => oChon.current?.click()} className={TRANG}><ImageUp size={22} aria-hidden="true" className="shrink-0" />{chu('CHON')}</button>
           {tt && <p role="status" className={`${CHU} font-bold`}>{chu(tt === 'dang' ? 'DANG_DOC' : 'KHONG_DOC')}</p>}
@@ -123,7 +124,7 @@ export function QuetQR({ setView, lang, onKiem }: { setView: (v: ViewState) => v
               <button type="button" disabled={!dan.trim()} onClick={() => { setTt(null); setChuoi(dan.trim()); }} className={`${TRANG} disabled:opacity-60`}>{chu('DOC')}</button>
             </div>
           </details>
-        </section>
+        </OThaAnh>
       )}
 
       {kq?.loaiQR === 'vietqr' && (
@@ -170,6 +171,8 @@ export function QuetQR({ setView, lang, onKiem }: { setView: (v: ViewState) => v
       )}
 
       {kq && <>{kiemKy}<button type="button" onClick={() => { setChuoi(''); setDan(''); setTt(null); }} className={TRANG}><QrCode size={22} aria-hidden="true" className="shrink-0" />{chu('QUET_KHAC')}</button></>}
+
+      {!kq && <NenBiet man="quet_qr" lang={lang} />}
 
       {cuaMo && (
         <section className={`${KHUNG} flex flex-col gap-3 p-4`}>

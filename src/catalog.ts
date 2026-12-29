@@ -1342,6 +1342,7 @@ export const SOI_ANH: Record<string, Cap> = {
   QUAY_LAI: c('Quay lại', 'Back'),
   CHON_ANH: c('Chọn ảnh', 'Choose a picture'),
   CHON_KHAC: c('Chọn ảnh khác', 'Choose another picture'),
+  THA: c('Kéo ảnh thả vào đây cũng được', 'You can also drop a picture here'),
   ANH_DA_CHON: c('Ảnh bác vừa chọn', 'The picture you chose'),
   DANG_SOI: c('Đang soi…', 'Looking…'),
   KHONG_MO_DUOC: c('Cháu chưa mở được ảnh này. Bác thử chọn lại nhé.', 'This picture could not be opened. Please try choosing it again.'),

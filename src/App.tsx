@@ -238,7 +238,7 @@ const ThuKyNgheMay = lazy<React.ComponentType<PropsThuKy>>(() => import('./compo
     )) as React.ComponentType<PropsThuKy>,
   })));
 
-type PropsManPhu = { t: any; setView: (v: ViewState) => void };
+type PropsManPhu = { t: any; setView: (v: ViewState) => void; lang?: Lang };
 const CongDongCanhGiac = lazy<React.ComponentType<PropsManPhu>>(() => import('./components/CongDongCanhGiac')
   .then((m) => ({ default: m.CongDongCanhGiac as React.ComponentType<PropsManPhu> }))
   .catch(() => ({ default: KhongTaiDuocBaiHoc as React.ComponentType<PropsManPhu> })));
@@ -2191,7 +2191,7 @@ export default function App() {
             )}
             {view === 'kiem_tra_truoc_khi_di' && <KiemTraTruocKhiDi setView={setView} t={t} lang={lang} onCallFamily={() => setView('family')} />}
             {view === 'ra_da_thu_doan' && <ManRaDaThuDoan setView={setView} t={t} lang={lang} lichSu={historyItems} />}
-            {view === 'cong_dong' && <KhungTaiTre t={t}><CongDongCanhGiac t={t} setView={setView} /></KhungTaiTre>}
+            {view === 'cong_dong' && <KhungTaiTre t={t}><CongDongCanhGiac t={t} lang={lang} setView={setView} /></KhungTaiTre>}
             {view === 'gop_y' && <KhungTaiTre t={t}><GopY t={t} setView={setView} /></KhungTaiTre>}
             {view === 'ghep_con_chau' && <ManGhepConChau t={t} setView={setView} onDanhSach={hopNhatDaGhep} />}
             {view === 'chia_khoa' && <ManChiaKhoa t={t} setView={setView} />}
@@ -2214,7 +2214,7 @@ export default function App() {
               }} />}
             {view === 'guardian' && <GuardianView setView={setView} t={t} lang={lang} setUserRole={setUserRole} isDesktop={false} isLoggedIn={isLoggedIn} onAnalyze={handleAnalyze} familyMembers={familyMembers} onTriggerEmergency={triggerEmergencyAlert} />}
             {view === 'account' && <AccountView setView={setView} t={t} hoSo={hoSo} onDangXuat={dangXuat} onLuuTen={async (ten) => setHoSo(await suaHoSoTaiKhoan({ ten }))} />}
-            {view === 'privacy' && <ManQuyenRiengTu t={t} quayLai={() => setView('profile')} xoaLichSu={() => setHistoryItems([])} />}
+            {view === 'privacy' && <ManQuyenRiengTu t={t} lang={lang} quayLai={() => setView('profile')} xoaLichSu={() => setHistoryItems([])} />}
             {view === 'notifications' && (
               <NotificationsView 
                 setView={setView} 
@@ -4256,44 +4256,25 @@ function HistoryView({
       <h1 className="dau-chinh">{t("Lịch sử")}</h1>
 
 
-      {/* Tabs */}
       {/*
-        ⚠️ CÙNG HÌNH DẠNG VỚI THANH ĐIỀU HƯỚNG DƯỚI CÙNG.
-        Cùng `rounded-full`, cùng dải màu tím, cùng cách đánh dấu mục đang chọn.
-        Hai dải điều khiển nằm trên một màn hình mà mỗi cái một kiểu thì bác phải
-        học hai lần cùng một thao tác.
-
-        Con số trong ngoặc chỉ hiện KHI KHÁC 0. "Tất cả (0) · Nguy hiểm cao (0) ·
-        Đã lưu (0)" là ba con số không nói gì, chiếm đúng chỗ của nhãn.
+        BA Ô LỌC CÓ SỐ (29/12/2026) — thay dải ba nút mỏng, để nhìn một cái là biết có bao nhiêu lượt
+        nguy hiểm. Lưới ô chứ không phải thanh ngang. Chưa có lượt nào thì không hiện: ba số 0 không nói gì.
+        Nhãn mức vẫn tra từ catalog (§4.1).
       */}
-      {/*
-        ⚠️ `flex-auto` CHỨ KHÔNG PHẢI `flex-1` — BA NHÃN NÀY DÀI KHÁC NHAU.
-        `flex-1` chia đều ba phần bằng nhau, mà "Nguy hiểm cao" dài gần gấp đôi
-        "Tất cả" và "Đã lưu" nên nó vỡ thành hai dòng ngay ở khổ 375px (§4.5:
-        tiếng Việt dài hơn tiếng Anh ~30%). `flex-auto` chia theo bề rộng chữ
-        thật, nên nhãn dài được nhiều chỗ hơn nhãn ngắn.
-      */}
-      <div className="loc-lich-su kinh flex items-stretch gap-1 md:w-[420px] md:mx-auto rounded-full p-[6px] mb-3">
-        <button
-          onClick={() => setActiveTab('all')}
-          className={`flex-auto min-h-[44px] px-2 rounded-full font-bold text-[15px] leading-snug ${activeTab === 'all' ? 'nut-tim' : 'text-[#3b1a78]'}`}
-        >
-          {t("Tất cả")}{historyItems.length > 0 ? ` (${historyItems.length})` : ''}
-        </button>
-        <button
-          onClick={() => setActiveTab('high')}
-          className={`flex-auto min-h-[44px] px-2 rounded-full font-bold text-[15px] leading-snug ${activeTab === 'high' ? 'nut-do' : 'text-[#3b1a78]'}`}
-        >
-          {/* Tab lọc cũng dùng đúng nhãn của catalog — cùng một mức, cùng một chữ. */}
-          {tra(NHAN, 'CAO', lang)}{historyItems.filter(i => i.risk === 'CAO').length > 0 ? ` (${historyItems.filter(i => i.risk === 'CAO').length})` : ''}
-        </button>
-        <button
-          onClick={() => setActiveTab('saved')}
-          className={`flex-auto min-h-[44px] px-2 rounded-full font-bold text-[15px] leading-snug ${activeTab === 'saved' ? 'nut-tim' : 'text-[#3b1a78]'}`}
-        >
-          {t("Đã lưu")}{historyItems.filter(i => i.saved).length > 0 ? ` (${historyItems.filter(i => i.saved).length})` : ''}
-        </button>
-      </div>
+      {historyItems.length > 0 && (
+        <div className="loc-lich-su">
+          {([
+            ['all', t("Tất cả"), historyItems.length, 'nut-tim'],
+            ['high', tra(NHAN, 'CAO', lang) ?? '', historyItems.filter(i => i.risk === 'CAO').length, 'nut-do'],
+            ['saved', t("Đã lưu"), historyItems.filter(i => i.saved).length, 'nut-tim'],
+          ] as const).map(([ma, nhan, so, mau]) => (
+            <button key={ma} type="button" aria-pressed={activeTab === ma} onClick={() => setActiveTab(ma)} className={`o-loc ${activeTab === ma ? mau : 'kinh'}`}>
+              <span className="o-loc-so">{so}</span>
+              <span className="o-loc-ten">{nhan}</span>
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Search inside history */}
       <div className="w-full max-w-4xl mx-auto mb-3">
@@ -4336,7 +4317,7 @@ function HistoryView({
               <div 
                 key={item.id}
                 onClick={() => handleOpenItem(item)}
- className="dong-lich-su kinh rounded-[26px] p-3 flex gap-3 items-center cursor-pointer group"
+ data-muc={item.risk} className="dong-lich-su kinh rounded-[26px] p-3 flex gap-3 items-center cursor-pointer group"
               >
                 <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${isHigh ? 'bg-red-50 text-red-600 border border-red-200' : isSuspicious ? 'bg-amber-50 text-amber-600 border border-amber-200' : 'bg-emerald-50 text-emerald-600 border border-emerald-200'}`}>
                   {item.type === 'call' ? (
