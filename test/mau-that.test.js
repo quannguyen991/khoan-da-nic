@@ -8,8 +8,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
-const os = require('node:os');
 const path = require('node:path');
+const { thuMucTam } = require('./ho-tro/thu-muc-tam');
 
 const { kiemMauThat } = require('../eval/lib/mau-that');
 const B = require('../eval/lib/bo-danh-gia');
@@ -60,7 +60,7 @@ test('họ tên đầy đủ ⇒ CẢNH BÁO; tên đã che "Nguyễn Văn A" th
 });
 
 test('bộ đo TỪ CHỐI nạp mẫu thật chưa che, ở bất kỳ thư mục nào', () => {
-  const tm = fs.mkdtempSync(path.join(os.tmpdir(), 'kd-mt-'));
+  const tm = thuMucTam('kd-mt-');
   fs.writeFileSync(path.join(tm, 'a.jsonl'), [
     JSON.stringify(MAU()),
     JSON.stringify(MAU({ id: 'that-test-2', noi_dung: 'Gọi 0912345678 ngay.' })),

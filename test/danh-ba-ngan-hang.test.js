@@ -11,8 +11,8 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
-const os = require('node:os');
 const path = require('node:path');
+const { thuMucTam } = require('./ho-tro/thu-muc-tam');
 
 const GOC = path.join(__dirname, '..');
 const R = require('../backend/src/analysis/verified-institution-registry');
@@ -36,7 +36,7 @@ const MUC = (them = {}) => ({
 });
 
 const ghi = (o) => {
-  const p = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'kd-db-')), 'd.json');
+  const p = path.join(thuMucTam('kd-db-'), 'd.json');
   fs.writeFileSync(p, JSON.stringify(o));
   return p;
 };

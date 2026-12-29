@@ -11,8 +11,8 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
+const { thuMucTam } = require('./ho-tro/thu-muc-tam');
 const fs = require('node:fs');
-const os = require('node:os');
 const path = require('node:path');
 
 const { moKho } = require('../backend/src/vault-store');
@@ -20,7 +20,7 @@ const {
   dangKy, dangNhap, layHoSo, suaHoSo, doiMatKhau, chuanHoaSo, LoiTaiKhoan,
 } = require('../backend/src/tai-khoan');
 
-const tepTam = () => path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'kd-')), 'kho.sqlite');
+const tepTam = () => path.join(thuMucTam('kd-'), 'kho.sqlite');
 const moTam = () => moKho({ env: { SQLITE_PATH: tepTam() } });
 
 const AI = { ten: 'Nguyễn Văn An', soDienThoai: '0912345678', matKhau: 'baccuachau' };

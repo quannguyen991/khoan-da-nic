@@ -161,6 +161,7 @@ const CHU = {
         hienApk: 'Bản Android đang phát',
         hienSo: 'Xem số đo của bộ luật',
         moc: [
+          ['29/12/2026', 'Đọc tin theo ý, chấm nhanh hơn', '3.8.0', ['Bộ luật xét các ý đứng gần nhau, nên kẻ lừa đổi câu chữ thì khó lọt hơn.', 'Bắt thêm tin lừa. Đổi lại, tin lành bị báo nhầm nhiều hơn một chút.', 'Tin dài được chấm nhanh gần gấp đôi.']],
           ['29/12/2026', 'Dùng cho mọi lứa tuổi, có số liệu thật', '', ['Chọn được cách xưng hô: bác và cháu, hoặc bạn và Khoan Đã.', 'Trang Số liệu thật có nguồn, kèm tin mới trên báo.', 'Thêm trang Trợ giúp, Tình trạng hệ thống và Dùng được cho nhiều người.']],
           ['29/12/2026', 'Soi đường link, giao diện máy tính', '', ['Soi đường link: hỏi ba nơi giữ danh sách trang lừa, xem tuổi tên miền và chủ thật của địa chỉ.', 'Trang chủ, màn cảnh báo và các màn khác xếp lại cho màn hình lớn.', 'Thêm trang Kiểu lừa hay gặp, Về Khoan Đã, Điều khoản, Liên hệ.']],
           ['28/12/2026', 'Nhận ra tin lừa nước ngoài', '3.7.0', ['Bộ luật đọc sơ lược mười thứ tiếng, trong đó có tiếng Trung, Hàn, Nhật, Thái và Khmer.', 'Tin tiếng Việt gõ không dấu được đọc đúng nghĩa hơn.', 'Thêm mười hai dấu hiệu, bớt báo nhầm tin lành.']],
@@ -317,6 +318,7 @@ const CHU = {
         hienApk: 'Android version available',
         hienSo: 'See how the rules measure',
         moc: [
+          ['29/12/2026', 'Reads ideas, not just phrases', '3.8.0', ['The rules look at ideas that appear close together, so rewording a scam helps it less.', 'More scams are caught. In exchange, slightly more harmless messages are flagged.', 'Long messages are checked almost twice as fast.']],
           ['29/12/2026', 'For every age, with real figures', '', ['In Vietnamese you can choose how Khoan Đã addresses you.', 'A Real figures page with sources and fresh headlines.', 'New pages: Help, System status and Accessibility.']],
           ['29/12/2026', 'Link checks and a computer layout', '', ['Check a link: three scam-site lists are asked, with the domain’s age and the real owner of the address.', 'Home, the warning screen and the rest are arranged for large screens.', 'New pages: Common scams, About, Terms and Contact.']],
           ['28/12/2026', 'Scam messages in other languages', '3.7.0', ['The rules take a first look at ten languages, including Chinese, Korean, Japanese, Thai and Khmer.', 'Vietnamese typed without accents is read more accurately.', 'Twelve new signals and fewer false alarms on harmless messages.']],

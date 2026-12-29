@@ -17,7 +17,7 @@ const CHINH_THUC = [
   ...THUONG_HIEU.flatMap((t) => t.domains).filter((d) => !AI_CUNG_MO_DUOC.has(d)),
   'gov.vn', 'edu.vn', 'gov', 'gov.uk', 'nhs.uk', 'gov.au', 'gc.ca', 'canada.ca', 'gov.sg', 'edu',
   'viettel.vn', 'vietteltelecom.vn', 'vtmoney.vn', 'myvt.page.link', 'viettelmoney.go.link', 'myviettel.go.link', 'vtmoney.onelink.me', 'vnptmoney.vn', 'mymobifone.page.link', 'ncovi.vn', 'tokhaiyte.vn', 'vinaphone.com.vn', 'vietnamobile.com.vn', 'vnpt.com.vn', 'vnpt.vn', 'mobifone.vn', 'tv360.vn', 'mytv.com.vn', 'fpt.vn', 'fpt.com.vn',
-  'vnpost.vn', 'vietnampost.vn', 'ghn.vn', 'ghtk.vn', 'viettelpost.vn', 'shopee.vn', 'lazada.vn', 'tiki.vn',
+  'vnpost.vn', 'vietnampost.vn', 'ghn.vn', 'ghtk.vn', 'viettelpost.vn', 'shopee.vn', 'lazada.vn', 'tiki.vn', 'thegioididong.com', 'dienmayxanh.com',
   'play.google.com', 'apps.apple.com', 'google.com', 'apple.com', 'microsoft.com', 'amazon.com', 'amazon.co.uk',
   'usps.com', 'ups.com', 'fedex.com', 'dhl.com', 'royalmail.com', 'auspost.com.au', 'canadapost.ca',
 ];
@@ -58,6 +58,17 @@ function danToiLinkLa(raw, folded) {
   return coLoiChiLink(folded);
 }
 
+/**
+ * Có link lạ nằm NGOÀI đuôi .vn. Quảng cáo nhà mạng thật dùng hàng chục tên miền .vn không có trong danh sách, còn tin mồi
+ * phần lớn dùng đuôi rẻ. Xét từng link: kèm thêm một link .vn vào tin mồi cũng không che được link kia.
+ */
+function coLinkNgoaiVn(raw) {
+  const tho = String(raw || '');
+  if (LINK_MAU_THU.test(tho)) return true;
+  return trichUrl(tho).map((u) => { try { return String(docHostname(u) || '').toLowerCase(); } catch { return ''; } })
+    .some((h) => h && !/^[\dx.]+$/.test(h) && !h.endsWith('.vn') && !laChinhThuc(h));
+}
+
 /** Mọi link trong tin đều là của nơi chính thức (và có ít nhất một link). */
 function chiCoLinkChinhThuc(raw) {
   const tho = String(raw || '');
@@ -86,4 +97,4 @@ function linkNhaiDungMotMinh(web) {
   return web.find((s) => s.id === 'WEB_BRAND_DOMAIN_MISMATCH' || s.id === 'WEB_PUNYCODE_IP_LITERAL') || null;
 }
 
-module.exports = { danToiLinkLa, chiCoLinkChinhThuc, chiLaLinkHoacSo, linkNhaiDungMotMinh, laChinhThuc };
+module.exports = { danToiLinkLa, coLinkNgoaiVn, chiCoLinkChinhThuc, chiLaLinkHoacSo, linkNhaiDungMotMinh, laChinhThuc };

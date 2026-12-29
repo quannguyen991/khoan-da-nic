@@ -17,6 +17,7 @@ const { layPack } = require('./locale-pack-registry');
 const { laTinHieu } = require('./signal-registry');
 const { danToiLinkLa, chiCoLinkChinhThuc } = require('./link-la');
 const { soiTiengNuocNgoai } = require('./tieng-nuoc-ngoai');
+const { soiBangY } = require('./bang-y-viet');
 const { chuRoi } = require('./chu-roi');
 const { khopNham, nhanBangSoanTin } = require('./khop-nham');
 const { docDungDau, traDauChac, banChac } = require('./doc-dung-dau');
@@ -285,6 +286,25 @@ function khopBoDauDungCho(normalized, chuoi, start, end) {
 }
 
 /**
+ * Các bản chữ của một câu, tính một lần cho cả ~2.000 mẫu (29/12/2026: riêng việc tính lại chiếm gần nửa thời gian chấm).
+ * WeakMap theo chính đối tượng câu: hết lượt chấm là mất, không giữ tin của ai trong bộ nhớ.
+ */
+const BAN_CHU = new WeakMap();
+function banChu(doan) {
+  let b = BAN_CHU.get(doan);
+  if (!b) {
+    b = {
+      thanh: chuanDauThanh(doan.normalized),
+      cheThanh: doan.goChe ? chuanDauThanh(doan.goChe) : null,
+      cheTron: Boolean(doan.goChe) && boDau(doan.goChe) === doan.goChe,
+      ocr: doan.ocrVariants.map((chuoi) => ({ chuoi, tron: boDau(chuoi) === chuoi })),
+    };
+    BAN_CHU.set(doan, b);
+  }
+  return b;
+}
+
+/**
  * Duyệt MỌI lượt khớp, trả lượt đầu tiên qua được `hopLe`.
  * `exec` một lần chỉ trả lượt đầu — mà lượt đầu có thể là một "gap" do bỏ dấu
  * sinh ra, trong khi "gap" thật nằm ngay sau đó.
@@ -530,13 +550,14 @@ function directPrecheck(ctx, opts = {}) {
           if (/^(DEV_INSTALL_APK_UNKNOWN|DEV_REMOTE_CONTROL_APP|FIN_RECOVERY_FEE|ID_RECOVERY_SUPPORT_IMPERSONATION|FIN_GIFT_CARD_PAYMENT|FIN_CRYPTO_TRANSFER)$/.test(signalId) && !mau.quaKhuyenCao && coKhuyenCaoToanVan && !coLenhTuVanToanVan) continue;
 
           // Khớp trên bản chuẩn hoá trước; nếu trượt thì thử các biến thể OCR.
+          const ban = banChu(doan);
           const ungVien = [
             { chuoi: doan.normalized, re, boDauRoi: false },
-            { chuoi: chuanDauThanh(doan.normalized), re: reDauChuan, boDauRoi: false },
+            { chuoi: ban.thanh, re: reDauChuan, boDauRoi: false },
             ...(mau.canDau && banTraDau(ctxDoc).has(doan) ? [{ chuoi: banTraDau(ctxDoc).get(doan), re: reDauChuan, boDauRoi: false, traDau: true }] : []),
             ...(reKhongDau ? [{ chuoi: doan.folded, re: reKhongDau, boDauRoi: true, docLai: true }] : []),
             // Biến thể còn dấu và mẫu CÓ VẾ LOẠI TRỪ thì phải so bằng mẫu có dấu: đem mẫu bỏ dấu so với "ngay bàn này" thì vế loại trừ "(?! ban)" vô hiệu.
-            ...doan.ocrVariants.map((c) => (reKhongDau && (boDau(c) === c || !/\(\?<?!/.test(mau.pattern)) ? { chuoi: c, docLai: true, re: reKhongDau, boDauRoi: true, ocr: true } : { chuoi: c, re, boDauRoi: false, ocr: true })),
+            ...ban.ocr.map(({ chuoi: c, tron }) => (reKhongDau && (tron || !/\(\?<?!/.test(mau.pattern)) ? { chuoi: c, docLai: true, re: reKhongDau, boDauRoi: true, ocr: true } : { chuoi: c, re, boDauRoi: false, ocr: true })),
             /*
              * Bản GỠ CHE GIỮ DẤU (24/9/2026) — xem `goCheKyTu`. Khớp bằng mẫu CÓ
              * DẤU nên không cần chặn "bỏ dấu đè lên chữ có dấu". Bản gỡ che mà
@@ -544,8 +565,8 @@ function directPrecheck(ctx, opts = {}) {
              */
             ...(doan.goChe ? [
               { chuoi: doan.goChe, re, boDauRoi: false },
-              { chuoi: chuanDauThanh(doan.goChe), re: reDauChuan, boDauRoi: false },
-              ...(reKhongDau && boDau(doan.goChe) === doan.goChe ? [{ chuoi: doan.goChe, re: reKhongDau, boDauRoi: false, docLai: true }] : []),
+              { chuoi: ban.cheThanh, re: reDauChuan, boDauRoi: false },
+              ...(reKhongDau && ban.cheTron ? [{ chuoi: doan.goChe, re: reKhongDau, boDauRoi: false, docLai: true }] : []),
             ] : []),
           ];
           for (const { chuoi: tho, re: reDung, boDauRoi, ocr, docLai, traDau } of ungVien) {
@@ -609,6 +630,8 @@ function directPrecheck(ctx, opts = {}) {
 
   // Tin tiếng nước ngoài: đọc theo bảng ý, chỉ THÊM tín hiệu (3.7.0).
   for (const t of soiTiengNuocNgoai(ctx.original, coLinkLa).tinHieu) if (!ra.has(t.id)) ra.set(t.id, { id: t.id, state: 'present', source: 'direct', confidence: 1.0, evidence: [{ quote: t.quote, start: t.start, end: t.end, sourceId: ctx.sourceId, segmentIndex: 0 }] });
+  // Bảng ý tiếng Việt: các ý đứng cùng nhau, chỉ thêm tín hiệu chưa có.
+  for (const t of soiBangY(ctx.original, coLinkLa)) if (!ra.has(t.id)) ra.set(t.id, { id: t.id, state: 'present', source: 'direct', confidence: 1.0, evidence: [{ quote: t.quote, start: t.start, end: t.end, sourceId: ctx.sourceId, segmentIndex: 0 }] });
 
   return [...ra.values()];
 }

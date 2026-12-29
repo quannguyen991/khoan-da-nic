@@ -7,6 +7,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
+const { thuMucTam } = require('./ho-tro/thu-muc-tam');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -14,7 +15,7 @@ const path = require('node:path');
 const { dungSafetyCard, suThatKienTruc, MUC_TIEU } = require('../backend/src/safety-card');
 const { dungTrang } = require('../backend/src/safety-card-page');
 
-const tam = (ten) => path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'kd-')), ten);
+const tam = (ten) => path.join(thuMucTam('kd-'), ten);
 const ghi = (o) => { const p = tam('latest.json'); fs.writeFileSync(p, JSON.stringify(o)); return p; };
 
 const BAO_MAU = (ghiDe = {}) => ({

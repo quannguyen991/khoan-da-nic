@@ -6,14 +6,14 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
+const { thuMucTam } = require('./ho-tro/thu-muc-tam');
 const fs = require('node:fs');
-const os = require('node:os');
 const path = require('node:path');
 
 const R = require('../backend/src/analysis/verified-institution-registry');
 
 const ghi = (o) => {
-  const p = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'kd-reg-')), 'd.json');
+  const p = path.join(thuMucTam('kd-reg-'), 'd.json');
   fs.writeFileSync(p, JSON.stringify(o));
   return p;
 };
@@ -82,7 +82,7 @@ test('§2B.5 — thiếu bất kỳ trường bắt buộc nào là bị loại'
 
 test('§2B.5 — tệp hỏng / không có ⇒ sổ RỖNG, KHÔNG bịa mục nào để lấp', () => {
   assert.deepStrictEqual(R.layDanhBa('/khong-he-ton-tai-98765.json'), []);
-  const p = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'kd-')), 'x.json');
+  const p = path.join(thuMucTam('kd-'), 'x.json');
   fs.writeFileSync(p, '{hỏng');
   assert.deepStrictEqual(R.layDanhBa(p), []);
 });

@@ -131,3 +131,32 @@ Có thêm AI (`gemini-3.5-flash-lite`, một lượt, tin tổng hợp, nửa k�
 | Lành mười thứ tiếng, 48 tin | 44 / 2 / 2 | **43 / 2 / 3** |
 
 Mỗi hàng "tiếng Việt" đo trên bản luật đang viết dở, trước lần siết cuối. AI không trả lời 6 / 240 và 6 / 120 lượt.
+
+## Luật 3.8.0 (bảng ý tiếng Việt, 29/12/2026)
+
+- `y-29-12.jsonl`: 160 tin lừa và 200 tin lành gần giống, **đã đọc**. Bộ để học.
+- `y-29-12-cham.jsonl`: 160 tin lừa và 200 tin lành, nửa còn lại, **không ai sửa luật được đọc**.
+
+Hai tác tử không đọc bộ luật soạn hai bộ này. Hai nửa do cùng một lượt viết nên chưa độc lập hoàn toàn.
+
+Chỉ luật, không AI, tiếng Việt, bỏ tin trùng. Ba số là im / vàng / đỏ. Đo bằng `node eval/do-bo-mau.js --khong-dau --so <cây luật 3.7.0>`.
+
+| Tin | Luật 3.7.0 | Luật 3.8.0 |
+|---|---|---|
+| Lừa, bộ kín mới, 158 tin | 77 / 47 / 34 | **71 / 51 / 36** |
+| Lành, bộ kín mới, 193 tin | 181 / 9 / 3 | **180 / 10 / 3** |
+| Lừa, mọi bộ kín, 979 tin | 275 / 266 / 438 | **251 / 274 / 454** |
+| Lành, mọi bộ kín, 1.157 tin | 1.101 / 41 / 15 | **1.093 / 47 / 17** |
+| Lừa, mọi bộ kín, bỏ hết dấu | 269 / 270 / 440 | **245 / 274 / 460** |
+| Lành, mọi bộ kín, bỏ hết dấu | 1.086 / 50 / 21 | **1.076 / 58 / 23** |
+| Lừa, tin nhắn thật đã mở, 686 tin | 118 / 349 / 219 | **97 / 312 / 277** |
+| Lành, tin nhắn thật đã mở, 658 tin | 641 / 15 / 2 | **631 / 25 / 2** |
+
+Không tin nào tụt mức.
+
+⚠️ Bản này có giá: tin lành bị báo nhầm ở các bộ kín tăng từ 4,8% lên 5,5%, đổi lấy tin lừa lọt giảm từ 28,1% xuống 25,6%.
+⚠️ Tổng số của các bộ kín đã được ĐẾM tám lần trong lúc chọn dòng ghép (không đọc nội dung), nên số trên đẹp hơn thực tế một chút.
+⚠️ Không có AI thì cứ bốn tin lừa lạ vẫn còn một tin lọt.
+
+Thêm hay sửa dòng trong `GHEP`: chạy `node scripts/cham-cap-y.js` (cặp ý nào đáng ghép), rồi
+`node scripts/cham-dong-ghep.js --so <cây luật cũ>` (lời và lỗ của từng dòng), cuối cùng mới đo bộ kín.

@@ -341,7 +341,11 @@ function boThanh(s) {
   return String(s).normalize('NFD').replace(NAM_THANH, '').normalize('NFC');
 }
 
+/** Có cặp chữ nào cần dời dấu không. Hầu hết câu không có, và hàm dưới được gọi hàng nghìn lượt mỗi tin (29/12/2026). */
+const CAN_DOI_THANH = /[oO][àáảãạèéẻẽẹ]|[uU][ỳýỷỹỵ]/;
+
 function chuanDauThanh(s) {
+  if (!CAN_DOI_THANH.test(s)) return String(s);
   return String(s)
     .replace(/o([àáảãạ])/g, (_, v) => O_CO_DAU[v] + 'a')
     .replace(/O([àáảãạ])/g, (_, v) => O_CO_DAU[v].toUpperCase() + 'a')
@@ -351,7 +355,10 @@ function chuanDauThanh(s) {
     .replace(/(^|[^qQ])U([ỳýỷỹỵ])/g, (_, t, v) => t + U_CO_DAU[v].toUpperCase() + 'y');
 }
 
+const CHI_ASCII = /^[\x00-\x7f]*$/;
+
 function boDau(s) {
+  if (CHI_ASCII.test(s)) return s;   // chữ thuần ASCII không có dấu nào để bỏ
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '')
     .replace(/đ/g, 'd').replace(/Đ/g, 'D');
 }

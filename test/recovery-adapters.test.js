@@ -9,6 +9,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert');
+const { thuMucTam } = require('./ho-tro/thu-muc-tam');
 
 const R = require('../backend/src/analysis/recovery-adapters');
 
@@ -32,9 +33,8 @@ test('§2B.5 — nước CHƯA DUYỆT rơi về bước chung, KHÔNG bịa bư
 test('§2B.5 — KHÔNG BỊA SỐ HOTLINE: sổ trống thì danh sách rỗng', () => {
   // Sổ thật đã có mục duyệt từ 23/9/2026 — ca "sổ trống" giờ dựng bằng một tệp tạm.
   const fs = require('node:fs');
-  const os = require('node:os');
   const path = require('node:path');
-  const tam = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'so-trong-')), 'support-directory.json');
+  const tam = path.join(thuMucTam('so-trong-'), 'support-directory.json');
   fs.writeFileSync(tam, JSON.stringify({ institutions: [] }));
   const kh = R.layKeHoachPhucHoi('VN', tam);
   assert.deepStrictEqual(kh.hotline, [], 'sổ không có mục nào được duyệt ⇒ hotline PHẢI rỗng');
