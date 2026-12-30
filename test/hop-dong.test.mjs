@@ -1072,7 +1072,9 @@ test('§6.10 · locale pack không có khóa tín hiệu trùng', () => {
  */
 test('§6.7 · trần chờ đường chính KHÔNG cắt luôn đường dự phòng cuối', () => {
   const { layCacDuong } = require(path.join(GOC, 'backend', 'src', 'ai', 'fable-client.js'));
+  // Từ 30/12/2026 Gemini đứng đầu mặc định (ai-gemini-truoc.test.js); ca này giữ bài học ở thứ tự cổng đứng đầu.
   const duong = layCacDuong({
+    AI_UU_TIEN: 'gateway',
     LLM_API_BASE: 'https://vi-du.test/v1',
     LLM_API_KEY: 'không-phải-khoá-thật',
     RISK_LLM_MODEL: 'gpt-5.4',
@@ -1091,6 +1093,7 @@ test('§6.7 · trần chờ đường chính KHÔNG cắt luôn đường dự p
 
   // Đặt riêng thì phải đổi được — không phải số cứng.
   const duong2 = layCacDuong({
+    AI_UU_TIEN: 'gateway',
     LLM_API_BASE: 'https://vi-du.test/v1',
     LLM_API_KEY: 'x',
     GEMINI_API_KEY: 'y',
@@ -1152,6 +1155,7 @@ test('§6.7 · gateway thứ hai vào chuỗi, vẫn khai là đường ra bên 
     LLM_API_BASE: 'https://mot.test/v1', LLM_API_KEY: 'a', RISK_LLM_MODEL: 'gpt-5.4',
     LLM_API_BASE2: 'https://hai.test/v1', LLM_API_KEY2: 'b', RISK_LLM_MODEL2: 'glm-5.2',
     GEMINI_API_KEY: 'c',
+    AI_UU_TIEN: 'gateway',
   });
 
   assert.equal(duong.length, 3, 'phải có đủ ba đường: chính → gateway 2 → Gemini');

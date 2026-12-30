@@ -56,6 +56,10 @@ const TIMEOUT_MAC_DINH = 35_000;
  * mà đủ cho Gemini (đo được trung vị ~28,8s, đuôi ~48s).
  */
 const TIMEOUT_DU_PHONG_CUOI = 45_000;
+/** Gemini đứng trước cổng thì không được chờ như đường cuối: phải còn giờ cho cổng. Ảnh đo được dưới 8 giây. */
+const TIMEOUT_GEMINI_TRUOC = 20_000;
+/** Chừng này đường Gemini treo trong một lượt thì coi là kẹt cả nhà cung cấp, không phải kẹt một khoá. */
+const SO_GEMINI_TREO_THI_DOI = 2;
 
 class LoiNhaCungCap extends Error {
   constructor(ma, { cause, providerStatus, providerMessage, nghiMs } = {}) {
@@ -107,8 +111,8 @@ const laThongBaoDichVu = (s) => typeof s === 'string'
  *    không hiểu tham số này; gửi thừa thì một số máy chủ trả 400 và cả lượt gọi
  *    hỏng vì một trường không ai cần.
  *
- * ② GEMINI (`GEMINI_API_KEY`) — cửa hậu cho bản dựng trên AI Studio.
- * ③ GATEWAY (`LLM_API_BASE` + `LLM_API_KEY`) — đường mặc định.
+ * ② GEMINI (`GEMINI_API_KEY`, `GOOGLE_AI_STUDIO_KEY_n`) — đứng đầu chuỗi từ 30/12/2026.
+ * ③ GATEWAY (`LLM_API_BASE` + `LLM_API_KEY`) — dự phòng. Đặt `AI_UU_TIEN=gateway` để đứng đầu lại.
  *
  * `noiChay` được trả ra để `/api/suc-khoe` nói THẬT với người dùng nội dung của
  * họ có rời khỏi máy hay không. §11: không khai "chạy trên máy" khi đang gọi ra
@@ -465,7 +469,19 @@ function layCacDuong(env = process.env) {
     ds.push(duongGemini(env, key, i));
   });
 
-  return ds;
+  /*
+   * ═════ GEMINI ĐỨNG TRƯỚC CỔNG TRUNG GIAN (30/12/2026, chủ dự án chọn) ═════
+   * Cổng chính hết hạn mức và mô hình ở đó không đọc được ảnh. Mô hình chạy tại chỗ thì vẫn
+   * đứng đầu: đổi thứ tự không được tự ý đưa nội dung ra khỏi máy.
+   */
+  if (env.AI_UU_TIEN === 'gateway' || chinh.laCucBo) return ds;
+  const gemini = ds.filter((d) => d.noiChay === 'gemini');
+  const khac = ds.filter((d) => d.noiChay !== 'gemini');
+  if (gemini.length === 0 || khac.length === 0) return ds;
+  return [
+    ...gemini.map((d) => ({ ...d, laDuPhong: false, timeout: Number(env.GEMINI_TIMEOUT_MS) || TIMEOUT_GEMINI_TRUOC })),
+    ...khac.map((d) => ({ ...d, laDuPhong: true })),
+  ];
 }
 
 /**
@@ -484,7 +500,7 @@ function chuoiDuong(env = process.env) {
   const goc = layCacDuong(env);
   // Đã đặt `GEMINI_MODEL` thì chỉ dùng model đó.
   const chot = env.GEMINI_MODEL ? [] : goc.filter((d) => d.noiChay === 'gemini' && d.model !== MODEL_GEMINI_CHOT)
-    .map((d) => ({ ...d, model: MODEL_GEMINI_CHOT, laDuPhong: true }));
+    .map((d) => ({ ...d, model: MODEL_GEMINI_CHOT, laDuPhong: true, timeout: Number(env.GEMINI_TIMEOUT_MS) || TIMEOUT_DU_PHONG_CUOI }));
   const duong = [...goc, ...chot];
   const model = env.GEMINI_MODEL_NHANH || (env.GEMINI_MODEL ? 'tat' : 'gemini-3.5-flash-lite');
   const dau = duong.findIndex((d) => d.noiChay === 'gemini');
@@ -738,8 +754,12 @@ async function goiChatCoDuPhong(messages, opts = {}) {
   }
 
   let loiCuoi;
+  let geminiTreo = 0;
   for (let i = 0; i < thuTu.length; i += 1) {
     const c = thuTu[i];
+    // Còn đường khác nhà cung cấp phía sau thì đừng thử tiếp khoá Gemini khi chúng đang treo.
+    if (c.noiChay === 'gemini' && geminiTreo >= SO_GEMINI_TREO_THI_DOI
+      && thuTu.slice(i).some((d) => d.noiChay !== 'gemini')) continue;
     /*
      * TRẦN CHỜ CHUNG (`opts.hanChot`, 23/12/2026). Trần của từng đường cộng lại dài hơn nhiều so với lúc app
      * còn chờ; gọi tiếp sau đó chỉ tốn lượt cho một câu trả lời không ai đọc.
@@ -770,6 +790,7 @@ async function goiChatCoDuPhong(messages, opts = {}) {
       return await Promise.any([dau, phu]).catch(() => dau);
     } catch (e) {
       loiCuoi = e;
+      if (c.noiChay === 'gemini' && e.ma === 'AI_TIMEOUT') geminiTreo += 1;
       /*
        * ⚠️ KHÔNG THỬ ĐƯỜNG SAU KHI LỖI LÀ DO LỜI NHẮC, KHÔNG PHẢI DO ĐƯỜNG.
        * Nội dung quá dài hay lược đồ sai thì đường nào cũng hỏng y hệt — thử

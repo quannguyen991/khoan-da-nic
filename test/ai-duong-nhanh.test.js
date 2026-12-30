@@ -2,7 +2,7 @@
 /**
  * ĐƯỜNG GEMINI NHANH CHO TIN CHỮ (28/12/2026).
  * Đo bằng đúng lời nhắc của app: `gemini-3.6-flash` có lượt chạm trần 28 giây, `gemini-3.5-flash-lite` 1–5 giây.
- * Gateway chính hết ví nên mọi lượt đều rơi xuống Gemini, tức bác nào cũng phải chờ con số đó.
+ * Từ 30/12/2026 Gemini đứng trước cổng trung gian (test/ai-gemini-truoc.test.js).
  */
 const test = require('node:test');
 const assert = require('node:assert');
@@ -20,10 +20,10 @@ async function voi(tra, lam) {
   try { await lam(goi); } finally { globalThis.fetch = goc; F.xoaCauDao(); }
 }
 
-test('gateway hết ví: tin chữ đi đường nhanh trước, không đợi model chậm', async () => {
+test('tin chữ đi đường Gemini nhanh trước, không gọi cổng và không đợi model chậm', async () => {
   await voi((m) => (m === 'qwen-thu' ? HET_VI : TOT), async (goi) => {
     const r = await F.goiChat(HOI, { env: ENV });
-    assert.deepStrictEqual(goi, ['qwen-thu', 'gemini-3.5-flash-lite']);
+    assert.deepStrictEqual(goi, ['gemini-3.5-flash-lite']);
     assert.strictEqual(r.cauHinh.model, 'gemini-3.5-flash-lite', '§11: khai đúng model đã trả lời');
     assert.strictEqual(r.cauHinh.noiChay, 'gemini');
   });
@@ -32,7 +32,7 @@ test('gateway hết ví: tin chữ đi đường nhanh trước, không đợi m
 test('đường nhanh hỏng cả hai khoá thì vẫn còn model lớn hơn đỡ', async () => {
   await voi((m) => (m === 'gemini-3-flash-preview' ? TOT : HET_VI), async (goi) => {
     const r = await F.goiChat(HOI, { env: ENV });
-    assert.deepStrictEqual(goi, ['qwen-thu', 'gemini-3.5-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3-flash-preview']);
+    assert.deepStrictEqual(goi, ['gemini-3.5-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3-flash-preview']);
     assert.strictEqual(r.cauHinh.model, 'gemini-3-flash-preview');
   });
 });
@@ -69,7 +69,7 @@ test('khoá đầu kẹt thì khoá thứ hai chạy đua, không bắt bác ch�
     const t = Date.now();
     const r = await F.goiChat(HOI, { env: ENV });
     assert.ok(Date.now() - t < 4000, `mất ${Date.now() - t} ms`);
-    assert.strictEqual(goi.length, 3);
+    assert.strictEqual(goi.length, 2);
     assert.strictEqual(r.cauHinh.nhanKhoa, 'gemini#1', 'khai đúng khoá đã trả lời');
   });
 });

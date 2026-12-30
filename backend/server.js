@@ -1990,7 +1990,8 @@ app.get('/api/safety-card', (req, res) => res.json(dungSafetyCard()));
  * quyền biết: AI có chạy không, chạy ở đâu, và nội dung của họ có rời máy không.
  */
 app.get('/api/suc-khoe', async (req, res) => {
-  const c = layCauHinh();
+  // Đường đang đứng đầu chuỗi, không phải đường khai trong `LLM_*` (§11: khai đúng nơi nội dung đi tới).
+  const c = layCacDuong()[0] || layCauHinh();
   const chay = c.daCauHinh && !KHONG_GOI_AI;
 
   /*
