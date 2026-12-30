@@ -2,7 +2,7 @@
 
 Mọi phép đo ở đây **không gọi AI**. Hai bộ mẫu đo trên hai phiên bản luật khác nhau:
 
-- Bộ chính: Bộ luật 4.0.0, đo ngày 29/12/2026 trên mã `a3c140a`. Nguồn: `eval/results/latest.json`.
+- Bộ chính: Bộ luật 4.1.0, đo ngày 30/12/2026 trên mã `ee67337`. Nguồn: `eval/results/latest.json`.
 - Bộ chống né: bộ luật 2.4.0, đo ngày 27/12/2026, **chưa đo lại với bản mới**. Nguồn: `eval/results/khoanbench-adv.json`.
 
 ## Giới hạn lớn nhất
@@ -22,7 +22,7 @@ Lát tiếng Anh có 49 mẫu trên sàn 90. Mức recall tiếng Anh vì vậy 
 - Năm mẫu nguy hiểm bị bỏ sót đều ra "Nghi ngờ", không mẫu nào ra "Chưa thấy dấu hiệu".
 - Không còn mẫu đáng nghi nào ra "Chưa thấy dấu hiệu" (bản 3.9.0 còn ba). Đừng coi đây là tiến bộ: lớp quét thứ hai đã học chính bộ mẫu này.
 - Mười ba mẫu đáng nghi bị đẩy lên mức cao, thêm hai mẫu so với bản 2.4.0.
-- Từ 2.4.0 đến 4.0.0, ba con số trong bảng không đổi. Các tín hiệu mới giúp ở tin lạ, không giúp ở bộ mẫu này.
+- Từ 2.4.0 đến 4.1.0, ba con số trong bảng không đổi. Các tín hiệu mới giúp ở tin lạ, không giúp ở bộ mẫu này.
 
 ## Bộ chống né, 200 tin gốc, 1.800 biến thể (bộ luật 2.4.0)
 

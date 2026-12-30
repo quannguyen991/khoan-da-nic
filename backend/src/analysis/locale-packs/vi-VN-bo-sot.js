@@ -188,4 +188,27 @@ module.exports = {
     ],
   },
 };
+
+/* ── NHÓM BA (4.2.0, 30/12/2026): bốn kiểu lấy từ tin nhắn thật mà 4.1.0 còn im ── */
+const LINK_LA = '(?:bit\\.\\s?ly|tinyurl\\.\\s?com|cutt\\.\\s?ly|rb\\.\\s?gy|is\\.\\s?gd|qrco\\.\\s?de)/|https?://\\s*\\d{1,3}\\.\\s?\\d';
+// Bộ tách câu cắt tên miền tại dấu chấm, nên bản gộp cả tin có thể thêm một dấu cách vào giữa.
+const MIEN_LA = '[a-z0-9-]{3,}\\.\\s?(?:biz|vip|xyz|top|bond|club|icu|cyou)(?![a-z])';
+// Đòi trả nợ gấp kèm link rút gọn hay địa chỉ IP: bên cho vay thật không gửi kiểu đó. Hai mã vì nó vừa đòi tiền vừa hối.
+const DOI_NO_LINK_LA = Y(w('(?:ngày|hạn) cuối(?: cùng)?(?: \\S+){0,4}? (?:thanh toán|trả|đóng)(?: \\S+){0,2}? (?:vay|nợ)'), [LINK_LA]);
+const DIRECT_BA = {
+  FIN_TRANSFER_REQUEST: [DOI_NO_LINK_LA],
+  MAN_URGENCY: [DOI_NO_LINK_LA],
+  MAN_TOO_GOOD_OFFER: [
+    // Rao làm bằng kèm giấy tờ tuỳ thân: trường và công an không bán kèm nhau.
+    Y(w('nhận làm(?: \\S+){0,12}? (?:bằng(?: \\S+){0,1}? (?:cấp ?3|đại học|cao đẳng|trung cấp)|thpt)'),
+      [w('cmnd|căn cước|cccd|gplx|bằng lái|đăng ký xe|l/xe'), SDT + '|' + APP_CHAT], [w('công chứng|dịch thuật|phòng đào tạo')]),
+    // Mồi nhận tiền trên tên miền lạ (cá cược).
+    Y(w('nhận|tặng') + '(?: \\S+){0,2}? ' + TIEN, [w('sắp hết hạn|truy cập ngay|nhận ngay'), MIEN_LA]),
+  ],
+  MAN_REMOTE_OFFICIAL: [
+    // Xưng cơ quan, tự nói "không phải lừa đảo", rồi xin thông tin.
+    Y(w('(?:không|ko|k) phải(?: \\S+)?? lừa đảo'), [w('công an|viện kiểm sát|toà án|tòa án|ngân hàng|điện lực|thuế'), w('cung cấp|đọc|gửi|chụp')], [], CA_TIN),
+  ],
+};
+for (const [ma, ds] of Object.entries(DIRECT_BA)) module.exports.DIRECT[ma] = [...(module.exports.DIRECT[ma] || []), ...ds];
 for (const [ma, ds] of Object.entries(DIRECT_HAI)) module.exports.DIRECT[ma] = [...(module.exports.DIRECT[ma] || []), ...ds];

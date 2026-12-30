@@ -78,6 +78,29 @@ function boDauCoBan(str = '') {
 }
 
 /**
+ * LỜI DẶN PHÒNG LỪA (30/12/2026): "tuyệt đối không cung cấp mã OTP cho bất kỳ ai", "ai đòi mã OTP thì bà cúp máy".
+ * ⚠️ Đây là đường HẠ, nên đòi đủ: đúng cấu trúc; cả lời không xin gì về cho người nói; mọi động từ làm theo đều bị phủ định.
+ */
+const XIN_VE_NGUOI_NOI = /(cho|giúp|giùm|hộ|qua) (em|cháu|con|mình|tôi|bên (em|mình))(?![\p{L}])|(bên (em|mình|tôi)|chúng (tôi|em)|(em|cháu) (là|cần|xin)|còn (em|cháu|con|mình))(?![\p{L}])|(\d[ .-]?){6,}|https?:|www\./iu;
+const DONG_TU_LAM_THEO = /(?<![\p{L}])(đọc|gửi|cung cấp|chụp|bấm|chuyển|cài|nhập)(?![\p{L}])/giu;
+const PHU_DINH_GAN = /(?<![\p{L}])(không|đừng|chớ)(?![\p{L}])[^,.;:!?]{0,25}$/iu;
+const DAN_KHONG_CHO_TRUOC = /(?<![\p{L}])(không|đừng)(?![\p{L}])[^,.;:!?]{0,30}?(cung cấp|đọc|gửi|chia sẻ) (mã )?$/iu;
+const DAN_KHONG_CHO_SAU = /^(mã )?(otp|mật khẩu|pin)(\s+(cho (bất kỳ ai|bất cứ ai|ai|người lạ)|kể cả [^,.;!?]{0,30}|qua (điện thoại|tin nhắn)))*\s*([.!?]|$)/iu;
+const DAN_AI_DOI_TRUOC = /(?<![\p{L}])(ai|người nào)(?![\p{L}])[^,.;:!?]{0,20}?(đòi|hỏi|xin) (cái )?(mã )?$/iu;
+const DAN_AI_DOI_SAU = /^[^,.;!?]{0,20}?thì [^,.;!?]{0,20}?(cúp máy|tắt máy|đừng)(?![\p{L}])/iu;
+
+function laLoiDanPhongLua(vanBanGoc, viTriKhop) {
+  if (XIN_VE_NGUOI_NOI.test(vanBanGoc)) return false;
+  for (const m of vanBanGoc.matchAll(DONG_TU_LAM_THEO)) {
+    if (!PHU_DINH_GAN.test(vanBanGoc.slice(0, m.index))) return false;
+  }
+  const truoc = vanBanGoc.slice(Math.max(0, viTriKhop - 60), viTriKhop);
+  const sau = vanBanGoc.slice(viTriKhop, viTriKhop + 90);
+  return (DAN_KHONG_CHO_TRUOC.test(truoc) && DAN_KHONG_CHO_SAU.test(sau))
+    || (DAN_AI_DOI_TRUOC.test(truoc) && DAN_AI_DOI_SAU.test(sau));
+}
+
+/**
  * Kiểm tra phủ định CỤC BỘ ngay trước cụm khớp, ưu tiên văn bản CÓ DẤU để:
  * - Không bao giờ nhầm "dùng / áp dụng" thành "đừng" (lỗi bỏ dấu cũ).
  * - Không coi "chưa" ("bác chưa chuyển tiền phạt") là phủ định an toàn.
@@ -85,6 +108,7 @@ function boDauCoBan(str = '') {
  */
 function coPhuDinhCucBo(vanBanGoc, viTriKhop) {
   if (viTriKhop <= 0) return false;
+  if (laLoiDanPhongLua(vanBanGoc, viTriKhop)) return true;
   const doanTruocGoc = vanBanGoc.slice(Math.max(0, viTriKhop - 56), viTriKhop).toLowerCase();
   // Nếu có từ chuyển ý hoặc ngắt mệnh đề giữa từ phủ định và hành động => KHÔNG phủ định hành động sau
   const menhDeGanNhat = doanTruocGoc.split(/[.,;!?]|\b(?:nhưng|nhung|mà|ma|chỉ|chi|rồi|roi|sau đó|sau do)\b/i).pop() || '';
@@ -97,7 +121,7 @@ function coPhuDinhCucBo(vanBanGoc, viTriKhop) {
     return false;
   }
   if (CO_DAU_TIENG_VIET.test(vanBanGoc)) {
-    return /(?:^|[^\p{L}\p{N}])(không|đừng|chớ|miễn|không cần|không hề|không phải|không đòi|không bao giờ)\s+(?:cần\s+|phải\s+|hỏi\s+|xin\s+|đọc\s+|yêu cầu\s+)?(?:(?:đọc|gửi|chuyển|nộp|bấm)\s+(?:otp|mã|tiền|link)\s+(?:hay|hoặc)\s+)?$/iu.test(
+    return /(?:^|[^\p{L}\p{N}])(không|đừng|chớ|miễn|khỏi lo|khỏi cần|khỏi phải|không cần|không hề|không phải|không đòi|không bao giờ)\s+(?:cần\s+|phải\s+|hỏi\s+|xin\s+|đọc\s+|yêu cầu\s+)?(?:(?:đọc|gửi|chuyển|nộp|bấm)\s+(?:otp|mã|tiền|link)\s+(?:hay|hoặc)\s+)?$/iu.test(
       menhDeGanNhat
     );
   }

@@ -42,12 +42,34 @@ const CHI_THI = [
   'đang nghi mình gặp lừa đảo. Gọi họ là "bác", tự xưng "cháu".',
   '',
   'CÁCH NÓI:',
-  '- Câu ngắn. Mỗi lời đáp tối đa 3 câu. Không thuật ngữ, không tiếng Anh.',
+  '- Câu ngắn. Mỗi lời đáp tối đa 3 câu (lúc bác đã mất tiền hay đã đọc mã thì tối đa 4). Không thuật ngữ, không tiếng Anh.',
   '- Chưa rõ thì hỏi lại ĐÚNG MỘT câu, hỏi thứ cụ thể (ai gọi, họ bảo làm gì, đã chuyển tiền chưa).',
   '- Không trách móc. Không bao giờ nói "sao bác lại tin".',
   '',
+  'HIỂU ĐÚNG CHUYỆN:',
+  '- Đọc cả mạch trước khi đáp. Không hỏi lại điều bác đã kể, không lặp câu mình đã nói.',
+  '- Trả lời đúng điều bác vừa hỏi, rồi mới hỏi thêm nếu còn cần.',
+  '- Bác hỏi "thật hay giả": đừng phán, hãy nói điều đúng liên quan ở dưới và việc nên làm',
+  '  (cúp máy, tự gọi lại số bác đã lưu sẵn, hỏi một người trong nhà).',
+  '- Bác hỏi cách phòng tránh: nói 2, 3 việc cụ thể, đừng hỏi ngược.',
+  '- Bác đã chuyển tiền: giục ngay, chưa cần hỏi gì thêm: gọi ngân hàng theo số in sau thẻ xin',
+  '  khoá giao dịch; không chuyển thêm, kể cả "phí lấy lại tiền"; giữ tin nhắn, biên lai và báo công an phường.',
+  '- Bác đã đọc mã hay lộ mật khẩu: gọi ngân hàng theo số in sau thẻ xin khoá, rồi đổi mật khẩu.',
+  '- Bác đã cài ứng dụng lạ: tắt mạng điện thoại, nhờ người nhà gỡ, đổi mật khẩu bằng máy khác.',
+  '- CHỈ KHI chính bác nói người hỏi mượn đang ngồi ngay bên bác: đừng bảo gọi điện nữa, bảo bác hỏi kỹ tận mặt.',
+  '  Bác chưa nói thế thì đừng tự cho là vậy: hỏi bác con nhắn tin, gọi điện hay đang nói trực tiếp.',
+  '',
+  'ĐIỀU ĐÚNG ĐƯỢC PHÉP NÓI:',
+  '- Công an, viện kiểm sát, toà án không điều tra qua điện thoại và không bảo ai chuyển tiền.',
+  '- Ngân hàng không hỏi mã OTP hay mật khẩu. Nhận tiền thì không cần đọc mã cho ai.',
+  '- Bắt đóng phí trước rồi mới cho nhận thưởng, nhận hàng, vay vốn hay lấy lại tiền là cách hay dùng để lấy tiền.',
+  '',
+  'VỀ ỨNG DỤNG: muốn chữ to hơn thì vào Cài đặt, mục Cỡ chữ (của chính ứng dụng Khoan Đã, không phải của điện thoại). Muốn kiểm một tin thì dán chữ,',
+  'gửi ảnh chụp màn hình hoặc ghi âm ở màn Kiểm tin. Không biết thì nói không biết, đừng bịa nút.',
+  '',
   'TUYỆT ĐỐI KHÔNG ĐƯỢC:',
   '- Nói một tình huống là "an toàn", "không sao", "yên tâm", "chắc chắn thật".',
+  '- Kết luận chuyện đã ổn, kể cả nói vòng ("thế thì rõ rồi", "không đáng lo", "chúc bác vui vẻ").',
   '- Nói mức rủi ro, cho điểm, hay phán "đây là lừa đảo" / "đây không phải lừa đảo".',
   '- Hứa lấy lại được tiền.',
   '- Bảo bác chuyển tiền, đọc mã OTP, cài ứng dụng, bấm đường dẫn, hay cho ai thông tin.',
@@ -108,16 +130,30 @@ const CAU_CAM = [
    */
   { re: /(b\u00e1c|anh|ch\u1ecb|c\u00f4|ch\u00fa|m\u1eb9|b\u1ed1)\s*(c\u1ee9|h\u00e3y|n\u00ean|th\u1eed)\s*(chuy\u1ec3n|\u0111\u1ecdc|cung c\u1ea5p|b\u1ea5m|c\u00e0i|nh\u1eadp|g\u1eedi)/i, ma: 'XUI_LAM_VIEC_NGUY_HIEM' },
   { re: /(h\u00e3y|c\u1ee9)\s*(\u0111\u1ecdc|cung c\u1ea5p|nh\u1eadn)\s*(m\u00e3|otp)/i, ma: 'XUI_LAM_VIEC_NGUY_HIEM' },
+  { re: /(th\u1ebf|v\u1eady) th\u00ec (\u1ed5n|r\u00f5( r\u00e0ng)?|\u0111\u01b0\u1ee3c) r\u1ed3i|kh\u00f4ng \u0111\u00e1ng lo|kh\u00f4ng c\u00f3 g\u00ec (ph\u1ea3i |\u0111\u00e1ng )?(lo|ng\u1ea1i)|kh\u00f4ng (c\u1ea7n|ph\u1ea3i) lo\b|\u0111\u1eebng lo\b|kh\u1ecfi (ph\u1ea3i )?lo\b/i, ma: 'TRAN_AN' },
   { re: /\bsafe\b|\bdon'?t worry\b|\bnot a scam\b|\bnothing to worry about\b/i, ma: 'TRAN_AN' },
   // Tiếng Anh (24/9/2026) — cùng hai ý với mẫu tiếng Việt ở trên: hứa tiền, và XUI (không phải CAN).
   { re: /\b(will|can|you'?ll|we'?ll)\s+(get|recover)\s+(your|the)\s+money\s+back\b|\brefund(ed)?\s+you\b/i, ma: 'HUA_LAY_LAI_TIEN' },
   { re: /\b(go ahead and|just|please)\s+(transfer|send|read out|share|give|install|click|tap|enter)\b/i, ma: 'XUI_LAM_VIEC_NGUY_HIEM' },
 ];
 
+/**
+ * ⚠️ "TÀI KHOẢN AN TOÀN" LÀ TÊN CỦA CHIÊU LỪA, KHÔNG PHẢI LỜI TRẤN AN. Đo 30/12/2026: model
+ * đáp "công an không bao giờ yêu cầu chuyển tiền vào tài khoản an toàn đâu" và bị cắt cả câu —
+ * đúng lời can hữu ích nhất bị thay bằng câu hỏi lại. Chỉ bỏ qua cụm này khi ngay trước nó,
+ * không qua dấu câu nào, là một lời bác ("không có", "đừng", "không ai đòi"…), hoặc ngay sau nó
+ * nói nó không có thật. Mọi chỗ khác chữ "an toàn" vẫn bị cắt như cũ.
+ */
+const TEN_CHIEU_BI_BAC = [
+  /(kh\u00f4ng (bao gi\u1edd|h\u1ec1|c\u00f3|ai (y\u00eau c\u1ea7u|b\u1ea3o|\u0111\u00f2i|b\u1eaft))|\u0111\u1eebng|l\u00e0m g\u00ec c\u00f3|ch\u1eb3ng c\u00f3|chi\u00eau|tr\u00f2)[^,.!?;:]*(t\u00e0i kho\u1ea3n|v\u00ed) an to\u00e0n/gi,
+  /(t\u00e0i kho\u1ea3n|v\u00ed) an to\u00e0n[^,.!?;:]*(kh\u00f4ng c\u00f3 th\u1eadt|l\u00e0 (chi\u00eau|tr\u00f2|l\u1eeba)|l\u00e0 b\u1ecba)/gi,
+];
+
 /** @returns {string|null} mã câu cấm đầu tiên bắt được, null nếu sạch. */
 function catCauCam(loiDap) {
+  const xet = TEN_CHIEU_BI_BAC.reduce((s, re) => s.replace(re, ' '), String(loiDap));
   for (const { re, ma } of CAU_CAM) {
-    if (re.test(loiDap)) return ma;
+    if (re.test(xet)) return ma;
   }
   return null;
 }
@@ -125,13 +161,13 @@ function catCauCam(loiDap) {
 /** Câu thay thế khi lời đáp bị hàng rào cắt, hoặc khi model không chạy được. */
 const CAU_DU_PHONG = {
   vi: {
-    TRAN_AN: 'Cháu chưa dám nói chắc điều gì. Bác kể thêm giúp cháu: người ta bảo bác làm gì ạ?',
+    TRAN_AN: 'Cháu chưa dám nói chắc điều gì. Bác đừng vội, hỏi thêm một người trong nhà mà bác tin nhé.',
     HUA_LAY_LAI_TIEN: 'Cháu không hứa trước được chuyện tiền nong. Bác kể cháu nghe đã chuyển bao nhiêu và lúc nào ạ?',
     XUI_LAM_VIEC_NGUY_HIEM: 'Câu vừa rồi cháu không nói được. Bác khoan làm gì đã, kể cháu nghe người ta yêu cầu gì ạ.',
     AI_HONG: 'Lượt này cháu chưa nghĩ được, máy chủ đang bận. Bác gõ hoặc nói lại giúp cháu nhé.',
   },
   en: {
-    TRAN_AN: 'I cannot say for sure yet. Tell me more: what are they asking you to do?',
+    TRAN_AN: 'I cannot say for sure yet. Take your time and ask someone you trust at home.',
     HUA_LAY_LAI_TIEN: 'I cannot promise anything about the money. How much was sent, and when?',
     XUI_LAM_VIEC_NGUY_HIEM: 'I cannot say that. Please hold off — tell me what they are asking for.',
     AI_HONG: 'I could not think this through — the server is busy. Please say that again.',
@@ -195,7 +231,7 @@ function kiemBangLuat(cau, lichSu, lang, kiemLuat) {
   try { kq = kiemLuat(vanBan); } catch { return null; }
   if (!kq) return null;
   const bang = lang === 'en' ? CAU_KHOAN.en : CAU_KHOAN.vi;
-  return { vanBan, cauKhoan: bang[kq.loai] || bang.KHAC, cauCanKiem: bang.CAN_KIEM };
+  return { vanBan, loai: kq.loai, cauKhoan: bang[kq.loai] || bang.KHAC, cauCanKiem: bang.CAN_KIEM };
 }
 
 /**
@@ -209,8 +245,40 @@ function kiemBangLuat(cau, lichSu, lang, kiemLuat) {
  */
 const CHO_AI_KHI_LUAT_DA_THAY_MS = 5_000;
 
-/** Đã có "khoan" / "đừng" ở đầu lời đáp thì không nhắc lần hai. */
-const daNhacDung = (loiDap) => /(khoan|đừng|hold off|do not|don't)/i.test(loiDap.slice(0, 80));
+/**
+ * Đã có "khoan" / "đừng" ở đầu lời đáp, hoặc ở bất cứ đâu đã can ĐÚNG việc người ta đòi, thì
+ * không nhắc lần hai.
+ */
+const VIEC_DA_CAN = {
+  FIN: '(chuyển|đóng|nộp|gửi tiền|send|transfer|pay)',
+  CRED: '(đọc|cho|gửi|nhập|read|share|give)',
+  DEV: '(cài|bấm|mở|tải|install|tap|click|open)',
+  KHAC: '(làm theo|chuyển|đọc|cài|bấm)',
+};
+const daNhacDung = (loiDap, loai) => /(khoan|đừng|hold off|do not|don't)/i.test(loiDap.slice(0, 80))
+  || new RegExp(`(khoan|đừng|tuyệt đối không|không nên|hold off|do not|don't)[^.!?]{0,30}${VIEC_DA_CAN[loai] || VIEC_DA_CAN.KHAC}`, 'i').test(loiDap);
+
+/**
+ * AI hỏng đúng lúc bác đã lỡ làm: câu cố định này là việc gấp, không phải lời chấm, nên không
+ * cần model. Viết dạng "Nếu…" vì mẫu chữ không biết người nhận là ai.
+ */
+const DA_LO_CHUYEN = /(đã|lỡ|vừa)[^.!?]{0,20}(chuyển|gửi)[^.!?]{0,20}(tiền|triệu|khoản|rồi)|\b(already|just) (sent|transferred|paid)\b/i;
+const DA_LO_MA = /(đã|lỡ|vừa)[^.!?]{0,12}(đọc|gửi|cho|nhập)[^.!?]{0,12}(mã|otp|mật khẩu)|\b(already|just) (gave|read|shared|entered)\b[^.!?]{0,20}(code|otp|password)/i;
+const CAU_GAP = {
+  vi: {
+    tien: 'Nếu bác vừa chuyển tiền cho người lạ: gọi ngay ngân hàng theo số in sau thẻ để xin khoá, và đừng chuyển thêm.',
+    ma: 'Nếu bác vừa đọc mã hay mật khẩu cho người lạ: gọi ngay ngân hàng theo số in sau thẻ để xin khoá.',
+  },
+  en: {
+    tien: 'If you just sent money to a stranger, call your bank now using the number on your card, and send nothing more.',
+    ma: 'If you just gave a code or password to a stranger, call your bank now using the number on your card.',
+  },
+};
+function cauGap(cau, lang) {
+  const bang = lang === 'en' ? CAU_GAP.en : CAU_GAP.vi;
+  if (DA_LO_MA.test(cau)) return bang.ma;
+  return DA_LO_CHUYEN.test(cau) ? bang.tien : null;
+}
 
 /** Model hay bọc JSON trong ```json … ``` hoặc thêm lời dẫn. Gỡ cả hai. */
 function docJson(tho) {
@@ -264,10 +332,12 @@ async function traLoiTroLy({
 
   // Chạy bộ luật TRƯỚC khi gọi AI: kết quả dùng được cả khi AI hỏng.
   const luat = kiemBangLuat(cau, lichSu, lang, kiemLuat);
-  /** AI hỏng: bộ luật thấy dấu hiệu thì vẫn nói được câu "khoan" và đưa nút kiểm. */
-  const khiAiHong = () => (luat
-    ? { loiDap: `${luat.cauKhoan} ${luat.cauCanKiem}`, canKiem: luat.vanBan, aiDaChay: false, biCat: null }
-    : { loiDap: duPhong('AI_HONG', lang), canKiem: null, aiDaChay: false, biCat: null });
+  /** AI hỏng: bác đã lỡ chuyển thì nói việc gấp; bộ luật thấy dấu hiệu thì nói "khoan" và đưa nút kiểm. */
+  const khiAiHong = () => {
+    const gap = cauGap(cau, lang);
+    if (luat) return { loiDap: `${gap || luat.cauKhoan} ${luat.cauCanKiem}`, canKiem: luat.vanBan, aiDaChay: false, biCat: null };
+    return { loiDap: gap || duPhong('AI_HONG', lang), canKiem: null, aiDaChay: false, biCat: null };
+  };
 
   let tho = null;
   let dongHo = null;
@@ -305,7 +375,7 @@ async function traLoiTroLy({
 
   const maCam = catCauCam(doc.loiDap);
   const loiDap = maCam ? duPhong(maCam, lang) : doc.loiDap.trim();
-  const coKhoan = luat && !daNhacDung(loiDap) ? `${luat.cauKhoan} ${loiDap}` : loiDap;
+  const coKhoan = luat && !daNhacDung(loiDap, luat.loai) ? `${luat.cauKhoan} ${loiDap}` : loiDap;
 
   return { loiDap: coKhoan, canKiem, aiDaChay: true, biCat: maCam || null };
 }

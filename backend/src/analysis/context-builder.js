@@ -701,8 +701,9 @@ const KHUNG_GIAO_DUC = new RegExp([
    * ⚠️ ĐÒI CẢ HAI VẾ. Chỉ "năm ngoái" thôi thì quá rộng — kẻ lừa đảo cũng nói
    * "năm ngoái anh có vay…". Phải đi kèm một động từ KỂ về trải nghiệm.
    */
-  '(hồi|năm ngoái|tháng trước|tuần trước|hôm trước|dạo trước|trước đây)'
-    + '[^.]{0,40}(bị|suýt|từng|đã)\\s*(một|có)?[^.]{0,16}(lừa|gọi|nhắn|xưng|giả danh)',
+  // Đòi ranh giới chữ (30/12/2026): bản bỏ dấu từng khớp giữa chữ, "t(hoi) gian (da)ng ky (nhan)" thành chuyện kể.
+  '(?<![a-zà-ỹ])(hồi|năm ngoái|tháng trước|tuần trước|hôm trước|dạo trước|trước đây)(?![a-zà-ỹ])'
+    + '[^.]{0,40}(?<![a-zà-ỹ])(bị|suýt|từng|đã)(?![a-zà-ỹ])\\s*(một|có)?[^.]{0,16}(?<![a-zà-ỹ])(lừa|gọi|nhắn|xưng|giả danh)(?![a-zà-ỹ])',
   '^\\s*[^.,]{0,20}(kể là|kể lại là|kể lại)\\s+(hôm ấy|hôm đó|hôm qua|hôm trước|lúc đó|hồi đó)',
 
   // Cấu trúc ĐIỀU KIỆN — tương đương "if someone … hang up" của tiếng Anh.
@@ -1098,7 +1099,44 @@ function laDoanDoiBiMat(doan) {
   return banThu.some((t) => t.split(/[,;:!?]|\s-\s/).some((md) => menhDeDoiBiMat(md.trim())));
 }
 
-function phanLoai(n) {
+/**
+ * ══════ CẢNH BÁO NÓI HẬU QUẢ, HOẶC KỂ VỀ NẠN NHÂN (4.1.0, 30/12/2026) ══════
+ *
+ * "Khi bác đọc mã OTP cho người lạ, tiền sẽ mất ngay" và "chúng xin mã OTP của nạn nhân" từng ra Nguy hiểm cao. Kẻ đang
+ * đòi mã không tự gọi mình là người lạ, không gọi người nghe là nạn nhân.
+ *
+ * ⚠️ Đây là khung HẠ cảnh giác, nên đòi đủ bốn điều: đúng cấu trúc; cả tin không có lời xin về cho người nói (cho cháu,
+ * bên em, số điện thoại, đường link); không có từ nối đối lập; ngoài cụm đã khớp không còn động từ rủi ro nào.
+ */
+const NGUOI_LA = '(người lạ|kẻ gian|kẻ xấu|kẻ lừa đảo|kẻ xưng là|đối tượng lạ)';
+const DUA_CHO_NGUOI_LA = '(?<![\\p{L}])(đọc|gửi|cung cấp|nhắn|báo|chụp)(?![\\p{L}])[^.!?]{0,30}?(cho|với) ' + NGUOI_LA;
+const CANH_BAO_HAU_QUA = [
+  '(?<![\\p{L}])(khi|nếu|chỉ cần|hễ)(?![\\p{L}])[^.!?]{0,60}?' + DUA_CHO_NGUOI_LA
+    + '[^.!?]{0,60}?(?<![\\p{L}])(mất (tiền|sạch|hết|trắng)|bị mất|bị lừa|bị chiếm|bị đánh cắp|tiền sẽ mất)(?![\\p{L}])',
+  '(?<![\\p{L}])(nhiều người|không ít người)(?![\\p{L}])[^.!?]{0,20}?(bị lừa|mất tiền|mắc bẫy|sập bẫy)[^.!?]{0,20}?(vì|do)(?![\\p{L}])[^.!?]{0,10}?' + DUA_CHO_NGUOI_LA,
+  '(?<![\\p{L}])(chúng(?! (tôi|ta|em|mình))|kẻ gian|kẻ xấu|kẻ lừa đảo|đối tượng|bọn lừa đảo)(?![\\p{L}])[^.!?]{0,80}?'
+    + '(?<![\\p{L}])(xin|đòi|yêu cầu|dụ|hỏi|lấy)(?![\\p{L}])[^.!?]{0,40}?(?<![\\p{L}])nạn nhân(?![\\p{L}])',
+];
+const XIN_VE_MINH = '(?<![\\p{L}])(cho|giúp|giùm|hộ|qua) (em|cháu|con|mình|tôi|anh|chị|chú|cô|bên (em|mình))(?![\\p{L}])'
+  + '|(?<![\\p{L}])(bên (em|mình|tôi)|chúng (tôi|em)|(em|cháu) (là|cần|xin))(?![\\p{L}])'
+  + '|(\\d[ .-]?){6,}|https?:|www\\.|\\.(com|vn|net|xyz)(?![\\p{L}])';
+const CANH_BAO_HAU_QUA_RE = { true: CANH_BAO_HAU_QUA.map((x) => new RegExp(x, 'u')), false: CANH_BAO_HAU_QUA.map((x) => new RegExp(boDau(x), 'u')) };
+const XIN_VE_MINH_RE = { true: new RegExp(XIN_VE_MINH, 'u'), false: new RegExp(boDau(XIN_VE_MINH), 'u') };
+
+const coLoiXinVeMinh = (n) => XIN_VE_MINH_RE[CO_DAU.test(n)].test(CO_DAU.test(n) ? n : boDau(n));
+
+function laCanhBaoHauQua(n) {
+  const coDau = CO_DAU.test(n);
+  const chu = coDau ? n : boDau(n);
+  if (viTriTuDoiLap(n) >= 0) return false;
+  for (const re of CANH_BAO_HAU_QUA_RE[coDau]) {
+    const k = re.exec(chu);
+    if (k && viTriDongTuRuiRo(n).every((v) => v >= k.index && v < k.index + k[0].length)) return true;
+  }
+  return false;
+}
+
+function phanLoai(n, { coXinVeMinh = coLoiXinVeMinh(n) } = {}) {
   // Thông báo được kiểm TRƯỚC khung giáo dục: "Không cung cấp mã này cho bất kỳ ai."
   // là đuôi của một SMS ngân hàng thật, không phải bài giáo dục.
   /**
@@ -1110,6 +1148,8 @@ function phanLoai(n) {
    */
   const mThongBao = KHUNG_THONG_BAO.exec(n);
   if (mThongBao && !viTriLenhTrucTiep(n).some((v) => v > mThongBao.index)) return 'notification';
+
+  if (!coXinVeMinh && laCanhBaoHauQua(n)) return 'warning_education';
 
   const viTriEdu = viTriKhungGiaoDuc(n);
   const viTriRuiRo = viTriDongTuRuiRo(n);
@@ -1217,9 +1257,11 @@ function dungDoanVnCanon(vanBan) {
 }
 
 function dungDoan(vanBan, cau = catCau(vanBan), lai = []) {
+  // Xét CẢ TIN: một câu cảnh báo đứng trước không được che cho câu xin mã đứng sau.
+  const coXinVeMinh = coLoiXinVeMinh(chuanHoa(vanBan));
   return cau.map((d, index) => {
     const n = chuanHoa(lai[index] ?? d.text);
-    const speechAct = phanLoai(n);
+    const speechAct = phanLoai(n, { coXinVeMinh });
     return {
       index,
       text: d.text,
