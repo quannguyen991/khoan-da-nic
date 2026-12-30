@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "commitSha": "ee67337",
+    "commitSha": "2924f40",
     "cayChuaCommit": false,
     "analysisVersion": "1.0.0",
     "registryVersion": "1.7.0",
-    "ruleVersion": "4.1.0",
+    "ruleVersion": "4.2.0",
     "promptVersion": "1.5.0",
     "datasetVersion": "d12ba1bd284f",
     "datasetSize": 571,
@@ -90,8 +90,8 @@
   },
   "doTre": {
     "soLuot": 571,
-    "p50": 21.04,
-    "p95": 51.96,
+    "p50": 14.1,
+    "p95": 28.05,
     "pham_vi": "tang_luat_tren_may_do"
   },
   "theoNguon": {
@@ -233,6 +233,6 @@
     "theoStatus": {},
     "viDu": null
   },
-  "thoiGianGiay": 16.1,
+  "thoiGianGiay": 10.2,
   "bo": "chinh"
 }
